@@ -13,6 +13,18 @@ fn run(args: &[&str]) -> std::process::Output {
         .expect("spawn deps-watch")
 }
 
+/// A project with a manifest but no dependencies, so scans stay offline.
+fn tmp_project() -> std::path::PathBuf {
+    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/proj");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("Cargo.toml"),
+        "[package]\nname = \"x\"\nversion = \"0.1.0\"\n",
+    )
+    .unwrap();
+    dir
+}
+
 #[test]
 fn help_and_version() {
     let out = run(&["--help"]);
@@ -78,14 +90,7 @@ fn mcp_config_shapes() {
 
 #[test]
 fn missing_flag_value_does_not_swallow_next_flag() {
-    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/proj");
-    std::fs::create_dir_all(&dir).unwrap();
-    std::fs::write(
-        dir.join("Cargo.toml"),
-        "[package]\nname = \"x\"\nversion = \"0.1.0\"\n",
-    )
-    .unwrap();
-
+    let dir = tmp_project();
     let out = Command::new(exe())
         .arg(&dir)
         .args(["--timeout", "--json", "--no-cache"])
@@ -98,4 +103,22 @@ fn missing_flag_value_does_not_swallow_next_flag() {
     let stdout = String::from_utf8_lossy(&out.stdout);
     assert!(stdout.trim_start().starts_with('{'), "stdout: {stdout}");
     assert!(stdout.contains("\"total\""), "stdout: {stdout}");
+}
+
+#[test]
+fn equals_form_flags_are_supported() {
+    let dir = tmp_project();
+    let out = Command::new(exe())
+        .arg(&dir)
+        .args(["--timeout=5", "--json", "--no-cache"])
+        .output()
+        .expect("spawn deps-watch");
+
+    assert!(out.status.success(), "status: {:?}", out.status);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.trim_start().starts_with('{'), "stdout: {stdout}");
+
+    let out = run(&["mcp-config", "--target=claude"]);
+    assert!(out.status.success());
+    assert!(String::from_utf8_lossy(&out.stdout).contains("mcpServers"));
 }

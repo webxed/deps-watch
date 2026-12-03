@@ -221,7 +221,7 @@ impl Connection {
         })
     }
 
-    fn request(&mut self, request: &str) -> Result<(String, bool), String> {
+    fn request(&mut self, request: &str) -> Result<Response, String> {
         match &mut self.underlying {
             Underlying::Direct(sock) => {
                 let mut stream = rustls::Stream::new(&mut self.target, sock);
@@ -438,21 +438,21 @@ impl Pool {
             .push(conn);
     }
 
-    fn request(&self, host: &str, request: &str) -> Result<String, String> {
+    fn request(&self, host: &str, request: &str) -> Result<Response, String> {
         if let Some(mut conn) = self.take(host) {
-            if let Ok((body, reusable)) = conn.request(request) {
-                if reusable {
+            if let Ok(resp) = conn.request(request) {
+                if resp.reusable {
                     self.put(host, conn);
                 }
-                return Ok(body);
+                return Ok(resp);
             }
         }
         let mut conn = Connection::connect(host)?;
-        let (body, reusable) = conn.request(request)?;
-        if reusable {
+        let resp = conn.request(request)?;
+        if resp.reusable {
             self.put(host, conn);
         }
-        Ok(body)
+        Ok(resp)
     }
 }
 
@@ -462,12 +462,85 @@ fn pool() -> &'static Pool {
     POOL.get_or_init(Pool::new)
 }
 
-/// Perform one HTTPS GET and return the response body as text.
+/// Maximum response body we are willing to buffer (guards against hostile servers).
+const MAX_BODY: usize = 8 * 1024 * 1024;
+
+/// A parsed HTTP response.
+struct Response {
+    status: u16,
+    location: Option<String>,
+    body: String,
+    reusable: bool,
+}
+
+fn status_code(head: &str) -> Option<u16> {
+    let line = head.lines().next()?;
+    let mut parts = line.split_whitespace();
+    parts.next()?;
+    parts.next()?.parse().ok()
+}
+
+fn header_value(head: &str, name: &str) -> Option<String> {
+    for line in head.lines().skip(1) {
+        if let Some((k, v)) = line.split_once(':') {
+            if k.trim().eq_ignore_ascii_case(name) {
+                return Some(v.trim().to_string());
+            }
+        }
+    }
+    None
+}
+
+/// Resolve a redirect `Location` against the request host.
+fn redirect_target(
+    base_host: &str,
+    location: &str,
+    scheme: &str,
+) -> Result<(String, String), String> {
+    let loc = location.trim();
+    if let Some((sch, rest)) = loc.split_once("://") {
+        if !sch.eq_ignore_ascii_case(scheme) {
+            return Err(format!("redirect to unsupported scheme: {loc}"));
+        }
+        let (host, path) = match rest.split_once('/') {
+            Some((h, p)) => (h, format!("/{p}")),
+            None => (rest, "/".to_string()),
+        };
+        if host.contains(':') {
+            return Err(format!("redirect with explicit port is not supported: {loc}"));
+        }
+        return Ok((host.to_string(), path));
+    }
+    if loc.starts_with('/') {
+        return Ok((base_host.to_string(), loc.to_string()));
+    }
+    Err(format!("unsupported redirect Location: {loc}"))
+}
+
+/// Perform one HTTPS GET (following up to 5 redirects) and return the body.
 pub fn https_get(host: &str, path: &str) -> Result<String, String> {
-    let req = format!(
-        "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
-    );
-    pool().request(host, &req)
+    let mut host = host.to_string();
+    let mut path = path.to_string();
+    for _ in 0..5 {
+        let req = format!(
+            "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
+        );
+        let resp = pool().request(&host, &req)?;
+        if resp.status == 200 {
+            return Ok(resp.body);
+        }
+        if matches!(resp.status, 301 | 302 | 303 | 307 | 308) {
+            let Some(loc) = resp.location else {
+                return Err(format!("http {} without Location", resp.status));
+            };
+            let (h, p) = redirect_target(&host, &loc, "https")?;
+            host = h;
+            path = p;
+            continue;
+        }
+        return Err(format!("http error: {}", resp.status));
+    }
+    Err("too many redirects".into())
 }
 
 /// Perform one HTTPS POST and return the response body as text.
@@ -476,7 +549,12 @@ pub fn https_post(host: &str, path: &str, content_type: &str, body: &str) -> Res
         "POST {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n{body}",
         body.len()
     );
-    pool().request(host, &req)
+    let resp = pool().request(host, &req)?;
+    if resp.status == 200 {
+        Ok(resp.body)
+    } else {
+        Err(format!("http error: {}", resp.status))
+    }
 }
 
 /// GET an absolute URL (`http://` or `https://`). Plain HTTP is direct (no proxy,
@@ -494,24 +572,40 @@ pub fn get_url(url: &str) -> Result<String, String> {
     } else {
         443
     };
-    let (host, port) = match host.rsplit_once(':') {
+    let (mut host, port) = match host.rsplit_once(':') {
         Some((h, p)) => (h.to_string(), p.parse().unwrap_or(default_port)),
         None => (host.to_string(), default_port),
     };
-    if scheme.eq_ignore_ascii_case("http") {
+    if !scheme.eq_ignore_ascii_case("http") {
+        return https_get(&host, &path);
+    }
+    let mut path = path;
+    for _ in 0..5 {
         let mut sock = tcp_connect(&host, port)?;
         let req = format!(
             "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: close\r\n\r\n"
         );
         sock.write_all(req.as_bytes())
             .map_err(|e| format!("write: {e}"))?;
-        read_response(&mut sock).map(|(body, _)| body)
-    } else {
-        https_get(&host, &path)
+        let resp = read_response(&mut sock)?;
+        if resp.status == 200 {
+            return Ok(resp.body);
+        }
+        if matches!(resp.status, 301 | 302 | 303 | 307 | 308) {
+            let Some(loc) = resp.location else {
+                return Err(format!("http {} without Location", resp.status));
+            };
+            let (h, p) = redirect_target(&host, &loc, "http")?;
+            host = h;
+            path = p;
+            continue;
+        }
+        return Err(format!("http error: {}", resp.status));
     }
+    Err("too many redirects".into())
 }
 
-fn read_response(stream: &mut impl Read) -> Result<(String, bool), String> {
+fn read_response(stream: &mut impl Read) -> Result<Response, String> {
     let mut buf = Vec::new();
     let mut chunk = [0u8; 8192];
     let header_end = loop {
@@ -529,24 +623,29 @@ fn read_response(stream: &mut impl Read) -> Result<(String, bool), String> {
     };
 
     let head = String::from_utf8_lossy(&buf[..header_end]).to_string();
-    let status_ok = head.starts_with("HTTP/1.1 200") || head.starts_with("HTTP/1.0 200");
+    let status = status_code(&head).ok_or_else(|| format!("bad status line: {head:?}"))?;
+    let location = header_value(&head, "location");
     let headers = head.to_lowercase();
     let mut body = buf[header_end + 4..].to_vec();
 
-    if headers.contains("transfer-encoding: chunked") {
+    let (body, reusable) = if headers.contains("transfer-encoding: chunked") {
         loop {
             if let Some(done) = try_dechunk(&body)? {
-                return finish(status_ok, &head, done).map(|s| (s, true));
+                break (done, true);
             }
             let n = stream.read(&mut chunk).map_err(|e| format!("read: {e}"))?;
             if n == 0 {
                 return Err("eof in chunked body".into());
             }
             body.extend_from_slice(&chunk[..n]);
+            if body.len() > MAX_BODY {
+                return Err(format!("body too large (> {MAX_BODY} bytes)"));
+            }
         }
-    }
-
-    if let Some(len) = content_length(&headers) {
+    } else if let Some(len) = content_length(&headers) {
+        if len > MAX_BODY {
+            return Err(format!("body too large ({len} bytes)"));
+        }
         while body.len() < len {
             let n = stream.read(&mut chunk).map_err(|e| format!("read: {e}"))?;
             if n == 0 {
@@ -555,28 +654,29 @@ fn read_response(stream: &mut impl Read) -> Result<(String, bool), String> {
             body.extend_from_slice(&chunk[..n]);
         }
         body.truncate(len);
-        return finish(status_ok, &head, body).map(|s| (s, true));
+        (body, true)
     } else {
+        // No framing: the server closes the connection to end the body, so the
+        // connection is dead afterwards — report it as not reusable.
         loop {
             let n = stream.read(&mut chunk).map_err(|e| format!("read: {e}"))?;
             if n == 0 {
                 break;
             }
             body.extend_from_slice(&chunk[..n]);
+            if body.len() > MAX_BODY {
+                return Err(format!("body too large (> {MAX_BODY} bytes)"));
+            }
         }
-    }
+        (body, false)
+    };
 
-    // No framing: the server closed the connection to end the body, so the
-    // connection is dead afterwards — report it as not reusable.
-    finish(status_ok, &head, body).map(|s| (s, false))
-}
-
-fn finish(ok: bool, head: &str, body: Vec<u8>) -> Result<String, String> {
-    if ok {
-        Ok(String::from_utf8_lossy(&body).to_string())
-    } else {
-        Err(format!("http error: {}", head.lines().next().unwrap_or("")))
-    }
+    Ok(Response {
+        status,
+        location,
+        body: String::from_utf8_lossy(&body).to_string(),
+        reusable,
+    })
 }
 
 fn content_length(headers: &str) -> Option<usize> {
@@ -642,9 +742,10 @@ mod tests {
     #[test]
     fn read_response_content_length_is_reusable() {
         let mut r = Cursor::new(b"HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello".to_vec());
-        let (body, reusable) = read_response(&mut r).unwrap();
-        assert_eq!(body, "hello");
-        assert!(reusable);
+        let resp = read_response(&mut r).unwrap();
+        assert_eq!(resp.status, 200);
+        assert_eq!(resp.body, "hello");
+        assert!(resp.reusable);
     }
 
     #[test]
@@ -653,23 +754,65 @@ mod tests {
             b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
                 .to_vec(),
         );
-        let (body, reusable) = read_response(&mut r).unwrap();
-        assert_eq!(body, "Wikipedia");
-        assert!(reusable);
+        let resp = read_response(&mut r).unwrap();
+        assert_eq!(resp.body, "Wikipedia");
+        assert!(resp.reusable);
     }
 
     #[test]
     fn read_response_unframed_is_not_reusable() {
         let mut r = Cursor::new(b"HTTP/1.1 200 OK\r\n\r\nraw-body".to_vec());
-        let (body, reusable) = read_response(&mut r).unwrap();
-        assert_eq!(body, "raw-body");
-        assert!(!reusable);
+        let resp = read_response(&mut r).unwrap();
+        assert_eq!(resp.body, "raw-body");
+        assert!(!resp.reusable);
     }
 
     #[test]
-    fn read_response_http_error() {
+    fn read_response_error_status_is_reported_not_failed() {
         let mut r = Cursor::new(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n".to_vec());
+        let resp = read_response(&mut r).unwrap();
+        assert_eq!(resp.status, 404);
+    }
+
+    #[test]
+    fn read_response_captures_location() {
+        let mut r = Cursor::new(
+            b"HTTP/1.1 301 Moved Permanently\r\nLocation: /next\r\nContent-Length: 0\r\n\r\n".to_vec(),
+        );
+        let resp = read_response(&mut r).unwrap();
+        assert_eq!(resp.status, 301);
+        assert_eq!(resp.location.as_deref(), Some("/next"));
+    }
+
+    #[test]
+    fn body_over_limit_is_rejected() {
+        let mut r = Cursor::new(b"HTTP/1.1 200 OK\r\nContent-Length: 999999999\r\n\r\n".to_vec());
         assert!(read_response(&mut r).is_err());
+    }
+
+    #[test]
+    fn redirect_target_resolution() {
+        assert_eq!(
+            redirect_target("a.example", "/next", "https").unwrap(),
+            ("a.example".to_string(), "/next".to_string())
+        );
+        assert_eq!(
+            redirect_target("a.example", "https://b.example/x?y=1", "https").unwrap(),
+            ("b.example".to_string(), "/x?y=1".to_string())
+        );
+        assert!(redirect_target("a.example", "http://b.example/x", "https").is_err());
+        assert!(redirect_target("a.example", "next", "https").is_err());
+        assert!(redirect_target("a.example", "https://b.example:8443/x", "https").is_err());
+    }
+
+    #[test]
+    fn status_and_headers_parsed() {
+        assert_eq!(status_code("HTTP/1.1 200 OK"), Some(200));
+        assert_eq!(status_code("HTTP/1.0 404 Not Found"), Some(404));
+        assert_eq!(status_code("garbage"), None);
+        let head = "HTTP/1.1 301 Moved\r\nLocation: https://x/y\r\nContent-Length: 0";
+        assert_eq!(header_value(head, "location").as_deref(), Some("https://x/y"));
+        assert_eq!(header_value(head, "missing"), None);
     }
 
     #[test]

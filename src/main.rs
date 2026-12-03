@@ -78,12 +78,19 @@ fn docs_url(target: &str) -> Option<&'static str> {
 fn print_mcp_config(args: &[String]) {
     let known = ["zed", "claude", "opencode", "vscode", "dsh"];
     let mut target = "zed";
-    if let Some(i) = args.iter().position(|a| a == "--target") {
-        match args.get(i + 1) {
-            Some(v) => target = v.as_str(),
-            None => {
-                eprintln!("hint: --target expects one of {known:?}; using zed");
+    for (i, a) in args.iter().enumerate() {
+        if let Some(v) = a.strip_prefix("--target=") {
+            target = v;
+            break;
+        }
+        if a == "--target" {
+            match args.get(i + 1) {
+                Some(v) => target = v.as_str(),
+                None => {
+                    eprintln!("hint: --target expects one of {known:?}; using zed");
+                }
             }
+            break;
         }
     }
     if !known.contains(&target) {
@@ -206,6 +213,30 @@ fn main() {
     if args[0] == "scan" {
         args.remove(0);
     }
+
+    // Expand `--flag=value` for value-taking flags into `--flag value`.
+    const VALUE_FLAGS: &[&str] = &[
+        "--timeout",
+        "--max-time",
+        "--cache-ttl",
+        "--cache-dir",
+        "--proxy",
+        "--cargo-registry",
+        "--nexus",
+        "--ca-cert",
+    ];
+    let mut expanded: Vec<String> = Vec::with_capacity(args.len());
+    for a in &args {
+        if let Some((k, v)) = a.split_once('=') {
+            if VALUE_FLAGS.contains(&k) && !v.is_empty() {
+                expanded.push(k.to_string());
+                expanded.push(v.to_string());
+                continue;
+            }
+        }
+        expanded.push(a.clone());
+    }
+    let args = expanded;
 
     let mut json_mode = false;
     let mut changelogs = false;

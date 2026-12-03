@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.0 - 2026-12-04
+Remaining audit #2 items.
+
+- http: response bodies are capped at 8 MiB; 3xx redirects are followed (up to 5
+  hops, relative or same-scheme absolute `Location`).
+- cache: `save()` renames over the existing file atomically and uses a
+  per-process temp name.
+- registry: `-ea` prerelease detection no longer misclassifies `1.0-earth`.
+- CLI: `--flag=value` is accepted for value-taking flags.
+- tests: 58 unit + 7 CLI integration (was 54 + 6).
+
 ## 0.13.0 - 2026-12-04
 Audit #2 fixes (journal: `docs/AUDIT-2026-12-04-2.md`).
 

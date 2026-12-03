@@ -360,11 +360,19 @@ fn xml_tag(block: &str, tag: &str) -> Option<String> {
 
 fn is_prerelease(v: &str) -> bool {
     let l = v.to_lowercase();
-    [
-        "-alpha", "-beta", "-rc", "-snapshot", "-preview", "-ea", "-dev",
-    ]
-    .iter()
-    .any(|m| l.contains(m))
+    const MARKERS: &[&str] = &["-alpha", "-beta", "-rc", "-snapshot", "-preview", "-dev"];
+    if MARKERS.iter().any(|m| l.contains(m)) {
+        return true;
+    }
+    // `-ea` must end the version or be followed by a digit/dot/dash, so
+    // "1.0-ea" / "1.0-ea2" count but "1.0-earth" does not.
+    if let Some(idx) = l.find("-ea") {
+        return l[idx + 3..]
+            .chars()
+            .next()
+            .is_none_or(|c| c.is_ascii_digit() || c == '.' || c == '-');
+    }
+    false
 }
 
 fn max_version<'a, I: Iterator<Item = &'a String>>(iter: I) -> Option<String> {
@@ -549,6 +557,9 @@ mod tests {
         assert!(is_prerelease("3.0.0-beta3"));
         assert!(is_prerelease("1.0.0-RC1"));
         assert!(is_prerelease("2.0.0-SNAPSHOT"));
+        assert!(is_prerelease("1.0-ea"));
+        assert!(is_prerelease("1.0-ea2"));
+        assert!(!is_prerelease("1.0-earth"));
         assert!(!is_prerelease("33.8.0-jre"));
         assert!(!is_prerelease("2.26.1"));
     }

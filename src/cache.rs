@@ -103,10 +103,16 @@ pub fn save() {
     if let Some(parent) = state.path.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
-    let tmp = state.path.with_extension("json.tmp");
+    let tmp = state
+        .path
+        .with_extension(format!("{}.tmp", std::process::id()));
     if std::fs::write(&tmp, &text).is_ok() {
-        let _ = std::fs::remove_file(&state.path);
-        let _ = std::fs::rename(&tmp, &state.path);
+        // rename() replaces atomically where the platform allows it; fall back to
+        // remove+rename only when it does not.
+        if std::fs::rename(&tmp, &state.path).is_err() {
+            let _ = std::fs::remove_file(&state.path);
+            let _ = std::fs::rename(&tmp, &state.path);
+        }
     }
 }
 
@@ -167,7 +173,7 @@ mod tests {
     }
 
     #[test]
-    fn roundtrip_and_ttl() {
+    fn roundtrip_ttl_and_atomic_save() {
         let dir = PathBuf::from("target/test-cache");
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("registry-cache.json");
@@ -179,6 +185,13 @@ mod tests {
         assert!(get("other-source", "cargo", "serde").is_none());
         save();
         assert!(path.exists());
+
+        // Saving over an existing file must replace it, not lose either entry.
+        put("crates.io", "cargo", "toml", "0.9.0", None);
+        save();
+        init(Some(dir.clone()), 3600);
+        assert_eq!(get("crates.io", "cargo", "serde").unwrap().0, "1.0.229");
+        assert_eq!(get("crates.io", "cargo", "toml").unwrap().0, "0.9.0");
 
         // An entry from the past must be ignored.
         std::fs::write(
