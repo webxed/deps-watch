@@ -49,6 +49,7 @@ fn format_to_ecosystem(format: &str) -> Option<&'static str> {
         "rubygems" => Some("ruby"),
         "cargo" => Some("cargo"),
         "go" => Some("go"),
+        "maven2" => Some("maven"),
         _ => None,
     }
 }

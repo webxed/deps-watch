@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 - 2026-12-04
+- Java support: parse `pom.xml` and `build.gradle`/`build.gradle.kts`, look up
+  Maven Central (`maven-metadata.xml`, stable versions preferred), and check OSV
+  `Maven` advisories. Nexus `maven2` repositories are adopted as mirrors.
+
 ## 0.6.0 - 2026-12-04
 - `--nexus URL` reads the Sonatype Nexus repositories API
   (`/service/rest/v1/repositories`) and adopts proxy repositories as per-format

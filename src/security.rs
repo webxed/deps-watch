@@ -17,6 +17,7 @@ fn osv_ecosystem(ecosystem: &str) -> Option<&'static str> {
         "composer" => Some("Packagist"),
         "nuget" => Some("NuGet"),
         "ruby" => Some("RubyGems"),
+        "maven" => Some("Maven"),
         "pub" => Some("Pub"),
         _ => None,
     }

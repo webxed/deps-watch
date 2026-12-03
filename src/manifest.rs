@@ -588,6 +588,96 @@ fn gemfile_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
     deps
 }
 
+fn xml_tag<'a>(block: &'a str, tag: &str) -> Option<&'a str> {
+    let open = format!("<{tag}>");
+    let close = format!("</{tag}>");
+    let start = block.find(&open)? + open.len();
+    let end = block[start..].find(&close)? + start;
+    Some(block[start..end].trim())
+}
+
+fn maven_deps(pom: &Path) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(pom) else {
+        return vec![];
+    };
+    let mut deps = Vec::new();
+    let mut rest = text.as_str();
+    while let Some(start) = rest.find("<dependency>") {
+        let after = &rest[start + "<dependency>".len()..];
+        let Some(end) = after.find("</dependency>") else {
+            break;
+        };
+        let block = &after[..end];
+        if let (Some(g), Some(a), Some(v)) = (
+            xml_tag(block, "groupId"),
+            xml_tag(block, "artifactId"),
+            xml_tag(block, "version"),
+        ) {
+            if !g.contains("${") && !a.contains("${") && !v.contains("${") {
+                deps.push(Dep {
+                    ecosystem: "maven",
+                    name: format!("{g}:{a}"),
+                    current: v.to_string(),
+                    file: pom.display().to_string(),
+                    indirect: false,
+                });
+            }
+        }
+        rest = &rest[start + "<dependency>".len()..];
+    }
+    deps
+}
+
+fn parse_ga_v(s: &str) -> Option<(String, String, String)> {
+    if s.contains("${") || s.contains('+') {
+        return None;
+    }
+    let parts: Vec<&str> = s.split(':').collect();
+    if parts.len() != 3 {
+        return None;
+    }
+    let (g, a, v) = (parts[0].trim(), parts[1].trim(), parts[2].trim());
+    if g.is_empty() || a.is_empty() || v.is_empty() {
+        return None;
+    }
+    if !v.chars().next().is_some_and(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    Some((g.to_string(), a.to_string(), v.to_string()))
+}
+
+fn gradle_deps(build: &Path) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(build) else {
+        return vec![];
+    };
+    let mut deps = Vec::new();
+    for line in text.lines() {
+        let s = line.trim();
+        if s.starts_with("//") {
+            continue;
+        }
+        let mut rest = s;
+        while let Some(qi) = rest.find(['"', '\'']) {
+            let qc = rest[qi..].chars().next().unwrap();
+            let after = &rest[qi + 1..];
+            let Some(end) = after.find(qc) else {
+                break;
+            };
+            if let Some((g, a, v)) = parse_ga_v(&after[..end]) {
+                deps.push(Dep {
+                    ecosystem: "maven",
+                    name: format!("{g}:{a}"),
+                    current: v,
+                    file: build.display().to_string(),
+                    indirect: false,
+                });
+            }
+            rest = &after[end + 1..];
+        }
+    }
+    deps
+}
+
 // ---- entry point ----------------------------------------------------------
 
 /// Scan `root` recursively and return every direct dependency found.
@@ -621,6 +711,10 @@ pub fn scan(root: &Path) -> Vec<Dep> {
             deps.extend(csproj_deps(f, &nuget_locks, &props));
         } else if name == "Gemfile" {
             deps.extend(gemfile_deps(f, &gem_locks));
+        } else if name == "pom.xml" {
+            deps.extend(maven_deps(f));
+        } else if name == "build.gradle" || name == "build.gradle.kts" {
+            deps.extend(gradle_deps(f));
         }
     }
 

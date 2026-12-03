@@ -64,6 +64,7 @@ MCP client (DSH, Zed, Claude, …).
 | PHP | `composer.json` (+ `composer.lock`) | Packagist |
 | C# / .NET | `*.csproj` (+ `Directory.Packages.props`, `packages.lock.json`) | NuGet |
 | Ruby | `Gemfile` (+ `Gemfile.lock`) | RubyGems |
+| Java | `pom.xml`, `build.gradle` / `build.gradle.kts` | Maven Central |
 
 ## Security
 

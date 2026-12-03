@@ -128,6 +128,7 @@ pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>), St
         "composer" => composer(name),
         "nuget" => nuget(name),
         "ruby" => rubygems(name),
+        "maven" => maven(name),
         _ => Err(format!("unknown ecosystem: {ecosystem}")),
     }
 }
@@ -276,6 +277,72 @@ fn goproxy(module: &str) -> Result<(String, Option<String>), String> {
         .ok_or("go: no Version")?
         .to_string();
     Ok((ver, go_repo(module)))
+}
+
+fn xml_tag(block: &str, tag: &str) -> Option<String> {
+    let open = format!("<{tag}>");
+    let close = format!("</{tag}>");
+    let start = block.find(&open)? + open.len();
+    let end = block[start..].find(&close)? + start;
+    Some(block[start..end].trim().to_string())
+}
+
+fn is_prerelease(v: &str) -> bool {
+    let l = v.to_lowercase();
+    [
+        "-alpha", "-beta", "-rc", "-snapshot", "-preview", "-ea", "-dev",
+    ]
+    .iter()
+    .any(|m| l.contains(m))
+}
+
+fn max_version<'a, I: Iterator<Item = &'a String>>(iter: I) -> Option<String> {
+    let mut best: Option<&String> = None;
+    for v in iter {
+        match best {
+            None => best = Some(v),
+            Some(b) if version_gt(v, b) => best = Some(v),
+            _ => {}
+        }
+    }
+    best.cloned()
+}
+
+fn maven(name: &str) -> Result<(String, Option<String>), String> {
+    let Some((group, artifact)) = name.split_once(':') else {
+        return Err(format!("maven: bad coordinate {name}"));
+    };
+    let base = mirror("maven").unwrap_or_else(|| "https://repo1.maven.org/maven2".to_string());
+    let url = format!(
+        "{}/{}/{}/maven-metadata.xml",
+        base.trim_end_matches('/'),
+        group.replace('.', "/"),
+        artifact
+    );
+    let body = get_url(&url)?;
+    let mut all: Vec<String> = Vec::new();
+    let mut rest = body.as_str();
+    while let Some(s) = rest.find("<version>") {
+        let a = &rest[s + 9..];
+        let Some(e) = a.find("</version>") else {
+            break;
+        };
+        all.push(a[..e].trim().to_string());
+        rest = &a[e + 10..];
+    }
+    let stable: Vec<String> = all
+        .iter()
+        .filter(|v| {
+            !is_prerelease(v) && v.chars().next().is_some_and(|c| c.is_ascii_digit())
+        })
+        .cloned()
+        .collect();
+    let latest = max_version(stable.iter())
+        .or_else(|| xml_tag(&body, "release"))
+        .or_else(|| xml_tag(&body, "latest"))
+        .or_else(|| max_version(all.iter()))
+        .ok_or_else(|| format!("maven: no version for {name}"))?;
+    Ok((latest, None))
 }
 
 fn composer(name: &str) -> Result<(String, Option<String>), String> {
