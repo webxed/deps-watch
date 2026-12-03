@@ -302,6 +302,22 @@ lookups are counted in `security_errors` — an OSV outage never looks like
   a 1-hour TTL (`--cache-ttl SECS`); `--no-cache` disables it. Cache hits show
   `[cached]` in the progress.
 
+What is cached and what is not:
+
+| Data | Cached | Freshness |
+|---|---|---|
+| Project manifests and lockfiles | no | re-read from disk on **every** run |
+| Registry "latest version" responses | yes — key `eco:source:name`, TTL 1 h by default | can lag up to the TTL; use `--no-cache` / `--cache-ttl 0` for absolute freshness |
+| OSV advisories (`--security`) | no | always live |
+| Changelogs (`--changelogs`) | no | always live |
+| The report itself | no | rebuilt every run |
+
+Local files are never cached, so editing a dependency in the project is picked up
+immediately even with a warm cache — the cache only affects the freshness of the
+`latest` side of the comparison. The cache key includes the data source
+(`public` / `mirror:<url>` / `cargo-registry:<url>`), so switching registries
+never serves stale versions.
+
 ## Design
 
 - **No git.** Never runs git; reads local files and public APIs.

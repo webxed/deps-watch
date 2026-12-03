@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0 - 2026-12-04
+- README (en/ru): cache scope table — what is cached (registry responses only)
+  versus what is always fresh (manifests, lockfiles, OSV, changelogs, report).
+
 ## 0.16.0 - 2026-12-04
 - MCP server now uses the on-disk registry cache (previously CLI-only): on by
   default with a 1-hour TTL, saved after every `tools/call`.
