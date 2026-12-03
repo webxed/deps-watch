@@ -117,9 +117,29 @@ fn cargo_sparse(base: &str, name: &str) -> Result<(String, Option<String>), Stri
     Ok((latest, None))
 }
 
+/// Cache namespace for `ecosystem`: which source the answer comes from.
+fn source_key(ecosystem: &str) -> String {
+    match ecosystem {
+        "cargo" => {
+            if let Some(r) = CARGO_REGISTRY.lock().unwrap().clone() {
+                return format!("cargo-registry:{r}");
+            }
+            match mirror("cargo") {
+                Some(m) => format!("mirror:{m}"),
+                None => "crates.io".to_string(),
+            }
+        }
+        _ => match mirror(ecosystem) {
+            Some(m) => format!("mirror:{m}"),
+            None => "public".to_string(),
+        },
+    }
+}
+
 /// `(latest version, repository URL, from_cache)` for `name` in `ecosystem`.
 pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>, bool), String> {
-    if let Some((ver, repo)) = crate::cache::get(ecosystem, name) {
+    let source = source_key(ecosystem);
+    if let Some((ver, repo)) = crate::cache::get(&source, ecosystem, name) {
         return Ok((ver, repo, true));
     }
     let result = match ecosystem {
@@ -136,7 +156,7 @@ pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>, boo
     };
     match result {
         Ok((ver, repo)) => {
-            crate::cache::put(ecosystem, name, &ver, repo.as_deref());
+            crate::cache::put(&source, ecosystem, name, &ver, repo.as_deref());
             Ok((ver, repo, false))
         }
         Err(e) => Err(e),
@@ -164,11 +184,37 @@ fn cargo(name: &str) -> Result<(String, Option<String>), String> {
     Ok((ver, repo))
 }
 
+/// PEP 503 normalized project name (lowercase, runs of `-_.` collapse to `-`).
+fn pep503(name: &str) -> String {
+    let mut out = String::new();
+    let mut sep = false;
+    for c in name.to_lowercase().chars() {
+        if c == '-' || c == '_' || c == '.' {
+            if !sep {
+                out.push('-');
+                sep = true;
+            }
+        } else {
+            out.push(c);
+            sep = false;
+        }
+    }
+    out
+}
+
+/// Separator-normalized form used by wheel/sdist file names (`-_.` → `_`).
+fn norm_sep(s: &str) -> String {
+    s.to_lowercase()
+        .chars()
+        .map(|c| if c == '-' || c == '.' { '_' } else { c })
+        .collect()
+}
+
 /// Parse the HTML simple index and extract versions of `name`.
 fn parse_simple_versions(html: &str, name: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut rest = html;
-    let marker = format!("{name}-");
+    let name_n = norm_sep(name);
     while let Some(idx) = rest.find("href=\"") {
         let after = &rest[idx + 6..];
         let Some(end) = after.find('"') else { break };
@@ -182,8 +228,10 @@ fn parse_simple_versions(html: &str, name: &str) -> Vec<String> {
             .or_else(|| fname.strip_suffix(".zip"))
             .or_else(|| fname.strip_suffix(".egg"))
             .unwrap_or(fname);
-        if let Some(pos) = stem.find(&marker) {
-            let ver = &stem[pos + marker.len()..];
+        let stem_n = norm_sep(stem);
+        // `name_n.len()` bytes match the original prefix one-to-one (ASCII).
+        if stem_n.starts_with(&name_n) && stem_n.as_bytes().get(name_n.len()) == Some(&b'_') {
+            let ver = &stem[name_n.len() + 1..];
             let ver = ver.split('-').next().unwrap_or(ver);
             if !ver.is_empty() && ver.chars().next().is_some_and(|c| c.is_ascii_digit()) {
                 out.push(ver.to_string());
@@ -196,7 +244,7 @@ fn parse_simple_versions(html: &str, name: &str) -> Vec<String> {
 
 fn pypi(name: &str) -> Result<(String, Option<String>), String> {
     if let Some(base) = mirror("pypi") {
-        let url = format!("{}/simple/{name}/", base.trim_end_matches('/'));
+        let url = format!("{}/simple/{}/", base.trim_end_matches('/'), pep503(name));
         if let Ok(html) = get_url(&url) {
             let versions = parse_simple_versions(&html, name);
             if let Some(latest) = latest_of(&versions) {
@@ -437,4 +485,48 @@ fn rubygems(name: &str) -> Result<(String, Option<String>), String> {
         }
     }
     Err("rubygems: no stable version".into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pep503_normalizes_separators() {
+        assert_eq!(pep503("typing_extensions"), "typing-extensions");
+        assert_eq!(pep503("Zope.Interface"), "zope-interface");
+        assert_eq!(pep503("a--b__c..d"), "a-b-c-d");
+        assert_eq!(pep503("rich"), "rich");
+    }
+
+    #[test]
+    fn simple_index_matches_underscore_filenames() {
+        let html = r#"<a href="../../packages/x/typing_extensions-4.12.2-py3-none-any.whl#sha256=ab">typing_extensions-4.12.2-py3-none-any.whl</a>"#;
+        assert_eq!(
+            parse_simple_versions(html, "typing-extensions"),
+            vec!["4.12.2".to_string()]
+        );
+        let html2 = r#"<a href="../../packages/r/rich-14.3.0.tar.gz">rich-14.3.0.tar.gz</a>"#;
+        assert_eq!(
+            parse_simple_versions(html2, "rich"),
+            vec!["14.3.0".to_string()]
+        );
+    }
+
+    #[test]
+    fn sparse_path_shapes() {
+        assert_eq!(sparse_path("a"), "a");
+        assert_eq!(sparse_path("ab"), "2/ab");
+        assert_eq!(sparse_path("abc"), "3/a/abc");
+        assert_eq!(sparse_path("serde"), "se/rd/serde");
+    }
+
+    #[test]
+    fn prerelease_detection() {
+        assert!(is_prerelease("3.0.0-beta3"));
+        assert!(is_prerelease("1.0.0-RC1"));
+        assert!(is_prerelease("2.0.0-SNAPSHOT"));
+        assert!(!is_prerelease("33.8.0-jre"));
+        assert!(!is_prerelease("2.26.1"));
+    }
 }

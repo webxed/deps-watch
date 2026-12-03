@@ -2,7 +2,7 @@
 //!
 //! OSV aggregates RustSec (RUSTSEC-*), GitHub Security Advisories (GHSA-*),
 //! CVEs and the native advisory feeds of the other ecosystems, so a single REST
-//! endpoint covers all eight registries this tool knows about.
+//! endpoint covers all nine registries this tool knows about.
 
 use crate::http::https_post;
 use crate::model::Vuln;
@@ -23,24 +23,23 @@ fn osv_ecosystem(ecosystem: &str) -> Option<&'static str> {
     }
 }
 
-/// Advisories affecting `name` at `version` in `ecosystem` (empty if none or on error).
-pub fn query(ecosystem: &str, name: &str, version: &str) -> Vec<Vuln> {
+/// Advisories affecting `name` at `version` in `ecosystem`.
+///
+/// Unlike earlier versions, transport/parse failures are returned as `Err` so
+/// the caller can surface them: an OSV outage must never look like "no vulns".
+pub fn query(ecosystem: &str, name: &str, version: &str) -> Result<Vec<Vuln>, String> {
     let Some(eco) = osv_ecosystem(ecosystem) else {
-        return vec![];
+        return Ok(vec![]);
     };
     let body = serde_json::json!({
         "package": { "name": name, "ecosystem": eco },
         "version": norm_version(version),
     })
     .to_string();
-    let Ok(resp) = https_post("api.osv.dev", "/v1/query", "application/json", &body) else {
-        return vec![];
-    };
-    let Ok(v) = serde_json::from_str::<Value>(&resp) else {
-        return vec![];
-    };
+    let resp = https_post("api.osv.dev", "/v1/query", "application/json", &body)?;
+    let v = serde_json::from_str::<Value>(&resp).map_err(|e| format!("osv json: {e}"))?;
     let Some(vulns) = v.get("vulns").and_then(|x| x.as_array()) else {
-        return vec![];
+        return Ok(vec![]);
     };
 
     // OSV may return the same advisory from several sources (RUSTSEC + GHSA +
@@ -56,10 +55,11 @@ pub fn query(ecosystem: &str, name: &str, version: &str) -> Vec<Vuln> {
             out.push(parsed);
         }
     }
-    out
+    Ok(out)
 }
 
-fn canonical_key(v: &Value) -> Option<String> {    let id = v.get("id")?.as_str()?.to_string();
+fn canonical_key(v: &Value) -> Option<String> {
+    let id = v.get("id")?.as_str()?.to_string();
     if let Some(aliases) = v.get("aliases").and_then(|x| x.as_array()) {
         for a in aliases.iter().filter_map(|x| x.as_str()) {
             if a.starts_with("RUSTSEC-") || a.starts_with("CVE-") {

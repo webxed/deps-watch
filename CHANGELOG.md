@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.10.0 - 2026-12-04
+Audit fixes (journal: `docs/AUDIT-2026-12-04.md`).
+
+- security: OSV failures are now surfaced as errors (`security_errors` in JSON and
+  text, non-zero exit) instead of silently meaning "no vulnerabilities".
+- cache: keys include the data source (`public` / `mirror:<url>` /
+  `cargo-registry:<url>`), so switching registries never serves stale versions.
+- cache: atomic save (temp file + rename) and a 10k-entry cap.
+- mcp: `include_transitive` is declared in the tool schema; Java added to the
+  description.
+- pypi: PEP 503 name normalization for simple-index mirrors (`typing-extensions`
+  matches `typing_extensions-*.whl`).
+- tls: `--ca-cert PEM` adds a corporate CA to the trust roots.
+- pom: `${property}` versions are resolved, `<dependencyManagement>` versions are
+  used as a fallback and no longer reported as direct dependencies.
+- text: transitive findings are marked `(transitive)`.
+- http: unframed responses no longer return dead connections to the keep-alive pool.
+- socks5: credential/host length checks and greeting-version validation.
+- gradle: block comments are stripped before parsing.
+- tests: 12 unit tests (was 3).
+
 ## 0.9.0 - 2026-12-04
 - `--transitive`: check security advisories for the whole lockfile dependency
   graph (`Cargo.lock`, `package-lock.json`, `composer.lock`, `Gemfile.lock`,

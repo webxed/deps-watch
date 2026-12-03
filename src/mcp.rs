@@ -34,13 +34,14 @@ pub fn serve() {
             "tools/list" => Some(json!({
                 "tools": [{
                     "name": "scan_dependencies",
-                    "description": "Find available dependency updates for a project (Rust/Python/Dart/Node/Go/PHP/C#/Ruby) without git operations. Returns JSON.",
+                    "description": "Find available dependency updates for a project (Rust/Python/Dart/Node/Go/PHP/C#/Ruby/Java) without git operations. Returns JSON.",
                     "inputSchema": {
                         "type": "object",
                         "properties": {
                             "project": { "type": "string", "description": "Path to the project root" },
                             "include_changelogs": { "type": "boolean", "description": "Fetch changelogs for outdated deps" },
-                            "include_security": { "type": "boolean", "description": "Check security advisories (OSV.dev / RustSec) for current versions" }
+                            "include_security": { "type": "boolean", "description": "Check security advisories (OSV.dev / RustSec) for current versions" },
+                            "include_transitive": { "type": "boolean", "description": "Also check the whole lockfile dependency graph for advisories" }
                         },
                         "required": ["project"]
                     }

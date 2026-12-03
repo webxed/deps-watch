@@ -39,6 +39,9 @@ deps-watch /path/to/project --security --transitive
 # egress proxy (SOCKS5/SOCKS4a/HTTP/HTTPS) — or set HTTPS_PROXY / ALL_PROXY
 deps-watch /path/to/project --proxy socks5://user:pass@host:1080
 
+# corporate CA for TLS (e.g. a Nexus mirror behind an internal CA)
+deps-watch /path/to/project --ca-cert /etc/ssl/corp-ca.pem
+
 # cargo sparse mirror (e.g. a Nexus Cargo proxy)
 deps-watch /path/to/project --cargo-registry https://nexus.example.com/repository/cargo-proxy/
 

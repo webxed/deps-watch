@@ -622,31 +622,120 @@ fn xml_tag<'a>(block: &'a str, tag: &str) -> Option<&'a str> {
     Some(block[start..end].trim())
 }
 
+/// Expand `${prop}` placeholders; `None` if a property is unknown.
+fn resolve(props: &HashMap<String, String>, s: &str) -> Option<String> {
+    let mut out = s.to_string();
+    while let Some(start) = out.find("${") {
+        let end = out[start..].find('}')? + start;
+        let key = &out[start + 2..end];
+        let val = props.get(key)?;
+        out = format!("{}{}{}", &out[..start], val, &out[end + 1..]);
+    }
+    Some(out)
+}
+
+fn strip_block_comments(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(start) = rest.find("/*") {
+        out.push_str(&rest[..start]);
+        let after = &rest[start + 2..];
+        let Some(end) = after.find("*/") else { break };
+        rest = &after[end + 2..];
+    }
+    out.push_str(rest);
+    out
+}
+
 fn maven_deps(pom: &Path) -> Vec<Dep> {
     let Ok(text) = std::fs::read_to_string(pom) else {
         return vec![];
     };
-    let mut deps = Vec::new();
+
+    // <properties> -> ${name} expansion table.
+    let mut props: HashMap<String, String> = HashMap::new();
     let mut rest = text.as_str();
+    while let Some(start) = rest.find("<properties>") {
+        let after = &rest[start + "<properties>".len()..];
+        let Some(end) = after.find("</properties>") else {
+            break;
+        };
+        let mut b = &after[..end];
+        while let Some(lt) = b.find('<') {
+            let Some(gt) = b[lt..].find('>') else { break };
+            let tag = &b[lt + 1..lt + gt];
+            if tag.starts_with('/') {
+                b = &b[lt + gt + 1..];
+                continue;
+            }
+            let after_open = &b[lt + gt + 1..];
+            let close = format!("</{tag}>");
+            let Some(ce) = after_open.find(&close) else { break };
+            props.insert(tag.to_string(), after_open[..ce].trim().to_string());
+            b = &after_open[ce + close.len()..];
+        }
+        rest = &after[end + "</properties>".len()..];
+    }
+
+    // <dependencyManagement>: g:a -> version, stripped from the body so managed
+    // entries are not reported as direct dependencies.
+    let mut managed: HashMap<String, String> = HashMap::new();
+    let mut body = String::new();
+    let mut rest = text.as_str();
+    while let Some(start) = rest.find("<dependencyManagement>") {
+        body.push_str(&rest[..start]);
+        let after = &rest[start + "<dependencyManagement>".len()..];
+        let Some(end) = after.find("</dependencyManagement>") else {
+            break;
+        };
+        let mut r = &after[..end];
+        while let Some(ds) = r.find("<dependency>") {
+            let a2 = &r[ds + "<dependency>".len()..];
+            let Some(de) = a2.find("</dependency>") else {
+                break;
+            };
+            let db = &a2[..de];
+            if let (Some(g), Some(a), Some(v)) = (
+                xml_tag(db, "groupId"),
+                xml_tag(db, "artifactId"),
+                xml_tag(db, "version"),
+            ) {
+                if let (Some(g), Some(a), Some(v)) = (
+                    resolve(&props, g),
+                    resolve(&props, a),
+                    resolve(&props, v),
+                ) {
+                    managed.insert(format!("{g}:{a}"), v);
+                }
+            }
+            r = &r[ds + "<dependency>".len()..];
+        }
+        rest = &after[end + "</dependencyManagement>".len()..];
+    }
+    body.push_str(rest);
+
+    let mut deps = Vec::new();
+    let mut rest = body.as_str();
     while let Some(start) = rest.find("<dependency>") {
         let after = &rest[start + "<dependency>".len()..];
         let Some(end) = after.find("</dependency>") else {
             break;
         };
         let block = &after[..end];
-        if let (Some(g), Some(a), Some(v)) = (
-            xml_tag(block, "groupId"),
-            xml_tag(block, "artifactId"),
-            xml_tag(block, "version"),
-        ) {
-            if !g.contains("${") && !a.contains("${") && !v.contains("${") {
-                deps.push(Dep {
-                    ecosystem: "maven",
-                    name: format!("{g}:{a}"),
-                    current: v.to_string(),
-                    file: pom.display().to_string(),
-                    indirect: false,
-                });
+        if let (Some(g), Some(a)) = (xml_tag(block, "groupId"), xml_tag(block, "artifactId")) {
+            if let (Some(g), Some(a)) = (resolve(&props, g), resolve(&props, a)) {
+                let v = xml_tag(block, "version")
+                    .and_then(|v| resolve(&props, v))
+                    .or_else(|| managed.get(&format!("{g}:{a}")).cloned());
+                if let Some(v) = v {
+                    deps.push(Dep {
+                        ecosystem: "maven",
+                        name: format!("{g}:{a}"),
+                        current: v,
+                        file: pom.display().to_string(),
+                        indirect: false,
+                    });
+                }
             }
         }
         rest = &rest[start + "<dependency>".len()..];
@@ -677,7 +766,7 @@ fn gradle_deps(build: &Path) -> Vec<Dep> {
         return vec![];
     };
     let mut deps = Vec::new();
-    for line in text.lines() {
+    for line in strip_block_comments(&text).lines() {
         let s = line.trim();
         if s.starts_with("//") {
             continue;
@@ -813,5 +902,39 @@ mod tests {
             Some(("rails", r#", "~> 7.1""#))
         );
         assert_eq!(take_quoted("'puma'"), Some(("puma", "")));
+    }
+
+    #[test]
+    fn maven_parses_simple_pom() {
+        std::fs::create_dir_all("target").unwrap();
+        let p = std::path::PathBuf::from("target/test-pom-simple.xml");
+        std::fs::write(
+            &p,
+            "<project><dependencies><dependency><groupId>org.springframework</groupId><artifactId>spring-core</artifactId><version>6.0.0</version></dependency></dependencies></project>",
+        )
+        .unwrap();
+        let deps = maven_deps(&p);
+        assert_eq!(deps.len(), 1, "deps: {deps:?}");
+        assert_eq!(deps[0].name, "org.springframework:spring-core");
+    }
+
+    #[test]
+    fn maven_parses_properties_and_management() {
+        std::fs::create_dir_all("target").unwrap();
+        let p = std::path::PathBuf::from("target/test-pom-mgmt.xml");
+        std::fs::write(
+            &p,
+            r#"<project>
+  <properties><spring.version>6.0.0</spring.version></properties>
+  <dependencyManagement><dependencies><dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>33.0.0-jre</version></dependency></dependencies></dependencyManagement>
+  <dependencies>
+    <dependency><groupId>org.springframework</groupId><artifactId>spring-core</artifactId><version>${spring.version}</version></dependency>
+    <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId></dependency>
+  </dependencies>
+</project>"#,
+        )
+        .unwrap();
+        let deps = maven_deps(&p);
+        assert_eq!(deps.len(), 2, "deps: {deps:?}");
     }
 }

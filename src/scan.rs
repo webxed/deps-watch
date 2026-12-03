@@ -31,6 +31,7 @@ pub struct Report {
     pub outdated: Vec<Outdated>,
     pub security: Vec<SecurityFinding>,
     pub errors: usize,
+    pub security_errors: usize,
     pub timed_out: bool,
 }
 
@@ -181,6 +182,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
 
     // Stage 3: security advisories.
     let t = Instant::now();
+    let sec_errors = AtomicUsize::new(0);
     let security_findings = if opts.security {
         log("[3/4] checking security advisories (OSV.dev)...".into());
         let targets = security_targets(&deps, project, opts.transitive);
@@ -188,6 +190,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         let targets_ref = &targets;
         let done = AtomicUsize::new(0);
         let done_ref = &done;
+        let sec_errors_ref = &sec_errors;
         let slots: Vec<Mutex<Vec<SecurityFinding>>> =
             (0..n).map(|_| Mutex::new(Vec::new())).collect();
         std::thread::scope(|s| {
@@ -203,7 +206,18 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         }
                         let (eco, name, ver, indirect) = t;
                         let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
-                        let vulns = security::query(eco, name, ver);
+                        let vulns = match security::query(eco, name, ver) {
+                            Ok(v) => v,
+                            Err(e) => {
+                                sec_errors_ref.fetch_add(1, Ordering::Relaxed);
+                                if !quiet {
+                                    eprintln!(
+                                        "  [{k}/{total_sec}] [{eco}] {name} {ver}: ERROR {e}"
+                                    );
+                                }
+                                continue;
+                            }
+                        };
                         if !vulns.is_empty() {
                             if !quiet {
                                 let tag = if *indirect { " (transitive)" } else { "" };
@@ -230,8 +244,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             .collect();
         v.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
         log(format!(
-            "      done: {} findings in {:.2}s",
+            "      done: {} findings, {} errors in {:.2}s",
             v.len(),
+            sec_errors.load(Ordering::Relaxed),
             t.elapsed().as_secs_f64()
         ));
         v
@@ -295,6 +310,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         outdated,
         security: security_findings,
         errors: errors.load(Ordering::Relaxed),
+        security_errors: sec_errors.load(Ordering::Relaxed),
         timed_out,
     }
 }
@@ -342,6 +358,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
         "project": report.project,
         "total": report.total,
         "errors": report.errors,
+        "security_errors": report.security_errors,
         "timed_out": report.timed_out,
         "outdated": report.outdated.iter().map(|o| serde_json::json!({
             "ecosystem": o.ecosystem,
@@ -370,12 +387,13 @@ pub fn to_json(report: &Report) -> serde_json::Value {
 /// Human-readable summary.
 pub fn to_text(report: &Report) -> String {
     let mut out = format!(
-        "project: {}\nscanned: {} | outdated: {} | security findings: {} | errors: {}{}\n",
+        "project: {}\nscanned: {} | outdated: {} | security findings: {} | errors: {} | security errors: {}{}\n",
         report.project,
         report.total,
         report.outdated.len(),
         report.security.len(),
         report.errors,
+        report.security_errors,
         if report.timed_out { " | TIMED OUT" } else { "" }
     );
     for o in &report.outdated {
@@ -389,9 +407,10 @@ pub fn to_text(report: &Report) -> String {
         ));
     }
     for f in &report.security {
+        let tag = if f.indirect { " (transitive)" } else { "" };
         out.push_str(&format!(
-            "  SECURITY [{}] {} {}\n",
-            f.ecosystem, f.name, f.current
+            "  SECURITY [{}] {} {}{}\n",
+            f.ecosystem, f.name, f.current, tag
         ));
         for v in &f.vulns {
             let sev = v.severity.as_deref().unwrap_or("");
@@ -399,4 +418,31 @@ pub fn to_text(report: &Report) -> String {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn classify_bumps() {
+        assert_eq!(classify("1.0.0", "2.0.0"), Some(Bump::Major));
+        assert_eq!(classify("1.0.0", "1.1.0"), Some(Bump::Minor));
+        assert_eq!(classify("1.0.0", "1.0.1"), Some(Bump::Patch));
+        assert_eq!(classify("1.0.0", "1.0.0"), None);
+        assert_eq!(classify("1.0.0", "0.9.0"), None);
+    }
+
+    #[test]
+    fn classify_pre_1_0_minor_is_major() {
+        assert_eq!(classify("0.1.0", "0.2.0"), Some(Bump::Major));
+        assert_eq!(classify("0.1.0", "0.1.1"), Some(Bump::Patch));
+    }
+
+    #[test]
+    fn norm_pads_short_versions() {
+        assert_eq!(norm("0.1"), "0.1.0");
+        assert_eq!(norm("v2"), "2.0.0");
+        assert_eq!(norm("1.2.3"), "1.2.3");
+    }
 }

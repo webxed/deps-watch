@@ -39,6 +39,9 @@ deps-watch /path/to/project --security --transitive
 # исходящий прокси (SOCKS5/SOCKS4a/HTTP/HTTPS) — или HTTPS_PROXY / ALL_PROXY
 deps-watch /path/to/project --proxy socks5://user:pass@host:1080
 
+# корпоративный CA для TLS (например, Nexus-мирор за внутренним CA)
+deps-watch /path/to/project --ca-cert /etc/ssl/corp-ca.pem
+
 # cargo sparse-мирор (например, Nexus Cargo proxy)
 deps-watch /path/to/project --cargo-registry https://nexus.example.com/repository/cargo-proxy/
 

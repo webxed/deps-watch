@@ -1,9 +1,15 @@
 //! Registry response cache (on-disk JSON, TTL-based).
+//!
+//! Keys include the data source (`public`, `mirror:<url>`, `cargo-registry:<url>`)
+//! so switching registries never serves stale versions from a different source.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{LazyLock, Mutex};
 use std::time::{SystemTime, UNIX_EPOCH};
+
+/// Hard cap on cached entries; older-than-TTL entries are dropped first.
+const MAX_ENTRIES: usize = 10_000;
 
 struct Entry {
     version: String,
@@ -46,13 +52,13 @@ pub fn init(dir: Option<PathBuf>, ttl_secs: u64) {
 }
 
 /// A cached `(version, repository)` entry that is still fresh.
-pub fn get(ecosystem: &str, name: &str) -> Option<(String, Option<String>)> {
+pub fn get(source: &str, ecosystem: &str, name: &str) -> Option<(String, Option<String>)> {
     let mut guard = CACHE.lock().unwrap();
     let state = guard.as_mut()?;
     if state.ttl == 0 {
         return None;
     }
-    let key = format!("{ecosystem}:{}", name.to_lowercase());
+    let key = make_key(source, ecosystem, name);
     let entry = state.map.get(&key)?;
     if now_secs().saturating_sub(entry.ts) > state.ttl {
         return None;
@@ -60,10 +66,18 @@ pub fn get(ecosystem: &str, name: &str) -> Option<(String, Option<String>)> {
     Some((entry.version.clone(), entry.repo.clone()))
 }
 
-pub fn put(ecosystem: &str, name: &str, version: &str, repo: Option<&str>) {
+pub fn put(source: &str, ecosystem: &str, name: &str, version: &str, repo: Option<&str>) {
     let mut guard = CACHE.lock().unwrap();
     let Some(state) = guard.as_mut() else { return };
-    let key = format!("{ecosystem}:{}", name.to_lowercase());
+    if state.map.len() >= MAX_ENTRIES {
+        let now = now_secs();
+        let ttl = state.ttl;
+        state.map.retain(|_, e| now.saturating_sub(e.ts) <= ttl);
+        if state.map.len() >= MAX_ENTRIES {
+            return;
+        }
+    }
+    let key = make_key(source, ecosystem, name);
     state.map.insert(
         key,
         Entry {
@@ -74,7 +88,7 @@ pub fn put(ecosystem: &str, name: &str, version: &str, repo: Option<&str>) {
     );
 }
 
-/// Persist the cache to disk.
+/// Persist the cache to disk (temp file + rename to avoid torn writes).
 pub fn save() {
     let guard = CACHE.lock().unwrap();
     let Some(state) = guard.as_ref() else { return };
@@ -89,7 +103,15 @@ pub fn save() {
     if let Some(parent) = state.path.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
-    let _ = std::fs::write(&state.path, text);
+    let tmp = state.path.with_extension("json.tmp");
+    if std::fs::write(&tmp, &text).is_ok() {
+        let _ = std::fs::remove_file(&state.path);
+        let _ = std::fs::rename(&tmp, &state.path);
+    }
+}
+
+fn make_key(source: &str, ecosystem: &str, name: &str) -> String {
+    format!("{ecosystem}:{source}:{}", name.to_lowercase())
 }
 
 fn load(path: &Path) -> HashMap<String, Entry> {

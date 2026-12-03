@@ -38,6 +38,7 @@ pub enum Proxy {
 
 static PROXY: Mutex<Option<Proxy>> = Mutex::new(None);
 static TIMEOUT_SECS: AtomicU64 = AtomicU64::new(20);
+static CA_CERTS: Mutex<Option<Vec<Vec<u8>>>> = Mutex::new(None);
 
 /// Set (or clear) the egress proxy.
 pub fn set_proxy(proxy: Option<Proxy>) {
@@ -55,6 +56,58 @@ pub fn set_timeout_secs(secs: u64) {
 
 fn timeout() -> Duration {
     Duration::from_secs(TIMEOUT_SECS.load(Ordering::Relaxed))
+}
+
+/// Add a PEM CA bundle (e.g. a corporate CA) to the trust roots.
+pub fn set_ca_cert(path: &std::path::Path) -> Result<(), String> {
+    let pem = std::fs::read_to_string(path).map_err(|e| format!("ca cert: {e}"))?;
+    let der = pem_to_der(&pem)?;
+    *CA_CERTS.lock().unwrap() = Some(der);
+    Ok(())
+}
+
+fn pem_to_der(pem: &str) -> Result<Vec<Vec<u8>>, String> {
+    let mut out = Vec::new();
+    let mut in_cert = false;
+    let mut b64 = String::new();
+    for line in pem.lines() {
+        let l = line.trim();
+        if l.contains("BEGIN CERTIFICATE") {
+            in_cert = true;
+            b64.clear();
+        } else if l.contains("END CERTIFICATE") {
+            if let Some(der) = b64_decode(&b64) {
+                out.push(der);
+            }
+            in_cert = false;
+        } else if in_cert {
+            b64.push_str(l);
+        }
+    }
+    if out.is_empty() {
+        return Err("ca cert: no certificates found in PEM".into());
+    }
+    Ok(out)
+}
+
+fn b64_decode(s: &str) -> Option<Vec<u8>> {
+    const T: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = Vec::new();
+    let mut buf = 0u32;
+    let mut bits = 0u32;
+    for c in s.bytes() {
+        if c == b'=' || c.is_ascii_whitespace() {
+            continue;
+        }
+        let v = T.iter().position(|&x| x == c)? as u32;
+        buf = (buf << 6) | v;
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((buf >> bits) as u8);
+        }
+    }
+    Some(out)
 }
 
 /// Parse a proxy URL such as `socks5://user:pass@host:1080` or `http://host:8080`.
@@ -127,6 +180,11 @@ fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
 fn rustls_conn(host: &str) -> Result<rustls::ClientConnection, String> {
     let mut roots = rustls::RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+    if let Some(ders) = CA_CERTS.lock().unwrap().clone() {
+        for der in ders {
+            let _ = roots.add(rustls::pki_types::CertificateDer::from(der));
+        }
+    }
     let config = rustls::ClientConfig::builder()
         .with_root_certificates(roots)
         .with_no_client_auth();
@@ -163,7 +221,7 @@ impl Connection {
         })
     }
 
-    fn request(&mut self, request: &str) -> Result<String, String> {
+    fn request(&mut self, request: &str) -> Result<(String, bool), String> {
         match &mut self.underlying {
             Underlying::Direct(sock) => {
                 let mut stream = rustls::Stream::new(&mut self.target, sock);
@@ -280,10 +338,16 @@ fn socks5(
     sock.write_all(&greet).map_err(|e| format!("socks5: {e}"))?;
     let mut ver = [0u8; 2];
     sock.read_exact(&mut ver).map_err(|e| format!("socks5: {e}"))?;
+    if ver[0] != 0x05 {
+        return Err("socks5: bad greeting version".into());
+    }
     match ver[1] {
         0x00 => {}
         0x02 => {
             let (user, pass) = auth.ok_or("socks5: proxy requires auth")?;
+            if user.len() > 255 || pass.len() > 255 {
+                return Err("socks5: credentials too long (max 255 bytes)".into());
+            }
             let mut req = vec![0x01, user.len() as u8];
             req.extend_from_slice(user.as_bytes());
             req.push(pass.len() as u8);
@@ -298,6 +362,9 @@ fn socks5(
         other => return Err(format!("socks5: bad method {other}")),
     }
     let host_bytes = host.as_bytes();
+    if host_bytes.len() > 255 {
+        return Err("socks5: hostname too long (max 255 bytes)".into());
+    }
     let mut req = vec![0x05, 0x01, 0x00, 0x03, host_bytes.len() as u8];
     req.extend_from_slice(host_bytes);
     req.extend_from_slice(&port.to_be_bytes());
@@ -373,14 +440,18 @@ impl Pool {
 
     fn request(&self, host: &str, request: &str) -> Result<String, String> {
         if let Some(mut conn) = self.take(host) {
-            if let Ok(body) = conn.request(request) {
-                self.put(host, conn);
+            if let Ok((body, reusable)) = conn.request(request) {
+                if reusable {
+                    self.put(host, conn);
+                }
                 return Ok(body);
             }
         }
         let mut conn = Connection::connect(host)?;
-        let body = conn.request(request)?;
-        self.put(host, conn);
+        let (body, reusable) = conn.request(request)?;
+        if reusable {
+            self.put(host, conn);
+        }
         Ok(body)
     }
 }
@@ -434,13 +505,13 @@ pub fn get_url(url: &str) -> Result<String, String> {
         );
         sock.write_all(req.as_bytes())
             .map_err(|e| format!("write: {e}"))?;
-        read_response(&mut sock)
+        read_response(&mut sock).map(|(body, _)| body)
     } else {
         https_get(&host, &path)
     }
 }
 
-fn read_response(stream: &mut impl Read) -> Result<String, String> {
+fn read_response(stream: &mut impl Read) -> Result<(String, bool), String> {
     let mut buf = Vec::new();
     let mut chunk = [0u8; 8192];
     let header_end = loop {
@@ -465,7 +536,7 @@ fn read_response(stream: &mut impl Read) -> Result<String, String> {
     if headers.contains("transfer-encoding: chunked") {
         loop {
             if let Some(done) = try_dechunk(&body)? {
-                return finish(status_ok, &head, done);
+                return finish(status_ok, &head, done).map(|s| (s, true));
             }
             let n = stream.read(&mut chunk).map_err(|e| format!("read: {e}"))?;
             if n == 0 {
@@ -484,6 +555,7 @@ fn read_response(stream: &mut impl Read) -> Result<String, String> {
             body.extend_from_slice(&chunk[..n]);
         }
         body.truncate(len);
+        return finish(status_ok, &head, body).map(|s| (s, true));
     } else {
         loop {
             let n = stream.read(&mut chunk).map_err(|e| format!("read: {e}"))?;
@@ -494,7 +566,9 @@ fn read_response(stream: &mut impl Read) -> Result<String, String> {
         }
     }
 
-    finish(status_ok, &head, body)
+    // No framing: the server closed the connection to end the body, so the
+    // connection is dead afterwards — report it as not reusable.
+    finish(status_ok, &head, body).map(|s| (s, false))
 }
 
 fn finish(ok: bool, head: &str, body: Vec<u8>) -> Result<String, String> {

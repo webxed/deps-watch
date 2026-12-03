@@ -5,11 +5,12 @@
   "description": "Report printed by `deps-watch <project> --json`. Progress goes to stderr; this document is on stdout.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["project", "total", "errors", "timed_out", "outdated", "security"],
+  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security"],
   "properties": {
     "project": { "type": "string", "description": "Absolute project path" },
     "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
     "errors": { "type": "integer", "minimum": 0, "description": "Registry lookups that failed" },
+    "security_errors": { "type": "integer", "minimum": 0, "description": "OSV advisory lookups that failed (an OSV outage is never 'zero vulns')" },
     "timed_out": { "type": "boolean", "description": "True when the overall --max-time deadline truncated the scan" },
     "outdated": {
       "type": "array",

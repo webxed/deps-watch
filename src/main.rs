@@ -59,6 +59,7 @@ fn main() {
     let mut proxy: Option<deps_watch::http::Proxy> = None;
     let mut cargo_registry: Option<String> = None;
     let mut nexus: Option<String> = None;
+    let mut ca_cert: Option<String> = None;
     let mut no_cache = false;
     let mut cache_ttl_secs = 3600u64;
     let mut cache_dir: Option<std::path::PathBuf> = None;
@@ -112,6 +113,10 @@ fn main() {
                 i += 1;
                 nexus = args.get(i).cloned();
             }
+            "--ca-cert" => {
+                i += 1;
+                ca_cert = args.get(i).cloned();
+            }
             other if other.starts_with("--") => {
                 eprintln!("unknown flag: {other}");
                 std::process::exit(2);
@@ -127,7 +132,7 @@ fn main() {
 
     let Some(project) = project else {
         eprintln!(
-            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--transitive] [--timeout SECS] [--max-time SECS] [--proxy URL] [--cargo-registry URL] [--nexus URL] [--no-cache] [--cache-ttl SECS] [--cache-dir DIR] [--quiet] | deps-watch mcp | deps-watch schema"
+            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--transitive] [--timeout SECS] [--max-time SECS] [--proxy URL] [--ca-cert PEM] [--cargo-registry URL] [--nexus URL] [--no-cache] [--cache-ttl SECS] [--cache-dir DIR] [--quiet] | deps-watch mcp | deps-watch schema"
         );
         std::process::exit(2);
     };
@@ -136,6 +141,12 @@ fn main() {
         proxy = proxy_from_env();
     }
     deps_watch::http::set_proxy(proxy);
+    if let Some(path) = ca_cert {
+        if let Err(e) = deps_watch::http::set_ca_cert(std::path::Path::new(&path)) {
+            eprintln!("ca-cert: {e}");
+            std::process::exit(2);
+        }
+    }
     deps_watch::registry::set_cargo_registry(cargo_registry);
     if let Some(url) = nexus {
         match deps_watch::nexus::discover(&url) {
