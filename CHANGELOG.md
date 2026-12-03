@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 - 2026-12-04
+- `--nexus URL` reads the Sonatype Nexus repositories API
+  (`/service/rest/v1/repositories`) and adopts proxy repositories as per-format
+  mirrors (npm, PyPI, NuGet, RubyGems, Cargo, Go).
+- PyPI mirror support parses the simple index; Cargo uses the sparse index; the
+  other formats use their native mirror API paths.
+
 ## 0.5.0 - 2026-12-04
 - Egress proxies: SOCKS5 (with username/password auth), SOCKS4a, HTTP CONNECT
   and HTTPS CONNECT (`--proxy URL`; `HTTPS_PROXY` / `ALL_PROXY` / `HTTP_PROXY`

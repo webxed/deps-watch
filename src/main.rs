@@ -46,6 +46,7 @@ fn main() {
     let mut max_time_secs = 0u64;
     let mut proxy: Option<deps_watch::http::Proxy> = None;
     let mut cargo_registry: Option<String> = None;
+    let mut nexus: Option<String> = None;
     let mut project: Option<String> = None;
 
     let mut i = 0;
@@ -79,6 +80,10 @@ fn main() {
                 i += 1;
                 cargo_registry = args.get(i).cloned();
             }
+            "--nexus" => {
+                i += 1;
+                nexus = args.get(i).cloned();
+            }
             other if other.starts_with("--") => {
                 eprintln!("unknown flag: {other}");
                 std::process::exit(2);
@@ -94,7 +99,7 @@ fn main() {
 
     let Some(project) = project else {
         eprintln!(
-            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--timeout SECS] [--max-time SECS] [--proxy URL] [--cargo-registry URL] [--quiet] | deps-watch mcp"
+            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--timeout SECS] [--max-time SECS] [--proxy URL] [--cargo-registry URL] [--nexus URL] [--quiet] | deps-watch mcp"
         );
         std::process::exit(2);
     };
@@ -104,6 +109,28 @@ fn main() {
     }
     deps_watch::http::set_proxy(proxy);
     deps_watch::registry::set_cargo_registry(cargo_registry);
+    if let Some(url) = nexus {
+        match deps_watch::nexus::discover(&url) {
+            Ok(repos) => {
+                let mirrors = deps_watch::nexus::mirrors(&repos);
+                if !quiet {
+                    eprintln!(
+                        "nexus: {} repositories, adopting {} mirrors",
+                        repos.len(),
+                        mirrors.len()
+                    );
+                    for (eco, u) in &mirrors {
+                        eprintln!("  {eco} <- {u}");
+                    }
+                }
+                deps_watch::registry::set_mirrors(mirrors);
+            }
+            Err(e) => {
+                eprintln!("nexus: {e}");
+                std::process::exit(2);
+            }
+        }
+    }
     deps_watch::http::set_timeout_secs(timeout_secs);
 
     let deadline = if max_time_secs > 0 {

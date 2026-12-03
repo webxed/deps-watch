@@ -39,6 +39,9 @@ deps-watch /path/to/project --proxy socks5://user:pass@host:1080
 # cargo sparse mirror (e.g. a Nexus Cargo proxy)
 deps-watch /path/to/project --cargo-registry https://nexus.example.com/repository/cargo-proxy/
 
+# discover per-format mirrors from a Nexus instance
+deps-watch /path/to/project --nexus https://nexus.example.com
+
 # MCP server over stdio (tool: scan_dependencies)
 deps-watch mcp
 ```
@@ -79,6 +82,10 @@ covers all eight registries. Findings appear under `security` in the JSON
 - `--cargo-registry URL` queries a cargo **sparse registry** (e.g. a Sonatype
   Nexus Cargo proxy, `sparse+https://…/repository/cargo-proxy/`) instead of the
   crates.io API.
+- `--nexus URL` reads the Nexus repositories API
+  (`GET /service/rest/v1/repositories`) and adopts proxy repositories as
+  per-format mirrors (npm, PyPI, NuGet, RubyGems, Cargo, Go); PyPI uses the
+  simple index, Cargo the sparse index, the rest their native API paths.
 
 ## Design
 

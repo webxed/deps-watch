@@ -11,6 +11,7 @@ pub mod http;
 pub mod manifest;
 pub mod mcp;
 pub mod model;
+pub mod nexus;
 pub mod registry;
 pub mod scan;
 pub mod security;

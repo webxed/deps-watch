@@ -1,14 +1,27 @@
 //! Registry lookups: latest version (and repository URL) for a package.
+//! Supports optional mirror base URLs (e.g. discovered from Sonatype Nexus).
 
-use crate::http::https_get;
+use crate::http::{get_url, https_get};
 use serde_json::Value;
-use std::sync::Mutex;
+use std::collections::HashMap;
+use std::sync::{LazyLock, Mutex};
 
 static CARGO_REGISTRY: Mutex<Option<String>> = Mutex::new(None);
+static MIRRORS: LazyLock<Mutex<HashMap<String, String>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
 
 /// Use a cargo sparse registry (e.g. a Nexus Cargo proxy) instead of crates.io.
 pub fn set_cargo_registry(url: Option<String>) {
     *CARGO_REGISTRY.lock().unwrap() = url.map(|u| u.trim_end_matches('/').to_string());
+}
+
+/// Install per-ecosystem mirror base URLs (e.g. from Nexus discovery).
+pub fn set_mirrors(map: HashMap<String, String>) {
+    *MIRRORS.lock().unwrap() = map;
+}
+
+fn mirror(ecosystem: &str) -> Option<String> {
+    MIRRORS.lock().unwrap().get(ecosystem).cloned()
 }
 
 fn json(host: &str, path: &str) -> Result<Value, String> {
@@ -16,50 +29,9 @@ fn json(host: &str, path: &str) -> Result<Value, String> {
     serde_json::from_str(&body).map_err(|e| format!("{host}{path}: json: {e}"))
 }
 
-/// Path of a crate in a cargo sparse index.
-fn sparse_path(name: &str) -> String {
-    let n = name.to_lowercase();
-    match n.len() {
-        1 => n,
-        2 => format!("2/{n}"),
-        3 => format!("3/{}/{}", &n[..1], n),
-        _ => format!("{}/{}/{}", &n[..2], &n[2..4], n),
-    }
-}
-
-fn version_gt(a: &str, b: &str) -> bool {
-    let pa = semver::Version::parse(a.trim_start_matches('v'));
-    let pb = semver::Version::parse(b.trim_start_matches('v'));
-    match (pa, pb) {
-        (Ok(x), Ok(y)) => x > y,
-        _ => a > b,
-    }
-}
-
-fn cargo_sparse(base: &str, name: &str) -> Result<(String, Option<String>), String> {
-    let base = base.trim_start_matches("sparse+");
-    let url = format!("{}/{}", base.trim_end_matches('/'), sparse_path(name));
-    let body = crate::http::get_url(&url)?;
-    let mut best: Option<String> = None;
-    for line in body.lines() {
-        let line = line.trim();
-        if line.is_empty() {
-            continue;
-        }
-        let Ok(v) = serde_json::from_str::<Value>(line) else {
-            continue;
-        };
-        if v.get("yanked").and_then(|x| x.as_bool()).unwrap_or(false) {
-            continue;
-        }
-        if let Some(vers) = v.get("vers").and_then(|x| x.as_str()) {
-            if best.as_deref().is_none_or(|b| version_gt(vers, b)) {
-                best = Some(vers.to_string());
-            }
-        }
-    }
-    let latest = best.ok_or_else(|| format!("cargo mirror: no versions for {name}"))?;
-    Ok((latest, None))
+fn json_url(url: &str) -> Result<Value, String> {
+    let body = get_url(url)?;
+    serde_json::from_str(&body).map_err(|e| format!("{url}: json: {e}"))
 }
 
 fn go_escape(module: &str) -> String {
@@ -87,6 +59,64 @@ fn go_repo(module: &str) -> Option<String> {
     }
 }
 
+/// Path of a crate in a cargo sparse index.
+fn sparse_path(name: &str) -> String {
+    let n = name.to_lowercase();
+    match n.len() {
+        1 => n,
+        2 => format!("2/{n}"),
+        3 => format!("3/{}/{}", &n[..1], n),
+        _ => format!("{}/{}/{}", &n[..2], &n[2..4], n),
+    }
+}
+
+fn version_gt(a: &str, b: &str) -> bool {
+    let pa = semver::Version::parse(a.trim_start_matches('v'));
+    let pb = semver::Version::parse(b.trim_start_matches('v'));
+    match (pa, pb) {
+        (Ok(x), Ok(y)) => x > y,
+        _ => a > b,
+    }
+}
+
+fn latest_of(versions: &[String]) -> Option<String> {
+    let mut best: Option<&String> = None;
+    for v in versions {
+        match best {
+            None => best = Some(v),
+            Some(b) if version_gt(v, b) => best = Some(v),
+            _ => {}
+        }
+    }
+    best.cloned()
+}
+
+fn cargo_sparse(base: &str, name: &str) -> Result<(String, Option<String>), String> {
+    let base = base.trim_start_matches("sparse+");
+    let url = format!("{}/{}", base.trim_end_matches('/'), sparse_path(name));
+    let body = get_url(&url)?;
+    let mut best: Option<String> = None;
+    for line in body.lines() {
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let Ok(v) = serde_json::from_str::<Value>(line) else {
+            continue;
+        };
+        if v.get("yanked").and_then(|x| x.as_bool()).unwrap_or(false) {
+            continue;
+        }
+        if let Some(vers) = v.get("vers").and_then(|x| x.as_str()) {
+            if best.as_deref().is_none_or(|b| version_gt(vers, b)) {
+                best = Some(vers.to_string());
+            }
+        }
+    }
+    let latest = best.ok_or_else(|| format!("cargo mirror: no versions for {name}"))?;
+    Ok((latest, None))
+}
+
 /// `(latest version, repository URL)` for `name` in `ecosystem`.
 pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>), String> {
     match ecosystem {
@@ -106,6 +136,11 @@ fn cargo(name: &str) -> Result<(String, Option<String>), String> {
     if let Some(base) = CARGO_REGISTRY.lock().unwrap().clone() {
         return cargo_sparse(&base, name);
     }
+    if let Some(base) = mirror("cargo") {
+        if let Ok(r) = cargo_sparse(&base, name) {
+            return Ok(r);
+        }
+    }
     let v = json("crates.io", &format!("/api/v1/crates/{name}"))?;
     let c = v.get("crate").ok_or("crates.io: no crate field")?;
     let ver = c
@@ -118,7 +153,46 @@ fn cargo(name: &str) -> Result<(String, Option<String>), String> {
     Ok((ver, repo))
 }
 
+/// Parse the HTML simple index and extract versions of `name`.
+fn parse_simple_versions(html: &str, name: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut rest = html;
+    let marker = format!("{name}-");
+    while let Some(idx) = rest.find("href=\"") {
+        let after = &rest[idx + 6..];
+        let Some(end) = after.find('"') else { break };
+        let href = &after[..end];
+        let fname = href.split('#').next().unwrap_or(href);
+        let fname = fname.rsplit('/').next().unwrap_or(fname);
+        let stem = fname
+            .strip_suffix(".tar.gz")
+            .or_else(|| fname.strip_suffix(".tar.bz2"))
+            .or_else(|| fname.strip_suffix(".whl"))
+            .or_else(|| fname.strip_suffix(".zip"))
+            .or_else(|| fname.strip_suffix(".egg"))
+            .unwrap_or(fname);
+        if let Some(pos) = stem.find(&marker) {
+            let ver = &stem[pos + marker.len()..];
+            let ver = ver.split('-').next().unwrap_or(ver);
+            if !ver.is_empty() && ver.chars().next().is_some_and(|c| c.is_ascii_digit()) {
+                out.push(ver.to_string());
+            }
+        }
+        rest = &rest[idx + 6..];
+    }
+    out
+}
+
 fn pypi(name: &str) -> Result<(String, Option<String>), String> {
+    if let Some(base) = mirror("pypi") {
+        let url = format!("{}/simple/{name}/", base.trim_end_matches('/'));
+        if let Ok(html) = get_url(&url) {
+            let versions = parse_simple_versions(&html, name);
+            if let Some(latest) = latest_of(&versions) {
+                return Ok((latest, None));
+            }
+        }
+    }
     let v = json("pypi.org", &format!("/pypi/{name}/json"))?;
     let info = v.get("info").ok_or("pypi: no info")?;
     let ver = info
@@ -138,6 +212,26 @@ fn pypi(name: &str) -> Result<(String, Option<String>), String> {
     Ok((ver, repo))
 }
 
+fn npm(name: &str) -> Result<(String, Option<String>), String> {
+    let v = match mirror("npm") {
+        Some(base) => json_url(&format!("{}/{}", base.trim_end_matches('/'), name))
+            .or_else(|_| json("registry.npmjs.org", &format!("/{name}")))?,
+        None => json("registry.npmjs.org", &format!("/{name}"))?,
+    };
+    let ver = v
+        .get("dist-tags")
+        .and_then(|t| t.get("latest"))
+        .and_then(|x| x.as_str())
+        .ok_or("npm: no latest")?
+        .to_string();
+    let repo = match v.get("repository") {
+        Some(Value::String(s)) => Some(s.clone()),
+        Some(Value::Object(o)) => o.get("url").and_then(|x| x.as_str()).map(String::from),
+        _ => None,
+    };
+    Ok((ver, repo))
+}
+
 fn pubdev(name: &str) -> Result<(String, Option<String>), String> {
     let v = json("pub.dev", &format!("/api/packages/{name}"))?;
     let latest = v.get("latest").ok_or("pub.dev: no latest")?;
@@ -154,27 +248,28 @@ fn pubdev(name: &str) -> Result<(String, Option<String>), String> {
     Ok((ver, repo))
 }
 
-fn npm(name: &str) -> Result<(String, Option<String>), String> {
-    let v = json("registry.npmjs.org", &format!("/{name}"))?;
-    let ver = v
-        .get("dist-tags")
-        .and_then(|t| t.get("latest"))
-        .and_then(|x| x.as_str())
-        .ok_or("npm: no latest")?
-        .to_string();
-    let repo = match v.get("repository") {
-        Some(Value::String(s)) => Some(s.clone()),
-        Some(Value::Object(o)) => o.get("url").and_then(|x| x.as_str()).map(String::from),
-        _ => None,
-    };
-    Ok((ver, repo))
-}
-
 fn goproxy(module: &str) -> Result<(String, Option<String>), String> {
-    let v = json(
-        "proxy.golang.org",
-        &format!("/{}/@latest", go_escape(module)),
-    )?;
+    let body = match mirror("go") {
+        Some(base) => {
+            let url = format!(
+                "{}/{}/@latest",
+                base.trim_end_matches('/'),
+                go_escape(module)
+            );
+            match get_url(&url) {
+                Ok(b) => b,
+                Err(_) => https_get(
+                    "proxy.golang.org",
+                    &format!("/{}/@latest", go_escape(module)),
+                )?,
+            }
+        }
+        None => https_get(
+            "proxy.golang.org",
+            &format!("/{}/@latest", go_escape(module)),
+        )?,
+    };
+    let v = serde_json::from_str::<Value>(&body).map_err(|e| format!("go: json: {e}"))?;
     let ver = v
         .get("Version")
         .and_then(|x| x.as_str())
@@ -206,10 +301,23 @@ fn composer(name: &str) -> Result<(String, Option<String>), String> {
 }
 
 fn nuget(name: &str) -> Result<(String, Option<String>), String> {
-    let v = json(
-        "api.nuget.org",
-        &format!("/v3-flatcontainer/{}/index.json", name.to_lowercase()),
-    )?;
+    let v = match mirror("nuget") {
+        Some(base) => json_url(&format!(
+            "{}/v3-flatcontainer/{}/index.json",
+            base.trim_end_matches('/'),
+            name.to_lowercase()
+        ))
+        .or_else(|_| {
+            json(
+                "api.nuget.org",
+                &format!("/v3-flatcontainer/{}/index.json", name.to_lowercase()),
+            )
+        })?,
+        None => json(
+            "api.nuget.org",
+            &format!("/v3-flatcontainer/{}/index.json", name.to_lowercase()),
+        )?,
+    };
     let versions = v
         .get("versions")
         .and_then(|x| x.as_array())
@@ -229,7 +337,14 @@ fn nuget(name: &str) -> Result<(String, Option<String>), String> {
 }
 
 fn rubygems(name: &str) -> Result<(String, Option<String>), String> {
-    let v = json("rubygems.org", &format!("/api/v1/versions/{name}.json"))?;
+    let v = match mirror("ruby") {
+        Some(base) => json_url(&format!(
+            "{}/api/v1/versions/{name}.json",
+            base.trim_end_matches('/')
+        ))
+        .or_else(|_| json("rubygems.org", &format!("/api/v1/versions/{name}.json")))?,
+        None => json("rubygems.org", &format!("/api/v1/versions/{name}.json"))?,
+    };
     for entry in v.as_array().ok_or("rubygems: not an array")? {
         let pre = entry
             .get("prerelease")

@@ -39,6 +39,9 @@ deps-watch /path/to/project --proxy socks5://user:pass@host:1080
 # cargo sparse-мирор (например, Nexus Cargo proxy)
 deps-watch /path/to/project --cargo-registry https://nexus.example.com/repository/cargo-proxy/
 
+# автоподхват мироров из инстанса Nexus
+deps-watch /path/to/project --nexus https://nexus.example.com
+
 # MCP-сервер по stdio (инструмент scan_dependencies)
 deps-watch mcp
 ```
@@ -75,6 +78,9 @@ CVE и родные фиды остальных экосистем — один 
   `--proxy` берутся `HTTPS_PROXY`, `ALL_PROXY`, `HTTP_PROXY`.
 - `--cargo-registry URL` — cargo-**sparse**-мирор (например, Sonatype Nexus Cargo
   proxy, `sparse+https://…/repository/cargo-proxy/`) вместо API crates.io.
+- `--nexus URL` — читает REST API Nexus (`GET /service/rest/v1/repositories`) и
+  подхватывает proxy-репозитории как мироры по форматам (npm, PyPI, NuGet,
+  RubyGems, Cargo, Go); PyPI — через simple index, Cargo — через sparse index.
 
 ## Устройство
 
