@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.0 - 2026-12-04
+- README (en/ru): architecture section with a Mermaid flowchart and an ASCII
+  diagram — entry points (CLI/MCP), the four scan stages, cache/Nexus side
+  branches, the shared http.rs network layer and the report/exit codes.
+
 ## 0.14.0 - 2026-12-04
 Remaining audit #2 items.
 
