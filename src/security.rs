@@ -32,25 +32,10 @@ pub fn query(ecosystem: &str, name: &str, version: &str) -> Vec<Vuln> {
         "version": norm_version(version),
     })
     .to_string();
-    let resp = match https_post("api.osv.dev", "/v1/query", "application/json", &body) {
-        Ok(r) => r,
-        Err(e) => {
-            if std::env::var_os("DEPS_WATCH_DEBUG").is_some() {
-                eprintln!("deps-watch: OSV query failed for {name}@{version}: {e}");
-            }
-            return vec![];
-        }
+    let Ok(resp) = https_post("api.osv.dev", "/v1/query", "application/json", &body) else {
+        return vec![];
     };
-    if std::env::var_os("DEPS_WATCH_DEBUG").is_some() {
-        eprintln!(
-            "deps-watch: OSV raw {name}@{version}: {}",
-            resp.chars().take(300).collect::<String>()
-        );
-    }
     let Ok(v) = serde_json::from_str::<Value>(&resp) else {
-        if std::env::var_os("DEPS_WATCH_DEBUG").is_some() {
-            eprintln!("deps-watch: OSV JSON parse failed for {name}");
-        }
         return vec![];
     };
     let Some(vulns) = v.get("vulns").and_then(|x| x.as_array()) else {
