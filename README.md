@@ -55,15 +55,88 @@ deps-watch /path/to/project --no-cache
 # print the report JSON Schema
 deps-watch schema
 
+# full help / version
+deps-watch --help
+deps-watch --version
+
 # MCP server over stdio (tool: scan_dependencies)
 deps-watch mcp
+
+# print a ready-to-paste MCP client config (absolute binary path)
+deps-watch mcp-config                 # Zed (context_servers)
+deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 ```
+
+## Options
+
+| Option | Description |
+|---|---|
+| `<project>` | Project root to scan (required) |
+| `--json` | Machine-readable report on stdout; progress stays on stderr |
+| `--changelogs` | Fetch changelogs for outdated dependencies |
+| `--security` | Check OSV.dev advisories for the current versions |
+| `--transitive` | Also check the whole lockfile graph (slower) |
+| `--timeout SECS` | Per-request timeout, connect+read+write (default 20) |
+| `--max-time SECS` | Overall deadline; remaining work is truncated (exit 3) |
+| `--proxy URL` | Egress proxy: `socks5://`, `socks4a://`, `http://`, `https://`; credentials inline |
+| `--ca-cert PEM` | Extra CA bundle for TLS (corporate CA) |
+| `--cargo-registry URL` | Cargo sparse registry (e.g. a Nexus Cargo proxy) |
+| `--nexus URL` | Discover mirrors from a Sonatype Nexus instance |
+| `--no-cache` | Disable the on-disk registry cache |
+| `--cache-ttl SECS` | Cache TTL in seconds, 0 disables (default 3600) |
+| `--cache-dir DIR` | Cache directory (default: OS cache dir) |
+| `--quiet`, `-q` | Suppress progress output |
+| `--help`, `-h` | Show the full help |
+| `--version`, `-V` | Show the version |
+
+A bare `deps-watch` prints the help. Unknown options and missing values print a
+hint instead of failing hard.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | success |
+| 1 | some lookups failed (registry or OSV) |
+| 2 | invalid usage / bad arguments |
+| 3 | `--max-time` deadline truncated the scan |
 
 ## MCP
 
 `deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes one tool,
-`scan_dependencies`, with a single argument `project` (path). Register it in any
-MCP client (DSH, Zed, Claude, …).
+`scan_dependencies` with arguments `project`, `include_changelogs`,
+`include_security` and `include_transitive`.
+
+Quick install — `deps-watch mcp-config` prints a config with the absolute path of
+the running binary.
+
+Zed (`settings.json` → `context_servers`):
+
+```json
+{
+  "context_servers": {
+    "deps-watch": {
+      "command": {
+        "path": "/abs/path/to/deps-watch",
+        "args": ["mcp"]
+      }
+    }
+  }
+}
+```
+
+Claude-style clients (DSH, Claude Desktop, Codex, … → `mcpServers`):
+
+```json
+{
+  "mcpServers": {
+    "deps-watch": {
+      "command": "/abs/path/to/deps-watch",
+      "args": ["mcp"]
+    }
+  }
+}
+```
 
 ## Ecosystems
 
@@ -84,8 +157,12 @@ MCP client (DSH, Zed, Claude, …).
 `--security` queries the [OSV.dev](https://osv.dev) API for each dependency's
 current version. OSV aggregates RustSec (`RUSTSEC-*`), GitHub advisories
 (`GHSA-*`), CVEs and the native feeds of the other ecosystems, so one endpoint
-covers all eight registries. Findings appear under `security` in the JSON
-(`id`, `summary`, `aliases`, `severity`), deduplicated across sources.
+covers all nine registries. Findings appear under `security` in the JSON
+(`id`, `summary`, `aliases`, `severity`), deduplicated across sources. With
+`--transitive` the whole lockfile graph is checked; such findings carry
+`"indirect": true` and are marked `(transitive)` in the text report. Failed OSV
+lookups are counted in `security_errors` — an OSV outage never looks like
+"zero vulnerabilities".
 
 ## Proxies and registry mirrors
 

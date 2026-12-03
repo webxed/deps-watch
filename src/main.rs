@@ -1,13 +1,94 @@
 //! deps-watch CLI.
-//!
-//! ```text
-//! deps-watch mcp
-//! deps-watch schema                      # print the report JSON Schema
-//! deps-watch [scan] <project> [--json] [--changelogs] [--security]
-//!                    [--timeout SECS] [--max-time SECS]
-//!                    [--proxy URL] [--cargo-registry URL] [--nexus URL]
-//!                    [--no-cache] [--cache-ttl SECS] [--cache-dir DIR] [--quiet]
-//! ```
+
+const HELP: &str = "\
+deps-watch — find dependency updates and security advisories for a project.
+
+USAGE
+  deps-watch [scan] <project> [options]
+  deps-watch mcp                                start the MCP server on stdin/stdout
+  deps-watch mcp-config [--target zed|claude]   print a ready-to-paste client config
+  deps-watch schema                             print the report JSON Schema
+  deps-watch --help | -h
+  deps-watch --version | -V
+
+OPTIONS
+  --json               machine-readable report on stdout (progress stays on stderr)
+  --changelogs         fetch changelogs for outdated dependencies
+  --security           check OSV.dev advisories for the current versions
+  --transitive         also check the whole lockfile graph (slower)
+  --timeout SECS       per-request timeout, connect+read+write (default 20)
+  --max-time SECS      overall deadline; remaining work is truncated (exit 3)
+  --proxy URL          egress proxy: socks5://, socks4a://, http://, https://
+                       credentials inline: socks5://user:pass@host:1080
+  --ca-cert PEM        extra CA bundle for TLS (corporate CA)
+  --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
+  --nexus URL          discover mirrors from a Sonatype Nexus instance
+  --no-cache           disable the on-disk registry cache
+  --cache-ttl SECS     cache TTL in seconds, 0 disables (default 3600)
+  --cache-dir DIR      cache directory (default: OS cache dir)
+  --quiet, -q          suppress progress output
+  --help, -h           show this help
+  --version, -V        show the version
+
+ENVIRONMENT
+  HTTPS_PROXY / ALL_PROXY / HTTP_PROXY   proxy used when --proxy is absent
+
+EXIT CODES
+  0  success
+  1  some lookups failed (registry or OSV)
+  2  invalid usage / bad arguments
+  3  --max-time deadline truncated the scan
+
+MCP
+  deps-watch mcp                        serve MCP over stdio (tool: scan_dependencies)
+  deps-watch mcp-config                 config for Zed (`context_servers`)
+  deps-watch mcp-config --target claude config for Claude-style clients (`mcpServers`)
+
+EXAMPLES
+  deps-watch .
+  deps-watch . --json --security
+  deps-watch . --security --transitive --changelogs
+  deps-watch . --nexus https://nexus.corp --ca-cert /etc/ssl/corp.pem
+  deps-watch . --proxy socks5://user:pass@proxy:1080
+  deps-watch mcp-config --target zed
+";
+
+fn print_help() {
+    print!("{HELP}");
+}
+
+fn print_mcp_config(args: &[String]) {
+    let target = args
+        .iter()
+        .position(|a| a == "--target")
+        .and_then(|i| args.get(i + 1))
+        .map(|s| s.as_str())
+        .unwrap_or("zed");
+    let exe = std::env::current_exe()
+        .map(|p| p.display().to_string())
+        .unwrap_or_else(|_| "deps-watch".to_string());
+    let cfg = match target {
+        "claude" | "generic" | "claude-desktop" => serde_json::json!({
+            "mcpServers": {
+                "deps-watch": {
+                    "command": exe,
+                    "args": ["mcp"]
+                }
+            }
+        }),
+        _ => serde_json::json!({
+            "context_servers": {
+                "deps-watch": {
+                    "command": {
+                        "path": exe,
+                        "args": ["mcp"]
+                    }
+                }
+            }
+        }),
+    };
+    println!("{}", serde_json::to_string_pretty(&cfg).unwrap_or_default());
+}
 
 fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
     for var in [
@@ -32,20 +113,37 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
 
-    // MCP mode.
-    if args.first().map(|s| s == "mcp").unwrap_or(false) {
-        deps_watch::mcp::serve();
+    // Fast paths that never touch the network.
+    if args.is_empty() {
+        print_help();
         return;
     }
-
-    // JSON Schema mode.
-    if args.first().map(|s| s == "schema").unwrap_or(false) || args.iter().any(|a| a == "--schema")
-    {
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        print_help();
+        return;
+    }
+    if args.iter().any(|a| a == "--version" || a == "-V") {
+        println!("deps-watch {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
+    if args.iter().any(|a| a == "--schema") || args[0] == "schema" {
         print!("{}", include_str!("report.schema.json"));
         return;
     }
 
-    if args.first().map(|s| s == "scan").unwrap_or(false) {
+    match args[0].as_str() {
+        "mcp" => {
+            deps_watch::mcp::serve();
+            return;
+        }
+        "mcp-config" => {
+            print_mcp_config(&args[1..]);
+            return;
+        }
+        _ => {}
+    }
+
+    if args[0] == "scan" {
         args.remove(0);
     }
 
@@ -76,49 +174,67 @@ fn main() {
             "--no-cache" => no_cache = true,
             "--timeout" => {
                 i += 1;
-                timeout_secs = args.get(i).and_then(|s| s.parse().ok()).unwrap_or(20);
+                match args.get(i).and_then(|s| s.parse::<u64>().ok()) {
+                    Some(v) => timeout_secs = v,
+                    None => eprintln!("hint: --timeout expects seconds; using 20"),
+                }
             }
             "--max-time" => {
                 i += 1;
-                max_time_secs = args.get(i).and_then(|s| s.parse().ok()).unwrap_or(0);
+                match args.get(i).and_then(|s| s.parse::<u64>().ok()) {
+                    Some(v) => max_time_secs = v,
+                    None => eprintln!("hint: --max-time expects seconds; ignoring"),
+                }
             }
             "--cache-ttl" => {
                 i += 1;
-                cache_ttl_secs = args
-                    .get(i)
-                    .and_then(|s| s.parse().ok())
-                    .unwrap_or(3600);
+                match args.get(i).and_then(|s| s.parse::<u64>().ok()) {
+                    Some(v) => cache_ttl_secs = v,
+                    None => eprintln!("hint: --cache-ttl expects seconds; using 3600"),
+                }
             }
             "--cache-dir" => {
                 i += 1;
-                cache_dir = args.get(i).map(std::path::PathBuf::from);
+                match args.get(i) {
+                    Some(v) => cache_dir = Some(std::path::PathBuf::from(v)),
+                    None => eprintln!("hint: --cache-dir expects a directory; using the default"),
+                }
             }
             "--proxy" => {
                 i += 1;
-                if let Some(v) = args.get(i) {
-                    match deps_watch::http::parse_proxy(v) {
+                match args.get(i) {
+                    Some(v) => match deps_watch::http::parse_proxy(v) {
                         Ok(p) => proxy = Some(p),
-                        Err(e) => {
-                            eprintln!("bad --proxy: {e}");
-                            std::process::exit(2);
-                        }
-                    }
+                        Err(e) => eprintln!("hint: bad --proxy ({e}); ignoring the proxy"),
+                    },
+                    None => eprintln!(
+                        "hint: --proxy expects a URL (socks5://, socks4a://, http://, https://); ignoring"
+                    ),
                 }
             }
             "--cargo-registry" => {
                 i += 1;
-                cargo_registry = args.get(i).cloned();
+                match args.get(i) {
+                    Some(v) => cargo_registry = Some(v.clone()),
+                    None => eprintln!("hint: --cargo-registry expects a URL; ignoring"),
+                }
             }
             "--nexus" => {
                 i += 1;
-                nexus = args.get(i).cloned();
+                match args.get(i) {
+                    Some(v) => nexus = Some(v.clone()),
+                    None => eprintln!("hint: --nexus expects a URL; ignoring"),
+                }
             }
             "--ca-cert" => {
                 i += 1;
-                ca_cert = args.get(i).cloned();
+                match args.get(i) {
+                    Some(v) => ca_cert = Some(v.clone()),
+                    None => eprintln!("hint: --ca-cert expects a PEM file; ignoring"),
+                }
             }
-            other if other.starts_with("--") => {
-                eprintln!("unknown flag: {other}");
+            other if other.starts_with('-') && other != "-" => {
+                eprintln!("hint: unknown option `{other}`. Run `deps-watch --help`.");
                 std::process::exit(2);
             }
             other => {
@@ -131,9 +247,7 @@ fn main() {
     }
 
     let Some(project) = project else {
-        eprintln!(
-            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--transitive] [--timeout SECS] [--max-time SECS] [--proxy URL] [--ca-cert PEM] [--cargo-registry URL] [--nexus URL] [--no-cache] [--cache-ttl SECS] [--cache-dir DIR] [--quiet] | deps-watch mcp | deps-watch schema"
-        );
+        eprintln!("hint: missing <project> path. Run `deps-watch --help` for usage.");
         std::process::exit(2);
     };
 
@@ -143,8 +257,7 @@ fn main() {
     deps_watch::http::set_proxy(proxy);
     if let Some(path) = ca_cert {
         if let Err(e) = deps_watch::http::set_ca_cert(std::path::Path::new(&path)) {
-            eprintln!("ca-cert: {e}");
-            std::process::exit(2);
+            eprintln!("hint: ca-cert ignored ({e})");
         }
     }
     deps_watch::registry::set_cargo_registry(cargo_registry);
@@ -165,8 +278,7 @@ fn main() {
                 deps_watch::registry::set_mirrors(mirrors);
             }
             Err(e) => {
-                eprintln!("nexus: {e}");
-                std::process::exit(2);
+                eprintln!("hint: nexus discovery failed ({e}); continuing with public registries");
             }
         }
     }

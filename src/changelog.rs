@@ -30,3 +30,22 @@ fn github_owner_repo(url: &str) -> Option<(String, String)> {
     }
     Some((owner.to_string(), name.to_string()))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn owner_repo_parsed() {
+        assert_eq!(
+            github_owner_repo("https://github.com/rust-lang/rust.git"),
+            Some(("rust-lang".to_string(), "rust".to_string()))
+        );
+        assert_eq!(
+            github_owner_repo("git@github.com:foo/bar"),
+            Some(("foo".to_string(), "bar".to_string()))
+        );
+        assert_eq!(github_owner_repo("https://gitlab.com/foo/bar"), None);
+        assert_eq!(github_owner_repo("https://github.com/"), None);
+    }
+}

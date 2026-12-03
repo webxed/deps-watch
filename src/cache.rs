@@ -149,3 +149,44 @@ fn now_secs() -> u64 {
         .map(|d| d.as_secs())
         .unwrap_or(0)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn key_includes_source() {
+        assert_eq!(
+            make_key("crates.io", "cargo", "Serde"),
+            "cargo:crates.io:serde"
+        );
+        assert_ne!(
+            make_key("public", "npm", "react"),
+            make_key("mirror:https://nexus/repo/", "npm", "react")
+        );
+    }
+
+    #[test]
+    fn roundtrip_and_ttl() {
+        let dir = PathBuf::from("target/test-cache");
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("registry-cache.json");
+        let _ = std::fs::remove_file(&path);
+
+        init(Some(dir.clone()), 3600);
+        put("crates.io", "cargo", "serde", "1.0.229", None);
+        assert_eq!(get("crates.io", "cargo", "serde").unwrap().0, "1.0.229");
+        assert!(get("other-source", "cargo", "serde").is_none());
+        save();
+        assert!(path.exists());
+
+        // An entry from the past must be ignored.
+        std::fs::write(
+            &path,
+            r#"{"cargo:crates.io:serde":{"version":"1.0.0","repo":null,"ts":1}}"#,
+        )
+        .unwrap();
+        init(Some(dir), 60);
+        assert!(get("crates.io", "cargo", "serde").is_none());
+    }
+}

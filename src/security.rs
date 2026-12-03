@@ -104,3 +104,63 @@ fn norm_version(v: &str) -> String {
         _ => v.to_string(),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ecosystem_mapping() {
+        assert_eq!(osv_ecosystem("cargo"), Some("crates.io"));
+        assert_eq!(osv_ecosystem("pypi"), Some("PyPI"));
+        assert_eq!(osv_ecosystem("maven"), Some("Maven"));
+        assert_eq!(osv_ecosystem("ruby"), Some("RubyGems"));
+        assert_eq!(osv_ecosystem("unknown"), None);
+    }
+
+    #[test]
+    fn version_normalized() {
+        assert_eq!(norm_version("0.1"), "0.1.0");
+        assert_eq!(norm_version("v2"), "2.0.0");
+        assert_eq!(norm_version("1.2.3"), "1.2.3");
+    }
+
+    #[test]
+    fn canonical_key_prefers_advisory_aliases() {
+        let cve_first = serde_json::json!({
+            "id": "GHSA-x",
+            "aliases": ["CVE-2020-1", "RUSTSEC-2020-0001"]
+        });
+        assert_eq!(
+            canonical_key(&cve_first).as_deref(),
+            Some("CVE-2020-1")
+        );
+        let rustsec_only = serde_json::json!({
+            "id": "GHSA-y",
+            "aliases": ["RUSTSEC-2020-0001"]
+        });
+        assert_eq!(
+            canonical_key(&rustsec_only).as_deref(),
+            Some("RUSTSEC-2020-0001")
+        );
+        let plain = serde_json::json!({ "id": "GHSA-z" });
+        assert_eq!(canonical_key(&plain).as_deref(), Some("GHSA-z"));
+        assert_eq!(canonical_key(&serde_json::json!({})), None);
+    }
+
+    #[test]
+    fn vuln_parsed() {
+        let v = serde_json::json!({
+            "id": "GHSA-a",
+            "summary": "bad",
+            "aliases": ["CVE-1"],
+            "database_specific": { "severity": "HIGH" }
+        });
+        let parsed = parse_vuln(&v).unwrap();
+        assert_eq!(parsed.id, "GHSA-a");
+        assert_eq!(parsed.summary, "bad");
+        assert_eq!(parsed.aliases, vec!["CVE-1".to_string()]);
+        assert_eq!(parsed.severity.as_deref(), Some("HIGH"));
+        assert!(parse_vuln(&serde_json::json!({})).is_none());
+    }
+}

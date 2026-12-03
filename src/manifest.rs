@@ -937,4 +937,164 @@ mod tests {
         let deps = maven_deps(&p);
         assert_eq!(deps.len(), 2, "deps: {deps:?}");
     }
+
+    // ---- parser coverage ---------------------------------------------------
+
+    fn wf(name: &str, content: &str) -> std::path::PathBuf {
+        let dir = std::path::PathBuf::from("target/test-manifests");
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = dir.join(name);
+        std::fs::write(&p, content).unwrap();
+        p
+    }
+
+    #[test]
+    fn requirements_parses_pins() {
+        let p = wf(
+            "requirements.txt",
+            "requests==2.31.0\nflask~=3.0.0\nrich>=14.0\n# comment\n-e .\n",
+        );
+        let deps = requirements_deps(&p);
+        assert_eq!(deps.len(), 2, "deps: {deps:?}");
+        assert_eq!(deps[0].name, "requests");
+        assert_eq!(deps[0].current, "2.31.0");
+        assert_eq!(deps[1].name, "flask");
+    }
+
+    #[test]
+    fn pyproject_parses_dependencies() {
+        let p = wf(
+            "pyproject.toml",
+            "[project]\ndependencies = [\"rich==14.3.0\", \"textual~=7.0.0\"]\n",
+        );
+        let deps = pyproject_deps(&p);
+        assert_eq!(deps.len(), 2, "deps: {deps:?}");
+        assert_eq!(deps[0].name, "rich");
+        assert_eq!(deps[0].current, "14.3.0");
+    }
+
+    #[test]
+    fn pubspec_parses_dependencies() {
+        let p = wf(
+            "pubspec.yaml",
+            "dependencies:\n  http: ^1.1.0\n  flutter:\n    sdk: flutter\n",
+        );
+        let deps = pubspec_deps(&p);
+        assert_eq!(deps.len(), 1, "deps: {deps:?}");
+        assert_eq!(deps[0].name, "http");
+        assert_eq!(deps[0].current, "1.1.0");
+    }
+
+    #[test]
+    fn package_json_parses_both_sections() {
+        let p = wf(
+            "package.json",
+            r#"{"dependencies":{"react":"^18.2.0"},"devDependencies":{"typescript":"^5.0.0"}}"#,
+        );
+        let deps = package_json_deps(&p, &LockMap::new());
+        assert_eq!(deps.len(), 2, "deps: {deps:?}");
+    }
+
+    #[test]
+    fn go_mod_parses_require_block() {
+        let p = wf(
+            "go.mod",
+            "module example.com/x\n\ngo 1.22\n\nrequire (\n    github.com/foo/bar v1.2.3\n    github.com/baz/qux v0.1.0 // indirect\n)\n",
+        );
+        let deps = go_mod_deps(&p);
+        assert_eq!(deps.len(), 2, "deps: {deps:?}");
+        assert!(!deps[0].indirect);
+        assert!(deps[1].indirect);
+    }
+
+    #[test]
+    fn composer_skips_platform_deps() {
+        let p = wf(
+            "composer.json",
+            r#"{"require":{"php":">=8.0","ext-json":"*","monolog/monolog":"^3.0"}}"#,
+        );
+        let deps = composer_deps(&p, &LockMap::new());
+        assert_eq!(deps.len(), 1, "deps: {deps:?}");
+        assert_eq!(deps[0].name, "monolog/monolog");
+    }
+
+    #[test]
+    fn csproj_parses_package_references() {
+        let p = wf(
+            "App.csproj",
+            r#"<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.2.0" />
+    <PackageReference Include="Serilog" />
+  </ItemGroup>
+</Project>"#,
+        );
+        let deps = csproj_deps(&p, &LockMap::new(), &LockMap::new());
+        assert_eq!(deps.len(), 1, "deps: {deps:?}");
+        assert_eq!(deps[0].name, "MediatR");
+        assert_eq!(deps[0].current, "12.2.0");
+    }
+
+    #[test]
+    fn gemfile_parses_gems() {
+        let p = wf(
+            "Gemfile",
+            "source \"https://rubygems.org\"\ngem \"rails\", \"~> 7.1\"\ngem \"puma\", \"~> 6.0\"\ngem \"bcrypt\"\n",
+        );
+        let deps = gemfile_deps(&p, &LockMap::new());
+        assert_eq!(deps.len(), 2, "deps: {deps:?}");
+        assert_eq!(deps[0].name, "rails");
+        assert_eq!(deps[0].current, "7.1");
+    }
+
+    #[test]
+    fn gradle_parses_and_strips_comments() {
+        let p = wf(
+            "build.gradle",
+            "/* implementation 'com.example:commented:1.0.0' */\ndependencies {\n    implementation 'com.google.guava:guava:33.0.0-jre'\n}\n",
+        );
+        let deps = gradle_deps(&p);
+        assert_eq!(deps.len(), 1, "deps: {deps:?}");
+        assert_eq!(deps[0].name, "com.google.guava:guava");
+    }
+
+    #[test]
+    fn go_sum_versions() {
+        let p = wf(
+            "go.sum",
+            "golang.org/x/sys v0.50.0 h1:abc\ngolang.org/x/sys v0.50.0/go.mod h1:abc\n",
+        );
+        let locks = collect_go_sums(&[p.clone()]);
+        let m = locks.get(&p).unwrap();
+        assert_eq!(m.get("golang.org/x/sys"), Some(&"v0.50.0".to_string()));
+    }
+
+    #[test]
+    fn strip_block_comments_removes_blocks() {
+        assert_eq!(
+            strip_block_comments("a /* x */ b /* y */ c"),
+            "a  b  c"
+        );
+    }
+
+    #[test]
+    fn resolve_expands_properties() {
+        let mut props = HashMap::new();
+        props.insert("v".to_string(), "1.2.3".to_string());
+        assert_eq!(resolve(&props, "${v}"), Some("1.2.3".to_string()));
+        assert_eq!(resolve(&props, "plain"), Some("plain".to_string()));
+        assert_eq!(resolve(&props, "${missing}"), None);
+    }
+
+    #[test]
+    fn parse_ga_v_filters_dynamic_versions() {
+        assert_eq!(
+            parse_ga_v("com.google.guava:guava:33.0.0-jre"),
+            Some(("com.google.guava".to_string(), "guava".to_string(), "33.0.0-jre".to_string()))
+        );
+        assert_eq!(parse_ga_v("g:a:${v}"), None);
+        assert_eq!(parse_ga_v("g:a:1.0+"), None);
+        assert_eq!(parse_ga_v("g:a:latest.release"), None);
+        assert_eq!(parse_ga_v("g:a"), None);
+    }
 }

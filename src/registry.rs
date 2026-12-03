@@ -529,4 +529,45 @@ mod tests {
         assert!(!is_prerelease("33.8.0-jre"));
         assert!(!is_prerelease("2.26.1"));
     }
+
+    #[test]
+    fn version_ordering() {
+        assert!(version_gt("2.0.0", "1.9.9"));
+        assert!(version_gt("1.0.1", "1.0.0"));
+        assert!(!version_gt("1.0.0", "1.0.0"));
+        assert!(!version_gt("0.9.0", "1.0.0"));
+        // non-semver falls back to string comparison
+        assert!(version_gt("b", "a"));
+    }
+
+    #[test]
+    fn max_version_picks_highest() {
+        let v = vec!["1.2.0".to_string(), "1.10.0".to_string(), "1.3.5".to_string()];
+        assert_eq!(max_version(v.iter()).as_deref(), Some("1.10.0"));
+        let empty: Vec<String> = vec![];
+        assert_eq!(max_version(empty.iter()), None);
+    }
+
+    #[test]
+    fn go_escape_upper_cases() {
+        assert_eq!(go_escape("github.com/Foo/Bar"), "github.com/!foo/!bar");
+        assert_eq!(go_escape("github.com/foo/bar"), "github.com/foo/bar");
+    }
+
+    #[test]
+    fn go_repo_only_github() {
+        assert_eq!(
+            go_repo("github.com/foo/bar"),
+            Some("https://github.com/foo/bar".to_string())
+        );
+        assert_eq!(go_repo("golang.org/x/sys"), None);
+    }
+
+    #[test]
+    fn xml_tag_reads_simple_tags() {
+        let block = "<release>1.2.3</release><latest>1.2.4</latest>";
+        assert_eq!(xml_tag(block, "release").as_deref(), Some("1.2.3"));
+        assert_eq!(xml_tag(block, "latest").as_deref(), Some("1.2.4"));
+        assert_eq!(xml_tag(block, "missing"), None);
+    }
 }

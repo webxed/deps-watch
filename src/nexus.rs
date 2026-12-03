@@ -73,3 +73,47 @@ pub fn mirrors(repos: &[Repo]) -> HashMap<String, String> {
     }
     map
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn format_mapping() {
+        assert_eq!(format_to_ecosystem("npm"), Some("npm"));
+        assert_eq!(format_to_ecosystem("pypi"), Some("pypi"));
+        assert_eq!(format_to_ecosystem("maven2"), Some("maven"));
+        assert_eq!(format_to_ecosystem("rubygems"), Some("ruby"));
+        assert_eq!(format_to_ecosystem("raw"), None);
+    }
+
+    #[test]
+    fn mirrors_prefer_proxy_over_group() {
+        let repos = vec![
+            Repo {
+                name: "npm-group".to_string(),
+                format: "npm".to_string(),
+                kind: "group".to_string(),
+                url: "https://nexus/repository/npm-group/".to_string(),
+            },
+            Repo {
+                name: "npm-proxy".to_string(),
+                format: "npm".to_string(),
+                kind: "proxy".to_string(),
+                url: "https://nexus/repository/npm-proxy/".to_string(),
+            },
+            Repo {
+                name: "other".to_string(),
+                format: "raw".to_string(),
+                kind: "proxy".to_string(),
+                url: "https://nexus/repository/raw/".to_string(),
+            },
+        ];
+        let m = mirrors(&repos);
+        assert_eq!(
+            m.get("npm").map(String::as_str),
+            Some("https://nexus/repository/npm-proxy/")
+        );
+        assert!(!m.contains_key("raw"));
+    }
+}

@@ -614,3 +614,109 @@ fn try_dechunk(body: &[u8]) -> Result<Option<Vec<u8>>, String> {
         i += size + 2;
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Cursor;
+
+    #[test]
+    fn find_positions() {
+        assert_eq!(find(b"abc\r\n\r\nxyz", b"\r\n\r\n"), Some(3));
+        assert_eq!(find(b"abc", b"zzz"), None);
+    }
+
+    #[test]
+    fn content_length_parsed() {
+        assert_eq!(content_length("content-length: 42\r\nx: y"), Some(42));
+        assert_eq!(content_length("x: y"), None);
+    }
+
+    #[test]
+    fn dechunk_handles_frames() {
+        let body = b"4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n";
+        assert_eq!(try_dechunk(body).unwrap(), Some(b"Wikipedia".to_vec()));
+        assert_eq!(try_dechunk(b"4\r\nWi").unwrap(), None);
+    }
+
+    #[test]
+    fn read_response_content_length_is_reusable() {
+        let mut r = Cursor::new(b"HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello".to_vec());
+        let (body, reusable) = read_response(&mut r).unwrap();
+        assert_eq!(body, "hello");
+        assert!(reusable);
+    }
+
+    #[test]
+    fn read_response_chunked_is_reusable() {
+        let mut r = Cursor::new(
+            b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
+                .to_vec(),
+        );
+        let (body, reusable) = read_response(&mut r).unwrap();
+        assert_eq!(body, "Wikipedia");
+        assert!(reusable);
+    }
+
+    #[test]
+    fn read_response_unframed_is_not_reusable() {
+        let mut r = Cursor::new(b"HTTP/1.1 200 OK\r\n\r\nraw-body".to_vec());
+        let (body, reusable) = read_response(&mut r).unwrap();
+        assert_eq!(body, "raw-body");
+        assert!(!reusable);
+    }
+
+    #[test]
+    fn read_response_http_error() {
+        let mut r = Cursor::new(b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n".to_vec());
+        assert!(read_response(&mut r).is_err());
+    }
+
+    #[test]
+    fn proxy_urls_parsed() {
+        assert!(matches!(
+            parse_proxy("socks5://127.0.0.1:1080").unwrap(),
+            Proxy::Socks5 { .. }
+        ));
+        assert!(matches!(
+            parse_proxy("socks4a://proxy:1080").unwrap(),
+            Proxy::Socks4 { .. }
+        ));
+        assert!(matches!(
+            parse_proxy("http://proxy:3128").unwrap(),
+            Proxy::Http { .. }
+        ));
+        assert!(matches!(
+            parse_proxy("https://proxy:3128").unwrap(),
+            Proxy::Https { .. }
+        ));
+        assert!(parse_proxy("ftp://proxy:21").is_err());
+        assert!(parse_proxy("nonsense").is_err());
+        assert!(parse_proxy("http://proxy").is_err());
+    }
+
+    #[test]
+    fn proxy_auth_parsed() {
+        match parse_proxy("socks5://user:pass@h:1080").unwrap() {
+            Proxy::Socks5 { auth, .. } => {
+                assert_eq!(auth, Some(("user".to_string(), "pass".to_string())))
+            }
+            _ => panic!("wrong variant"),
+        }
+    }
+
+    #[test]
+    fn base64_roundtrip() {
+        assert_eq!(base64("user:pass"), "dXNlcjpwYXNz");
+        assert_eq!(b64_decode("dXNlcjpwYXNz").unwrap(), b"user:pass");
+    }
+
+    #[test]
+    fn pem_parses_certificates() {
+        let pem = "-----BEGIN CERTIFICATE-----\nMAMCAQE=\n-----END CERTIFICATE-----\n";
+        let ders = pem_to_der(pem).unwrap();
+        assert_eq!(ders.len(), 1);
+        assert_eq!(ders[0], vec![0x30, 0x03, 0x02, 0x01, 0x01]);
+        assert!(pem_to_der("not a pem").is_err());
+    }
+}

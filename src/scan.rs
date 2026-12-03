@@ -423,6 +423,7 @@ pub fn to_text(report: &Report) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::model::Vuln;
 
     #[test]
     fn classify_bumps() {
@@ -444,5 +445,48 @@ mod tests {
         assert_eq!(norm("0.1"), "0.1.0");
         assert_eq!(norm("v2"), "2.0.0");
         assert_eq!(norm("1.2.3"), "1.2.3");
+    }
+
+    #[test]
+    fn report_json_and_text() {
+        let report = Report {
+            project: "/p".to_string(),
+            total: 2,
+            outdated: vec![Outdated {
+                ecosystem: "cargo",
+                name: "x".to_string(),
+                current: "1.0.0".to_string(),
+                latest: "2.0.0".to_string(),
+                repo: None,
+                bump: Some(Bump::Major),
+                changelog: None,
+            }],
+            security: vec![SecurityFinding {
+                ecosystem: "cargo",
+                name: "y".to_string(),
+                current: "1.0.0".to_string(),
+                indirect: true,
+                vulns: vec![Vuln {
+                    id: "RUSTSEC-1".to_string(),
+                    summary: "bad".to_string(),
+                    aliases: vec![],
+                    severity: Some("HIGH".to_string()),
+                }],
+            }],
+            errors: 0,
+            security_errors: 1,
+            timed_out: false,
+        };
+        let j = to_json(&report);
+        assert_eq!(j["total"], 2);
+        assert_eq!(j["security_errors"], 1);
+        assert_eq!(j["outdated"][0]["bump"], "major");
+        assert_eq!(j["security"][0]["indirect"], true);
+        assert_eq!(j["security"][0]["vulns"][0]["id"], "RUSTSEC-1");
+
+        let t = to_text(&report);
+        assert!(t.contains("security errors: 1"));
+        assert!(t.contains("(transitive)"));
+        assert!(t.contains("[cargo] x: 1.0.0 -> 2.0.0 [major]"));
     }
 }

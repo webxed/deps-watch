@@ -56,3 +56,15 @@ pub struct SecurityFinding {
     pub indirect: bool,
     pub vulns: Vec<Vuln>,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bump_strings() {
+        assert_eq!(Bump::Major.as_str(), "major");
+        assert_eq!(Bump::Minor.as_str(), "minor");
+        assert_eq!(Bump::Patch.as_str(), "patch");
+    }
+}

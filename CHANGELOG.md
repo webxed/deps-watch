@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.0 - 2026-12-04
+- CLI: detailed `--help` / `-h` and `--version` / `-V`; a bare `deps-watch` prints
+  the help.
+- Friendly hints instead of hard failures: unknown options, missing flag values
+  and a missing project path print a hint and keep running where possible.
+- `deps-watch mcp-config [--target zed|claude]` prints a ready-to-paste MCP client
+  config with the absolute binary path.
+- Tests: 52 unit tests (was 12) covering HTTP framing, proxy parsing, base64/PEM,
+  manifest parsers, registry helpers, cache TTL, OSV parsing, Nexus mapping and
+  the report renderer.
+- README (en/ru): full options table, exit codes and MCP install instructions.
+
 ## 0.10.0 - 2026-12-04
 Audit fixes (journal: `docs/AUDIT-2026-12-04.md`).
 

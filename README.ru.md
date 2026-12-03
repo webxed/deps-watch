@@ -55,13 +55,55 @@ deps-watch /path/to/project --no-cache
 # вывести JSON Schema отчёта
 deps-watch schema
 
+# полная справка / версия
+deps-watch --help
+deps-watch --version
+
 # MCP-сервер по stdio (инструмент scan_dependencies)
 deps-watch mcp
+
+# готовый конфиг MCP-клиента (абсолютный путь к бинарнику)
+deps-watch mcp-config                 # Zed (context_servers)
+deps-watch mcp-config --target claude # клиенты в стиле Claude (mcpServers)
 ```
 
 Для каждого обновления отчёт содержит `ecosystem`, `name`, `current`, `latest`,
 `bump` (`major`/`minor`/`patch`, с учётом правил `0.x`), `repo` и (опционально)
 `changelog`.
+
+## Параметры
+
+| Параметр | Описание |
+|---|---|
+| `<project>` | Корень проекта (обязателен) |
+| `--json` | Машиночитаемый отчёт в stdout; прогресс — в stderr |
+| `--changelogs` | Подтянуть ченджлоги для устаревших зависимостей |
+| `--security` | Проверить уязвимости OSV.dev для текущих версий |
+| `--transitive` | Проверить весь граф lockfile (медленнее) |
+| `--timeout SECS` | Таймаут одного запроса, connect+read+write (по умолчанию 20) |
+| `--max-time SECS` | Общий дедлайн; остаток работы обрезается (exit 3) |
+| `--proxy URL` | Прокси: `socks5://`, `socks4a://`, `http://`, `https://`; логин/пароль в URL |
+| `--ca-cert PEM` | Доп. CA-бандл для TLS (корпоративный CA) |
+| `--cargo-registry URL` | Cargo sparse-реестр (например, Nexus Cargo proxy) |
+| `--nexus URL` | Автоподхват мироров из Nexus |
+| `--no-cache` | Отключить дисковый кэш реестров |
+| `--cache-ttl SECS` | TTL кэша в секундах, 0 — выключить (по умолчанию 3600) |
+| `--cache-dir DIR` | Каталог кэша (по умолчанию — системный) |
+| `--quiet`, `-q` | Не печатать прогресс |
+| `--help`, `-h` | Полная справка |
+| `--version`, `-V` | Версия |
+
+`deps-watch` без аргументов печатает справку; неизвестные флаги и пропущенные
+значения выводят подсказку, а не падают.
+
+## Коды выхода
+
+| Код | Значение |
+|---|---|
+| 0 | успех |
+| 1 | часть запросов не удалась (реестр или OSV) |
+| 2 | неверные аргументы |
+| 3 | сработал дедлайн `--max-time` |
 
 ## Экосистемы
 
@@ -81,9 +123,12 @@ deps-watch mcp
 
 `--security` опрашивает API [OSV.dev](https://osv.dev) по текущей версии каждой
 зависимости. OSV агрегирует RustSec (`RUSTSEC-*`), GitHub-адвайзори (`GHSA-*`),
-CVE и родные фиды остальных экосистем — один эндпоинт покрывает все восемь
+CVE и родные фиды остальных экосистем — один эндпоинт покрывает все девять
 реестров. Найденное попадает в JSON в раздел `security` (`id`, `summary`,
-`aliases`, `severity`) с дедупликацией по источникам.
+`aliases`, `severity`) с дедупликацией по источникам. С `--transitive`
+проверяется весь граф lockfile; такие находки помечаются `"indirect": true` и
+`(transitive)` в тексте. Ошибки OSV считаются в `security_errors` — сбой OSV
+никогда не выглядит как «уязвимостей нет».
 
 ## Прокси и мироры
 
@@ -118,8 +163,39 @@ CVE и родные фиды остальных экосистем — один 
 ## MCP
 
 `deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструмент
-`scan_dependencies` с аргументами `project` (путь) и `include_changelogs`
-(boolean). Подключается в любой MCP-клиент (DSH, Zed, Claude…).
+`scan_dependencies` с аргументами `project`, `include_changelogs`,
+`include_security`, `include_transitive`.
+
+Быстрая установка: `deps-watch mcp-config` печатает конфиг с абсолютным путём к
+текущему бинарнику.
+
+Zed (`settings.json` → `context_servers`):
+
+```json
+{
+  "context_servers": {
+    "deps-watch": {
+      "command": {
+        "path": "/abs/path/to/deps-watch",
+        "args": ["mcp"]
+      }
+    }
+  }
+}
+```
+
+Клиенты в стиле Claude (DSH, Claude Desktop, Codex, … → `mcpServers`):
+
+```json
+{
+  "mcpServers": {
+    "deps-watch": {
+      "command": "/abs/path/to/deps-watch",
+      "args": ["mcp"]
+    }
+  }
+}
+```
 
 ## Авторы
 
