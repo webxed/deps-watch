@@ -1,10 +1,31 @@
 //! deps-watch CLI.
 //!
 //! ```text
-//! deps-watch mcp                                             # MCP server on stdio
+//! deps-watch mcp
 //! deps-watch [scan] <project> [--json] [--changelogs] [--security]
-//!                    [--timeout SECS] [--max-time SECS] [--quiet]
+//!                    [--timeout SECS] [--max-time SECS]
+//!                    [--proxy URL] [--cargo-registry URL] [--quiet]
 //! ```
+
+fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
+    for var in [
+        "HTTPS_PROXY",
+        "https_proxy",
+        "ALL_PROXY",
+        "all_proxy",
+        "HTTP_PROXY",
+        "http_proxy",
+    ] {
+        if let Ok(v) = std::env::var(var) {
+            if !v.is_empty() {
+                if let Ok(p) = deps_watch::http::parse_proxy(&v) {
+                    return Some(p);
+                }
+            }
+        }
+    }
+    None
+}
 
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
@@ -23,6 +44,8 @@ fn main() {
     let mut quiet = false;
     let mut timeout_secs = 20u64;
     let mut max_time_secs = 0u64;
+    let mut proxy: Option<deps_watch::http::Proxy> = None;
+    let mut cargo_registry: Option<String> = None;
     let mut project: Option<String> = None;
 
     let mut i = 0;
@@ -34,17 +57,27 @@ fn main() {
             "--quiet" | "-q" => quiet = true,
             "--timeout" => {
                 i += 1;
-                timeout_secs = args
-                    .get(i)
-                    .and_then(|s| s.parse().ok())
-                    .unwrap_or(20);
+                timeout_secs = args.get(i).and_then(|s| s.parse().ok()).unwrap_or(20);
             }
             "--max-time" => {
                 i += 1;
-                max_time_secs = args
-                    .get(i)
-                    .and_then(|s| s.parse().ok())
-                    .unwrap_or(0);
+                max_time_secs = args.get(i).and_then(|s| s.parse().ok()).unwrap_or(0);
+            }
+            "--proxy" => {
+                i += 1;
+                if let Some(v) = args.get(i) {
+                    match deps_watch::http::parse_proxy(v) {
+                        Ok(p) => proxy = Some(p),
+                        Err(e) => {
+                            eprintln!("bad --proxy: {e}");
+                            std::process::exit(2);
+                        }
+                    }
+                }
+            }
+            "--cargo-registry" => {
+                i += 1;
+                cargo_registry = args.get(i).cloned();
             }
             other if other.starts_with("--") => {
                 eprintln!("unknown flag: {other}");
@@ -61,12 +94,18 @@ fn main() {
 
     let Some(project) = project else {
         eprintln!(
-            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--timeout SECS] [--max-time SECS] [--quiet] | deps-watch mcp"
+            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--timeout SECS] [--max-time SECS] [--proxy URL] [--cargo-registry URL] [--quiet] | deps-watch mcp"
         );
         std::process::exit(2);
     };
 
+    if proxy.is_none() {
+        proxy = proxy_from_env();
+    }
+    deps_watch::http::set_proxy(proxy);
+    deps_watch::registry::set_cargo_registry(cargo_registry);
     deps_watch::http::set_timeout_secs(timeout_secs);
+
     let deadline = if max_time_secs > 0 {
         Some(std::time::Instant::now() + std::time::Duration::from_secs(max_time_secs))
     } else {

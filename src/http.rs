@@ -1,20 +1,52 @@
-//! Minimal HTTPS client: rustls + HTTP/1.1 over `TcpStream`.
-//!
-//! Keeps one persistent TLS connection per host (keep-alive), the same idea as a
-//! reusable cURL handle: a scan of N dependencies pays one TLS handshake per
-//! registry, not one per request. A stale pooled connection is dropped and the
-//! request retried once on a fresh one.
+//! Minimal HTTPS client: rustls + HTTP/1.1 over `TcpStream`, with:
+//! - per-host keep-alive connection reuse,
+//! - optional SOCKS5 / SOCKS4a / HTTP / HTTPS (CONNECT) egress proxies,
+//! - optional plain-HTTP GET for LAN registry mirrors.
 
 use std::collections::HashMap;
 use std::io::{Read, Write};
-use std::net::{TcpStream, ToSocketAddrs};
+use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
 const UA: &str = "deps-watch/0.1";
 
+/// Egress proxy configuration.
+#[derive(Clone, Debug)]
+pub enum Proxy {
+    Http {
+        host: String,
+        port: u16,
+        auth: Option<(String, String)>,
+    },
+    Https {
+        host: String,
+        port: u16,
+        auth: Option<(String, String)>,
+    },
+    Socks5 {
+        host: String,
+        port: u16,
+        auth: Option<(String, String)>,
+    },
+    Socks4 {
+        host: String,
+        port: u16,
+    },
+}
+
+static PROXY: Mutex<Option<Proxy>> = Mutex::new(None);
 static TIMEOUT_SECS: AtomicU64 = AtomicU64::new(20);
+
+/// Set (or clear) the egress proxy.
+pub fn set_proxy(proxy: Option<Proxy>) {
+    *PROXY.lock().unwrap() = proxy;
+}
+
+fn proxy() -> Option<Proxy> {
+    PROXY.lock().unwrap().clone()
+}
 
 /// Set the per-request timeout (connect + read + write) in seconds.
 pub fn set_timeout_secs(secs: u64) {
@@ -25,41 +57,290 @@ fn timeout() -> Duration {
     Duration::from_secs(TIMEOUT_SECS.load(Ordering::Relaxed))
 }
 
+/// Parse a proxy URL such as `socks5://user:pass@host:1080` or `http://host:8080`.
+pub fn parse_proxy(url: &str) -> Result<Proxy, String> {
+    let url = url.trim();
+    let (scheme, rest) = url
+        .split_once("://")
+        .ok_or("proxy URL needs `scheme://host:port`")?;
+    let (auth, hostport) = match rest.rsplit_once('@') {
+        Some((userinfo, hp)) => {
+            let (u, p) = userinfo.split_once(':').unwrap_or((userinfo, ""));
+            (Some((u.to_string(), p.to_string())), hp)
+        }
+        None => (None, rest),
+    };
+    let (host, port) = hostport
+        .rsplit_once(':')
+        .ok_or("proxy URL needs a port")?;
+    let port: u16 = port.parse().map_err(|e| format!("proxy port: {e}"))?;
+    let host = host.trim_matches(['[', ']']).to_string();
+    match scheme.to_lowercase().as_str() {
+        "http" => Ok(Proxy::Http { host, port, auth }),
+        "https" => Ok(Proxy::Https { host, port, auth }),
+        "socks5" | "socks5h" => Ok(Proxy::Socks5 { host, port, auth }),
+        "socks4" | "socks4a" => Ok(Proxy::Socks4 { host, port }),
+        _ => Err(format!("unsupported proxy scheme: {scheme}")),
+    }
+}
+
+fn base64(input: &str) -> String {
+    const T: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let bytes = input.as_bytes();
+    let mut out = String::new();
+    for chunk in bytes.chunks(3) {
+        let b = [chunk[0], *chunk.get(1).unwrap_or(&0), *chunk.get(2).unwrap_or(&0)];
+        let n = ((b[0] as u32) << 16) | ((b[1] as u32) << 8) | b[2] as u32;
+        out.push(T[(n >> 18) as usize & 63] as char);
+        out.push(T[(n >> 12) as usize & 63] as char);
+        out.push(if chunk.len() > 1 {
+            T[(n >> 6) as usize & 63] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            T[n as usize & 63] as char
+        } else {
+            '='
+        });
+    }
+    out
+}
+
+fn resolve(host: &str, port: u16) -> Result<SocketAddr, String> {
+    (host, port)
+        .to_socket_addrs()
+        .map_err(|e| format!("dns {host}: {e}"))?
+        .next()
+        .ok_or_else(|| format!("no address for {host}"))
+}
+
+fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
+    let addr = resolve(host, port)?;
+    let sock = TcpStream::connect_timeout(&addr, timeout())
+        .map_err(|e| format!("connect {host}:{port}: {e}"))?;
+    let _ = sock.set_read_timeout(Some(timeout()));
+    let _ = sock.set_write_timeout(Some(timeout()));
+    Ok(sock)
+}
+
+fn rustls_conn(host: &str) -> Result<rustls::ClientConnection, String> {
+    let mut roots = rustls::RootCertStore::empty();
+    roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+    let config = rustls::ClientConfig::builder()
+        .with_root_certificates(roots)
+        .with_no_client_auth();
+    let server_name = rustls::pki_types::ServerName::try_from(host.to_string())
+        .map_err(|e| format!("bad host {host}: {e:?}"))?;
+    rustls::ClientConnection::new(Arc::new(config), server_name).map_err(|e| format!("tls: {e}"))
+}
+
+/// The transport under the target TLS session.
+enum Underlying {
+    /// Direct (or HTTP/SOCKS-tunneled) TCP to the target.
+    Direct(TcpStream),
+    /// TLS to an HTTPS proxy, with a CONNECT tunnel already established.
+    ProxyTls {
+        conn: Box<rustls::ClientConnection>,
+        sock: TcpStream,
+    },
+}
+
 struct Connection {
-    conn: rustls::ClientConnection,
-    sock: TcpStream,
+    target: rustls::ClientConnection,
+    underlying: Underlying,
 }
 
 impl Connection {
     fn connect(host: &str) -> Result<Self, String> {
-        let mut roots = rustls::RootCertStore::empty();
-        roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-        let config = rustls::ClientConfig::builder()
-            .with_root_certificates(roots)
-            .with_no_client_auth();
-        let server_name = rustls::pki_types::ServerName::try_from(host.to_string())
-            .map_err(|e| format!("bad host {host}: {e:?}"))?;
-        let conn = rustls::ClientConnection::new(Arc::new(config), server_name)
-            .map_err(|e| format!("tls: {e}"))?;
-        let addr = (host, 443)
-            .to_socket_addrs()
-            .map_err(|e| format!("dns {host}: {e}"))?
-            .next()
-            .ok_or_else(|| format!("no address for {host}"))?;
-        let sock = TcpStream::connect_timeout(&addr, timeout())
-            .map_err(|e| format!("connect {host}: {e}"))?;
-        let _ = sock.set_read_timeout(Some(timeout()));
-        let _ = sock.set_write_timeout(Some(timeout()));
-        Ok(Self { conn, sock })
+        let underlying = match proxy() {
+            Some(p) => connect_via_proxy(&p, host, 443)?,
+            None => Underlying::Direct(tcp_connect(host, 443)?),
+        };
+        Ok(Self {
+            target: rustls_conn(host)?,
+            underlying,
+        })
     }
 
     fn request(&mut self, request: &str) -> Result<String, String> {
-        let mut stream = rustls::Stream::new(&mut self.conn, &mut self.sock);
-        stream
-            .write_all(request.as_bytes())
-            .map_err(|e| format!("write: {e}"))?;
-        read_response(&mut stream)
+        match &mut self.underlying {
+            Underlying::Direct(sock) => {
+                let mut stream = rustls::Stream::new(&mut self.target, sock);
+                stream
+                    .write_all(request.as_bytes())
+                    .map_err(|e| format!("write: {e}"))?;
+                read_response(&mut stream)
+            }
+            Underlying::ProxyTls { conn, sock } => {
+                let mut proxy_stream = rustls::Stream::new(conn.as_mut(), sock);
+                let mut target_stream = rustls::Stream::new(&mut self.target, &mut proxy_stream);
+                target_stream
+                    .write_all(request.as_bytes())
+                    .map_err(|e| format!("write: {e}"))?;
+                read_response(&mut target_stream)
+            }
+        }
     }
+}
+
+fn connect_via_proxy(proxy: &Proxy, target_host: &str, target_port: u16) -> Result<Underlying, String> {
+    match proxy {
+        Proxy::Http { host, port, auth } => {
+            let mut sock = tcp_connect(host, *port)?;
+            http_connect(&mut sock, auth.as_ref(), target_host, target_port)?;
+            read_connect_ok(&mut sock)?;
+            Ok(Underlying::Direct(sock))
+        }
+        Proxy::Https { host, port, auth } => {
+            let mut sock = tcp_connect(host, *port)?;
+            let mut conn = rustls_conn(host)?;
+            {
+                let mut tls = rustls::Stream::new(&mut conn, &mut sock);
+                http_connect(&mut tls, auth.as_ref(), target_host, target_port)?;
+                read_connect_ok(&mut tls)?;
+            }
+            Ok(Underlying::ProxyTls {
+                conn: Box::new(conn),
+                sock,
+            })
+        }
+        Proxy::Socks5 { host, port, auth } => {
+            let mut sock = tcp_connect(host, *port)?;
+            socks5(&mut sock, auth.as_ref(), target_host, target_port)?;
+            Ok(Underlying::Direct(sock))
+        }
+        Proxy::Socks4 { host, port } => {
+            let mut sock = tcp_connect(host, *port)?;
+            socks4a(&mut sock, target_host, target_port)?;
+            Ok(Underlying::Direct(sock))
+        }
+    }
+}
+
+fn http_connect(
+    stream: &mut impl Write,
+    auth: Option<&(String, String)>,
+    host: &str,
+    port: u16,
+) -> Result<(), String> {
+    let mut req = format!("CONNECT {host}:{port} HTTP/1.1\r\nHost: {host}:{port}\r\n");
+    if let Some((user, pass)) = auth {
+        req.push_str(&format!(
+            "Proxy-Authorization: Basic {}\r\n",
+            base64(&format!("{user}:{pass}"))
+        ));
+    }
+    req.push_str("\r\n");
+    stream
+        .write_all(req.as_bytes())
+        .map_err(|e| format!("proxy write: {e}"))?;
+    Ok(())
+}
+
+fn read_connect_ok(stream: &mut impl Read) -> Result<(), String> {
+    let mut buf = Vec::new();
+    let mut chunk = [0u8; 1024];
+    loop {
+        let n = stream
+            .read(&mut chunk)
+            .map_err(|e| format!("proxy read: {e}"))?;
+        if n == 0 {
+            return Err("proxy: eof before response".into());
+        }
+        buf.extend_from_slice(&chunk[..n]);
+        if let Some(pos) = find(&buf, b"\r\n\r\n") {
+            let head = String::from_utf8_lossy(&buf[..pos]);
+            let ok = head.starts_with("HTTP/1.1 200") || head.starts_with("HTTP/1.0 200");
+            return if ok {
+                Ok(())
+            } else {
+                Err(format!(
+                    "proxy CONNECT failed: {}",
+                    head.lines().next().unwrap_or("")
+                ))
+            };
+        }
+        if buf.len() > 16 * 1024 {
+            return Err("proxy: headers too large".into());
+        }
+    }
+}
+
+fn socks5(
+    sock: &mut TcpStream,
+    auth: Option<&(String, String)>,
+    host: &str,
+    port: u16,
+) -> Result<(), String> {
+    // Greeting: no-auth, and username/password if credentials are configured.
+    let methods: &[u8] = if auth.is_some() { &[0x00, 0x02] } else { &[0x00] };
+    let mut greet = vec![0x05, methods.len() as u8];
+    greet.extend_from_slice(methods);
+    sock.write_all(&greet).map_err(|e| format!("socks5: {e}"))?;
+    let mut ver = [0u8; 2];
+    sock.read_exact(&mut ver).map_err(|e| format!("socks5: {e}"))?;
+    match ver[1] {
+        0x00 => {}
+        0x02 => {
+            let (user, pass) = auth.ok_or("socks5: proxy requires auth")?;
+            let mut req = vec![0x01, user.len() as u8];
+            req.extend_from_slice(user.as_bytes());
+            req.push(pass.len() as u8);
+            req.extend_from_slice(pass.as_bytes());
+            sock.write_all(&req).map_err(|e| format!("socks5: {e}"))?;
+            let mut st = [0u8; 2];
+            sock.read_exact(&mut st).map_err(|e| format!("socks5: {e}"))?;
+            if st[1] != 0x00 {
+                return Err("socks5: authentication failed".into());
+            }
+        }
+        other => return Err(format!("socks5: bad method {other}")),
+    }
+    let host_bytes = host.as_bytes();
+    let mut req = vec![0x05, 0x01, 0x00, 0x03, host_bytes.len() as u8];
+    req.extend_from_slice(host_bytes);
+    req.extend_from_slice(&port.to_be_bytes());
+    sock.write_all(&req).map_err(|e| format!("socks5: {e}"))?;
+    let mut head = [0u8; 4];
+    sock.read_exact(&mut head).map_err(|e| format!("socks5: {e}"))?;
+    if head[0] != 0x05 || head[1] != 0x00 {
+        return Err(format!("socks5: connect failed (code {})", head[1]));
+    }
+    match head[3] {
+        0x01 => {
+            let mut b = [0u8; 6];
+            sock.read_exact(&mut b).map_err(|e| format!("socks5: {e}"))?;
+        }
+        0x03 => {
+            let mut l = [0u8; 1];
+            sock.read_exact(&mut l).map_err(|e| format!("socks5: {e}"))?;
+            let mut b = vec![0u8; l[0] as usize + 2];
+            sock.read_exact(&mut b).map_err(|e| format!("socks5: {e}"))?;
+        }
+        0x04 => {
+            let mut b = [0u8; 18];
+            sock.read_exact(&mut b).map_err(|e| format!("socks5: {e}"))?;
+        }
+        _ => return Err("socks5: bad address type".into()),
+    }
+    Ok(())
+}
+
+fn socks4a(sock: &mut TcpStream, host: &str, port: u16) -> Result<(), String> {
+    let mut req = vec![0x04, 0x01];
+    req.extend_from_slice(&port.to_be_bytes());
+    req.extend_from_slice(&[0, 0, 0, 1]); // 0.0.0.1 => SOCKS4a (domain name follows)
+    req.push(0); // empty user id
+    req.extend_from_slice(host.as_bytes());
+    req.push(0);
+    sock.write_all(&req).map_err(|e| format!("socks4: {e}"))?;
+    let mut resp = [0u8; 8];
+    sock.read_exact(&mut resp).map_err(|e| format!("socks4: {e}"))?;
+    if resp[0] != 0x00 || resp[1] != 0x5a {
+        return Err(format!("socks4: connect failed (code {})", resp[1]));
+    }
+    Ok(())
 }
 
 struct Pool {
@@ -96,7 +377,6 @@ impl Pool {
                 self.put(host, conn);
                 return Ok(body);
             }
-            // Stale pooled connection — dropped, retried on a fresh one below.
         }
         let mut conn = Connection::connect(host)?;
         let body = conn.request(request)?;
@@ -126,6 +406,38 @@ pub fn https_post(host: &str, path: &str, content_type: &str, body: &str) -> Res
         body.len()
     );
     pool().request(host, &req)
+}
+
+/// GET an absolute URL (`http://` or `https://`). Plain HTTP is direct (no proxy,
+/// no keep-alive) and is meant for LAN registry mirrors.
+pub fn get_url(url: &str) -> Result<String, String> {
+    let (scheme, rest) = url
+        .split_once("://")
+        .ok_or_else(|| format!("bad url: {url}"))?;
+    let (host, path) = match rest.split_once('/') {
+        Some((h, p)) => (h, format!("/{p}")),
+        None => (rest, "/".to_string()),
+    };
+    let default_port = if scheme.eq_ignore_ascii_case("http") {
+        80
+    } else {
+        443
+    };
+    let (host, port) = match host.rsplit_once(':') {
+        Some((h, p)) => (h.to_string(), p.parse().unwrap_or(default_port)),
+        None => (host.to_string(), default_port),
+    };
+    if scheme.eq_ignore_ascii_case("http") {
+        let mut sock = tcp_connect(&host, port)?;
+        let req = format!(
+            "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: close\r\n\r\n"
+        );
+        sock.write_all(req.as_bytes())
+            .map_err(|e| format!("write: {e}"))?;
+        read_response(&mut sock)
+    } else {
+        https_get(&host, &path)
+    }
 }
 
 fn read_response(stream: &mut impl Read) -> Result<String, String> {
@@ -173,7 +485,6 @@ fn read_response(stream: &mut impl Read) -> Result<String, String> {
         }
         body.truncate(len);
     } else {
-        // No framing: the server must close the connection to end the body.
         loop {
             let n = stream.read(&mut chunk).map_err(|e| format!("read: {e}"))?;
             if n == 0 {

@@ -2,10 +2,64 @@
 
 use crate::http::https_get;
 use serde_json::Value;
+use std::sync::Mutex;
+
+static CARGO_REGISTRY: Mutex<Option<String>> = Mutex::new(None);
+
+/// Use a cargo sparse registry (e.g. a Nexus Cargo proxy) instead of crates.io.
+pub fn set_cargo_registry(url: Option<String>) {
+    *CARGO_REGISTRY.lock().unwrap() = url.map(|u| u.trim_end_matches('/').to_string());
+}
 
 fn json(host: &str, path: &str) -> Result<Value, String> {
     let body = https_get(host, path)?;
     serde_json::from_str(&body).map_err(|e| format!("{host}{path}: json: {e}"))
+}
+
+/// Path of a crate in a cargo sparse index.
+fn sparse_path(name: &str) -> String {
+    let n = name.to_lowercase();
+    match n.len() {
+        1 => n,
+        2 => format!("2/{n}"),
+        3 => format!("3/{}/{}", &n[..1], n),
+        _ => format!("{}/{}/{}", &n[..2], &n[2..4], n),
+    }
+}
+
+fn version_gt(a: &str, b: &str) -> bool {
+    let pa = semver::Version::parse(a.trim_start_matches('v'));
+    let pb = semver::Version::parse(b.trim_start_matches('v'));
+    match (pa, pb) {
+        (Ok(x), Ok(y)) => x > y,
+        _ => a > b,
+    }
+}
+
+fn cargo_sparse(base: &str, name: &str) -> Result<(String, Option<String>), String> {
+    let base = base.trim_start_matches("sparse+");
+    let url = format!("{}/{}", base.trim_end_matches('/'), sparse_path(name));
+    let body = crate::http::get_url(&url)?;
+    let mut best: Option<String> = None;
+    for line in body.lines() {
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let Ok(v) = serde_json::from_str::<Value>(line) else {
+            continue;
+        };
+        if v.get("yanked").and_then(|x| x.as_bool()).unwrap_or(false) {
+            continue;
+        }
+        if let Some(vers) = v.get("vers").and_then(|x| x.as_str()) {
+            if best.as_deref().is_none_or(|b| version_gt(vers, b)) {
+                best = Some(vers.to_string());
+            }
+        }
+    }
+    let latest = best.ok_or_else(|| format!("cargo mirror: no versions for {name}"))?;
+    Ok((latest, None))
 }
 
 fn go_escape(module: &str) -> String {
@@ -49,6 +103,9 @@ pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>), St
 }
 
 fn cargo(name: &str) -> Result<(String, Option<String>), String> {
+    if let Some(base) = CARGO_REGISTRY.lock().unwrap().clone() {
+        return cargo_sparse(&base, name);
+    }
     let v = json("crates.io", &format!("/api/v1/crates/{name}"))?;
     let c = v.get("crate").ok_or("crates.io: no crate field")?;
     let ver = c

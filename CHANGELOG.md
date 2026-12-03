@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 - 2026-12-04
+- Egress proxies: SOCKS5 (with username/password auth), SOCKS4a, HTTP CONNECT
+  and HTTPS CONNECT (`--proxy URL`; `HTTPS_PROXY` / `ALL_PROXY` / `HTTP_PROXY`
+  fallback).
+- `--cargo-registry URL` queries a cargo sparse registry (e.g. a Sonatype Nexus
+  Cargo proxy) instead of the crates.io API.
+
 ## 0.4.0 - 2026-12-04
 - CI-friendly CLI: stage-by-stage progress on stderr (`[1/4] scanning manifests`,
   `[2/4] querying registries`, …) with per-dependency lines and error reporting.

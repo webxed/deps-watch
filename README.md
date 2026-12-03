@@ -33,6 +33,12 @@ deps-watch /path/to/project --changelogs
 # + security advisories (OSV.dev / RustSec)
 deps-watch /path/to/project --security
 
+# egress proxy (SOCKS5/SOCKS4a/HTTP/HTTPS) — or set HTTPS_PROXY / ALL_PROXY
+deps-watch /path/to/project --proxy socks5://user:pass@host:1080
+
+# cargo sparse mirror (e.g. a Nexus Cargo proxy)
+deps-watch /path/to/project --cargo-registry https://nexus.example.com/repository/cargo-proxy/
+
 # MCP server over stdio (tool: scan_dependencies)
 deps-watch mcp
 ```
@@ -63,6 +69,16 @@ current version. OSV aggregates RustSec (`RUSTSEC-*`), GitHub advisories
 (`GHSA-*`), CVEs and the native feeds of the other ecosystems, so one endpoint
 covers all eight registries. Findings appear under `security` in the JSON
 (`id`, `summary`, `aliases`, `severity`), deduplicated across sources.
+
+## Proxies and registry mirrors
+
+- `--proxy URL` routes all HTTPS requests through a SOCKS5 / SOCKS4a / HTTP /
+  HTTPS (CONNECT) egress proxy; credentials go in the URL
+  (`socks5://user:pass@host:1080`). When `--proxy` is absent, `HTTPS_PROXY`,
+  `ALL_PROXY` and `HTTP_PROXY` are used.
+- `--cargo-registry URL` queries a cargo **sparse registry** (e.g. a Sonatype
+  Nexus Cargo proxy, `sparse+https://…/repository/cargo-proxy/`) instead of the
+  crates.io API.
 
 ## Design
 

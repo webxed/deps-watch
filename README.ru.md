@@ -33,6 +33,12 @@ deps-watch /path/to/project --changelogs
 # + уязвимости (OSV.dev / RustSec) для текущих версий
 deps-watch /path/to/project --security
 
+# исходящий прокси (SOCKS5/SOCKS4a/HTTP/HTTPS) — или HTTPS_PROXY / ALL_PROXY
+deps-watch /path/to/project --proxy socks5://user:pass@host:1080
+
+# cargo sparse-мирор (например, Nexus Cargo proxy)
+deps-watch /path/to/project --cargo-registry https://nexus.example.com/repository/cargo-proxy/
+
 # MCP-сервер по stdio (инструмент scan_dependencies)
 deps-watch mcp
 ```
@@ -61,6 +67,14 @@ deps-watch mcp
 CVE и родные фиды остальных экосистем — один эндпоинт покрывает все восемь
 реестров. Найденное попадает в JSON в раздел `security` (`id`, `summary`,
 `aliases`, `severity`) с дедупликацией по источникам.
+
+## Прокси и мироры
+
+- `--proxy URL` — исходящий прокси SOCKS5 / SOCKS4a / HTTP / HTTPS (CONNECT) для
+  всех HTTPS-запросов; логин/пароль в URL (`socks5://user:pass@host:1080`). Без
+  `--proxy` берутся `HTTPS_PROXY`, `ALL_PROXY`, `HTTP_PROXY`.
+- `--cargo-registry URL` — cargo-**sparse**-мирор (например, Sonatype Nexus Cargo
+  proxy, `sparse+https://…/repository/cargo-proxy/`) вместо API crates.io.
 
 ## Устройство
 
