@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0 - 2026-12-04
+- `mcp-config --target` now supports `zed`, `claude`, `opencode` (V2 `mcp.servers`),
+  `vscode` (`.vscode/mcp.json`) and `dsh` (Cordis YAML patch). Each run prints the
+  official docs link on stderr.
+- Zed config updated to the current `command` + `args` shape.
+- `--help` and README (en/ru) list the targets with links to the official docs.
+
 ## 0.11.0 - 2026-12-04
 - CLI: detailed `--help` / `-h` and `--version` / `-V`; a bare `deps-watch` prints
   the help.

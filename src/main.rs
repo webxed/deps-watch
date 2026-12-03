@@ -6,7 +6,7 @@ deps-watch — find dependency updates and security advisories for a project.
 USAGE
   deps-watch [scan] <project> [options]
   deps-watch mcp                                start the MCP server on stdin/stdout
-  deps-watch mcp-config [--target zed|claude]   print a ready-to-paste client config
+  deps-watch mcp-config [--target T]            print a ready-to-paste client config
   deps-watch schema                             print the report JSON Schema
   deps-watch --help | -h
   deps-watch --version | -V
@@ -40,9 +40,16 @@ EXIT CODES
   3  --max-time deadline truncated the scan
 
 MCP
-  deps-watch mcp                        serve MCP over stdio (tool: scan_dependencies)
-  deps-watch mcp-config                 config for Zed (`context_servers`)
-  deps-watch mcp-config --target claude config for Claude-style clients (`mcpServers`)
+  deps-watch mcp                         serve MCP over stdio (tool: scan_dependencies)
+  deps-watch mcp-config [--target T]     print a ready-to-paste client config
+    T = zed (default) | claude | opencode | vscode | dsh (YAML Cordis patch)
+
+  Config docs:
+    zed       https://zed.dev/docs/ai/mcp
+    claude    https://modelcontextprotocol.io/quickstart/user
+    opencode  https://opencode.ai/docs/mcp-servers
+    vscode    https://code.visualstudio.com/docs/agent-customization/mcp-servers
+    dsh       https://github.com/deepseek-ai/deepseek-harness
 
 EXAMPLES
   deps-watch .
@@ -57,37 +64,79 @@ fn print_help() {
     print!("{HELP}");
 }
 
+fn docs_url(target: &str) -> Option<&'static str> {
+    match target {
+        "zed" => Some("https://zed.dev/docs/ai/mcp"),
+        "claude" => Some("https://modelcontextprotocol.io/quickstart/user"),
+        "opencode" => Some("https://opencode.ai/docs/mcp-servers"),
+        "vscode" => Some("https://code.visualstudio.com/docs/agent-customization/mcp-servers"),
+        "dsh" => Some("https://github.com/deepseek-ai/deepseek-harness"),
+        _ => None,
+    }
+}
+
 fn print_mcp_config(args: &[String]) {
-    let target = args
-        .iter()
-        .position(|a| a == "--target")
-        .and_then(|i| args.get(i + 1))
-        .map(|s| s.as_str())
-        .unwrap_or("zed");
+    let known = ["zed", "claude", "opencode", "vscode", "dsh"];
+    let mut target = "zed";
+    if let Some(i) = args.iter().position(|a| a == "--target") {
+        match args.get(i + 1) {
+            Some(v) => target = v.as_str(),
+            None => {
+                eprintln!("hint: --target expects one of {known:?}; using zed");
+            }
+        }
+    }
+    if !known.contains(&target) {
+        eprintln!("hint: unknown --target `{target}`; using zed (known: {known:?})");
+        target = "zed";
+    }
     let exe = std::env::current_exe()
         .map(|p| p.display().to_string())
         .unwrap_or_else(|_| "deps-watch".to_string());
     let cfg = match target {
-        "claude" | "generic" | "claude-desktop" => serde_json::json!({
+        "claude" => serde_json::json!({
             "mcpServers": {
-                "deps-watch": {
-                    "command": exe,
-                    "args": ["mcp"]
+                "deps-watch": { "command": exe, "args": ["mcp"] }
+            }
+        }),
+        "opencode" => serde_json::json!({
+            "$schema": "https://opencode.ai/config.json",
+            "mcp": {
+                "servers": {
+                    "deps-watch": { "type": "local", "command": [exe, "mcp"] }
                 }
             }
         }),
+        "vscode" => serde_json::json!({
+            "servers": {
+                "deps-watch": { "type": "stdio", "command": exe, "args": ["mcp"] }
+            }
+        }),
+        "dsh" => {
+            // DSH config is a Cordis patch, not JSON.
+            let yaml = format!(
+                "- insert:\n    - id: deps-watch-mcp\n      name: '@deepseek-ai/dsh-mcp-client'\n      config:\n        serverName: deps-watch\n        transport: stdio\n        command: '{}'\n        args: ['mcp']\n        failOnStartupError: true\n",
+                exe.replace('\'', "''")
+            );
+            println!("{yaml}");
+            if let Some(u) = docs_url(target) {
+                eprintln!(
+                    "hint: dsh takes a Cordis patch (`dsh web --patch FILE` or merge into $DSH_HOME/cordis.patch.yml); docs: {u}"
+                );
+            }
+            return;
+        }
+        // zed (default) and any unknown target already normalized to it
         _ => serde_json::json!({
             "context_servers": {
-                "deps-watch": {
-                    "command": {
-                        "path": exe,
-                        "args": ["mcp"]
-                    }
-                }
+                "deps-watch": { "command": exe, "args": ["mcp"] }
             }
         }),
     };
     println!("{}", serde_json::to_string_pretty(&cfg).unwrap_or_default());
+    if let Some(u) = docs_url(target) {
+        eprintln!("hint: config docs for {target}: {u}");
+    }
 }
 
 fn proxy_from_env() -> Option<deps_watch::http::Proxy> {

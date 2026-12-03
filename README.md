@@ -107,36 +107,75 @@ hint instead of failing hard.
 `scan_dependencies` with arguments `project`, `include_changelogs`,
 `include_security` and `include_transitive`.
 
-Quick install — `deps-watch mcp-config` prints a config with the absolute path of
-the running binary.
+Quick install — `deps-watch mcp-config --target T` prints a ready-to-paste config
+with the absolute path of the running binary:
 
-Zed (`settings.json` → `context_servers`):
+| Target | Docs |
+|---|---|
+| `zed` (default) | [zed.dev/docs/ai/mcp](https://zed.dev/docs/ai/mcp) |
+| `claude` | [modelcontextprotocol.io/quickstart/user](https://modelcontextprotocol.io/quickstart/user) |
+| `opencode` | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers) |
+| `vscode` | [code.visualstudio.com/docs/agent-customization/mcp-servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers) |
+| `dsh` | [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
+
+Zed (`settings.json`):
 
 ```json
 {
   "context_servers": {
-    "deps-watch": {
-      "command": {
-        "path": "/abs/path/to/deps-watch",
-        "args": ["mcp"]
-      }
-    }
+    "deps-watch": { "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
   }
 }
 ```
 
-Claude-style clients (DSH, Claude Desktop, Codex, … → `mcpServers`):
+Claude-style clients (`mcpServers`):
 
 ```json
 {
   "mcpServers": {
-    "deps-watch": {
-      "command": "/abs/path/to/deps-watch",
-      "args": ["mcp"]
+    "deps-watch": { "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
+  }
+}
+```
+
+OpenCode V2 (`opencode.jsonc`):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "deps-watch": { "type": "local", "command": ["/abs/path/to/deps-watch", "mcp"] }
     }
   }
 }
 ```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "deps-watch": { "type": "stdio", "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
+  }
+}
+```
+
+DSH takes a Cordis patch (YAML), not JSON — `--target dsh` prints it:
+
+```yaml
+- insert:
+    - id: deps-watch-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: deps-watch
+        transport: stdio
+        command: '/abs/path/to/deps-watch'
+        args: ['mcp']
+        failOnStartupError: true
+```
+
+Apply it with `dsh web --patch FILE` or merge it into `$DSH_HOME/cordis.patch.yml`.
 
 ## Ecosystems
 
