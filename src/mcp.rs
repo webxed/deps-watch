@@ -26,12 +26,12 @@ pub fn serve() {
             continue;
         }
         let result = match method {
-            "initialize" => Some(json!({
+            "initialize" => Ok(json!({
                 "protocolVersion": "2024-11-05",
                 "capabilities": { "tools": {} },
                 "serverInfo": { "name": "deps-watch", "version": env!("CARGO_PKG_VERSION") }
             })),
-            "tools/list" => Some(json!({
+            "tools/list" => Ok(json!({
                 "tools": [{
                     "name": "scan_dependencies",
                     "description": "Find available dependency updates for a project (Rust/Python/Dart/Node/Go/PHP/C#/Ruby/Java) without git operations. Returns JSON.",
@@ -47,12 +47,18 @@ pub fn serve() {
                     }
                 }]
             })),
-            "tools/call" => Some(call_tool(req.get("params"))),
-            "ping" => Some(json!({})),
-            _ => None,
+            "tools/call" => Ok(call_tool(req.get("params"))),
+            "ping" => Ok(json!({})),
+            _ => Err(format!("method not found: {method}")),
         };
-        let Some(result) = result else { continue };
-        let resp = json!({ "jsonrpc": "2.0", "id": id, "result": result });
+        let resp = match result {
+            Ok(result) => json!({ "jsonrpc": "2.0", "id": id, "result": result }),
+            Err(message) => json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "error": { "code": -32601, "message": message }
+            }),
+        };
         let _ = writeln!(stdout, "{resp}");
         let _ = stdout.flush();
     }

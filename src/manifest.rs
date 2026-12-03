@@ -625,13 +625,17 @@ fn xml_tag<'a>(block: &'a str, tag: &str) -> Option<&'a str> {
 /// Expand `${prop}` placeholders; `None` if a property is unknown.
 fn resolve(props: &HashMap<String, String>, s: &str) -> Option<String> {
     let mut out = s.to_string();
-    while let Some(start) = out.find("${") {
+    // Bounded: a self-referential property (`<a>${a}</a>`) must not hang the scan.
+    for _ in 0..32 {
+        let Some(start) = out.find("${") else {
+            return Some(out);
+        };
         let end = out[start..].find('}')? + start;
         let key = &out[start + 2..end];
         let val = props.get(key)?;
         out = format!("{}{}{}", &out[..start], val, &out[end + 1..]);
     }
-    Some(out)
+    None
 }
 
 fn strip_block_comments(text: &str) -> String {
@@ -1064,7 +1068,7 @@ mod tests {
             "go.sum",
             "golang.org/x/sys v0.50.0 h1:abc\ngolang.org/x/sys v0.50.0/go.mod h1:abc\n",
         );
-        let locks = collect_go_sums(&[p.clone()]);
+        let locks = collect_go_sums(std::slice::from_ref(&p));
         let m = locks.get(&p).unwrap();
         assert_eq!(m.get("golang.org/x/sys"), Some(&"v0.50.0".to_string()));
     }
@@ -1084,6 +1088,13 @@ mod tests {
         assert_eq!(resolve(&props, "${v}"), Some("1.2.3".to_string()));
         assert_eq!(resolve(&props, "plain"), Some("plain".to_string()));
         assert_eq!(resolve(&props, "${missing}"), None);
+    }
+
+    #[test]
+    fn resolve_stops_on_self_reference() {
+        let mut props = HashMap::new();
+        props.insert("a".to_string(), "${a}".to_string());
+        assert_eq!(resolve(&props, "${a}"), None);
     }
 
     #[test]

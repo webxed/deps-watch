@@ -1,10 +1,16 @@
 //! Registry lookups: latest version (and repository URL) for a package.
 //! Supports optional mirror base URLs (e.g. discovered from Sonatype Nexus).
+//!
+//! Every loader returns the cache namespace it actually used, so a fallback to
+//! the public registry is cached as `public`, never under the mirror key.
 
 use crate::http::{get_url, https_get};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
+
+/// `(version, repository, cache source)`.
+type Hit = (String, Option<String>, String);
 
 static CARGO_REGISTRY: Mutex<Option<String>> = Mutex::new(None);
 static MIRRORS: LazyLock<Mutex<HashMap<String, String>>> =
@@ -117,29 +123,37 @@ fn cargo_sparse(base: &str, name: &str) -> Result<(String, Option<String>), Stri
     Ok((latest, None))
 }
 
-/// Cache namespace for `ecosystem`: which source the answer comes from.
-fn source_key(ecosystem: &str) -> String {
+/// Cache namespace of the public registry for `ecosystem`.
+fn public_key(ecosystem: &str) -> &'static str {
+    if ecosystem == "cargo" {
+        "crates.io"
+    } else {
+        "public"
+    }
+}
+
+/// Cache namespace of the configured (non-public) source, if any.
+fn configured_source(ecosystem: &str) -> Option<String> {
     match ecosystem {
         "cargo" => {
             if let Some(r) = CARGO_REGISTRY.lock().unwrap().clone() {
-                return format!("cargo-registry:{r}");
+                return Some(format!("cargo-registry:{r}"));
             }
-            match mirror("cargo") {
-                Some(m) => format!("mirror:{m}"),
-                None => "crates.io".to_string(),
-            }
+            mirror("cargo").map(|m| format!("mirror:{m}"))
         }
-        _ => match mirror(ecosystem) {
-            Some(m) => format!("mirror:{m}"),
-            None => "public".to_string(),
-        },
+        _ => mirror(ecosystem).map(|m| format!("mirror:{m}")),
     }
+}
+
+/// Namespace used for the cache lookup: the configured source, else public.
+fn source_key(ecosystem: &str) -> String {
+    configured_source(ecosystem).unwrap_or_else(|| public_key(ecosystem).to_string())
 }
 
 /// `(latest version, repository URL, from_cache)` for `name` in `ecosystem`.
 pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>, bool), String> {
-    let source = source_key(ecosystem);
-    if let Some((ver, repo)) = crate::cache::get(&source, ecosystem, name) {
+    let lookup_source = source_key(ecosystem);
+    if let Some((ver, repo)) = crate::cache::get(&lookup_source, ecosystem, name) {
         return Ok((ver, repo, true));
     }
     let result = match ecosystem {
@@ -155,7 +169,7 @@ pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>, boo
         _ => Err(format!("unknown ecosystem: {ecosystem}")),
     };
     match result {
-        Ok((ver, repo)) => {
+        Ok((ver, repo, source)) => {
             crate::cache::put(&source, ecosystem, name, &ver, repo.as_deref());
             Ok((ver, repo, false))
         }
@@ -163,13 +177,14 @@ pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>, boo
     }
 }
 
-fn cargo(name: &str) -> Result<(String, Option<String>), String> {
+fn cargo(name: &str) -> Result<Hit, String> {
     if let Some(base) = CARGO_REGISTRY.lock().unwrap().clone() {
-        return cargo_sparse(&base, name);
+        let (ver, repo) = cargo_sparse(&base, name)?;
+        return Ok((ver, repo, format!("cargo-registry:{base}")));
     }
     if let Some(base) = mirror("cargo") {
-        if let Ok(r) = cargo_sparse(&base, name) {
-            return Ok(r);
+        if let Ok((ver, repo)) = cargo_sparse(&base, name) {
+            return Ok((ver, repo, format!("mirror:{base}")));
         }
     }
     let v = json("crates.io", &format!("/api/v1/crates/{name}"))?;
@@ -181,7 +196,7 @@ fn cargo(name: &str) -> Result<(String, Option<String>), String> {
         .ok_or("crates.io: no version")?
         .to_string();
     let repo = c.get("repository").and_then(|x| x.as_str()).map(String::from);
-    Ok((ver, repo))
+    Ok((ver, repo, "crates.io".to_string()))
 }
 
 /// PEP 503 normalized project name (lowercase, runs of `-_.` collapse to `-`).
@@ -242,13 +257,12 @@ fn parse_simple_versions(html: &str, name: &str) -> Vec<String> {
     out
 }
 
-fn pypi(name: &str) -> Result<(String, Option<String>), String> {
+fn pypi(name: &str) -> Result<Hit, String> {
     if let Some(base) = mirror("pypi") {
         let url = format!("{}/simple/{}/", base.trim_end_matches('/'), pep503(name));
         if let Ok(html) = get_url(&url) {
-            let versions = parse_simple_versions(&html, name);
-            if let Some(latest) = latest_of(&versions) {
-                return Ok((latest, None));
+            if let Some(latest) = latest_of(&parse_simple_versions(&html, name)) {
+                return Ok((latest, None, format!("mirror:{base}")));
             }
         }
     }
@@ -268,15 +282,10 @@ fn pypi(name: &str) -> Result<(String, Option<String>), String> {
         })
         .and_then(|x| x.as_str())
         .map(String::from);
-    Ok((ver, repo))
+    Ok((ver, repo, "public".to_string()))
 }
 
-fn npm(name: &str) -> Result<(String, Option<String>), String> {
-    let v = match mirror("npm") {
-        Some(base) => json_url(&format!("{}/{}", base.trim_end_matches('/'), name))
-            .or_else(|_| json("registry.npmjs.org", &format!("/{name}")))?,
-        None => json("registry.npmjs.org", &format!("/{name}"))?,
-    };
+fn parse_npm(v: &Value) -> Result<(String, Option<String>), String> {
     let ver = v
         .get("dist-tags")
         .and_then(|t| t.get("latest"))
@@ -291,7 +300,19 @@ fn npm(name: &str) -> Result<(String, Option<String>), String> {
     Ok((ver, repo))
 }
 
-fn pubdev(name: &str) -> Result<(String, Option<String>), String> {
+fn npm(name: &str) -> Result<Hit, String> {
+    if let Some(base) = mirror("npm") {
+        if let Ok(v) = json_url(&format!("{}/{}", base.trim_end_matches('/'), name)) {
+            let (ver, repo) = parse_npm(&v)?;
+            return Ok((ver, repo, format!("mirror:{base}")));
+        }
+    }
+    let v = json("registry.npmjs.org", &format!("/{name}"))?;
+    let (ver, repo) = parse_npm(&v)?;
+    Ok((ver, repo, "public".to_string()))
+}
+
+fn pubdev(name: &str) -> Result<Hit, String> {
     let v = json("pub.dev", &format!("/api/packages/{name}"))?;
     let latest = v.get("latest").ok_or("pub.dev: no latest")?;
     let ver = latest
@@ -304,37 +325,29 @@ fn pubdev(name: &str) -> Result<(String, Option<String>), String> {
         .and_then(|p| p.get("repository").or_else(|| p.get("homepage")))
         .and_then(|x| x.as_str())
         .map(String::from);
-    Ok((ver, repo))
+    Ok((ver, repo, "public".to_string()))
 }
 
-fn goproxy(module: &str) -> Result<(String, Option<String>), String> {
-    let body = match mirror("go") {
-        Some(base) => {
-            let url = format!(
-                "{}/{}/@latest",
-                base.trim_end_matches('/'),
-                go_escape(module)
-            );
-            match get_url(&url) {
-                Ok(b) => b,
-                Err(_) => https_get(
-                    "proxy.golang.org",
-                    &format!("/{}/@latest", go_escape(module)),
-                )?,
+fn goproxy(module: &str) -> Result<Hit, String> {
+    let escaped = go_escape(module);
+    if let Some(base) = mirror("go") {
+        let url = format!("{}/{}/@latest", base.trim_end_matches('/'), escaped);
+        if let Ok(body) = get_url(&url) {
+            if let Ok(v) = serde_json::from_str::<Value>(&body) {
+                if let Some(ver) = v.get("Version").and_then(|x| x.as_str()) {
+                    return Ok((ver.to_string(), go_repo(module), format!("mirror:{base}")));
+                }
             }
         }
-        None => https_get(
-            "proxy.golang.org",
-            &format!("/{}/@latest", go_escape(module)),
-        )?,
-    };
+    }
+    let body = https_get("proxy.golang.org", &format!("/{escaped}/@latest"))?;
     let v = serde_json::from_str::<Value>(&body).map_err(|e| format!("go: json: {e}"))?;
     let ver = v
         .get("Version")
         .and_then(|x| x.as_str())
         .ok_or("go: no Version")?
         .to_string();
-    Ok((ver, go_repo(module)))
+    Ok((ver, go_repo(module), "public".to_string()))
 }
 
 fn xml_tag(block: &str, tag: &str) -> Option<String> {
@@ -366,11 +379,20 @@ fn max_version<'a, I: Iterator<Item = &'a String>>(iter: I) -> Option<String> {
     best.cloned()
 }
 
-fn maven(name: &str) -> Result<(String, Option<String>), String> {
+fn maven(name: &str) -> Result<Hit, String> {
     let Some((group, artifact)) = name.split_once(':') else {
         return Err(format!("maven: bad coordinate {name}"));
     };
-    let base = mirror("maven").unwrap_or_else(|| "https://repo1.maven.org/maven2".to_string());
+    let (base, source) = match mirror("maven") {
+        Some(m) => {
+            let source = format!("mirror:{m}");
+            (m, source)
+        }
+        None => (
+            "https://repo1.maven.org/maven2".to_string(),
+            "public".to_string(),
+        ),
+    };
     let url = format!(
         "{}/{}/{}/maven-metadata.xml",
         base.trim_end_matches('/'),
@@ -390,9 +412,7 @@ fn maven(name: &str) -> Result<(String, Option<String>), String> {
     }
     let stable: Vec<String> = all
         .iter()
-        .filter(|v| {
-            !is_prerelease(v) && v.chars().next().is_some_and(|c| c.is_ascii_digit())
-        })
+        .filter(|v| !is_prerelease(v) && v.chars().next().is_some_and(|c| c.is_ascii_digit()))
         .cloned()
         .collect();
     let latest = max_version(stable.iter())
@@ -400,10 +420,10 @@ fn maven(name: &str) -> Result<(String, Option<String>), String> {
         .or_else(|| xml_tag(&body, "latest"))
         .or_else(|| max_version(all.iter()))
         .ok_or_else(|| format!("maven: no version for {name}"))?;
-    Ok((latest, None))
+    Ok((latest, None, source))
 }
 
-fn composer(name: &str) -> Result<(String, Option<String>), String> {
+fn composer(name: &str) -> Result<Hit, String> {
     let v = json("repo.packagist.org", &format!("/p2/{name}.json"))?;
     let list = v
         .get("packages")
@@ -418,31 +438,14 @@ fn composer(name: &str) -> Result<(String, Option<String>), String> {
                     .and_then(|s| s.get("url"))
                     .and_then(|x| x.as_str())
                     .map(String::from);
-                return Ok((ver.trim_start_matches('v').to_string(), repo));
+                return Ok((ver.trim_start_matches('v').to_string(), repo, "public".to_string()));
             }
         }
     }
     Err("packagist: no stable version".into())
 }
 
-fn nuget(name: &str) -> Result<(String, Option<String>), String> {
-    let v = match mirror("nuget") {
-        Some(base) => json_url(&format!(
-            "{}/v3-flatcontainer/{}/index.json",
-            base.trim_end_matches('/'),
-            name.to_lowercase()
-        ))
-        .or_else(|_| {
-            json(
-                "api.nuget.org",
-                &format!("/v3-flatcontainer/{}/index.json", name.to_lowercase()),
-            )
-        })?,
-        None => json(
-            "api.nuget.org",
-            &format!("/v3-flatcontainer/{}/index.json", name.to_lowercase()),
-        )?,
-    };
+fn parse_nuget(v: &Value) -> Result<(String, Option<String>), String> {
     let versions = v
         .get("versions")
         .and_then(|x| x.as_array())
@@ -461,15 +464,21 @@ fn nuget(name: &str) -> Result<(String, Option<String>), String> {
     Ok((ver, None))
 }
 
-fn rubygems(name: &str) -> Result<(String, Option<String>), String> {
-    let v = match mirror("ruby") {
-        Some(base) => json_url(&format!(
-            "{}/api/v1/versions/{name}.json",
-            base.trim_end_matches('/')
-        ))
-        .or_else(|_| json("rubygems.org", &format!("/api/v1/versions/{name}.json")))?,
-        None => json("rubygems.org", &format!("/api/v1/versions/{name}.json"))?,
-    };
+fn nuget(name: &str) -> Result<Hit, String> {
+    let path = format!("/v3-flatcontainer/{}/index.json", name.to_lowercase());
+    if let Some(base) = mirror("nuget") {
+        let url = format!("{}/v3-flatcontainer/{}/index.json", base.trim_end_matches('/'), name.to_lowercase());
+        if let Ok(v) = json_url(&url) {
+            let (ver, repo) = parse_nuget(&v)?;
+            return Ok((ver, repo, format!("mirror:{base}")));
+        }
+    }
+    let v = json("api.nuget.org", &path)?;
+    let (ver, repo) = parse_nuget(&v)?;
+    Ok((ver, repo, "public".to_string()))
+}
+
+fn parse_rubygems(v: &Value) -> Result<(String, Option<String>), String> {
     for entry in v.as_array().ok_or("rubygems: not an array")? {
         let pre = entry
             .get("prerelease")
@@ -485,6 +494,20 @@ fn rubygems(name: &str) -> Result<(String, Option<String>), String> {
         }
     }
     Err("rubygems: no stable version".into())
+}
+
+fn rubygems(name: &str) -> Result<Hit, String> {
+    let path = format!("/api/v1/versions/{name}.json");
+    if let Some(base) = mirror("ruby") {
+        let url = format!("{}/api/v1/versions/{name}.json", base.trim_end_matches('/'));
+        if let Ok(v) = json_url(&url) {
+            let (ver, repo) = parse_rubygems(&v)?;
+            return Ok((ver, repo, format!("mirror:{base}")));
+        }
+    }
+    let v = json("rubygems.org", &path)?;
+    let (ver, repo) = parse_rubygems(&v)?;
+    Ok((ver, repo, "public".to_string()))
 }
 
 #[cfg(test)]
@@ -542,7 +565,7 @@ mod tests {
 
     #[test]
     fn max_version_picks_highest() {
-        let v = vec!["1.2.0".to_string(), "1.10.0".to_string(), "1.3.5".to_string()];
+        let v = ["1.2.0".to_string(), "1.10.0".to_string(), "1.3.5".to_string()];
         assert_eq!(max_version(v.iter()).as_deref(), Some("1.10.0"));
         let empty: Vec<String> = vec![];
         assert_eq!(max_version(empty.iter()), None);
@@ -569,5 +592,14 @@ mod tests {
         assert_eq!(xml_tag(block, "release").as_deref(), Some("1.2.3"));
         assert_eq!(xml_tag(block, "latest").as_deref(), Some("1.2.4"));
         assert_eq!(xml_tag(block, "missing"), None);
+    }
+
+    #[test]
+    fn cache_source_keys_default_to_public() {
+        assert_eq!(public_key("cargo"), "crates.io");
+        assert_eq!(public_key("npm"), "public");
+        // No mirror is configured in tests.
+        assert_eq!(source_key("npm"), "public");
+        assert_eq!(source_key("cargo"), "crates.io");
     }
 }

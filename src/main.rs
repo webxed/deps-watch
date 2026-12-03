@@ -139,6 +139,17 @@ fn print_mcp_config(args: &[String]) {
     }
 }
 
+/// Consume the next argument as a value unless it looks like another flag.
+fn next_value<'a>(args: &'a [String], i: &mut usize) -> Option<&'a str> {
+    match args.get(*i + 1) {
+        Some(v) if !v.starts_with('-') => {
+            *i += 1;
+            Some(v.as_str())
+        }
+        _ => None,
+    }
+}
+
 fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
     for var in [
         "HTTPS_PROXY",
@@ -221,67 +232,43 @@ fn main() {
             "--transitive" => transitive = true,
             "--quiet" | "-q" => quiet = true,
             "--no-cache" => no_cache = true,
-            "--timeout" => {
-                i += 1;
-                match args.get(i).and_then(|s| s.parse::<u64>().ok()) {
-                    Some(v) => timeout_secs = v,
-                    None => eprintln!("hint: --timeout expects seconds; using 20"),
-                }
-            }
-            "--max-time" => {
-                i += 1;
-                match args.get(i).and_then(|s| s.parse::<u64>().ok()) {
-                    Some(v) => max_time_secs = v,
-                    None => eprintln!("hint: --max-time expects seconds; ignoring"),
-                }
-            }
-            "--cache-ttl" => {
-                i += 1;
-                match args.get(i).and_then(|s| s.parse::<u64>().ok()) {
-                    Some(v) => cache_ttl_secs = v,
-                    None => eprintln!("hint: --cache-ttl expects seconds; using 3600"),
-                }
-            }
-            "--cache-dir" => {
-                i += 1;
-                match args.get(i) {
-                    Some(v) => cache_dir = Some(std::path::PathBuf::from(v)),
-                    None => eprintln!("hint: --cache-dir expects a directory; using the default"),
-                }
-            }
-            "--proxy" => {
-                i += 1;
-                match args.get(i) {
-                    Some(v) => match deps_watch::http::parse_proxy(v) {
-                        Ok(p) => proxy = Some(p),
-                        Err(e) => eprintln!("hint: bad --proxy ({e}); ignoring the proxy"),
-                    },
-                    None => eprintln!(
-                        "hint: --proxy expects a URL (socks5://, socks4a://, http://, https://); ignoring"
-                    ),
-                }
-            }
-            "--cargo-registry" => {
-                i += 1;
-                match args.get(i) {
-                    Some(v) => cargo_registry = Some(v.clone()),
-                    None => eprintln!("hint: --cargo-registry expects a URL; ignoring"),
-                }
-            }
-            "--nexus" => {
-                i += 1;
-                match args.get(i) {
-                    Some(v) => nexus = Some(v.clone()),
-                    None => eprintln!("hint: --nexus expects a URL; ignoring"),
-                }
-            }
-            "--ca-cert" => {
-                i += 1;
-                match args.get(i) {
-                    Some(v) => ca_cert = Some(v.clone()),
-                    None => eprintln!("hint: --ca-cert expects a PEM file; ignoring"),
-                }
-            }
+            "--timeout" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
+                Some(v) => timeout_secs = v,
+                None => eprintln!("hint: --timeout expects seconds; using 20"),
+            },
+            "--max-time" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
+                Some(v) => max_time_secs = v,
+                None => eprintln!("hint: --max-time expects seconds; ignoring"),
+            },
+            "--cache-ttl" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
+                Some(v) => cache_ttl_secs = v,
+                None => eprintln!("hint: --cache-ttl expects seconds; using 3600"),
+            },
+            "--cache-dir" => match next_value(&args, &mut i) {
+                Some(v) => cache_dir = Some(std::path::PathBuf::from(v)),
+                None => eprintln!("hint: --cache-dir expects a directory; using the default"),
+            },
+            "--proxy" => match next_value(&args, &mut i) {
+                Some(v) => match deps_watch::http::parse_proxy(v) {
+                    Ok(p) => proxy = Some(p),
+                    Err(e) => eprintln!("hint: bad --proxy ({e}); ignoring the proxy"),
+                },
+                None => eprintln!(
+                    "hint: --proxy expects a URL (socks5://, socks4a://, http://, https://); ignoring"
+                ),
+            },
+            "--cargo-registry" => match next_value(&args, &mut i) {
+                Some(v) => cargo_registry = Some(v.to_string()),
+                None => eprintln!("hint: --cargo-registry expects a URL; ignoring"),
+            },
+            "--nexus" => match next_value(&args, &mut i) {
+                Some(v) => nexus = Some(v.to_string()),
+                None => eprintln!("hint: --nexus expects a URL; ignoring"),
+            },
+            "--ca-cert" => match next_value(&args, &mut i) {
+                Some(v) => ca_cert = Some(v.to_string()),
+                None => eprintln!("hint: --ca-cert expects a PEM file; ignoring"),
+            },
             other if other.starts_with('-') && other != "-" => {
                 eprintln!("hint: unknown option `{other}`. Run `deps-watch --help`.");
                 std::process::exit(2);
@@ -363,7 +350,8 @@ fn main() {
     }
 
     if !report.timed_out {
-        std::process::exit(if report.errors == 0 { 0 } else { 1 });
+        let failed = report.errors + report.security_errors;
+        std::process::exit(if failed == 0 { 0 } else { 1 });
     }
     std::process::exit(3);
 }

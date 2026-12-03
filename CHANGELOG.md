@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.13.0 - 2026-12-04
+Audit #2 fixes (journal: `docs/AUDIT-2026-12-04-2.md`).
+
+- exit code now counts `security_errors` too: an OSV-only outage exits `1`
+  instead of `0` (the previous audit fix was incomplete).
+- MCP: unknown methods get a JSON-RPC error `-32601` instead of silence, so
+  OpenCode's `server/discover` probe fails fast instead of waiting for the
+  startup timeout.
+- pom: `${property}` expansion is bounded, so self-referential properties no
+  longer hang the scan.
+- cache: a fallback to the public registry is cached under `public`, never under
+  the mirror key.
+- CLI: `--timeout --json` no longer swallows the next flag as a value.
+- tests: 54 unit + 6 CLI integration tests (was 52/0).
+
 ## 0.12.0 - 2026-12-04
 - `mcp-config --target` now supports `zed`, `claude`, `opencode` (V2 `mcp.servers`),
   `vscode` (`.vscode/mcp.json`) and `dsh` (Cordis YAML patch). Each run prints the
