@@ -42,6 +42,13 @@ deps-watch /path/to/project --cargo-registry https://nexus.example.com/repositor
 # автоподхват мироров из инстанса Nexus
 deps-watch /path/to/project --nexus https://nexus.example.com
 
+# управление кэшем (включён по умолчанию, TTL 1 час)
+deps-watch /path/to/project --cache-ttl 600 --cache-dir /tmp/dw
+deps-watch /path/to/project --no-cache
+
+# вывести JSON Schema отчёта
+deps-watch schema
+
 # MCP-сервер по stdio (инструмент scan_dependencies)
 deps-watch mcp
 ```
@@ -82,6 +89,14 @@ CVE и родные фиды остальных экосистем — один 
 - `--nexus URL` — читает REST API Nexus (`GET /service/rest/v1/repositories`) и
   подхватывает proxy-репозитории как мироры по форматам (npm, PyPI, NuGet,
   RubyGems, Cargo, Go); PyPI — через simple index, Cargo — через sparse index.
+
+## JSON-схема и кэш
+
+- `deps-watch schema` печатает JSON Schema отчёта (`--json`); она же вшита в
+  `src/report.schema.json`.
+- Ответы реестров кэшируются на диске (по умолчанию `LOCALAPPDATA` / `XDG_CACHE_HOME`,
+  либо `--cache-dir DIR`) с TTL 1 час (`--cache-ttl SECS`); `--no-cache` отключает.
+  Попадания в кэш помечаются `[cached]` в прогрессе.
 
 ## Устройство
 

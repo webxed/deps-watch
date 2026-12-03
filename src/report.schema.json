@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/webxed/deps-watch/schema/report.schema.json",
+  "title": "deps-watch report",
+  "description": "Report printed by `deps-watch <project> --json`. Progress goes to stderr; this document is on stdout.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "total", "errors", "timed_out", "outdated", "security"],
+  "properties": {
+    "project": { "type": "string", "description": "Absolute project path" },
+    "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
+    "errors": { "type": "integer", "minimum": 0, "description": "Registry lookups that failed" },
+    "timed_out": { "type": "boolean", "description": "True when the overall --max-time deadline truncated the scan" },
+    "outdated": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog"],
+        "properties": {
+          "ecosystem": {
+            "type": "string",
+            "enum": ["cargo", "pypi", "pub", "npm", "go", "composer", "nuget", "ruby", "maven"]
+          },
+          "name": { "type": "string" },
+          "current": { "type": "string", "description": "Version in use (from a lockfile when present)" },
+          "latest": { "type": "string" },
+          "bump": {
+            "type": ["string", "null"],
+            "enum": ["major", "minor", "patch", null],
+            "description": "SemVer bump class; pre-1.0 minor bumps count as major"
+          },
+          "repo": { "type": ["string", "null"], "description": "Source repository URL, if known" },
+          "changelog": { "type": ["string", "null"], "description": "Changelog snippet when --changelogs is used" }
+        }
+      }
+    },
+    "security": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "current", "vulns"],
+        "properties": {
+          "ecosystem": { "type": "string" },
+          "name": { "type": "string" },
+          "current": { "type": "string" },
+          "vulns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "summary", "aliases", "severity"],
+              "properties": {
+                "id": { "type": "string", "description": "Advisory id (GHSA/RUSTSEC/PYSEC/CVE…)" },
+                "summary": { "type": "string" },
+                "aliases": { "type": "array", "items": { "type": "string" } },
+                "severity": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

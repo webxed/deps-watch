@@ -2,9 +2,11 @@
 //!
 //! ```text
 //! deps-watch mcp
+//! deps-watch schema                      # print the report JSON Schema
 //! deps-watch [scan] <project> [--json] [--changelogs] [--security]
 //!                    [--timeout SECS] [--max-time SECS]
-//!                    [--proxy URL] [--cargo-registry URL] [--quiet]
+//!                    [--proxy URL] [--cargo-registry URL] [--nexus URL]
+//!                    [--no-cache] [--cache-ttl SECS] [--cache-dir DIR] [--quiet]
 //! ```
 
 fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
@@ -30,10 +32,19 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
 
+    // MCP mode.
     if args.first().map(|s| s == "mcp").unwrap_or(false) {
         deps_watch::mcp::serve();
         return;
     }
+
+    // JSON Schema mode.
+    if args.first().map(|s| s == "schema").unwrap_or(false) || args.iter().any(|a| a == "--schema")
+    {
+        print!("{}", include_str!("report.schema.json"));
+        return;
+    }
+
     if args.first().map(|s| s == "scan").unwrap_or(false) {
         args.remove(0);
     }
@@ -47,6 +58,9 @@ fn main() {
     let mut proxy: Option<deps_watch::http::Proxy> = None;
     let mut cargo_registry: Option<String> = None;
     let mut nexus: Option<String> = None;
+    let mut no_cache = false;
+    let mut cache_ttl_secs = 3600u64;
+    let mut cache_dir: Option<std::path::PathBuf> = None;
     let mut project: Option<String> = None;
 
     let mut i = 0;
@@ -56,6 +70,7 @@ fn main() {
             "--changelogs" => changelogs = true,
             "--security" => security = true,
             "--quiet" | "-q" => quiet = true,
+            "--no-cache" => no_cache = true,
             "--timeout" => {
                 i += 1;
                 timeout_secs = args.get(i).and_then(|s| s.parse().ok()).unwrap_or(20);
@@ -63,6 +78,17 @@ fn main() {
             "--max-time" => {
                 i += 1;
                 max_time_secs = args.get(i).and_then(|s| s.parse().ok()).unwrap_or(0);
+            }
+            "--cache-ttl" => {
+                i += 1;
+                cache_ttl_secs = args
+                    .get(i)
+                    .and_then(|s| s.parse().ok())
+                    .unwrap_or(3600);
+            }
+            "--cache-dir" => {
+                i += 1;
+                cache_dir = args.get(i).map(std::path::PathBuf::from);
             }
             "--proxy" => {
                 i += 1;
@@ -99,7 +125,7 @@ fn main() {
 
     let Some(project) = project else {
         eprintln!(
-            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--timeout SECS] [--max-time SECS] [--proxy URL] [--cargo-registry URL] [--nexus URL] [--quiet] | deps-watch mcp"
+            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--timeout SECS] [--max-time SECS] [--proxy URL] [--cargo-registry URL] [--nexus URL] [--no-cache] [--cache-ttl SECS] [--cache-dir DIR] [--quiet] | deps-watch mcp | deps-watch schema"
         );
         std::process::exit(2);
     };
@@ -132,6 +158,10 @@ fn main() {
         }
     }
     deps_watch::http::set_timeout_secs(timeout_secs);
+    if !no_cache && cache_ttl_secs > 0 {
+        let path = cache_dir.or_else(deps_watch::cache::default_dir);
+        deps_watch::cache::init(path, cache_ttl_secs);
+    }
 
     let deadline = if max_time_secs > 0 {
         Some(std::time::Instant::now() + std::time::Duration::from_secs(max_time_secs))
@@ -146,6 +176,7 @@ fn main() {
         deadline,
     };
     let report = deps_watch::scan::run(std::path::Path::new(&project), &opts);
+    deps_watch::cache::save();
 
     if json_mode {
         println!(

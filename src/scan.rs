@@ -95,18 +95,19 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         }
                         let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
                         match registry::query(d.ecosystem, &d.name) {
-                            Ok((latest, repo)) => {
+                            Ok((latest, repo, cached)) => {
+                                let tag = if cached { " [cached]" } else { "" };
                                 if latest == d.current {
                                     if !quiet {
                                         eprintln!(
-                                            "  [{k}/{total}] [{}] {}: {} (up to date)",
+                                            "  [{k}/{total}] [{}] {}: {} (up to date){tag}",
                                             d.ecosystem, d.name, d.current
                                         );
                                     }
                                 } else {
                                     if !quiet {
                                         eprintln!(
-                                            "  [{k}/{total}] [{}] {}: {} -> {}",
+                                            "  [{k}/{total}] [{}] {}: {} -> {}{tag}",
                                             d.ecosystem, d.name, d.current, latest
                                         );
                                     }

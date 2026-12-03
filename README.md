@@ -42,6 +42,13 @@ deps-watch /path/to/project --cargo-registry https://nexus.example.com/repositor
 # discover per-format mirrors from a Nexus instance
 deps-watch /path/to/project --nexus https://nexus.example.com
 
+# cache control (on by default, 1h TTL)
+deps-watch /path/to/project --cache-ttl 600 --cache-dir /tmp/dw
+deps-watch /path/to/project --no-cache
+
+# print the report JSON Schema
+deps-watch schema
+
 # MCP server over stdio (tool: scan_dependencies)
 deps-watch mcp
 ```
@@ -87,6 +94,15 @@ covers all eight registries. Findings appear under `security` in the JSON
   (`GET /service/rest/v1/repositories`) and adopts proxy repositories as
   per-format mirrors (npm, PyPI, NuGet, RubyGems, Cargo, Go); PyPI uses the
   simple index, Cargo the sparse index, the rest their native API paths.
+
+## JSON schema and cache
+
+- `deps-watch schema` prints the JSON Schema for the `--json` report (also
+  embedded at `src/report.schema.json`).
+- Registry responses are cached on disk (default: `LOCALAPPDATA` on Windows,
+  `XDG_CACHE_HOME`/`~/.cache` elsewhere, overridable with `--cache-dir DIR`) with
+  a 1-hour TTL (`--cache-ttl SECS`); `--no-cache` disables it. Cache hits show
+  `[cached]` in the progress.
 
 ## Design
 

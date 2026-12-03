@@ -6,6 +6,7 @@
 //! advisories (OSV.dev / RustSec), and emits JSON. Usable as a CLI
 //! (`deps-watch scan <project>`) or an MCP server (`deps-watch mcp`).
 
+pub mod cache;
 pub mod changelog;
 pub mod http;
 pub mod manifest;

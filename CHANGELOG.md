@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 - 2026-12-04
+- `deps-watch schema` prints the report JSON Schema (also embedded at
+  `src/report.schema.json`) for pipelines to validate against.
+- On-disk registry response cache with TTL (`--cache-ttl`, `--cache-dir`,
+  `--no-cache`); cache hits show `[cached]` in the progress.
+
 ## 0.7.0 - 2026-12-04
 - Java support: parse `pom.xml` and `build.gradle`/`build.gradle.kts`, look up
   Maven Central (`maven-metadata.xml`, stable versions preferred), and check OSV

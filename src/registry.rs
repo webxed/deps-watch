@@ -117,9 +117,12 @@ fn cargo_sparse(base: &str, name: &str) -> Result<(String, Option<String>), Stri
     Ok((latest, None))
 }
 
-/// `(latest version, repository URL)` for `name` in `ecosystem`.
-pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>), String> {
-    match ecosystem {
+/// `(latest version, repository URL, from_cache)` for `name` in `ecosystem`.
+pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>, bool), String> {
+    if let Some((ver, repo)) = crate::cache::get(ecosystem, name) {
+        return Ok((ver, repo, true));
+    }
+    let result = match ecosystem {
         "cargo" => cargo(name),
         "pypi" => pypi(name),
         "pub" => pubdev(name),
@@ -130,6 +133,13 @@ pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>), St
         "ruby" => rubygems(name),
         "maven" => maven(name),
         _ => Err(format!("unknown ecosystem: {ecosystem}")),
+    };
+    match result {
+        Ok((ver, repo)) => {
+            crate::cache::put(ecosystem, name, &ver, repo.as_deref());
+            Ok((ver, repo, false))
+        }
+        Err(e) => Err(e),
     }
 }
 
