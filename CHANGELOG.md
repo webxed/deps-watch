@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.18.0 - 2026-12-04
+Audit #3 fixes (journal: `docs/AUDIT-2026-12-04-3.md`).
+
+- http: body cap raised 8 → 32 MiB — the 8 MiB cap (0.14.0) rejected large but
+  legitimate registry documents (measured: npm `aws-sdk` full packument 10.1 MiB
+  failed with `body too large`). Verified end-to-end: `aws-sdk` resolves again.
+- registry: mirror circuit breaker — a mirror that fails once is skipped for the
+  rest of the run, and the cache lookup key falls back to `public`, so fallback
+  answers are cache hits again (no more double network per request).
+- mcp: requests are handled on worker threads (a long scan no longer blocks
+  `ping`/other calls); the tool gains `timeout_secs` and `max_time_secs`;
+  in-flight work is joined before exit.
+- mcp: strict env parsing — bad `DEPS_WATCH_CACHE_TTL` warns and falls back to
+  3600; `DEPS_WATCH_NO_CACHE=0/false/empty` no longer disables the cache.
+- http: `Host` header now includes non-default ports on plain-HTTP mirror GETs.
+- CLI: `--` separator for project paths starting with `-`; `--schema` documented
+  in `--help`.
+- tests: 68 (59 unit + 9 CLI); MCP protocol test is order-independent; new
+  offline exit-code-1 test via a dead proxy.
+
 ## 0.17.0 - 2026-12-04
 - README (en/ru): cache scope table — what is cached (registry responses only)
   versus what is always fresh (manifests, lockfiles, OSV, changelogs, report).

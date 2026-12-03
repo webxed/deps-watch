@@ -29,6 +29,8 @@ OPTIONS
   --quiet, -q          suppress progress output
   --help, -h           show this help
   --version, -V        show the version
+  --schema             alias for the `schema` subcommand
+  --                   treat all following tokens as positional (project path)
 
 ENVIRONMENT
   HTTPS_PROXY / ALL_PROXY / HTTP_PROXY   proxy used when --proxy is absent
@@ -238,6 +240,9 @@ fn main() {
     }
     let args = expanded;
 
+    // After `--`, every token is positional (project paths may start with `-`).
+    let mut only_positional = false;
+
     let mut json_mode = false;
     let mut changelogs = false;
     let mut security = false;
@@ -300,7 +305,8 @@ fn main() {
                 Some(v) => ca_cert = Some(v.to_string()),
                 None => eprintln!("hint: --ca-cert expects a PEM file; ignoring"),
             },
-            other if other.starts_with('-') && other != "-" => {
+            "--" => only_positional = true,
+            other if !only_positional && other.starts_with('-') && other != "-" => {
                 eprintln!("hint: unknown option `{other}`. Run `deps-watch --help`.");
                 std::process::exit(2);
             }

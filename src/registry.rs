@@ -6,7 +6,7 @@
 
 use crate::http::{get_url, https_get};
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::{LazyLock, Mutex};
 
 /// `(version, repository, cache source)`.
@@ -15,6 +15,11 @@ type Hit = (String, Option<String>, String);
 static CARGO_REGISTRY: Mutex<Option<String>> = Mutex::new(None);
 static MIRRORS: LazyLock<Mutex<HashMap<String, String>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
+/// Ecosystems whose mirror failed in this process run. While flagged, requests
+/// go straight to the public registry (no repeated timeouts) and the cache
+/// lookup key switches to `public`, so fallback answers are cache hits again.
+static MIRROR_DEAD: LazyLock<Mutex<HashSet<String>>> =
+    LazyLock::new(|| Mutex::new(HashSet::new()));
 
 /// Use a cargo sparse registry (e.g. a Nexus Cargo proxy) instead of crates.io.
 pub fn set_cargo_registry(url: Option<String>) {
@@ -28,6 +33,23 @@ pub fn set_mirrors(map: HashMap<String, String>) {
 
 fn mirror(ecosystem: &str) -> Option<String> {
     MIRRORS.lock().unwrap().get(ecosystem).cloned()
+}
+
+fn mirror_alive(ecosystem: &str) -> bool {
+    !MIRROR_DEAD.lock().unwrap().contains(ecosystem)
+}
+
+fn mark_mirror_dead(ecosystem: &str) {
+    MIRROR_DEAD.lock().unwrap().insert(ecosystem.to_string());
+}
+
+/// Configured mirror for `ecosystem`, unless it already failed in this run.
+fn live_mirror(ecosystem: &str) -> Option<String> {
+    if mirror_alive(ecosystem) {
+        mirror(ecosystem)
+    } else {
+        None
+    }
 }
 
 fn json(host: &str, path: &str) -> Result<Value, String> {
@@ -139,9 +161,9 @@ fn configured_source(ecosystem: &str) -> Option<String> {
             if let Some(r) = CARGO_REGISTRY.lock().unwrap().clone() {
                 return Some(format!("cargo-registry:{r}"));
             }
-            mirror("cargo").map(|m| format!("mirror:{m}"))
+            live_mirror("cargo").map(|m| format!("mirror:{m}"))
         }
-        _ => mirror(ecosystem).map(|m| format!("mirror:{m}")),
+        _ => live_mirror(ecosystem).map(|m| format!("mirror:{m}")),
     }
 }
 
@@ -182,9 +204,12 @@ fn cargo(name: &str) -> Result<Hit, String> {
         let (ver, repo) = cargo_sparse(&base, name)?;
         return Ok((ver, repo, format!("cargo-registry:{base}")));
     }
-    if let Some(base) = mirror("cargo") {
-        if let Ok((ver, repo)) = cargo_sparse(&base, name) {
-            return Ok((ver, repo, format!("mirror:{base}")));
+    if let Some(base) = live_mirror("cargo") {
+        // Any failure (transport or missing crate) trips the breaker for this
+        // run: correctness is kept by the crates.io fallback below.
+        match cargo_sparse(&base, name) {
+            Ok((ver, repo)) => return Ok((ver, repo, format!("mirror:{base}"))),
+            Err(_) => mark_mirror_dead("cargo"),
         }
     }
     let v = json("crates.io", &format!("/api/v1/crates/{name}"))?;
@@ -258,12 +283,15 @@ fn parse_simple_versions(html: &str, name: &str) -> Vec<String> {
 }
 
 fn pypi(name: &str) -> Result<Hit, String> {
-    if let Some(base) = mirror("pypi") {
+    if let Some(base) = live_mirror("pypi") {
         let url = format!("{}/simple/{}/", base.trim_end_matches('/'), pep503(name));
-        if let Ok(html) = get_url(&url) {
-            if let Some(latest) = latest_of(&parse_simple_versions(&html, name)) {
-                return Ok((latest, None, format!("mirror:{base}")));
+        match get_url(&url) {
+            Ok(html) => {
+                if let Some(latest) = latest_of(&parse_simple_versions(&html, name)) {
+                    return Ok((latest, None, format!("mirror:{base}")));
+                }
             }
+            Err(_) => mark_mirror_dead("pypi"),
         }
     }
     let v = json("pypi.org", &format!("/pypi/{name}/json"))?;
@@ -301,10 +329,13 @@ fn parse_npm(v: &Value) -> Result<(String, Option<String>), String> {
 }
 
 fn npm(name: &str) -> Result<Hit, String> {
-    if let Some(base) = mirror("npm") {
-        if let Ok(v) = json_url(&format!("{}/{}", base.trim_end_matches('/'), name)) {
-            let (ver, repo) = parse_npm(&v)?;
-            return Ok((ver, repo, format!("mirror:{base}")));
+    if let Some(base) = live_mirror("npm") {
+        match json_url(&format!("{}/{}", base.trim_end_matches('/'), name)) {
+            Ok(v) => {
+                let (ver, repo) = parse_npm(&v)?;
+                return Ok((ver, repo, format!("mirror:{base}")));
+            }
+            Err(_) => mark_mirror_dead("npm"),
         }
     }
     let v = json("registry.npmjs.org", &format!("/{name}"))?;
@@ -330,14 +361,21 @@ fn pubdev(name: &str) -> Result<Hit, String> {
 
 fn goproxy(module: &str) -> Result<Hit, String> {
     let escaped = go_escape(module);
-    if let Some(base) = mirror("go") {
+    if let Some(base) = live_mirror("go") {
         let url = format!("{}/{}/@latest", base.trim_end_matches('/'), escaped);
-        if let Ok(body) = get_url(&url) {
-            if let Ok(v) = serde_json::from_str::<Value>(&body) {
-                if let Some(ver) = v.get("Version").and_then(|x| x.as_str()) {
-                    return Ok((ver.to_string(), go_repo(module), format!("mirror:{base}")));
+        match get_url(&url) {
+            Ok(body) => {
+                if let Ok(v) = serde_json::from_str::<Value>(&body) {
+                    if let Some(ver) = v.get("Version").and_then(|x| x.as_str()) {
+                        return Ok((
+                            ver.to_string(),
+                            go_repo(module),
+                            format!("mirror:{base}"),
+                        ));
+                    }
                 }
             }
+            Err(_) => mark_mirror_dead("go"),
         }
     }
     let body = https_get("proxy.golang.org", &format!("/{escaped}/@latest"))?;
@@ -474,11 +512,14 @@ fn parse_nuget(v: &Value) -> Result<(String, Option<String>), String> {
 
 fn nuget(name: &str) -> Result<Hit, String> {
     let path = format!("/v3-flatcontainer/{}/index.json", name.to_lowercase());
-    if let Some(base) = mirror("nuget") {
-        let url = format!("{}/v3-flatcontainer/{}/index.json", base.trim_end_matches('/'), name.to_lowercase());
-        if let Ok(v) = json_url(&url) {
-            let (ver, repo) = parse_nuget(&v)?;
-            return Ok((ver, repo, format!("mirror:{base}")));
+    if let Some(base) = live_mirror("nuget") {
+        let url = format!("{}{path}", base.trim_end_matches('/'));
+        match json_url(&url) {
+            Ok(v) => {
+                let (ver, repo) = parse_nuget(&v)?;
+                return Ok((ver, repo, format!("mirror:{base}")));
+            }
+            Err(_) => mark_mirror_dead("nuget"),
         }
     }
     let v = json("api.nuget.org", &path)?;
@@ -506,11 +547,14 @@ fn parse_rubygems(v: &Value) -> Result<(String, Option<String>), String> {
 
 fn rubygems(name: &str) -> Result<Hit, String> {
     let path = format!("/api/v1/versions/{name}.json");
-    if let Some(base) = mirror("ruby") {
-        let url = format!("{}/api/v1/versions/{name}.json", base.trim_end_matches('/'));
-        if let Ok(v) = json_url(&url) {
-            let (ver, repo) = parse_rubygems(&v)?;
-            return Ok((ver, repo, format!("mirror:{base}")));
+    if let Some(base) = live_mirror("ruby") {
+        let url = format!("{}{path}", base.trim_end_matches('/'));
+        match json_url(&url) {
+            Ok(v) => {
+                let (ver, repo) = parse_rubygems(&v)?;
+                return Ok((ver, repo, format!("mirror:{base}")));
+            }
+            Err(_) => mark_mirror_dead("ruby"),
         }
     }
     let v = json("rubygems.org", &path)?;
@@ -612,5 +656,15 @@ mod tests {
         // No mirror is configured in tests.
         assert_eq!(source_key("npm"), "public");
         assert_eq!(source_key("cargo"), "crates.io");
+    }
+
+    #[test]
+    fn mirror_circuit_breaker_flags_ecosystem() {
+        assert!(mirror_alive("test-eco"));
+        mark_mirror_dead("test-eco");
+        assert!(!mirror_alive("test-eco"));
+        assert!(live_mirror("test-eco").is_none());
+        // Other ecosystems are unaffected.
+        assert!(mirror_alive("npm"));
     }
 }

@@ -175,7 +175,9 @@ hint instead of failing hard.
 
 `deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes one tool,
 `scan_dependencies` with arguments `project`, `include_changelogs`,
-`include_security` and `include_transitive`.
+`include_security`, `include_transitive`, `timeout_secs` and `max_time_secs`.
+Requests are served on worker threads, so a long scan never blocks `ping` or
+other calls; unknown methods get a proper `-32601` error.
 
 The MCP server uses the same on-disk registry cache as the CLI — **on by
 default, 1-hour TTL**. Since `deps-watch mcp` takes no scan flags, the cache is

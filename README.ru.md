@@ -249,7 +249,9 @@ CVE и родные фиды остальных экосистем — один 
 
 `deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструмент
 `scan_dependencies` с аргументами `project`, `include_changelogs`,
-`include_security`, `include_transitive`.
+`include_security`, `include_transitive`, `timeout_secs`, `max_time_secs`.
+Запросы обрабатываются в рабочих потоках: долгий скан не блокирует `ping` и
+другие вызовы; неизвестные методы получают корректную ошибку `-32601`.
 
 MCP-сервер использует тот же дисковый кэш реестров, что и CLI — **включён по
 умолчанию, TTL 1 час**. Флагов у `deps-watch mcp` нет, поэтому кэш управляется

@@ -463,7 +463,9 @@ fn pool() -> &'static Pool {
 }
 
 /// Maximum response body we are willing to buffer (guards against hostile servers).
-const MAX_BODY: usize = 8 * 1024 * 1024;
+/// 32 MiB covers the largest real registry documents with headroom (measured:
+/// npm `aws-sdk` full packument ~10 MiB, PyPI `botocore` ~4 MiB).
+const MAX_BODY: usize = 32 * 1024 * 1024;
 
 /// A parsed HTTP response.
 struct Response {
@@ -582,8 +584,14 @@ pub fn get_url(url: &str) -> Result<String, String> {
     let mut path = path;
     for _ in 0..5 {
         let mut sock = tcp_connect(&host, port)?;
+        // HTTP/1.1 requires the port in Host when it is not the scheme default.
+        let host_header = if port == 80 {
+            host.clone()
+        } else {
+            format!("{host}:{port}")
+        };
         let req = format!(
-            "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: close\r\n\r\n"
+            "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: close\r\n\r\n"
         );
         sock.write_all(req.as_bytes())
             .map_err(|e| format!("write: {e}"))?;
