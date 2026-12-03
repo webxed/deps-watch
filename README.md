@@ -33,6 +33,9 @@ deps-watch /path/to/project --changelogs
 # + security advisories (OSV.dev / RustSec)
 deps-watch /path/to/project --security
 
+# + security for the whole lockfile graph (transitive deps too)
+deps-watch /path/to/project --security --transitive
+
 # egress proxy (SOCKS5/SOCKS4a/HTTP/HTTPS) — or set HTTPS_PROXY / ALL_PROXY
 deps-watch /path/to/project --proxy socks5://user:pass@host:1080
 

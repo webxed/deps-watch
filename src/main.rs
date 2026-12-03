@@ -52,6 +52,7 @@ fn main() {
     let mut json_mode = false;
     let mut changelogs = false;
     let mut security = false;
+    let mut transitive = false;
     let mut quiet = false;
     let mut timeout_secs = 20u64;
     let mut max_time_secs = 0u64;
@@ -69,6 +70,7 @@ fn main() {
             "--json" => json_mode = true,
             "--changelogs" => changelogs = true,
             "--security" => security = true,
+            "--transitive" => transitive = true,
             "--quiet" | "-q" => quiet = true,
             "--no-cache" => no_cache = true,
             "--timeout" => {
@@ -125,7 +127,7 @@ fn main() {
 
     let Some(project) = project else {
         eprintln!(
-            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--timeout SECS] [--max-time SECS] [--proxy URL] [--cargo-registry URL] [--nexus URL] [--no-cache] [--cache-ttl SECS] [--cache-dir DIR] [--quiet] | deps-watch mcp | deps-watch schema"
+            "usage: deps-watch [scan] <project> [--json] [--changelogs] [--security] [--transitive] [--timeout SECS] [--max-time SECS] [--proxy URL] [--cargo-registry URL] [--nexus URL] [--no-cache] [--cache-ttl SECS] [--cache-dir DIR] [--quiet] | deps-watch mcp | deps-watch schema"
         );
         std::process::exit(2);
     };
@@ -172,6 +174,7 @@ fn main() {
     let opts = deps_watch::scan::Options {
         changelogs,
         security,
+        transitive,
         quiet,
         deadline,
     };

@@ -19,6 +19,7 @@ type ChangelogSlots = Vec<Mutex<Vec<(usize, Option<String>)>>>;
 pub struct Options {
     pub changelogs: bool,
     pub security: bool,
+    pub transitive: bool,
     pub quiet: bool,
     pub deadline: Option<Instant>,
 }
@@ -42,6 +43,34 @@ fn workers() -> usize {
 
 fn past_deadline(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
+}
+
+/// Direct deps plus (optionally) the whole lockfile graph, de-duplicated.
+fn security_targets(
+    deps: &[crate::model::Dep],
+    project: &Path,
+    transitive: bool,
+) -> Vec<(&'static str, String, String, bool)> {
+    let mut out = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    for d in deps {
+        if d.current.is_empty() {
+            continue;
+        }
+        let key = (d.ecosystem, d.name.to_lowercase(), d.current.clone());
+        if seen.insert(key) {
+            out.push((d.ecosystem, d.name.clone(), d.current.clone(), false));
+        }
+    }
+    if transitive {
+        for t in manifest::transitive(project) {
+            let key = (t.ecosystem, t.name.to_lowercase(), t.version.clone());
+            if seen.insert(key) {
+                out.push((t.ecosystem, t.name, t.version, true));
+            }
+        }
+    }
+    out
 }
 
 /// Scan `project`, compare each dependency with its registry's latest version,
@@ -154,6 +183,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     let t = Instant::now();
     let security_findings = if opts.security {
         log("[3/4] checking security advisories (OSV.dev)...".into());
+        let targets = security_targets(&deps, project, opts.transitive);
+        let total_sec = targets.len();
+        let targets_ref = &targets;
         let done = AtomicUsize::new(0);
         let done_ref = &done;
         let slots: Vec<Mutex<Vec<SecurityFinding>>> =
@@ -161,30 +193,30 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         std::thread::scope(|s| {
             for (ti, slot) in slots.iter().enumerate() {
                 s.spawn(move || {
-                    for (i, d) in deps_ref.iter().enumerate() {
-                        if i % n != ti || d.current.is_empty() {
+                    for (i, t) in targets_ref.iter().enumerate() {
+                        if i % n != ti {
                             continue;
                         }
                         if past_deadline(opts.deadline) {
                             truncated_ref.store(true, Ordering::Relaxed);
                             continue;
                         }
+                        let (eco, name, ver, indirect) = t;
                         let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
-                        let vulns = security::query(d.ecosystem, &d.name, &d.current);
+                        let vulns = security::query(eco, name, ver);
                         if !vulns.is_empty() {
                             if !quiet {
+                                let tag = if *indirect { " (transitive)" } else { "" };
                                 eprintln!(
-                                    "  [{k}/{total}] [{}] {} {}: {} advisories",
-                                    d.ecosystem,
-                                    d.name,
-                                    d.current,
+                                    "  [{k}/{total_sec}] [{eco}] {name} {ver}: {} advisories{tag}",
                                     vulns.len()
                                 );
                             }
                             slot.lock().unwrap().push(SecurityFinding {
-                                ecosystem: d.ecosystem,
-                                name: d.name.clone(),
-                                current: d.current.clone(),
+                                ecosystem: eco,
+                                name: name.clone(),
+                                current: ver.clone(),
+                                indirect: *indirect,
                                 vulns,
                             });
                         }
@@ -324,6 +356,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "ecosystem": f.ecosystem,
             "name": f.name,
             "current": f.current,
+            "indirect": f.indirect,
             "vulns": f.vulns.iter().map(|v| serde_json::json!({
                 "id": v.id,
                 "summary": v.summary,

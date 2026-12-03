@@ -40,11 +40,12 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "current", "vulns"],
+        "required": ["ecosystem", "name", "current", "indirect", "vulns"],
         "properties": {
           "ecosystem": { "type": "string" },
           "name": { "type": "string" },
           "current": { "type": "string" },
+          "indirect": { "type": "boolean", "description": "Lockfile transitive dep (--transitive)" },
           "vulns": {
             "type": "array",
             "items": {

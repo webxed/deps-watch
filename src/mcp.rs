@@ -76,9 +76,14 @@ fn call_tool(params: Option<&Value>) -> Value {
                 .get("include_security")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
+            let with_transitive = args
+                .get("include_transitive")
+                .and_then(|x| x.as_bool())
+                .unwrap_or(false);
             let opts = scan::Options {
                 changelogs: with_changelogs,
                 security: with_security,
+                transitive: with_transitive,
                 quiet: true,
                 deadline: None,
             };

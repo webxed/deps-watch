@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 - 2026-12-04
+- `--transitive`: check security advisories for the whole lockfile dependency
+  graph (`Cargo.lock`, `package-lock.json`, `composer.lock`, `Gemfile.lock`,
+  `packages.lock.json`, `go.sum`), not just direct deps. Transitive findings are
+  marked `(transitive)` / `indirect: true`.
+
 ## 0.8.0 - 2026-12-04
 - `deps-watch schema` prints the report JSON Schema (also embedded at
   `src/report.schema.json`) for pipelines to validate against.

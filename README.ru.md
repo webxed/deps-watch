@@ -33,6 +33,9 @@ deps-watch /path/to/project --changelogs
 # + уязвимости (OSV.dev / RustSec) для текущих версий
 deps-watch /path/to/project --security
 
+# + уязвимости по всему графу lockfile (включая транзитивные)
+deps-watch /path/to/project --security --transitive
+
 # исходящий прокси (SOCKS5/SOCKS4a/HTTP/HTTPS) — или HTTPS_PROXY / ALL_PROXY
 deps-watch /path/to/project --proxy socks5://user:pass@host:1080
 

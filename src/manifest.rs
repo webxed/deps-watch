@@ -236,6 +236,32 @@ fn collect_props(files: &[PathBuf]) -> LockMap {
     map
 }
 
+fn collect_go_sums(files: &[PathBuf]) -> LockMap {
+    let mut map = LockMap::new();
+    for f in files {
+        if f.file_name().map(|n| n != "go.sum").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let mut resolved = HashMap::new();
+        for line in text.lines() {
+            let parts: Vec<&str> = line.split_whitespace().collect();
+            if parts.len() < 2 {
+                continue;
+            }
+            let ver = parts[1];
+            if ver.ends_with("/go.mod") {
+                continue;
+            }
+            resolved.insert(parts[0].to_string(), ver.to_string());
+        }
+        map.insert(f.clone(), resolved);
+    }
+    map
+}
+
 // ---- manifest parsers -----------------------------------------------------
 
 fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
@@ -722,6 +748,41 @@ pub fn scan(root: &Path) -> Vec<Dep> {
     let mut seen = std::collections::HashSet::new();
     deps.retain(|d| seen.insert((d.ecosystem, d.name.to_lowercase())));
     deps
+}
+
+/// A transitive dependency found in a lockfile.
+pub struct TransDep {
+    pub ecosystem: &'static str,
+    pub name: String,
+    pub version: String,
+}
+
+/// Collect the whole dependency graph from the project's lockfiles.
+pub fn transitive(root: &Path) -> Vec<TransDep> {
+    let files = discover(root);
+    let mut out = Vec::new();
+
+    let mut push = |eco: &'static str, map: LockMap| {
+        for (_, m) in map {
+            for (name, version) in m {
+                out.push(TransDep {
+                    ecosystem: eco,
+                    name,
+                    version,
+                });
+            }
+        }
+    };
+    push("cargo", collect_cargo_locks(&files));
+    push("npm", collect_npm_locks(&files));
+    push("composer", collect_composer_locks(&files));
+    push("ruby", collect_gem_locks(&files));
+    push("nuget", collect_nuget_locks(&files));
+    push("go", collect_go_sums(&files));
+
+    let mut seen = std::collections::HashSet::new();
+    out.retain(|t| seen.insert((t.ecosystem, t.name.to_lowercase(), t.version.clone())));
+    out
 }
 
 #[cfg(test)]

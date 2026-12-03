@@ -53,5 +53,6 @@ pub struct SecurityFinding {
     pub ecosystem: &'static str,
     pub name: String,
     pub current: String,
+    pub indirect: bool,
     pub vulns: Vec<Vuln>,
 }
