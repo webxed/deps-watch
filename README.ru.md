@@ -268,6 +268,7 @@ MCP-сервер использует тот же дисковый кэш рее
 | `claude` | [modelcontextprotocol.io/quickstart/user](https://modelcontextprotocol.io/quickstart/user) |
 | `opencode` | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers) |
 | `vscode` | [code.visualstudio.com/docs/agent-customization/mcp-servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers) |
+| `codex` | [developers.openai.com/codex/mcp](https://developers.openai.com/codex/mcp) |
 | `dsh` | [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
 
 Zed (`settings.json`):
@@ -312,6 +313,16 @@ VS Code (`.vscode/mcp.json`):
   }
 }
 ```
+
+Codex (`~/.codex/config.toml`, либо `.codex/config.toml` в доверенном проекте):
+
+```toml
+[mcp_servers.deps-watch]
+command = "/abs/path/to/deps-watch"
+args = ["mcp"]
+```
+
+или одной командой: `codex mcp add deps-watch -- /abs/path/to/deps-watch mcp`
 
 DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` печатает его:
 

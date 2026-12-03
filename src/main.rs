@@ -44,13 +44,14 @@ EXIT CODES
 MCP
   deps-watch mcp                         serve MCP over stdio (tool: scan_dependencies)
   deps-watch mcp-config [--target T]     print a ready-to-paste client config
-    T = zed (default) | claude | opencode | vscode | dsh (YAML Cordis patch)
+    T = zed (default) | claude | opencode | vscode | codex | dsh (YAML patch)
 
   Config docs:
     zed       https://zed.dev/docs/ai/mcp
     claude    https://modelcontextprotocol.io/quickstart/user
     opencode  https://opencode.ai/docs/mcp-servers
     vscode    https://code.visualstudio.com/docs/agent-customization/mcp-servers
+    codex     https://developers.openai.com/codex/mcp
     dsh       https://github.com/deepseek-ai/deepseek-harness
 
 EXAMPLES
@@ -72,13 +73,27 @@ fn docs_url(target: &str) -> Option<&'static str> {
         "claude" => Some("https://modelcontextprotocol.io/quickstart/user"),
         "opencode" => Some("https://opencode.ai/docs/mcp-servers"),
         "vscode" => Some("https://code.visualstudio.com/docs/agent-customization/mcp-servers"),
+        "codex" => Some("https://developers.openai.com/codex/mcp"),
         "dsh" => Some("https://github.com/deepseek-ai/deepseek-harness"),
         _ => None,
     }
 }
 
+/// Escape a path as a TOML basic string body.
+fn toml_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
 fn print_mcp_config(args: &[String]) {
-    let known = ["zed", "claude", "opencode", "vscode", "dsh"];
+    let known = ["zed", "claude", "opencode", "vscode", "codex", "dsh"];
     let mut target = "zed";
     for (i, a) in args.iter().enumerate() {
         if let Some(v) = a.strip_prefix("--target=") {
@@ -121,6 +136,21 @@ fn print_mcp_config(args: &[String]) {
                 "deps-watch": { "type": "stdio", "command": exe, "args": ["mcp"] }
             }
         }),
+        "codex" => {
+            // Codex reads TOML: ~/.codex/config.toml (global) or .codex/config.toml (project).
+            println!(
+                "[mcp_servers.deps-watch]\ncommand = \"{}\"\nargs = [\"mcp\"]",
+                toml_escape(&exe)
+            );
+            eprintln!(
+                "hint: merge into ~/.codex/config.toml, or run: codex mcp add deps-watch -- {} mcp",
+                exe
+            );
+            if let Some(u) = docs_url(target) {
+                eprintln!("hint: config docs for {target}: {u}");
+            }
+            return;
+        }
         "dsh" => {
             // DSH config is a Cordis patch, not JSON.
             let yaml = format!(

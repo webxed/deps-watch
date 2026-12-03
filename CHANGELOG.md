@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.0 - 2026-12-04
+- `mcp-config --target codex`: prints the TOML `[mcp_servers.deps-watch]` block
+  for OpenAI Codex (`~/.codex/config.toml` or a trusted project's
+  `.codex/config.toml`), plus the `codex mcp add` one-liner hint.
+- README (en/ru) and `--help`: Codex added to the integration targets table with
+  a link to the official docs.
+
 ## 0.18.0 - 2026-12-04
 Audit #3 fixes (journal: `docs/AUDIT-2026-12-04-3.md`).
 

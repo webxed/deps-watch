@@ -194,6 +194,7 @@ with the absolute path of the running binary:
 | `claude` | [modelcontextprotocol.io/quickstart/user](https://modelcontextprotocol.io/quickstart/user) |
 | `opencode` | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers) |
 | `vscode` | [code.visualstudio.com/docs/agent-customization/mcp-servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers) |
+| `codex` | [developers.openai.com/codex/mcp](https://developers.openai.com/codex/mcp) |
 | `dsh` | [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
 
 Zed (`settings.json`):
@@ -238,6 +239,16 @@ VS Code (`.vscode/mcp.json`):
   }
 }
 ```
+
+Codex (`~/.codex/config.toml`, or `.codex/config.toml` in a trusted project):
+
+```toml
+[mcp_servers.deps-watch]
+command = "/abs/path/to/deps-watch"
+args = ["mcp"]
+```
+
+or one-liner: `codex mcp add deps-watch -- /abs/path/to/deps-watch mcp`
 
 DSH takes a Cordis patch (YAML), not JSON — `--target dsh` prints it:
 

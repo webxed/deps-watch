@@ -77,6 +77,12 @@ fn mcp_config_shapes() {
     let out = run(&["mcp-config", "--target", "vscode"]);
     assert!(String::from_utf8_lossy(&out.stdout).contains("\"stdio\""));
 
+    let out = run(&["mcp-config", "--target", "codex"]);
+    let s = String::from_utf8_lossy(&out.stdout);
+    assert!(s.contains("[mcp_servers.deps-watch]"), "{s}");
+    assert!(s.contains("command = "), "{s}");
+    assert!(String::from_utf8_lossy(&out.stderr).contains("codex mcp add"));
+
     let out = run(&["mcp-config", "--target", "dsh"]);
     let s = String::from_utf8_lossy(&out.stdout);
     assert!(s.contains("dsh-mcp-client"));
