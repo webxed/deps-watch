@@ -10,6 +10,23 @@ use std::path::Path;
 
 /// Run the MCP server on stdin/stdout until EOF.
 pub fn serve() {
+    // Same cache defaults as the CLI; MCP has no flags, so environment
+    // variables take their place:
+    //   DEPS_WATCH_CACHE_TTL=<secs>   (default 3600, 0 disables)
+    //   DEPS_WATCH_CACHE_DIR=<dir>    (default: OS cache dir)
+    //   DEPS_WATCH_NO_CACHE=1         (disable)
+    let ttl: u64 = std::env::var("DEPS_WATCH_CACHE_TTL")
+        .ok()
+        .and_then(|s| s.parse().ok())
+        .unwrap_or(3600);
+    let no_cache = std::env::var_os("DEPS_WATCH_NO_CACHE").is_some();
+    if !no_cache && ttl > 0 {
+        let dir = std::env::var_os("DEPS_WATCH_CACHE_DIR")
+            .map(std::path::PathBuf::from)
+            .or_else(crate::cache::default_dir);
+        crate::cache::init(dir, ttl);
+    }
+
     let stdin = std::io::stdin();
     let mut stdout = std::io::stdout();
     for line in stdin.lock().lines() {
@@ -95,6 +112,7 @@ fn call_tool(params: Option<&Value>) -> Value {
                 deadline: None,
             };
             let report = scan::run(Path::new(project), &opts);
+            crate::cache::save();
             let text = serde_json::to_string_pretty(&scan::to_json(&report)).unwrap_or_default();
             json!({ "content": [{ "type": "text", "text": text }] })
         }

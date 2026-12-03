@@ -236,6 +236,12 @@ CVE и родные фиды остальных экосистем — один 
 `scan_dependencies` с аргументами `project`, `include_changelogs`,
 `include_security`, `include_transitive`.
 
+MCP-сервер использует тот же дисковый кэш реестров, что и CLI — **включён по
+умолчанию, TTL 1 час**. Флагов у `deps-watch mcp` нет, поэтому кэш управляется
+переменными окружения: `DEPS_WATCH_CACHE_TTL` (секунды, `0` — выключить),
+`DEPS_WATCH_CACHE_DIR` (по умолчанию — системный каталог кэша),
+`DEPS_WATCH_NO_CACHE=1` (отключить).
+
 Быстрая установка: `deps-watch mcp-config --target T` печатает готовый конфиг с
 абсолютным путём к текущему бинарнику:
 

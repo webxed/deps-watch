@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.0 - 2026-12-04
+- MCP server now uses the on-disk registry cache (previously CLI-only): on by
+  default with a 1-hour TTL, saved after every `tools/call`.
+- Since `deps-watch mcp` takes no scan flags, the cache is configured via
+  environment: `DEPS_WATCH_CACHE_TTL`, `DEPS_WATCH_CACHE_DIR`,
+  `DEPS_WATCH_NO_CACHE=1`.
+- Integration test covers the MCP protocol (initialize / tools/list / -32601 /
+  tools/call) and default cache persistence.
+
 ## 0.15.0 - 2026-12-04
 - README (en/ru): architecture section with a Mermaid flowchart and an ASCII
   diagram — entry points (CLI/MCP), the four scan stages, cache/Nexus side

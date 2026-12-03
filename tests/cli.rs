@@ -122,3 +122,57 @@ fn equals_form_flags_are_supported() {
     assert!(out.status.success());
     assert!(String::from_utf8_lossy(&out.stdout).contains("mcpServers"));
 }
+
+#[test]
+fn mcp_protocol_and_default_cache() {
+    use std::io::Write;
+    use std::process::Stdio;
+
+    let dir = tmp_project();
+    let cache_dir =
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/mcp-cache");
+    let _ = std::fs::remove_dir_all(&cache_dir);
+
+    let project_json = serde_json::to_string(&dir.display().to_string()).unwrap();
+    let input = format!(
+        "{{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\"}}\n\
+         {{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}}\n\
+         {{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"server/discover\"}}\n\
+         {{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{{\"name\":\"scan_dependencies\",\"arguments\":{{\"project\":{project_json}}}}}}}\n"
+    );
+
+    let mut child = Command::new(exe())
+        .arg("mcp")
+        .env("DEPS_WATCH_CACHE_DIR", &cache_dir)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .expect("spawn deps-watch mcp");
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(input.as_bytes())
+        .unwrap();
+    let out = child.wait_with_output().unwrap();
+    assert!(out.status.success(), "status: {:?}", out.status);
+
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let lines: Vec<&str> = stdout.lines().collect();
+    assert_eq!(lines.len(), 4, "responses: {stdout}");
+    assert!(lines[0].contains("\"serverInfo\""), "{}", lines[0]);
+    assert!(lines[1].contains("scan_dependencies"), "{}", lines[1]);
+    assert!(lines[1].contains("include_transitive"), "{}", lines[1]);
+    assert!(lines[2].contains("-32601"), "{}", lines[2]);
+    // The report is embedded as a JSON string, so its quotes arrive escaped.
+    assert!(lines[3].contains("total"), "{}", lines[3]);
+    assert!(!lines[3].contains("isError"), "{}", lines[3]);
+
+    // tools/call must persist the cache file (cache is on by default in MCP).
+    assert!(
+        cache_dir.join("registry-cache.json").exists(),
+        "cache file not created in {}",
+        cache_dir.display()
+    );
+}

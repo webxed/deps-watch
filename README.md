@@ -177,6 +177,12 @@ hint instead of failing hard.
 `scan_dependencies` with arguments `project`, `include_changelogs`,
 `include_security` and `include_transitive`.
 
+The MCP server uses the same on-disk registry cache as the CLI — **on by
+default, 1-hour TTL**. Since `deps-watch mcp` takes no scan flags, the cache is
+controlled by environment variables: `DEPS_WATCH_CACHE_TTL` (seconds, `0`
+disables), `DEPS_WATCH_CACHE_DIR` (default: OS cache dir), `DEPS_WATCH_NO_CACHE=1`
+(disables).
+
 Quick install — `deps-watch mcp-config --target T` prints a ready-to-paste config
 with the absolute path of the running binary:
 
