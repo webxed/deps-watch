@@ -3,9 +3,9 @@
 use crate::http::https_get;
 use serde_json::Value;
 
-fn json(host: &str, path: &str) -> Option<Value> {
-    let body = https_get(host, path).ok()?;
-    serde_json::from_str(&body).ok()
+fn json(host: &str, path: &str) -> Result<Value, String> {
+    let body = https_get(host, path)?;
+    serde_json::from_str(&body).map_err(|e| format!("{host}{path}: json: {e}"))
 }
 
 fn go_escape(module: &str) -> String {
@@ -34,7 +34,7 @@ fn go_repo(module: &str) -> Option<String> {
 }
 
 /// `(latest version, repository URL)` for `name` in `ecosystem`.
-pub fn query(ecosystem: &str, name: &str) -> Option<(String, Option<String>)> {
+pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>), String> {
     match ecosystem {
         "cargo" => cargo(name),
         "pypi" => pypi(name),
@@ -44,26 +44,31 @@ pub fn query(ecosystem: &str, name: &str) -> Option<(String, Option<String>)> {
         "composer" => composer(name),
         "nuget" => nuget(name),
         "ruby" => rubygems(name),
-        _ => None,
+        _ => Err(format!("unknown ecosystem: {ecosystem}")),
     }
 }
 
-fn cargo(name: &str) -> Option<(String, Option<String>)> {
+fn cargo(name: &str) -> Result<(String, Option<String>), String> {
     let v = json("crates.io", &format!("/api/v1/crates/{name}"))?;
-    let c = v.get("crate")?;
+    let c = v.get("crate").ok_or("crates.io: no crate field")?;
     let ver = c
         .get("max_stable_version")
         .and_then(|x| x.as_str())
-        .or_else(|| c.get("max_version").and_then(|x| x.as_str()))?
+        .or_else(|| c.get("max_version").and_then(|x| x.as_str()))
+        .ok_or("crates.io: no version")?
         .to_string();
     let repo = c.get("repository").and_then(|x| x.as_str()).map(String::from);
-    Some((ver, repo))
+    Ok((ver, repo))
 }
 
-fn pypi(name: &str) -> Option<(String, Option<String>)> {
+fn pypi(name: &str) -> Result<(String, Option<String>), String> {
     let v = json("pypi.org", &format!("/pypi/{name}/json"))?;
-    let info = v.get("info")?;
-    let ver = info.get("version")?.as_str()?.to_string();
+    let info = v.get("info").ok_or("pypi: no info")?;
+    let ver = info
+        .get("version")
+        .and_then(|x| x.as_str())
+        .ok_or("pypi: no version")?
+        .to_string();
     let repo = info
         .get("project_urls")
         .and_then(|u| {
@@ -73,41 +78,61 @@ fn pypi(name: &str) -> Option<(String, Option<String>)> {
         })
         .and_then(|x| x.as_str())
         .map(String::from);
-    Some((ver, repo))
+    Ok((ver, repo))
 }
 
-fn pubdev(name: &str) -> Option<(String, Option<String>)> {
+fn pubdev(name: &str) -> Result<(String, Option<String>), String> {
     let v = json("pub.dev", &format!("/api/packages/{name}"))?;
-    let latest = v.get("latest")?;
-    let ver = latest.get("version")?.as_str()?.to_string();
+    let latest = v.get("latest").ok_or("pub.dev: no latest")?;
+    let ver = latest
+        .get("version")
+        .and_then(|x| x.as_str())
+        .ok_or("pub.dev: no version")?
+        .to_string();
     let repo = latest
         .get("pubspec")
         .and_then(|p| p.get("repository").or_else(|| p.get("homepage")))
         .and_then(|x| x.as_str())
         .map(String::from);
-    Some((ver, repo))
+    Ok((ver, repo))
 }
 
-fn npm(name: &str) -> Option<(String, Option<String>)> {
+fn npm(name: &str) -> Result<(String, Option<String>), String> {
     let v = json("registry.npmjs.org", &format!("/{name}"))?;
-    let ver = v.get("dist-tags")?.get("latest")?.as_str()?.to_string();
+    let ver = v
+        .get("dist-tags")
+        .and_then(|t| t.get("latest"))
+        .and_then(|x| x.as_str())
+        .ok_or("npm: no latest")?
+        .to_string();
     let repo = match v.get("repository") {
         Some(Value::String(s)) => Some(s.clone()),
         Some(Value::Object(o)) => o.get("url").and_then(|x| x.as_str()).map(String::from),
         _ => None,
     };
-    Some((ver, repo))
+    Ok((ver, repo))
 }
 
-fn goproxy(module: &str) -> Option<(String, Option<String>)> {
-    let v = json("proxy.golang.org", &format!("/{}/@latest", go_escape(module)))?;
-    let ver = v.get("Version")?.as_str()?.to_string();
-    Some((ver, go_repo(module)))
+fn goproxy(module: &str) -> Result<(String, Option<String>), String> {
+    let v = json(
+        "proxy.golang.org",
+        &format!("/{}/@latest", go_escape(module)),
+    )?;
+    let ver = v
+        .get("Version")
+        .and_then(|x| x.as_str())
+        .ok_or("go: no Version")?
+        .to_string();
+    Ok((ver, go_repo(module)))
 }
 
-fn composer(name: &str) -> Option<(String, Option<String>)> {
+fn composer(name: &str) -> Result<(String, Option<String>), String> {
     let v = json("repo.packagist.org", &format!("/p2/{name}.json"))?;
-    let list = v.get("packages")?.get(name)?.as_array()?;
+    let list = v
+        .get("packages")
+        .and_then(|p| p.get(name))
+        .and_then(|x| x.as_array())
+        .ok_or("packagist: no package")?;
     for entry in list {
         if let Some(ver) = entry.get("version").and_then(|x| x.as_str()) {
             if !ver.to_lowercase().contains("dev") {
@@ -116,19 +141,22 @@ fn composer(name: &str) -> Option<(String, Option<String>)> {
                     .and_then(|s| s.get("url"))
                     .and_then(|x| x.as_str())
                     .map(String::from);
-                return Some((ver.trim_start_matches('v').to_string(), repo));
+                return Ok((ver.trim_start_matches('v').to_string(), repo));
             }
         }
     }
-    None
+    Err("packagist: no stable version".into())
 }
 
-fn nuget(name: &str) -> Option<(String, Option<String>)> {
+fn nuget(name: &str) -> Result<(String, Option<String>), String> {
     let v = json(
         "api.nuget.org",
         &format!("/v3-flatcontainer/{}/index.json", name.to_lowercase()),
     )?;
-    let versions = v.get("versions")?.as_array()?;
+    let versions = v
+        .get("versions")
+        .and_then(|x| x.as_array())
+        .ok_or("nuget: no versions")?;
     let stable: Vec<&str> = versions
         .iter()
         .filter_map(|x| x.as_str())
@@ -137,22 +165,27 @@ fn nuget(name: &str) -> Option<(String, Option<String>)> {
     let ver = stable
         .last()
         .copied()
-        .or_else(|| versions.last().and_then(|x| x.as_str()))?
+        .or_else(|| versions.last().and_then(|x| x.as_str()))
+        .ok_or("nuget: empty versions")?
         .to_string();
-    Some((ver, None))
+    Ok((ver, None))
 }
 
-fn rubygems(name: &str) -> Option<(String, Option<String>)> {
+fn rubygems(name: &str) -> Result<(String, Option<String>), String> {
     let v = json("rubygems.org", &format!("/api/v1/versions/{name}.json"))?;
-    for entry in v.as_array()? {
+    for entry in v.as_array().ok_or("rubygems: not an array")? {
         let pre = entry
             .get("prerelease")
             .and_then(|x| x.as_bool())
             .unwrap_or(false);
         if !pre {
-            let ver = entry.get("number")?.as_str()?.to_string();
-            return Some((ver, None));
+            let ver = entry
+                .get("number")
+                .and_then(|x| x.as_str())
+                .ok_or("rubygems: no number")?
+                .to_string();
+            return Ok((ver, None));
         }
     }
-    None
+    Err("rubygems: no stable version".into())
 }

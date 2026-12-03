@@ -76,7 +76,13 @@ fn call_tool(params: Option<&Value>) -> Value {
                 .get("include_security")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
-            let report = scan::run(Path::new(project), with_changelogs, with_security);
+            let opts = scan::Options {
+                changelogs: with_changelogs,
+                security: with_security,
+                quiet: true,
+                deadline: None,
+            };
+            let report = scan::run(Path::new(project), &opts);
             let text = serde_json::to_string_pretty(&scan::to_json(&report)).unwrap_or_default();
             json!({ "content": [{ "type": "text", "text": text }] })
         }

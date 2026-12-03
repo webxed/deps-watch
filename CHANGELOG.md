@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 - 2026-12-04
+- CI-friendly CLI: stage-by-stage progress on stderr (`[1/4] scanning manifests`,
+  `[2/4] querying registries`, …) with per-dependency lines and error reporting.
+- `--timeout SECS` (per-request, default 20) and `--max-time SECS` (overall
+  deadline; truncates remaining work and reports `timed_out`).
+- `--quiet` to suppress progress. Exit codes: `0` ok, `1` errors, `3` timed out.
+
 ## 0.3.0 - 2026-12-04
 - Connection reuse: one persistent TLS connection per registry host (keep-alive),
   with automatic fallback to a fresh connection when a pooled one is stale.

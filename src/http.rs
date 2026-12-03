@@ -7,10 +7,23 @@
 
 use std::collections::HashMap;
 use std::io::{Read, Write};
-use std::net::TcpStream;
+use std::net::{TcpStream, ToSocketAddrs};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
+use std::time::Duration;
 
 const UA: &str = "deps-watch/0.1";
+
+static TIMEOUT_SECS: AtomicU64 = AtomicU64::new(20);
+
+/// Set the per-request timeout (connect + read + write) in seconds.
+pub fn set_timeout_secs(secs: u64) {
+    TIMEOUT_SECS.store(secs.max(1), Ordering::Relaxed);
+}
+
+fn timeout() -> Duration {
+    Duration::from_secs(TIMEOUT_SECS.load(Ordering::Relaxed))
+}
 
 struct Connection {
     conn: rustls::ClientConnection,
@@ -28,8 +41,15 @@ impl Connection {
             .map_err(|e| format!("bad host {host}: {e:?}"))?;
         let conn = rustls::ClientConnection::new(Arc::new(config), server_name)
             .map_err(|e| format!("tls: {e}"))?;
-        let sock = TcpStream::connect((host, 443)).map_err(|e| format!("connect {host}: {e}"))?;
-        let _ = sock.set_read_timeout(Some(std::time::Duration::from_secs(20)));
+        let addr = (host, 443)
+            .to_socket_addrs()
+            .map_err(|e| format!("dns {host}: {e}"))?
+            .next()
+            .ok_or_else(|| format!("no address for {host}"))?;
+        let sock = TcpStream::connect_timeout(&addr, timeout())
+            .map_err(|e| format!("connect {host}: {e}"))?;
+        let _ = sock.set_read_timeout(Some(timeout()));
+        let _ = sock.set_write_timeout(Some(timeout()));
         Ok(Self { conn, sock })
     }
 

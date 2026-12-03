@@ -1,4 +1,5 @@
-//! Orchestration: scan manifests, query registries / OSV in parallel, build the report.
+//! Orchestration: scan manifests, query registries / OSV / changelogs, with
+//! stage-by-stage progress on stderr (CI-friendly).
 
 use crate::changelog;
 use crate::manifest;
@@ -6,7 +7,21 @@ use crate::model::{Bump, Outdated, SecurityFinding};
 use crate::registry;
 use crate::security;
 use std::path::Path;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
+use std::time::Instant;
+
+/// Per-worker changelog results: `(outdated index, changelog)`.
+type ChangelogSlots = Vec<Mutex<Vec<(usize, Option<String>)>>>;
+
+/// Runtime options for a scan.
+#[derive(Default)]
+pub struct Options {
+    pub changelogs: bool,
+    pub security: bool,
+    pub quiet: bool,
+    pub deadline: Option<Instant>,
+}
 
 /// Result of scanning one project.
 pub struct Report {
@@ -14,49 +29,108 @@ pub struct Report {
     pub total: usize,
     pub outdated: Vec<Outdated>,
     pub security: Vec<SecurityFinding>,
+    pub errors: usize,
+    pub timed_out: bool,
+}
+
+fn workers() -> usize {
+    std::thread::available_parallelism()
+        .map(|x| x.get())
+        .unwrap_or(4)
+        .clamp(1, 8)
+}
+
+fn past_deadline(deadline: Option<Instant>) -> bool {
+    deadline.map(|d| Instant::now() >= d).unwrap_or(false)
 }
 
 /// Scan `project`, compare each dependency with its registry's latest version,
-/// and (optionally) look up security advisories for the current versions.
-pub fn run(project: &Path, with_changelogs: bool, with_security: bool) -> Report {
+/// optionally check security advisories, optionally fetch changelogs.
+pub fn run(project: &Path, opts: &Options) -> Report {
+    let started = Instant::now();
+    let quiet = opts.quiet;
+    let log = |s: String| {
+        if !quiet {
+            eprintln!("{s}");
+        }
+    };
+
+    log(format!("deps-watch {}", env!("CARGO_PKG_VERSION")));
+    log(format!("project: {}", project.display()));
+
+    // Stage 1: manifests.
+    let t = Instant::now();
+    log("[1/4] scanning manifests...".into());
     let deps = manifest::scan(project);
-    let n = std::thread::available_parallelism()
-        .map(|x| x.get())
-        .unwrap_or(4)
-        .clamp(1, 8);
+    let total = deps.len();
+    log(format!(
+        "      found {total} direct deps in {:.2}s",
+        t.elapsed().as_secs_f64()
+    ));
+
+    let n = workers();
     let deps_ref = &deps;
 
-    // 1) Registry lookups → outdated dependencies.
-    let outdated = {
+    // Stage 2: registry lookups.
+    let t = Instant::now();
+    log(format!("[2/4] querying registries ({total} deps, {n} workers)..."));
+    let done = AtomicUsize::new(0);
+    let errors = AtomicUsize::new(0);
+    let truncated = std::sync::atomic::AtomicBool::new(false);
+    let done_ref = &done;
+    let errors_ref = &errors;
+    let truncated_ref = &truncated;
+    let mut outdated = {
         let slots: Vec<Mutex<Vec<Outdated>>> = (0..n).map(|_| Mutex::new(Vec::new())).collect();
         std::thread::scope(|s| {
-            for (t, slot) in slots.iter().enumerate() {
+            for (ti, slot) in slots.iter().enumerate() {
                 s.spawn(move || {
                     for (i, d) in deps_ref.iter().enumerate() {
-                        if i % n != t {
+                        if i % n != ti {
                             continue;
                         }
-                        let Some((latest, repo)) = registry::query(d.ecosystem, &d.name) else {
-                            continue;
-                        };
-                        if d.current.is_empty() || latest == d.current {
+                        if past_deadline(opts.deadline) {
+                            truncated_ref.store(true, Ordering::Relaxed);
                             continue;
                         }
-                        let bump = classify(&d.current, &latest);
-                        let changelog = if with_changelogs {
-                            repo.as_deref().and_then(changelog::fetch)
-                        } else {
-                            None
-                        };
-                        slot.lock().unwrap().push(Outdated {
-                            ecosystem: d.ecosystem,
-                            name: d.name.clone(),
-                            current: d.current.clone(),
-                            latest,
-                            repo,
-                            bump,
-                            changelog,
-                        });
+                        let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
+                        match registry::query(d.ecosystem, &d.name) {
+                            Ok((latest, repo)) => {
+                                if latest == d.current {
+                                    if !quiet {
+                                        eprintln!(
+                                            "  [{k}/{total}] [{}] {}: {} (up to date)",
+                                            d.ecosystem, d.name, d.current
+                                        );
+                                    }
+                                } else {
+                                    if !quiet {
+                                        eprintln!(
+                                            "  [{k}/{total}] [{}] {}: {} -> {}",
+                                            d.ecosystem, d.name, d.current, latest
+                                        );
+                                    }
+                                    slot.lock().unwrap().push(Outdated {
+                                        ecosystem: d.ecosystem,
+                                        name: d.name.clone(),
+                                        current: d.current.clone(),
+                                        latest: latest.clone(),
+                                        repo,
+                                        bump: classify(&d.current, &latest),
+                                        changelog: None,
+                                    });
+                                }
+                            }
+                            Err(e) => {
+                                errors_ref.fetch_add(1, Ordering::Relaxed);
+                                if !quiet {
+                                    eprintln!(
+                                        "  [{k}/{total}] [{}] {}: ERROR {e}",
+                                        d.ecosystem, d.name
+                                    );
+                                }
+                            }
+                        }
                     }
                 });
             }
@@ -68,20 +142,44 @@ pub fn run(project: &Path, with_changelogs: bool, with_security: bool) -> Report
         v.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
         v
     };
+    log(format!(
+        "      done: {} outdated, {} errors in {:.2}s",
+        outdated.len(),
+        errors.load(Ordering::Relaxed),
+        t.elapsed().as_secs_f64()
+    ));
 
-    // 2) Security advisories (OSV) for the current versions.
-    let security = if with_security {
+    // Stage 3: security advisories.
+    let t = Instant::now();
+    let security_findings = if opts.security {
+        log("[3/4] checking security advisories (OSV.dev)...".into());
+        let done = AtomicUsize::new(0);
+        let done_ref = &done;
         let slots: Vec<Mutex<Vec<SecurityFinding>>> =
             (0..n).map(|_| Mutex::new(Vec::new())).collect();
         std::thread::scope(|s| {
-            for (t, slot) in slots.iter().enumerate() {
+            for (ti, slot) in slots.iter().enumerate() {
                 s.spawn(move || {
                     for (i, d) in deps_ref.iter().enumerate() {
-                        if i % n != t || d.current.is_empty() {
+                        if i % n != ti || d.current.is_empty() {
                             continue;
                         }
+                        if past_deadline(opts.deadline) {
+                            truncated_ref.store(true, Ordering::Relaxed);
+                            continue;
+                        }
+                        let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
                         let vulns = security::query(d.ecosystem, &d.name, &d.current);
                         if !vulns.is_empty() {
+                            if !quiet {
+                                eprintln!(
+                                    "  [{k}/{total}] [{}] {} {}: {} advisories",
+                                    d.ecosystem,
+                                    d.name,
+                                    d.current,
+                                    vulns.len()
+                                );
+                            }
                             slot.lock().unwrap().push(SecurityFinding {
                                 ecosystem: d.ecosystem,
                                 name: d.name.clone(),
@@ -98,16 +196,73 @@ pub fn run(project: &Path, with_changelogs: bool, with_security: bool) -> Report
             .flat_map(|m| m.into_inner().unwrap())
             .collect();
         v.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
+        log(format!(
+            "      done: {} findings in {:.2}s",
+            v.len(),
+            t.elapsed().as_secs_f64()
+        ));
         v
     } else {
         vec![]
     };
 
+    // Stage 4: changelogs for outdated deps.
+    let t = Instant::now();
+    if opts.changelogs && !outdated.is_empty() {
+        let total_od = outdated.len();
+        log(format!("[4/4] fetching changelogs for {total_od} outdated deps..."));
+        let done = AtomicUsize::new(0);
+        let done_ref = &done;
+        let od_ref = &outdated;
+        let slots: ChangelogSlots = (0..n).map(|_| Mutex::new(Vec::new())).collect();
+        std::thread::scope(|s| {
+            for (ti, slot) in slots.iter().enumerate() {
+                s.spawn(move || {
+                    for (i, o) in od_ref.iter().enumerate() {
+                        if i % n != ti {
+                            continue;
+                        }
+                        if past_deadline(opts.deadline) {
+                            truncated_ref.store(true, Ordering::Relaxed);
+                            continue;
+                        }
+                        let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
+                        let cl = o.repo.as_deref().and_then(changelog::fetch);
+                        if !quiet {
+                            let src = if cl.is_some() { "changelog" } else { "none" };
+                            eprintln!("  [{k}/{total_od}] {}: {src}", o.name);
+                        }
+                        slot.lock().unwrap().push((i, cl));
+                    }
+                });
+            }
+        });
+        let results: Vec<(usize, Option<String>)> = slots
+            .into_iter()
+            .flat_map(|m| m.into_inner().unwrap())
+            .collect();
+        for (i, cl) in results {
+            outdated[i].changelog = cl;
+        }
+        log(format!("      done in {:.2}s", t.elapsed().as_secs_f64()));
+    }
+
+    let timed_out = truncated.load(Ordering::Relaxed);
+    log(format!(
+        "== done in {:.2}s | deps {total} | outdated {} | security {} | errors {} ==",
+        started.elapsed().as_secs_f64(),
+        outdated.len(),
+        security_findings.len(),
+        errors.load(Ordering::Relaxed)
+    ));
+
     Report {
         project: project.display().to_string(),
-        total: deps.len(),
+        total,
         outdated,
-        security,
+        security: security_findings,
+        errors: errors.load(Ordering::Relaxed),
+        timed_out,
     }
 }
 
@@ -153,6 +308,8 @@ pub fn to_json(report: &Report) -> serde_json::Value {
     serde_json::json!({
         "project": report.project,
         "total": report.total,
+        "errors": report.errors,
+        "timed_out": report.timed_out,
         "outdated": report.outdated.iter().map(|o| serde_json::json!({
             "ecosystem": o.ecosystem,
             "name": o.name,
@@ -179,11 +336,13 @@ pub fn to_json(report: &Report) -> serde_json::Value {
 /// Human-readable summary.
 pub fn to_text(report: &Report) -> String {
     let mut out = format!(
-        "project: {}\nscanned: {} | outdated: {} | security findings: {}\n",
+        "project: {}\nscanned: {} | outdated: {} | security findings: {} | errors: {}{}\n",
         report.project,
         report.total,
         report.outdated.len(),
-        report.security.len()
+        report.security.len(),
+        report.errors,
+        if report.timed_out { " | TIMED OUT" } else { "" }
     );
     for o in &report.outdated {
         let bump = o
