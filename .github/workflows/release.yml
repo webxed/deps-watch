@@ -132,9 +132,13 @@ jobs:
           name: ${{ matrix.target }}
           path: ${{ env.ASSET }}
 
+  # macOS is best-effort: if runners are unavailable the job is cancelled and
+  # the core release still publishes. Appending waits for the core `release`
+  # job so macOS can never create a partial release first, and the two jobs
+  # never race on release creation.
   release-macos:
-    needs: build-macos
-    if: ${{ !cancelled() && needs.build-macos.result == 'success' }}
+    needs: [build-macos, release]
+    if: ${{ !cancelled() && needs.build-macos.result == 'success' && needs.release.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

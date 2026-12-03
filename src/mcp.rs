@@ -8,17 +8,48 @@ use crate::scan;
 use serde_json::{json, Value};
 use std::io::{BufRead, Write};
 use std::path::Path;
+use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+/// One parsed JSON-RPC request handed to a worker.
+type Request = (String, Value, Option<Value>);
+
 /// Run the MCP server on stdin/stdout until EOF, then wait for in-flight work.
+///
+/// Requests are dispatched to a fixed worker pool, so a long scan never blocks
+/// `ping`, yet the server cannot accumulate unbounded threads on a flood of
+/// requests; finished work leaves no state behind.
 pub fn serve() {
     init_cache_from_env();
 
-    let stdin = std::io::stdin();
+    let workers = std::thread::available_parallelism()
+        .map(|x| x.get())
+        .unwrap_or(4)
+        .clamp(2, 8);
+    let (tx, rx) = mpsc::channel::<Request>();
+    let rx = Arc::new(Mutex::new(rx));
     let stdout = Arc::new(Mutex::new(std::io::stdout()));
-    let mut handles = Vec::new();
 
+    let mut handles = Vec::with_capacity(workers);
+    for _ in 0..workers {
+        let rx = Arc::clone(&rx);
+        let out = Arc::clone(&stdout);
+        handles.push(std::thread::spawn(move || loop {
+            let item = {
+                let Ok(guard) = rx.lock() else { break };
+                guard.recv()
+            };
+            let Ok((method, id, params)) = item else { break };
+            let resp = handle_request(&method, id, params.as_ref());
+            if let Ok(mut out) = out.lock() {
+                let _ = writeln!(out, "{resp}");
+                let _ = out.flush();
+            }
+        }));
+    }
+
+    let stdin = std::io::stdin();
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
         let line = line.trim();
@@ -36,16 +67,13 @@ pub fn serve() {
             continue;
         };
         let params = req.get("params").cloned();
-        let out = Arc::clone(&stdout);
-        handles.push(std::thread::spawn(move || {
-            let resp = handle_request(&method, id, params.as_ref());
-            if let Ok(mut out) = out.lock() {
-                let _ = writeln!(out, "{resp}");
-                let _ = out.flush();
-            }
-        }));
+        if tx.send((method, id, params)).is_err() {
+            break;
+        }
     }
 
+    // EOF: close the queue and let workers drain what is already accepted.
+    drop(tx);
     for h in handles {
         let _ = h.join();
     }
@@ -96,8 +124,8 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "include_changelogs": { "type": "boolean", "description": "Fetch changelogs for outdated deps" },
                         "include_security": { "type": "boolean", "description": "Check security advisories (OSV.dev / RustSec) for current versions" },
                         "include_transitive": { "type": "boolean", "description": "Also check the whole lockfile dependency graph for advisories" },
-                        "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds (default 20)" },
-                        "max_time_secs": { "type": "integer", "description": "Overall scan deadline in seconds; work is truncated beyond it (timed_out in the report)" }
+                        "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds for this call only (default 20)" },
+                        "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items, an in-flight request is not interrupted; truncated scans report timed_out" }
                     },
                     "required": ["project"]
                 }
@@ -140,9 +168,9 @@ fn call_tool(params: Option<&Value>) -> Value {
                 .get("include_transitive")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
-            if let Some(t) = args.get("timeout_secs").and_then(|x| x.as_u64()) {
-                crate::http::set_timeout_secs(t);
-            }
+            // Per-call timeout: applied to this scan's worker threads only, so
+            // concurrent calls never overwrite each other's network settings.
+            let timeout_secs = args.get("timeout_secs").and_then(|x| x.as_u64());
             let deadline = args
                 .get("max_time_secs")
                 .and_then(|x| x.as_u64())
@@ -154,6 +182,7 @@ fn call_tool(params: Option<&Value>) -> Value {
                 transitive: with_transitive,
                 quiet: true,
                 deadline,
+                timeout_secs,
             };
             let report = scan::run(Path::new(project), &opts);
             crate::cache::save();

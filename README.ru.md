@@ -151,7 +151,7 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 | `--security` | Проверить уязвимости OSV.dev для текущих версий |
 | `--transitive` | Проверить весь граф lockfile (медленнее) |
 | `--timeout SECS` | Таймаут одного запроса, connect+read+write (по умолчанию 20) |
-| `--max-time SECS` | Общий дедлайн; остаток работы обрезается (exit 3) |
+| `--max-time SECS` | Мягкий общий дедлайн (проверяется между задачами); остаток работы обрезается (exit 3) |
 | `--proxy URL` | Прокси: `socks5://`, `socks4a://`, `http://`, `https://`; логин/пароль в URL |
 | `--ca-cert PEM` | Доп. CA-бандл для TLS (корпоративный CA) |
 | `--cargo-registry URL` | Cargo sparse-реестр (например, Nexus Cargo proxy) |

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.20.0 - 2026-12-04
+Audit #4 fixes (journal: `docs/AUDIT-2026-12-04-4.md`).
+
+- registry: a mirror is only switched off for transport-level failures; a 404
+  for one package no longer disables the mirror for the whole ecosystem. The
+  breaker expires after 5 minutes, so long-lived MCP processes re-probe.
+- mcp/http: per-request timeouts. `timeout_secs` now applies to the calling
+  scan's worker threads only (thread-local override + per-request socket
+  timeouts), so concurrent calls never overwrite each other.
+- mcp: fixed-size worker pool (2–8) with a request queue replaces
+  one-thread-per-request; no handle accumulation, bounded concurrency.
+- mcp/cli/docs: `max_time_secs` / `--max-time` documented as a soft deadline
+  (checked between work items, does not interrupt an in-flight request).
+- ci: `release-macos` now runs after `release`, so macOS assets can never
+  create a partial release first and the jobs do not race.
+- CLI: global flags (`--help`, `--version`, `--schema`) are only recognized
+  before `--`; after it every token is positional.
+- tests: 71 (61 unit + 10 CLI), incl. `--` shielding, thread-local timeout and
+  not-found classification.
+
 ## 0.19.0 - 2026-12-04
 - `mcp-config --target codex`: prints the TOML `[mcp_servers.deps-watch]` block
   for OpenAI Codex (`~/.codex/config.toml` or a trusted project's

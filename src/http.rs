@@ -3,6 +3,7 @@
 //! - optional SOCKS5 / SOCKS4a / HTTP / HTTPS (CONNECT) egress proxies,
 //! - optional plain-HTTP GET for LAN registry mirrors.
 
+use std::cell::Cell;
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
@@ -38,6 +39,17 @@ pub enum Proxy {
 
 static PROXY: Mutex<Option<Proxy>> = Mutex::new(None);
 static TIMEOUT_SECS: AtomicU64 = AtomicU64::new(20);
+
+thread_local! {
+    /// Per-thread timeout override, used by concurrent MCP requests so one
+    /// call's `timeout_secs` never changes another call's network behavior.
+    static TL_TIMEOUT: Cell<Option<u64>> = const { Cell::new(None) };
+}
+
+/// Set (or clear, with `None`) the timeout override for the current thread.
+pub fn set_thread_timeout(secs: Option<u64>) {
+    TL_TIMEOUT.with(|t| t.set(secs));
+}
 static CA_CERTS: Mutex<Option<Vec<Vec<u8>>>> = Mutex::new(None);
 
 /// Set (or clear) the egress proxy.
@@ -55,7 +67,10 @@ pub fn set_timeout_secs(secs: u64) {
 }
 
 fn timeout() -> Duration {
-    Duration::from_secs(TIMEOUT_SECS.load(Ordering::Relaxed))
+    let secs = TL_TIMEOUT
+        .with(|t| t.get())
+        .unwrap_or_else(|| TIMEOUT_SECS.load(Ordering::Relaxed));
+    Duration::from_secs(secs.max(1))
 }
 
 /// Add a PEM CA bundle (e.g. a corporate CA) to the trust roots.
@@ -224,6 +239,11 @@ impl Connection {
     fn request(&mut self, request: &str) -> Result<Response, String> {
         match &mut self.underlying {
             Underlying::Direct(sock) => {
+                // A pooled connection may carry another thread's timeout; apply
+                // this thread's value before every request.
+                let t = timeout();
+                let _ = sock.set_read_timeout(Some(t));
+                let _ = sock.set_write_timeout(Some(t));
                 let mut stream = rustls::Stream::new(&mut self.target, sock);
                 stream
                     .write_all(request.as_bytes())
@@ -231,6 +251,9 @@ impl Connection {
                 read_response(&mut stream)
             }
             Underlying::ProxyTls { conn, sock } => {
+                let t = timeout();
+                let _ = sock.set_read_timeout(Some(t));
+                let _ = sock.set_write_timeout(Some(t));
                 let mut proxy_stream = rustls::Stream::new(conn.as_mut(), sock);
                 let mut target_stream = rustls::Stream::new(&mut self.target, &mut proxy_stream);
                 target_stream
@@ -821,6 +844,17 @@ mod tests {
         let head = "HTTP/1.1 301 Moved\r\nLocation: https://x/y\r\nContent-Length: 0";
         assert_eq!(header_value(head, "location").as_deref(), Some("https://x/y"));
         assert_eq!(header_value(head, "missing"), None);
+    }
+
+    #[test]
+    fn thread_timeout_overrides_global() {
+        // Global default is 20s; a thread override wins for this thread only.
+        set_thread_timeout(Some(7));
+        assert_eq!(timeout(), Duration::from_secs(7));
+        set_thread_timeout(None);
+        assert_eq!(timeout(), Duration::from_secs(20));
+        let child = std::thread::spawn(timeout);
+        assert_eq!(child.join().unwrap(), Duration::from_secs(20));
     }
 
     #[test]

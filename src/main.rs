@@ -17,7 +17,8 @@ OPTIONS
   --security           check OSV.dev advisories for the current versions
   --transitive         also check the whole lockfile graph (slower)
   --timeout SECS       per-request timeout, connect+read+write (default 20)
-  --max-time SECS      overall deadline; remaining work is truncated (exit 3)
+  --max-time SECS      soft overall deadline, checked between work items;
+                       remaining work is truncated (exit 3)
   --proxy URL          egress proxy: socks5://, socks4a://, http://, https://
                        credentials inline: socks5://user:pass@host:1080
   --ca-cert PEM        extra CA bundle for TLS (corporate CA)
@@ -212,20 +213,24 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
 
-    // Fast paths that never touch the network.
+    // Fast paths that never touch the network. Global flags are only recognized
+    // before a `--` separator; after it every token is positional, so a project
+    // directory may literally be named `--help`.
     if args.is_empty() {
         print_help();
         return;
     }
-    if args.iter().any(|a| a == "--help" || a == "-h") {
+    let zone_end = args.iter().position(|a| a == "--").unwrap_or(args.len());
+    let zone = &args[..zone_end];
+    if zone.iter().any(|a| a == "--help" || a == "-h") {
         print_help();
         return;
     }
-    if args.iter().any(|a| a == "--version" || a == "-V") {
+    if zone.iter().any(|a| a == "--version" || a == "-V") {
         println!("deps-watch {}", env!("CARGO_PKG_VERSION"));
         return;
     }
-    if args.iter().any(|a| a == "--schema") || args[0] == "schema" {
+    if zone.iter().any(|a| a == "--schema") || args[0] == "schema" {
         print!("{}", include_str!("report.schema.json"));
         return;
     }
@@ -403,6 +408,7 @@ fn main() {
         transitive,
         quiet,
         deadline,
+        timeout_secs: Some(timeout_secs),
     };
     let report = deps_watch::scan::run(std::path::Path::new(&project), &opts);
     deps_watch::cache::save();

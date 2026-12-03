@@ -147,7 +147,7 @@ deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 | `--security` | Check OSV.dev advisories for the current versions |
 | `--transitive` | Also check the whole lockfile graph (slower) |
 | `--timeout SECS` | Per-request timeout, connect+read+write (default 20) |
-| `--max-time SECS` | Overall deadline; remaining work is truncated (exit 3) |
+| `--max-time SECS` | Soft overall deadline, checked between work items; remaining work is truncated (exit 3) |
 | `--proxy URL` | Egress proxy: `socks5://`, `socks4a://`, `http://`, `https://`; credentials inline |
 | `--ca-cert PEM` | Extra CA bundle for TLS (corporate CA) |
 | `--cargo-registry URL` | Cargo sparse registry (e.g. a Nexus Cargo proxy) |

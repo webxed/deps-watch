@@ -22,6 +22,9 @@ pub struct Options {
     pub transitive: bool,
     pub quiet: bool,
     pub deadline: Option<Instant>,
+    /// Per-request network timeout for this scan only (`None` = process default).
+    /// Applied per worker thread, so concurrent scans never share it.
+    pub timeout_secs: Option<u64>,
 }
 
 /// Result of scanning one project.
@@ -115,6 +118,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         std::thread::scope(|s| {
             for (ti, slot) in slots.iter().enumerate() {
                 s.spawn(move || {
+                    crate::http::set_thread_timeout(opts.timeout_secs);
                     for (i, d) in deps_ref.iter().enumerate() {
                         if i % n != ti {
                             continue;
@@ -196,6 +200,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         std::thread::scope(|s| {
             for (ti, slot) in slots.iter().enumerate() {
                 s.spawn(move || {
+                    crate::http::set_thread_timeout(opts.timeout_secs);
                     for (i, t) in targets_ref.iter().enumerate() {
                         if i % n != ti {
                             continue;
@@ -266,6 +271,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         std::thread::scope(|s| {
             for (ti, slot) in slots.iter().enumerate() {
                 s.spawn(move || {
+                    crate::http::set_thread_timeout(opts.timeout_secs);
                     for (i, o) in od_ref.iter().enumerate() {
                         if i % n != ti {
                             continue;

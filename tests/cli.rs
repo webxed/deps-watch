@@ -195,6 +195,19 @@ fn mcp_protocol_and_default_cache() {
 }
 
 #[test]
+fn dashdash_shields_positional_from_global_flags() {
+    // After `--`, even a token named like a global flag is a project path.
+    let out = run(&["scan", "--", "--version"]);
+    assert!(out.status.success(), "status: {:?}", out.status);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("scanned: 0"), "stdout: {stdout}");
+    assert!(
+        !stdout.contains("deps-watch 0."),
+        "version must not print: {stdout}"
+    );
+}
+
+#[test]
 fn exit_code_1_on_registry_errors() {
     // Fully offline: a dead proxy makes every registry lookup fail fast.
     let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/dep-proj");

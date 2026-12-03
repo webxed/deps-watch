@@ -6,8 +6,9 @@
 
 use crate::http::{get_url, https_get};
 use serde_json::Value;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
+use std::time::Instant;
 
 /// `(version, repository, cache source)`.
 type Hit = (String, Option<String>, String);
@@ -15,11 +16,19 @@ type Hit = (String, Option<String>, String);
 static CARGO_REGISTRY: Mutex<Option<String>> = Mutex::new(None);
 static MIRRORS: LazyLock<Mutex<HashMap<String, String>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
-/// Ecosystems whose mirror failed in this process run. While flagged, requests
-/// go straight to the public registry (no repeated timeouts) and the cache
-/// lookup key switches to `public`, so fallback answers are cache hits again.
-static MIRROR_DEAD: LazyLock<Mutex<HashSet<String>>> =
-    LazyLock::new(|| Mutex::new(HashSet::new()));
+/// Ecosystems whose mirror failed with a *transport-level* error, with the
+/// moment it was flagged. The flag expires after `MIRROR_RETRY`, so a long-lived
+/// MCP process re-probes the mirror instead of bypassing it forever.
+static MIRROR_DEAD: LazyLock<Mutex<HashMap<String, Instant>>> =
+    LazyLock::new(|| Mutex::new(HashMap::new()));
+
+/// How long a transport failure keeps the mirror switched off.
+const MIRROR_RETRY_SECS: u64 = 300;
+
+/// A "package does not exist" answer from the mirror is not a mirror outage.
+fn is_not_found(err: &str) -> bool {
+    err.contains(" 404") || err.contains(" 410")
+}
 
 /// Use a cargo sparse registry (e.g. a Nexus Cargo proxy) instead of crates.io.
 pub fn set_cargo_registry(url: Option<String>) {
@@ -36,11 +45,25 @@ fn mirror(ecosystem: &str) -> Option<String> {
 }
 
 fn mirror_alive(ecosystem: &str) -> bool {
-    !MIRROR_DEAD.lock().unwrap().contains(ecosystem)
+    let mut dead = MIRROR_DEAD.lock().unwrap();
+    match dead.get(ecosystem) {
+        Some(at) => {
+            if at.elapsed().as_secs() >= MIRROR_RETRY_SECS {
+                dead.remove(ecosystem);
+                true
+            } else {
+                false
+            }
+        }
+        None => true,
+    }
 }
 
 fn mark_mirror_dead(ecosystem: &str) {
-    MIRROR_DEAD.lock().unwrap().insert(ecosystem.to_string());
+    MIRROR_DEAD
+        .lock()
+        .unwrap()
+        .insert(ecosystem.to_string(), Instant::now());
 }
 
 /// Configured mirror for `ecosystem`, unless it already failed in this run.
@@ -205,11 +228,15 @@ fn cargo(name: &str) -> Result<Hit, String> {
         return Ok((ver, repo, format!("cargo-registry:{base}")));
     }
     if let Some(base) = live_mirror("cargo") {
-        // Any failure (transport or missing crate) trips the breaker for this
-        // run: correctness is kept by the crates.io fallback below.
+        // Only transport-level failures trip the breaker; a 404 or an empty
+        // index means "this crate is not on the mirror", not "mirror is down".
         match cargo_sparse(&base, name) {
             Ok((ver, repo)) => return Ok((ver, repo, format!("mirror:{base}"))),
-            Err(_) => mark_mirror_dead("cargo"),
+            Err(e) => {
+                if !is_not_found(&e) && !e.starts_with("cargo mirror: no versions") {
+                    mark_mirror_dead("cargo");
+                }
+            }
         }
     }
     let v = json("crates.io", &format!("/api/v1/crates/{name}"))?;
@@ -291,7 +318,11 @@ fn pypi(name: &str) -> Result<Hit, String> {
                     return Ok((latest, None, format!("mirror:{base}")));
                 }
             }
-            Err(_) => mark_mirror_dead("pypi"),
+            Err(e) => {
+                if !is_not_found(&e) {
+                    mark_mirror_dead("pypi");
+                }
+            }
         }
     }
     let v = json("pypi.org", &format!("/pypi/{name}/json"))?;
@@ -335,7 +366,11 @@ fn npm(name: &str) -> Result<Hit, String> {
                 let (ver, repo) = parse_npm(&v)?;
                 return Ok((ver, repo, format!("mirror:{base}")));
             }
-            Err(_) => mark_mirror_dead("npm"),
+            Err(e) => {
+                if !is_not_found(&e) {
+                    mark_mirror_dead("npm");
+                }
+            }
         }
     }
     let v = json("registry.npmjs.org", &format!("/{name}"))?;
@@ -375,7 +410,11 @@ fn goproxy(module: &str) -> Result<Hit, String> {
                     }
                 }
             }
-            Err(_) => mark_mirror_dead("go"),
+            Err(e) => {
+                if !is_not_found(&e) {
+                    mark_mirror_dead("go");
+                }
+            }
         }
     }
     let body = https_get("proxy.golang.org", &format!("/{escaped}/@latest"))?;
@@ -519,7 +558,11 @@ fn nuget(name: &str) -> Result<Hit, String> {
                 let (ver, repo) = parse_nuget(&v)?;
                 return Ok((ver, repo, format!("mirror:{base}")));
             }
-            Err(_) => mark_mirror_dead("nuget"),
+            Err(e) => {
+                if !is_not_found(&e) {
+                    mark_mirror_dead("nuget");
+                }
+            }
         }
     }
     let v = json("api.nuget.org", &path)?;
@@ -554,7 +597,11 @@ fn rubygems(name: &str) -> Result<Hit, String> {
                 let (ver, repo) = parse_rubygems(&v)?;
                 return Ok((ver, repo, format!("mirror:{base}")));
             }
-            Err(_) => mark_mirror_dead("ruby"),
+            Err(e) => {
+                if !is_not_found(&e) {
+                    mark_mirror_dead("ruby");
+                }
+            }
         }
     }
     let v = json("rubygems.org", &path)?;
@@ -666,5 +713,13 @@ mod tests {
         assert!(live_mirror("test-eco").is_none());
         // Other ecosystems are unaffected.
         assert!(mirror_alive("npm"));
+    }
+
+    #[test]
+    fn not_found_is_recognized() {
+        assert!(is_not_found("http error: HTTP/1.1 404 Not Found"));
+        assert!(is_not_found("http error: HTTP/1.0 410 Gone"));
+        assert!(!is_not_found("connect proxy:1: connection refused"));
+        assert!(!is_not_found("read: timed out"));
     }
 }
