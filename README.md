@@ -1,0 +1,78 @@
+# deps-watch (Rust)
+
+Find available dependency updates for a project — **without touching git**.
+One static binary, usable as a CLI **and** as an MCP server.
+
+## Why
+
+Renovate/Dependabot detect and update dependencies through git (clone, branch,
+PR) and live in CI. `deps-watch` is the opposite: a small local tool that reads
+the project's manifests, asks public registries for the latest version of each
+direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
+
+## Build
+
+```bash
+cargo build --release      # binary in target/release/deps-watch
+```
+
+Requires Rust 1.85+. No unsafe code (`#![forbid(unsafe_code)]`).
+
+## Usage
+
+```bash
+# human summary
+deps-watch /path/to/project
+
+# machine-readable JSON
+deps-watch /path/to/project --json
+
+# + changelogs for outdated deps
+deps-watch /path/to/project --changelogs
+
+# + security advisories (OSV.dev / RustSec)
+deps-watch /path/to/project --security
+
+# MCP server over stdio (tool: scan_dependencies)
+deps-watch mcp
+```
+
+## MCP
+
+`deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes one tool,
+`scan_dependencies`, with a single argument `project` (path). Register it in any
+MCP client (DSH, Zed, Claude, …).
+
+## Ecosystems
+
+| Ecosystem | Manifest | Registry |
+|---|---|---|
+| Rust | `Cargo.toml` (+ `Cargo.lock`) | crates.io |
+| Python | `requirements*.txt`, `pyproject.toml` | PyPI |
+| Dart | `pubspec.yaml` | pub.dev |
+| Node | `package.json` (+ `package-lock.json`) | npm |
+| Go | `go.mod` | proxy.golang.org |
+| PHP | `composer.json` (+ `composer.lock`) | Packagist |
+| C# / .NET | `*.csproj` (+ `Directory.Packages.props`, `packages.lock.json`) | NuGet |
+| Ruby | `Gemfile` (+ `Gemfile.lock`) | RubyGems |
+
+## Security
+
+`--security` queries the [OSV.dev](https://osv.dev) API for each dependency's
+current version. OSV aggregates RustSec (`RUSTSEC-*`), GitHub advisories
+(`GHSA-*`), CVEs and the native feeds of the other ecosystems, so one endpoint
+covers all eight registries. Findings appear under `security` in the JSON
+(`id`, `summary`, `aliases`, `severity`), deduplicated across sources.
+
+## Design
+
+- **No git.** Never runs git; reads local files and public APIs.
+- **Direct deps only**, resolved from lockfiles when present.
+- **Small dependency set**: `serde`, `serde_json`, `toml`, `serde_yaml`, `rustls`,
+  `webpki-roots`. HTTPS is `rustls` + a hand-written HTTP/1.1 client — no
+  reqwest/hyper/tokio.
+- **`#![forbid(unsafe_code)]`**.
+
+## License
+
+MIT.

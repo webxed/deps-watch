@@ -1,0 +1,662 @@
+//! Manifest discovery and parsing for eight ecosystems.
+
+use crate::model::Dep;
+use std::collections::HashMap;
+use std::path::{Component, Path, PathBuf};
+
+const SKIP_DIRS: &[&str] = &[
+    "target", ".delta", "node_modules", ".git", ".venv", "__pycache__", "vendor",
+    ".agents", ".codegraph", ".pytest_cache", ".ruff_cache", "dist", ".tmptest",
+];
+
+type LockMap = HashMap<PathBuf, HashMap<String, String>>;
+
+fn skipped(p: &Path) -> bool {
+    p.components().any(|c| match c {
+        Component::Normal(n) => {
+            let s = n.to_string_lossy();
+            SKIP_DIRS.iter().any(|x| *x == s.as_ref())
+        }
+        _ => false,
+    })
+}
+
+fn discover(root: &Path) -> Vec<PathBuf> {
+    let mut out = Vec::new();
+    let mut stack = vec![root.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&dir) else { continue };
+        for e in entries.flatten() {
+            let path = e.path();
+            let Ok(ft) = e.file_type() else { continue };
+            if ft.is_dir() {
+                if !skipped(&path) {
+                    stack.push(path);
+                }
+            } else if ft.is_file() {
+                out.push(path);
+            }
+        }
+    }
+    out
+}
+
+fn owner_lock(file: &Path, lock_name: &str, locks: &LockMap) -> Option<PathBuf> {
+    let mut dir = file.parent()?;
+    loop {
+        let cand = dir.join(lock_name);
+        if locks.contains_key(&cand) {
+            return Some(cand);
+        }
+        dir = dir.parent()?;
+    }
+}
+
+fn parse_version(s: &str) -> Option<String> {
+    let t = s.trim().trim_start_matches(|c: char| "^~>=< !".contains(c));
+    let start = t.find(|c: char| c.is_ascii_digit())?;
+    let rest = &t[start..];
+    let end = rest
+        .find(|c: char| !(c.is_ascii_alphanumeric() || c == '.' || c == '-' || c == '+'))
+        .unwrap_or(rest.len());
+    if end == 0 {
+        None
+    } else {
+        Some(rest[..end].to_string())
+    }
+}
+
+// ---- lock collectors ------------------------------------------------------
+
+fn collect_cargo_locks(files: &[PathBuf]) -> LockMap {
+    let mut map = LockMap::new();
+    for f in files {
+        if f.file_name().map(|n| n != "Cargo.lock").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else { continue };
+        let Ok(v) = toml::from_str::<toml::Value>(&text) else { continue };
+        let mut resolved = HashMap::new();
+        if let Some(pkgs) = v.get("package").and_then(|p| p.as_array()) {
+            for p in pkgs {
+                let src = p.get("source").and_then(|s| s.as_str()).unwrap_or("");
+                if !src.contains("crates.io") {
+                    continue;
+                }
+                if let (Some(n), Some(ver)) = (
+                    p.get("name").and_then(|x| x.as_str()),
+                    p.get("version").and_then(|x| x.as_str()),
+                ) {
+                    resolved.insert(n.to_string(), ver.to_string());
+                }
+            }
+        }
+        map.insert(f.clone(), resolved);
+    }
+    map
+}
+
+fn collect_npm_locks(files: &[PathBuf]) -> LockMap {
+    let mut map = LockMap::new();
+    for f in files {
+        if f.file_name().map(|n| n != "package-lock.json").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else { continue };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { continue };
+        let mut resolved = HashMap::new();
+        if let Some(pkgs) = v.get("packages").and_then(|p| p.as_object()) {
+            for (key, meta) in pkgs {
+                let Some(rest) = key.strip_prefix("node_modules/") else { continue };
+                if rest.contains("/node_modules/") {
+                    continue;
+                }
+                if let Some(ver) = meta.get("version").and_then(|x| x.as_str()) {
+                    resolved.insert(rest.to_string(), ver.to_string());
+                }
+            }
+        }
+        if let Some(deps) = v.get("dependencies").and_then(|d| d.as_object()) {
+            for (name, meta) in deps {
+                if let Some(ver) = meta.get("version").and_then(|x| x.as_str()) {
+                    resolved.entry(name.clone()).or_insert_with(|| ver.to_string());
+                }
+            }
+        }
+        map.insert(f.clone(), resolved);
+    }
+    map
+}
+
+fn collect_composer_locks(files: &[PathBuf]) -> LockMap {
+    let mut map = LockMap::new();
+    for f in files {
+        if f.file_name().map(|n| n != "composer.lock").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else { continue };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { continue };
+        let mut resolved = HashMap::new();
+        for key in ["packages", "packages-dev"] {
+            if let Some(arr) = v.get(key).and_then(|a| a.as_array()) {
+                for entry in arr {
+                    if let (Some(n), Some(ver)) = (
+                        entry.get("name").and_then(|x| x.as_str()),
+                        entry.get("version").and_then(|x| x.as_str()),
+                    ) {
+                        resolved.insert(n.to_string(), ver.trim_start_matches('v').to_string());
+                    }
+                }
+            }
+        }
+        map.insert(f.clone(), resolved);
+    }
+    map
+}
+
+fn collect_nuget_locks(files: &[PathBuf]) -> LockMap {
+    let mut map = LockMap::new();
+    for f in files {
+        if f.file_name().map(|n| n != "packages.lock.json").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else { continue };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { continue };
+        let mut resolved = HashMap::new();
+        if let Some(deps) = v.get("dependencies").and_then(|d| d.as_object()) {
+            for pkgs in deps.values() {
+                if let Some(pkgs) = pkgs.as_object() {
+                    for (name, meta) in pkgs {
+                        if let Some(ver) = meta.get("resolved").and_then(|x| x.as_str()) {
+                            resolved.insert(name.clone(), ver.to_string());
+                        }
+                    }
+                }
+            }
+        }
+        map.insert(f.clone(), resolved);
+    }
+    map
+}
+
+fn collect_gem_locks(files: &[PathBuf]) -> LockMap {
+    let mut map = LockMap::new();
+    for f in files {
+        if f.file_name().map(|n| n != "Gemfile.lock").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else { continue };
+        let mut resolved = HashMap::new();
+        let mut in_specs = false;
+        for raw in text.lines() {
+            if raw.trim() == "specs:" {
+                in_specs = true;
+                continue;
+            }
+            if !in_specs {
+                continue;
+            }
+            if !raw.starts_with("    ") {
+                in_specs = false;
+                continue;
+            }
+            if raw.starts_with("      ") {
+                continue;
+            }
+            let rest = raw.trim_start_matches(' ');
+            if let Some((name, ver)) = rest.split_once(" (") {
+                resolved.insert(name.to_string(), ver.trim_end_matches(')').to_string());
+            }
+        }
+        map.insert(f.clone(), resolved);
+    }
+    map
+}
+
+fn collect_props(files: &[PathBuf]) -> LockMap {
+    let mut map = LockMap::new();
+    for f in files {
+        if f.file_name()
+            .map(|n| n != "Directory.Packages.props")
+            .unwrap_or(true)
+        {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else { continue };
+        let mut versions = HashMap::new();
+        for line in text.lines() {
+            let Some(rest) = line.trim().strip_prefix("<PackageVersion") else { continue };
+            if let (Some(n), Some(v)) = (extract_attr(rest, "Include"), extract_attr(rest, "Version"))
+            {
+                versions.insert(n.to_string(), v.to_string());
+            }
+        }
+        map.insert(f.clone(), versions);
+    }
+    map
+}
+
+// ---- manifest parsers -----------------------------------------------------
+
+fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(v) = toml::from_str::<toml::Value>(&text) else { return vec![] };
+    let lock = owner_lock(f, "Cargo.lock", locks);
+    let mut deps = Vec::new();
+    let mut sections = Vec::new();
+    for key in ["dependencies", "dev-dependencies", "build-dependencies"] {
+        if let Some(t) = v.get(key).and_then(|x| x.as_table()) {
+            sections.push(t.clone());
+        }
+    }
+    if let Some(t) = v
+        .get("workspace")
+        .and_then(|w| w.get("dependencies"))
+        .and_then(|x| x.as_table())
+    {
+        sections.push(t.clone());
+    }
+    for sec in sections {
+        for (name, spec) in sec {
+            let ver = match spec {
+                toml::Value::String(s) => s.clone(),
+                toml::Value::Table(t) => {
+                    if t.contains_key("path")
+                        || t.contains_key("git")
+                        || t.get("workspace").and_then(|x| x.as_bool()) == Some(true)
+                    {
+                        continue;
+                    }
+                    t.get("version").and_then(|x| x.as_str()).unwrap_or("").to_string()
+                }
+                _ => continue,
+            };
+            let Some(vm) = parse_version(&ver) else { continue };
+            let mut d = Dep {
+                ecosystem: "cargo",
+                name: name.clone(),
+                current: vm,
+                file: f.display().to_string(),
+                indirect: false,
+            };
+            if let Some(l) = &lock {
+                if let Some(rv) = locks.get(l).and_then(|m| m.get(&name)) {
+                    d.current = rv.clone();
+                }
+            }
+            deps.push(d);
+        }
+    }
+    deps
+}
+
+fn requirements_deps(f: &Path) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let mut deps = Vec::new();
+    for line in text.lines() {
+        let s = line.trim();
+        if s.is_empty() || s.starts_with('#') || s.starts_with('-') {
+            continue;
+        }
+        let (name, ver) = match s.split_once("==").or_else(|| s.split_once("~=")) {
+            Some((n, v)) => (n.trim(), v.trim()),
+            None => continue,
+        };
+        let name = name.split('[').next().unwrap_or(name).trim();
+        let ver = ver
+            .split(|c: char| c.is_whitespace() || c == ';' || c == '#' || c == ',')
+            .next()
+            .unwrap_or("")
+            .trim();
+        if name.is_empty() || ver.is_empty() {
+            continue;
+        }
+        deps.push(Dep {
+            ecosystem: "pypi",
+            name: name.to_string(),
+            current: ver.to_string(),
+            file: f.display().to_string(),
+            indirect: false,
+        });
+    }
+    deps
+}
+
+fn pyproject_deps(f: &Path) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(v) = toml::from_str::<toml::Value>(&text) else { return vec![] };
+    let Some(list) = v
+        .get("project")
+        .and_then(|p| p.get("dependencies"))
+        .and_then(|d| d.as_array())
+    else {
+        return vec![];
+    };
+    let mut deps = Vec::new();
+    for dep in list {
+        let Some(s) = dep.as_str() else { continue };
+        if let Some((name, ver)) = parse_req(s) {
+            deps.push(Dep {
+                ecosystem: "pypi",
+                name,
+                current: ver,
+                file: f.display().to_string(),
+                indirect: false,
+            });
+        }
+    }
+    deps
+}
+
+fn parse_req(s: &str) -> Option<(String, String)> {
+    for op in ["==", "~="] {
+        if let Some(idx) = s.find(op) {
+            let name = s[..idx].trim().to_string();
+            let ver = s[idx + op.len()..]
+                .trim()
+                .split(|c: char| c.is_whitespace() || c == ';' || c == ',')
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_string();
+            if !name.is_empty() && !ver.is_empty() {
+                return Some((name, ver));
+            }
+        }
+    }
+    None
+}
+
+fn pubspec_deps(f: &Path) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(v) = serde_yaml::from_str::<serde_yaml::Value>(&text) else { return vec![] };
+    let mut deps = Vec::new();
+    if let Some(map) = v.get("dependencies").and_then(|d| d.as_mapping()) {
+        for (k, val) in map {
+            let Some(name) = k.as_str() else { continue };
+            if name == "flutter" {
+                continue;
+            }
+            let Some(spec) = val.as_str() else { continue };
+            if let Some(ver) = parse_version(spec) {
+                deps.push(Dep {
+                    ecosystem: "pub",
+                    name: name.to_string(),
+                    current: ver,
+                    file: f.display().to_string(),
+                    indirect: false,
+                });
+            }
+        }
+    }
+    deps
+}
+
+fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { return vec![] };
+    let lock = owner_lock(f, "package-lock.json", locks);
+    let mut deps = Vec::new();
+    for sec in ["dependencies", "devDependencies"] {
+        if let Some(map) = v.get(sec).and_then(|m| m.as_object()) {
+            for (name, spec) in map {
+                let Some(spec) = spec.as_str() else { continue };
+                let Some(ver) = parse_version(spec) else { continue };
+                let mut d = Dep {
+                    ecosystem: "npm",
+                    name: name.clone(),
+                    current: ver,
+                    file: f.display().to_string(),
+                    indirect: false,
+                };
+                if let Some(l) = &lock {
+                    if let Some(rv) = locks.get(l).and_then(|m| m.get(name)) {
+                        d.current = rv.clone();
+                    }
+                }
+                deps.push(d);
+            }
+        }
+    }
+    deps
+}
+
+fn go_mod_deps(f: &Path) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let mut deps = Vec::new();
+    let mut in_req = false;
+    for raw in text.lines() {
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with("//") {
+            continue;
+        }
+        if line.starts_with("require (") || line.starts_with("require(") {
+            in_req = true;
+            continue;
+        }
+        if in_req && line == ")" {
+            in_req = false;
+            continue;
+        }
+        let (name, ver) = if in_req {
+            let mut it = line.split_whitespace();
+            match (it.next(), it.next()) {
+                (Some(n), Some(v)) => (n, v),
+                _ => continue,
+            }
+        } else if let Some(rest) = line.strip_prefix("require ") {
+            let mut it = rest.split_whitespace();
+            match (it.next(), it.next()) {
+                (Some(n), Some(v)) => (n, v),
+                _ => continue,
+            }
+        } else {
+            continue;
+        };
+        deps.push(Dep {
+            ecosystem: "go",
+            name: name.to_string(),
+            current: ver.to_string(),
+            file: f.display().to_string(),
+            indirect: line.contains("// indirect"),
+        });
+    }
+    deps
+}
+
+fn composer_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { return vec![] };
+    let lock = owner_lock(f, "composer.lock", locks);
+    let mut deps = Vec::new();
+    for sec in ["require", "require-dev"] {
+        if let Some(map) = v.get(sec).and_then(|m| m.as_object()) {
+            for (name, spec) in map {
+                let Some(spec) = spec.as_str() else { continue };
+                if name == "php" || name.starts_with("ext-") {
+                    continue;
+                }
+                let Some(ver) = parse_version(spec) else { continue };
+                let mut d = Dep {
+                    ecosystem: "composer",
+                    name: name.clone(),
+                    current: ver,
+                    file: f.display().to_string(),
+                    indirect: false,
+                };
+                if let Some(l) = &lock {
+                    if let Some(rv) = locks.get(l).and_then(|m| m.get(name)) {
+                        d.current = rv.clone();
+                    }
+                }
+                deps.push(d);
+            }
+        }
+    }
+    deps
+}
+
+fn extract_attr<'a>(tag: &'a str, attr: &str) -> Option<&'a str> {
+    let pat = format!("{attr}=\"");
+    let start = tag.find(&pat)? + pat.len();
+    let end = tag[start..].find('"')? + start;
+    Some(&tag[start..end])
+}
+
+fn csproj_deps(f: &Path, locks: &LockMap, props: &LockMap) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let lock = owner_lock(f, "packages.lock.json", locks);
+    let own_props = owner_lock(f, "Directory.Packages.props", props);
+    let mut deps = Vec::new();
+    let mut idx = 0;
+    while let Some(start) = text[idx..].find("<PackageReference") {
+        let abs = idx + start;
+        let Some(end) = text[abs..].find('>') else { break };
+        let tag = &text[abs..abs + end + 1];
+        if let Some(name) = extract_attr(tag, "Include") {
+            let ver = extract_attr(tag, "Version")
+                .map(|s| s.to_string())
+                .or_else(|| {
+                    own_props
+                        .as_ref()
+                        .and_then(|p| props.get(p))
+                        .and_then(|m| m.get(name))
+                        .cloned()
+                });
+            if let Some(ver) = ver {
+                let mut d = Dep {
+                    ecosystem: "nuget",
+                    name: name.to_string(),
+                    current: ver,
+                    file: f.display().to_string(),
+                    indirect: false,
+                };
+                if let Some(l) = &lock {
+                    if let Some(rv) = locks.get(l).and_then(|m| m.get(name)) {
+                        d.current = rv.clone();
+                    }
+                }
+                deps.push(d);
+            }
+        }
+        idx = abs + end + 1;
+    }
+    deps
+}
+
+fn take_quoted(s: &str) -> Option<(&str, &str)> {
+    let s = s.trim_start();
+    let q = s.chars().next()?;
+    if q != '"' && q != '\'' {
+        return None;
+    }
+    let rest = &s[q.len_utf8()..];
+    let end = rest.find(q)?;
+    Some((&rest[..end], &rest[end + q.len_utf8()..]))
+}
+
+fn gemfile_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let lock = owner_lock(f, "Gemfile.lock", locks);
+    let mut deps = Vec::new();
+    for line in text.lines() {
+        let s = line.trim();
+        let Some(rest) = s.strip_prefix("gem ") else { continue };
+        let Some((name, after)) = take_quoted(rest) else { continue };
+        let after = after.trim_start();
+        let ver = if let Some(after) = after.strip_prefix(',') {
+            let Some((spec, _)) = take_quoted(after.trim_start()) else { continue };
+            parse_version(spec)
+        } else {
+            None
+        };
+        let Some(ver) = ver else { continue };
+        let mut d = Dep {
+            ecosystem: "ruby",
+            name: name.to_string(),
+            current: ver,
+            file: f.display().to_string(),
+            indirect: false,
+        };
+        if let Some(l) = &lock {
+            if let Some(rv) = locks.get(l).and_then(|m| m.get(name)) {
+                d.current = rv.clone();
+            }
+        }
+        deps.push(d);
+    }
+    deps
+}
+
+// ---- entry point ----------------------------------------------------------
+
+/// Scan `root` recursively and return every direct dependency found.
+pub fn scan(root: &Path) -> Vec<Dep> {
+    let files = discover(root);
+    let cargo_locks = collect_cargo_locks(&files);
+    let npm_locks = collect_npm_locks(&files);
+    let composer_locks = collect_composer_locks(&files);
+    let nuget_locks = collect_nuget_locks(&files);
+    let gem_locks = collect_gem_locks(&files);
+    let props = collect_props(&files);
+
+    let mut deps = Vec::new();
+    for f in &files {
+        let name = f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        if name == "Cargo.toml" {
+            deps.extend(cargo_deps(f, &cargo_locks));
+        } else if name == "pyproject.toml" {
+            deps.extend(pyproject_deps(f));
+        } else if name.starts_with("requirements") && name.ends_with(".txt") {
+            deps.extend(requirements_deps(f));
+        } else if name == "pubspec.yaml" {
+            deps.extend(pubspec_deps(f));
+        } else if name == "package.json" {
+            deps.extend(package_json_deps(f, &npm_locks));
+        } else if name == "go.mod" {
+            deps.extend(go_mod_deps(f));
+        } else if name == "composer.json" {
+            deps.extend(composer_deps(f, &composer_locks));
+        } else if name.ends_with(".csproj") {
+            deps.extend(csproj_deps(f, &nuget_locks, &props));
+        } else if name == "Gemfile" {
+            deps.extend(gemfile_deps(f, &gem_locks));
+        }
+    }
+
+    // De-duplicate by (ecosystem, lowercased name).
+    let mut seen = std::collections::HashSet::new();
+    deps.retain(|d| seen.insert((d.ecosystem, d.name.to_lowercase())));
+    deps
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_version_strips_operators() {
+        assert_eq!(parse_version("^1.2.3").as_deref(), Some("1.2.3"));
+        assert_eq!(parse_version("~> 7.1").as_deref(), Some("7.1"));
+        assert_eq!(parse_version(">= 1.0").as_deref(), Some("1.0"));
+        assert_eq!(parse_version("v2.0.1").as_deref(), Some("2.0.1"));
+        assert_eq!(parse_version(""), None);
+    }
+
+    #[test]
+    fn extract_attr_reads_xml_attributes() {
+        let tag = r#"<PackageReference Include="MediatR" Version="12.2.0" />"#;
+        assert_eq!(extract_attr(tag, "Include"), Some("MediatR"));
+        assert_eq!(extract_attr(tag, "Version"), Some("12.2.0"));
+        assert_eq!(extract_attr(tag, "Missing"), None);
+    }
+
+    #[test]
+    fn take_quoted_handles_both_quote_styles() {
+        assert_eq!(
+            take_quoted(r#""rails", "~> 7.1""#),
+            Some(("rails", r#", "~> 7.1""#))
+        );
+        assert_eq!(take_quoted("'puma'"), Some(("puma", "")));
+    }
+}

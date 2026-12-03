@@ -1,0 +1,57 @@
+/// A direct dependency found in a project manifest.
+#[derive(Debug, Clone)]
+pub struct Dep {
+    pub ecosystem: &'static str,
+    pub name: String,
+    pub current: String,
+    pub file: String,
+    pub indirect: bool,
+}
+
+/// SemVer bump classification of an update.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Bump {
+    Major,
+    Minor,
+    Patch,
+}
+
+impl Bump {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Bump::Major => "major",
+            Bump::Minor => "minor",
+            Bump::Patch => "patch",
+        }
+    }
+}
+
+/// A dependency that has a newer version available.
+#[derive(Debug, Clone)]
+pub struct Outdated {
+    pub ecosystem: &'static str,
+    pub name: String,
+    pub current: String,
+    pub latest: String,
+    pub repo: Option<String>,
+    pub bump: Option<Bump>,
+    pub changelog: Option<String>,
+}
+
+/// A security advisory affecting a dependency version.
+#[derive(Debug, Clone)]
+pub struct Vuln {
+    pub id: String,
+    pub summary: String,
+    pub aliases: Vec<String>,
+    pub severity: Option<String>,
+}
+
+/// A dependency whose current version has known advisories.
+#[derive(Debug, Clone)]
+pub struct SecurityFinding {
+    pub ecosystem: &'static str,
+    pub name: String,
+    pub current: String,
+    pub vulns: Vec<Vuln>,
+}

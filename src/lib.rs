@@ -1,0 +1,16 @@
+#![forbid(unsafe_code)]
+//! deps-watch — find available dependency updates for a project.
+//!
+//! Reads local manifests only (no git operations), asks public registries for
+//! the latest version of each direct dependency, optionally checks security
+//! advisories (OSV.dev / RustSec), and emits JSON. Usable as a CLI
+//! (`deps-watch scan <project>`) or an MCP server (`deps-watch mcp`).
+
+pub mod changelog;
+pub mod http;
+pub mod manifest;
+pub mod mcp;
+pub mod model;
+pub mod registry;
+pub mod scan;
+pub mod security;
