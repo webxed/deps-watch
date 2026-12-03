@@ -8,6 +8,8 @@ permissions:
   contents: write
 
 jobs:
+  # Linux + Windows build the core release; macOS runners are frequently
+  # queued/cancelled, so they must never block publishing (see build-macos).
   build:
     name: build ${{ matrix.target }}
     strategy:
@@ -22,10 +24,6 @@ jobs:
             target: x86_64-unknown-linux-musl
           - os: windows-latest
             target: x86_64-pc-windows-msvc
-          - os: macos-latest
-            target: aarch64-apple-darwin
-          - os: macos-latest
-            target: x86_64-apple-darwin
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +34,6 @@ jobs:
           targets: ${{ matrix.target }}
 
       - name: Cross toolchain (linux aarch64 / musl)
-        if: runner.os == 'Linux'
         shell: bash
         run: |
           sudo apt-get update -qq
@@ -78,8 +75,74 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+          pattern: '*linux*'
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: '*windows*'
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
         with:
+          generate_release_notes: true
           files: artifacts/**/*
+
+  # macOS is best-effort: if runners are unavailable the job is cancelled,
+  # the release is already published, and mac assets are appended when this
+  # job does succeed (or is re-run from the Actions UI later).
+  build-macos:
+    name: build ${{ matrix.target }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Package
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin="target/${{ matrix.target }}/release/deps-watch"
+          name="deps-watch-${{ github.ref_name }}-${{ matrix.target }}"
+          mkdir -p "$name"
+          cp "$bin" "$name/"
+          cp README.md README.ru.md LICENSE "$name/"
+          tar czf "$name.tar.gz" "$name"
+          echo "ASSET=$name.tar.gz" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: ${{ env.ASSET }}
+
+  release-macos:
+    needs: build-macos
+    if: ${{ !cancelled() && needs.build-macos.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts-macos
+          pattern: '*apple-darwin*'
+
+      - name: Append macOS assets to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: artifacts-macos/**/*
