@@ -1,0 +1,114 @@
+ollama/ollama@e0e73013
+scanned: 138 | outdated: 81 | security findings: 7 | errors: 1 | security errors: 0
+  [npm] @chromatic-com/storybook: 4.0.1 -> 5.6.1 [major]
+  [npm] @eslint/js: 9.28.0 -> 10.0.1 [major]
+  [npm] @headlessui/react: 2.2.4 -> 2.2.10 [patch]
+  [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.2 [major]
+  [npm] @storybook/addon-docs: 9.0.14 -> 11.0.2 [major]
+  [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.2 [major]
+  [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.2 [major]
+  [npm] @storybook/react-vite: 9.0.14 -> 11.0.2 [major]
+  [npm] @tailwindcss/typography: 0.5.16 -> 0.5.20 [patch]
+  [npm] @tailwindcss/vite: 4.1.11 -> 4.3.5 [minor]
+  [npm] @tanstack/react-query: 5.80.7 -> 5.108.4 [minor]
+  [npm] @tanstack/react-router: 1.120.20 -> 1.170.46 [minor]
+  [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.4 [minor]
+  [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.0 [minor]
+  [npm] @types/node: 24.7.2 -> 26.6.11 [major]
+  [npm] @types/react: 19.1.7 -> 19.3.3 [minor]
+  [npm] @types/react-dom: 19.1.6 -> 19.3.0 [minor]
+  [npm] @types/react-test-renderer: 19.1.0 -> 19.3.1 [minor]
+  [npm] @vitejs/plugin-react: 4.5.1 -> 6.3.1 [major]
+  [npm] @vitest/browser: 3.2.4 -> 5.1.2 [major]
+  [npm] @vitest/coverage-v8: 3.2.4 -> 5.1.2 [major]
+  [npm] @vitest/ui: 3.2.4 -> 5.1.2 [major]
+  [npm] autoprefixer: 10.4.21 -> 10.7.1 [minor]
+  [npm] eslint: 9.28.0 -> 10.16.0 [major]
+  [npm] eslint-plugin-react-hooks: 5.2.0 -> 7.1.1 [major]
+  [npm] eslint-plugin-react-refresh: 0.4.20 -> 0.5.8 [major]
+  [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.2 [major]
+  [npm] framer-motion: 12.17.0 -> 14.14.0 [major]
+  [go] github.com/TheTitanrain/w32: v0.0.0-20180517000239-4f5cfb03fabf -> v0.0.0-20200114052255-2654d97dbd3d
+  [go] github.com/agnivade/levenshtein: v1.1.1 -> v1.2.2 [minor]
+  [go] github.com/buger/jsonparser: v1.1.2 -> v1.6.1 [minor]
+  [go] github.com/bytedance/sonic: v1.15.4 -> v1.15.5 [patch]
+  [go] github.com/charmbracelet/bubbletea: v1.3.10 -> v1.3.11 [patch]
+  [go] github.com/charmbracelet/colorprofile: v0.2.3-0.20250311203215-f60798e515dc -> v0.4.3 [major]
+  [go] github.com/charmbracelet/lipgloss: v1.1.0 -> v1.1.1 [patch]
+  [go] github.com/charmbracelet/x/ansi: v0.10.1 -> v0.12.0 [major]
+  [go] github.com/charmbracelet/x/cellbuf: v0.0.13-0.20250311204145-2c3ea96c31dd -> v0.0.15 [patch]
+  [go] github.com/charmbracelet/x/term: v0.2.1 -> v0.2.2 [patch]
+  [go] github.com/containerd/console: v1.0.3 -> v1.0.5 [patch]
+  [go] github.com/gin-contrib/cors: v1.7.9 -> v1.7.11 [patch]
+  [go] github.com/gin-contrib/sse: v1.1.2 -> v1.2.1 [minor]
+  [go] github.com/go-playground/validator/v10: v10.30.5 -> v10.30.6 [patch]
+  [go] github.com/goccy/go-json: v0.11.2 -> v0.12.0 [major]
+  [go] github.com/klauspost/compress: v1.20.3 -> v1.20.5 [patch]
+  [go] github.com/klauspost/cpuid/v2: v2.4.1 -> v2.4.2 [patch]
+  [go] github.com/ledongthuc/pdf: v0.0.0-20261020125853-5e46805f718e -> v0.0.0-20261125152515-e8918f005efa
+  [go] github.com/lucasb-eyer/go-colorful: v1.2.0 -> v1.4.1 [minor]
+  [go] github.com/mailru/easyjson: v0.7.7 -> v0.9.2 [major]
+  [go] github.com/mattn/go-localereader: v0.0.2-0.20220822084737-6bae6c923850 -> v0.0.1
+  [go] github.com/mattn/go-runewidth: v0.0.16 -> v0.0.31 [patch]
+  [go] github.com/mattn/go-sqlite3: v1.14.52 -> v1.14.53 [patch]
+  [go] github.com/olekukonko/tablewriter: v0.0.5 -> v1.1.5 [major]
+  [go] github.com/quic-go/quic-go: v0.64.1 -> v0.66.0 [major]
+  [go] github.com/spf13/cobra: v1.7.0 -> v1.10.2 [minor]
+  [go] github.com/spf13/pflag: v1.0.5 -> v1.1.0 [minor]
+  [go] github.com/tkrajina/go-reflector: v0.5.5 -> v0.5.8 [patch]
+  [go] github.com/tree-sitter/go-tree-sitter: v0.25.0 -> v0.24.0
+  [go] github.com/xo/terminfo: v0.0.0-20220910002029-abceb7e1c41e -> v1.3.1 [major]
+  [npm] globals: 16.2.0 -> 17.15.0 [major]
+  [go] go.mongodb.org/mongo-driver/v2: v2.9.2 -> v2.10.1 [minor]
+  [go] go.yaml.in/yaml/v3: v3.0.5 -> v3.0.6 [patch]
+  [go] golang.org/x/arch: v0.32.0 -> v0.33.0 [major]
+  [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261201173642-769317750722
+  [go] golang.org/x/image: v0.47.0 -> v0.48.0 [major]
+  [go] golang.org/x/mod: v0.42.0 -> v0.43.0 [major]
+  [npm] katex: 0.16.22 -> 0.19.1 [major]
+  [npm] micromark-extension-llm-math: 3.1.0 -> 3.1.1-20250610 [patch]
+  [npm] ollama: 0.6.0 -> 0.6.4 [patch]
+  [npm] playwright: 1.53.2 -> 1.65.2 [minor]
+  [npm] postcss-preset-env: 10.2.4 -> 11.6.3 [major]
+  [npm] react: 19.1.0 -> 19.3.1 [minor]
+  [npm] react-dom: 19.1.0 -> 19.3.1 [minor]
+  [npm] react-test-renderer: 19.1.0 -> 19.3.1 [minor]
+  [npm] rehype-prism-plus: 2.0.1 -> 2.0.2 [patch]
+  [npm] storybook: 9.0.14 -> 11.0.2 [major]
+  [npm] streamdown: 1.4.0 -> 2.8.1 [major]
+  [npm] tailwindcss: 4.1.11 -> 4.3.5 [minor]
+  [npm] typescript: 5.8.3 -> 7.0.2 [major]
+  [npm] typescript-eslint: 8.34.0 -> 8.74.0 [minor]
+  [npm] vite-tsconfig-paths: 5.1.4 -> 6.1.1 [major]
+  [npm] vitest: 3.2.4 -> 5.1.2 [major]
+  SECURITY [npm] @storybook/addon-vitest 9.0.14
+    - GHSA-f2ph-cmg5-wxc8 CRITICAL: Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites
+    - GHSA-px85-f4q5-jh77 HIGH: Storybook dev server vulnerable to code injection from the local network
+  SECURITY [npm] @vitest/browser 3.2.4
+    - GHSA-g8mr-85jm-7xhm CRITICAL: Vitest Browser: Exposed Browser Mode API Can Proxy CDP and Overwrite Config Files, Leading to RCE
+    - GHSA-p63j-vcc4-9vmv CRITICAL: @vitest/browser: Browser Mode provider commands bypass the file-access permission gate
+  SECURITY [npm] katex 0.16.22
+    - GHSA-238p-pmpm-9mq7 LOW: KaTeX: Existing prototype pollution can bypass trust restrictions
+  SECURITY [npm] playwright 1.53.2
+    - GHSA-7mvr-c777-76hp HIGH: Playwright downloads and installs browsers without verifying the authenticity of the SSL certificate
+  SECURITY [npm] storybook 9.0.14
+    - GHSA-8452-54wp-rmv6 HIGH: Storybook manager bundle may expose environment variables during build
+    - GHSA-f2ph-cmg5-wxc8 CRITICAL: Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites
+    - GHSA-mjf5-7g4m-gx5w HIGH: Storybook Dev Server is Vulnerable to WebSocket Hijacking
+    - GHSA-px85-f4q5-jh77 HIGH: Storybook dev server vulnerable to code injection from the local network
+  SECURITY [npm] vite 6.3.5
+    - GHSA-4w7w-66w2-5vf9 MODERATE: Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling
+    - GHSA-587h-7wmj-h5pm HIGH: launch-editor: `fs.existsSync()` existence check can be bypassed on Windows
+    - GHSA-698v-4r3x-3vcv MODERATE: launch-editor: escapeCmdArgs() omits % escaping on Windows
+    - GHSA-93m4-6634-74q7 MODERATE: vite allows server.fs.deny bypass via backslash on Windows
+    - GHSA-9jrq-w75r-8gcw LOW: Vite: Cross origin script execution through Vite custom middleware
+    - GHSA-fx2h-pf6j-xcff MODERATE: vite: `server.fs.deny` bypass on Windows alternate paths
+    - GHSA-g4jq-h2w9-997c LOW: Vite middleware may serve files starting with the same name with the public directory
+    - GHSA-jqfw-vq24-v9c3 LOW: Vite's `server.fs` settings were not applied to HTML files
+    - GHSA-p9ff-h696-f583 HIGH: Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket
+    - GHSA-r825-w8mm-5pxw MODERATE: launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors
+    - GHSA-rq7h-c2jc-7f22 MODERATE: Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine
+    - GHSA-v6wh-96g9-6wx3 MODERATE: launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows
+  SECURITY [npm] vitest 3.2.4
+    - GHSA-5xrq-8626-4rwp CRITICAL: When Vitest UI server is listening, arbitrary file can be read and executed
+    - GHSA-82fw-gwwq-j7x9 MODERATE: Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock

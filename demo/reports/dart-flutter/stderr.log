@@ -1,0 +1,1189 @@
+project: flutter/flutter
+### report-json
+deps-watch 0.31.0
+flutter/flutter@035109aa
+[1/4] scanning manifests...
+      found 186 direct deps in 0.12s
+[2/4] querying registries (186 deps, 8 workers)...
+  [8/186] [pub] boolean_selector: 2.1.2 (up to date)
+  [4/186] [pub] animations: 2.2.0 -> 3.0.0
+  [7/186] [pub] async: 2.13.1 (up to date)
+  [6/186] [pub] args: 2.7.0 (up to date)
+  [12/186] [pub] collection: 1.19.1 (up to date)
+  [10/186] [pub] clock: 1.1.3 (up to date)
+  [11/186] [pub] convert: 3.1.2 (up to date)
+  [1/186] [pub] _discoveryapis_commons: 1.0.8 (up to date)
+  [9/186] [pub] coverage: 1.15.1 -> 1.16.2
+  [3/186] [pub] analyzer: 14.3.0 -> 14.7.0
+  [5/186] [pub] archive: 3.6.1 -> 4.7.1
+  [2/186] [pub] _fe_analyzer_shared: 107.0.0 -> 111.0.0
+  [13/186] [pub] ffi: 2.2.0 (up to date)
+  [16/186] [pub] characters: 1.4.1 (up to date)
+  [17/186] [pub] fixnum: 1.1.1 (up to date)
+  [19/186] [pub] code_assets: 2.2.0 (up to date)
+  [15/186] [pub] file: 7.0.1 (up to date)
+  [21/186] [pub] glob: 2.2.0 (up to date)
+  [20/186] [pub] checked_yaml: 2.0.4 (up to date)
+  [22/186] [pub] crypto: 3.0.8 (up to date)
+  [14/186] [pub] cupertino_ui: 1.1.7 (up to date)
+  [25/186] [pub] google_fonts: 6.3.3 -> 9.0.0
+  [24/186] [pub] fake_async: 1.3.3 (up to date)
+  [23/186] [pub] google_identity_services_web: 0.3.3+1 (up to date)
+  [18/186] [pub] cli_config: 0.2.0 (up to date)
+  [30/186] [pub] html: 0.15.7 (up to date)
+  [26/186] [pub] record_use: 1.1.1 (up to date)
+  [32/186] [pub] http: 1.6.0 (up to date)
+  [29/186] [pub] frontend_server_client: 4.2.0 (up to date)
+  [31/186] [pub] gcloud: 0.8.19 -> 0.9.0
+  [33/186] [pub] cupertino_icons: 2.0.0 (up to date)
+  [34/186] [pub] leak_tracker_flutter_testing: 3.0.10 (up to date)
+  [37/186] [pub] hooks: 2.2.0 (up to date)
+  [36/186] [pub] leak_tracker_testing: 3.0.2 (up to date)
+  [35/186] [pub] leak_tracker: 11.0.2 (up to date)
+  [40/186] [pub] mime: 2.1.0 (up to date)
+  [27/186] [pub] csslib: 1.0.2 (up to date)
+  [28/186] [pub] flutter_gallery_assets: 1.0.2 (up to date)
+  [38/186] [pub] data_assets: 0.20.0 (up to date)
+  [39/186] [pub] flutter_staggered_grid_view: 0.7.0 (up to date)
+  [42/186] [pub] native_toolchain_c: 0.19.6 (up to date)
+  [41/186] [pub] io: 1.1.0 (up to date)
+  [47/186] [pub] json_annotation: 4.12.0 (up to date)
+  [43/186] [pub] metrics_center: 1.0.15 (up to date)
+  [44/186] [pub] path_provider_foundation: 2.6.0 (up to date)
+  [49/186] [pub] path_provider_linux: 2.2.2 (up to date)
+  [45/186] [pub] flutter_localized_locales: 2.0.5 (up to date)
+  [48/186] [pub] googleapis_auth: 2.3.7 -> 2.4.0
+  [46/186] [pub] google_mobile_ads: 8.0.0 -> 9.2.0
+  [50/186] [pub] material_ui: 1.11.1 -> 1.12.0
+  [51/186] [pub] meta: 1.19.0 (up to date)
+  [52/186] [pub] path_provider_android: 2.3.1 (up to date)
+  [54/186] [pub] process_runner: 4.2.4 (up to date)
+  [57/186] [pub] http_multi_server: 3.2.3 (up to date)
+  [56/186] [pub] intl: 0.20.3 (up to date)
+  [59/186] [pub] path_provider: 2.1.6 (up to date)
+  [60/186] [pub] pool: 1.5.3 (up to date)
+  [53/186] [pub] process: 5.0.6 (up to date)
+  [61/186] [pub] shelf_packages_handler: 3.0.2 (up to date)
+  [63/186] [pub] material_color_utilities: 0.13.0 -> 0.13.1
+  [58/186] [pub] path: 1.9.1 (up to date)
+  [62/186] [pub] logging: 1.3.0 (up to date)
+  [64/186] [pub] plugin_platform_interface: 2.1.8 (up to date)
+  [67/186] [pub] standard_message_codec: 0.0.1+5 (up to date)
+  [65/186] [pub] scoped_model: 2.0.0 (up to date)
+  [68/186] [pub] package_config: 2.2.0 -> 3.0.0
+  [66/186] [pub] shelf: 1.4.3 (up to date)
+  [69/186] [pub] platform: 3.2.0 (up to date)
+  [70/186] [pub] nested: 1.0.0 (up to date)
+  [71/186] [pub] retry: 3.1.2 (up to date)
+  [55/186] [pub] googleapis: 14.0.0 -> 19.0.0
+  [72/186] [pub] typed_data: 1.4.0 (up to date)
+  [73/186] [pub] source_span: 1.10.2 (up to date)
+  [74/186] [pub] petitparser: 7.1.0 -> 7.2.0
+  [75/186] [pub] stack_trace: 1.12.2 (up to date)
+  [76/186] [pub] rally_assets: 3.0.1 (up to date)
+  [79/186] [pub] http_parser: 4.1.2 (up to date)
+  [77/186] [pub] path_provider_platform_interface: 2.1.3 (up to date)
+  [78/186] [pub] source_maps: 0.10.14 (up to date)
+  [86/186] [pub] provider: 6.1.5+1 (up to date)
+  [80/186] [pub] url_launcher_windows: 3.1.6 -> 3.1.7
+  [82/186] [pub] pubspec_parse: 1.7.0 (up to date)
+  [81/186] [pub] test_api: 0.7.15 (up to date)
+  [84/186] [pub] source_map_stack_trace: 2.1.2 (up to date)
+  [83/186] [pub] test_core: 0.6.21 (up to date)
+  [88/186] [pub] shelf_static: 1.2.0 (up to date)
+  [89/186] [pub] vm_snapshot_analysis: 0.7.6 (up to date)
+  [90/186] [pub] shrine_images: 2.0.2 (up to date)
+  [91/186] [pub] url_launcher_platform_interface: 2.3.2 (up to date)
+  [92/186] [pub] term_glyph: 1.2.2 (up to date)
+  [85/186] [pub] matcher: 0.12.20 (up to date)
+  [93/186] [pub] url_launcher_web: 2.4.3 (up to date)
+  [87/186] [pub] test: 1.33.0 (up to date)
+  [94/186] [pub] stream_channel: 2.1.4 (up to date)
+  [96/186] [pub] sync_http: 0.3.1 -> 0.3.2
+  [97/186] [pub] video_player_web: 2.4.0 (up to date)
+  [95/186] [pub] webview_flutter_android: 4.14.1 (up to date)
+  [99/186] [pub] node_preamble: 2.0.2 (up to date)
+  [101/186] [pub] url_launcher_macos: 3.2.6 (up to date)
+  [102/186] [pub] url_launcher: 6.3.3 (up to date)
+  [103/186] [pub] url_launcher_ios: 6.4.2 (up to date)
+  [100/186] [pub] vm_service: 15.4.0 (up to date)
+  [104/186] [pub] webkit_inspection_protocol: 1.2.1 (up to date)
+  [105/186] [pub] file_testing: 3.1.0 (up to date)
+  [106/186] [pub] path_provider_windows: 2.3.0 (up to date)
+  [108/186] [pub] vector_math: 2.4.4 (up to date)
+  [107/186] [pub] video_player_platform_interface: 6.9.0 (up to date)
+  [110/186] [pub] webview_flutter: 4.14.1 (up to date)
+  [98/186] [pub] url_launcher_linux: 3.2.3 (up to date)
+  [111/186] [pub] cli_util: 0.4.2 -> 0.6.2
+  [109/186] [pub] video_player_android: 2.12.4 -> 2.13.0
+  [113/186] [pub] pub_semver: 2.2.1 (up to date)
+  [115/186] [pub] webdriver: 3.2.0 (up to date)
+  [114/186] [pub] watcher: 1.2.1 (up to date)
+  [119/186] [pub] web_socket: 1.0.1 (up to date)
+  [116/186] [pub] dart_style: 3.1.14 (up to date)
+  [112/186] [maven] com.android.tools.build:gradle: 9.3.1 -> 2.3.0
+  [117/186] [pub] video_player_avfoundation: 2.12.4 -> 2.12.6
+  [120/186] [pub] shelf_web_socket: 3.0.0 (up to date)
+  [126/186] [pub] web_socket_channel: 3.0.3 (up to date)
+  [122/186] [pub] webview_flutter_platform_interface: 2.15.1 (up to date)
+  [121/186] [pub] yaml: 3.1.4 (up to date)
+  [118/186] [maven] androidx.test:runner: ERROR http error: 404
+  [130/186] [maven] junit:junit: 4.13.2 -> 4.9
+  [125/186] [pub] completion: 1.0.2 (up to date)
+  [123/186] [pub] xdg_directories: 1.1.0 (up to date)
+  [127/186] [pub] string_scanner: 1.4.1 (up to date)
+  [124/186] [maven] androidx.test.espresso:espresso-core: ERROR http error: 404
+  [129/186] [pub] flutter_lints: 6.0.0 (up to date)
+  [128/186] [pub] xml: 6.6.1 -> 7.2.0
+  [133/186] [pub] hooks_runner: 1.6.4 -> 2.0.0
+  [137/186] [maven] org.mockito:mockito-core: 5.20.0 -> 5.25.0
+  [135/186] [pub] url_launcher_android: 6.3.33 -> 6.3.35
+  [131/186] [pub] dwds: 27.2.1 (up to date)
+  [138/186] [pub] yaml_edit: 2.2.4 (up to date)
+  [136/186] [pub] code_builder: 4.13.0 (up to date)
+  [139/186] [pub] extension_discovery: 2.1.1 (up to date)
+  [141/186] [pub] video_player: 2.14.1 (up to date)
+  [140/186] [pub] flutter_template_images: 5.0.0 -> 5.0.1
+  [145/186] [maven] org.jetbrains.kotlinx:kotlinx-serialization-json: 1.11.0 -> 1.13.0
+  [143/186] [pub] dap_adapters: 1.1.0 (up to date)
+  [142/186] [pub] unified_analytics: 8.4.0 (up to date)
+  [144/186] [pub] graphs: 2.3.2 (up to date)
+  [134/186] [pub] quiver: 3.2.2 (up to date)
+  [148/186] [maven] com.ibm.icu:icu4j: 69.1 -> 79.1
+  [146/186] [pub] web: 1.1.2 (up to date)
+  [132/186] [pub] dds: 5.4.0 (up to date)
+  [147/186] [pub] browser_launcher: 1.2.0 (up to date)
+  [152/186] [maven] com.google.guava:guava: 28.1-android -> 33.8.0-jre
+  [153/186] [maven] androidx.test.services:test-services: ERROR http error: 404
+  [149/186] [pub] native_stack_traces: 0.6.1 -> 0.7.1
+  [151/186] [pub] dtd: 4.0.0 (up to date)
+  [156/186] [pub] json_rpc_2: 4.1.0 (up to date)
+  [155/186] [pub] uuid: 4.6.0 (up to date)
+  [150/186] [pub] devtools_shared: 13.1.0 -> 14.0.0
+  [154/186] [pub] webview_flutter_wkwebview: 3.27.0 -> 3.27.2
+  [159/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin: 2.4.10 -> 2.5.0
+  [157/186] [pub] mustache_template: 2.0.6 (up to date)
+  [160/186] [maven] io.mockk:mockk: 1.14.11 -> 1.9.kotlin12
+  [162/186] [maven] androidx.annotation:annotation-jvm: ERROR http error: 404
+  [163/186] [pub] lints: 6.1.0 (up to date)
+  [158/186] [pub] dap: 1.4.0 (up to date)
+  [166/186] [maven] org.robolectric:robolectric: 4.17 -> 4.18.1
+  [167/186] [maven] androidx.test:core: ERROR http error: 404
+  [161/186] [pub] dds_service_extensions: 2.1.0 (up to date)
+  [170/186] [maven] androidx.core:core-ktx: ERROR http error: 404
+  [164/186] [maven] com.google.android.play:core: ERROR http error: 404
+  [169/186] [pub] sse: 4.2.0 -> 5.0.0
+  [165/186] [pub] built_value: 8.13.0 -> 8.13.1
+  [172/186] [pub] vm_service_interface: 2.0.1 (up to date)
+  [174/186] [maven] com.google.android.material:material: ERROR http error: 404
+  [171/186] [maven] io.flutter.devicelab.hello:flutter_profile: ERROR http error: 404
+  [175/186] [pub] sprintf: 7.0.0 (up to date)
+  [168/186] [maven] androidx.test:rules: ERROR http error: 404
+  [173/186] [maven] io.flutter.devicelab.hello:flutter_release: ERROR http error: 404
+  [178/186] [maven] androidx.appcompat:appcompat: ERROR http error: 404
+  [176/186] [pub] image: 4.5.3 -> 4.13.1
+  [177/186] [pub] skills_lint: 0.5.3 -> 0.5.3+1
+  [180/186] [maven] org.jetbrains.kotlin:kotlin-stdlib-jdk7: 1.6.0 -> 2.5.0
+  [179/186] [pub] multicast_dns: 0.3.3+1 (up to date)
+  [181/186] [maven] io.flutter.devicelab.hello:flutter_debug: ERROR http error: 404
+  [182/186] [pub] built_collection: 5.1.2 -> 6.0.0
+  [183/186] [pub] shelf_proxy: 1.0.5 (up to date)
+  [184/186] [pub] listen: 1.0.1 (up to date)
+  [185/186] [maven] androidx.test.ext:junit: ERROR http error: 404
+  [186/186] [maven] androidx.constraintlayout:constraintlayout: ERROR http error: 404
+      done: 41 outdated, 15 errors in 8.30s
+[3/4] checking security advisories (OSV.dev)...
+  [157/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin 2.4.10: 1 advisories
+  [177/186] [maven] com.google.guava:guava 28.1-android: 3 advisories
+      done: 2 findings, 0 errors in 10.15s
+== done in 18.57s | deps 186 | outdated 41 | security 2 | errors 15 ==
+### report-text
+deps-watch 0.31.0
+flutter/flutter@035109aa
+[1/4] scanning manifests...
+      found 186 direct deps in 0.12s
+[2/4] querying registries (186 deps, 8 workers)...
+  [7/186] [pub] boolean_selector: 2.1.2 (up to date)
+  [1/186] [pub] _discoveryapis_commons: 1.0.8 (up to date)
+  [4/186] [pub] animations: 2.2.0 -> 3.0.0
+  [10/186] [pub] characters: 1.4.1 (up to date)
+  [8/186] [pub] _fe_analyzer_shared: 107.0.0 -> 111.0.0
+  [6/186] [pub] args: 2.7.0 (up to date)
+  [5/186] [pub] archive: 3.6.1 -> 4.7.1
+  [11/186] [pub] clock: 1.1.3 (up to date)
+  [2/186] [pub] async: 2.13.1 (up to date)
+  [13/186] [pub] checked_yaml: 2.0.4 (up to date)
+  [15/186] [pub] code_assets: 2.2.0 (up to date)
+  [14/186] [pub] collection: 1.19.1 (up to date)
+  [12/186] [pub] crypto: 3.0.8 (up to date)
+  [9/186] [pub] coverage: 1.15.1 -> 1.16.2
+  [16/186] [pub] cupertino_ui: 1.1.7 (up to date)
+  [21/186] [pub] flutter_gallery_assets: 1.0.2 (up to date)
+  [22/186] [pub] fixnum: 1.1.1 (up to date)
+  [20/186] [pub] ffi: 2.2.0 (up to date)
+  [19/186] [pub] fake_async: 1.3.3 (up to date)
+  [23/186] [pub] frontend_server_client: 4.2.0 (up to date)
+  [18/186] [pub] csslib: 1.0.2 (up to date)
+  [3/186] [pub] analyzer: 14.3.0 -> 14.7.0
+  [25/186] [pub] google_identity_services_web: 0.3.3+1 (up to date)
+  [26/186] [pub] glob: 2.2.0 (up to date)
+  [24/186] [pub] google_mobile_ads: 8.0.0 -> 9.2.0
+  [29/186] [pub] flutter_localized_locales: 2.0.5 (up to date)
+  [30/186] [pub] cli_config: 0.2.0 (up to date)
+  [27/186] [pub] gcloud: 0.8.19 -> 0.9.0
+  [32/186] [pub] record_use: 1.1.1 (up to date)
+  [33/186] [pub] http_multi_server: 3.2.3 (up to date)
+  [35/186] [pub] cupertino_icons: 2.0.0 (up to date)
+  [36/186] [pub] data_assets: 0.20.0 (up to date)
+  [31/186] [pub] http: 1.6.0 (up to date)
+  [39/186] [pub] flutter_staggered_grid_view: 0.7.0 (up to date)
+  [37/186] [pub] leak_tracker: 11.0.2 (up to date)
+  [41/186] [pub] leak_tracker_testing: 3.0.2 (up to date)
+  [38/186] [pub] logging: 1.3.0 (up to date)
+  [34/186] [pub] googleapis: 14.0.0 -> 19.0.0
+  [40/186] [pub] json_annotation: 4.12.0 (up to date)
+  [17/186] [pub] convert: 3.1.2 (up to date)
+  [28/186] [pub] hooks: 2.2.0 (up to date)
+  [43/186] [pub] metrics_center: 1.0.15 (up to date)
+  [44/186] [pub] native_toolchain_c: 0.19.6 (up to date)
+  [45/186] [pub] nested: 1.0.0 (up to date)
+  [42/186] [pub] googleapis_auth: 2.3.7 -> 2.4.0
+  [46/186] [pub] http_parser: 4.1.2 (up to date)
+  [49/186] [pub] io: 1.1.0 (up to date)
+  [51/186] [pub] path_provider_linux: 2.2.2 (up to date)
+  [52/186] [pub] path_provider_platform_interface: 2.1.3 (up to date)
+  [50/186] [pub] path_provider_android: 2.3.1 (up to date)
+  [47/186] [pub] meta: 1.19.0 (up to date)
+  [54/186] [pub] matcher: 0.12.20 (up to date)
+  [55/186] [pub] material_ui: 1.11.1 -> 1.12.0
+  [56/186] [pub] process_runner: 4.2.4 (up to date)
+  [48/186] [pub] file: 7.0.1 (up to date)
+  [58/186] [pub] pool: 1.5.3 (up to date)
+  [57/186] [pub] provider: 6.1.5+1 (up to date)
+  [60/186] [pub] node_preamble: 2.0.2 (up to date)
+  [59/186] [pub] path_provider: 2.1.6 (up to date)
+  [53/186] [pub] intl: 0.20.3 (up to date)
+  [62/186] [pub] shelf_packages_handler: 3.0.2 (up to date)
+  [64/186] [pub] scoped_model: 2.0.0 (up to date)
+  [65/186] [pub] shelf_static: 1.2.0 (up to date)
+  [67/186] [pub] plugin_platform_interface: 2.1.8 (up to date)
+  [61/186] [pub] path: 1.9.1 (up to date)
+  [68/186] [pub] material_color_utilities: 0.13.0 -> 0.13.1
+  [69/186] [pub] standard_message_codec: 0.0.1+5 (up to date)
+  [66/186] [pub] path_provider_windows: 2.3.0 (up to date)
+  [71/186] [pub] stream_channel: 2.1.4 (up to date)
+  [70/186] [pub] source_span: 1.10.2 (up to date)
+  [75/186] [pub] typed_data: 1.4.0 (up to date)
+  [72/186] [pub] retry: 3.1.2 (up to date)
+  [74/186] [pub] package_config: 2.2.0 -> 3.0.0
+  [76/186] [pub] pub_semver: 2.2.1 (up to date)
+  [73/186] [pub] platform: 3.2.0 (up to date)
+  [83/186] [pub] rally_assets: 3.0.1 (up to date)
+  [82/186] [pub] shelf_web_socket: 3.0.0 (up to date)
+  [63/186] [pub] google_fonts: 6.3.3 -> 9.0.0
+  [80/186] [pub] source_maps: 0.10.14 (up to date)
+  [79/186] [pub] url_launcher_windows: 3.1.6 -> 3.1.7
+  [81/186] [pub] petitparser: 7.1.0 -> 7.2.0
+  [77/186] [pub] url_launcher: 6.3.3 (up to date)
+  [78/186] [pub] test_api: 0.7.15 (up to date)
+  [85/186] [pub] string_scanner: 1.4.1 (up to date)
+  [84/186] [pub] source_map_stack_trace: 2.1.2 (up to date)
+  [88/186] [pub] vm_snapshot_analysis: 0.7.6 (up to date)
+  [89/186] [pub] pubspec_parse: 1.7.0 (up to date)
+  [91/186] [pub] url_launcher_platform_interface: 2.3.2 (up to date)
+  [90/186] [pub] vector_math: 2.4.4 (up to date)
+  [93/186] [pub] term_glyph: 1.2.2 (up to date)
+  [92/186] [pub] url_launcher_android: 6.3.33 -> 6.3.35
+  [86/186] [pub] html: 0.15.7 (up to date)
+  [95/186] [pub] shrine_images: 2.0.2 (up to date)
+  [97/186] [pub] watcher: 1.2.1 (up to date)
+  [96/186] [pub] video_player_web: 2.4.0 (up to date)
+  [98/186] [pub] url_launcher_linux: 3.2.3 (up to date)
+  [94/186] [pub] webview_flutter_android: 4.14.1 (up to date)
+  [101/186] [pub] sync_http: 0.3.1 -> 0.3.2
+  [103/186] [pub] webkit_inspection_protocol: 1.2.1 (up to date)
+  [102/186] [pub] webview_flutter_platform_interface: 2.15.1 (up to date)
+  [99/186] [pub] video_player: 2.14.1 (up to date)
+  [105/186] [pub] file_testing: 3.1.0 (up to date)
+  [107/186] [pub] cli_util: 0.4.2 -> 0.6.2
+  [106/186] [pub] url_launcher_ios: 6.4.2 (up to date)
+  [100/186] [pub] leak_tracker_flutter_testing: 3.0.10 (up to date)
+  [108/186] [pub] flutter_lints: 6.0.0 (up to date)
+  [109/186] [pub] web: 1.1.2 (up to date)
+  [104/186] [pub] video_player_avfoundation: 2.12.4 -> 2.12.6
+  [115/186] [pub] webview_flutter_wkwebview: 3.27.0 -> 3.27.2
+  [112/186] [pub] video_player_android: 2.12.4 -> 2.13.0
+  [116/186] [pub] web_socket_channel: 3.0.3 (up to date)
+  [87/186] [pub] test: 1.33.0 (up to date)
+  [113/186] [pub] mime: 2.1.0 (up to date)
+  [118/186] [pub] web_socket: 1.0.1 (up to date)
+  [117/186] [pub] lints: 6.1.0 (up to date)
+  [119/186] [pub] xml: 6.6.1 -> 7.2.0
+  [122/186] [pub] xdg_directories: 1.1.0 (up to date)
+  [120/186] [pub] url_launcher_macos: 3.2.6 (up to date)
+  [111/186] [maven] androidx.test:runner: ERROR http error: 404
+  [110/186] [maven] com.android.tools.build:gradle: 9.3.1 -> 2.3.0
+  [114/186] [maven] org.mockito:mockito-core: 5.20.0 -> 5.25.0
+  [124/186] [pub] yaml_edit: 2.2.4 (up to date)
+  [126/186] [pub] video_player_platform_interface: 6.9.0 (up to date)
+  [129/186] [pub] flutter_template_images: 5.0.0 -> 5.0.1
+  [128/186] [pub] completion: 1.0.2 (up to date)
+  [125/186] [pub] quiver: 3.2.2 (up to date)
+  [130/186] [pub] dap_adapters: 1.1.0 (up to date)
+  [121/186] [pub] path_provider_foundation: 2.6.0 (up to date)
+  [127/186] [pub] dwds: 27.2.1 (up to date)
+  [132/186] [pub] browser_launcher: 1.2.0 (up to date)
+  [134/186] [maven] com.google.guava:guava: 28.1-android -> 33.8.0-jre
+  [131/186] [pub] webdriver: 3.2.0 (up to date)
+  [133/186] [pub] hooks_runner: 1.6.4 -> 2.0.0
+  [135/186] [pub] native_stack_traces: 0.6.1 -> 0.7.1
+  [123/186] [maven] androidx.test:rules: ERROR http error: 404
+  [137/186] [pub] unified_analytics: 8.4.0 (up to date)
+  [139/186] [pub] mustache_template: 2.0.6 (up to date)
+  [138/186] [pub] json_rpc_2: 4.1.0 (up to date)
+  [141/186] [pub] extension_discovery: 2.1.1 (up to date)
+  [140/186] [pub] yaml: 3.1.4 (up to date)
+  [143/186] [pub] multicast_dns: 0.3.3+1 (up to date)
+  [142/186] [pub] dap: 1.4.0 (up to date)
+  [144/186] [pub] devtools_shared: 13.1.0 -> 14.0.0
+  [146/186] [maven] io.mockk:mockk: 1.14.11 -> 1.9.kotlin12
+  [147/186] [maven] org.jetbrains.kotlinx:kotlinx-serialization-json: 1.11.0 -> 1.13.0
+  [148/186] [maven] junit:junit: 4.13.2 -> 4.9
+  [136/186] [pub] process: 5.0.6 (up to date)
+  [149/186] [pub] built_collection: 5.1.2 -> 6.0.0
+  [150/186] [pub] sse: 4.2.0 -> 5.0.0
+  [145/186] [pub] built_value: 8.13.0 -> 8.13.1
+  [151/186] [maven] androidx.annotation:annotation-jvm: ERROR http error: 404
+  [152/186] [maven] org.robolectric:robolectric: 4.17 -> 4.18.1
+  [153/186] [maven] com.ibm.icu:icu4j: 69.1 -> 79.1
+  [157/186] [maven] com.google.android.material:material: ERROR http error: 404
+  [156/186] [pub] shelf_proxy: 1.0.5 (up to date)
+  [154/186] [pub] dds: 5.4.0 (up to date)
+  [158/186] [pub] sprintf: 7.0.0 (up to date)
+  [160/186] [maven] androidx.core:core-ktx: ERROR http error: 404
+  [159/186] [maven] androidx.test:core: ERROR http error: 404
+  [161/186] [maven] androidx.test.services:test-services: ERROR http error: 404
+  [163/186] [pub] listen: 1.0.1 (up to date)
+  [165/186] [maven] androidx.appcompat:appcompat: ERROR http error: 404
+  [162/186] [pub] skills_lint: 0.5.3 -> 0.5.3+1
+  [166/186] [maven] io.flutter.devicelab.hello:flutter_profile: ERROR http error: 404
+  [164/186] [pub] uuid: 4.6.0 (up to date)
+  [155/186] [pub] shelf: 1.4.3 (up to date)
+  [168/186] [maven] org.jetbrains.kotlin:kotlin-stdlib-jdk7: 1.6.0 -> 2.5.0
+  [167/186] [maven] androidx.test.ext:junit: ERROR http error: 404
+  [169/186] [pub] dds_service_extensions: 2.1.0 (up to date)
+  [171/186] [maven] androidx.constraintlayout:constraintlayout: ERROR http error: 404
+  [170/186] [pub] stack_trace: 1.12.2 (up to date)
+  [172/186] [pub] vm_service_interface: 2.0.1 (up to date)
+  [174/186] [pub] image: 4.5.3 -> 4.13.1
+  [175/186] [maven] io.flutter.devicelab.hello:flutter_debug: ERROR http error: 404
+  [173/186] [pub] test_core: 0.6.21 (up to date)
+  [176/186] [pub] url_launcher_web: 2.4.3 (up to date)
+  [177/186] [pub] vm_service: 15.4.0 (up to date)
+  [178/186] [pub] webview_flutter: 4.14.1 (up to date)
+  [179/186] [pub] dart_style: 3.1.14 (up to date)
+  [180/186] [maven] androidx.test.espresso:espresso-core: ERROR http error: 404
+  [181/186] [pub] code_builder: 4.13.0 (up to date)
+  [182/186] [pub] graphs: 2.3.2 (up to date)
+  [183/186] [pub] dtd: 4.0.0 (up to date)
+  [184/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin: 2.4.10 -> 2.5.0
+  [185/186] [maven] com.google.android.play:core: ERROR http error: 404
+  [186/186] [maven] io.flutter.devicelab.hello:flutter_release: ERROR http error: 404
+      done: 41 outdated, 15 errors in 7.80s
+[3/4] checking security advisories (OSV.dev)...
+  [148/186] [maven] com.google.guava:guava 28.1-android: 3 advisories
+  [171/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin 2.4.10: 1 advisories
+      done: 2 findings, 0 errors in 8.67s
+== done in 16.60s | deps 186 | outdated 41 | security 2 | errors 15 ==
+### usage-json
+deps-watch 0.31.0
+flutter/flutter@035109aa
+[1/4] scanning manifests...
+      found 186 direct deps in 0.12s
+      usage: 80 referenced, 81 not referenced (33.45s)
+      WARNING: usage scan incomplete (2 file(s) unreadable, budget exhausted);                             `unused` is NOT authoritative
+[2/4] querying registries (186 deps, 8 workers)...
+  [1/186] [pub] _discoveryapis_commons: 1.0.8 (up to date)
+  [8/186] [pub] boolean_selector: 2.1.2 (up to date)
+  [3/186] [pub] animations: 2.2.0 -> 3.0.0
+  [9/186] [pub] characters: 1.4.1 (up to date)
+  [7/186] [pub] async: 2.13.1 (up to date)
+  [5/186] [pub] archive: 3.6.1 -> 4.7.1
+  [2/186] [pub] _fe_analyzer_shared: 107.0.0 -> 111.0.0
+  [11/186] [pub] clock: 1.1.3 (up to date)
+  [6/186] [pub] args: 2.7.0 (up to date)
+  [13/186] [pub] convert: 3.1.2 (up to date)
+  [15/186] [pub] checked_yaml: 2.0.4 (up to date)
+  [14/186] [pub] code_assets: 2.2.0 (up to date)
+  [12/186] [pub] crypto: 3.0.8 (up to date)
+  [10/186] [pub] coverage: 1.15.1 -> 1.16.2
+  [16/186] [pub] cupertino_ui: 1.1.7 (up to date)
+  [17/186] [pub] collection: 1.19.1 (up to date)
+  [20/186] [pub] fake_async: 1.3.3 (up to date)
+  [21/186] [pub] flutter_gallery_assets: 1.0.2 (up to date)
+  [18/186] [pub] file: 7.0.1 (up to date)
+  [4/186] [pub] analyzer: 14.3.0 -> 14.7.0
+  [22/186] [pub] fixnum: 1.1.1 (up to date)
+  [23/186] [pub] frontend_server_client: 4.2.0 (up to date)
+  [24/186] [pub] ffi: 2.2.0 (up to date)
+  [19/186] [pub] csslib: 1.0.2 (up to date)
+  [28/186] [pub] cli_config: 0.2.0 (up to date)
+  [25/186] [pub] gcloud: 0.8.19 -> 0.9.0
+  [26/186] [pub] google_mobile_ads: 8.0.0 -> 9.2.0
+  [29/186] [pub] google_identity_services_web: 0.3.3+1 (up to date)
+  [30/186] [pub] hooks: 2.2.0 (up to date)
+  [31/186] [pub] glob: 2.2.0 (up to date)
+  [32/186] [pub] flutter_localized_locales: 2.0.5 (up to date)
+  [33/186] [pub] cupertino_icons: 2.0.0 (up to date)
+  [27/186] [pub] google_fonts: 6.3.3 -> 9.0.0
+  [34/186] [pub] data_assets: 0.20.0 (up to date)
+  [35/186] [pub] http_multi_server: 3.2.3 (up to date)
+  [37/186] [pub] io: 1.1.0 (up to date)
+  [38/186] [pub] record_use: 1.1.1 (up to date)
+  [40/186] [pub] flutter_staggered_grid_view: 0.7.0 (up to date)
+  [42/186] [pub] json_annotation: 4.12.0 (up to date)
+  [41/186] [pub] html: 0.15.7 (up to date)
+  [44/186] [pub] material_ui: 1.11.1 -> 1.12.0
+  [36/186] [pub] http: 1.6.0 (up to date)
+  [43/186] [pub] logging: 1.3.0 (up to date)
+  [46/186] [pub] googleapis_auth: 2.3.7 -> 2.4.0
+  [39/186] [pub] googleapis: 14.0.0 -> 19.0.0
+  [48/186] [pub] leak_tracker_flutter_testing: 3.0.10 (up to date)
+  [45/186] [pub] leak_tracker: 11.0.2 (up to date)
+  [47/186] [pub] meta: 1.19.0 (up to date)
+  [50/186] [pub] leak_tracker_testing: 3.0.2 (up to date)
+  [51/186] [pub] nested: 1.0.0 (up to date)
+  [53/186] [pub] http_parser: 4.1.2 (up to date)
+  [49/186] [pub] path: 1.9.1 (up to date)
+  [52/186] [pub] intl: 0.20.3 (up to date)
+  [54/186] [pub] mime: 2.1.0 (up to date)
+  [58/186] [pub] path_provider_platform_interface: 2.1.3 (up to date)
+  [55/186] [pub] metrics_center: 1.0.15 (up to date)
+  [57/186] [pub] native_toolchain_c: 0.19.6 (up to date)
+  [56/186] [pub] path_provider: 2.1.6 (up to date)
+  [60/186] [pub] platform: 3.2.0 (up to date)
+  [61/186] [pub] material_color_utilities: 0.13.0 -> 0.13.1
+  [59/186] [pub] matcher: 0.12.20 (up to date)
+  [62/186] [pub] path_provider_foundation: 2.6.0 (up to date)
+  [67/186] [pub] rally_assets: 3.0.1 (up to date)
+  [66/186] [pub] plugin_platform_interface: 2.1.8 (up to date)
+  [65/186] [pub] path_provider_linux: 2.2.2 (up to date)
+  [63/186] [pub] provider: 6.1.5+1 (up to date)
+  [68/186] [pub] package_config: 2.2.0 -> 3.0.0
+  [69/186] [pub] node_preamble: 2.0.2 (up to date)
+  [64/186] [pub] path_provider_android: 2.3.1 (up to date)
+  [70/186] [pub] process: 5.0.6 (up to date)
+  [71/186] [pub] source_map_stack_trace: 2.1.2 (up to date)
+  [72/186] [pub] retry: 3.1.2 (up to date)
+  [73/186] [pub] process_runner: 4.2.4 (up to date)
+  [74/186] [pub] shelf_static: 1.2.0 (up to date)
+  [75/186] [pub] petitparser: 7.1.0 -> 7.2.0
+  [77/186] [pub] pool: 1.5.3 (up to date)
+  [76/186] [pub] path_provider_windows: 2.3.0 (up to date)
+  [81/186] [pub] shelf_packages_handler: 3.0.2 (up to date)
+  [79/186] [pub] term_glyph: 1.2.2 (up to date)
+  [78/186] [pub] shelf: 1.4.3 (up to date)
+  [82/186] [pub] stream_channel: 2.1.4 (up to date)
+  [83/186] [pub] pubspec_parse: 1.7.0 (up to date)
+  [80/186] [pub] source_maps: 0.10.14 (up to date)
+  [84/186] [pub] scoped_model: 2.0.0 (up to date)
+  [86/186] [pub] standard_message_codec: 0.0.1+5 (up to date)
+  [87/186] [pub] url_launcher_linux: 3.2.3 (up to date)
+  [90/186] [pub] shrine_images: 2.0.2 (up to date)
+  [88/186] [pub] stack_trace: 1.12.2 (up to date)
+  [93/186] [pub] typed_data: 1.4.0 (up to date)
+  [85/186] [pub] pub_semver: 2.2.1 (up to date)
+  [92/186] [pub] source_span: 1.10.2 (up to date)
+  [95/186] [pub] sync_http: 0.3.1 -> 0.3.2
+  [94/186] [pub] video_player_avfoundation: 2.12.4 -> 2.12.6
+  [98/186] [pub] shelf_web_socket: 3.0.0 (up to date)
+  [89/186] [pub] url_launcher: 6.3.3 (up to date)
+  [97/186] [pub] url_launcher_windows: 3.1.6 -> 3.1.7
+  [100/186] [pub] url_launcher_ios: 6.4.2 (up to date)
+  [102/186] [pub] string_scanner: 1.4.1 (up to date)
+  [103/186] [pub] vector_math: 2.4.4 (up to date)
+  [104/186] [pub] vm_snapshot_analysis: 0.7.6 (up to date)
+  [105/186] [pub] video_player_android: 2.12.4 -> 2.13.0
+  [96/186] [pub] test_core: 0.6.21 (up to date)
+  [101/186] [pub] web_socket_channel: 3.0.3 (up to date)
+  [91/186] [pub] test: 1.33.0 (up to date)
+  [99/186] [pub] test_api: 0.7.15 (up to date)
+  [107/186] [pub] watcher: 1.2.1 (up to date)
+  [106/186] [pub] url_launcher_android: 6.3.33 -> 6.3.35
+  [109/186] [pub] web_socket: 1.0.1 (up to date)
+  [112/186] [pub] url_launcher_macos: 3.2.6 (up to date)
+  [111/186] [pub] xml: 6.6.1 -> 7.2.0
+  [110/186] [pub] url_launcher_web: 2.4.3 (up to date)
+  [113/186] [pub] url_launcher_platform_interface: 2.3.2 (up to date)
+  [114/186] [pub] webview_flutter_platform_interface: 2.15.1 (up to date)
+  [115/186] [pub] video_player: 2.14.1 (up to date)
+  [116/186] [pub] xdg_directories: 1.1.0 (up to date)
+  [118/186] [pub] yaml_edit: 2.2.4 (up to date)
+  [117/186] [pub] video_player_platform_interface: 6.9.0 (up to date)
+  [121/186] [pub] flutter_lints: 6.0.0 (up to date)
+  [108/186] [pub] webview_flutter_android: 4.14.1 (up to date)
+  [120/186] [pub] video_player_web: 2.4.0 (up to date)
+  [119/186] [pub] vm_service: 15.4.0 (up to date)
+  [122/186] [pub] web: 1.1.2 (up to date)
+  [124/186] [pub] dap_adapters: 1.1.0 (up to date)
+  [123/186] [pub] quiver: 3.2.2 (up to date)
+  [125/186] [pub] webdriver: 3.2.0 (up to date)
+  [127/186] [pub] file_testing: 3.1.0 (up to date)
+  [128/186] [pub] webkit_inspection_protocol: 1.2.1 (up to date)
+  [131/186] [pub] native_stack_traces: 0.6.1 -> 0.7.1
+  [130/186] [pub] webview_flutter_wkwebview: 3.27.0 -> 3.27.2
+  [129/186] [pub] webview_flutter: 4.14.1 (up to date)
+  [133/186] [pub] yaml: 3.1.4 (up to date)
+  [135/186] [pub] cli_util: 0.4.2 -> 0.6.2
+  [136/186] [pub] dap: 1.4.0 (up to date)
+  [137/186] [pub] lints: 6.1.0 (up to date)
+  [141/186] [pub] sse: 4.2.0 -> 5.0.0
+  [138/186] [pub] dart_style: 3.1.14 (up to date)
+  [126/186] [maven] org.mockito:mockito-core: 5.20.0 -> 5.25.0
+  [132/186] [maven] com.google.guava:guava: 28.1-android -> 33.8.0-jre
+  [134/186] [maven] com.android.tools.build:gradle: 9.3.1 -> 2.3.0
+  [146/186] [pub] mustache_template: 2.0.6 (up to date)
+  [145/186] [pub] flutter_template_images: 5.0.0 -> 5.0.1
+  [140/186] [maven] androidx.test:runner: ERROR http error: 404
+  [139/186] [maven] junit:junit: 4.13.2 -> 4.9
+  [147/186] [pub] completion: 1.0.2 (up to date)
+  [149/186] [pub] browser_launcher: 1.2.0 (up to date)
+  [142/186] [maven] androidx.test:rules: ERROR http error: 404
+  [148/186] [pub] built_value: 8.13.0 -> 8.13.1
+  [152/186] [pub] hooks_runner: 1.6.4 -> 2.0.0
+  [151/186] [pub] dds: 5.4.0 (up to date)
+  [143/186] [maven] com.google.android.material:material: ERROR http error: 404
+  [144/186] [maven] androidx.test.espresso:espresso-core: ERROR http error: 404
+  [155/186] [pub] sprintf: 7.0.0 (up to date)
+  [156/186] [pub] extension_discovery: 2.1.1 (up to date)
+  [154/186] [pub] multicast_dns: 0.3.3+1 (up to date)
+  [158/186] [pub] skills_lint: 0.5.3 -> 0.5.3+1
+  [153/186] [pub] json_rpc_2: 4.1.0 (up to date)
+  [157/186] [pub] uuid: 4.6.0 (up to date)
+  [159/186] [pub] code_builder: 4.13.0 (up to date)
+  [150/186] [pub] dwds: 27.2.1 (up to date)
+  [160/186] [maven] androidx.appcompat:appcompat: ERROR http error: 404
+  [161/186] [maven] org.jetbrains.kotlinx:kotlinx-serialization-json: 1.11.0 -> 1.13.0
+  [163/186] [maven] io.mockk:mockk: 1.14.11 -> 1.9.kotlin12
+  [164/186] [pub] dds_service_extensions: 2.1.0 (up to date)
+  [162/186] [pub] built_collection: 5.1.2 -> 6.0.0
+  [167/186] [maven] org.jetbrains.kotlin:kotlin-stdlib-jdk7: 1.6.0 -> 2.5.0
+  [165/186] [pub] graphs: 2.3.2 (up to date)
+  [168/186] [maven] com.ibm.icu:icu4j: 69.1 -> 79.1
+  [166/186] [pub] unified_analytics: 8.4.0 (up to date)
+  [170/186] [pub] vm_service_interface: 2.0.1 (up to date)
+  [169/186] [maven] org.robolectric:robolectric: 4.17 -> 4.18.1
+  [171/186] [pub] shelf_proxy: 1.0.5 (up to date)
+  [173/186] [maven] androidx.test.services:test-services: ERROR http error: 404
+  [172/186] [pub] dtd: 4.0.0 (up to date)
+  [176/186] [maven] androidx.core:core-ktx: ERROR http error: 404
+  [174/186] [pub] devtools_shared: 13.1.0 -> 14.0.0
+  [177/186] [pub] listen: 1.0.1 (up to date)
+  [175/186] [pub] image: 4.5.3 -> 4.13.1
+  [178/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin: 2.4.10 -> 2.5.0
+  [179/186] [maven] androidx.annotation:annotation-jvm: ERROR http error: 404
+  [180/186] [maven] androidx.test.ext:junit: ERROR http error: 404
+  [181/186] [maven] io.flutter.devicelab.hello:flutter_debug: ERROR http error: 404
+  [182/186] [maven] com.google.android.play:core: ERROR http error: 404
+  [184/186] [maven] androidx.constraintlayout:constraintlayout: ERROR http error: 404
+  [183/186] [maven] androidx.test:core: ERROR http error: 404
+  [185/186] [maven] io.flutter.devicelab.hello:flutter_release: ERROR http error: 404
+  [186/186] [maven] io.flutter.devicelab.hello:flutter_profile: ERROR http error: 404
+      done: 41 outdated, 15 errors in 4.10s
+== done in 37.67s | deps 186 | outdated 41 | security 0 | errors 15 ==
+### transitive
+deps-watch 0.31.0
+flutter/flutter@035109aa
+[1/4] scanning manifests...
+      found 186 direct deps in 0.12s
+[2/4] querying registries (186 deps, 8 workers)...
+  [6/186] [pub] boolean_selector: 2.1.2 (up to date)
+  [1/186] [pub] _discoveryapis_commons: 1.0.8 (up to date)
+  [4/186] [pub] animations: 2.2.0 -> 3.0.0
+  [7/186] [pub] async: 2.13.1 (up to date)
+  [10/186] [pub] characters: 1.4.1 (up to date)
+  [11/186] [pub] clock: 1.1.3 (up to date)
+  [2/186] [pub] _fe_analyzer_shared: 107.0.0 -> 111.0.0
+  [5/186] [pub] archive: 3.6.1 -> 4.7.1
+  [3/186] [pub] args: 2.7.0 (up to date)
+  [12/186] [pub] convert: 3.1.2 (up to date)
+  [9/186] [pub] coverage: 1.15.1 -> 1.16.2
+  [14/186] [pub] cupertino_ui: 1.1.7 (up to date)
+  [15/186] [pub] checked_yaml: 2.0.4 (up to date)
+  [16/186] [pub] code_assets: 2.2.0 (up to date)
+  [17/186] [pub] collection: 1.19.1 (up to date)
+  [13/186] [pub] crypto: 3.0.8 (up to date)
+  [18/186] [pub] file: 7.0.1 (up to date)
+  [19/186] [pub] fixnum: 1.1.1 (up to date)
+  [22/186] [pub] fake_async: 1.3.3 (up to date)
+  [20/186] [pub] frontend_server_client: 4.2.0 (up to date)
+  [23/186] [pub] ffi: 2.2.0 (up to date)
+  [24/186] [pub] flutter_gallery_assets: 1.0.2 (up to date)
+  [8/186] [pub] analyzer: 14.3.0 -> 14.7.0
+  [26/186] [pub] google_identity_services_web: 0.3.3+1 (up to date)
+  [28/186] [pub] hooks: 2.2.0 (up to date)
+  [29/186] [pub] glob: 2.2.0 (up to date)
+  [27/186] [pub] gcloud: 0.8.19 -> 0.9.0
+  [21/186] [pub] csslib: 1.0.2 (up to date)
+  [31/186] [pub] cli_config: 0.2.0 (up to date)
+  [25/186] [pub] google_fonts: 6.3.3 -> 9.0.0
+  [30/186] [pub] google_mobile_ads: 8.0.0 -> 9.2.0
+  [33/186] [pub] io: 1.1.0 (up to date)
+  [34/186] [pub] record_use: 1.1.1 (up to date)
+  [35/186] [pub] data_assets: 0.20.0 (up to date)
+  [36/186] [pub] flutter_localized_locales: 2.0.5 (up to date)
+  [37/186] [pub] cupertino_icons: 2.0.0 (up to date)
+  [39/186] [pub] http_multi_server: 3.2.3 (up to date)
+  [38/186] [pub] html: 0.15.7 (up to date)
+  [32/186] [pub] http: 1.6.0 (up to date)
+  [40/186] [pub] material_ui: 1.11.1 -> 1.12.0
+  [47/186] [pub] leak_tracker_testing: 3.0.2 (up to date)
+  [42/186] [pub] json_annotation: 4.12.0 (up to date)
+  [46/186] [pub] leak_tracker_flutter_testing: 3.0.10 (up to date)
+  [44/186] [pub] flutter_staggered_grid_view: 0.7.0 (up to date)
+  [41/186] [pub] leak_tracker: 11.0.2 (up to date)
+  [45/186] [pub] logging: 1.3.0 (up to date)
+  [48/186] [pub] path: 1.9.1 (up to date)
+  [51/186] [pub] mime: 2.1.0 (up to date)
+  [52/186] [pub] googleapis_auth: 2.3.7 -> 2.4.0
+  [54/186] [pub] nested: 1.0.0 (up to date)
+  [49/186] [pub] native_toolchain_c: 0.19.6 (up to date)
+  [53/186] [pub] metrics_center: 1.0.15 (up to date)
+  [50/186] [pub] meta: 1.19.0 (up to date)
+  [55/186] [pub] platform: 3.2.0 (up to date)
+  [43/186] [pub] googleapis: 14.0.0 -> 19.0.0
+  [56/186] [pub] path_provider_foundation: 2.6.0 (up to date)
+  [62/186] [pub] rally_assets: 3.0.1 (up to date)
+  [58/186] [pub] path_provider_platform_interface: 2.1.3 (up to date)
+  [59/186] [pub] path_provider_linux: 2.2.2 (up to date)
+  [63/186] [pub] http_parser: 4.1.2 (up to date)
+  [57/186] [pub] intl: 0.20.3 (up to date)
+  [60/186] [pub] path_provider_android: 2.3.1 (up to date)
+  [61/186] [pub] path_provider: 2.1.6 (up to date)
+  [64/186] [pub] process: 5.0.6 (up to date)
+  [65/186] [pub] source_map_stack_trace: 2.1.2 (up to date)
+  [67/186] [pub] process_runner: 4.2.4 (up to date)
+  [68/186] [pub] matcher: 0.12.20 (up to date)
+  [69/186] [pub] material_color_utilities: 0.13.0 -> 0.13.1
+  [70/186] [pub] pool: 1.5.3 (up to date)
+  [66/186] [pub] provider: 6.1.5+1 (up to date)
+  [71/186] [pub] plugin_platform_interface: 2.1.8 (up to date)
+  [72/186] [pub] shelf: 1.4.3 (up to date)
+  [73/186] [pub] term_glyph: 1.2.2 (up to date)
+  [75/186] [pub] node_preamble: 2.0.2 (up to date)
+  [74/186] [pub] shelf_packages_handler: 3.0.2 (up to date)
+  [79/186] [pub] retry: 3.1.2 (up to date)
+  [76/186] [pub] package_config: 2.2.0 -> 3.0.0
+  [77/186] [pub] scoped_model: 2.0.0 (up to date)
+  [78/186] [pub] shelf_static: 1.2.0 (up to date)
+  [81/186] [pub] url_launcher_linux: 3.2.3 (up to date)
+  [80/186] [pub] stack_trace: 1.12.2 (up to date)
+  [82/186] [pub] path_provider_windows: 2.3.0 (up to date)
+  [83/186] [pub] standard_message_codec: 0.0.1+5 (up to date)
+  [86/186] [pub] source_span: 1.10.2 (up to date)
+  [87/186] [pub] stream_channel: 2.1.4 (up to date)
+  [85/186] [pub] petitparser: 7.1.0 -> 7.2.0
+  [84/186] [pub] source_maps: 0.10.14 (up to date)
+  [90/186] [pub] pub_semver: 2.2.1 (up to date)
+  [89/186] [pub] test_core: 0.6.21 (up to date)
+  [91/186] [pub] typed_data: 1.4.0 (up to date)
+  [88/186] [pub] video_player_avfoundation: 2.12.4 -> 2.12.6
+  [94/186] [pub] pubspec_parse: 1.7.0 (up to date)
+  [92/186] [pub] test_api: 0.7.15 (up to date)
+  [96/186] [pub] shelf_web_socket: 3.0.0 (up to date)
+  [98/186] [pub] url_launcher_windows: 3.1.6 -> 3.1.7
+  [100/186] [pub] shrine_images: 2.0.2 (up to date)
+  [99/186] [pub] web_socket_channel: 3.0.3 (up to date)
+  [97/186] [pub] url_launcher_web: 2.4.3 (up to date)
+  [93/186] [pub] url_launcher: 6.3.3 (up to date)
+  [101/186] [pub] url_launcher_platform_interface: 2.3.2 (up to date)
+  [102/186] [pub] string_scanner: 1.4.1 (up to date)
+  [103/186] [pub] vm_snapshot_analysis: 0.7.6 (up to date)
+  [104/186] [pub] sync_http: 0.3.1 -> 0.3.2
+  [95/186] [pub] test: 1.33.0 (up to date)
+  [107/186] [pub] vector_math: 2.4.4 (up to date)
+  [106/186] [pub] vm_service: 15.4.0 (up to date)
+  [105/186] [pub] xml: 6.6.1 -> 7.2.0
+  [108/186] [pub] video_player_web: 2.4.0 (up to date)
+  [109/186] [pub] url_launcher_android: 6.3.33 -> 6.3.35
+  [112/186] [pub] url_launcher_macos: 3.2.6 (up to date)
+  [111/186] [pub] url_launcher_ios: 6.4.2 (up to date)
+  [110/186] [pub] webview_flutter_android: 4.14.1 (up to date)
+  [115/186] [pub] yaml_edit: 2.2.4 (up to date)
+  [113/186] [pub] watcher: 1.2.1 (up to date)
+  [116/186] [pub] webkit_inspection_protocol: 1.2.1 (up to date)
+  [120/186] [pub] file_testing: 3.1.0 (up to date)
+  [118/186] [pub] video_player_platform_interface: 6.9.0 (up to date)
+  [117/186] [pub] video_player: 2.14.1 (up to date)
+  [114/186] [pub] webview_flutter: 4.14.1 (up to date)
+  [125/186] [pub] webdriver: 3.2.0 (up to date)
+  [122/186] [pub] webview_flutter_platform_interface: 2.15.1 (up to date)
+  [119/186] [pub] video_player_android: 2.12.4 -> 2.13.0
+  [126/186] [pub] web: 1.1.2 (up to date)
+  [123/186] [pub] cli_util: 0.4.2 -> 0.6.2
+  [127/186] [pub] dart_style: 3.1.14 (up to date)
+  [128/186] [pub] yaml: 3.1.4 (up to date)
+  [129/186] [pub] flutter_lints: 6.0.0 (up to date)
+  [130/186] [pub] web_socket: 1.0.1 (up to date)
+  [136/186] [pub] xdg_directories: 1.1.0 (up to date)
+  [131/186] [pub] webview_flutter_wkwebview: 3.27.0 -> 3.27.2
+  [124/186] [maven] com.android.tools.build:gradle: 9.3.1 -> 2.3.0
+  [121/186] [pub] dap_adapters: 1.1.0 (up to date)
+  [138/186] [pub] lints: 6.1.0 (up to date)
+  [137/186] [pub] quiver: 3.2.2 (up to date)
+  [139/186] [pub] completion: 1.0.2 (up to date)
+  [132/186] [maven] androidx.test:runner: ERROR http error: 404
+  [141/186] [maven] androidx.test:rules: ERROR http error: 404
+  [134/186] [maven] junit:junit: 4.13.2 -> 4.9
+  [140/186] [pub] native_stack_traces: 0.6.1 -> 0.7.1
+  [133/186] [maven] androidx.test.espresso:espresso-core: ERROR http error: 404
+  [143/186] [pub] hooks_runner: 1.6.4 -> 2.0.0
+  [135/186] [maven] org.mockito:mockito-core: 5.20.0 -> 5.25.0
+  [147/186] [pub] dap: 1.4.0 (up to date)
+  [149/186] [pub] extension_discovery: 2.1.1 (up to date)
+  [145/186] [pub] multicast_dns: 0.3.3+1 (up to date)
+  [148/186] [pub] code_builder: 4.13.0 (up to date)
+  [146/186] [pub] dds: 5.4.0 (up to date)
+  [150/186] [pub] flutter_template_images: 5.0.0 -> 5.0.1
+  [151/186] [pub] sse: 4.2.0 -> 5.0.0
+  [154/186] [pub] graphs: 2.3.2 (up to date)
+  [152/186] [maven] org.jetbrains.kotlinx:kotlinx-serialization-json: 1.11.0 -> 1.13.0
+  [156/186] [pub] browser_launcher: 1.2.0 (up to date)
+  [155/186] [pub] uuid: 4.6.0 (up to date)
+  [144/186] [pub] dwds: 27.2.1 (up to date)
+  [158/186] [pub] dtd: 4.0.0 (up to date)
+  [157/186] [maven] com.google.android.material:material: ERROR http error: 404
+  [142/186] [maven] com.google.guava:guava: 28.1-android -> 33.8.0-jre
+  [153/186] [pub] built_collection: 5.1.2 -> 6.0.0
+  [159/186] [maven] com.ibm.icu:icu4j: 69.1 -> 79.1
+  [163/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin: 2.4.10 -> 2.5.0
+  [161/186] [pub] dds_service_extensions: 2.1.0 (up to date)
+  [164/186] [pub] skills_lint: 0.5.3 -> 0.5.3+1
+  [160/186] [pub] json_rpc_2: 4.1.0 (up to date)
+  [162/186] [pub] unified_analytics: 8.4.0 (up to date)
+  [166/186] [pub] shelf_proxy: 1.0.5 (up to date)
+  [165/186] [pub] mustache_template: 2.0.6 (up to date)
+  [167/186] [maven] androidx.test.services:test-services: ERROR http error: 404
+  [168/186] [maven] com.google.android.play:core: ERROR http error: 404
+  [170/186] [maven] io.mockk:mockk: 1.14.11 -> 1.9.kotlin12
+  [169/186] [pub] vm_service_interface: 2.0.1 (up to date)
+  [171/186] [pub] devtools_shared: 13.1.0 -> 14.0.0
+  [172/186] [pub] listen: 1.0.1 (up to date)
+  [174/186] [maven] io.flutter.devicelab.hello:flutter_release: ERROR http error: 404
+  [175/186] [maven] org.robolectric:robolectric: 4.17 -> 4.18.1
+  [173/186] [pub] built_value: 8.13.0 -> 8.13.1
+  [177/186] [maven] androidx.annotation:annotation-jvm: ERROR http error: 404
+  [178/186] [maven] androidx.test.ext:junit: ERROR http error: 404
+  [176/186] [pub] image: 4.5.3 -> 4.13.1
+  [179/186] [maven] androidx.core:core-ktx: ERROR http error: 404
+  [180/186] [pub] sprintf: 7.0.0 (up to date)
+  [182/186] [maven] androidx.constraintlayout:constraintlayout: ERROR http error: 404
+  [181/186] [maven] androidx.test:core: ERROR http error: 404
+  [184/186] [maven] androidx.appcompat:appcompat: ERROR http error: 404
+  [183/186] [maven] io.flutter.devicelab.hello:flutter_debug: ERROR http error: 404
+  [185/186] [maven] io.flutter.devicelab.hello:flutter_profile: ERROR http error: 404
+  [186/186] [maven] org.jetbrains.kotlin:kotlin-stdlib-jdk7: 1.6.0 -> 2.5.0
+      done: 41 outdated, 15 errors in 4.33s
+[3/4] checking security advisories (OSV.dev)...
+  [128/186] [maven] com.google.guava:guava 28.1-android: 3 advisories
+  [153/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin 2.4.10: 1 advisories
+      done: 2 findings, 0 errors in 10.50s
+== done in 14.94s | deps 186 | outdated 41 | security 2 | errors 15 ==
+### incremental-cold
+deps-watch 0.31.0
+flutter/flutter@035109aa
+[1/4] scanning manifests...
+      found 186 direct deps in 0.13s
+[2/4] querying registries (186 deps, 8 workers)...
+  [8/186] [pub] boolean_selector: 2.1.2 (up to date)
+  [1/186] [pub] _discoveryapis_commons: 1.0.8 (up to date)
+  [4/186] [pub] animations: 2.2.0 -> 3.0.0
+  [2/186] [pub] async: 2.13.1 (up to date)
+  [11/186] [pub] clock: 1.1.3 (up to date)
+  [10/186] [pub] characters: 1.4.1 (up to date)
+  [12/186] [pub] convert: 3.1.2 (up to date)
+  [5/186] [pub] archive: 3.6.1 -> 4.7.1
+  [7/186] [pub] _fe_analyzer_shared: 107.0.0 -> 111.0.0
+  [6/186] [pub] args: 2.7.0 (up to date)
+  [9/186] [pub] coverage: 1.15.1 -> 1.16.2
+  [17/186] [pub] checked_yaml: 2.0.4 (up to date)
+  [16/186] [pub] code_assets: 2.2.0 (up to date)
+  [13/186] [pub] cupertino_ui: 1.1.7 (up to date)
+  [15/186] [pub] file: 7.0.1 (up to date)
+  [14/186] [pub] crypto: 3.0.8 (up to date)
+  [21/186] [pub] fake_async: 1.3.3 (up to date)
+  [19/186] [pub] fixnum: 1.1.1 (up to date)
+  [18/186] [pub] collection: 1.19.1 (up to date)
+  [27/186] [pub] ffi: 2.2.0 (up to date)
+  [25/186] [pub] gcloud: 0.8.19 -> 0.9.0
+  [20/186] [pub] csslib: 1.0.2 (up to date)
+  [3/186] [pub] analyzer: 14.3.0 -> 14.7.0
+  [24/186] [pub] flutter_gallery_assets: 1.0.2 (up to date)
+  [26/186] [pub] google_identity_services_web: 0.3.3+1 (up to date)
+  [22/186] [pub] frontend_server_client: 4.2.0 (up to date)
+  [30/186] [pub] flutter_localized_locales: 2.0.5 (up to date)
+  [23/186] [pub] google_fonts: 6.3.3 -> 9.0.0
+  [31/186] [pub] cli_config: 0.2.0 (up to date)
+  [29/186] [pub] data_assets: 0.20.0 (up to date)
+  [28/186] [pub] glob: 2.2.0 (up to date)
+  [34/186] [pub] hooks: 2.2.0 (up to date)
+  [39/186] [pub] record_use: 1.1.1 (up to date)
+  [37/186] [pub] cupertino_icons: 2.0.0 (up to date)
+  [38/186] [pub] json_annotation: 4.12.0 (up to date)
+  [36/186] [pub] html: 0.15.7 (up to date)
+  [32/186] [pub] google_mobile_ads: 8.0.0 -> 9.2.0
+  [33/186] [pub] http: 1.6.0 (up to date)
+  [35/186] [pub] googleapis: 14.0.0 -> 19.0.0
+  [40/186] [pub] io: 1.1.0 (up to date)
+  [46/186] [pub] leak_tracker_testing: 3.0.2 (up to date)
+  [45/186] [pub] http_multi_server: 3.2.3 (up to date)
+  [42/186] [pub] flutter_staggered_grid_view: 0.7.0 (up to date)
+  [44/186] [pub] leak_tracker_flutter_testing: 3.0.10 (up to date)
+  [41/186] [pub] leak_tracker: 11.0.2 (up to date)
+  [47/186] [pub] http_parser: 4.1.2 (up to date)
+  [43/186] [pub] meta: 1.19.0 (up to date)
+  [48/186] [pub] material_ui: 1.11.1 -> 1.12.0
+  [49/186] [pub] native_toolchain_c: 0.19.6 (up to date)
+  [54/186] [pub] matcher: 0.12.20 (up to date)
+  [52/186] [pub] mime: 2.1.0 (up to date)
+  [50/186] [pub] logging: 1.3.0 (up to date)
+  [51/186] [pub] googleapis_auth: 2.3.7 -> 2.4.0
+  [53/186] [pub] metrics_center: 1.0.15 (up to date)
+  [55/186] [pub] path_provider: 2.1.6 (up to date)
+  [57/186] [pub] path_provider_linux: 2.2.2 (up to date)
+  [56/186] [pub] path: 1.9.1 (up to date)
+  [58/186] [pub] node_preamble: 2.0.2 (up to date)
+  [60/186] [pub] nested: 1.0.0 (up to date)
+  [59/186] [pub] path_provider_foundation: 2.6.0 (up to date)
+  [62/186] [pub] path_provider_android: 2.3.1 (up to date)
+  [63/186] [pub] plugin_platform_interface: 2.1.8 (up to date)
+  [64/186] [pub] process_runner: 4.2.4 (up to date)
+  [67/186] [pub] path_provider_platform_interface: 2.1.3 (up to date)
+  [66/186] [pub] path_provider_windows: 2.3.0 (up to date)
+  [65/186] [pub] platform: 3.2.0 (up to date)
+  [61/186] [pub] intl: 0.20.3 (up to date)
+  [68/186] [pub] process: 5.0.6 (up to date)
+  [70/186] [pub] retry: 3.1.2 (up to date)
+  [69/186] [pub] pool: 1.5.3 (up to date)
+  [71/186] [pub] shelf_packages_handler: 3.0.2 (up to date)
+  [74/186] [pub] rally_assets: 3.0.1 (up to date)
+  [73/186] [pub] pub_semver: 2.2.1 (up to date)
+  [72/186] [pub] provider: 6.1.5+1 (up to date)
+  [75/186] [pub] material_color_utilities: 0.13.0 -> 0.13.1
+  [79/186] [pub] standard_message_codec: 0.0.1+5 (up to date)
+  [78/186] [pub] scoped_model: 2.0.0 (up to date)
+  [80/186] [pub] source_map_stack_trace: 2.1.2 (up to date)
+  [82/186] [pub] shelf_static: 1.2.0 (up to date)
+  [81/186] [pub] shelf_web_socket: 3.0.0 (up to date)
+  [77/186] [pub] source_maps: 0.10.14 (up to date)
+  [76/186] [pub] shelf: 1.4.3 (up to date)
+  [83/186] [pub] package_config: 2.2.0 -> 3.0.0
+  [85/186] [pub] source_span: 1.10.2 (up to date)
+  [86/186] [pub] term_glyph: 1.2.2 (up to date)
+  [84/186] [pub] typed_data: 1.4.0 (up to date)
+  [88/186] [pub] string_scanner: 1.4.1 (up to date)
+  [87/186] [pub] stream_channel: 2.1.4 (up to date)
+  [91/186] [pub] petitparser: 7.1.0 -> 7.2.0
+  [90/186] [pub] stack_trace: 1.12.2 (up to date)
+  [94/186] [pub] url_launcher_windows: 3.1.6 -> 3.1.7
+  [93/186] [pub] url_launcher_linux: 3.2.3 (up to date)
+  [96/186] [pub] url_launcher: 6.3.3 (up to date)
+  [92/186] [pub] test_api: 0.7.15 (up to date)
+  [95/186] [pub] url_launcher_android: 6.3.33 -> 6.3.35
+  [99/186] [pub] vm_snapshot_analysis: 0.7.6 (up to date)
+  [97/186] [pub] pubspec_parse: 1.7.0 (up to date)
+  [98/186] [pub] test_core: 0.6.21 (up to date)
+  [89/186] [pub] test: 1.33.0 (up to date)
+  [100/186] [pub] video_player_avfoundation: 2.12.4 -> 2.12.6
+  [101/186] [pub] vector_math: 2.4.4 (up to date)
+  [102/186] [pub] url_launcher_platform_interface: 2.3.2 (up to date)
+  [105/186] [pub] shrine_images: 2.0.2 (up to date)
+  [107/186] [pub] url_launcher_macos: 3.2.6 (up to date)
+  [106/186] [pub] url_launcher_web: 2.4.3 (up to date)
+  [109/186] [pub] watcher: 1.2.1 (up to date)
+  [108/186] [pub] web_socket_channel: 3.0.3 (up to date)
+  [111/186] [pub] sync_http: 0.3.1 -> 0.3.2
+  [104/186] [pub] webview_flutter_android: 4.14.1 (up to date)
+  [110/186] [pub] video_player_web: 2.4.0 (up to date)
+  [103/186] [pub] video_player: 2.14.1 (up to date)
+  [112/186] [pub] video_player_platform_interface: 6.9.0 (up to date)
+  [114/186] [pub] webview_flutter_platform_interface: 2.15.1 (up to date)
+  [117/186] [pub] file_testing: 3.1.0 (up to date)
+  [116/186] [pub] url_launcher_ios: 6.4.2 (up to date)
+  [113/186] [pub] vm_service: 15.4.0 (up to date)
+  [118/186] [pub] webkit_inspection_protocol: 1.2.1 (up to date)
+  [119/186] [pub] web: 1.1.2 (up to date)
+  [115/186] [pub] xml: 6.6.1 -> 7.2.0
+  [121/186] [pub] flutter_lints: 6.0.0 (up to date)
+  [120/186] [pub] webdriver: 3.2.0 (up to date)
+  [125/186] [pub] cli_util: 0.4.2 -> 0.6.2
+  [123/186] [pub] video_player_android: 2.12.4 -> 2.13.0
+  [127/186] [pub] yaml_edit: 2.2.4 (up to date)
+  [126/186] [pub] webview_flutter_wkwebview: 3.27.0 -> 3.27.2
+  [124/186] [pub] webview_flutter: 4.14.1 (up to date)
+  [129/186] [pub] yaml: 3.1.4 (up to date)
+  [131/186] [pub] web_socket: 1.0.1 (up to date)
+  [132/186] [pub] dap_adapters: 1.1.0 (up to date)
+  [133/186] [pub] lints: 6.1.0 (up to date)
+  [134/186] [pub] dart_style: 3.1.14 (up to date)
+  [136/186] [pub] xdg_directories: 1.1.0 (up to date)
+  [137/186] [pub] native_stack_traces: 0.6.1 -> 0.7.1
+  [122/186] [maven] com.android.tools.build:gradle: 9.3.1 -> 2.3.0
+  [141/186] [pub] dap: 1.4.0 (up to date)
+  [140/186] [pub] quiver: 3.2.2 (up to date)
+  [130/186] [maven] androidx.test:runner: ERROR http error: 404
+  [128/186] [maven] org.mockito:mockito-core: 5.20.0 -> 5.25.0
+  [144/186] [maven] com.google.guava:guava: 28.1-android -> 33.8.0-jre
+  [143/186] [pub] sse: 4.2.0 -> 5.0.0
+  [142/186] [pub] completion: 1.0.2 (up to date)
+  [135/186] [maven] junit:junit: 4.13.2 -> 4.9
+  [138/186] [maven] androidx.test:rules: ERROR http error: 404
+  [146/186] [pub] flutter_template_images: 5.0.0 -> 5.0.1
+  [148/186] [maven] com.google.android.material:material: ERROR http error: 404
+  [147/186] [pub] mustache_template: 2.0.6 (up to date)
+  [145/186] [pub] dwds: 27.2.1 (up to date)
+  [139/186] [maven] androidx.test.espresso:espresso-core: ERROR http error: 404
+  [149/186] [pub] hooks_runner: 1.6.4 -> 2.0.0
+  [150/186] [pub] dds: 5.4.0 (up to date)
+  [152/186] [pub] browser_launcher: 1.2.0 (up to date)
+  [151/186] [pub] multicast_dns: 0.3.3+1 (up to date)
+  [153/186] [pub] skills_lint: 0.5.3 -> 0.5.3+1
+  [154/186] [pub] built_value: 8.13.0 -> 8.13.1
+  [157/186] [pub] extension_discovery: 2.1.1 (up to date)
+  [155/186] [pub] unified_analytics: 8.4.0 (up to date)
+  [158/186] [pub] uuid: 4.6.0 (up to date)
+  [156/186] [pub] code_builder: 4.13.0 (up to date)
+  [159/186] [pub] json_rpc_2: 4.1.0 (up to date)
+  [160/186] [pub] built_collection: 5.1.2 -> 6.0.0
+  [161/186] [pub] sprintf: 7.0.0 (up to date)
+  [162/186] [maven] org.jetbrains.kotlinx:kotlinx-serialization-json: 1.11.0 -> 1.13.0
+  [166/186] [maven] io.mockk:mockk: 1.14.11 -> 1.9.kotlin12
+  [163/186] [pub] devtools_shared: 13.1.0 -> 14.0.0
+  [165/186] [pub] graphs: 2.3.2 (up to date)
+  [164/186] [pub] dds_service_extensions: 2.1.0 (up to date)
+  [168/186] [maven] androidx.appcompat:appcompat: ERROR http error: 404
+  [167/186] [pub] shelf_proxy: 1.0.5 (up to date)
+  [169/186] [maven] com.ibm.icu:icu4j: 69.1 -> 79.1
+  [171/186] [maven] androidx.annotation:annotation-jvm: ERROR http error: 404
+  [170/186] [maven] org.robolectric:robolectric: 4.17 -> 4.18.1
+  [173/186] [pub] vm_service_interface: 2.0.1 (up to date)
+  [172/186] [pub] dtd: 4.0.0 (up to date)
+  [174/186] [maven] org.jetbrains.kotlin:kotlin-stdlib-jdk7: 1.6.0 -> 2.5.0
+  [176/186] [maven] androidx.test.services:test-services: ERROR http error: 404
+  [175/186] [pub] listen: 1.0.1 (up to date)
+  [178/186] [maven] androidx.core:core-ktx: ERROR http error: 404
+  [177/186] [maven] androidx.test:core: ERROR http error: 404
+  [180/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin: 2.4.10 -> 2.5.0
+  [181/186] [maven] androidx.test.ext:junit: ERROR http error: 404
+  [182/186] [maven] io.flutter.devicelab.hello:flutter_profile: ERROR http error: 404
+  [179/186] [pub] image: 4.5.3 -> 4.13.1
+  [183/186] [maven] com.google.android.play:core: ERROR http error: 404
+  [184/186] [maven] androidx.constraintlayout:constraintlayout: ERROR http error: 404
+  [185/186] [maven] io.flutter.devicelab.hello:flutter_debug: ERROR http error: 404
+  [186/186] [maven] io.flutter.devicelab.hello:flutter_release: ERROR http error: 404
+      done: 41 outdated, 15 errors in 4.28s
+[3/4] checking security advisories (OSV.dev)...
+  [132/186] [maven] com.google.guava:guava 28.1-android: 3 advisories
+  [144/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin 2.4.10: 1 advisories
+      done: 2 findings, 0 errors in 21.54s
+== done in 25.95s | deps 186 | outdated 41 | security 2 | errors 15 ==
+incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)
+### incremental-warm
+deps-watch 0.31.0
+flutter/flutter@035109aa
+[1/4] scanning manifests...
+      found 186 direct deps in 0.13s
+[2/4] querying registries (186 deps, 8 workers)...
+  [8/186] [pub] boolean_selector: 2.1.2 (up to date)
+  [3/186] [pub] animations: 2.2.0 -> 3.0.0
+  [7/186] [pub] async: 2.13.1 (up to date)
+  [1/186] [pub] _discoveryapis_commons: 1.0.8 (up to date)
+  [10/186] [pub] clock: 1.1.3 (up to date)
+  [6/186] [pub] _fe_analyzer_shared: 107.0.0 -> 111.0.0
+  [5/186] [pub] archive: 3.6.1 -> 4.7.1
+  [2/186] [pub] args: 2.7.0 (up to date)
+  [11/186] [pub] convert: 3.1.2 (up to date)
+  [9/186] [pub] coverage: 1.15.1 -> 1.16.2
+  [14/186] [pub] checked_yaml: 2.0.4 (up to date)
+  [15/186] [pub] code_assets: 2.2.0 (up to date)
+  [13/186] [pub] cupertino_ui: 1.1.7 (up to date)
+  [16/186] [pub] collection: 1.19.1 (up to date)
+  [12/186] [pub] characters: 1.4.1 (up to date)
+  [20/186] [pub] fake_async: 1.3.3 (up to date)
+  [22/186] [pub] ffi: 2.2.0 (up to date)
+  [21/186] [pub] frontend_server_client: 4.2.0 (up to date)
+  [17/186] [pub] file: 7.0.1 (up to date)
+  [18/186] [pub] fixnum: 1.1.1 (up to date)
+  [19/186] [pub] csslib: 1.0.2 (up to date)
+  [4/186] [pub] analyzer: 14.3.0 -> 14.7.0
+  [25/186] [pub] glob: 2.2.0 (up to date)
+  [24/186] [pub] gcloud: 0.8.19 -> 0.9.0
+  [26/186] [pub] hooks: 2.2.0 (up to date)
+  [30/186] [pub] cli_config: 0.2.0 (up to date)
+  [28/186] [pub] google_identity_services_web: 0.3.3+1 (up to date)
+  [29/186] [pub] flutter_localized_locales: 2.0.5 (up to date)
+  [32/186] [pub] data_assets: 0.20.0 (up to date)
+  [31/186] [pub] record_use: 1.1.1 (up to date)
+  [27/186] [pub] google_fonts: 6.3.3 -> 9.0.0
+  [34/186] [pub] cupertino_icons: 2.0.0 (up to date)
+  [33/186] [pub] io: 1.1.0 (up to date)
+  [37/186] [pub] json_annotation: 4.12.0 (up to date)
+  [39/186] [pub] html: 0.15.7 (up to date)
+  [23/186] [pub] crypto: 3.0.8 (up to date)
+  [35/186] [pub] http: 1.6.0 (up to date)
+  [38/186] [pub] leak_tracker: 11.0.2 (up to date)
+  [40/186] [pub] flutter_staggered_grid_view: 0.7.0 (up to date)
+  [41/186] [pub] material_ui: 1.11.1 -> 1.12.0
+  [44/186] [pub] flutter_gallery_assets: 1.0.2 (up to date)
+  [45/186] [pub] leak_tracker_testing: 3.0.2 (up to date)
+  [47/186] [pub] googleapis_auth: 2.3.7 -> 2.4.0
+  [42/186] [pub] meta: 1.19.0 (up to date)
+  [46/186] [pub] metrics_center: 1.0.15 (up to date)
+  [36/186] [pub] googleapis: 14.0.0 -> 19.0.0
+  [49/186] [pub] google_mobile_ads: 8.0.0 -> 9.2.0
+  [43/186] [pub] leak_tracker_flutter_testing: 3.0.10 (up to date)
+  [48/186] [pub] path: 1.9.1 (up to date)
+  [54/186] [pub] http_parser: 4.1.2 (up to date)
+  [55/186] [pub] http_multi_server: 3.2.3 (up to date)
+  [51/186] [pub] intl: 0.20.3 (up to date)
+  [56/186] [pub] mime: 2.1.0 (up to date)
+  [52/186] [pub] path_provider: 2.1.6 (up to date)
+  [57/186] [pub] platform: 3.2.0 (up to date)
+  [53/186] [pub] path_provider_android: 2.3.1 (up to date)
+  [60/186] [pub] material_color_utilities: 0.13.0 -> 0.13.1
+  [58/186] [pub] matcher: 0.12.20 (up to date)
+  [63/186] [pub] rally_assets: 3.0.1 (up to date)
+  [61/186] [pub] path_provider_foundation: 2.6.0 (up to date)
+  [62/186] [pub] plugin_platform_interface: 2.1.8 (up to date)
+  [64/186] [pub] pool: 1.5.3 (up to date)
+  [59/186] [pub] logging: 1.3.0 (up to date)
+  [50/186] [pub] native_toolchain_c: 0.19.6 (up to date)
+  [65/186] [pub] package_config: 2.2.0 -> 3.0.0
+  [66/186] [pub] node_preamble: 2.0.2 (up to date)
+  [67/186] [pub] source_map_stack_trace: 2.1.2 (up to date)
+  [69/186] [pub] retry: 3.1.2 (up to date)
+  [70/186] [pub] scoped_model: 2.0.0 (up to date)
+  [71/186] [pub] nested: 1.0.0 (up to date)
+  [68/186] [pub] process: 5.0.6 (up to date)
+  [73/186] [pub] petitparser: 7.1.0 -> 7.2.0
+  [74/186] [pub] path_provider_windows: 2.3.0 (up to date)
+  [75/186] [pub] term_glyph: 1.2.2 (up to date)
+  [77/186] [pub] source_span: 1.10.2 (up to date)
+  [78/186] [pub] path_provider_platform_interface: 2.1.3 (up to date)
+  [76/186] [pub] source_maps: 0.10.14 (up to date)
+  [80/186] [pub] pubspec_parse: 1.7.0 (up to date)
+  [72/186] [pub] path_provider_linux: 2.2.2 (up to date)
+  [79/186] [pub] shelf: 1.4.3 (up to date)
+  [81/186] [pub] pub_semver: 2.2.1 (up to date)
+  [82/186] [pub] url_launcher_linux: 3.2.3 (up to date)
+  [86/186] [pub] shrine_images: 2.0.2 (up to date)
+  [84/186] [pub] provider: 6.1.5+1 (up to date)
+  [83/186] [pub] test_api: 0.7.15 (up to date)
+  [89/186] [pub] shelf_web_socket: 3.0.0 (up to date)
+  [91/186] [pub] sync_http: 0.3.1 -> 0.3.2
+  [88/186] [pub] stack_trace: 1.12.2 (up to date)
+  [90/186] [pub] video_player_avfoundation: 2.12.4 -> 2.12.6
+  [92/186] [pub] shelf_static: 1.2.0 (up to date)
+  [93/186] [pub] url_launcher_platform_interface: 2.3.2 (up to date)
+  [94/186] [pub] string_scanner: 1.4.1 (up to date)
+  [87/186] [pub] process_runner: 4.2.4 (up to date)
+  [95/186] [pub] url_launcher_ios: 6.4.2 (up to date)
+  [97/186] [pub] web_socket_channel: 3.0.3 (up to date)
+  [98/186] [pub] stream_channel: 2.1.4 (up to date)
+  [85/186] [pub] test: 1.33.0 (up to date)
+  [99/186] [pub] video_player_web: 2.4.0 (up to date)
+  [96/186] [pub] test_core: 0.6.21 (up to date)
+  [102/186] [pub] video_player_android: 2.12.4 -> 2.13.0
+  [106/186] [pub] webkit_inspection_protocol: 1.2.1 (up to date)
+  [100/186] [pub] url_launcher_android: 6.3.33 -> 6.3.35
+  [107/186] [pub] url_launcher_web: 2.4.3 (up to date)
+  [108/186] [pub] web_socket: 1.0.1 (up to date)
+  [101/186] [pub] shelf_packages_handler: 3.0.2 (up to date)
+  [105/186] [pub] url_launcher_macos: 3.2.6 (up to date)
+  [104/186] [pub] url_launcher: 6.3.3 (up to date)
+  [109/186] [pub] cli_util: 0.4.2 -> 0.6.2
+  [112/186] [pub] xdg_directories: 1.1.0 (up to date)
+  [111/186] [pub] vm_service: 15.4.0 (up to date)
+  [115/186] [pub] vector_math: 2.4.4 (up to date)
+  [114/186] [pub] video_player_platform_interface: 6.9.0 (up to date)
+  [117/186] [pub] quiver: 3.2.2 (up to date)
+  [110/186] [pub] video_player: 2.14.1 (up to date)
+  [113/186] [pub] standard_message_codec: 0.0.1+5 (up to date)
+  [119/186] [pub] watcher: 1.2.1 (up to date)
+  [120/186] [pub] webdriver: 3.2.0 (up to date)
+  [103/186] [pub] xml: 6.6.1 -> 7.2.0
+  [118/186] [pub] webview_flutter: 4.14.1 (up to date)
+  [122/186] [pub] web: 1.1.2 (up to date)
+  [123/186] [pub] typed_data: 1.4.0 (up to date)
+  [126/186] [pub] yaml_edit: 2.2.4 (up to date)
+  [124/186] [pub] webview_flutter_platform_interface: 2.15.1 (up to date)
+  [125/186] [pub] yaml: 3.1.4 (up to date)
+  [116/186] [maven] androidx.test:runner: ERROR http error: 404
+  [128/186] [pub] webview_flutter_wkwebview: 3.27.0 -> 3.27.2
+  [129/186] [pub] url_launcher_windows: 3.1.6 -> 3.1.7
+  [130/186] [pub] dap_adapters: 1.1.0 (up to date)
+  [131/186] [pub] flutter_lints: 6.0.0 (up to date)
+  [127/186] [pub] dart_style: 3.1.14 (up to date)
+  [121/186] [maven] com.google.guava:guava: 28.1-android -> 33.8.0-jre
+  [137/186] [maven] org.mockito:mockito-core: 5.20.0 -> 5.25.0
+  [134/186] [pub] lints: 6.1.0 (up to date)
+  [135/186] [pub] vm_snapshot_analysis: 0.7.6 (up to date)
+  [136/186] [pub] native_stack_traces: 0.6.1 -> 0.7.1
+  [141/186] [maven] androidx.test:rules: ERROR http error: 404
+  [140/186] [pub] flutter_template_images: 5.0.0 -> 5.0.1
+  [143/186] [pub] dap: 1.4.0 (up to date)
+  [142/186] [pub] webview_flutter_android: 4.14.1 (up to date)
+  [133/186] [pub] dwds: 27.2.1 (up to date)
+  [132/186] [maven] junit:junit: 4.13.2 -> 4.9
+  [145/186] [pub] browser_launcher: 1.2.0 (up to date)
+  [144/186] [pub] multicast_dns: 0.3.3+1 (up to date)
+  [146/186] [pub] sse: 4.2.0 -> 5.0.0
+  [147/186] [pub] file_testing: 3.1.0 (up to date)
+  [148/186] [pub] unified_analytics: 8.4.0 (up to date)
+  [139/186] [pub] mustache_template: 2.0.6 (up to date)
+  [138/186] [maven] androidx.test.espresso:espresso-core: ERROR http error: 404
+  [150/186] [pub] json_rpc_2: 4.1.0 (up to date)
+  [149/186] [pub] dds: 5.4.0 (up to date)
+  [152/186] [maven] com.google.android.material:material: ERROR http error: 404
+  [151/186] [pub] built_collection: 5.1.2 -> 6.0.0
+  [153/186] [maven] com.android.tools.build:gradle: 9.3.1 -> 2.3.0
+  [154/186] [pub] devtools_shared: 13.1.0 -> 14.0.0
+  [157/186] [maven] io.mockk:mockk: 1.14.11 -> 1.9.kotlin12
+  [158/186] [pub] uuid: 4.6.0 (up to date)
+  [159/186] [pub] skills_lint: 0.5.3 -> 0.5.3+1
+  [160/186] [pub] shelf_proxy: 1.0.5 (up to date)
+  [156/186] [pub] code_builder: 4.13.0 (up to date)
+  [161/186] [pub] completion: 1.0.2 (up to date)
+  [162/186] [maven] androidx.annotation:annotation-jvm: ERROR http error: 404
+  [163/186] [maven] org.robolectric:robolectric: 4.17 -> 4.18.1
+  [164/186] [pub] dds_service_extensions: 2.1.0 (up to date)
+  [165/186] [pub] listen: 1.0.1 (up to date)
+  [166/186] [pub] graphs: 2.3.2 (up to date)
+  [167/186] [pub] hooks_runner: 1.6.4 -> 2.0.0
+  [155/186] [pub] built_value: 8.13.0 -> 8.13.1
+  [168/186] [maven] androidx.test:core: ERROR http error: 404
+  [169/186] [maven] androidx.core:core-ktx: ERROR http error: 404
+  [170/186] [pub] vm_service_interface: 2.0.1 (up to date)
+  [171/186] [maven] androidx.test.ext:junit: ERROR http error: 404
+  [172/186] [pub] dtd: 4.0.0 (up to date)
+  [173/186] [pub] extension_discovery: 2.1.1 (up to date)
+  [175/186] [maven] io.flutter.devicelab.hello:flutter_profile: ERROR http error: 404
+  [177/186] [maven] androidx.constraintlayout:constraintlayout: ERROR http error: 404
+  [179/186] [maven] org.jetbrains.kotlinx:kotlinx-serialization-json: 1.11.0 -> 1.13.0
+  [176/186] [pub] image: 4.5.3 -> 4.13.1
+  [178/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin: 2.4.10 -> 2.5.0
+  [174/186] [pub] sprintf: 7.0.0 (up to date)
+  [180/186] [maven] com.ibm.icu:icu4j: 69.1 -> 79.1
+  [181/186] [maven] io.flutter.devicelab.hello:flutter_debug: ERROR http error: 404
+  [182/186] [maven] com.google.android.play:core: ERROR http error: 404
+  [183/186] [maven] androidx.appcompat:appcompat: ERROR http error: 404
+  [184/186] [maven] androidx.test.services:test-services: ERROR http error: 404
+  [185/186] [maven] io.flutter.devicelab.hello:flutter_release: ERROR http error: 404
+  [186/186] [maven] org.jetbrains.kotlin:kotlin-stdlib-jdk7: 1.6.0 -> 2.5.0
+      done: 41 outdated, 15 errors in 4.11s
+[3/4] checking security advisories (OSV.dev)...
+  [143/186] [maven] com.google.guava:guava 28.1-android: 3 advisories
+  [159/186] [maven] org.jetbrains.kotlin:kotlin-gradle-plugin 2.4.10: 1 advisories
+      done: 2 findings, 0 errors in 25.85s
+== done in 30.09s | deps 186 | outdated 41 | security 2 | errors 15 ==
+incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)

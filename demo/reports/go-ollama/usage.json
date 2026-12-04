@@ -1,0 +1,2153 @@
+{
+  "errors": 1,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.6.1",
+      "name": "@chromatic-com/storybook",
+      "repo": "git+https://github.com/chromaui/addon-visual-tests.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.28.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "10.0.1",
+      "name": "@eslint/js",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": {
+        "files": [
+          "app/ui/app/eslint.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.2.4",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 14,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2.2.10",
+      "name": "@headlessui/react",
+      "repo": "git+https://github.com/tailwindlabs/headlessui.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/ClaudeDesktopModelsSettings.interaction.test.tsx",
+          "app/ui/app/src/components/ClaudeDesktopModelsSettings.tsx",
+          "app/ui/app/src/components/CodexConnectedIntro.test.tsx",
+          "app/ui/app/src/components/CodexConnectedIntro.tsx",
+          "app/ui/app/src/components/CodexDesktopModelsSettings.test.tsx",
+          "app/ui/app/src/components/CodexDesktopModelsSettings.tsx",
+          "app/ui/app/src/components/Onboarding.test.tsx",
+          "app/ui/app/src/components/Onboarding.tsx",
+          "app/ui/app/src/components/ui/badge.tsx",
+          "app/ui/app/src/components/ui/button.tsx",
+          "app/ui/app/src/components/ui/fieldset.tsx",
+          "app/ui/app/src/components/ui/input.tsx",
+          "app/ui/app/src/components/ui/link.tsx",
+          "app/ui/app/src/components/ui/switch.tsx"
+        ],
+        "references": 17,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/addon-a11y",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/addon-docs",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/addon-onboarding",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/addon-vitest",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "11.0.2",
+      "name": "@storybook/react-vite",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/Message.stories.tsx"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.5.16",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "0.5.20",
+      "name": "@tailwindcss/typography",
+      "repo": "git+https://github.com/tailwindlabs/tailwindcss-typography.git",
+      "usage": {
+        "files": [
+          "app/ui/app/tailwind.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.1.11",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "4.3.5",
+      "name": "@tailwindcss/vite",
+      "repo": "https://github.com/tailwindlabs/tailwindcss.git",
+      "usage": {
+        "files": [
+          "app/ui/app/vite.config.ts"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.80.7",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 28,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "5.108.4",
+      "name": "@tanstack/react-query",
+      "repo": "git+https://github.com/TanStack/query.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/Chat.tsx",
+          "app/ui/app/src/components/ChatSidebar.tsx",
+          "app/ui/app/src/components/CodexDesktopRow.test.tsx",
+          "app/ui/app/src/components/CodexDesktopRow.tsx",
+          "app/ui/app/src/components/ModelPicker.tsx",
+          "app/ui/app/src/components/Onboarding.test.tsx",
+          "app/ui/app/src/components/OnboardingRoute.test.tsx",
+          "app/ui/app/src/components/Settings.interaction.test.tsx",
+          "app/ui/app/src/components/Settings.tsx",
+          "app/ui/app/src/hooks/useChats.ts",
+          "app/ui/app/src/hooks/useCloudStatus.ts",
+          "app/ui/app/src/hooks/useDeleteChat.ts",
+          "app/ui/app/src/hooks/useFeaturedModels.ts",
+          "app/ui/app/src/hooks/useHealth.ts",
+          "app/ui/app/src/hooks/useModelCapabilities.ts",
+          "app/ui/app/src/hooks/useModels.ts",
+          "app/ui/app/src/hooks/useQueryBatcher.ts",
+          "app/ui/app/src/hooks/useRenameChat.ts",
+          "app/ui/app/src/hooks/useSelectedModel.ts",
+          "app/ui/app/src/hooks/useSettings.ts",
+          "app/ui/app/src/hooks/useUser.test.tsx",
+          "app/ui/app/src/hooks/useUser.ts",
+          "app/ui/app/src/lib/chatPreload.test.ts",
+          "app/ui/app/src/lib/chatPreload.ts",
+          "app/ui/app/src/lib/queryClient.ts",
+          "app/ui/app/src/lib/settingsMutationScope.test.ts",
+          "app/ui/app/src/main.tsx",
+          "app/ui/app/src/routes/__root.tsx"
+        ],
+        "references": 34,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.120.20",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 16,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1.170.46",
+      "name": "@tanstack/react-router",
+      "repo": "git+https://github.com/TanStack/router.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/Chat.tsx",
+          "app/ui/app/src/components/ChatForm.tsx",
+          "app/ui/app/src/components/OnboardingRoute.test.tsx",
+          "app/ui/app/src/components/Settings.interaction.test.tsx",
+          "app/ui/app/src/components/Settings.tsx",
+          "app/ui/app/src/components/layout/layout.tsx",
+          "app/ui/app/src/components/ui/link.tsx",
+          "app/ui/app/src/hooks/useDeleteChat.ts",
+          "app/ui/app/src/main.tsx",
+          "app/ui/app/src/routeTree.gen.ts",
+          "app/ui/app/src/routes/__root.tsx",
+          "app/ui/app/src/routes/c.$chatId.tsx",
+          "app/ui/app/src/routes/connect.tsx",
+          "app/ui/app/src/routes/index.tsx",
+          "app/ui/app/src/routes/onboarding.tsx",
+          "app/ui/app/src/routes/settings.tsx"
+        ],
+        "references": 18,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.120.20",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.167.4",
+      "name": "@tanstack/react-router-devtools",
+      "repo": "git+https://github.com/TanStack/router.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.120.20",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.170.0",
+      "name": "@tanstack/router-plugin",
+      "repo": "git+https://github.com/TanStack/router.git",
+      "usage": {
+        "files": [
+          "app/ui/app/vite.config.ts"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "24.7.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "26.6.11",
+      "name": "@types/node",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.3",
+      "name": "@types/react",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.0",
+      "name": "@types/react-dom",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "@types/react-test-renderer",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.5.1",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "6.3.1",
+      "name": "@vitejs/plugin-react",
+      "repo": "git+https://github.com/vitejs/vite-plugin-react.git",
+      "usage": {
+        "files": [
+          "app/ui/app/vite.config.ts"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "5.1.2",
+      "name": "@vitest/browser",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/DesktopModelPickers.browser.test.tsx",
+          "app/ui/app/vitest.shims.d.ts"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.2",
+      "name": "@vitest/coverage-v8",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.2",
+      "name": "@vitest/ui",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.4.21",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.7.1",
+      "name": "autoprefixer",
+      "repo": "git+https://github.com/postcss/autoprefixer.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.28.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.16.0",
+      "name": "eslint",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.2.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "7.1.1",
+      "name": "eslint-plugin-react-hooks",
+      "repo": "git+https://github.com/facebook/react.git",
+      "usage": {
+        "files": [
+          "app/ui/app/eslint.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.4.20",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "0.5.8",
+      "name": "eslint-plugin-react-refresh",
+      "repo": "git+https://github.com/ArnaudBarre/eslint-plugin-react-refresh.git",
+      "usage": {
+        "files": [
+          "app/ui/app/eslint.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "11.0.2",
+      "name": "eslint-plugin-storybook",
+      "repo": "https://github.com/storybookjs/storybook",
+      "usage": {
+        "files": [
+          "app/ui/app/eslint.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "12.17.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.14.0",
+      "name": "framer-motion",
+      "repo": "git+https://github.com/motiondivision/motion.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.0.0-20180517000239-4f5cfb03fabf",
+      "ecosystem": "go",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "v0.0.0-20200114052255-2654d97dbd3d",
+      "name": "github.com/TheTitanrain/w32",
+      "repo": "https://github.com/TheTitanrain/w32",
+      "usage": {
+        "files": [
+          "app/dialog/dlgs_windows.go"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.1.1",
+      "ecosystem": "go",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "template"
+        ],
+        "risk": "low"
+      },
+      "latest": "v1.2.2",
+      "name": "github.com/agnivade/levenshtein",
+      "repo": "https://github.com/agnivade/levenshtein",
+      "usage": {
+        "files": [
+          "template/template.go"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.1.2",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.6.1",
+      "name": "github.com/buger/jsonparser",
+      "repo": "https://github.com/buger/jsonparser",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.15.4",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.15.5",
+      "name": "github.com/bytedance/sonic",
+      "repo": "https://github.com/bytedance/sonic",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.3.10",
+      "ecosystem": "go",
+      "impact": {
+        "files": 11,
+        "modules": [
+          "cmd"
+        ],
+        "risk": "medium"
+      },
+      "latest": "v1.3.11",
+      "name": "github.com/charmbracelet/bubbletea",
+      "repo": "https://github.com/charmbracelet/bubbletea",
+      "usage": {
+        "files": [
+          "cmd/tui/confirm.go",
+          "cmd/tui/confirm_test.go",
+          "cmd/tui/selector.go",
+          "cmd/tui/selector_test.go",
+          "cmd/tui/signin.go",
+          "cmd/tui/signin_test.go",
+          "cmd/tui/spinner.go",
+          "cmd/tui/tui.go",
+          "cmd/tui/tui_test.go",
+          "cmd/tui/welcome.go",
+          "cmd/tui/welcome_test.go"
+        ],
+        "references": 11,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.2.3-0.20250311203215-f60798e515dc",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.4.3",
+      "name": "github.com/charmbracelet/colorprofile",
+      "repo": "https://github.com/charmbracelet/colorprofile",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.1.0",
+      "ecosystem": "go",
+      "impact": {
+        "files": 6,
+        "modules": [
+          "cmd"
+        ],
+        "risk": "medium"
+      },
+      "latest": "v1.1.1",
+      "name": "github.com/charmbracelet/lipgloss",
+      "repo": "https://github.com/charmbracelet/lipgloss",
+      "usage": {
+        "files": [
+          "cmd/tui/confirm.go",
+          "cmd/tui/selector.go",
+          "cmd/tui/signin.go",
+          "cmd/tui/spinner.go",
+          "cmd/tui/tui.go",
+          "cmd/tui/welcome.go"
+        ],
+        "references": 6,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.10.1",
+      "ecosystem": "go",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "cmd"
+        ],
+        "risk": "medium"
+      },
+      "latest": "v0.12.0",
+      "name": "github.com/charmbracelet/x/ansi",
+      "repo": "https://github.com/charmbracelet/x",
+      "usage": {
+        "files": [
+          "cmd/launch/opencode.go"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v0.0.13-0.20250311204145-2c3ea96c31dd",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.15",
+      "name": "github.com/charmbracelet/x/cellbuf",
+      "repo": "https://github.com/charmbracelet/x",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v0.2.1",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.2.2",
+      "name": "github.com/charmbracelet/x/term",
+      "repo": "https://github.com/charmbracelet/x",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.0.3",
+      "ecosystem": "go",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "cmd"
+        ],
+        "risk": "low"
+      },
+      "latest": "v1.0.5",
+      "name": "github.com/containerd/console",
+      "repo": "https://github.com/containerd/console",
+      "usage": {
+        "files": [
+          "cmd/cmd.go"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.7.9",
+      "ecosystem": "go",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "server"
+        ],
+        "risk": "low"
+      },
+      "latest": "v1.7.11",
+      "name": "github.com/gin-contrib/cors",
+      "repo": "https://github.com/gin-contrib/cors",
+      "usage": {
+        "files": [
+          "server/routes.go"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.1.2",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.2.1",
+      "name": "github.com/gin-contrib/sse",
+      "repo": "https://github.com/gin-contrib/sse",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v10.30.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v10.30.6",
+      "name": "github.com/go-playground/validator/v10",
+      "repo": "https://github.com/go-playground/validator",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.11.2",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.12.0",
+      "name": "github.com/goccy/go-json",
+      "repo": "https://github.com/goccy/go-json",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.20.3",
+      "ecosystem": "go",
+      "impact": {
+        "files": 7,
+        "modules": [
+          "internal",
+          "middleware",
+          "server"
+        ],
+        "risk": "medium"
+      },
+      "latest": "v1.20.5",
+      "name": "github.com/klauspost/compress",
+      "repo": "https://github.com/klauspost/compress",
+      "usage": {
+        "files": [
+          "internal/proxy/codex_desktop.go",
+          "internal/proxy/codex_desktop_test.go",
+          "middleware/openai.go",
+          "middleware/openai_test.go",
+          "server/cloud_proxy.go",
+          "server/cloud_proxy_test.go",
+          "server/responses_compact.go"
+        ],
+        "references": 7,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v2.4.1",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v2.4.2",
+      "name": "github.com/klauspost/cpuid/v2",
+      "repo": "https://github.com/klauspost/cpuid",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.0.0-20261020125853-5e46805f718e",
+      "ecosystem": "go",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "v0.0.0-20261125152515-e8918f005efa",
+      "name": "github.com/ledongthuc/pdf",
+      "repo": "https://github.com/ledongthuc/pdf",
+      "usage": {
+        "files": [
+          "app/ui/extract.go"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.2.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.4.1",
+      "name": "github.com/lucasb-eyer/go-colorful",
+      "repo": "https://github.com/lucasb-eyer/go-colorful",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.7.7",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.9.2",
+      "name": "github.com/mailru/easyjson",
+      "repo": "https://github.com/mailru/easyjson",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.0.2-0.20220822084737-6bae6c923850",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.1",
+      "name": "github.com/mattn/go-localereader",
+      "repo": "https://github.com/mattn/go-localereader",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v0.0.16",
+      "ecosystem": "go",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "cmd",
+          "readline"
+        ],
+        "risk": "low"
+      },
+      "latest": "v0.0.31",
+      "name": "github.com/mattn/go-runewidth",
+      "repo": "https://github.com/mattn/go-runewidth",
+      "usage": {
+        "files": [
+          "cmd/cmd.go",
+          "readline/buffer.go"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.14.52",
+      "ecosystem": "go",
+      "impact": {
+        "files": 5,
+        "modules": [
+          "app",
+          "cmd",
+          "internal"
+        ],
+        "risk": "medium"
+      },
+      "latest": "v1.14.53",
+      "name": "github.com/mattn/go-sqlite3",
+      "repo": "https://github.com/mattn/go-sqlite3",
+      "usage": {
+        "files": [
+          "app/store/database.go",
+          "app/store/database_test.go",
+          "cmd/launch/vscode.go",
+          "cmd/launch/vscode_test.go",
+          "internal/onboarding/app_state.go"
+        ],
+        "references": 5,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.0.5",
+      "ecosystem": "go",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "cmd"
+        ],
+        "risk": "medium"
+      },
+      "latest": "v1.1.5",
+      "name": "github.com/olekukonko/tablewriter",
+      "repo": "https://github.com/olekukonko/tablewriter",
+      "usage": {
+        "files": [
+          "cmd/cmd.go"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.64.1",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.66.0",
+      "name": "github.com/quic-go/quic-go",
+      "repo": "https://github.com/quic-go/quic-go",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.7.0",
+      "ecosystem": "go",
+      "impact": {
+        "files": 11,
+        "modules": [
+          "cmd",
+          "main.go"
+        ],
+        "risk": "medium"
+      },
+      "latest": "v1.10.2",
+      "name": "github.com/spf13/cobra",
+      "repo": "https://github.com/spf13/cobra",
+      "usage": {
+        "files": [
+          "cmd/cloud_suggest_test.go",
+          "cmd/cmd.go",
+          "cmd/cmd_launcher_test.go",
+          "cmd/cmd_test.go",
+          "cmd/decide.go",
+          "cmd/interactive.go",
+          "cmd/launch/codex_app_restore_test.go",
+          "cmd/launch/command_test.go",
+          "cmd/launch/launch.go",
+          "cmd/launch/pi_launch_selection_test.go",
+          "main.go"
+        ],
+        "references": 11,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.0.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.1.0",
+      "name": "github.com/spf13/pflag",
+      "repo": "https://github.com/spf13/pflag",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v0.5.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.5.8",
+      "name": "github.com/tkrajina/go-reflector",
+      "repo": "https://github.com/tkrajina/go-reflector",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.25.0",
+      "ecosystem": "go",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "mlx"
+        ],
+        "risk": "low"
+      },
+      "latest": "v0.24.0",
+      "name": "github.com/tree-sitter/go-tree-sitter",
+      "repo": "https://github.com/tree-sitter/go-tree-sitter",
+      "usage": {
+        "files": [
+          "mlx/generator/main.go"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.0.0-20220910002029-abceb7e1c41e",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.3.1",
+      "name": "github.com/xo/terminfo",
+      "repo": "https://github.com/xo/terminfo",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "16.2.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "17.15.0",
+      "name": "globals",
+      "repo": "git+https://github.com/sindresorhus/globals.git",
+      "usage": {
+        "files": [
+          "app/ui/app/eslint.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v2.9.2",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v2.10.1",
+      "name": "go.mongodb.org/mongo-driver/v2",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v3.0.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v3.0.6",
+      "name": "go.yaml.in/yaml/v3",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.32.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.33.0",
+      "name": "golang.org/x/arch",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.0.0-20250218142911-aa4b98e5adaa",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.0-20261201173642-769317750722",
+      "name": "golang.org/x/exp",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.47.0",
+      "ecosystem": "go",
+      "impact": {
+        "files": 10,
+        "modules": [
+          "integration",
+          "internal",
+          "llm",
+          "mlxrunner",
+          "server"
+        ],
+        "risk": "high"
+      },
+      "latest": "v0.48.0",
+      "name": "golang.org/x/image",
+      "repo": null,
+      "usage": {
+        "files": [
+          "integration/vision_ocr_test.go",
+          "internal/decisiontest/corpus.go",
+          "llm/llama_server.go",
+          "mlxrunner/model/gemma4/process_image.go",
+          "mlxrunner/model/glimmer/media.go",
+          "mlxrunner/model/lfm3/media.go",
+          "mlxrunner/model/media.go",
+          "mlxrunner/model/nemotron_h/vision_prompt.go",
+          "mlxrunner/model/qwen3_5/process_image.go",
+          "server/routes.go"
+        ],
+        "references": 13,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.42.0",
+      "ecosystem": "go",
+      "impact": {
+        "files": 9,
+        "modules": [
+          "cmd",
+          "create",
+          "parser",
+          "server"
+        ],
+        "risk": "high"
+      },
+      "latest": "v0.43.0",
+      "name": "golang.org/x/mod",
+      "repo": null,
+      "usage": {
+        "files": [
+          "cmd/create_safetensors.go",
+          "cmd/launch/codex.go",
+          "cmd/launch/hermes.go",
+          "cmd/launch/kimi.go",
+          "cmd/launch/opencode.go",
+          "create/manifest.go",
+          "create/pipeline.go",
+          "parser/parser.go",
+          "server/images.go"
+        ],
+        "references": 9,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.16.22",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "0.19.1",
+      "name": "katex",
+      "repo": "git+https://github.com/KaTeX/KaTeX.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/StreamingMarkdownContent.test.tsx"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.1.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "3.1.1-20250610",
+      "name": "micromark-extension-llm-math",
+      "repo": "git+https://github.com/ofk/micromark-extension-llm-math.git",
+      "usage": {
+        "files": [
+          "app/ui/app/vite.config.ts"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.6.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 4,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "0.6.4",
+      "name": "ollama",
+      "repo": "git+https://github.com/ollama/ollama-js.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/api.ts",
+          "app/ui/app/src/components/Onboarding.test.tsx",
+          "app/ui/app/src/components/Onboarding.tsx",
+          "app/ui/app/src/lib/ollama-client.ts"
+        ],
+        "references": 4,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.53.2",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.65.2",
+      "name": "playwright",
+      "repo": "git+https://github.com/microsoft/playwright.git",
+      "usage": {
+        "files": [
+          "app/ui/app/vitest.config.ts"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "10.2.4",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "11.6.3",
+      "name": "postcss-preset-env",
+      "repo": "git+https://github.com/csstools/postcss-plugins.git",
+      "usage": {
+        "files": [
+          "app/ui/app/vite.config.ts"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 48,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "19.3.1",
+      "name": "react",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/Chat.tsx",
+          "app/ui/app/src/components/ChatForm.tsx",
+          "app/ui/app/src/components/ChatSidebar.tsx",
+          "app/ui/app/src/components/ClaudeDesktopModelsSettings.interaction.test.tsx",
+          "app/ui/app/src/components/ClaudeDesktopModelsSettings.tsx",
+          "app/ui/app/src/components/CodexConnectedIntro.test.tsx",
+          "app/ui/app/src/components/CodexDesktopModelsSettings.test.tsx",
+          "app/ui/app/src/components/CodexDesktopModelsSettings.tsx",
+          "app/ui/app/src/components/CodexDesktopRow.tsx",
+          "app/ui/app/src/components/CopyButton.tsx",
+          "app/ui/app/src/components/DesktopModelPickers.browser.test.tsx",
+          "app/ui/app/src/components/DisplayLogin.tsx",
+          "app/ui/app/src/components/FileUpload.tsx",
+          "app/ui/app/src/components/ImageThumbnail.tsx",
+          "app/ui/app/src/components/IntegrationConnectButton.tsx",
+          "app/ui/app/src/components/Message.stories.tsx",
+          "app/ui/app/src/components/Message.tsx",
+          "app/ui/app/src/components/MessageList.tsx",
+          "app/ui/app/src/components/ModelPicker.tsx",
+          "app/ui/app/src/components/Onboarding.test.tsx",
+          "app/ui/app/src/components/Onboarding.tsx",
+          "app/ui/app/src/components/OnboardingRoute.test.tsx",
+          "app/ui/app/src/components/Settings.interaction.test.tsx",
+          "app/ui/app/src/components/Settings.tsx",
+          "app/ui/app/src/components/StreamingMarkdownContent.test.tsx",
+          "app/ui/app/src/components/StreamingMarkdownContent.tsx",
+          "app/ui/app/src/components/ThinkButton.tsx",
+          "app/ui/app/src/components/Thinking.tsx",
+          "app/ui/app/src/components/WebSearchButton.tsx",
+          "app/ui/app/src/components/layout/layout.tsx",
+          "app/ui/app/src/components/ui/badge.tsx",
+          "app/ui/app/src/components/ui/button.tsx",
+          "app/ui/app/src/components/ui/fieldset.tsx",
+          "app/ui/app/src/components/ui/input.tsx",
+          "app/ui/app/src/components/ui/link.tsx",
+          "app/ui/app/src/components/ui/slider.tsx",
+          "app/ui/app/src/components/ui/switch.tsx",
+          "app/ui/app/src/contexts/StreamingContext.tsx",
+          "app/ui/app/src/hooks/useMessageAutoscroll.ts",
+          "app/ui/app/src/hooks/useModels.ts",
+          "app/ui/app/src/hooks/useQueryBatcher.ts",
+          "app/ui/app/src/hooks/useSelectedModel.ts",
+          "app/ui/app/src/hooks/useSettings.ts",
+          "app/ui/app/src/main.tsx",
+          "app/ui/app/src/routes/__root.tsx",
+          "app/ui/app/src/routes/c.$chatId.tsx",
+          "app/ui/app/src/routes/onboarding.tsx",
+          "app/ui/app/vite.config.ts"
+        ],
+        "references": 51,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 7,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "19.3.1",
+      "name": "react-dom",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/ClaudeDesktopModelsSettings.test.tsx",
+          "app/ui/app/src/components/CodexDesktopRow.test.tsx",
+          "app/ui/app/src/components/DesktopModelPickers.browser.test.tsx",
+          "app/ui/app/src/components/Onboarding.test.tsx",
+          "app/ui/app/src/components/StreamingMarkdownContent.test.tsx",
+          "app/ui/app/src/components/layout/layout.test.tsx",
+          "app/ui/app/src/main.tsx"
+        ],
+        "references": 7,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 8,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "19.3.1",
+      "name": "react-test-renderer",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/ClaudeDesktopModelsSettings.interaction.test.tsx",
+          "app/ui/app/src/components/CodexConnectedIntro.test.tsx",
+          "app/ui/app/src/components/CodexDesktopModelsSettings.test.tsx",
+          "app/ui/app/src/components/CodexDesktopRow.test.tsx",
+          "app/ui/app/src/components/Onboarding.test.tsx",
+          "app/ui/app/src/components/OnboardingRoute.test.tsx",
+          "app/ui/app/src/components/Settings.interaction.test.tsx",
+          "app/ui/app/src/hooks/useUser.test.tsx"
+        ],
+        "references": 8,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.0.2",
+      "name": "rehype-prism-plus",
+      "repo": "git+https://github.com/timlrx/rehype-prism-plus.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "storybook",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.4.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2.8.1",
+      "name": "streamdown",
+      "repo": "git+https://github.com/vercel/streamdown.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/components/StreamingMarkdownContent.test.tsx",
+          "app/ui/app/src/components/StreamingMarkdownContent.tsx"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.1.11",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "4.3.5",
+      "name": "tailwindcss",
+      "repo": "https://github.com/tailwindlabs/tailwindcss.git",
+      "usage": {
+        "files": [
+          "app/ui/app/tailwind.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.8.3",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "7.0.2",
+      "name": "typescript",
+      "repo": "git+https://github.com/microsoft/TypeScript.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/lib/highlighter.ts"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.34.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "low"
+      },
+      "latest": "8.74.0",
+      "name": "typescript-eslint",
+      "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
+      "usage": {
+        "files": [
+          "app/ui/app/eslint.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.1.4",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "app"
+        ],
+        "risk": "medium"
+      },
+      "latest": "6.1.1",
+      "name": "vite-tsconfig-paths",
+      "repo": "git+https://github.com/aleclarson/vite-tsconfig-paths.git",
+      "usage": {
+        "files": [
+          "app/ui/app/vite.config.ts"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 23,
+        "modules": [
+          "app"
+        ],
+        "risk": "high"
+      },
+      "latest": "5.1.2",
+      "name": "vitest",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": {
+        "files": [
+          "app/ui/app/src/api.test.ts",
+          "app/ui/app/src/components/ClaudeDesktopModelsSettings.interaction.test.tsx",
+          "app/ui/app/src/components/ClaudeDesktopModelsSettings.test.tsx",
+          "app/ui/app/src/components/CodexConnectedIntro.test.tsx",
+          "app/ui/app/src/components/CodexDesktopModelsSettings.test.tsx",
+          "app/ui/app/src/components/CodexDesktopRow.test.tsx",
+          "app/ui/app/src/components/DesktopModelPickers.browser.test.tsx",
+          "app/ui/app/src/components/Onboarding.test.tsx",
+          "app/ui/app/src/components/OnboardingRoute.test.tsx",
+          "app/ui/app/src/components/Settings.interaction.test.tsx",
+          "app/ui/app/src/components/Settings.test.ts",
+          "app/ui/app/src/components/StreamingMarkdownContent.test.tsx",
+          "app/ui/app/src/components/layout/layout.test.tsx",
+          "app/ui/app/src/hooks/useUser.test.tsx",
+          "app/ui/app/src/lib/chatPreload.test.ts",
+          "app/ui/app/src/lib/claudeDesktop.test.ts",
+          "app/ui/app/src/lib/desktopModels.test.ts",
+          "app/ui/app/src/lib/keyboard.test.ts",
+          "app/ui/app/src/lib/settingsMutationScope.test.ts",
+          "app/ui/app/src/utils/clipboard.test.ts",
+          "app/ui/app/src/utils/fileValidation.test.ts",
+          "app/ui/app/src/utils/vram.test.ts",
+          "app/ui/app/vitest.config.ts"
+        ],
+        "references": 23,
+        "unused": false
+      }
+    }
+  ],
+  "project": "ollama/ollama@e0e73013",
+  "security": [],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 138,
+  "unused": [
+    {
+      "current": "v2.0.1",
+      "ecosystem": "go",
+      "name": "github.com/aymanbagabas/go-osc52/v2"
+    },
+    {
+      "current": "v0.2.0",
+      "ecosystem": "go",
+      "name": "github.com/bahlo/generic-list-go"
+    },
+    {
+      "current": "v1.1.2",
+      "ecosystem": "go",
+      "name": "github.com/buger/jsonparser"
+    },
+    {
+      "current": "v0.1.4",
+      "ecosystem": "go",
+      "name": "github.com/bytedance/gopkg"
+    },
+    {
+      "current": "v0.5.3",
+      "ecosystem": "go",
+      "name": "github.com/bytedance/sonic/loader"
+    },
+    {
+      "current": "v0.2.3-0.20250311203215-f60798e515dc",
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/colorprofile"
+    },
+    {
+      "current": "v0.0.13-0.20250311204145-2c3ea96c31dd",
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/x/cellbuf"
+    },
+    {
+      "current": "v0.2.1",
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/x/term"
+    },
+    {
+      "current": "v0.1.7",
+      "ecosystem": "go",
+      "name": "github.com/cloudwego/base64x"
+    },
+    {
+      "current": "v0.0.0-20211004153227-1c3628e74d0f",
+      "ecosystem": "go",
+      "name": "github.com/erikgeiser/coninput"
+    },
+    {
+      "current": "v1.19.2",
+      "ecosystem": "go",
+      "name": "github.com/goccy/go-yaml"
+    },
+    {
+      "current": "v1.2.0",
+      "ecosystem": "go",
+      "name": "github.com/lucasb-eyer/go-colorful"
+    },
+    {
+      "current": "v0.7.7",
+      "ecosystem": "go",
+      "name": "github.com/mailru/easyjson"
+    },
+    {
+      "current": "v0.0.2-0.20220822084737-6bae6c923850",
+      "ecosystem": "go",
+      "name": "github.com/mattn/go-localereader"
+    },
+    {
+      "current": "v0.0.1",
+      "ecosystem": "go",
+      "name": "github.com/mattn/go-pointer"
+    },
+    {
+      "current": "v0.0.0-20230316100256-276c6243b2f6",
+      "ecosystem": "go",
+      "name": "github.com/muesli/ansi"
+    },
+    {
+      "current": "v0.2.2",
+      "ecosystem": "go",
+      "name": "github.com/muesli/cancelreader"
+    },
+    {
+      "current": "v0.16.0",
+      "ecosystem": "go",
+      "name": "github.com/muesli/termenv"
+    },
+    {
+      "current": "v0.6.0",
+      "ecosystem": "go",
+      "name": "github.com/quic-go/qpack"
+    },
+    {
+      "current": "v0.64.1",
+      "ecosystem": "go",
+      "name": "github.com/quic-go/quic-go"
+    },
+    {
+      "current": "v0.4.7",
+      "ecosystem": "go",
+      "name": "github.com/rivo/uniseg"
+    },
+    {
+      "current": "v0.5.5",
+      "ecosystem": "go",
+      "name": "github.com/tkrajina/go-reflector"
+    },
+    {
+      "current": "v0.0.0-20220910002029-abceb7e1c41e",
+      "ecosystem": "go",
+      "name": "github.com/xo/terminfo"
+    },
+    {
+      "current": "v2.9.2",
+      "ecosystem": "go",
+      "name": "go.mongodb.org/mongo-driver/v2"
+    },
+    {
+      "current": "v3.0.5",
+      "ecosystem": "go",
+      "name": "go.yaml.in/yaml/v3"
+    },
+    {
+      "current": "v1.15.4",
+      "ecosystem": "go",
+      "name": "github.com/bytedance/sonic"
+    },
+    {
+      "current": "v1.4.16",
+      "ecosystem": "go",
+      "name": "github.com/gabriel-vasile/mimetype"
+    },
+    {
+      "current": "v1.1.2",
+      "ecosystem": "go",
+      "name": "github.com/gin-contrib/sse"
+    },
+    {
+      "current": "v0.14.2",
+      "ecosystem": "go",
+      "name": "github.com/go-playground/locales"
+    },
+    {
+      "current": "v0.18.2",
+      "ecosystem": "go",
+      "name": "github.com/go-playground/universal-translator"
+    },
+    {
+      "current": "v10.30.5",
+      "ecosystem": "go",
+      "name": "github.com/go-playground/validator/v10"
+    },
+    {
+      "current": "v0.11.2",
+      "ecosystem": "go",
+      "name": "github.com/goccy/go-json"
+    },
+    {
+      "current": "v1.1.0",
+      "ecosystem": "go",
+      "name": "github.com/inconshreveable/mousetrap"
+    },
+    {
+      "current": "v1.1.12",
+      "ecosystem": "go",
+      "name": "github.com/json-iterator/go"
+    },
+    {
+      "current": "v2.4.1",
+      "ecosystem": "go",
+      "name": "github.com/klauspost/cpuid/v2"
+    },
+    {
+      "current": "v1.5.0",
+      "ecosystem": "go",
+      "name": "github.com/leodido/go-urn"
+    },
+    {
+      "current": "v0.0.24",
+      "ecosystem": "go",
+      "name": "github.com/mattn/go-isatty"
+    },
+    {
+      "current": "v0.0.0-20180306012644-bacd9c7ef1dd",
+      "ecosystem": "go",
+      "name": "github.com/modern-go/concurrent"
+    },
+    {
+      "current": "v1.0.2",
+      "ecosystem": "go",
+      "name": "github.com/modern-go/reflect2"
+    },
+    {
+      "current": "v1.0.5",
+      "ecosystem": "go",
+      "name": "github.com/spf13/pflag"
+    },
+    {
+      "current": "v0.15.1",
+      "ecosystem": "go",
+      "name": "github.com/twitchyliquid64/golang-asm"
+    },
+    {
+      "current": "v1.3.2",
+      "ecosystem": "go",
+      "name": "github.com/ugorji/go/codec"
+    },
+    {
+      "current": "v0.32.0",
+      "ecosystem": "go",
+      "name": "golang.org/x/arch"
+    },
+    {
+      "current": "v0.0.0-20250218142911-aa4b98e5adaa",
+      "ecosystem": "go",
+      "name": "golang.org/x/exp"
+    },
+    {
+      "current": "v0.63.0",
+      "ecosystem": "go",
+      "name": "golang.org/x/net"
+    },
+    {
+      "current": "v1.36.12",
+      "ecosystem": "go",
+      "name": "google.golang.org/protobuf"
+    },
+    {
+      "current": "1.120.20",
+      "ecosystem": "npm",
+      "name": "@tanstack/react-router-devtools"
+    },
+    {
+      "current": "12.17.0",
+      "ecosystem": "npm",
+      "name": "framer-motion"
+    },
+    {
+      "current": "7.0.1",
+      "ecosystem": "npm",
+      "name": "rehype-katex"
+    },
+    {
+      "current": "2.0.1",
+      "ecosystem": "npm",
+      "name": "rehype-prism-plus"
+    },
+    {
+      "current": "7.0.0",
+      "ecosystem": "npm",
+      "name": "rehype-raw"
+    },
+    {
+      "current": "6.0.0",
+      "ecosystem": "npm",
+      "name": "rehype-sanitize"
+    },
+    {
+      "current": "6.0.0",
+      "ecosystem": "npm",
+      "name": "remark-math"
+    },
+    {
+      "current": "4.0.0",
+      "ecosystem": "npm",
+      "name": "unist-builder"
+    },
+    {
+      "current": "3.0.0",
+      "ecosystem": "npm",
+      "name": "unist-util-parents"
+    },
+    {
+      "current": "4.0.1",
+      "ecosystem": "npm",
+      "name": "@chromatic-com/storybook"
+    },
+    {
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "name": "@storybook/addon-a11y"
+    },
+    {
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "name": "@storybook/addon-docs"
+    },
+    {
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "name": "@storybook/addon-onboarding"
+    },
+    {
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "name": "@storybook/addon-vitest"
+    },
+    {
+      "current": "24.7.2",
+      "ecosystem": "npm",
+      "name": "@types/node"
+    },
+    {
+      "current": "19.1.7",
+      "ecosystem": "npm",
+      "name": "@types/react"
+    },
+    {
+      "current": "19.1.6",
+      "ecosystem": "npm",
+      "name": "@types/react-dom"
+    },
+    {
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "name": "@types/react-test-renderer"
+    },
+    {
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "name": "@vitest/coverage-v8"
+    },
+    {
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "name": "@vitest/ui"
+    },
+    {
+      "current": "10.4.21",
+      "ecosystem": "npm",
+      "name": "autoprefixer"
+    },
+    {
+      "current": "9.28.0",
+      "ecosystem": "npm",
+      "name": "eslint"
+    },
+    {
+      "current": "10.1.0",
+      "ecosystem": "npm",
+      "name": "react-markdown"
+    },
+    {
+      "current": "15.0.1",
+      "ecosystem": "npm",
+      "name": "remark"
+    },
+    {
+      "current": "4.0.1",
+      "ecosystem": "npm",
+      "name": "remark-gfm"
+    },
+    {
+      "current": "11.0.0",
+      "ecosystem": "npm",
+      "name": "remark-stringify"
+    },
+    {
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "name": "storybook"
+    }
+  ],
+  "usage_complete": true
+}

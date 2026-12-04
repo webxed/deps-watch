@@ -1,0 +1,185 @@
+{
+  "errors": 0,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "24.9.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "26.6.11",
+      "name": "@types/node",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "17.8.0",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "18.12.0",
+      "name": "Microsoft.NET.Test.Sdk",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.14.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 6,
+        "modules": [
+          "codes",
+          "en",
+          "ja",
+          "ko",
+          "ru",
+          "zh-hant"
+        ],
+        "risk": "high"
+      },
+      "latest": "5.0.0",
+      "name": "NUnit",
+      "repo": null,
+      "usage": {
+        "files": [
+          "codes/csharp/GlobalUsing.cs",
+          "en/codes/csharp/GlobalUsing.cs",
+          "ja/codes/csharp/GlobalUsing.cs",
+          "ko/codes/csharp/GlobalUsing.cs",
+          "ru/codes/csharp/GlobalUsing.cs",
+          "zh-hant/codes/csharp/GlobalUsing.cs"
+        ],
+        "references": 6,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.5.0",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "6.4.0",
+      "name": "NUnit3TestAdapter",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.0.0",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "10.1.1",
+      "name": "coverlet.collector",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.8.5",
+      "ecosystem": "cargo",
+      "impact": {
+        "files": 12,
+        "modules": [
+          "codes",
+          "en",
+          "ja",
+          "ko",
+          "ru",
+          "zh-hant"
+        ],
+        "risk": "high"
+      },
+      "latest": "0.10.4",
+      "name": "rand",
+      "repo": "https://github.com/rust-random/rand",
+      "usage": {
+        "files": [
+          "codes/rust/chapter_array_and_linkedlist/array.rs",
+          "codes/rust/chapter_computational_complexity/worst_best_time_complexity.rs",
+          "en/codes/rust/chapter_array_and_linkedlist/array.rs",
+          "en/codes/rust/chapter_computational_complexity/worst_best_time_complexity.rs",
+          "ja/codes/rust/chapter_array_and_linkedlist/array.rs",
+          "ja/codes/rust/chapter_computational_complexity/worst_best_time_complexity.rs",
+          "ko/codes/rust/chapter_array_and_linkedlist/array.rs",
+          "ko/codes/rust/chapter_computational_complexity/worst_best_time_complexity.rs",
+          "ru/codes/rust/chapter_array_and_linkedlist/array.rs",
+          "ru/codes/rust/chapter_computational_complexity/worst_best_time_complexity.rs",
+          "zh-hant/codes/rust/chapter_array_and_linkedlist/array.rs",
+          "zh-hant/codes/rust/chapter_computational_complexity/worst_best_time_complexity.rs"
+        ],
+        "references": 24,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.9.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.2",
+      "name": "typescript",
+      "repo": "git+https://github.com/microsoft/TypeScript.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    }
+  ],
+  "project": "krahets/hello-algo@e6bd76fb",
+  "security": [],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 7,
+  "unused": [
+    {
+      "current": "17.8.0",
+      "ecosystem": "nuget",
+      "name": "Microsoft.NET.Test.Sdk"
+    },
+    {
+      "current": "4.5.0",
+      "ecosystem": "nuget",
+      "name": "NUnit3TestAdapter"
+    },
+    {
+      "current": "6.0.0",
+      "ecosystem": "nuget",
+      "name": "coverlet.collector"
+    },
+    {
+      "current": "24.9.2",
+      "ecosystem": "npm",
+      "name": "@types/node"
+    },
+    {
+      "current": "5.9.3",
+      "ecosystem": "npm",
+      "name": "typescript"
+    }
+  ],
+  "usage_complete": true
+}

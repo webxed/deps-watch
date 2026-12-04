@@ -1,0 +1,8 @@
+{
+  "project": "ollama/ollama@e0e73013",
+  "repository": "https://github.com/ollama/ollama",
+  "ecosystem": "Go",
+  "commit": "e0e730131950d51c7a75b4381237212d9d1652e1",
+  "commit_date": "2026-12-03",
+  "deps_watch": "deps-watch"
+}

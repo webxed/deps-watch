@@ -1,0 +1,42 @@
+project: yt-dlp/yt-dlp
+### report-json
+deps-watch 0.31.0
+yt-dlp/yt-dlp@2cae166f
+[1/4] scanning manifests...
+      found 0 direct deps in 0.00s
+[2/4] querying registries (0 deps, 8 workers)...
+      done: 0 outdated, 0 errors in 0.00s
+[3/4] checking security advisories (OSV.dev)...
+      done: 0 findings, 0 errors in 0.00s
+== done in 0.01s | deps 0 | outdated 0 | security 0 | errors 0 ==
+### report-text
+deps-watch 0.31.0
+yt-dlp/yt-dlp@2cae166f
+[1/4] scanning manifests...
+      found 0 direct deps in 0.00s
+[2/4] querying registries (0 deps, 8 workers)...
+      done: 0 outdated, 0 errors in 0.00s
+[3/4] checking security advisories (OSV.dev)...
+      done: 0 findings, 0 errors in 0.00s
+== done in 0.00s | deps 0 | outdated 0 | security 0 | errors 0 ==
+### usage-json
+deps-watch 0.31.0
+yt-dlp/yt-dlp@2cae166f
+[1/4] scanning manifests...
+      found 0 direct deps in 0.00s
+      usage: 0 referenced, 0 not referenced (0.00s)
+[2/4] querying registries (0 deps, 8 workers)...
+      done: 0 outdated, 0 errors in 0.00s
+== done in 0.00s | deps 0 | outdated 0 | security 0 | errors 0 ==
+### incremental-cold
+deps-watch 0.31.0
+yt-dlp/yt-dlp@2cae166f
+[1/4] scanning manifests...
+      found 0 direct deps in 0.00s
+[2/4] querying registries (0 deps, 8 workers)...
+      done: 0 outdated, 0 errors in 0.00s
+[3/4] checking security advisories (OSV.dev)...
+      done: 0 findings, 0 errors in 0.00s
+== done in 0.00s | deps 0 | outdated 0 | security 0 | errors 0 ==
+### incremental-warm
+incremental: reusing the stored report (inputs unchanged)

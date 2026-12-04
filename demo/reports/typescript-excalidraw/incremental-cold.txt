@@ -1,0 +1,151 @@
+excalidraw/excalidraw@6515c7d2
+scanned: 116 | outdated: 91 | security findings: 6 | errors: 1 | security errors: 0
+  [npm] @babel/preset-env: 7.26.9 -> 8.1.5 [major]
+  [npm] @braintree/sanitize-url: 6.0.2 -> 7.1.2 [major]
+  [npm] @codemirror/commands: 6.0.0 -> 6.11.2 [minor]
+  [npm] @codemirror/language: 6.0.0 -> 6.13.1 [minor]
+  [npm] @codemirror/state: 6.0.0 -> 6.7.6 [minor]
+  [npm] @codemirror/view: 6.0.0 -> 6.44.2 [minor]
+  [npm] @docusaurus/core: 2.2.0 -> 3.10.2 [major]
+  [npm] @docusaurus/module-type-aliases: 2.0.0-rc.1 -> 3.10.2 [major]
+  [npm] @docusaurus/preset-classic: 2.2.0 -> 3.10.2 [major]
+  [npm] @docusaurus/theme-common: 2.2.0 -> 3.10.2 [major]
+  [npm] @docusaurus/theme-live-codeblock: 2.2.0 -> 3.10.2 [major]
+  [npm] @excalidraw/excalidraw: 0.18.0 -> 0.18.1 [patch]
+  [npm] @excalidraw/random-username: 1.1.0 -> 1.2.0 [minor]
+  [npm] @lezer/highlight: 1.0.0 -> 1.2.5 [minor]
+  [npm] @mdx-js/react: 1.6.22 -> 3.1.1 [major]
+  [npm] @sentry/browser: 9.0.1 -> 11.23.0 [major]
+  [npm] @size-limit/preset-big-lib: 9.0.0 -> 14.3.0 [major]
+  [npm] @testing-library/dom: 10.4.0 -> 10.4.2 [patch]
+  [npm] @testing-library/jest-dom: 6.6.3 -> 8.0.0 [major]
+  [npm] @testing-library/react: 16.2.0 -> 16.3.3 [minor]
+  [npm] @tsconfig/docusaurus: 1.0.5 -> 2.0.10 [major]
+  [npm] @types/chai: 4.3.0 -> 5.2.3 [major]
+  [npm] @types/jest: 27.4.0 -> 30.0.0 [major]
+  [npm] @types/lodash.debounce: 4.0.8 -> 4.0.9 [patch]
+  [npm] @types/lodash.throttle: 4.1.7 -> 4.1.9 [patch]
+  [npm] @types/node: 22.13.10 -> 26.6.11 [major]
+  [npm] @types/pako: 2.0.3 -> 3.0.0 [major]
+  [npm] @types/pica: 5.1.3 -> 9.0.5 [major]
+  [npm] @types/react: 19.0.10 -> 19.3.3 [minor]
+  [npm] @types/react-dom: 19.0.4 -> 19.3.0 [minor]
+  [npm] @types/resize-observer-browser: 0.1.7 -> 0.1.11 [patch]
+  [npm] @vitejs/plugin-react: 3.1.0 -> 6.3.1 [major]
+  [npm] @vitest/coverage-v8: 3.0.7 -> 5.1.2 [major]
+  [npm] @vitest/ui: 2.0.5 -> 5.1.2 [major]
+  [npm] autoprefixer: 10.4.7 -> 10.7.1 [minor]
+  [npm] browser-fs-access: 0.38.0 -> 0.39.0 [major]
+  [npm] chai: 4.3.6 -> 6.3.0 [major]
+  [npm] clsx: 1.1.1 -> 2.1.1 [major]
+  [npm] cross-env: 7.0.3 -> 10.1.0 [major]
+  [npm] csstype: 3.1.3 -> 3.2.4 [minor]
+  [npm] docusaurus-plugin-sass: 0.2.3 -> 0.2.7 [patch]
+  [npm] dotenv: 16.0.1 -> 18.0.10 [major]
+  [npm] esbuild: 0.19.10 -> 0.28.2 [major]
+  [npm] esbuild-sass-plugin: 2.16.0 -> 3.7.0 [major]
+  [npm] eslint: 7.32.0 -> 10.16.0 [major]
+  [npm] eslint-config-prettier: 8.5.0 -> 10.1.9 [major]
+  [npm] eslint-plugin-import: 2.31.0 -> 2.32.0 [minor]
+  [npm] eslint-plugin-prettier: 3.3.1 -> 5.5.7 [major]
+  [npm] eslint-plugin-react: 7.32.2 -> 7.37.5 [minor]
+  [npm] fake-indexeddb: 3.1.7 -> 6.2.8 [major]
+  [npm] firebase: 11.3.1 -> 13.4.0 [major]
+  [npm] fonteditor-core: 2.4.0 -> 2.6.3 [minor]
+  [npm] harfbuzzjs: 0.3.6 -> 1.6.4 [major]
+  [npm] husky: 7.0.4 -> 9.1.7 [major]
+  [npm] i18next-browser-languagedetector: 6.1.4 -> 8.3.1 [major]
+  [npm] idb-keyval: 6.0.3 -> 6.3.0 [minor]
+  [npm] image-blob-reduce: 3.0.1 -> 5.0.1 [major]
+  [npm] jest-diff: 29.7.0 -> 30.5.2 [major]
+  [npm] jotai: 2.11.0 -> 3.1.0 [major]
+  [npm] jotai-scope: 0.7.2 -> 0.12.3 [major]
+  [npm] jsdom: 22.1.0 -> 31.0.1 [major]
+  [npm] lint-staged: 12.3.7 -> 17.6.3 [major]
+  [npm] nanoid: 3.3.8 -> 6.0.2 [major]
+  [npm] next: 14.1 -> 16.5.0 [major]
+  [npm] pako: 2.0.3 -> 3.0.3 [major]
+  [npm] path2d-polyfill: 2.0.1 -> 3.2.4 [major]
+  [npm] perfect-freehand: 1.2.0 -> 1.2.3 [patch]
+  [npm] pica: 7.1.1 -> 10.0.3 [major]
+  [npm] playwright: 1.58.2 -> 1.65.2 [minor]
+  [npm] prettier: 2.6.2 -> 3.10.2 [major]
+  [npm] prism-react-renderer: 1.3.5 -> 2.4.1 [major]
+  [npm] radix-ui: 1.4.3 -> 1.8.1 [minor]
+  [npm] react: 19.0.0 -> 19.3.1 [minor]
+  [npm] react-dom: 19.0.0 -> 19.3.1 [minor]
+  [npm] rimraf: 5.0.0 -> 6.1.4 [major]
+  [npm] roughjs: 4.6.4 -> 4.6.6 [patch]
+  [npm] sass: 1.51.0 -> 1.108.2 [minor]
+  [npm] sass-loader: 10.4.1 -> 17.1.1 [major]
+  [npm] size-limit: 9.0.0 -> 14.3.0 [major]
+  [npm] socket.io-client: 4.7.2 -> 4.8.4 [minor]
+  [npm] typescript: 5.9.3 -> 7.0.2 [major]
+  [npm] uqr: 0.1.2 -> 0.1.3 [patch]
+  [npm] vite-plugin-checker: 0.7.2 -> 1.1.0 [major]
+  [npm] vite-plugin-ejs: 1.7.0 -> 2.0.0 [major]
+  [npm] vite-plugin-pwa: 0.21.1 -> 2.0.0 [major]
+  [npm] vite-plugin-sitemap: 0.7.1 -> 0.11.0 [major]
+  [npm] vite-plugin-svgr: 4.2.0 -> 5.2.0 [major]
+  [npm] vitest: 3.0.6 -> 5.1.2 [major]
+  [npm] vitest-canvas-mock: 0.3.3 -> 1.2.0 [major]
+  [npm] which: 4.0.0 -> 7.0.0 [major]
+  [npm] workbox-window: 7.3.0 -> 7.4.1 [minor]
+  SECURITY [npm] @excalidraw/excalidraw 0.18.0
+    - GHSA-39h7-pwv7-rc3x MODERATE: Excalidraw vulnerable to XSS via Mermaid sequence diagram labels (KaTeX rendering)
+  SECURITY [npm] esbuild 0.19.10
+    - GHSA-67mh-4wv8-2f99 MODERATE: esbuild enables any website to send any requests to the development server and read the response
+  SECURITY [npm] nanoid 3.3.8
+    - GHSA-28wg-ghj8-5hjv HIGH: nanoid: non-secure generators can loop indefinitely with negative size
+    - GHSA-2v37-7h3g-55p8 HIGH: nanoid: custom generators can loop indefinitely when size is zero
+    - GHSA-xwg4-73v4-xw9w HIGH: nanoid: Integer Overflow or Wraparound
+  SECURITY [npm] next 14.1
+    - GHSA-2464-fhr4-w9xw CRITICAL: Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used
+    - GHSA-2xp9-vwfh-vxw4 CRITICAL: Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used
+    - GHSA-36qx-fr4f-26g5 HIGH: Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n
+    - GHSA-3g8h-86w9-wvmq LOW: Next.js's Middleware / Proxy redirects can be cache-poisoned
+    - GHSA-3h52-269p-cp9r LOW: Information exposure in Next.js dev server due to lack of origin verification
+    - GHSA-3x4c-7xq6-9pq8 MODERATE: Next.js: Unbounded next/image disk cache growth can exhaust storage
+    - GHSA-4342-x723-ch2f MODERATE: Next.js Improper Middleware Redirect Handling Leads to SSRF
+    - GHSA-4633-3j49-mh5q MODERATE: Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences
+    - GHSA-4c39-4ccg-62r3 MODERATE: Next.js: Unbounded Server Action payload in Edge runtime
+    - GHSA-5j59-xgg2-r9c4 HIGH: Next has a Denial of Service with Server Components - Incomplete Fix Follow-Up
+    - GHSA-68g3-v927-f742 MODERATE: Next.js: Cache confusion of response bodies for requests with bodies
+    - GHSA-7gfc-8cq8-jh5f HIGH: Next.js authorization bypass vulnerability
+    - GHSA-7m27-7ghc-44w9 MODERATE: Next.js Allows a Denial of Service (DoS) with Server Actions
+    - GHSA-8h8q-6873-q5fj HIGH: Next.js Vulnerable to Denial of Service with Server Components
+    - GHSA-955p-x3mx-jcvp MODERATE: Next.js: Unauthenticated disclosure of internal Server Function endpoints
+    - GHSA-9g9p-9gw9-jx7f MODERATE: Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration
+    - GHSA-c4j6-fc7j-m34r HIGH: Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades
+    - GHSA-f82v-jwr5-mffw CRITICAL: Authorization Bypass in Next.js Middleware
+    - GHSA-ffhc-5mcf-pf4q MODERATE: Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces
+    - GHSA-fr5h-rqp8-mj6g HIGH: Next.js Server-Side Request Forgery in Server Actions
+    - GHSA-g5qg-72qw-gw5v MODERATE: Next.js Affected by Cache Key Confusion for Image Optimization API Routes
+    - GHSA-g77x-44xx-532m MODERATE: Denial of Service condition in Next.js image optimization
+    - GHSA-ggv3-7p47-pfv8 MODERATE: Next.js: HTTP request smuggling in rewrites
+    - GHSA-gp8f-8m3g-qvj9 HIGH: Next.js Cache Poisoning
+    - GHSA-gx5p-jg67-6x7h MODERATE: Next.js has cross-site scripting in beforeInteractive scripts with untrusted input
+    - GHSA-h25m-26qc-wcjf HIGH: Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components
+    - GHSA-h64f-5h5j-jqjh MODERATE: Next.js has a Denial of Service in the Image Optimization API
+    - GHSA-m99w-x7hq-7vfj HIGH: Next.js: Denial of Service in App Router using Server Actions
+    - GHSA-mwv6-3258-q52c HIGH: Next Vulnerable to Denial of Service with Server Components
+    - GHSA-p293-qw3h-jr36 CRITICAL: Next.js: Unauthenticated Remote Code Execution on windows-hosted servers
+    - GHSA-p3m5-59mp-jv5r HIGH: Next.js: Denial of Service in App Router using Server Actions
+    - GHSA-p9j2-gv94-2wf4 HIGH: Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname
+    - GHSA-pc58-hwjq-p385 MODERATE: Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses
+    - GHSA-q4gf-8mx6-v5v3 HIGH: Next.js has a Denial of Service with Server Components
+    - GHSA-qpjv-v59x-3qc4 LOW: Next.js Race Condition to Cache Poisoning
+    - GHSA-vfv6-92ff-j949 LOW: Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting
+    - GHSA-xv57-4mr9-wg8v MODERATE: Next.js Content Injection Vulnerability for Image Optimization
+  SECURITY [npm] vite 5.4.21
+    - GHSA-4w7w-66w2-5vf9 MODERATE: Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling
+    - GHSA-587h-7wmj-h5pm HIGH: launch-editor: `fs.existsSync()` existence check can be bypassed on Windows
+    - GHSA-698v-4r3x-3vcv MODERATE: launch-editor: escapeCmdArgs() omits % escaping on Windows
+    - GHSA-9jrq-w75r-8gcw LOW: Vite: Cross origin script execution through Vite custom middleware
+    - GHSA-fx2h-pf6j-xcff MODERATE: vite: `server.fs.deny` bypass on Windows alternate paths
+    - GHSA-r825-w8mm-5pxw MODERATE: launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors
+    - GHSA-rq7h-c2jc-7f22 MODERATE: Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine
+    - GHSA-v6wh-96g9-6wx3 MODERATE: launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows
+  SECURITY [npm] vitest 3.0.6
+    - GHSA-5xrq-8626-4rwp CRITICAL: When Vitest UI server is listening, arbitrary file can be read and executed
+    - GHSA-82fw-gwwq-j7x9 MODERATE: Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock

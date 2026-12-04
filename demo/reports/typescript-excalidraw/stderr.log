@@ -1,0 +1,656 @@
+project: excalidraw/excalidraw
+### report-json
+deps-watch 0.31.0
+excalidraw/excalidraw@6515c7d2
+[1/4] scanning manifests...
+      found 116 direct deps in 0.01s
+[2/4] querying registries (116 deps, 8 workers)...
+  [7/116] [npm] @types/chai: 4.3.0 -> 5.2.3
+  [2/116] [npm] @testing-library/jest-dom: 6.6.3 -> 8.0.0
+  [8/116] [npm] @types/jest: 27.4.0 -> 30.0.0
+  [3/116] [npm] @excalidraw/prettier-config: 1.0.2 (up to date)
+  [10/116] [npm] @types/socket.io-client: 3.0.0 (up to date)
+  [6/116] [npm] @testing-library/react: 16.2.0 -> 16.3.3
+  [4/116] [npm] @testing-library/dom: 10.4.0 -> 10.4.2
+  [5/116] [npm] @excalidraw/eslint-config: 1.0.3 (up to date)
+  [1/116] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [9/116] [npm] @vitest/coverage-v8: 3.0.7 -> 5.1.2
+  [15/116] [npm] @types/react-dom: 19.0.4 -> 19.3.0
+  [14/116] [npm] @vitejs/plugin-react: 3.1.0 -> 6.3.1
+  [17/116] [npm] @types/lodash.throttle: 4.1.7 -> 4.1.9
+  [18/116] [npm] eslint-config-react-app: 7.0.1 (up to date)
+  [19/116] [npm] esbuild-sass-plugin: 2.16.0 -> 3.7.0
+  [20/116] [npm] eslint-config-prettier: 8.5.0 -> 10.1.9
+  [21/116] [npm] chai: 4.3.6 -> 6.3.0
+  [11/116] [npm] @vitest/ui: 2.0.5 -> 5.1.2
+  [23/116] [npm] http-server: 14.1.1 (up to date)
+  [25/116] [npm] eslint-plugin-prettier: 3.3.1 -> 5.5.7
+  [24/116] [npm] jest-diff: 29.7.0 -> 30.5.2
+  [13/116] [npm] eslint: 7.32.0 -> 10.16.0
+  [26/116] [npm] eslint-plugin-import: 2.31.0 -> 2.32.0
+  [29/116] [npm] rimraf: 5.0.0 -> 6.1.4
+  [22/116] [npm] jsdom: 22.1.0 -> 31.0.1
+  [28/116] [npm] pepjs: 0.5.3 (up to date)
+  [32/116] [npm] vitest-canvas-mock: 0.3.3 -> 1.2.0
+  [35/116] [npm] png-chunks-encode: 1.0.0 (up to date)
+  [30/116] [npm] husky: 7.0.4 -> 9.1.7
+  [31/116] [npm] lint-staged: 12.3.7 -> 17.6.3
+  [34/116] [npm] vite-plugin-checker: 0.7.2 -> 1.1.0
+  [39/116] [npm] @braintree/sanitize-url: 6.0.2 -> 7.1.2
+  [40/116] [npm] roughjs: 4.6.4 -> 4.6.6
+  [12/116] [npm] @types/react: 19.0.10 -> 19.3.3
+  [41/116] [npm] clsx: 1.1.1 -> 2.1.1
+  [36/116] [npm] @excalidraw/mermaid-to-excalidraw: 3.6.0 (up to date)
+  [38/116] [npm] vite: ERROR body too large (39058875 bytes)
+  [44/116] [npm] jotai-scope: 0.7.2 -> 0.12.3
+  [43/116] [npm] nanoid: 3.3.8 -> 6.0.2
+  [46/116] [npm] tunnel-rat: 0.1.2 (up to date)
+  [45/116] [npm] which: 4.0.0 -> 7.0.0
+  [42/116] [npm] esbuild: 0.19.10 -> 0.28.2
+  [47/116] [npm] @types/pako: 2.0.3 -> 3.0.0
+  [48/116] [npm] csstype: 3.1.3 -> 3.2.4
+  [49/116] [npm] cross-env: 7.0.3 -> 10.1.0
+  [50/116] [npm] fonteditor-core: 2.4.0 -> 2.6.3
+  [53/116] [npm] canvas-roundrect-polyfill: 0.0.1 (up to date)
+  [52/116] [npm] callsites: 4.2.0 (up to date)
+  [55/116] [npm] lodash.throttle: 4.1.1 (up to date)
+  [57/116] [npm] @types/lodash.debounce: 4.0.8 -> 4.0.9
+  [56/116] [npm] workbox-window: 7.3.0 -> 7.4.1
+  [51/116] [npm] size-limit: 9.0.0 -> 14.3.0
+  [54/116] [npm] prettier: 2.6.2 -> 3.10.2
+  [58/116] [npm] harfbuzzjs: 0.3.6 -> 1.6.4
+  [60/116] [npm] idb-keyval: 6.0.3 -> 6.3.0
+  [61/116] [npm] vite-plugin-pwa: 0.21.1 -> 2.0.0
+  [59/116] [npm] @mdx-js/react: 1.6.22 -> 3.1.1
+  [62/116] [npm] i18next-browser-languagedetector: 6.1.4 -> 8.3.1
+  [64/116] [npm] pako: 2.0.3 -> 3.0.3
+  [27/116] [npm] react: 19.0.0 -> 19.3.1
+  [67/116] [npm] vite-plugin-svgr: 4.2.0 -> 5.2.0
+  [66/116] [npm] @codemirror/language: 6.0.0 -> 6.13.1
+  [65/116] [npm] path2d-polyfill: 2.0.1 -> 3.2.4
+  [68/116] [npm] perfect-freehand: 1.2.0 -> 1.2.3
+  [69/116] [npm] fuzzy: 0.1.3 (up to date)
+  [71/116] [npm] @codemirror/state: 6.0.0 -> 6.7.6
+  [72/116] [npm] pwacompat: 2.0.17 (up to date)
+  [70/116] [npm] prism-react-renderer: 1.3.5 -> 2.4.1
+  [73/116] [npm] image-blob-reduce: 3.0.1 -> 5.0.1
+  [74/116] [npm] @types/resize-observer-browser: 0.1.7 -> 0.1.11
+  [76/116] [npm] @types/tinycolor2: 1.4.6 (up to date)
+  [77/116] [npm] uqr: 0.1.2 -> 0.1.3
+  [75/116] [npm] radix-ui: 1.4.3 -> 1.8.1
+  [37/116] [npm] react-dom: 19.0.0 -> 19.3.1
+  [79/116] [npm] ansicolor: 2.0.3 (up to date)
+  [33/116] [npm] typescript: 5.9.3 -> 7.0.2
+  [81/116] [npm] @excalidraw/random-username: 1.1.0 -> 1.2.0
+  [82/116] [npm] wawoff2: 2.0.1 (up to date)
+  [80/116] [npm] vitest: 3.0.6 -> 5.1.2
+  [83/116] [npm] vite-plugin-html: 3.2.2 (up to date)
+  [85/116] [npm] png-chunk-text: 1.0.0 (up to date)
+  [84/116] [npm] png-chunks-extract: 1.0.0 (up to date)
+  [88/116] [npm] @lezer/highlight: 1.0.0 -> 1.2.5
+  [87/116] [npm] @codemirror/view: 6.0.0 -> 6.44.2
+  [89/116] [npm] lodash.debounce: 4.0.8 (up to date)
+  [90/116] [npm] jotai: 2.11.0 -> 3.1.0
+  [91/116] [npm] @size-limit/preset-big-lib: 9.0.0 -> 14.3.0
+  [16/116] [npm] @types/node: 22.13.10 -> 26.6.11
+  [92/116] [npm] sass: 1.51.0 -> 1.108.2
+  [93/116] [npm] eslint-plugin-react: 7.32.2 -> 7.37.5
+  [94/116] [npm] dotenv: 16.0.1 -> 18.0.10
+  [97/116] [npm] fake-indexeddb: 3.1.7 -> 6.2.8
+  [95/116] [npm] autoprefixer: 10.4.7 -> 10.7.1
+  [78/116] [npm] @docusaurus/theme-common: 2.2.0 -> 3.10.2
+  [100/116] [npm] @tsconfig/docusaurus: 1.0.5 -> 2.0.10
+  [99/116] [npm] @sentry/browser: 9.0.1 -> 11.23.0
+  [101/116] [npm] vite-plugin-sitemap: 0.7.1 -> 0.11.0
+  [86/116] [npm] @docusaurus/theme-live-codeblock: 2.2.0 -> 3.10.2
+  [103/116] [npm] docusaurus2-dotenv: 1.4.0 (up to date)
+  [63/116] [npm] @docusaurus/core: 2.2.0 -> 3.10.2
+  [104/116] [npm] sass-loader: 10.4.1 -> 17.1.1
+  [102/116] [npm] @excalidraw/excalidraw: 0.18.0 -> 0.18.1
+  [98/116] [npm] playwright: 1.58.2 -> 1.65.2
+  [105/116] [npm] vite-plugin-ejs: 1.7.0 -> 2.0.0
+  [106/116] [npm] browser-fs-access: 0.38.0 -> 0.39.0
+  [107/116] [npm] @codemirror/commands: 6.0.0 -> 6.11.2
+  [108/116] [npm] es6-promise-pool: 2.5.0 (up to date)
+  [109/116] [npm] pica: 7.1.1 -> 10.0.3
+  [110/116] [npm] @types/pica: 5.1.3 -> 9.0.5
+  [111/116] [npm] tinycolor2: 1.6.0 (up to date)
+  [112/116] [npm] socket.io-client: 4.7.2 -> 4.8.4
+  [113/116] [npm] @docusaurus/preset-classic: 2.2.0 -> 3.10.2
+  [114/116] [npm] @docusaurus/module-type-aliases: 2.0.0-rc.1 -> 3.10.2
+  [96/116] [npm] firebase: 11.3.1 -> 13.4.0
+  [115/116] [npm] next: 14.1 -> 16.5.0
+  [116/116] [npm] docusaurus-plugin-sass: 0.2.3 -> 0.2.7
+      done: 91 outdated, 1 errors in 30.87s
+[3/4] checking security advisories (OSV.dev)...
+  [18/116] [npm] esbuild 0.19.10: 1 advisories
+  [34/116] [npm] vite 5.4.21: 8 advisories
+  [42/116] [npm] vitest 3.0.6: 2 advisories
+  [76/116] [npm] nanoid 3.3.8: 3 advisories
+  [97/116] [npm] next 14.1: 37 advisories
+  [116/116] [npm] @excalidraw/excalidraw 0.18.0: 1 advisories
+      done: 6 findings, 0 errors in 5.51s
+== done in 36.38s | deps 116 | outdated 91 | security 6 | errors 1 ==
+### report-text
+deps-watch 0.31.0
+excalidraw/excalidraw@6515c7d2
+[1/4] scanning manifests...
+      found 116 direct deps in 0.01s
+[2/4] querying registries (116 deps, 8 workers)...
+  [3/116] [npm] @excalidraw/prettier-config: 1.0.2 (up to date)
+  [2/116] [npm] @excalidraw/eslint-config: 1.0.3 (up to date)
+  [7/116] [npm] @types/chai: 4.3.0 -> 5.2.3
+  [5/116] [npm] @testing-library/jest-dom: 6.6.3 -> 8.0.0
+  [8/116] [npm] @types/jest: 27.4.0 -> 30.0.0
+  [6/116] [npm] @testing-library/react: 16.2.0 -> 16.3.3
+  [12/116] [npm] @types/socket.io-client: 3.0.0 (up to date)
+  [11/116] [npm] @vitest/coverage-v8: 3.0.7 -> 5.1.2
+  [1/116] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [17/116] [npm] @types/lodash.throttle: 4.1.7 -> 4.1.9
+  [4/116] [npm] @testing-library/dom: 10.4.0 -> 10.4.2
+  [13/116] [npm] @vitest/ui: 2.0.5 -> 5.1.2
+  [18/116] [npm] chai: 4.3.6 -> 6.3.0
+  [14/116] [npm] @vitejs/plugin-react: 3.1.0 -> 6.3.1
+  [16/116] [npm] eslint-config-react-app: 7.0.1 (up to date)
+  [19/116] [npm] @types/react-dom: 19.0.4 -> 19.3.0
+  [22/116] [npm] eslint-config-prettier: 8.5.0 -> 10.1.9
+  [21/116] [npm] eslint-plugin-prettier: 3.3.1 -> 5.5.7
+  [26/116] [npm] pepjs: 0.5.3 (up to date)
+  [20/116] [npm] eslint-plugin-import: 2.31.0 -> 2.32.0
+  [9/116] [npm] @types/react: 19.0.10 -> 19.3.3
+  [24/116] [npm] esbuild-sass-plugin: 2.16.0 -> 3.7.0
+  [25/116] [npm] jest-diff: 29.7.0 -> 30.5.2
+  [27/116] [npm] vite-plugin-checker: 0.7.2 -> 1.1.0
+  [31/116] [npm] rimraf: 5.0.0 -> 6.1.4
+  [23/116] [npm] jsdom: 22.1.0 -> 31.0.1
+  [32/116] [npm] @braintree/sanitize-url: 6.0.2 -> 7.1.2
+  [30/116] [npm] http-server: 14.1.1 (up to date)
+  [28/116] [npm] lint-staged: 12.3.7 -> 17.6.3
+  [33/116] [npm] vitest-canvas-mock: 0.3.3 -> 1.2.0
+  [38/116] [npm] png-chunks-encode: 1.0.0 (up to date)
+  [15/116] [npm] eslint: 7.32.0 -> 10.16.0
+  [39/116] [npm] @excalidraw/mermaid-to-excalidraw: 3.6.0 (up to date)
+  [41/116] [npm] jotai-scope: 0.7.2 -> 0.12.3
+  [29/116] [npm] esbuild: 0.19.10 -> 0.28.2
+  [37/116] [npm] vite: ERROR body too large (39058875 bytes)
+  [35/116] [npm] roughjs: 4.6.4 -> 4.6.6
+  [42/116] [npm] tunnel-rat: 0.1.2 (up to date)
+  [43/116] [npm] fonteditor-core: 2.4.0 -> 2.6.3
+  [40/116] [npm] husky: 7.0.4 -> 9.1.7
+  [44/116] [npm] which: 4.0.0 -> 7.0.0
+  [46/116] [npm] csstype: 3.1.3 -> 3.2.4
+  [50/116] [npm] callsites: 4.2.0 (up to date)
+  [45/116] [npm] clsx: 1.1.1 -> 2.1.1
+  [49/116] [npm] cross-env: 7.0.3 -> 10.1.0
+  [47/116] [npm] prettier: 2.6.2 -> 3.10.2
+  [53/116] [npm] canvas-roundrect-polyfill: 0.0.1 (up to date)
+  [51/116] [npm] workbox-window: 7.3.0 -> 7.4.1
+  [55/116] [npm] lodash.throttle: 4.1.1 (up to date)
+  [57/116] [npm] @types/lodash.debounce: 4.0.8 -> 4.0.9
+  [52/116] [npm] nanoid: 3.3.8 -> 6.0.2
+  [59/116] [npm] @types/pako: 2.0.3 -> 3.0.0
+  [54/116] [npm] vite-plugin-pwa: 0.21.1 -> 2.0.0
+  [58/116] [npm] harfbuzzjs: 0.3.6 -> 1.6.4
+  [56/116] [npm] @mdx-js/react: 1.6.22 -> 3.1.1
+  [61/116] [npm] pako: 2.0.3 -> 3.0.3
+  [62/116] [npm] i18next-browser-languagedetector: 6.1.4 -> 8.3.1
+  [63/116] [npm] @codemirror/language: 6.0.0 -> 6.13.1
+  [60/116] [npm] size-limit: 9.0.0 -> 14.3.0
+  [65/116] [npm] fuzzy: 0.1.3 (up to date)
+  [64/116] [npm] path2d-polyfill: 2.0.1 -> 3.2.4
+  [67/116] [npm] pwacompat: 2.0.17 (up to date)
+  [69/116] [npm] @types/resize-observer-browser: 0.1.7 -> 0.1.11
+  [66/116] [npm] idb-keyval: 6.0.3 -> 6.3.0
+  [70/116] [npm] @types/tinycolor2: 1.4.6 (up to date)
+  [68/116] [npm] prism-react-renderer: 1.3.5 -> 2.4.1
+  [72/116] [npm] uqr: 0.1.2 -> 0.1.3
+  [36/116] [npm] react: 19.0.0 -> 19.3.1
+  [74/116] [npm] vite-plugin-svgr: 4.2.0 -> 5.2.0
+  [75/116] [npm] perfect-freehand: 1.2.0 -> 1.2.3
+  [76/116] [npm] @codemirror/state: 6.0.0 -> 6.7.6
+  [77/116] [npm] image-blob-reduce: 3.0.1 -> 5.0.1
+  [10/116] [npm] @types/node: 22.13.10 -> 26.6.11
+  [79/116] [npm] dotenv: 16.0.1 -> 18.0.10
+  [78/116] [npm] radix-ui: 1.4.3 -> 1.8.1
+  [80/116] [npm] fake-indexeddb: 3.1.7 -> 6.2.8
+  [81/116] [npm] ansicolor: 2.0.3 (up to date)
+  [83/116] [npm] @excalidraw/random-username: 1.1.0 -> 1.2.0
+  [84/116] [npm] vite-plugin-html: 3.2.2 (up to date)
+  [48/116] [npm] react-dom: 19.0.0 -> 19.3.1
+  [73/116] [npm] @docusaurus/theme-common: 2.2.0 -> 3.10.2
+  [87/116] [npm] @tsconfig/docusaurus: 1.0.5 -> 2.0.10
+  [86/116] [npm] vitest: 3.0.6 -> 5.1.2
+  [88/116] [npm] png-chunk-text: 1.0.0 (up to date)
+  [89/116] [npm] @codemirror/view: 6.0.0 -> 6.44.2
+  [90/116] [npm] jotai: 2.11.0 -> 3.1.0
+  [85/116] [npm] @docusaurus/theme-live-codeblock: 2.2.0 -> 3.10.2
+  [92/116] [npm] docusaurus2-dotenv: 1.4.0 (up to date)
+  [91/116] [npm] sass: 1.51.0 -> 1.108.2
+  [71/116] [npm] @docusaurus/core: 2.2.0 -> 3.10.2
+  [94/116] [npm] sass-loader: 10.4.1 -> 17.1.1
+  [93/116] [npm] autoprefixer: 10.4.7 -> 10.7.1
+  [95/116] [npm] @sentry/browser: 9.0.1 -> 11.23.0
+  [34/116] [npm] typescript: 5.9.3 -> 7.0.2
+  [97/116] [npm] wawoff2: 2.0.1 (up to date)
+  [96/116] [npm] vite-plugin-sitemap: 0.7.1 -> 0.11.0
+  [98/116] [npm] png-chunks-extract: 1.0.0 (up to date)
+  [100/116] [npm] @lezer/highlight: 1.0.0 -> 1.2.5
+  [82/116] [npm] playwright: 1.58.2 -> 1.65.2
+  [101/116] [npm] lodash.debounce: 4.0.8 (up to date)
+  [102/116] [npm] vite-plugin-ejs: 1.7.0 -> 2.0.0
+  [103/116] [npm] @size-limit/preset-big-lib: 9.0.0 -> 14.3.0
+  [104/116] [npm] browser-fs-access: 0.38.0 -> 0.39.0
+  [99/116] [npm] @excalidraw/excalidraw: 0.18.0 -> 0.18.1
+  [106/116] [npm] @codemirror/commands: 6.0.0 -> 6.11.2
+  [107/116] [npm] es6-promise-pool: 2.5.0 (up to date)
+  [105/116] [npm] eslint-plugin-react: 7.32.2 -> 7.37.5
+  [108/116] [npm] pica: 7.1.1 -> 10.0.3
+  [110/116] [npm] @types/pica: 5.1.3 -> 9.0.5
+  [111/116] [npm] tinycolor2: 1.6.0 (up to date)
+  [112/116] [npm] socket.io-client: 4.7.2 -> 4.8.4
+  [113/116] [npm] @docusaurus/preset-classic: 2.2.0 -> 3.10.2
+  [114/116] [npm] @docusaurus/module-type-aliases: 2.0.0-rc.1 -> 3.10.2
+  [109/116] [npm] firebase: 11.3.1 -> 13.4.0
+  [115/116] [npm] next: 14.1 -> 16.5.0
+  [116/116] [npm] docusaurus-plugin-sass: 0.2.3 -> 0.2.7
+      done: 91 outdated, 1 errors in 40.91s
+[3/4] checking security advisories (OSV.dev)...
+  [22/116] [npm] esbuild 0.19.10: 1 advisories
+  [39/116] [npm] vite 5.4.21: 8 advisories
+  [46/116] [npm] vitest 3.0.6: 2 advisories
+  [71/116] [npm] nanoid 3.3.8: 3 advisories
+  [99/116] [npm] next 14.1: 37 advisories
+  [109/116] [npm] @excalidraw/excalidraw 0.18.0: 1 advisories
+      done: 6 findings, 0 errors in 5.94s
+== done in 46.86s | deps 116 | outdated 91 | security 6 | errors 1 ==
+### usage-json
+deps-watch 0.31.0
+excalidraw/excalidraw@6515c7d2
+[1/4] scanning manifests...
+      found 116 direct deps in 0.01s
+      usage: 70 referenced, 46 not referenced (6.92s)
+[2/4] querying registries (116 deps, 8 workers)...
+  [3/116] [npm] @excalidraw/prettier-config: 1.0.2 (up to date)
+  [2/116] [npm] @excalidraw/eslint-config: 1.0.3 (up to date)
+  [7/116] [npm] @types/chai: 4.3.0 -> 5.2.3
+  [5/116] [npm] @testing-library/jest-dom: 6.6.3 -> 8.0.0
+  [12/116] [npm] @types/socket.io-client: 3.0.0 (up to date)
+  [6/116] [npm] @testing-library/react: 16.2.0 -> 16.3.3
+  [11/116] [npm] @vitest/coverage-v8: 3.0.7 -> 5.1.2
+  [8/116] [npm] @types/jest: 27.4.0 -> 30.0.0
+  [4/116] [npm] @testing-library/dom: 10.4.0 -> 10.4.2
+  [14/116] [npm] @vitejs/plugin-react: 3.1.0 -> 6.3.1
+  [15/116] [npm] eslint-config-react-app: 7.0.1 (up to date)
+  [18/116] [npm] eslint-config-prettier: 8.5.0 -> 10.1.9
+  [17/116] [npm] @types/react-dom: 19.0.4 -> 19.3.0
+  [21/116] [npm] esbuild-sass-plugin: 2.16.0 -> 3.7.0
+  [1/116] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [13/116] [npm] eslint: 7.32.0 -> 10.16.0
+  [22/116] [npm] http-server: 14.1.1 (up to date)
+  [23/116] [npm] @types/lodash.throttle: 4.1.7 -> 4.1.9
+  [19/116] [npm] jsdom: 22.1.0 -> 31.0.1
+  [20/116] [npm] jest-diff: 29.7.0 -> 30.5.2
+  [24/116] [npm] husky: 7.0.4 -> 9.1.7
+  [16/116] [npm] @vitest/ui: 2.0.5 -> 5.1.2
+  [28/116] [npm] rimraf: 5.0.0 -> 6.1.4
+  [26/116] [npm] chai: 4.3.6 -> 6.3.0
+  [31/116] [npm] vitest-canvas-mock: 0.3.3 -> 1.2.0
+  [33/116] [npm] png-chunks-encode: 1.0.0 (up to date)
+  [30/116] [npm] eslint-plugin-import: 2.31.0 -> 2.32.0
+  [32/116] [npm] eslint-plugin-prettier: 3.3.1 -> 5.5.7
+  [34/116] [npm] @excalidraw/mermaid-to-excalidraw: 3.6.0 (up to date)
+  [36/116] [npm] pepjs: 0.5.3 (up to date)
+  [37/116] [npm] jotai-scope: 0.7.2 -> 0.12.3
+  [39/116] [npm] tunnel-rat: 0.1.2 (up to date)
+  [38/116] [npm] vite-plugin-checker: 0.7.2 -> 1.1.0
+  [35/116] [npm] lint-staged: 12.3.7 -> 17.6.3
+  [40/116] [npm] csstype: 3.1.3 -> 3.2.4
+  [41/116] [npm] @braintree/sanitize-url: 6.0.2 -> 7.1.2
+  [43/116] [npm] callsites: 4.2.0 (up to date)
+  [9/116] [npm] @types/react: 19.0.10 -> 19.3.3
+  [44/116] [npm] roughjs: 4.6.4 -> 4.6.6
+  [45/116] [npm] workbox-window: 7.3.0 -> 7.4.1
+  [47/116] [npm] clsx: 1.1.1 -> 2.1.1
+  [42/116] [npm] vite: ERROR body too large (39058875 bytes)
+  [48/116] [npm] @mdx-js/react: 1.6.22 -> 3.1.1
+  [49/116] [npm] nanoid: 3.3.8 -> 6.0.2
+  [50/116] [npm] which: 4.0.0 -> 7.0.0
+  [51/116] [npm] @types/pako: 2.0.3 -> 3.0.0
+  [52/116] [npm] cross-env: 7.0.3 -> 10.1.0
+  [54/116] [npm] canvas-roundrect-polyfill: 0.0.1 (up to date)
+  [46/116] [npm] esbuild: 0.19.10 -> 0.28.2
+  [55/116] [npm] lodash.throttle: 4.1.1 (up to date)
+  [57/116] [npm] @types/lodash.debounce: 4.0.8 -> 4.0.9
+  [53/116] [npm] size-limit: 9.0.0 -> 14.3.0
+  [58/116] [npm] harfbuzzjs: 0.3.6 -> 1.6.4
+  [59/116] [npm] idb-keyval: 6.0.3 -> 6.3.0
+  [56/116] [npm] fonteditor-core: 2.4.0 -> 2.6.3
+  [60/116] [npm] i18next-browser-languagedetector: 6.1.4 -> 8.3.1
+  [25/116] [npm] react: 19.0.0 -> 19.3.1
+  [10/116] [npm] @types/node: 22.13.10 -> 26.6.11
+  [63/116] [npm] path2d-polyfill: 2.0.1 -> 3.2.4
+  [64/116] [npm] vite-plugin-svgr: 4.2.0 -> 5.2.0
+  [62/116] [npm] prettier: 2.6.2 -> 3.10.2
+  [65/116] [npm] dotenv: 16.0.1 -> 18.0.10
+  [66/116] [npm] prism-react-renderer: 1.3.5 -> 2.4.1
+  [67/116] [npm] perfect-freehand: 1.2.0 -> 1.2.3
+  [29/116] [npm] react-dom: 19.0.0 -> 19.3.1
+  [70/116] [npm] @codemirror/state: 6.0.0 -> 6.7.6
+  [69/116] [npm] fake-indexeddb: 3.1.7 -> 6.2.8
+  [72/116] [npm] image-blob-reduce: 3.0.1 -> 5.0.1
+  [68/116] [npm] vite-plugin-pwa: 0.21.1 -> 2.0.0
+  [75/116] [npm] pako: 2.0.3 -> 3.0.3
+  [76/116] [npm] @codemirror/language: 6.0.0 -> 6.13.1
+  [71/116] [npm] vitest: 3.0.6 -> 5.1.2
+  [77/116] [npm] fuzzy: 0.1.3 (up to date)
+  [78/116] [npm] png-chunk-text: 1.0.0 (up to date)
+  [79/116] [npm] pwacompat: 2.0.17 (up to date)
+  [81/116] [npm] @types/resize-observer-browser: 0.1.7 -> 0.1.11
+  [80/116] [npm] @codemirror/view: 6.0.0 -> 6.44.2
+  [82/116] [npm] @types/tinycolor2: 1.4.6 (up to date)
+  [84/116] [npm] uqr: 0.1.2 -> 0.1.3
+  [83/116] [npm] jotai: 2.11.0 -> 3.1.0
+  [74/116] [npm] radix-ui: 1.4.3 -> 1.8.1
+  [87/116] [npm] ansicolor: 2.0.3 (up to date)
+  [86/116] [npm] sass: 1.51.0 -> 1.108.2
+  [88/116] [npm] @excalidraw/random-username: 1.1.0 -> 1.2.0
+  [90/116] [npm] vite-plugin-html: 3.2.2 (up to date)
+  [89/116] [npm] autoprefixer: 10.4.7 -> 10.7.1
+  [27/116] [npm] typescript: 5.9.3 -> 7.0.2
+  [93/116] [npm] wawoff2: 2.0.1 (up to date)
+  [94/116] [npm] png-chunks-extract: 1.0.0 (up to date)
+  [95/116] [npm] @lezer/highlight: 1.0.0 -> 1.2.5
+  [96/116] [npm] lodash.debounce: 4.0.8 (up to date)
+  [97/116] [npm] @size-limit/preset-big-lib: 9.0.0 -> 14.3.0
+  [98/116] [npm] eslint-plugin-react: 7.32.2 -> 7.37.5
+  [91/116] [npm] @docusaurus/theme-live-codeblock: 2.2.0 -> 3.10.2
+  [85/116] [npm] @docusaurus/theme-common: 2.2.0 -> 3.10.2
+  [100/116] [npm] docusaurus2-dotenv: 1.4.0 (up to date)
+  [92/116] [npm] @sentry/browser: 9.0.1 -> 11.23.0
+  [102/116] [npm] vite-plugin-sitemap: 0.7.1 -> 0.11.0
+  [101/116] [npm] @tsconfig/docusaurus: 1.0.5 -> 2.0.10
+  [103/116] [npm] @excalidraw/excalidraw: 0.18.0 -> 0.18.1
+  [61/116] [npm] @docusaurus/core: 2.2.0 -> 3.10.2
+  [104/116] [npm] sass-loader: 10.4.1 -> 17.1.1
+  [73/116] [npm] playwright: 1.58.2 -> 1.65.2
+  [105/116] [npm] vite-plugin-ejs: 1.7.0 -> 2.0.0
+  [106/116] [npm] browser-fs-access: 0.38.0 -> 0.39.0
+  [107/116] [npm] @codemirror/commands: 6.0.0 -> 6.11.2
+  [108/116] [npm] es6-promise-pool: 2.5.0 (up to date)
+  [109/116] [npm] pica: 7.1.1 -> 10.0.3
+  [110/116] [npm] @types/pica: 5.1.3 -> 9.0.5
+  [111/116] [npm] tinycolor2: 1.6.0 (up to date)
+  [112/116] [npm] socket.io-client: 4.7.2 -> 4.8.4
+  [113/116] [npm] @docusaurus/preset-classic: 2.2.0 -> 3.10.2
+  [114/116] [npm] @docusaurus/module-type-aliases: 2.0.0-rc.1 -> 3.10.2
+  [99/116] [npm] firebase: 11.3.1 -> 13.4.0
+  [115/116] [npm] next: 14.1 -> 16.5.0
+  [116/116] [npm] docusaurus-plugin-sass: 0.2.3 -> 0.2.7
+      done: 91 outdated, 1 errors in 36.41s
+== done in 43.34s | deps 116 | outdated 91 | security 0 | errors 1 ==
+### incremental-cold
+deps-watch 0.31.0
+excalidraw/excalidraw@6515c7d2
+[1/4] scanning manifests...
+      found 116 direct deps in 0.01s
+[2/4] querying registries (116 deps, 8 workers)...
+  [3/116] [npm] @excalidraw/prettier-config: 1.0.2 (up to date)
+  [2/116] [npm] @excalidraw/eslint-config: 1.0.3 (up to date)
+  [7/116] [npm] @types/chai: 4.3.0 -> 5.2.3
+  [5/116] [npm] @testing-library/jest-dom: 6.6.3 -> 8.0.0
+  [6/116] [npm] @testing-library/react: 16.2.0 -> 16.3.3
+  [8/116] [npm] @types/jest: 27.4.0 -> 30.0.0
+  [12/116] [npm] @types/socket.io-client: 3.0.0 (up to date)
+  [11/116] [npm] @vitest/coverage-v8: 3.0.7 -> 5.1.2
+  [16/116] [npm] eslint-config-react-app: 7.0.1 (up to date)
+  [13/116] [npm] @vitejs/plugin-react: 3.1.0 -> 6.3.1
+  [1/116] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [4/116] [npm] @testing-library/dom: 10.4.0 -> 10.4.2
+  [19/116] [npm] @types/lodash.throttle: 4.1.7 -> 4.1.9
+  [14/116] [npm] @vitest/ui: 2.0.5 -> 5.1.2
+  [18/116] [npm] eslint-config-prettier: 8.5.0 -> 10.1.9
+  [21/116] [npm] chai: 4.3.6 -> 6.3.0
+  [20/116] [npm] @types/react-dom: 19.0.4 -> 19.3.0
+  [22/116] [npm] eslint-plugin-import: 2.31.0 -> 2.32.0
+  [24/116] [npm] eslint-plugin-prettier: 3.3.1 -> 5.5.7
+  [25/116] [npm] esbuild-sass-plugin: 2.16.0 -> 3.7.0
+  [27/116] [npm] pepjs: 0.5.3 (up to date)
+  [23/116] [npm] jest-diff: 29.7.0 -> 30.5.2
+  [17/116] [npm] jsdom: 22.1.0 -> 31.0.1
+  [26/116] [npm] lint-staged: 12.3.7 -> 17.6.3
+  [28/116] [npm] http-server: 14.1.1 (up to date)
+  [9/116] [npm] @types/react: 19.0.10 -> 19.3.3
+  [30/116] [npm] rimraf: 5.0.0 -> 6.1.4
+  [29/116] [npm] vite-plugin-checker: 0.7.2 -> 1.1.0
+  [35/116] [npm] vitest-canvas-mock: 0.3.3 -> 1.2.0
+  [15/116] [npm] eslint: 7.32.0 -> 10.16.0
+  [37/116] [npm] png-chunks-encode: 1.0.0 (up to date)
+  [36/116] [npm] @braintree/sanitize-url: 6.0.2 -> 7.1.2
+  [32/116] [npm] vite: ERROR body too large (39058875 bytes)
+  [39/116] [npm] @excalidraw/mermaid-to-excalidraw: 3.6.0 (up to date)
+  [40/116] [npm] roughjs: 4.6.4 -> 4.6.6
+  [43/116] [npm] clsx: 1.1.1 -> 2.1.1
+  [42/116] [npm] jotai-scope: 0.7.2 -> 0.12.3
+  [38/116] [npm] husky: 7.0.4 -> 9.1.7
+  [45/116] [npm] tunnel-rat: 0.1.2 (up to date)
+  [41/116] [npm] which: 4.0.0 -> 7.0.0
+  [34/116] [npm] esbuild: 0.19.10 -> 0.28.2
+  [44/116] [npm] nanoid: 3.3.8 -> 6.0.2
+  [47/116] [npm] csstype: 3.1.3 -> 3.2.4
+  [48/116] [npm] cross-env: 7.0.3 -> 10.1.0
+  [50/116] [npm] @types/pako: 2.0.3 -> 3.0.0
+  [51/116] [npm] callsites: 4.2.0 (up to date)
+  [49/116] [npm] fonteditor-core: 2.4.0 -> 2.6.3
+  [52/116] [npm] canvas-roundrect-polyfill: 0.0.1 (up to date)
+  [54/116] [npm] workbox-window: 7.3.0 -> 7.4.1
+  [56/116] [npm] lodash.throttle: 4.1.1 (up to date)
+  [58/116] [npm] @types/lodash.debounce: 4.0.8 -> 4.0.9
+  [59/116] [npm] harfbuzzjs: 0.3.6 -> 1.6.4
+  [57/116] [npm] @mdx-js/react: 1.6.22 -> 3.1.1
+  [53/116] [npm] size-limit: 9.0.0 -> 14.3.0
+  [55/116] [npm] prettier: 2.6.2 -> 3.10.2
+  [61/116] [npm] idb-keyval: 6.0.3 -> 6.3.0
+  [60/116] [npm] i18next-browser-languagedetector: 6.1.4 -> 8.3.1
+  [62/116] [npm] vite-plugin-pwa: 0.21.1 -> 2.0.0
+  [64/116] [npm] path2d-polyfill: 2.0.1 -> 3.2.4
+  [65/116] [npm] pako: 2.0.3 -> 3.0.3
+  [66/116] [npm] prism-react-renderer: 1.3.5 -> 2.4.1
+  [67/116] [npm] @codemirror/language: 6.0.0 -> 6.13.1
+  [68/116] [npm] fuzzy: 0.1.3 (up to date)
+  [69/116] [npm] pwacompat: 2.0.17 (up to date)
+  [70/116] [npm] @types/resize-observer-browser: 0.1.7 -> 0.1.11
+  [71/116] [npm] @types/tinycolor2: 1.4.6 (up to date)
+  [72/116] [npm] uqr: 0.1.2 -> 0.1.3
+  [33/116] [npm] react: 19.0.0 -> 19.3.1
+  [74/116] [npm] vite-plugin-svgr: 4.2.0 -> 5.2.0
+  [75/116] [npm] perfect-freehand: 1.2.0 -> 1.2.3
+  [76/116] [npm] @codemirror/state: 6.0.0 -> 6.7.6
+  [77/116] [npm] image-blob-reduce: 3.0.1 -> 5.0.1
+  [46/116] [npm] react-dom: 19.0.0 -> 19.3.1
+  [78/116] [npm] radix-ui: 1.4.3 -> 1.8.1
+  [80/116] [npm] ansicolor: 2.0.3 (up to date)
+  [81/116] [npm] @excalidraw/random-username: 1.1.0 -> 1.2.0
+  [79/116] [npm] vitest: 3.0.6 -> 5.1.2
+  [83/116] [npm] png-chunk-text: 1.0.0 (up to date)
+  [82/116] [npm] vite-plugin-html: 3.2.2 (up to date)
+  [84/116] [npm] @codemirror/view: 6.0.0 -> 6.44.2
+  [86/116] [npm] jotai: 2.11.0 -> 3.1.0
+  [87/116] [npm] sass: 1.51.0 -> 1.108.2
+  [73/116] [npm] @docusaurus/theme-common: 2.2.0 -> 3.10.2
+  [31/116] [npm] typescript: 5.9.3 -> 7.0.2
+  [89/116] [npm] @tsconfig/docusaurus: 1.0.5 -> 2.0.10
+  [90/116] [npm] wawoff2: 2.0.1 (up to date)
+  [91/116] [npm] png-chunks-extract: 1.0.0 (up to date)
+  [88/116] [npm] autoprefixer: 10.4.7 -> 10.7.1
+  [92/116] [npm] @lezer/highlight: 1.0.0 -> 1.2.5
+  [94/116] [npm] lodash.debounce: 4.0.8 (up to date)
+  [95/116] [npm] @size-limit/preset-big-lib: 9.0.0 -> 14.3.0
+  [63/116] [npm] @docusaurus/core: 2.2.0 -> 3.10.2
+  [85/116] [npm] @docusaurus/theme-live-codeblock: 2.2.0 -> 3.10.2
+  [98/116] [npm] docusaurus2-dotenv: 1.4.0 (up to date)
+  [96/116] [npm] eslint-plugin-react: 7.32.2 -> 7.37.5
+  [97/116] [npm] sass-loader: 10.4.1 -> 17.1.1
+  [93/116] [npm] @sentry/browser: 9.0.1 -> 11.23.0
+  [100/116] [npm] vite-plugin-sitemap: 0.7.1 -> 0.11.0
+  [101/116] [npm] @excalidraw/excalidraw: 0.18.0 -> 0.18.1
+  [10/116] [npm] @types/node: 22.13.10 -> 26.6.11
+  [102/116] [npm] dotenv: 16.0.1 -> 18.0.10
+  [103/116] [npm] fake-indexeddb: 3.1.7 -> 6.2.8
+  [99/116] [npm] firebase: 11.3.1 -> 13.4.0
+  [104/116] [npm] playwright: 1.58.2 -> 1.65.2
+  [106/116] [npm] vite-plugin-ejs: 1.7.0 -> 2.0.0
+  [107/116] [npm] browser-fs-access: 0.38.0 -> 0.39.0
+  [108/116] [npm] @codemirror/commands: 6.0.0 -> 6.11.2
+  [109/116] [npm] es6-promise-pool: 2.5.0 (up to date)
+  [110/116] [npm] pica: 7.1.1 -> 10.0.3
+  [111/116] [npm] @types/pica: 5.1.3 -> 9.0.5
+  [112/116] [npm] tinycolor2: 1.6.0 (up to date)
+  [113/116] [npm] socket.io-client: 4.7.2 -> 4.8.4
+  [114/116] [npm] @docusaurus/preset-classic: 2.2.0 -> 3.10.2
+  [115/116] [npm] @docusaurus/module-type-aliases: 2.0.0-rc.1 -> 3.10.2
+  [105/116] [npm] next: 14.1 -> 16.5.0
+  [116/116] [npm] docusaurus-plugin-sass: 0.2.3 -> 0.2.7
+      done: 91 outdated, 1 errors in 38.14s
+[3/4] checking security advisories (OSV.dev)...
+  [18/116] [npm] esbuild 0.19.10: 1 advisories
+  [40/116] [npm] vite 5.4.21: 8 advisories
+  [46/116] [npm] vitest 3.0.6: 2 advisories
+  [71/116] [npm] nanoid 3.3.8: 3 advisories
+  [97/116] [npm] next 14.1: 37 advisories
+  [116/116] [npm] @excalidraw/excalidraw 0.18.0: 1 advisories
+      done: 6 findings, 0 errors in 5.64s
+== done in 43.79s | deps 116 | outdated 91 | security 6 | errors 1 ==
+incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)
+### incremental-warm
+deps-watch 0.31.0
+excalidraw/excalidraw@6515c7d2
+[1/4] scanning manifests...
+      found 116 direct deps in 0.01s
+[2/4] querying registries (116 deps, 8 workers)...
+  [2/116] [npm] @excalidraw/eslint-config: 1.0.3 (up to date)
+  [3/116] [npm] @excalidraw/prettier-config: 1.0.2 (up to date)
+  [8/116] [npm] @types/chai: 4.3.0 -> 5.2.3
+  [5/116] [npm] @testing-library/jest-dom: 6.6.3 -> 8.0.0
+  [7/116] [npm] @types/jest: 27.4.0 -> 30.0.0
+  [12/116] [npm] @types/socket.io-client: 3.0.0 (up to date)
+  [4/116] [npm] @testing-library/dom: 10.4.0 -> 10.4.2
+  [11/116] [npm] @vitest/coverage-v8: 3.0.7 -> 5.1.2
+  [6/116] [npm] @testing-library/react: 16.2.0 -> 16.3.3
+  [1/116] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [15/116] [npm] @types/react-dom: 19.0.4 -> 19.3.0
+  [18/116] [npm] @types/lodash.throttle: 4.1.7 -> 4.1.9
+  [17/116] [npm] @vitejs/plugin-react: 3.1.0 -> 6.3.1
+  [16/116] [npm] eslint-config-react-app: 7.0.1 (up to date)
+  [13/116] [npm] @vitest/ui: 2.0.5 -> 5.1.2
+  [19/116] [npm] esbuild-sass-plugin: 2.16.0 -> 3.7.0
+  [21/116] [npm] eslint-config-prettier: 8.5.0 -> 10.1.9
+  [20/116] [npm] chai: 4.3.6 -> 6.3.0
+  [14/116] [npm] eslint: 7.32.0 -> 10.16.0
+  [24/116] [npm] http-server: 14.1.1 (up to date)
+  [26/116] [npm] eslint-plugin-prettier: 3.3.1 -> 5.5.7
+  [23/116] [npm] eslint-plugin-import: 2.31.0 -> 2.32.0
+  [22/116] [npm] jsdom: 22.1.0 -> 31.0.1
+  [29/116] [npm] pepjs: 0.5.3 (up to date)
+  [25/116] [npm] jest-diff: 29.7.0 -> 30.5.2
+  [33/116] [npm] rimraf: 5.0.0 -> 6.1.4
+  [27/116] [npm] husky: 7.0.4 -> 9.1.7
+  [32/116] [npm] vite-plugin-checker: 0.7.2 -> 1.1.0
+  [10/116] [npm] @types/react: 19.0.10 -> 19.3.3
+  [30/116] [npm] lint-staged: 12.3.7 -> 17.6.3
+  [34/116] [npm] vitest-canvas-mock: 0.3.3 -> 1.2.0
+  [36/116] [npm] @braintree/sanitize-url: 6.0.2 -> 7.1.2
+  [39/116] [npm] png-chunks-encode: 1.0.0 (up to date)
+  [40/116] [npm] roughjs: 4.6.4 -> 4.6.6
+  [37/116] [npm] esbuild: 0.19.10 -> 0.28.2
+  [42/116] [npm] clsx: 1.1.1 -> 2.1.1
+  [38/116] [npm] vite: ERROR body too large (39058875 bytes)
+  [41/116] [npm] @excalidraw/mermaid-to-excalidraw: 3.6.0 (up to date)
+  [43/116] [npm] fonteditor-core: 2.4.0 -> 2.6.3
+  [44/116] [npm] nanoid: 3.3.8 -> 6.0.2
+  [48/116] [npm] @types/pako: 2.0.3 -> 3.0.0
+  [46/116] [npm] jotai-scope: 0.7.2 -> 0.12.3
+  [45/116] [npm] which: 4.0.0 -> 7.0.0
+  [50/116] [npm] tunnel-rat: 0.1.2 (up to date)
+  [47/116] [npm] prettier: 2.6.2 -> 3.10.2
+  [51/116] [npm] cross-env: 7.0.3 -> 10.1.0
+  [54/116] [npm] canvas-roundrect-polyfill: 0.0.1 (up to date)
+  [52/116] [npm] csstype: 3.1.3 -> 3.2.4
+  [49/116] [npm] size-limit: 9.0.0 -> 14.3.0
+  [55/116] [npm] lodash.throttle: 4.1.1 (up to date)
+  [56/116] [npm] callsites: 4.2.0 (up to date)
+  [53/116] [npm] vite-plugin-pwa: 0.21.1 -> 2.0.0
+  [57/116] [npm] idb-keyval: 6.0.3 -> 6.3.0
+  [58/116] [npm] @types/lodash.debounce: 4.0.8 -> 4.0.9
+  [60/116] [npm] pako: 2.0.3 -> 3.0.3
+  [59/116] [npm] workbox-window: 7.3.0 -> 7.4.1
+  [62/116] [npm] harfbuzzjs: 0.3.6 -> 1.6.4
+  [63/116] [npm] @codemirror/language: 6.0.0 -> 6.13.1
+  [64/116] [npm] @mdx-js/react: 1.6.22 -> 3.1.1
+  [66/116] [npm] fuzzy: 0.1.3 (up to date)
+  [65/116] [npm] i18next-browser-languagedetector: 6.1.4 -> 8.3.1
+  [68/116] [npm] path2d-polyfill: 2.0.1 -> 3.2.4
+  [67/116] [npm] pwacompat: 2.0.17 (up to date)
+  [70/116] [npm] @types/resize-observer-browser: 0.1.7 -> 0.1.11
+  [69/116] [npm] prism-react-renderer: 1.3.5 -> 2.4.1
+  [71/116] [npm] @types/tinycolor2: 1.4.6 (up to date)
+  [28/116] [npm] react: 19.0.0 -> 19.3.1
+  [9/116] [npm] @types/node: 22.13.10 -> 26.6.11
+  [72/116] [npm] uqr: 0.1.2 -> 0.1.3
+  [73/116] [npm] vite-plugin-svgr: 4.2.0 -> 5.2.0
+  [74/116] [npm] dotenv: 16.0.1 -> 18.0.10
+  [76/116] [npm] perfect-freehand: 1.2.0 -> 1.2.3
+  [77/116] [npm] fake-indexeddb: 3.1.7 -> 6.2.8
+  [78/116] [npm] @codemirror/state: 6.0.0 -> 6.7.6
+  [80/116] [npm] image-blob-reduce: 3.0.1 -> 5.0.1
+  [81/116] [npm] radix-ui: 1.4.3 -> 1.8.1
+  [82/116] [npm] ansicolor: 2.0.3 (up to date)
+  [83/116] [npm] @excalidraw/random-username: 1.1.0 -> 1.2.0
+  [35/116] [npm] react-dom: 19.0.0 -> 19.3.1
+  [84/116] [npm] vite-plugin-html: 3.2.2 (up to date)
+  [31/116] [npm] typescript: 5.9.3 -> 7.0.2
+  [87/116] [npm] wawoff2: 2.0.1 (up to date)
+  [85/116] [npm] vitest: 3.0.6 -> 5.1.2
+  [88/116] [npm] png-chunks-extract: 1.0.0 (up to date)
+  [89/116] [npm] png-chunk-text: 1.0.0 (up to date)
+  [90/116] [npm] @lezer/highlight: 1.0.0 -> 1.2.5
+  [92/116] [npm] lodash.debounce: 4.0.8 (up to date)
+  [93/116] [npm] @size-limit/preset-big-lib: 9.0.0 -> 14.3.0
+  [91/116] [npm] @codemirror/view: 6.0.0 -> 6.44.2
+  [94/116] [npm] eslint-plugin-react: 7.32.2 -> 7.37.5
+  [95/116] [npm] jotai: 2.11.0 -> 3.1.0
+  [97/116] [npm] sass: 1.51.0 -> 1.108.2
+  [75/116] [npm] @docusaurus/theme-common: 2.2.0 -> 3.10.2
+  [99/116] [npm] @tsconfig/docusaurus: 1.0.5 -> 2.0.10
+  [98/116] [npm] autoprefixer: 10.4.7 -> 10.7.1
+  [61/116] [npm] @docusaurus/core: 2.2.0 -> 3.10.2
+  [101/116] [npm] sass-loader: 10.4.1 -> 17.1.1
+  [86/116] [npm] @docusaurus/theme-live-codeblock: 2.2.0 -> 3.10.2
+  [102/116] [npm] docusaurus2-dotenv: 1.4.0 (up to date)
+  [100/116] [npm] @sentry/browser: 9.0.1 -> 11.23.0
+  [103/116] [npm] vite-plugin-sitemap: 0.7.1 -> 0.11.0
+  [104/116] [npm] @excalidraw/excalidraw: 0.18.0 -> 0.18.1
+  [79/116] [npm] playwright: 1.58.2 -> 1.65.2
+  [105/116] [npm] vite-plugin-ejs: 1.7.0 -> 2.0.0
+  [106/116] [npm] browser-fs-access: 0.38.0 -> 0.39.0
+  [107/116] [npm] @codemirror/commands: 6.0.0 -> 6.11.2
+  [108/116] [npm] es6-promise-pool: 2.5.0 (up to date)
+  [109/116] [npm] pica: 7.1.1 -> 10.0.3
+  [110/116] [npm] @types/pica: 5.1.3 -> 9.0.5
+  [111/116] [npm] tinycolor2: 1.6.0 (up to date)
+  [112/116] [npm] socket.io-client: 4.7.2 -> 4.8.4
+  [113/116] [npm] @docusaurus/preset-classic: 2.2.0 -> 3.10.2
+  [96/116] [npm] firebase: 11.3.1 -> 13.4.0
+  [114/116] [npm] @docusaurus/module-type-aliases: 2.0.0-rc.1 -> 3.10.2
+  [115/116] [npm] next: 14.1 -> 16.5.0
+  [116/116] [npm] docusaurus-plugin-sass: 0.2.3 -> 0.2.7
+      done: 91 outdated, 1 errors in 30.10s
+[3/4] checking security advisories (OSV.dev)...
+  [19/116] [npm] esbuild 0.19.10: 1 advisories
+  [40/116] [npm] vite 5.4.21: 8 advisories
+  [47/116] [npm] vitest 3.0.6: 2 advisories
+  [71/116] [npm] nanoid 3.3.8: 3 advisories
+  [111/116] [npm] @excalidraw/excalidraw 0.18.0: 1 advisories
+  [115/116] [npm] next 14.1: 37 advisories
+      done: 6 findings, 0 errors in 8.34s
+== done in 38.44s | deps 116 | outdated 91 | security 6 | errors 1 ==
+incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)

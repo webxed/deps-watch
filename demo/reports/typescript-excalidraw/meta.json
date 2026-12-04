@@ -1,0 +1,8 @@
+{
+  "project": "excalidraw/excalidraw@6515c7d2",
+  "repository": "https://github.com/excalidraw/excalidraw",
+  "ecosystem": "TypeScript",
+  "commit": "6515c7d22aae3a65a3d2906e35896a0e7ad61672",
+  "commit_date": "2026-12-03",
+  "deps_watch": "deps-watch"
+}

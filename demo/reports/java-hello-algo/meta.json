@@ -1,0 +1,8 @@
+{
+  "project": "krahets/hello-algo@e6bd76fb",
+  "repository": "https://github.com/krahets/hello-algo",
+  "ecosystem": "Java",
+  "commit": "e6bd76fb753374929829a9cfb1d330d4c85ad82e",
+  "commit_date": "2026-11-26",
+  "deps_watch": "deps-watch"
+}

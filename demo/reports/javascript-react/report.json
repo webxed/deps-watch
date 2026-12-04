@@ -1,0 +1,4304 @@
+{
+  "errors": 9,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/cli",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/code-frame",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.11.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/core",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.11.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/eslint-parser",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.19.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/generator",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/helper-module-imports",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.14.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/node",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.11.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/parser",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-external-helpers",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.18.6",
+      "name": "@babel/plugin-proposal-class-properties",
+      "repo": "https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "7.11.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.20.7",
+      "name": "@babel/plugin-proposal-object-rest-spread",
+      "repo": "https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.23.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-syntax-jsx",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.14.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-syntax-typescript",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-arrow-functions",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-block-scoped-functions",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.11.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-block-scoping",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.25.9",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-class-properties",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-classes",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-destructuring",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-flow-strip-types",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-for-of",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-literals",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-modules-commonjs",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-object-super",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-parameters",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-private-methods",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.23.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-react-jsx",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.22.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-react-jsx-development",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "7.10.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.29.7",
+      "name": "@babel/plugin-transform-react-jsx-source",
+      "repo": "https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-shorthand-properties",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.11.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-spread",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/plugin-transform-template-literals",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.26.9",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/preset-env",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/preset-flow",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.23.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/preset-react",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.26.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/preset-typescript",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.14.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/register",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.26.10",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/runtime",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/standalone",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.11.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/traverse",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.19.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.5",
+      "name": "@babel/types",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.13.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.1",
+      "name": "@eslint/js",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.2.0",
+      "name": "@heroicons/react",
+      "repo": "git+https://github.com/tailwindlabs/heroicons.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.5.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.6.0",
+      "name": "@jridgewell/sourcemap-codec",
+      "repo": "git+https://github.com/jridgewell/sourcemaps.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.9.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.32.2",
+      "name": "@modelcontextprotocol/sdk",
+      "repo": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "4.8.0-rc.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.7.0",
+      "name": "@monaco-editor/react",
+      "repo": "git+https://github.com/suren-atoyan/monaco-react.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.6.0",
+      "name": "@parcel/watcher",
+      "repo": "git+https://github.com/parcel-bundler/watcher.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.65.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.65.2",
+      "name": "@playwright/test",
+      "repo": "git+https://github.com/microsoft/playwright.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.5.15",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.6.3",
+      "name": "@pmmmwh/react-refresh-webpack-plugin",
+      "repo": "git+https://github.com/pmmmwh/react-refresh-webpack-plugin.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.16.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.18.0",
+      "name": "@reach/menu-button",
+      "repo": "git+https://github.com/reach/reach-ui.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.16.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.18.0",
+      "name": "@reach/tooltip",
+      "repo": "git+https://github.com/reach/reach-ui.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.0.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.2.0",
+      "name": "@rollup/plugin-babel",
+      "repo": "git+https://github.com/rollup/plugins.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "24.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "29.0.3",
+      "name": "@rollup/plugin-commonjs",
+      "repo": "git+https://github.com/rollup/plugins.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "15.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.0.3",
+      "name": "@rollup/plugin-node-resolve",
+      "repo": "git+https://github.com/rollup/plugins.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.0.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.0.3",
+      "name": "@rollup/plugin-replace",
+      "repo": "git+https://github.com/rollup/plugins.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "12.1.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "12.3.1",
+      "name": "@rollup/plugin-typescript",
+      "repo": "git+https://github.com/rollup/plugins.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.0",
+      "name": "@svgr/webpack",
+      "repo": "git+https://github.com/gregberge/svgr.git#main",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.14.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.0",
+      "name": "@testing-library/jest-dom",
+      "repo": "git+https://github.com/testing-library/jest-dom.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "13.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.3.3",
+      "name": "@testing-library/react",
+      "repo": "git+https://github.com/testing-library/react-testing-library.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "13.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.6.14",
+      "name": "@testing-library/user-event",
+      "repo": "git+https://github.com/testing-library/user-event.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.0.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.0.9",
+      "name": "@tsconfig/strictest",
+      "repo": "git+https://github.com/tsconfig/bases.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "7.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.27.0",
+      "name": "@types/babel__code-frame",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.0.11",
+      "name": "@types/estree",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.0.5",
+      "name": "@types/fbt",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "@types/glob",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.2.35",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.2.37",
+      "name": "@types/invariant",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "29.5.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.0.0",
+      "name": "@types/jest",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "20.2.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "26.6.11",
+      "name": "@types/node",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.0.9",
+      "name": "@types/parcel-env",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.3",
+      "name": "@types/react",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.0",
+      "name": "@types/react-dom",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.96.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.146.0",
+      "name": "@types/vscode",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.21.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.74.0",
+      "name": "@typescript-eslint/eslint-plugin",
+      "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.21.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.74.0",
+      "name": "@typescript-eslint/parser",
+      "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.2.22",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.3.1",
+      "name": "@use-gesture/react",
+      "repo": "git+https://github.com/pmndrs/use-gesture.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.0.10",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.0.15",
+      "name": "@vscode/test-cli",
+      "repo": "git+https://github.com/Microsoft/vscode-test-cli.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.1.0",
+      "name": "@vscode/test-electron",
+      "repo": "git+https://github.com/Microsoft/vscode-test.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.3.2",
+      "name": "acorn-jsx",
+      "repo": "git+https://github.com/acornjs/acorn-jsx.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.5.2",
+      "name": "acorn-loose",
+      "repo": "git+https://github.com/acornjs/acorn.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.23.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.65.1",
+      "name": "algoliasearch",
+      "repo": "git+https://github.com/algolia/algoliasearch-client-javascript.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.0",
+      "name": "archiver",
+      "repo": "git+https://github.com/archiverjs/node-archiver.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.10.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.10.3",
+      "name": "art",
+      "repo": "git+https://github.com/sebmarkbage/art.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "autocannon",
+      "repo": "git+https://github.com/mcollina/autocannon.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.4.13",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.7.1",
+      "name": "autoprefixer",
+      "repo": "git+https://github.com/postcss/autoprefixer.git",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "7.0.0-bridge",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.26.3",
+      "name": "babel-core",
+      "repo": "https://github.com/babel/babel/tree/master/packages/babel-core",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.0",
+      "name": "babel-eslint",
+      "repo": "git+https://github.com/babel/babel-eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "30.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.2",
+      "name": "babel-jest",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.0.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.1",
+      "name": "babel-loader",
+      "repo": "https://github.com/babel/babel-loader.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.36.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.37.0",
+      "name": "babel-plugin-syntax-hermes-parser",
+      "repo": "git+https://github.com/facebook/hermes.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.22.0",
+      "name": "babel-plugin-syntax-trailing-function-commas",
+      "repo": "https://github.com/babel/babel/tree/master/packages/babel-plugin-syntax-trailing-function-commas",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.5.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.5.2",
+      "name": "babel-preset-minify",
+      "repo": "https://github.com/babel/minify/tree/master/packages/babel-preset-minify",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.0",
+      "name": "babel-preset-react-app",
+      "repo": "git+https://github.com/facebook/create-react-app.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.20.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "body-parser",
+      "repo": "git+https://github.com/expressjs/body-parser.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "13.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "17.0.1",
+      "name": "browserify",
+      "repo": "git+ssh://git@github.com/browserify/browserify.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.18.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.29.6",
+      "name": "browserslist",
+      "repo": "git+https://github.com/browserslist/browserslist.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.9.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.0.1",
+      "name": "brunch",
+      "repo": "git+https://github.com/hashintel/brunch.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.0",
+      "name": "camelcase",
+      "repo": "git+https://github.com/sindresorhus/camelcase.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.2.3",
+      "name": "canvas",
+      "repo": "git://github.com/Automattic/node-canvas.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.0.1",
+      "name": "chalk",
+      "repo": "git+https://github.com/chalk/chalk.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.2.0",
+      "name": "cheerio",
+      "repo": "git://github.com/cheeriojs/cheerio.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.8.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.15.0",
+      "name": "chrome-devtools-mcp",
+      "repo": "git+https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.10.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.2.3",
+      "name": "chrome-launcher",
+      "repo": "git+https://github.com/GoogleChrome/chrome-launcher.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.2.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.5.1",
+      "name": "classnames",
+      "repo": "git+https://github.com/JedWatson/classnames.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.4.0",
+      "name": "cli-spinners",
+      "repo": "git+https://github.com/sindresorhus/cli-spinners.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.3.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.3.11",
+      "name": "cli-table",
+      "repo": "git+https://github.com/Automattic/cli-table.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.1.1",
+      "name": "clsx",
+      "repo": "git+https://github.com/lukeed/clsx.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.40.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.0.2",
+      "name": "codemirror",
+      "repo": "git+https://github.com/codemirror/basic-setup.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.0.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.0.2",
+      "name": "command-line-args",
+      "repo": "git+https://github.com/75lb/command-line-args.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.4",
+      "name": "command-line-usage",
+      "repo": "git+https://github.com/75lb/command-line-usage.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.0.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.1.1",
+      "name": "compare-versions",
+      "repo": "git+https://github.com/omichelsen/compare-versions.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.7.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.8.2",
+      "name": "compression",
+      "repo": "git+https://github.com/expressjs/compression.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.0",
+      "name": "concurrently",
+      "repo": "git+https://github.com/open-cli-tools/concurrently.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.9",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.0.11",
+      "name": "confusing-browser-globals",
+      "repo": "git+https://github.com/facebook/create-react-app.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.6.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.51.0",
+      "name": "core-js",
+      "repo": "git+https://github.com/zloirock/core-js.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "15.6.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "15.7.0",
+      "name": "create-react-class",
+      "repo": "git+https://github.com/facebook/react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.0.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.0",
+      "name": "cross-env",
+      "repo": "git+https://github.com/kentcdodds/cross-env.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.0",
+      "name": "cross-spawn",
+      "repo": "git+https://github.com/moxystudio/node-cross-spawn.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.0.1",
+      "name": "crx",
+      "repo": "git://github.com/oncletom/crx.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.0",
+      "name": "css-minimizer-webpack-plugin",
+      "repo": "git+https://github.com/webpack/css-minimizer-webpack-plugin.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.7.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.8.5",
+      "name": "dagre",
+      "repo": "git+https://github.com/dagrejs/dagre.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "diff",
+      "repo": "https://github.com/kpdecker/jsdiff.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "10.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "18.0.10",
+      "name": "dotenv",
+      "repo": "git://github.com/motdotla/dotenv.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1000.0.0",
+      "name": "dotenv-expand",
+      "repo": "git+https://github.com/dotenvx/dotenv-expand.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "39.8.10",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "45.6.1",
+      "name": "electron",
+      "repo": "git+https://github.com/electron/electron.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.1.0",
+      "name": "envify",
+      "repo": "git://github.com/hughsk/envify.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.1.4",
+      "name": "error-stack-parser",
+      "repo": "git://github.com/stacktracejs/error-stack-parser.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.25.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.28.2",
+      "name": "esbuild",
+      "repo": "git+https://github.com/evanw/esbuild.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.7.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.16.0",
+      "name": "eslint",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "15.5.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.5.0",
+      "name": "eslint-config-next",
+      "repo": "vercel/next.js",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.9.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.9",
+      "name": "eslint-config-prettier",
+      "repo": "git+https://github.com/prettier/eslint-config-prettier.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.3.1",
+      "name": "eslint-plugin-babel",
+      "repo": "git+https://github.com/babel/eslint-plugin-babel.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.5.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.6.2",
+      "name": "eslint-plugin-eslint-plugin",
+      "repo": "git+https://github.com/eslint-community/eslint-plugin-eslint-plugin.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.0.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.0.11",
+      "name": "eslint-plugin-ft-flow",
+      "repo": "git+https://github.com/flow-typed/eslint-plugin-ft-flow.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "28.4.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "29.17.2",
+      "name": "eslint-plugin-jest",
+      "repo": "git+https://github.com/jest-community/eslint-plugin-jest.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.0.1",
+      "name": "eslint-plugin-no-for-of-loops",
+      "repo": "git+https://github.com/dharFr/eslint-plugin-no-for-of-loops.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.1.0",
+      "name": "eslint-plugin-no-function-declare-after-return",
+      "repo": "git+https://github.com/bhumijgupta/eslint-plugin-no-function-declare-after-return.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.7.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.37.5",
+      "name": "eslint-plugin-react",
+      "repo": "git+https://github.com/jsx-eslint/eslint-plugin-react.git",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "5.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.0.1-security",
+      "name": "eslint-plugin-react-hooks-published",
+      "repo": "npm/security-holder",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "7.7.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.0.1-security",
+      "name": "eslint-v7",
+      "repo": "npm/security-holder",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "9.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.0.1-security",
+      "name": "eslint-v9",
+      "repo": "npm/security-holder",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.14.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.3.0",
+      "name": "express",
+      "repo": "git+https://github.com/expressjs/express.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.3.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.3.3",
+      "name": "fast-glob",
+      "repo": "git+https://github.com/mrmlnc/fast-glob.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.2.0",
+      "name": "file-loader",
+      "repo": "git+https://github.com/webpack-contrib/file-loader.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.3.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.0.5",
+      "name": "file-saver",
+      "repo": "git+https://github.com/eligrey/FileSaver.js.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.35",
+      "name": "filesize",
+      "repo": "git://github.com/avoidwork/filesize.js.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.317.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.344.0",
+      "name": "flow-bin",
+      "repo": "git+https://github.com/meta/flow.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.317.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.344.0",
+      "name": "flow-remove-types",
+      "repo": "git+https://github.com/meta/flow.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.1.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.1.4",
+      "name": "folder-hash",
+      "repo": "git+https://github.com/marc136/node-folder-hash.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.0.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.4.1",
+      "name": "fs-extra",
+      "repo": "git+https://github.com/jprichardson/node-fs-extra.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.1.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "15.0.0",
+      "name": "glob",
+      "repo": "git+ssh://git@github.com/isaacs/node-glob.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.4",
+      "name": "glob-stream",
+      "repo": "git+https://github.com/gulpjs/glob-stream.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "20230206.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "20261201.0.0",
+      "name": "google-closure-compiler",
+      "repo": "git+https://github.com/ChadKillingsworth/closure-compiler-npm.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.1.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.0",
+      "name": "gzip-size",
+      "repo": "git+https://github.com/sindresorhus/gzip-size.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.36.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.37.0",
+      "name": "hermes-eslint",
+      "repo": "git+https://github.com/facebook/hermes.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.36.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.37.0",
+      "name": "hermes-parser",
+      "repo": "git+https://github.com/facebook/hermes.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.1.14",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.1.15",
+      "name": "hmac-sha256",
+      "repo": "https://github.com/jedisct1/rust-hmac-sha256",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.1",
+      "name": "html-to-text",
+      "repo": "git://github.com/html-to-text/node-html-to-text.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.6.8",
+      "name": "html-webpack-plugin",
+      "repo": "git+https://github.com/jantimon/html-webpack-plugin.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.2.2",
+      "name": "http-proxy-middleware",
+      "repo": "git+https://github.com/chimurai/http-proxy-middleware.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.10.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.1.1",
+      "name": "http-server",
+      "repo": "git://github.com/http-party/http-server.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.3.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.3.7",
+      "name": "http2",
+      "repo": "git+https://github.com/molnarg/node-http2.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.3.9",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.2.1",
+      "name": "immutable",
+      "repo": "git://github.com/immutable-js/immutable-js.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.13.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.14.2",
+      "name": "indexmap",
+      "repo": "https://github.com/indexmap-rs/indexmap",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.1.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.3.1",
+      "name": "inquirer",
+      "repo": "git+https://github.com/SBoudrias/Inquirer.js.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "internal-ip",
+      "repo": "git+https://github.com/sindresorhus/internal-ip.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.10.0",
+      "name": "javascript-brunch",
+      "repo": "git+ssh://git@github.com/brunch/javascript-brunch.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "30.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.2",
+      "name": "jest",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "30.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.2",
+      "name": "jest-cli",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "30.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.2",
+      "name": "jest-diff",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "30.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.2",
+      "name": "jest-environment-jsdom",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.2.0",
+      "name": "jest-fetch-mock",
+      "repo": "git+https://github.com/jefflau/jest-fetch-mock.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "27.4.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.1",
+      "name": "jest-resolve",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.0.0",
+      "name": "jest-snapshot-serializer-raw",
+      "repo": "git+https://github.com/ikatyang/jest-snapshot-serializer-raw.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.0.1",
+      "name": "jest-watch-typeahead",
+      "repo": "git+https://github.com/jest-community/jest-watch-typeahead.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.4.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.7.0",
+      "name": "jiti",
+      "repo": "git+https://github.com/unjs/jiti.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "22.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "31.0.1",
+      "name": "jsdom",
+      "repo": "git+https://github.com/jsdom/jsdom.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "13.7.0",
+      "name": "lighthouse",
+      "repo": "git+https://github.com/GoogleChrome/lighthouse.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.0",
+      "name": "log-update",
+      "repo": "git+https://github.com/sindresorhus/log-update.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "11.2.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.5.4",
+      "name": "lru-cache",
+      "repo": "git+ssh://git@github.com/isaacs/node-lru-cache.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.3.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.1.2",
+      "name": "mime",
+      "repo": "git+https://github.com/broofa/mime.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.7.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.10.2",
+      "name": "mini-css-extract-plugin",
+      "repo": "git+https://github.com/webpack/mini-css-extract-plugin.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.10",
+      "name": "minimatch",
+      "repo": "git+ssh://git@github.com/isaacs/minimatch.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.2.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.2.8",
+      "name": "minimist",
+      "repo": "git://github.com/minimistjs/minimist.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.5.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.0.1",
+      "name": "mkdirp",
+      "repo": "git+https://github.com/isaacs/node-mkdirp.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "11.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "12.0.3",
+      "name": "mocha",
+      "repo": "git+https://github.com/mochajs/mocha.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.52.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.58.0",
+      "name": "monaco-editor",
+      "repo": "git+https://github.com/microsoft/monaco-editor.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "7.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.1.1",
+      "name": "monaco-editor-webpack-plugin",
+      "repo": "git+https://github.com/microsoft/monaco-editor.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.8.6",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.16.3",
+      "name": "napi",
+      "repo": "https://github.com/napi-rs/napi-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.3.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.7.0",
+      "name": "napi-build",
+      "repo": "https://github.com/napi-rs/napi-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.5.6",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.7.2",
+      "name": "napi-derive",
+      "repo": "https://github.com/napi-rs/napi-rs",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.6.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.6.2",
+      "name": "neo-async",
+      "repo": "git+ssh://git@github.com/suguru03/neo-async.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "15.5.9",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.5.0",
+      "name": "next",
+      "repo": "vercel/next.js",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.6.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.3.2",
+      "name": "node-fetch",
+      "repo": "git+https://github.com/node-fetch/node-fetch.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.18.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.27.0",
+      "name": "nodegit",
+      "repo": "git://github.com/nodegit/nodegit.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.1.14",
+      "name": "nodemon",
+      "repo": "git+https://github.com/remy/nodemon.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.0.0-alpha.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.0.2",
+      "name": "notistack",
+      "repo": "git+https://github.com/iamhosseindhv/notistack.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.1.1",
+      "name": "nullthrows",
+      "repo": "git+https://github.com/zertosh/nullthrows.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.0.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.4",
+      "name": "open",
+      "repo": "git+https://github.com/sindresorhus/open.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.0",
+      "name": "ora",
+      "repo": "git+https://github.com/sindresorhus/ora.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.1",
+      "name": "os-name",
+      "repo": "git+https://github.com/sindresorhus/os-name.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.4.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.5.34",
+      "name": "postcss",
+      "repo": "git+https://github.com/postcss/postcss.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.2.2",
+      "name": "postcss-loader",
+      "repo": "git+https://github.com/webpack/postcss-loader.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "10.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "13.0.1",
+      "name": "postcss-normalize",
+      "repo": "git+https://github.com/csstools/postcss-normalize.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.6.3",
+      "name": "postcss-preset-env",
+      "repo": "git+https://github.com/csstools/postcss-plugins.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.3.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.10.2",
+      "name": "prettier",
+      "repo": "git+https://github.com/prettier/prettier.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.36.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.37.0",
+      "name": "prettier-plugin-hermes-parser",
+      "repo": "git+https://github.com/facebook/hermes.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "30.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.1",
+      "name": "pretty-format",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.3.1",
+      "name": "progress-estimator",
+      "repo": "git+https://github.com/bvaughn/progress-estimator.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "15.6.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "15.8.1",
+      "name": "prop-types",
+      "repo": "git+https://github.com/facebook/prop-types.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.13.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "26.0.0",
+      "name": "puppeteer",
+      "repo": "git+https://github.com/puppeteer/puppeteer.git#main",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.1.0",
+      "name": "pushstate-server",
+      "repo": "git+https://github.com/scottcorgan/pushstate-server.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.2.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.0",
+      "name": "query-string",
+      "repo": "git+https://github.com/sindresorhus/query-string.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.0.2",
+      "name": "raw-loader",
+      "repo": "git+https://github.com/webpack-contrib/raw-loader.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.9.16",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.11.2",
+      "name": "re-resizable",
+      "repo": "git+https://github.com/bokuweb/react-resizable-box.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "15",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.2.1",
+      "name": "react-15",
+      "repo": "git+https://github.com/remarkablemark/react-dom-core.git",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "17",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.0.1",
+      "name": "react-17",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react-art",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react-dom",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.2.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.7.2",
+      "name": "react-draggable",
+      "repo": "git+https://github.com/react-grid-layout/react-draggable.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.1.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.1.6",
+      "name": "react-error-boundary",
+      "repo": "git+https://github.com/bvaughn/react-error-boundary.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "19.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react-is",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.0",
+      "name": "react-markdown",
+      "repo": "git+https://github.com/remarkjs/react-markdown.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.5.2",
+      "name": "react-motion",
+      "repo": "git+https://github.com/chenglou/react-motion.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.0.0-26873b469",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.21.4",
+      "name": "react-native-web",
+      "repo": "git+https://github.com/necolas/react-native-web.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.3.1",
+      "name": "react-redux",
+      "repo": "git+https://github.com/reduxjs/react-redux.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.11.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.19.0",
+      "name": "react-refresh",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.18.7",
+      "name": "react-router-dom",
+      "repo": "git+https://github.com/remix-run/react-router.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.9.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.2",
+      "name": "react-virtualized",
+      "repo": "git+https://github.com/bvaughn/react-virtualized.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.0.23",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.0.4",
+      "name": "react-virtualized-auto-sizer",
+      "repo": "git+https://github.com/bvaughn/react-virtualized-auto-sizer.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.8.10",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.5.4",
+      "name": "react-window",
+      "repo": "git+https://github.com/bvaughn/react-window.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.0.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.0.1",
+      "name": "redux",
+      "repo": "git+https://github.com/reduxjs/redux.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.3.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.3.8",
+      "name": "requirejs",
+      "repo": "git+https://github.com/jrburke/r.js.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.12.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.22.14",
+      "name": "resolve",
+      "repo": "git+ssh://git@github.com/browserify/resolve.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.0.0",
+      "name": "resolve-url-loader",
+      "repo": "git+https://github.com/bholloway/resolve-url-loader.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.1.4",
+      "name": "rimraf",
+      "repo": "git+ssh://git@github.com/isaacs/rimraf.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.29.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.69.3",
+      "name": "rollup",
+      "repo": "git+https://github.com/rollup/rollup.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.1.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.5.1",
+      "name": "rollup-plugin-dts",
+      "repo": "git+https://github.com/Swatinem/rollup-plugin-dts.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.1.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.2.0",
+      "name": "rollup-plugin-prettier",
+      "repo": "git+https://github.com/mjeanroy/rollup-plugin-prettier.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.1.0",
+      "name": "rollup-plugin-strip-banner",
+      "repo": "git+https://github.com/mjeanroy/rollup-plugin-strip-banner.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.0.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.0.8",
+      "name": "rsc-html-stream",
+      "repo": "git+https://github.com/devongovett/rsc-html-stream.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.1.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.1.3",
+      "name": "rustc-hash",
+      "repo": "https://github.com/rust-lang/rustc-hash",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.5.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.8.2",
+      "name": "rxjs",
+      "repo": "git+https://github.com/reactivex/rxjs.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "12.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "17.1.1",
+      "name": "sass-loader",
+      "repo": "git+https://github.com/webpack/sass-loader.git",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "0.13.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.0.1-security",
+      "name": "scheduler-0-13",
+      "repo": "npm/security-holder",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "7.1.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.8.6",
+      "name": "semver",
+      "repo": "git+https://github.com/npm/node-semver.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.228",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.229",
+      "name": "serde",
+      "repo": "https://github.com/serde-rs/serde",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.1.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.2.0",
+      "name": "serde-transcode",
+      "repo": "https://github.com/sfackler/serde-transcode",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.149",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.154",
+      "name": "serde_json",
+      "repo": "https://github.com/serde-rs/json",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.11.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.12.0",
+      "name": "shell-quote",
+      "repo": "git+ssh://git@github.com/ljharb/shell-quote.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.8.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.10.0",
+      "name": "shelljs",
+      "repo": "git://github.com/shelljs/shelljs.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.1.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.2.1",
+      "name": "similar",
+      "repo": "https://github.com/mitsuhiko/similar",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.6.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.3.0",
+      "name": "source-map-js",
+      "repo": "git+https://github.com/7rulnik/source-map-js.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.0.0",
+      "name": "source-map-loader",
+      "repo": "git+https://github.com/webpack-contrib/source-map-loader.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.15.34",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.16.15",
+      "name": "systemjs-builder",
+      "repo": "git+ssh://git@github.com/systemjs/builder.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.3.5",
+      "name": "tailwindcss",
+      "repo": "https://github.com/tailwindlabs/tailwindcss.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.0.13",
+      "name": "through2",
+      "repo": "git+https://github.com/rvagg/through2.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.2.7",
+      "name": "tmp",
+      "repo": "git+https://github.com/raszi/node-tmp.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.0.0",
+      "name": "to-fast-properties",
+      "repo": "git+https://github.com/sindresorhus/to-fast-properties.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "29.3.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "29.4.15",
+      "name": "ts-jest",
+      "repo": "git+https://github.com/kulshekhar/ts-jest.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.4.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "tsup",
+      "repo": "git+https://github.com/egoist/tsup.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.2",
+      "name": "typescript",
+      "repo": "git+https://github.com/microsoft/TypeScript.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.16.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.74.0",
+      "name": "typescript-eslint",
+      "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.28.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.14.0",
+      "name": "undici",
+      "repo": "git+https://github.com/nodejs/undici.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.7.0",
+      "name": "use-sync-external-store",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.10.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.12.5",
+      "name": "util",
+      "repo": "git://github.com/browserify/node-util.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.25.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "38.1.1",
+      "name": "victory",
+      "repo": "https://github.com/FormidableLabs/victory",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "12.0.0",
+      "name": "vscode-languageclient",
+      "repo": "git+https://github.com/Microsoft/vscode-languageserver-node.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "vscode-languageserver",
+      "repo": "git+https://github.com/Microsoft/vscode-languageserver-node.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.12",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.0.16",
+      "name": "vscode-languageserver-textdocument",
+      "repo": "git+https://github.com/Microsoft/vscode-languageserver-node.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.5.1",
+      "name": "wait-on",
+      "repo": "git+https://github.com/jeffbski/wait-on.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.5.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.5.1",
+      "name": "walkdir",
+      "repo": "https://github.com/BurntSushi/walkdir",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.8.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.9.0",
+      "name": "web-ext",
+      "repo": "git://github.com/mozilla/web-ext.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.1.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.5.1",
+      "name": "web-streams-polyfill",
+      "repo": "git+https://github.com/MattiasBuelens/web-streams-polyfill.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.2.3",
+      "name": "web-vitals",
+      "repo": "git+https://github.com/GoogleChrome/web-vitals.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.104.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.113.0",
+      "name": "webpack",
+      "repo": "git+https://github.com/webpack/webpack.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.1.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.3.1",
+      "name": "webpack-cli",
+      "repo": "git+https://github.com/webpack/webpack-cli.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.3.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.6.3",
+      "name": "webpack-dev-middleware",
+      "repo": "git+https://github.com/webpack/webpack-dev-middleware.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.2.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.1.0",
+      "name": "webpack-dev-server",
+      "repo": "git+https://github.com/webpack/webpack-dev-server.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.25.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.26.1",
+      "name": "webpack-hot-middleware",
+      "repo": "git+https://github.com/webpack-contrib/webpack-hot-middleware.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.0.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.0.1",
+      "name": "webpack-manifest-plugin",
+      "repo": "git+https://github.com/shellscape/webpack-manifest-plugin.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.7.1",
+      "name": "webpack-sources",
+      "repo": "git+https://github.com/webpack/webpack-sources.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.5.11",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.23.1",
+      "name": "ws",
+      "repo": "git+https://github.com/websockets/ws.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "15.3.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "18.2.0",
+      "name": "yargs",
+      "repo": "git+https://github.com/yargs/yargs.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.25.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.6.7",
+      "name": "zod",
+      "repo": "git+https://github.com/colinhacks/zod.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.0.0",
+      "name": "zod-validation-error",
+      "repo": "git://github.com/causaly/zod-validation-error.git",
+      "usage": null
+    }
+  ],
+  "project": "react/react@65cb72f3",
+  "security": [
+    {
+      "current": "7.11.1",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "@babel/core",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-49356"
+          ],
+          "id": "GHSA-4x5r-pxfx-6jf8",
+          "severity": "LOW",
+          "summary": "@babel/core: Arbitrary File Read via sourceMappingURL Comment"
+        }
+      ]
+    },
+    {
+      "current": "7.11.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "@babel/traverse",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2023-45133"
+          ],
+          "id": "GHSA-67hx-6x53-jw92",
+          "severity": "CRITICAL",
+          "summary": "Babel vulnerable to arbitrary code execution when compiling specifically crafted malicious code"
+        }
+      ]
+    },
+    {
+      "current": "1.9.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "@modelcontextprotocol/sdk",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-111768"
+          ],
+          "id": "GHSA-46jr-4wx8-v453",
+          "severity": "HIGH",
+          "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation"
+        },
+        {
+          "aliases": [
+            "CVE-2026-111769"
+          ],
+          "id": "GHSA-6prh-2h8m-c8cw",
+          "severity": "MODERATE",
+          "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies"
+        },
+        {
+          "aliases": [
+            "CVE-2026-0621"
+          ],
+          "id": "GHSA-8r9q-7v3j-jr4g",
+          "severity": "HIGH",
+          "summary": "Anthropic's MCP TypeScript SDK has a ReDoS vulnerability"
+        },
+        {
+          "aliases": [
+            "CVE-2026-111771"
+          ],
+          "id": "GHSA-rvq5-wwqv-78pq",
+          "severity": "MODERATE",
+          "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service"
+        },
+        {
+          "aliases": [
+            "CVE-2025-66414"
+          ],
+          "id": "GHSA-w48q-cv73-mx4w",
+          "severity": "HIGH",
+          "summary": "Model Context Protocol (MCP) TypeScript SDK does not enable DNS rebinding protection by default"
+        }
+      ]
+    },
+    {
+      "current": "1.20.1",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "body-parser",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-111181"
+          ],
+          "id": "GHSA-27r3-jxmh-p828",
+          "severity": "HIGH",
+          "summary": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body"
+        },
+        {
+          "aliases": [
+            "CVE-2024-45590"
+          ],
+          "id": "GHSA-qwcr-r2fm-qrc7",
+          "severity": "HIGH",
+          "summary": "body-parser vulnerable to denial of service when url encoding is enabled"
+        },
+        {
+          "aliases": [
+            "CVE-2026-12590"
+          ],
+          "id": "GHSA-v422-hmwv-36x6",
+          "severity": "LOW",
+          "summary": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement"
+        }
+      ]
+    },
+    {
+      "current": "4.18.1",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "browserslist",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-73088"
+          ],
+          "id": "GHSA-73wf-gq98-2v4g",
+          "severity": "HIGH",
+          "summary": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)"
+        },
+        {
+          "aliases": [
+            "CVE-2026-73089"
+          ],
+          "id": "GHSA-c83g-rgw3-j3cx",
+          "severity": "HIGH",
+          "summary": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM"
+        }
+      ]
+    },
+    {
+      "current": "0.10.5",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "chrome-launcher",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2020-7645",
+            "SNYK-JS-CHROMELAUNCHER-537575"
+          ],
+          "id": "GHSA-gp2j-mg4w-2rh5",
+          "severity": "CRITICAL",
+          "summary": "chrome-launcher subject to OS Command Injection"
+        }
+      ]
+    },
+    {
+      "current": "5.40.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "codemirror",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2020-7760"
+          ],
+          "id": "GHSA-4gw3-8f77-f72c",
+          "severity": "MODERATE",
+          "summary": "Regular expression denial of service in codemirror"
+        }
+      ]
+    },
+    {
+      "current": "1.7.4",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "compression",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-87776"
+          ],
+          "id": "GHSA-vc2v-76pw-4v95",
+          "severity": "HIGH",
+          "summary": "compression vulnerable to Denial of Service via memory leak on premature response close"
+        }
+      ]
+    },
+    {
+      "current": "7.0.6",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "cross-spawn",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-137199"
+          ],
+          "id": "GHSA-ghv9-86vm-4v8m",
+          "severity": "CRITICAL",
+          "summary": "cross-spawn: Command injection on Windows when spawning batch files"
+        },
+        {
+          "aliases": [
+            "CVE-2026-137198"
+          ],
+          "id": "GHSA-m6qr-m48x-3xhh",
+          "severity": "HIGH",
+          "summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote"
+        }
+      ]
+    },
+    {
+      "current": "3.5.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "diff",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-24001"
+          ],
+          "id": "GHSA-73rr-hh4g-fpgx",
+          "severity": "LOW",
+          "summary": "jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch"
+        }
+      ]
+    },
+    {
+      "current": "39.8.10",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "electron",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-113796"
+          ],
+          "id": "GHSA-2p8c-gr87-2676",
+          "severity": "MODERATE",
+          "summary": "Electron: SameSite cookie restrictions are not applied to windows opened from links"
+        },
+        {
+          "aliases": [
+            "CVE-2026-114122"
+          ],
+          "id": "GHSA-3qxv-5xgr-q7w9",
+          "severity": "LOW",
+          "summary": "Electron: Frame subscription trusts GPU-supplied frame geometry"
+        },
+        {
+          "aliases": [
+            "CVE-2026-113797"
+          ],
+          "id": "GHSA-98mx-cjp9-gchm",
+          "severity": "LOW",
+          "summary": "Electron: Extension tabs.query returns tab URLs and titles without the tabs permission"
+        },
+        {
+          "aliases": [
+            "CVE-2026-114121"
+          ],
+          "id": "GHSA-997q-gvvc-jwmx",
+          "severity": "MODERATE",
+          "summary": "Electron: openExternal permission requests can be attributed to the wrong origin"
+        },
+        {
+          "aliases": [
+            "CVE-2026-102676"
+          ],
+          "id": "GHSA-9qh4-3jw8-366w",
+          "severity": "HIGH",
+          "summary": "Electron: <webview> can enable Node.js integration in Web Workers despite embedder restrictions"
+        },
+        {
+          "aliases": [
+            "CVE-2026-113800"
+          ],
+          "id": "GHSA-fw47-9c62-h3vw",
+          "severity": "MODERATE",
+          "summary": "Electron: HID and USB permission checks can be attributed to the wrong origin"
+        },
+        {
+          "aliases": [
+            "CVE-2026-102674"
+          ],
+          "id": "GHSA-gr2m-v5gq-v685",
+          "severity": "HIGH",
+          "summary": "Electron: Windows opened from a sandboxed top-level document do not inherit its sandbox restrictions"
+        },
+        {
+          "aliases": [
+            "CVE-2026-114124"
+          ],
+          "id": "GHSA-h3v5-h239-pg29",
+          "severity": "LOW",
+          "summary": "Electron: Off-screen rendering on macOS trusts GPU-supplied frame geometry"
+        },
+        {
+          "aliases": [
+            "CVE-2026-102673"
+          ],
+          "id": "GHSA-hq2x-r82h-9wj4",
+          "severity": "HIGH",
+          "summary": "Electron drops inherited HTML sandbox restrictions for popups opened through OpenURLFromTab"
+        },
+        {
+          "aliases": [
+            "CVE-2026-102675"
+          ],
+          "id": "GHSA-j84w-jfhq-vhvj",
+          "severity": "HIGH",
+          "summary": "Electron: File and HTTP protocol handlers allow cross-origin reads without corsEnabled"
+        },
+        {
+          "aliases": [
+            "CVE-2026-115570"
+          ],
+          "id": "GHSA-jr5w-w6x2-84p9",
+          "severity": "HIGH",
+          "summary": "Electron: Mitigation for compromised eMudhra intermediate certificates"
+        },
+        {
+          "aliases": [
+            "CVE-2026-113798"
+          ],
+          "id": "GHSA-x562-297c-g43g",
+          "severity": "MODERATE",
+          "summary": "Electron: Pointer lock permission requests can be attributed to the wrong frame"
+        }
+      ]
+    },
+    {
+      "current": "5.2.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "eslint-plugin-react-hooks-published",
+      "vulns": [
+        {
+          "aliases": [
+            "GHSA-35rg-r2fv-8hp3"
+          ],
+          "id": "MAL-2025-191488",
+          "severity": null,
+          "summary": "Malicious code in eslint-plugin-react-hooks-published (npm)"
+        }
+      ]
+    },
+    {
+      "current": "7.7.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "eslint-v7",
+      "vulns": [
+        {
+          "aliases": [
+            "GHSA-6644-jfww-rxrw",
+            "SNYK-JS-ESLINTV7-8648214"
+          ],
+          "id": "MAL-2024-9598",
+          "severity": null,
+          "summary": "Malicious code in eslint-v7 (npm)"
+        }
+      ]
+    },
+    {
+      "current": "9.0.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "eslint-v9",
+      "vulns": [
+        {
+          "aliases": [
+            "GHSA-mfjr-x476-m4qw",
+            "SNYK-JS-ESLINTV9-8685334"
+          ],
+          "id": "MAL-2025-653",
+          "severity": null,
+          "summary": "Malicious code in eslint-v9 (npm)"
+        }
+      ]
+    },
+    {
+      "current": "4.14.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "express",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2024-43796"
+          ],
+          "id": "GHSA-qw6h-vgh9-j6wx",
+          "severity": "LOW",
+          "summary": "express vulnerable to XSS via response.redirect()"
+        },
+        {
+          "aliases": [
+            "CVE-2024-29041"
+          ],
+          "id": "GHSA-rv95-896h-c2vc",
+          "severity": "MODERATE",
+          "summary": "Express.js Open Redirect in malformed URLs"
+        }
+      ]
+    },
+    {
+      "current": "3.0.3",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "http-proxy-middleware",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2025-32996"
+          ],
+          "id": "GHSA-4www-5p9h-95mh",
+          "severity": "MODERATE",
+          "summary": "http-proxy-middleware can call writeBody twice because \"else if\" is not used"
+        },
+        {
+          "aliases": [
+            "CVE-2026-55602"
+          ],
+          "id": "GHSA-64mm-vxmg-q3vj",
+          "severity": "MODERATE",
+          "summary": "http-proxy-middleware `router` host+path substring matching allows Host-header-driven backend routing bypass"
+        },
+        {
+          "aliases": [
+            "CVE-2025-32997"
+          ],
+          "id": "GHSA-9gqv-wp59-fq42",
+          "severity": "MODERATE",
+          "summary": "http-proxy-middleware allows fixRequestBody to proceed even if bodyParser has failed"
+        },
+        {
+          "aliases": [
+            "CVE-2026-140102"
+          ],
+          "id": "GHSA-hvp5-3mrg-q5hg",
+          "severity": "HIGH",
+          "summary": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)"
+        }
+      ]
+    },
+    {
+      "current": "1.3.6",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "mime",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2017-16138"
+          ],
+          "id": "GHSA-wrvr-8mpx-r7pp",
+          "severity": "HIGH",
+          "summary": "mime Regular Expression Denial of Service when MIME lookup performed on untrusted user input"
+        }
+      ]
+    },
+    {
+      "current": "3.0.4",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "minimatch",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-27904"
+          ],
+          "id": "GHSA-23c5-xmqv-rm74",
+          "severity": "HIGH",
+          "summary": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions"
+        },
+        {
+          "aliases": [
+            "CVE-2026-26996"
+          ],
+          "id": "GHSA-3ppc-4f35-3m26",
+          "severity": "HIGH",
+          "summary": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern"
+        },
+        {
+          "aliases": [
+            "CVE-2026-27903"
+          ],
+          "id": "GHSA-7r86-cg39-jmmj",
+          "severity": "HIGH",
+          "summary": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments"
+        },
+        {
+          "aliases": [
+            "CVE-2022-3517"
+          ],
+          "id": "GHSA-f8q6-p94x-37v3",
+          "severity": "HIGH",
+          "summary": "minimatch ReDoS vulnerability"
+        }
+      ]
+    },
+    {
+      "current": "1.2.3",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "minimist",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2021-44906"
+          ],
+          "id": "GHSA-xvch-5gv4-984h",
+          "severity": "CRITICAL",
+          "summary": "Prototype Pollution in minimist"
+        }
+      ]
+    },
+    {
+      "current": "15.5.9",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "next",
+      "vulns": [
+        {
+          "aliases": [],
+          "id": "GHSA-2464-fhr4-w9xw",
+          "severity": "CRITICAL",
+          "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44575"
+          ],
+          "id": "GHSA-267c-6grr-h53f",
+          "severity": "HIGH",
+          "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes"
+        },
+        {
+          "aliases": [
+            "CVE-2026-45109"
+          ],
+          "id": "GHSA-26hh-7cqf-hhc6",
+          "severity": "HIGH",
+          "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up"
+        },
+        {
+          "aliases": [],
+          "id": "GHSA-2xp9-vwfh-vxw4",
+          "severity": "CRITICAL",
+          "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44573"
+          ],
+          "id": "GHSA-36qx-fr4f-26g5",
+          "severity": "HIGH",
+          "summary": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44572"
+          ],
+          "id": "GHSA-3g8h-86w9-wvmq",
+          "severity": "LOW",
+          "summary": "Next.js's Middleware / Proxy redirects can be cache-poisoned"
+        },
+        {
+          "aliases": [
+            "CVE-2026-27980"
+          ],
+          "id": "GHSA-3x4c-7xq6-9pq8",
+          "severity": "MODERATE",
+          "summary": "Next.js: Unbounded next/image disk cache growth can exhaust storage"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64647"
+          ],
+          "id": "GHSA-4633-3j49-mh5q",
+          "severity": "MODERATE",
+          "summary": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44574"
+          ],
+          "id": "GHSA-492v-c6pp-mqqv",
+          "severity": "HIGH",
+          "summary": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64646"
+          ],
+          "id": "GHSA-4c39-4ccg-62r3",
+          "severity": "MODERATE",
+          "summary": "Next.js: Unbounded Server Action payload in Edge runtime"
+        },
+        {
+          "aliases": [
+            "CVE-2026-94543"
+          ],
+          "id": "GHSA-4jqv-mc3x-m676",
+          "severity": "MODERATE",
+          "summary": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64648"
+          ],
+          "id": "GHSA-68g3-v927-f742",
+          "severity": "MODERATE",
+          "summary": "Next.js: Cache confusion of response bodies for requests with bodies"
+        },
+        {
+          "aliases": [
+            "CVE-2026-119347"
+          ],
+          "id": "GHSA-7qx7-33qx-rqx2",
+          "severity": "MODERATE",
+          "summary": "Next.js: SVG rejection bypass in the image optimization"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64649"
+          ],
+          "id": "GHSA-89xv-2m56-2m9x",
+          "severity": "HIGH",
+          "summary": "Next.js: Server-Side Request Forgery in Server Actions on custom servers"
+        },
+        {
+          "aliases": [],
+          "id": "GHSA-8h8q-6873-q5fj",
+          "severity": "HIGH",
+          "summary": "Next.js Vulnerable to Denial of Service with Server Components"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64643"
+          ],
+          "id": "GHSA-955p-x3mx-jcvp",
+          "severity": "MODERATE",
+          "summary": "Next.js: Unauthenticated disclosure of internal Server Function endpoints"
+        },
+        {
+          "aliases": [
+            "CVE-2025-59471"
+          ],
+          "id": "GHSA-9g9p-9gw9-jx7f",
+          "severity": "MODERATE",
+          "summary": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44578"
+          ],
+          "id": "GHSA-c4j6-fc7j-m34r",
+          "severity": "HIGH",
+          "summary": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades"
+        },
+        {
+          "aliases": [
+            "CVE-2026-119346"
+          ],
+          "id": "GHSA-f3mh-rxg3-f5g2",
+          "severity": "MODERATE",
+          "summary": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44581"
+          ],
+          "id": "GHSA-ffhc-5mcf-pf4q",
+          "severity": "MODERATE",
+          "summary": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces"
+        },
+        {
+          "aliases": [
+            "CVE-2026-29057"
+          ],
+          "id": "GHSA-ggv3-7p47-pfv8",
+          "severity": "MODERATE",
+          "summary": "Next.js: HTTP request smuggling in rewrites"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44580"
+          ],
+          "id": "GHSA-gx5p-jg67-6x7h",
+          "severity": "MODERATE",
+          "summary": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input"
+        },
+        {
+          "aliases": [],
+          "id": "GHSA-h25m-26qc-wcjf",
+          "severity": "HIGH",
+          "summary": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44577"
+          ],
+          "id": "GHSA-h64f-5h5j-jqjh",
+          "severity": "MODERATE",
+          "summary": "Next.js has a Denial of Service in the Image Optimization API"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64641"
+          ],
+          "id": "GHSA-m99w-x7hq-7vfj",
+          "severity": "HIGH",
+          "summary": "Next.js: Denial of Service in App Router using Server Actions"
+        },
+        {
+          "aliases": [
+            "CVE-2026-94484"
+          ],
+          "id": "GHSA-mcj8-r9mp-w47p",
+          "severity": "MODERATE",
+          "summary": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44579"
+          ],
+          "id": "GHSA-mg66-mrh9-m8jx",
+          "severity": "HIGH",
+          "summary": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components"
+        },
+        {
+          "aliases": [
+            "CVE-2026-75604"
+          ],
+          "id": "GHSA-p293-qw3h-jr36",
+          "severity": "CRITICAL",
+          "summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers"
+        },
+        {
+          "aliases": [
+            "CVE-2026-94482"
+          ],
+          "id": "GHSA-p3m5-59mp-jv5r",
+          "severity": "HIGH",
+          "summary": "Next.js: Denial of Service in App Router using Server Actions"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64645"
+          ],
+          "id": "GHSA-p9j2-gv94-2wf4",
+          "severity": "HIGH",
+          "summary": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname"
+        },
+        {
+          "aliases": [
+            "CVE-2026-119348"
+          ],
+          "id": "GHSA-pc58-hwjq-p385",
+          "severity": "MODERATE",
+          "summary": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses"
+        },
+        {
+          "aliases": [],
+          "id": "GHSA-q4gf-8mx6-v5v3",
+          "severity": "HIGH",
+          "summary": "Next.js has a Denial of Service with Server Components"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64644"
+          ],
+          "id": "GHSA-q8wf-6r8g-63ch",
+          "severity": "MODERATE",
+          "summary": "Next.js: Denial of Service in the Image Optimization API using SVGs"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44582"
+          ],
+          "id": "GHSA-vfv6-92ff-j949",
+          "severity": "LOW",
+          "summary": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44576"
+          ],
+          "id": "GHSA-wfc6-r584-vfw7",
+          "severity": "MODERATE",
+          "summary": "Next.js vulnerable to cache poisoning in React Server Component responses"
+        }
+      ]
+    },
+    {
+      "current": "1.6.3",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "node-fetch",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2022-0235"
+          ],
+          "id": "GHSA-r683-j2x4-v87g",
+          "severity": "HIGH",
+          "summary": "node-fetch forwards secure headers to untrusted sites"
+        }
+      ]
+    },
+    {
+      "current": "8.4.4",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "postcss",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-45623"
+          ],
+          "id": "GHSA-6g55-p6wh-862q",
+          "severity": "HIGH",
+          "summary": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments"
+        },
+        {
+          "aliases": [
+            "CVE-2023-44270"
+          ],
+          "id": "GHSA-7fh5-64p2-3v2j",
+          "severity": "MODERATE",
+          "summary": "PostCSS line return parsing error"
+        },
+        {
+          "aliases": [
+            "CVE-2026-69153"
+          ],
+          "id": "GHSA-fxqj-rqcc-2cmp",
+          "severity": "MODERATE",
+          "summary": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset"
+        },
+        {
+          "aliases": [
+            "CVE-2026-41305"
+          ],
+          "id": "GHSA-qx2v-qp2m-jg93",
+          "severity": "MODERATE",
+          "summary": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output"
+        },
+        {
+          "aliases": [
+            "CVE-2026-73646"
+          ],
+          "id": "GHSA-r28c-9q8g-f849",
+          "severity": "HIGH",
+          "summary": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure"
+        }
+      ]
+    },
+    {
+      "current": "2.3.2",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "requirejs",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2024-38999"
+          ],
+          "id": "GHSA-x3m3-4wpv-5vgc",
+          "severity": "HIGH",
+          "summary": "jrburke requirejs vulnerable to prototype pollution"
+        }
+      ]
+    },
+    {
+      "current": "3.29.5",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "rollup",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-27606"
+          ],
+          "id": "GHSA-mw96-cpmx-2vgc",
+          "severity": "HIGH",
+          "summary": "Rollup 4 has Arbitrary File Write via Path Traversal"
+        }
+      ]
+    },
+    {
+      "current": "0.13.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "scheduler-0-13",
+      "vulns": [
+        {
+          "aliases": [
+            "GHSA-mwjg-3r3r-26mw"
+          ],
+          "id": "MAL-2022-5961",
+          "severity": null,
+          "summary": "Malicious code in scheduler-0-13 (npm)"
+        }
+      ]
+    },
+    {
+      "current": "7.1.1",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "semver",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2022-25883"
+          ],
+          "id": "GHSA-c2qf-rxjj-qqgw",
+          "severity": "HIGH",
+          "summary": "semver vulnerable to Regular Expression Denial of Service"
+        }
+      ]
+    },
+    {
+      "current": "0.1.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "tmp",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2025-54798"
+          ],
+          "id": "GHSA-52f5-9888-hmc6",
+          "severity": "LOW",
+          "summary": "tmp allows arbitrary temporary file / directory write via symbolic link `dir` parameter"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44705"
+          ],
+          "id": "GHSA-ph9p-34f9-6g65",
+          "severity": "HIGH",
+          "summary": "tmp has Path Traversal via unsanitized prefix/postfix that enables directory escape"
+        }
+      ]
+    },
+    {
+      "current": "5.28.4",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "undici",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-109383"
+          ],
+          "id": "GHSA-2m5v-pch6-74hx",
+          "severity": "HIGH",
+          "summary": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent"
+        },
+        {
+          "aliases": [
+            "CVE-2026-1525"
+          ],
+          "id": "GHSA-2mjp-6q6p-2qxm",
+          "severity": "MODERATE",
+          "summary": "Undici has an HTTP Request/Response Smuggling issue"
+        },
+        {
+          "aliases": [
+            "CVE-2026-6733"
+          ],
+          "id": "GHSA-35p6-xmwp-9g52",
+          "severity": "LOW",
+          "summary": "undici vulnerable to HTTP response queue poisoning via keep-alive socket reuse"
+        },
+        {
+          "aliases": [
+            "CVE-2026-1527"
+          ],
+          "id": "GHSA-4992-7rv2-5pvq",
+          "severity": "MODERATE",
+          "summary": "Undici has CRLF Injection in undici via `upgrade` option"
+        },
+        {
+          "aliases": [
+            "CVE-2026-16728"
+          ],
+          "id": "GHSA-8xcm-r25x-g524",
+          "severity": "MODERATE",
+          "summary": "undici vulnerable to downstream response desynchronization via retry interceptor"
+        },
+        {
+          "aliases": [
+            "CVE-2026-109932"
+          ],
+          "id": "GHSA-9fm3-97px-rjf6",
+          "severity": "MODERATE",
+          "summary": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering"
+        },
+        {
+          "aliases": [
+            "CVE-2025-22150"
+          ],
+          "id": "GHSA-c76h-2ccp-4975",
+          "severity": "MODERATE",
+          "summary": "Use of Insufficiently Random Values in undici"
+        },
+        {
+          "aliases": [
+            "CVE-2025-47279"
+          ],
+          "id": "GHSA-cxrh-j4jr-qwg3",
+          "severity": "LOW",
+          "summary": "undici Denial of Service attack via bad certificate data"
+        },
+        {
+          "aliases": [
+            "CVE-2026-11525"
+          ],
+          "id": "GHSA-g8m3-5g58-fq7m",
+          "severity": "LOW",
+          "summary": "undici vulnerable to Set-Cookie SameSite attribute downgrade via permissive substring matching"
+        },
+        {
+          "aliases": [
+            "CVE-2026-22036"
+          ],
+          "id": "GHSA-g9mf-h72j-4rw9",
+          "severity": "MODERATE",
+          "summary": "Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion"
+        },
+        {
+          "aliases": [
+            "CVE-2026-15157"
+          ],
+          "id": "GHSA-m8rv-5g2x-5cg5",
+          "severity": "MODERATE",
+          "summary": "undici vulnerable to CRLF Injection via blob-like body 'type' property"
+        },
+        {
+          "aliases": [
+            "CVE-2026-9679"
+          ],
+          "id": "GHSA-p88m-4jfj-68fv",
+          "severity": "MODERATE",
+          "summary": "undici vulnerable to HTTP header injection via Set-Cookie percent-decoding"
+        },
+        {
+          "aliases": [
+            "CVE-2026-87018"
+          ],
+          "id": "GHSA-qrxm-fqhp-jwvm",
+          "severity": "HIGH",
+          "summary": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation"
+        },
+        {
+          "aliases": [
+            "CVE-2026-18540"
+          ],
+          "id": "GHSA-r53p-7pc4-xj5r",
+          "severity": "LOW",
+          "summary": "undici vulnerable to downstream response splitting via retry interceptor"
+        },
+        {
+          "aliases": [
+            "CVE-2026-16729"
+          ],
+          "id": "GHSA-v3r7-h72x-cjcm",
+          "severity": "MODERATE",
+          "summary": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields"
+        },
+        {
+          "aliases": [
+            "CVE-2026-2229"
+          ],
+          "id": "GHSA-v9p9-hfj2-hcw8",
+          "severity": "HIGH",
+          "summary": "Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation"
+        },
+        {
+          "aliases": [
+            "CVE-2026-1526"
+          ],
+          "id": "GHSA-vrm6-8vpv-qv8q",
+          "severity": "HIGH",
+          "summary": "Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression"
+        },
+        {
+          "aliases": [
+            "CVE-2026-12151"
+          ],
+          "id": "GHSA-vxpw-j846-p89q",
+          "severity": "HIGH",
+          "summary": "undici WebSocket client vulnerable to denial of service via fragment count bypass"
+        }
+      ]
+    },
+    {
+      "current": "5.3.4",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "webpack-dev-middleware",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-76844"
+          ],
+          "id": "GHSA-g84c-rxfj-3j2c",
+          "severity": "HIGH",
+          "summary": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath"
+        }
+      ]
+    },
+    {
+      "current": "7.5.11",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "ws",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-140009"
+          ],
+          "id": "GHSA-37g9-w4hg-h9qr",
+          "severity": "HIGH",
+          "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses"
+        }
+      ]
+    },
+    {
+      "current": "3.25.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "zod",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2023-54404"
+          ],
+          "id": "GHSA-mrhx-c7xc-m3w5",
+          "severity": "HIGH",
+          "summary": "Zod can exhaust memory while validating oversized constrained collections"
+        }
+      ]
+    }
+  ],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 362,
+  "unused": [],
+  "usage_complete": true
+}

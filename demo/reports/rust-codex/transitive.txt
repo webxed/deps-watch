@@ -1,5 +1,5 @@
 openai/codex@5a118783
-scanned: 264 | outdated: 197 | security findings: 33 | errors: 0 | security errors: 0 | TIMED OUT
+scanned: 264 | outdated: 197 | security findings: 28 | errors: 0 | security errors: 0 | TIMED OUT
   [npm] @modelcontextprotocol/conformance: 49103de6ed70804e940637bf3e9e29e4a3f54e64 -> 0.1.16
   [npm] @modelcontextprotocol/sdk: 1.24.0 -> 1.32.2 [minor]
   [npm] @types/jest: 29.5.14 -> 30.0.0 [major]
@@ -214,8 +214,6 @@ scanned: 264 | outdated: 197 | security findings: 33 | errors: 0 | security erro
     - GHSA-8ffr-xgwf-xj56 HIGH: aws-smithy-json: Uncontrolled recursion in the aws-smithy-json unknown-key skip path allows unauthenticated remote denial of service in smithy-rs generated servers
   SECURITY [cargo] basic-toml 0.1.10 (transitive)
     - RUSTSEC-2026-0374 : `basic-toml` is unmaintained
-  SECURITY [cargo] bincode 1.3.3 (transitive)
-    - RUSTSEC-2025-0141 : Bincode is unmaintained
   SECURITY [cargo] block-buffer 0.12.0 (transitive)
     - GHSA-qwgh-2vcv-g2f7 MODERATE: block_buffer: panic corrupts inline buffer position
   SECURITY [cargo] chrono 0.4.43
@@ -234,24 +232,11 @@ scanned: 264 | outdated: 197 | security findings: 33 | errors: 0 | security erro
     - RUSTSEC-2025-0057 : fxhash - no longer maintained
   SECURITY [cargo] gix 0.89.0
     - GHSA-q54r-jf2p-rfr2 HIGH: gitoxide gix: untrusted .git/config disables filesystem .git-protection path checks via unfiltered protect_options()
-  SECURITY [cargo] heapless 0.9.3 (transitive)
-    - RUSTSEC-2026-0574 : `FindMutView::pop` after mutating the value would lead to a use after free
-    - RUSTSEC-2026-0575 : `Spsc::peek` used `Relaxed` ordering where it should have use `Acquire`
-    - RUSTSEC-2026-0576 : `IndexMap::truncate` could lead to an inconsistent state
-    - RUSTSEC-2026-0577 : Panicking `Drop` implementation could lead to UB
-    - RUSTSEC-2026-0578 : `SortedLinkedList::zeroize` lead to an inconsistent state
-    - RUSTSEC-2026-0579 : The `Deque` implementation from `TryFrom` was wrong when the `Deque` ended up full
-    - RUSTSEC-2026-0580 : The treiber stack implementation in heapless had a race condition
-    - RUSTSEC-2026-0581 : `Deque::make_contiguous` could lead to broken invariants
-    - RUSTSEC-2026-0582 : On maps of `u16::MAX` elements, `IndexMap::insert` could lead to a broken invariant
   SECURITY [cargo] hickory-resolver 0.25.2 (transitive)
     - GHSA-5j98-2g5x-46v6 HIGH: hickory-resolver: Resolver::lookup() and Resolver::lookup_ip() APIs obscure DNSSEC validation failures
     - GHSA-6f2x-v7q7-m7m5 MODERATE: hickory-resolver follows irrelevant CNAME records
   SECURITY [cargo] jsonwebtoken 9.3.1
     - GHSA-h395-gr6q-cpjc MODERATE: jsonwebtoken has Type Confusion that leads to potential authorization bypass
-  SECURITY [cargo] libz-sys 1.1.25 (transitive)
-    - RUSTSEC-2026-0418 : libz-sys build script leaks environment variables in the build directory
-    - RUSTSEC-2026-0544 : libz-sys: heap buffer overflow
   SECURITY [cargo] opentelemetry_sdk 0.31.0
     - GHSA-w9wp-h8wv-79jx MODERATE: opentelemetry_sdk has unbounded memory allocation in W3C Baggage propagation
   SECURITY [cargo] paste 1.0.15 (transitive)
@@ -266,10 +251,6 @@ scanned: 264 | outdated: 197 | security findings: 33 | errors: 0 | security erro
     - GHSA-7gcf-g7xr-8hxj MODERATE: serde_with: KeyValueMap serialization panics on empty sequence or map entries
   SECURITY [cargo] tar 0.4.45
     - GHSA-3pv8-6f4r-ffg2 MODERATE: tar has a PAX header desynchronization issue
-  SECURITY [cargo] tar 0.4.44 (transitive)
-    - GHSA-3pv8-6f4r-ffg2 MODERATE: tar has a PAX header desynchronization issue
-    - GHSA-gchp-q4r4-x4ff MODERATE: tar-rs incorrectly ignores PAX size headers if header size is nonzero
-    - GHSA-j4xf-2g29-59ph MODERATE: tar-rs `unpack_in` can chmod arbitrary directories by following symlinks
   SECURITY [cargo] tokio 1.52.3
     - RUSTSEC-2026-0386 : `AsyncFd::new` and related constructors violate I/O safety
   SECURITY [cargo] unsafe-libyaml 0.2.11 (transitive)
@@ -278,7 +259,5 @@ scanned: 264 | outdated: 197 | security findings: 33 | errors: 0 | security erro
     - RUSTSEC-2026-0371 : `zbus_names` is unmaintained
   SECURITY [npm] zod 3.24.2
     - GHSA-mrhx-c7xc-m3w5 HIGH: Zod can exhaust memory while validating oversized constrained collections
-  SECURITY [cargo] zvariant 4.2.0 (transitive)
-    - RUSTSEC-2026-0370 : `zvariant` is unmaintained
   SECURITY [cargo] zvariant_derive 4.2.0 (transitive)
     - RUSTSEC-2026-0372 : `zvariant_derive` is unmaintained

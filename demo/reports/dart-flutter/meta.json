@@ -1,0 +1,8 @@
+{
+  "project": "flutter/flutter@035109aa",
+  "repository": "https://github.com/flutter/flutter",
+  "ecosystem": "Dart",
+  "commit": "035109aafe4cd1766268d622a42b0fd32495136a",
+  "commit_date": "2026-12-04",
+  "deps_watch": "deps-watch"
+}

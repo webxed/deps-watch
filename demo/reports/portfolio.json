@@ -2,11 +2,88 @@
   "outdated": [
     {
       "ecosystem": "cargo",
+      "name": "age",
+      "uses": [
+        {
+          "current": "0.12.1",
+          "latest": "0.13.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ansi-to-tui",
+      "uses": [
+        {
+          "current": "8.0.1",
+          "latest": "9.0.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "anyhow",
+      "uses": [
+        {
+          "current": "1.0.103",
+          "latest": "1.0.105",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "arboard",
+      "uses": [
+        {
+          "current": "3.6.1",
+          "latest": "3.7.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "arc-swap",
+      "uses": [
+        {
+          "current": "1.9.0",
+          "latest": "1.9.5",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "assert_cmd",
       "uses": [
         {
           "current": "2.1.2",
           "latest": "2.2.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "aws-config",
+      "uses": [
+        {
+          "current": "1.8.12",
+          "latest": "1.13.4",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "aws-credential-types",
+      "uses": [
+        {
+          "current": "1.2.11",
+          "latest": "1.3.1",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -24,11 +101,341 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "aws-sigv4",
+      "uses": [
+        {
+          "current": "1.3.7",
+          "latest": "1.6.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "aws-smithy-runtime-api",
       "uses": [
         {
           "current": "1.12.0",
           "latest": "1.22.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "aws-smithy-types",
+      "uses": [
+        {
+          "current": "1.4.7",
+          "latest": "1.9.5",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "aws-types",
+      "uses": [
+        {
+          "current": "1.3.11",
+          "latest": "1.7.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "axum",
+      "uses": [
+        {
+          "current": "0.8.8",
+          "latest": "0.8.9",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "base64",
+      "uses": [
+        {
+          "current": "0.23.0",
+          "latest": "0.23.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bitflags",
+      "uses": [
+        {
+          "current": "2.13.1",
+          "latest": "2.13.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "blake3",
+      "uses": [
+        {
+          "current": "1.8.2",
+          "latest": "1.8.9",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "bytes",
+      "uses": [
+        {
+          "current": "1.12.1",
+          "latest": "1.12.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cap-fs-ext",
+      "uses": [
+        {
+          "current": "3.4.6",
+          "latest": "4.0.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cap-std",
+      "uses": [
+        {
+          "current": "3.4.6",
+          "latest": "4.0.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "cc",
+      "uses": [
+        {
+          "current": "1.2.55",
+          "latest": "1.13.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "chardetng",
+      "uses": [
+        {
+          "current": "0.1.17",
+          "latest": "1.0.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "chrono",
+      "uses": [
+        {
+          "current": "0.4.43",
+          "latest": "0.4.45",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "clap",
+      "uses": [
+        {
+          "current": "4.5.58",
+          "latest": "4.6.10",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "clap_complete",
+      "uses": [
+        {
+          "current": "4.5.65",
+          "latest": "4.6.12",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "clatter",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "2.3.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "constant_time_eq",
+      "uses": [
+        {
+          "current": "0.6.1",
+          "latest": "0.6.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "crossbeam-channel",
+      "uses": [
+        {
+          "current": "0.5.15",
+          "latest": "0.5.17",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ctor",
+      "uses": [
+        {
+          "current": "1.0.6",
+          "latest": "1.0.14",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "diffy",
+      "uses": [
+        {
+          "current": "0.4.2",
+          "latest": "0.5.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dirs",
+      "uses": [
+        {
+          "current": "6.0.0",
+          "latest": "7.0.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dns-lookup",
+      "uses": [
+        {
+          "current": "3.0.1",
+          "latest": "4.0.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dylint_linting",
+      "uses": [
+        {
+          "current": "6.3.0",
+          "latest": "6.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "dylint_testing",
+      "uses": [
+        {
+          "current": "6.3.0",
+          "latest": "6.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ed25519-dalek",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "3.0.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "encoding_rs",
+      "uses": [
+        {
+          "current": "0.8.35",
+          "latest": "0.8.44",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "flate2",
+      "uses": [
+        {
+          "current": "1.1.8",
+          "latest": "1.1.11",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "gix",
+      "uses": [
+        {
+          "current": "0.89.0",
+          "latest": "0.91.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "gix-url",
+      "uses": [
+        {
+          "current": "0.40.0",
+          "latest": "0.41.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "glob",
+      "uses": [
+        {
+          "current": "0.3.3",
+          "latest": "0.3.4",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -46,12 +453,2780 @@
     },
     {
       "ecosystem": "cargo",
+      "name": "h2",
+      "uses": [
+        {
+          "current": "0.4.19",
+          "latest": "0.4.21",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "hmac-sha256",
+      "uses": [
+        {
+          "current": "1.1.14",
+          "latest": "1.1.15",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "http",
+      "uses": [
+        {
+          "current": "1.4.0",
+          "latest": "1.6.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "http-body",
+      "uses": [
+        {
+          "current": "1.0.1",
+          "latest": "1.1.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "http-body-util",
+      "uses": [
+        {
+          "current": "0.1.3",
+          "latest": "0.1.5",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "hyper",
+      "uses": [
+        {
+          "current": "1.11.1",
+          "latest": "1.13.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "hyper-rustls",
+      "uses": [
+        {
+          "current": "0.27.7",
+          "latest": "0.27.10",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "hyper-util",
+      "uses": [
+        {
+          "current": "0.1.20",
+          "latest": "0.1.21",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_decimal",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "2.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_locale_core",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "2.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_properties",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "2.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "icu_provider",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "2.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ignore",
+      "uses": [
+        {
+          "current": "0.4.30",
+          "latest": "0.4.35",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "image",
+      "uses": [
+        {
+          "current": "0.25.9",
+          "latest": "0.25.10",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "indexmap",
+      "uses": [
+        {
+          "current": "2.13.0",
+          "latest": "2.14.2",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "2.14.0",
+          "latest": "2.14.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "insta",
+      "uses": [
+        {
+          "current": "1.46.3",
+          "latest": "1.49.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "inventory",
+      "uses": [
+        {
+          "current": "0.3.24",
+          "latest": "0.3.25",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "jsonptr",
+      "uses": [
+        {
+          "current": "0.7.1",
+          "latest": "0.8.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "jsonwebtoken",
+      "uses": [
+        {
+          "current": "9.3.1",
+          "latest": "12.0.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "keyring",
+      "uses": [
+        {
+          "current": "3.6.3",
+          "latest": "4.2.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "landlock",
+      "uses": [
+        {
+          "current": "0.4.4",
+          "latest": "0.4.8",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "lazy_static",
+      "uses": [
+        {
+          "current": "1.5.0",
+          "latest": "1.5.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "libc",
+      "uses": [
+        {
+          "current": "0.2.186",
+          "latest": "0.2.191",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "libloading",
+      "uses": [
+        {
+          "current": "0.8.9",
+          "latest": "0.9.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "libsqlite3-sys",
+      "uses": [
+        {
+          "current": "0.39.1",
+          "latest": "0.40.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "linkify",
+      "uses": [
+        {
+          "current": "0.11.0",
+          "latest": "0.12.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "log",
+      "uses": [
+        {
+          "current": "0.4.34",
+          "latest": "0.4.35",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "lru",
+      "uses": [
+        {
+          "current": "0.18.2",
+          "latest": "0.19.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "memchr",
+      "uses": [
+        {
+          "current": "2.8.1",
+          "latest": "2.8.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "moxcms",
+      "uses": [
+        {
+          "current": "0.7.11",
+          "latest": "0.9.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "napi",
+      "uses": [
+        {
+          "current": "3.8.6",
+          "latest": "3.16.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "napi-build",
+      "uses": [
+        {
+          "current": "2.3.1",
+          "latest": "2.7.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "napi-derive",
+      "uses": [
+        {
+          "current": "3.5.6",
+          "latest": "3.7.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "native-tls",
+      "uses": [
+        {
+          "current": "0.2.14",
+          "latest": "0.2.18",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "notify",
+      "uses": [
+        {
+          "current": "8.2.0",
+          "latest": "9.0.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "opentelemetry",
+      "uses": [
+        {
+          "current": "0.31.0",
+          "latest": "0.33.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "opentelemetry-appender-tracing",
+      "uses": [
+        {
+          "current": "0.31.1",
+          "latest": "0.33.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "opentelemetry-http",
+      "uses": [
+        {
+          "current": "0.31.0",
+          "latest": "0.33.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "opentelemetry-otlp",
+      "uses": [
+        {
+          "current": "0.31.0",
+          "latest": "0.33.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "opentelemetry-semantic-conventions",
+      "uses": [
+        {
+          "current": "0.31.0",
+          "latest": "0.33.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "opentelemetry_sdk",
+      "uses": [
+        {
+          "current": "0.31.0",
+          "latest": "0.33.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "os_info",
+      "uses": [
+        {
+          "current": "3.14.0",
+          "latest": "3.15.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "owo-colors",
+      "uses": [
+        {
+          "current": "4.3.0",
+          "latest": "4.4.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "p256",
+      "uses": [
+        {
+          "current": "0.13.2",
+          "latest": "0.14.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "pkg-config",
+      "uses": [
+        {
+          "current": "0.3.32",
+          "latest": "0.3.34",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "predicates",
+      "uses": [
+        {
+          "current": "3.1.3",
+          "latest": "3.1.4",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "proc-macro2",
+      "uses": [
+        {
+          "current": "1.0.106",
+          "latest": "1.0.107",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "prost",
+      "uses": [
+        {
+          "current": "0.14.3",
+          "latest": "0.14.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "protoc-bin-vendored",
+      "uses": [
+        {
+          "current": "3.2.0",
+          "latest": "3.3.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "pulldown-cmark",
+      "uses": [
+        {
+          "current": "0.10.3",
+          "latest": "0.13.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "quick-xml",
+      "uses": [
+        {
+          "current": "0.41.0",
+          "latest": "0.42.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "quinn",
+      "uses": [
+        {
+          "current": "0.11.9",
+          "latest": "0.11.12",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "quote",
+      "uses": [
+        {
+          "current": "1.0.45",
+          "latest": "1.0.47",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rama-core",
+      "uses": [
+        {
+          "current": "0.3.0-alpha.4",
+          "latest": "0.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rama-http",
+      "uses": [
+        {
+          "current": "0.3.0-alpha.4",
+          "latest": "0.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rama-http-backend",
+      "uses": [
+        {
+          "current": "0.3.0-alpha.4",
+          "latest": "0.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rama-net",
+      "uses": [
+        {
+          "current": "0.3.0-alpha.4",
+          "latest": "0.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rama-socks5",
+      "uses": [
+        {
+          "current": "0.3.0-alpha.4",
+          "latest": "0.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rama-tcp",
+      "uses": [
+        {
+          "current": "0.3.0-alpha.4",
+          "latest": "0.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rama-tls-rustls",
+      "uses": [
+        {
+          "current": "0.3.0-alpha.4",
+          "latest": "0.4.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
       "name": "rand",
       "uses": [
+        {
+          "current": "0.8.5",
+          "latest": "0.10.4",
+          "project": "krahets/hello-algo@e6bd76fb"
+        },
         {
           "current": "0.10.1",
           "latest": "0.10.4",
           "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rand_regex",
+      "uses": [
+        {
+          "current": "0.18.1",
+          "latest": "0.19.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rcgen",
+      "uses": [
+        {
+          "current": "0.14.9",
+          "latest": "0.14.10",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ref-cast",
+      "uses": [
+        {
+          "current": "1.0.25",
+          "latest": "1.0.27",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "regex",
+      "uses": [
+        {
+          "current": "1.12.3",
+          "latest": "1.13.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "regex-automata",
+      "uses": [
+        {
+          "current": "0.4.13",
+          "latest": "0.4.19",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "regex-lite",
+      "uses": [
+        {
+          "current": "0.1.8",
+          "latest": "0.1.9",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "regex-syntax",
+      "uses": [
+        {
+          "current": "0.8.8",
+          "latest": "0.8.12",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "reqwest",
+      "uses": [
+        {
+          "current": "0.13.4",
+          "latest": "0.13.5",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rtc",
+      "uses": [
+        {
+          "current": "0.20.3",
+          "latest": "0.21.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rustc-hash",
+      "uses": [
+        {
+          "current": "2.1.2",
+          "latest": "2.1.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rustix",
+      "uses": [
+        {
+          "current": "1.1.4",
+          "latest": "1.1.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rustls",
+      "uses": [
+        {
+          "current": "0.23.46",
+          "latest": "0.23.48",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rustls-native-certs",
+      "uses": [
+        {
+          "current": "0.8.3",
+          "latest": "0.8.5",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rustls-pki-types",
+      "uses": [
+        {
+          "current": "1.14.0",
+          "latest": "1.16.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "schemars",
+      "uses": [
+        {
+          "current": "1.2.1",
+          "latest": "1.2.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "semver",
+      "uses": [
+        {
+          "current": "1.0.27",
+          "latest": "1.0.28",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "sentry",
+      "uses": [
+        {
+          "current": "0.46.1",
+          "latest": "0.49.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde",
+      "uses": [
+        {
+          "current": "1.0.228",
+          "latest": "1.0.229",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "1.0.228",
+          "latest": "1.0.229",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde-transcode",
+      "uses": [
+        {
+          "current": "1.1.1",
+          "latest": "1.2.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_json",
+      "uses": [
+        {
+          "current": "1.0.149",
+          "latest": "1.0.154",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "1.0.149",
+          "latest": "1.0.154",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_with",
+      "uses": [
+        {
+          "current": "3.17.0",
+          "latest": "3.25.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serial_test",
+      "uses": [
+        {
+          "current": "3.3.1",
+          "latest": "4.0.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "sha2",
+      "uses": [
+        {
+          "current": "0.11.0",
+          "latest": "0.11.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "shlex",
+      "uses": [
+        {
+          "current": "1.3.0",
+          "latest": "2.0.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "signal-hook",
+      "uses": [
+        {
+          "current": "0.3.18",
+          "latest": "0.4.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "similar",
+      "uses": [
+        {
+          "current": "3.1.1",
+          "latest": "3.2.1",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "2.7.0",
+          "latest": "3.2.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "spiffe",
+      "uses": [
+        {
+          "current": "0.18.0",
+          "latest": "0.19.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "sqlx",
+      "uses": [
+        {
+          "current": "0.9.0",
+          "latest": "0.9.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "sqlx-macros",
+      "uses": [
+        {
+          "current": "0.9.0",
+          "latest": "0.9.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "sqlx-sqlite",
+      "uses": [
+        {
+          "current": "0.9.0",
+          "latest": "0.9.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "sse-stream",
+      "uses": [
+        {
+          "current": "0.2.5",
+          "latest": "0.3.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "starlark",
+      "uses": [
+        {
+          "current": "0.14.2",
+          "latest": "0.14.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "symphonia",
+      "uses": [
+        {
+          "current": "0.6.0",
+          "latest": "0.6.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "syn",
+      "uses": [
+        {
+          "current": "3.0.3",
+          "latest": "3.0.10",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "system-configuration",
+      "uses": [
+        {
+          "current": "0.7.0",
+          "latest": "0.8.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tar",
+      "uses": [
+        {
+          "current": "0.4.45",
+          "latest": "0.4.46",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "test-case",
+      "uses": [
+        {
+          "current": "3.3.1",
+          "latest": "3.4.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "test-log",
+      "uses": [
+        {
+          "current": "0.2.19",
+          "latest": "0.2.21",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "textwrap",
+      "uses": [
+        {
+          "current": "0.16.2",
+          "latest": "0.16.4",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "thiserror",
+      "uses": [
+        {
+          "current": "2.0.18",
+          "latest": "2.0.21",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tokio",
+      "uses": [
+        {
+          "current": "1.52.3",
+          "latest": "1.54.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tokio-rustls",
+      "uses": [
+        {
+          "current": "0.26.4",
+          "latest": "0.26.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tokio-stream",
+      "uses": [
+        {
+          "current": "0.1.18",
+          "latest": "0.1.19",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tokio-test",
+      "uses": [
+        {
+          "current": "0.4.5",
+          "latest": "0.4.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tokio-tungstenite",
+      "uses": [
+        {
+          "current": "0.28.0",
+          "latest": "0.30.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tokio-util",
+      "uses": [
+        {
+          "current": "0.7.18",
+          "latest": "0.7.20",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "toml",
+      "uses": [
+        {
+          "current": "1.0.6+spec-1.1.0",
+          "latest": "1.2.3+spec-1.1.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "toml_edit",
+      "uses": [
+        {
+          "current": "0.24.0+spec-1.1.0",
+          "latest": "0.25.21+spec-1.1.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tonic",
+      "uses": [
+        {
+          "current": "0.14.3",
+          "latest": "0.14.9",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tonic-prost",
+      "uses": [
+        {
+          "current": "0.14.3",
+          "latest": "0.14.9",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tonic-prost-build",
+      "uses": [
+        {
+          "current": "0.14.3",
+          "latest": "0.14.9",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tracing-appender",
+      "uses": [
+        {
+          "current": "0.2.4",
+          "latest": "0.2.5",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tracing-opentelemetry",
+      "uses": [
+        {
+          "current": "0.32.1",
+          "latest": "0.34.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tracing-subscriber",
+      "uses": [
+        {
+          "current": "0.3.22",
+          "latest": "0.3.23",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tracing-test",
+      "uses": [
+        {
+          "current": "0.2.5",
+          "latest": "0.2.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tree-sitter",
+      "uses": [
+        {
+          "current": "0.25.10",
+          "latest": "0.27.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tree-sitter-powershell",
+      "uses": [
+        {
+          "current": "0.26.4",
+          "latest": "0.26.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "ts-rs",
+      "uses": [
+        {
+          "current": "11.1.0",
+          "latest": "12.0.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tungstenite",
+      "uses": [
+        {
+          "current": "0.27.0",
+          "latest": "0.30.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "two-face",
+      "uses": [
+        {
+          "current": "0.5.1",
+          "latest": "0.5.3+bat-0.27.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "uds_windows",
+      "uses": [
+        {
+          "current": "1.1.0",
+          "latest": "1.2.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicode-normalization",
+      "uses": [
+        {
+          "current": "0.1.25",
+          "latest": "0.1.26",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicode-segmentation",
+      "uses": [
+        {
+          "current": "1.12.0",
+          "latest": "1.13.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "unicode-width",
+      "uses": [
+        {
+          "current": "0.2.1",
+          "latest": "0.2.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "uuid",
+      "uses": [
+        {
+          "current": "1.20.0",
+          "latest": "1.29.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "v8",
+      "uses": [
+        {
+          "current": "152.2.0",
+          "latest": "158.0.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "vt100",
+      "uses": [
+        {
+          "current": "0.16.2",
+          "latest": "0.18.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "vtparse",
+      "uses": [
+        {
+          "current": "0.6.2",
+          "latest": "0.7.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "walkdir",
+      "uses": [
+        {
+          "current": "2.5.0",
+          "latest": "2.5.1",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "2.5.0",
+          "latest": "2.5.1",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webbrowser",
+      "uses": [
+        {
+          "current": "1.2.4",
+          "latest": "1.2.8",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "webrtc",
+      "uses": [
+        {
+          "current": "0.20.3",
+          "latest": "0.21.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "which",
+      "uses": [
+        {
+          "current": "8.0.0",
+          "latest": "8.0.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "whoami",
+      "uses": [
+        {
+          "current": "2.1.2",
+          "latest": "2.1.3",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "wildmatch",
+      "uses": [
+        {
+          "current": "2.6.1",
+          "latest": "2.7.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows",
+      "uses": [
+        {
+          "current": "0.62.2",
+          "latest": "0.101.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "windows-sys",
+      "uses": [
+        {
+          "current": "0.61.2",
+          "latest": "0.101.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "winreg",
+      "uses": [
+        {
+          "current": "0.55.0",
+          "latest": "0.56.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "wl-clipboard-rs",
+      "uses": [
+        {
+          "current": "0.9.3",
+          "latest": "0.9.5",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zeroize",
+      "uses": [
+        {
+          "current": "1.8.2",
+          "latest": "1.9.2",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zip",
+      "uses": [
+        {
+          "current": "9.0.5",
+          "latest": "9.9.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "zstd",
+      "uses": [
+        {
+          "current": "0.14.3",
+          "latest": "0.14.5",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/TheTitanrain/w32",
+      "uses": [
+        {
+          "current": "v0.0.0-20180517000239-4f5cfb03fabf",
+          "latest": "v0.0.0-20200114052255-2654d97dbd3d",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/agnivade/levenshtein",
+      "uses": [
+        {
+          "current": "v1.1.1",
+          "latest": "v1.2.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/buger/jsonparser",
+      "uses": [
+        {
+          "current": "v1.1.2",
+          "latest": "v1.6.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/bytedance/sonic",
+      "uses": [
+        {
+          "current": "v1.15.4",
+          "latest": "v1.15.5",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/bubbletea",
+      "uses": [
+        {
+          "current": "v1.3.10",
+          "latest": "v1.3.11",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/colorprofile",
+      "uses": [
+        {
+          "current": "v0.2.3-0.20250311203215-f60798e515dc",
+          "latest": "v0.4.3",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/lipgloss",
+      "uses": [
+        {
+          "current": "v1.1.0",
+          "latest": "v1.1.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/x/ansi",
+      "uses": [
+        {
+          "current": "v0.10.1",
+          "latest": "v0.12.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/x/cellbuf",
+      "uses": [
+        {
+          "current": "v0.0.13-0.20250311204145-2c3ea96c31dd",
+          "latest": "v0.0.15",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/charmbracelet/x/term",
+      "uses": [
+        {
+          "current": "v0.2.1",
+          "latest": "v0.2.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/containerd/console",
+      "uses": [
+        {
+          "current": "v1.0.3",
+          "latest": "v1.0.5",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/gin-contrib/cors",
+      "uses": [
+        {
+          "current": "v1.7.9",
+          "latest": "v1.7.11",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/gin-contrib/sse",
+      "uses": [
+        {
+          "current": "v1.1.2",
+          "latest": "v1.2.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/go-playground/validator/v10",
+      "uses": [
+        {
+          "current": "v10.30.5",
+          "latest": "v10.30.6",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/goccy/go-json",
+      "uses": [
+        {
+          "current": "v0.11.2",
+          "latest": "v0.12.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/klauspost/compress",
+      "uses": [
+        {
+          "current": "v1.20.3",
+          "latest": "v1.20.5",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/klauspost/cpuid/v2",
+      "uses": [
+        {
+          "current": "v2.4.1",
+          "latest": "v2.4.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/ledongthuc/pdf",
+      "uses": [
+        {
+          "current": "v0.0.0-20261020125853-5e46805f718e",
+          "latest": "v0.0.0-20261125152515-e8918f005efa",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/lucasb-eyer/go-colorful",
+      "uses": [
+        {
+          "current": "v1.2.0",
+          "latest": "v1.4.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/mailru/easyjson",
+      "uses": [
+        {
+          "current": "v0.7.7",
+          "latest": "v0.9.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/mattn/go-localereader",
+      "uses": [
+        {
+          "current": "v0.0.2-0.20220822084737-6bae6c923850",
+          "latest": "v0.0.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/mattn/go-runewidth",
+      "uses": [
+        {
+          "current": "v0.0.16",
+          "latest": "v0.0.31",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/mattn/go-sqlite3",
+      "uses": [
+        {
+          "current": "v1.14.52",
+          "latest": "v1.14.53",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/olekukonko/tablewriter",
+      "uses": [
+        {
+          "current": "v0.0.5",
+          "latest": "v1.1.5",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/quic-go/quic-go",
+      "uses": [
+        {
+          "current": "v0.64.1",
+          "latest": "v0.66.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/spf13/cobra",
+      "uses": [
+        {
+          "current": "v1.7.0",
+          "latest": "v1.10.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/spf13/pflag",
+      "uses": [
+        {
+          "current": "v1.0.5",
+          "latest": "v1.1.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/tkrajina/go-reflector",
+      "uses": [
+        {
+          "current": "v0.5.5",
+          "latest": "v0.5.8",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/tree-sitter/go-tree-sitter",
+      "uses": [
+        {
+          "current": "v0.25.0",
+          "latest": "v0.24.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/xo/terminfo",
+      "uses": [
+        {
+          "current": "v0.0.0-20220910002029-abceb7e1c41e",
+          "latest": "v1.3.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "go.mongodb.org/mongo-driver/v2",
+      "uses": [
+        {
+          "current": "v2.9.2",
+          "latest": "v2.10.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "go.yaml.in/yaml/v3",
+      "uses": [
+        {
+          "current": "v3.0.5",
+          "latest": "v3.0.6",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/arch",
+      "uses": [
+        {
+          "current": "v0.32.0",
+          "latest": "v0.33.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/exp",
+      "uses": [
+        {
+          "current": "v0.0.0-20250218142911-aa4b98e5adaa",
+          "latest": "v0.0.0-20261201173642-769317750722",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/image",
+      "uses": [
+        {
+          "current": "v0.47.0",
+          "latest": "v0.48.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/mod",
+      "uses": [
+        {
+          "current": "v0.42.0",
+          "latest": "v0.43.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "com.android.tools.build:gradle",
+      "uses": [
+        {
+          "current": "9.3.1",
+          "latest": "2.3.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "com.google.guava:guava",
+      "uses": [
+        {
+          "current": "28.1-android",
+          "latest": "33.8.0-jre",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "com.ibm.icu:icu4j",
+      "uses": [
+        {
+          "current": "69.1",
+          "latest": "79.1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "io.mockk:mockk",
+      "uses": [
+        {
+          "current": "1.14.11",
+          "latest": "1.9.kotlin12",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "junit:junit",
+      "uses": [
+        {
+          "current": "4.13.2",
+          "latest": "4.9",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "uses": [
+        {
+          "current": "2.4.10",
+          "latest": "2.5.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "uses": [
+        {
+          "current": "1.6.0",
+          "latest": "2.5.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "uses": [
+        {
+          "current": "1.11.0",
+          "latest": "1.13.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "org.mockito:mockito-core",
+      "uses": [
+        {
+          "current": "5.20.0",
+          "latest": "5.25.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "maven",
+      "name": "org.robolectric:robolectric",
+      "uses": [
+        {
+          "current": "4.17",
+          "latest": "4.18.1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/cli",
+      "uses": [
+        {
+          "current": "7.10.5",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/code-frame",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/core",
+      "uses": [
+        {
+          "current": "7.11.1",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/eslint-parser",
+      "uses": [
+        {
+          "current": "7.11.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/generator",
+      "uses": [
+        {
+          "current": "7.19.1",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/helper-module-imports",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/node",
+      "uses": [
+        {
+          "current": "7.14.7",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/parser",
+      "uses": [
+        {
+          "current": "7.11.3",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-external-helpers",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-proposal-class-properties",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "7.18.6",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-proposal-object-rest-spread",
+      "uses": [
+        {
+          "current": "7.11.0",
+          "latest": "7.20.7",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-syntax-jsx",
+      "uses": [
+        {
+          "current": "7.23.3",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-syntax-typescript",
+      "uses": [
+        {
+          "current": "7.14.5",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-arrow-functions",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-block-scoped-functions",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-block-scoping",
+      "uses": [
+        {
+          "current": "7.11.1",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-class-properties",
+      "uses": [
+        {
+          "current": "7.25.9",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-classes",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-destructuring",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-flow-strip-types",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-for-of",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-literals",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-modules-commonjs",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-object-super",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-parameters",
+      "uses": [
+        {
+          "current": "7.10.5",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-private-methods",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-react-jsx",
+      "uses": [
+        {
+          "current": "7.23.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-react-jsx-development",
+      "uses": [
+        {
+          "current": "7.22.5",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-react-jsx-source",
+      "uses": [
+        {
+          "current": "7.10.5",
+          "latest": "7.29.7",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-shorthand-properties",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-spread",
+      "uses": [
+        {
+          "current": "7.11.0",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/plugin-transform-template-literals",
+      "uses": [
+        {
+          "current": "7.10.5",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/preset-env",
+      "uses": [
+        {
+          "current": "7.26.9",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "7.26.9",
+          "latest": "8.1.5",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/preset-flow",
+      "uses": [
+        {
+          "current": "7.10.4",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/preset-react",
+      "uses": [
+        {
+          "current": "7.23.3",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/preset-typescript",
+      "uses": [
+        {
+          "current": "7.26.0",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/register",
+      "uses": [
+        {
+          "current": "7.14.5",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/runtime",
+      "uses": [
+        {
+          "current": "7.26.10",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/standalone",
+      "uses": [
+        {
+          "current": "7.0.0",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/traverse",
+      "uses": [
+        {
+          "current": "7.11.0",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/types",
+      "uses": [
+        {
+          "current": "7.19.0",
+          "latest": "8.1.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@braintree/sanitize-url",
+      "uses": [
+        {
+          "current": "6.0.2",
+          "latest": "7.1.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@chromatic-com/storybook",
+      "uses": [
+        {
+          "current": "4.0.1",
+          "latest": "5.6.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@codemirror/commands",
+      "uses": [
+        {
+          "current": "6.0.0",
+          "latest": "6.11.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@codemirror/language",
+      "uses": [
+        {
+          "current": "6.0.0",
+          "latest": "6.13.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@codemirror/state",
+      "uses": [
+        {
+          "current": "6.0.0",
+          "latest": "6.7.6",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@codemirror/view",
+      "uses": [
+        {
+          "current": "6.0.0",
+          "latest": "6.44.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@docmd/core",
+      "uses": [
+        {
+          "current": "0.8.6",
+          "latest": "0.10.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@docusaurus/core",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "3.10.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@docusaurus/module-type-aliases",
+      "uses": [
+        {
+          "current": "2.0.0-rc.1",
+          "latest": "3.10.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@docusaurus/preset-classic",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "3.10.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@docusaurus/theme-common",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "3.10.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@docusaurus/theme-live-codeblock",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "3.10.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@eslint/js",
+      "uses": [
+        {
+          "current": "9.28.0",
+          "latest": "10.0.1",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "9.13.0",
+          "latest": "10.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@excalidraw/excalidraw",
+      "uses": [
+        {
+          "current": "0.18.0",
+          "latest": "0.18.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@excalidraw/random-username",
+      "uses": [
+        {
+          "current": "1.1.0",
+          "latest": "1.2.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@headlessui/react",
+      "uses": [
+        {
+          "current": "2.2.4",
+          "latest": "2.2.10",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@heroicons/react",
+      "uses": [
+        {
+          "current": "1.0.6",
+          "latest": "2.2.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@jridgewell/sourcemap-codec",
+      "uses": [
+        {
+          "current": "1.5.5",
+          "latest": "1.6.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@lezer/highlight",
+      "uses": [
+        {
+          "current": "1.0.0",
+          "latest": "1.2.5",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@mdx-js/react",
+      "uses": [
+        {
+          "current": "1.6.22",
+          "latest": "3.1.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -71,9 +3246,431 @@
       "name": "@modelcontextprotocol/sdk",
       "uses": [
         {
+          "current": "1.9.0",
+          "latest": "1.32.2",
+          "project": "react/react@65cb72f3"
+        },
+        {
           "current": "1.24.0",
           "latest": "1.32.2",
           "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@monaco-editor/react",
+      "uses": [
+        {
+          "current": "4.8.0-rc.2",
+          "latest": "4.7.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@parcel/watcher",
+      "uses": [
+        {
+          "current": "2.1.0",
+          "latest": "2.6.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@playwright/test",
+      "uses": [
+        {
+          "current": "1.65.1",
+          "latest": "1.65.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@pmmmwh/react-refresh-webpack-plugin",
+      "uses": [
+        {
+          "current": "0.5.15",
+          "latest": "0.6.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@reach/menu-button",
+      "uses": [
+        {
+          "current": "0.16.1",
+          "latest": "0.18.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@reach/tooltip",
+      "uses": [
+        {
+          "current": "0.16.0",
+          "latest": "0.18.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rollup/plugin-babel",
+      "uses": [
+        {
+          "current": "6.0.3",
+          "latest": "7.2.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rollup/plugin-commonjs",
+      "uses": [
+        {
+          "current": "24.0.1",
+          "latest": "29.0.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rollup/plugin-node-resolve",
+      "uses": [
+        {
+          "current": "15.0.1",
+          "latest": "16.0.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rollup/plugin-replace",
+      "uses": [
+        {
+          "current": "5.0.2",
+          "latest": "6.0.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@rollup/plugin-typescript",
+      "uses": [
+        {
+          "current": "12.1.2",
+          "latest": "12.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@sentry/browser",
+      "uses": [
+        {
+          "current": "9.0.1",
+          "latest": "11.23.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@size-limit/preset-big-lib",
+      "uses": [
+        {
+          "current": "9.0.0",
+          "latest": "14.3.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@storybook/addon-a11y",
+      "uses": [
+        {
+          "current": "9.0.14",
+          "latest": "11.0.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@storybook/addon-docs",
+      "uses": [
+        {
+          "current": "9.0.14",
+          "latest": "11.0.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@storybook/addon-onboarding",
+      "uses": [
+        {
+          "current": "9.0.14",
+          "latest": "11.0.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@storybook/addon-vitest",
+      "uses": [
+        {
+          "current": "9.0.14",
+          "latest": "11.0.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@storybook/react-vite",
+      "uses": [
+        {
+          "current": "9.0.14",
+          "latest": "11.0.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@svgr/webpack",
+      "uses": [
+        {
+          "current": "5.5.0",
+          "latest": "8.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tailwindcss/typography",
+      "uses": [
+        {
+          "current": "0.5.16",
+          "latest": "0.5.20",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tailwindcss/vite",
+      "uses": [
+        {
+          "current": "4.1.11",
+          "latest": "4.3.5",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tanstack/react-query",
+      "uses": [
+        {
+          "current": "5.80.7",
+          "latest": "5.108.4",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tanstack/react-router",
+      "uses": [
+        {
+          "current": "1.120.20",
+          "latest": "1.170.46",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tanstack/react-router-devtools",
+      "uses": [
+        {
+          "current": "1.120.20",
+          "latest": "1.167.4",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tanstack/router-plugin",
+      "uses": [
+        {
+          "current": "1.120.20",
+          "latest": "1.170.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/dom",
+      "uses": [
+        {
+          "current": "10.4.0",
+          "latest": "10.4.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/jest-dom",
+      "uses": [
+        {
+          "current": "5.14.1",
+          "latest": "8.0.0",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "6.6.3",
+          "latest": "8.0.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/react",
+      "uses": [
+        {
+          "current": "13.0.0",
+          "latest": "16.3.3",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "16.2.0",
+          "latest": "16.3.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/user-event",
+      "uses": [
+        {
+          "current": "13.2.1",
+          "latest": "14.6.14",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tsconfig/docusaurus",
+      "uses": [
+        {
+          "current": "1.0.5",
+          "latest": "2.0.10",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tsconfig/strictest",
+      "uses": [
+        {
+          "current": "2.0.5",
+          "latest": "2.0.9",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/babel__code-frame",
+      "uses": [
+        {
+          "current": "7.0.6",
+          "latest": "7.27.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/chai",
+      "uses": [
+        {
+          "current": "4.3.0",
+          "latest": "5.2.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/estree",
+      "uses": [
+        {
+          "current": "1.0.6",
+          "latest": "1.0.11",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/fbt",
+      "uses": [
+        {
+          "current": "1.0.4",
+          "latest": "1.0.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/glob",
+      "uses": [
+        {
+          "current": "8.1.0",
+          "latest": "9.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/invariant",
+      "uses": [
+        {
+          "current": "2.2.35",
+          "latest": "2.2.37",
+          "project": "react/react@65cb72f3"
         }
       ]
     },
@@ -84,7 +3681,39 @@
         {
           "current": "29.5.14",
           "latest": "30.0.0",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "29.5.14",
+          "latest": "30.0.0",
           "project": "openai/codex@5a118783"
+        },
+        {
+          "current": "27.4.0",
+          "latest": "30.0.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/lodash.debounce",
+      "uses": [
+        {
+          "current": "4.0.8",
+          "latest": "4.0.9",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/lodash.throttle",
+      "uses": [
+        {
+          "current": "4.1.7",
+          "latest": "4.1.9",
+          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -93,9 +3722,897 @@
       "name": "@types/node",
       "uses": [
         {
+          "current": "24.7.2",
+          "latest": "26.6.11",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "24.9.2",
+          "latest": "26.6.11",
+          "project": "krahets/hello-algo@e6bd76fb"
+        },
+        {
+          "current": "20.2.5",
+          "latest": "26.6.11",
+          "project": "react/react@65cb72f3"
+        },
+        {
           "current": "20.19.18",
           "latest": "26.6.11",
           "project": "openai/codex@5a118783"
+        },
+        {
+          "current": "22.13.10",
+          "latest": "26.6.11",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/pako",
+      "uses": [
+        {
+          "current": "2.0.3",
+          "latest": "3.0.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/parcel-env",
+      "uses": [
+        {
+          "current": "0.0.6",
+          "latest": "0.0.9",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/pica",
+      "uses": [
+        {
+          "current": "5.1.3",
+          "latest": "9.0.5",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "uses": [
+        {
+          "current": "19.1.7",
+          "latest": "19.3.3",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "19",
+          "latest": "19.3.3",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "19.0.10",
+          "latest": "19.3.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react-dom",
+      "uses": [
+        {
+          "current": "19.1.6",
+          "latest": "19.3.0",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "19",
+          "latest": "19.3.0",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "19.0.4",
+          "latest": "19.3.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react-test-renderer",
+      "uses": [
+        {
+          "current": "19.1.0",
+          "latest": "19.3.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/resize-observer-browser",
+      "uses": [
+        {
+          "current": "0.1.7",
+          "latest": "0.1.11",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/vscode",
+      "uses": [
+        {
+          "current": "1.96.0",
+          "latest": "1.146.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@typescript-eslint/eslint-plugin",
+      "uses": [
+        {
+          "current": "6.21.0",
+          "latest": "8.74.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@typescript-eslint/parser",
+      "uses": [
+        {
+          "current": "6.21.0",
+          "latest": "8.74.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@use-gesture/react",
+      "uses": [
+        {
+          "current": "10.2.22",
+          "latest": "10.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitejs/plugin-react",
+      "uses": [
+        {
+          "current": "4.5.1",
+          "latest": "6.3.1",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "3.1.0",
+          "latest": "6.3.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/browser",
+      "uses": [
+        {
+          "current": "3.2.4",
+          "latest": "5.1.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/coverage-v8",
+      "uses": [
+        {
+          "current": "3.2.4",
+          "latest": "5.1.2",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "3.0.7",
+          "latest": "5.1.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/ui",
+      "uses": [
+        {
+          "current": "3.2.4",
+          "latest": "5.1.2",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "2.0.5",
+          "latest": "5.1.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vscode/test-cli",
+      "uses": [
+        {
+          "current": "0.0.10",
+          "latest": "0.0.15",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vscode/test-electron",
+      "uses": [
+        {
+          "current": "2.4.1",
+          "latest": "3.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "acorn-jsx",
+      "uses": [
+        {
+          "current": "5.2.0",
+          "latest": "5.3.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "acorn-loose",
+      "uses": [
+        {
+          "current": "8.3.0",
+          "latest": "8.5.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "algoliasearch",
+      "uses": [
+        {
+          "current": "5.23.3",
+          "latest": "5.65.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "archiver",
+      "uses": [
+        {
+          "current": "3.0.0",
+          "latest": "8.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "art",
+      "uses": [
+        {
+          "current": "0.10.1",
+          "latest": "0.10.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "autocannon",
+      "uses": [
+        {
+          "current": "8.0.0",
+          "latest": "9.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "autoprefixer",
+      "uses": [
+        {
+          "current": "10.4.21",
+          "latest": "10.7.1",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "10.4.13",
+          "latest": "10.7.1",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "10.4.7",
+          "latest": "10.7.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-core",
+      "uses": [
+        {
+          "current": "7.0.0-bridge",
+          "latest": "6.26.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-eslint",
+      "uses": [
+        {
+          "current": "9.0.0",
+          "latest": "10.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-jest",
+      "uses": [
+        {
+          "current": "30.4.1",
+          "latest": "30.5.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-loader",
+      "uses": [
+        {
+          "current": "8.0.4",
+          "latest": "10.1.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-plugin-syntax-hermes-parser",
+      "uses": [
+        {
+          "current": "0.36.1",
+          "latest": "0.37.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-plugin-syntax-trailing-function-commas",
+      "uses": [
+        {
+          "current": "6.5.0",
+          "latest": "6.22.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-preset-minify",
+      "uses": [
+        {
+          "current": "0.5.1",
+          "latest": "0.5.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "babel-preset-react-app",
+      "uses": [
+        {
+          "current": "10.0.0",
+          "latest": "10.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "body-parser",
+      "uses": [
+        {
+          "current": "1.20.1",
+          "latest": "2.4.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "browser-fs-access",
+      "uses": [
+        {
+          "current": "0.38.0",
+          "latest": "0.39.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "browserify",
+      "uses": [
+        {
+          "current": "13.3.0",
+          "latest": "17.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "browserslist",
+      "uses": [
+        {
+          "current": "4.18.1",
+          "latest": "4.29.6",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "brunch",
+      "uses": [
+        {
+          "current": "2.9.1",
+          "latest": "5.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "camelcase",
+      "uses": [
+        {
+          "current": "6.2.1",
+          "latest": "10.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "canvas",
+      "uses": [
+        {
+          "current": "3.1.0",
+          "latest": "3.2.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chai",
+      "uses": [
+        {
+          "current": "4.3.6",
+          "latest": "6.3.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chalk",
+      "uses": [
+        {
+          "current": "3.0.0",
+          "latest": "6.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cheerio",
+      "uses": [
+        {
+          "current": "1.0.0",
+          "latest": "1.2.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chrome-devtools-mcp",
+      "uses": [
+        {
+          "current": "1.8.0",
+          "latest": "1.15.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "chrome-launcher",
+      "uses": [
+        {
+          "current": "0.10.5",
+          "latest": "1.2.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "classnames",
+      "uses": [
+        {
+          "current": "2.2.5",
+          "latest": "2.5.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cli-spinners",
+      "uses": [
+        {
+          "current": "1.1.0",
+          "latest": "3.4.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cli-table",
+      "uses": [
+        {
+          "current": "0.3.1",
+          "latest": "0.3.11",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "clsx",
+      "uses": [
+        {
+          "current": "1.2.1",
+          "latest": "2.1.1",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "1.1.1",
+          "latest": "2.1.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "codemirror",
+      "uses": [
+        {
+          "current": "5.40.0",
+          "latest": "6.0.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "command-line-args",
+      "uses": [
+        {
+          "current": "4.0.7",
+          "latest": "6.0.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "command-line-usage",
+      "uses": [
+        {
+          "current": "4.0.1",
+          "latest": "7.0.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "compare-versions",
+      "uses": [
+        {
+          "current": "5.0.3",
+          "latest": "6.1.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "compression",
+      "uses": [
+        {
+          "current": "1.7.4",
+          "latest": "1.8.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "concurrently",
+      "uses": [
+        {
+          "current": "3.1.0",
+          "latest": "10.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "confusing-browser-globals",
+      "uses": [
+        {
+          "current": "1.0.9",
+          "latest": "1.0.11",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "core-js",
+      "uses": [
+        {
+          "current": "3.6.4",
+          "latest": "3.51.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "create-react-class",
+      "uses": [
+        {
+          "current": "15.6.3",
+          "latest": "15.7.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cross-env",
+      "uses": [
+        {
+          "current": "7.0.3",
+          "latest": "10.1.0",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "7.0.3",
+          "latest": "10.1.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cross-spawn",
+      "uses": [
+        {
+          "current": "7.0.6",
+          "latest": "8.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "crx",
+      "uses": [
+        {
+          "current": "5.0.0",
+          "latest": "5.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "css-minimizer-webpack-plugin",
+      "uses": [
+        {
+          "current": "3.2.0",
+          "latest": "8.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "csstype",
+      "uses": [
+        {
+          "current": "3.1.3",
+          "latest": "3.2.4",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dagre",
+      "uses": [
+        {
+          "current": "0.7.4",
+          "latest": "0.8.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "diff",
+      "uses": [
+        {
+          "current": "3.5.0",
+          "latest": "9.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "docusaurus-plugin-sass",
+      "uses": [
+        {
+          "current": "0.2.3",
+          "latest": "0.2.7",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dompurify",
+      "uses": [
+        {
+          "current": "3.4.17",
+          "latest": "3.5.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dotenv",
+      "uses": [
+        {
+          "current": "10.0.0",
+          "latest": "18.0.10",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "16.0.1",
+          "latest": "18.0.10",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dotenv-expand",
+      "uses": [
+        {
+          "current": "5.1.0",
+          "latest": "1000.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "electron",
+      "uses": [
+        {
+          "current": "39.8.10",
+          "latest": "45.6.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "envify",
+      "uses": [
+        {
+          "current": "4.0.0",
+          "latest": "4.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "error-stack-parser",
+      "uses": [
+        {
+          "current": "2.0.6",
+          "latest": "2.1.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "esbuild",
+      "uses": [
+        {
+          "current": "0.25.0",
+          "latest": "0.28.2",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "0.19.10",
+          "latest": "0.28.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "esbuild-sass-plugin",
+      "uses": [
+        {
+          "current": "2.16.0",
+          "latest": "3.7.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -104,9 +4621,35 @@
       "name": "eslint",
       "uses": [
         {
+          "current": "9.28.0",
+          "latest": "10.16.0",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "7.7.0",
+          "latest": "10.16.0",
+          "project": "react/react@65cb72f3"
+        },
+        {
           "current": "9.36.0",
           "latest": "10.16.0",
           "project": "openai/codex@5a118783"
+        },
+        {
+          "current": "7.32.0",
+          "latest": "10.16.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-config-next",
+      "uses": [
+        {
+          "current": "15.5.2",
+          "latest": "16.5.0",
+          "project": "react/react@65cb72f3"
         }
       ]
     },
@@ -115,9 +4658,63 @@
       "name": "eslint-config-prettier",
       "uses": [
         {
+          "current": "6.9.0",
+          "latest": "10.1.9",
+          "project": "react/react@65cb72f3"
+        },
+        {
           "current": "9.1.2",
           "latest": "10.1.9",
           "project": "openai/codex@5a118783"
+        },
+        {
+          "current": "8.5.0",
+          "latest": "10.1.9",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-babel",
+      "uses": [
+        {
+          "current": "5.3.0",
+          "latest": "5.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-eslint-plugin",
+      "uses": [
+        {
+          "current": "3.5.3",
+          "latest": "7.6.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-ft-flow",
+      "uses": [
+        {
+          "current": "2.0.3",
+          "latest": "3.0.11",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-import",
+      "uses": [
+        {
+          "current": "2.31.0",
+          "latest": "2.32.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -126,9 +4723,36 @@
       "name": "eslint-plugin-jest",
       "uses": [
         {
+          "current": "28.4.0",
+          "latest": "29.17.2",
+          "project": "react/react@65cb72f3"
+        },
+        {
           "current": "29.0.1",
           "latest": "29.17.2",
           "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-no-for-of-loops",
+      "uses": [
+        {
+          "current": "1.0.0",
+          "latest": "1.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-no-function-declare-after-return",
+      "uses": [
+        {
+          "current": "1.0.0",
+          "latest": "1.1.0",
+          "project": "react/react@65cb72f3"
         }
       ]
     },
@@ -145,8 +4769,480 @@
     },
     {
       "ecosystem": "npm",
+      "name": "eslint-plugin-prettier",
+      "uses": [
+        {
+          "current": "3.3.1",
+          "latest": "5.5.7",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-react",
+      "uses": [
+        {
+          "current": "6.7.1",
+          "latest": "7.37.5",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "7.32.2",
+          "latest": "7.37.5",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-react-hooks",
+      "uses": [
+        {
+          "current": "5.2.0",
+          "latest": "7.1.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-react-hooks-published",
+      "uses": [
+        {
+          "current": "5.2.0",
+          "latest": "0.0.1-security",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-react-refresh",
+      "uses": [
+        {
+          "current": "0.4.20",
+          "latest": "0.5.8",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-storybook",
+      "uses": [
+        {
+          "current": "9.0.14",
+          "latest": "11.0.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-v7",
+      "uses": [
+        {
+          "current": "7.7.0",
+          "latest": "0.0.1-security",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-v9",
+      "uses": [
+        {
+          "current": "9.0.0",
+          "latest": "0.0.1-security",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "express",
+      "uses": [
+        {
+          "current": "4.14.0",
+          "latest": "5.3.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fake-indexeddb",
+      "uses": [
+        {
+          "current": "3.1.7",
+          "latest": "6.2.8",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fast-glob",
+      "uses": [
+        {
+          "current": "3.3.2",
+          "latest": "3.3.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "file-loader",
+      "uses": [
+        {
+          "current": "6.1.0",
+          "latest": "6.2.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "file-saver",
+      "uses": [
+        {
+          "current": "1.3.3",
+          "latest": "2.0.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "filesize",
+      "uses": [
+        {
+          "current": "6.0.1",
+          "latest": "11.0.35",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "firebase",
+      "uses": [
+        {
+          "current": "11.3.1",
+          "latest": "13.4.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flow-bin",
+      "uses": [
+        {
+          "current": "0.317.0",
+          "latest": "0.344.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "flow-remove-types",
+      "uses": [
+        {
+          "current": "2.317.0",
+          "latest": "2.344.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "folder-hash",
+      "uses": [
+        {
+          "current": "2.1.2",
+          "latest": "4.1.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fonteditor-core",
+      "uses": [
+        {
+          "current": "2.4.0",
+          "latest": "2.6.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "framer-motion",
+      "uses": [
+        {
+          "current": "12.17.0",
+          "latest": "14.14.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "fs-extra",
+      "uses": [
+        {
+          "current": "4.0.2",
+          "latest": "11.4.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "glob",
+      "uses": [
+        {
+          "current": "7.1.6",
+          "latest": "15.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "glob-stream",
+      "uses": [
+        {
+          "current": "6.1.0",
+          "latest": "8.0.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "globals",
+      "uses": [
+        {
+          "current": "16.2.0",
+          "latest": "17.15.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "google-closure-compiler",
+      "uses": [
+        {
+          "current": "20230206.0.0",
+          "latest": "20261201.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "gzip-size",
+      "uses": [
+        {
+          "current": "5.1.1",
+          "latest": "7.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "harfbuzzjs",
+      "uses": [
+        {
+          "current": "0.3.6",
+          "latest": "1.6.4",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "hermes-eslint",
+      "uses": [
+        {
+          "current": "0.36.1",
+          "latest": "0.37.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "hermes-parser",
+      "uses": [
+        {
+          "current": "0.36.1",
+          "latest": "0.37.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "html-to-text",
+      "uses": [
+        {
+          "current": "9.0.5",
+          "latest": "10.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "html-webpack-plugin",
+      "uses": [
+        {
+          "current": "5.5.0",
+          "latest": "5.6.8",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "http-proxy-middleware",
+      "uses": [
+        {
+          "current": "3.0.3",
+          "latest": "4.2.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "http-server",
+      "uses": [
+        {
+          "current": "0.10.0",
+          "latest": "14.1.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "http2",
+      "uses": [
+        {
+          "current": "3.3.6",
+          "latest": "3.3.7",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "husky",
+      "uses": [
+        {
+          "current": "7.0.4",
+          "latest": "9.1.7",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "i18next-browser-languagedetector",
+      "uses": [
+        {
+          "current": "6.1.4",
+          "latest": "8.3.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "idb-keyval",
+      "uses": [
+        {
+          "current": "6.0.3",
+          "latest": "6.3.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "image-blob-reduce",
+      "uses": [
+        {
+          "current": "3.0.1",
+          "latest": "5.0.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "immutable",
+      "uses": [
+        {
+          "current": "4.3.9",
+          "latest": "5.2.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "inquirer",
+      "uses": [
+        {
+          "current": "8.1.2",
+          "latest": "14.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "internal-ip",
+      "uses": [
+        {
+          "current": "6.2.0",
+          "latest": "9.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "javascript-brunch",
+      "uses": [
+        {
+          "current": "2.0.0",
+          "latest": "2.10.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
       "name": "jest",
       "uses": [
+        {
+          "current": "30.4.1",
+          "latest": "30.5.2",
+          "project": "react/react@65cb72f3"
+        },
         {
           "current": "29.7.0",
           "latest": "30.5.2",
@@ -156,12 +5252,1242 @@
     },
     {
       "ecosystem": "npm",
+      "name": "jest-cli",
+      "uses": [
+        {
+          "current": "30.4.1",
+          "latest": "30.5.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest-diff",
+      "uses": [
+        {
+          "current": "30.4.1",
+          "latest": "30.5.2",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "29.7.0",
+          "latest": "30.5.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest-environment-jsdom",
+      "uses": [
+        {
+          "current": "30.4.1",
+          "latest": "30.5.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest-fetch-mock",
+      "uses": [
+        {
+          "current": "3.0.3",
+          "latest": "4.2.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest-resolve",
+      "uses": [
+        {
+          "current": "27.4.2",
+          "latest": "30.5.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest-snapshot-serializer-raw",
+      "uses": [
+        {
+          "current": "1.2.0",
+          "latest": "2.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest-watch-typeahead",
+      "uses": [
+        {
+          "current": "1.0.0",
+          "latest": "3.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jiti",
+      "uses": [
+        {
+          "current": "2.4.2",
+          "latest": "2.7.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jotai",
+      "uses": [
+        {
+          "current": "2.11.0",
+          "latest": "3.1.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jotai-scope",
+      "uses": [
+        {
+          "current": "0.7.2",
+          "latest": "0.12.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jsdom",
+      "uses": [
+        {
+          "current": "22.1.0",
+          "latest": "31.0.1",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "22.1.0",
+          "latest": "31.0.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "katex",
+      "uses": [
+        {
+          "current": "0.16.22",
+          "latest": "0.19.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lighthouse",
+      "uses": [
+        {
+          "current": "3.2.1",
+          "latest": "13.7.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lint-staged",
+      "uses": [
+        {
+          "current": "12.3.7",
+          "latest": "17.6.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "log-update",
+      "uses": [
+        {
+          "current": "2.1.0",
+          "latest": "8.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lru-cache",
+      "uses": [
+        {
+          "current": "11.2.2",
+          "latest": "11.5.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "micromark-extension-llm-math",
+      "uses": [
+        {
+          "current": "3.1.0",
+          "latest": "3.1.1-20250610",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mime",
+      "uses": [
+        {
+          "current": "1.3.6",
+          "latest": "4.1.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mini-css-extract-plugin",
+      "uses": [
+        {
+          "current": "2.7.7",
+          "latest": "2.10.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "minimatch",
+      "uses": [
+        {
+          "current": "3.0.4",
+          "latest": "11.0.10",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "minimist",
+      "uses": [
+        {
+          "current": "1.2.3",
+          "latest": "1.2.8",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mkdirp",
+      "uses": [
+        {
+          "current": "0.5.1",
+          "latest": "3.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "mocha",
+      "uses": [
+        {
+          "current": "11.0.1",
+          "latest": "12.0.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "monaco-editor",
+      "uses": [
+        {
+          "current": "0.57.0",
+          "latest": "0.58.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        },
+        {
+          "current": "0.52.0",
+          "latest": "0.58.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "monaco-editor-webpack-plugin",
+      "uses": [
+        {
+          "current": "7.1.0",
+          "latest": "7.1.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nanoid",
+      "uses": [
+        {
+          "current": "3.3.8",
+          "latest": "6.0.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "neo-async",
+      "uses": [
+        {
+          "current": "2.6.1",
+          "latest": "2.6.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "next",
+      "uses": [
+        {
+          "current": "15.5.9",
+          "latest": "16.5.0",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "14.1",
+          "latest": "16.5.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "node-fetch",
+      "uses": [
+        {
+          "current": "1.6.3",
+          "latest": "3.3.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nodegit",
+      "uses": [
+        {
+          "current": "0.18.3",
+          "latest": "0.27.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nodemon",
+      "uses": [
+        {
+          "current": "2.0.6",
+          "latest": "3.1.14",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "notistack",
+      "uses": [
+        {
+          "current": "3.0.0-alpha.7",
+          "latest": "3.0.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "nullthrows",
+      "uses": [
+        {
+          "current": "1.0.0",
+          "latest": "1.1.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ollama",
+      "uses": [
+        {
+          "current": "0.6.0",
+          "latest": "0.6.4",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "open",
+      "uses": [
+        {
+          "current": "7.0.2",
+          "latest": "11.0.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ora",
+      "uses": [
+        {
+          "current": "5.4.1",
+          "latest": "10.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "os-name",
+      "uses": [
+        {
+          "current": "3.1.0",
+          "latest": "7.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pako",
+      "uses": [
+        {
+          "current": "2.0.3",
+          "latest": "3.0.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "path2d-polyfill",
+      "uses": [
+        {
+          "current": "2.0.1",
+          "latest": "3.2.4",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "perfect-freehand",
+      "uses": [
+        {
+          "current": "1.2.0",
+          "latest": "1.2.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pica",
+      "uses": [
+        {
+          "current": "7.1.1",
+          "latest": "10.0.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "playwright",
+      "uses": [
+        {
+          "current": "1.53.2",
+          "latest": "1.65.2",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "1.58.2",
+          "latest": "1.65.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss",
+      "uses": [
+        {
+          "current": "8.4.4",
+          "latest": "8.5.34",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss-loader",
+      "uses": [
+        {
+          "current": "6.2.1",
+          "latest": "8.2.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss-normalize",
+      "uses": [
+        {
+          "current": "10.0.1",
+          "latest": "13.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss-preset-env",
+      "uses": [
+        {
+          "current": "10.2.4",
+          "latest": "11.6.3",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "7.0.1",
+          "latest": "11.6.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
       "name": "prettier",
       "uses": [
+        {
+          "current": "3.3.3",
+          "latest": "3.10.2",
+          "project": "react/react@65cb72f3"
+        },
         {
           "current": "3.5.3",
           "latest": "3.10.2",
           "project": "openai/codex@5a118783"
+        },
+        {
+          "current": "2.6.2",
+          "latest": "3.10.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "prettier-plugin-hermes-parser",
+      "uses": [
+        {
+          "current": "0.36.1",
+          "latest": "0.37.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pretty-format",
+      "uses": [
+        {
+          "current": "30.4.1",
+          "latest": "30.5.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "prism-react-renderer",
+      "uses": [
+        {
+          "current": "1.3.5",
+          "latest": "2.4.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "progress-estimator",
+      "uses": [
+        {
+          "current": "0.2.1",
+          "latest": "0.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "prop-types",
+      "uses": [
+        {
+          "current": "15.6.2",
+          "latest": "15.8.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "puppeteer",
+      "uses": [
+        {
+          "current": "1.13.0",
+          "latest": "26.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "pushstate-server",
+      "uses": [
+        {
+          "current": "3.0.1",
+          "latest": "3.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "query-string",
+      "uses": [
+        {
+          "current": "4.2.3",
+          "latest": "10.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "radix-ui",
+      "uses": [
+        {
+          "current": "1.4.3",
+          "latest": "1.8.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "raw-loader",
+      "uses": [
+        {
+          "current": "3.1.0",
+          "latest": "4.0.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "re-resizable",
+      "uses": [
+        {
+          "current": "6.9.16",
+          "latest": "6.11.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "uses": [
+        {
+          "current": "19.1.0",
+          "latest": "19.3.1",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "19.0.0",
+          "latest": "19.3.1",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "19.0.0",
+          "latest": "19.3.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-15",
+      "uses": [
+        {
+          "current": "15",
+          "latest": "0.2.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-17",
+      "uses": [
+        {
+          "current": "17",
+          "latest": "0.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-art",
+      "uses": [
+        {
+          "current": "19.0.0",
+          "latest": "19.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "uses": [
+        {
+          "current": "19.1.0",
+          "latest": "19.3.1",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "19.0.0",
+          "latest": "19.3.1",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "19.0.0",
+          "latest": "19.3.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-draggable",
+      "uses": [
+        {
+          "current": "2.2.6",
+          "latest": "4.7.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-error-boundary",
+      "uses": [
+        {
+          "current": "3.1.3",
+          "latest": "6.1.6",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-is",
+      "uses": [
+        {
+          "current": "19.3.0",
+          "latest": "19.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-markdown",
+      "uses": [
+        {
+          "current": "3.2.0",
+          "latest": "10.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-motion",
+      "uses": [
+        {
+          "current": "0.5.0",
+          "latest": "0.5.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-native-web",
+      "uses": [
+        {
+          "current": "0.0.0-26873b469",
+          "latest": "0.21.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-redux",
+      "uses": [
+        {
+          "current": "7.2.1",
+          "latest": "9.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-refresh",
+      "uses": [
+        {
+          "current": "0.11.0",
+          "latest": "0.19.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-router-dom",
+      "uses": [
+        {
+          "current": "5.2.0",
+          "latest": "7.18.7",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-test-renderer",
+      "uses": [
+        {
+          "current": "19.1.0",
+          "latest": "19.3.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-virtualized",
+      "uses": [
+        {
+          "current": "9.9.0",
+          "latest": "10.0.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-virtualized-auto-sizer",
+      "uses": [
+        {
+          "current": "1.0.23",
+          "latest": "2.0.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-window",
+      "uses": [
+        {
+          "current": "1.8.10",
+          "latest": "2.5.4",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "redux",
+      "uses": [
+        {
+          "current": "4.0.5",
+          "latest": "5.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rehype-prism-plus",
+      "uses": [
+        {
+          "current": "2.0.1",
+          "latest": "2.0.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "requirejs",
+      "uses": [
+        {
+          "current": "2.3.2",
+          "latest": "2.3.8",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "resolve",
+      "uses": [
+        {
+          "current": "1.12.0",
+          "latest": "1.22.14",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "resolve-url-loader",
+      "uses": [
+        {
+          "current": "4.0.0",
+          "latest": "5.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rimraf",
+      "uses": [
+        {
+          "current": "3.0.0",
+          "latest": "6.1.4",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "5.0.0",
+          "latest": "6.1.4",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rollup",
+      "uses": [
+        {
+          "current": "3.29.5",
+          "latest": "4.69.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rollup-plugin-dts",
+      "uses": [
+        {
+          "current": "6.1.1",
+          "latest": "6.5.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rollup-plugin-prettier",
+      "uses": [
+        {
+          "current": "4.1.1",
+          "latest": "4.2.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rollup-plugin-strip-banner",
+      "uses": [
+        {
+          "current": "3.0.0",
+          "latest": "3.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "roughjs",
+      "uses": [
+        {
+          "current": "4.6.4",
+          "latest": "4.6.6",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rsc-html-stream",
+      "uses": [
+        {
+          "current": "0.0.4",
+          "latest": "0.0.8",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rxjs",
+      "uses": [
+        {
+          "current": "5.5.6",
+          "latest": "7.8.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "sass",
+      "uses": [
+        {
+          "current": "1.51.0",
+          "latest": "1.108.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "sass-loader",
+      "uses": [
+        {
+          "current": "12.3.0",
+          "latest": "17.1.1",
+          "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "10.4.1",
+          "latest": "17.1.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "scheduler-0-13",
+      "uses": [
+        {
+          "current": "0.13.0",
+          "latest": "0.0.1-security",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "semver",
+      "uses": [
+        {
+          "current": "7.1.1",
+          "latest": "7.8.6",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "shell-quote",
+      "uses": [
+        {
+          "current": "1.11.0",
+          "latest": "1.12.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "shelljs",
+      "uses": [
+        {
+          "current": "0.8.5",
+          "latest": "0.10.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "size-limit",
+      "uses": [
+        {
+          "current": "9.0.0",
+          "latest": "14.3.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "socket.io-client",
+      "uses": [
+        {
+          "current": "4.7.2",
+          "latest": "4.8.4",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "source-map-js",
+      "uses": [
+        {
+          "current": "0.6.2",
+          "latest": "1.3.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "source-map-loader",
+      "uses": [
+        {
+          "current": "3.0.0",
+          "latest": "5.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "storybook",
+      "uses": [
+        {
+          "current": "9.0.14",
+          "latest": "11.0.2",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "streamdown",
+      "uses": [
+        {
+          "current": "1.4.0",
+          "latest": "2.8.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "systemjs-builder",
+      "uses": [
+        {
+          "current": "0.15.34",
+          "latest": "0.16.15",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tailwindcss",
+      "uses": [
+        {
+          "current": "4.1.11",
+          "latest": "4.3.5",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "3.0.2",
+          "latest": "4.3.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "through2",
+      "uses": [
+        {
+          "current": "3.0.1",
+          "latest": "5.0.13",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tmp",
+      "uses": [
+        {
+          "current": "0.1.0",
+          "latest": "0.2.7",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "to-fast-properties",
+      "uses": [
+        {
+          "current": "2.0.0",
+          "latest": "4.0.0",
+          "project": "react/react@65cb72f3"
         }
       ]
     },
@@ -169,6 +6495,11 @@
       "ecosystem": "npm",
       "name": "ts-jest",
       "uses": [
+        {
+          "current": "29.3.2",
+          "latest": "29.4.15",
+          "project": "react/react@65cb72f3"
+        },
         {
           "current": "29.3.4",
           "latest": "29.4.15",
@@ -192,6 +6523,11 @@
       "name": "tsup",
       "uses": [
         {
+          "current": "8.4.0",
+          "latest": "9.0.0",
+          "project": "react/react@65cb72f3"
+        },
+        {
           "current": "8.5.0",
           "latest": "9.0.0",
           "project": "openai/codex@5a118783"
@@ -203,9 +6539,29 @@
       "name": "typescript",
       "uses": [
         {
+          "current": "5.8.3",
+          "latest": "7.0.2",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "5.9.3",
+          "latest": "7.0.2",
+          "project": "krahets/hello-algo@e6bd76fb"
+        },
+        {
+          "current": "5.4.3",
+          "latest": "7.0.2",
+          "project": "react/react@65cb72f3"
+        },
+        {
           "current": "5.9.2",
           "latest": "7.0.2",
           "project": "openai/codex@5a118783"
+        },
+        {
+          "current": "5.9.3",
+          "latest": "7.0.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -213,6 +6569,16 @@
       "ecosystem": "npm",
       "name": "typescript-eslint",
       "uses": [
+        {
+          "current": "8.34.0",
+          "latest": "8.74.0",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "8.16.0",
+          "latest": "8.74.0",
+          "project": "react/react@65cb72f3"
+        },
         {
           "current": "8.45.0",
           "latest": "8.74.0",
@@ -222,8 +6588,359 @@
     },
     {
       "ecosystem": "npm",
+      "name": "undici",
+      "uses": [
+        {
+          "current": "5.28.4",
+          "latest": "8.14.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "uqr",
+      "uses": [
+        {
+          "current": "0.1.2",
+          "latest": "0.1.3",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "use-sync-external-store",
+      "uses": [
+        {
+          "current": "1.5.0",
+          "latest": "1.7.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "util",
+      "uses": [
+        {
+          "current": "0.10.4",
+          "latest": "0.12.5",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "victory",
+      "uses": [
+        {
+          "current": "0.25.6",
+          "latest": "38.1.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite-plugin-checker",
+      "uses": [
+        {
+          "current": "0.7.2",
+          "latest": "1.1.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite-plugin-ejs",
+      "uses": [
+        {
+          "current": "1.7.0",
+          "latest": "2.0.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite-plugin-pwa",
+      "uses": [
+        {
+          "current": "0.21.1",
+          "latest": "2.0.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite-plugin-sitemap",
+      "uses": [
+        {
+          "current": "0.7.1",
+          "latest": "0.11.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite-plugin-svgr",
+      "uses": [
+        {
+          "current": "4.2.0",
+          "latest": "5.2.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite-tsconfig-paths",
+      "uses": [
+        {
+          "current": "5.1.4",
+          "latest": "6.1.1",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vitest",
+      "uses": [
+        {
+          "current": "3.2.4",
+          "latest": "5.1.2",
+          "project": "ollama/ollama@e0e73013"
+        },
+        {
+          "current": "3.0.6",
+          "latest": "5.1.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vitest-canvas-mock",
+      "uses": [
+        {
+          "current": "0.3.3",
+          "latest": "1.2.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vscode-languageclient",
+      "uses": [
+        {
+          "current": "9.0.1",
+          "latest": "12.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vscode-languageserver",
+      "uses": [
+        {
+          "current": "9.0.1",
+          "latest": "11.0.2",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vscode-languageserver-textdocument",
+      "uses": [
+        {
+          "current": "1.0.12",
+          "latest": "1.0.16",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "wait-on",
+      "uses": [
+        {
+          "current": "7.2.0",
+          "latest": "9.5.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "web-ext",
+      "uses": [
+        {
+          "current": "10.8.0",
+          "latest": "10.9.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "web-streams-polyfill",
+      "uses": [
+        {
+          "current": "3.1.1",
+          "latest": "4.5.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "web-vitals",
+      "uses": [
+        {
+          "current": "2.1.0",
+          "latest": "6.2.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webpack",
+      "uses": [
+        {
+          "current": "5.104.1",
+          "latest": "5.113.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webpack-cli",
+      "uses": [
+        {
+          "current": "5.1.1",
+          "latest": "7.3.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webpack-dev-middleware",
+      "uses": [
+        {
+          "current": "5.3.4",
+          "latest": "8.6.3",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webpack-dev-server",
+      "uses": [
+        {
+          "current": "5.2.7",
+          "latest": "6.1.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webpack-hot-middleware",
+      "uses": [
+        {
+          "current": "2.25.3",
+          "latest": "2.26.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webpack-manifest-plugin",
+      "uses": [
+        {
+          "current": "4.0.2",
+          "latest": "6.0.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "webpack-sources",
+      "uses": [
+        {
+          "current": "3.2.0",
+          "latest": "3.7.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "which",
+      "uses": [
+        {
+          "current": "4.0.0",
+          "latest": "7.0.0",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "workbox-window",
+      "uses": [
+        {
+          "current": "7.3.0",
+          "latest": "7.4.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ws",
+      "uses": [
+        {
+          "current": "7.5.11",
+          "latest": "8.23.1",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "yargs",
+      "uses": [
+        {
+          "current": "15.3.1",
+          "latest": "18.2.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
       "name": "zod",
       "uses": [
+        {
+          "current": "3.25.0",
+          "latest": "4.6.7",
+          "project": "react/react@65cb72f3"
+        },
         {
           "current": "3.24.2",
           "latest": "4.6.7",
@@ -239,6 +6956,1249 @@
           "current": "3.24.6",
           "latest": "3.25.2",
           "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "zod-validation-error",
+      "uses": [
+        {
+          "current": "3.5.0",
+          "latest": "5.0.0",
+          "project": "react/react@65cb72f3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "AdaptiveCards.ObjectModel.WinUI3",
+      "uses": [
+        {
+          "current": "2.0.2-beta",
+          "latest": "1.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "AdaptiveCards.Rendering.WinUI3",
+      "uses": [
+        {
+          "current": "2.2.4-beta",
+          "latest": "1.0.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.Common",
+      "uses": [
+        {
+          "current": "8.4.0",
+          "latest": "8.4.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock",
+      "uses": [
+        {
+          "current": "0.1.261027-build.2704",
+          "latest": "0.1.251217-build.2433",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView",
+      "uses": [
+        {
+          "current": "0.1.261027-build.2704",
+          "latest": "0.1.251217-build.2433",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.Mvvm",
+      "uses": [
+        {
+          "current": "8.4.0",
+          "latest": "8.4.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "ControlzEx",
+      "uses": [
+        {
+          "current": "6.0.0",
+          "latest": "7.0.4",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "HelixToolkit",
+      "uses": [
+        {
+          "current": "2.24.0",
+          "latest": "2015.1.715",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "HelixToolkit.Core.Wpf",
+      "uses": [
+        {
+          "current": "2.24.0",
+          "latest": "2.27.3",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "HtmlAgilityPack",
+      "uses": [
+        {
+          "current": "1.12.3",
+          "latest": "1.13.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "MSTest",
+      "uses": [
+        {
+          "current": "$(MSTestVersion)",
+          "latest": "4.5.3",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "MSTest.TestFramework",
+      "uses": [
+        {
+          "current": "$(MSTestVersion)",
+          "latest": "4.5.3",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Mages",
+      "uses": [
+        {
+          "current": "3.0.0",
+          "latest": "3.0.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Markdig.Signed",
+      "uses": [
+        {
+          "current": "0.34.0",
+          "latest": "1.6.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "MessagePack",
+      "uses": [
+        {
+          "current": "3.1.9",
+          "latest": "4.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.AI.Foundry.Local",
+      "uses": [
+        {
+          "current": "0.3.0",
+          "latest": "2.5.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Bcl.AsyncInterfaces",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.CommandPalette.Extensions",
+      "uses": [
+        {
+          "current": "0.11.260520004",
+          "latest": "0.12.260812002",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Data.Sqlite",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Diagnostics.Tracing.TraceEvent",
+      "uses": [
+        {
+          "current": "3.1.16",
+          "latest": "4.0.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.AI",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.AI.OpenAI",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.Hosting",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.Hosting.WindowsServices",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.Logging",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.NET.Test.Sdk",
+      "uses": [
+        {
+          "current": "17.8.0",
+          "latest": "18.12.0",
+          "project": "krahets/hello-algo@e6bd76fb"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.SemanticKernel",
+      "uses": [
+        {
+          "current": "1.71.0",
+          "latest": "1.82.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.SemanticKernel.Connectors.AzureAIInference",
+      "uses": [
+        {
+          "current": "1.71.0-beta",
+          "latest": "1.82.0-beta",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.SemanticKernel.Connectors.Google",
+      "uses": [
+        {
+          "current": "1.71.0-alpha",
+          "latest": "1.82.0-alpha",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.SemanticKernel.Connectors.MistralAI",
+      "uses": [
+        {
+          "current": "1.71.0-alpha",
+          "latest": "1.82.0-alpha",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.SemanticKernel.Connectors.Ollama",
+      "uses": [
+        {
+          "current": "1.71.0-alpha",
+          "latest": "1.82.0-alpha",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Toolkit.Uwp.Notifications",
+      "uses": [
+        {
+          "current": "7.1.2",
+          "latest": "7.1.3",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Web.WebView2",
+      "uses": [
+        {
+          "current": "1.0.4314.35",
+          "latest": "1.0.4370.26",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Win32.SystemEvents",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Windows.CsWin32",
+      "uses": [
+        {
+          "current": "0.3.269",
+          "latest": "0.3.371",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Windows.SDK.BuildTools",
+      "uses": [
+        {
+          "current": "10.0.26100.9169",
+          "latest": "10.0.28000.3231",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Windows.SDK.BuildTools.MSIX",
+      "uses": [
+        {
+          "current": "1.7.251221100",
+          "latest": "1.7.261201100",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.WindowsAppSDK",
+      "uses": [
+        {
+          "current": "2.6.5",
+          "latest": "2.7.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.WindowsAppSDK.AI",
+      "uses": [
+        {
+          "current": "2.6.5",
+          "latest": "2.7.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.WindowsPackageManager.ComInterop",
+      "uses": [
+        {
+          "current": "1.10.340",
+          "latest": "1.29.380",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Xaml.Behaviors.WinUI.Managed",
+      "uses": [
+        {
+          "current": "2.0.9",
+          "latest": "3.0.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Microsoft.Xaml.Behaviors.Wpf",
+      "uses": [
+        {
+          "current": "1.1.39",
+          "latest": "1.1.161",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "ModernWpfUI",
+      "uses": [
+        {
+          "current": "0.9.4",
+          "latest": "0.9.6",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Moq",
+      "uses": [
+        {
+          "current": "4.18.4",
+          "latest": "4.21.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "NJsonSchema",
+      "uses": [
+        {
+          "current": "11.4.0",
+          "latest": "11.6.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "NLog",
+      "uses": [
+        {
+          "current": "5.2.8",
+          "latest": "6.2.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "NLog.Extensions.Logging",
+      "uses": [
+        {
+          "current": "5.3.8",
+          "latest": "6.3.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "NLog.Schema",
+      "uses": [
+        {
+          "current": "5.2.8",
+          "latest": "6.2.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "NUnit",
+      "uses": [
+        {
+          "current": "3.14.0",
+          "latest": "5.0.0",
+          "project": "krahets/hello-algo@e6bd76fb"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "NUnit3TestAdapter",
+      "uses": [
+        {
+          "current": "4.5.0",
+          "latest": "6.4.0",
+          "project": "krahets/hello-algo@e6bd76fb"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "OpenAI",
+      "uses": [
+        {
+          "current": "2.14.0",
+          "latest": "2.15.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "ReverseMarkdown",
+      "uses": [
+        {
+          "current": "4.1.0",
+          "latest": "6.3.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "ScipBe.Common.Office.OneNote",
+      "uses": [
+        {
+          "current": "3.0.1",
+          "latest": "3.1.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "ScreenRecorderLib",
+      "uses": [
+        {
+          "current": "6.6.0",
+          "latest": "7.0.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "SharpCompress",
+      "uses": [
+        {
+          "current": "0.50.1",
+          "latest": "1.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "Shmuelie.WinRTServer",
+      "uses": [
+        {
+          "current": "2.1.1",
+          "latest": "2.2.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "SkiaSharp.Views.WinUI",
+      "uses": [
+        {
+          "current": "2.88.9",
+          "latest": "4.159.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "StreamJsonRpc",
+      "uses": [
+        {
+          "current": "2.21.69",
+          "latest": "2.26.150",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.ClientModel",
+      "uses": [
+        {
+          "current": "1.15.0",
+          "latest": "1.17.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.CodeDom",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.CommandLine",
+      "uses": [
+        {
+          "current": "2.0.12",
+          "latest": "3.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Configuration.ConfigurationManager",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Data.OleDb",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Diagnostics.EventLog",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Diagnostics.PerformanceCounter",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Drawing.Common",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.IO.Abstractions",
+      "uses": [
+        {
+          "current": "22.0.13",
+          "latest": "23.1.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.IO.Abstractions.TestingHelpers",
+      "uses": [
+        {
+          "current": "22.0.13",
+          "latest": "23.1.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Management",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Reactive",
+      "uses": [
+        {
+          "current": "6.0.1",
+          "latest": "7.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Reflection.Metadata",
+      "uses": [
+        {
+          "current": "8.0.1",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.Runtime.Caching",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "System.ServiceProcess.ServiceController",
+      "uses": [
+        {
+          "current": "$(DotNetRuntimePackageVersion)",
+          "latest": "11.0.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "ToolGood.Words.Pinyin",
+      "uses": [
+        {
+          "current": "3.1.0.3",
+          "latest": "3.1.0.4",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "UTF.Unknown",
+      "uses": [
+        {
+          "current": "2.6.0",
+          "latest": "2.8.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "UnitsNet",
+      "uses": [
+        {
+          "current": "5.56.0",
+          "latest": "5.75.1",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "WinUIEx",
+      "uses": [
+        {
+          "current": "2.8.0",
+          "latest": "2.9.3",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "WmiLight",
+      "uses": [
+        {
+          "current": "6.14.0",
+          "latest": "7.4.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "YamlDotNet",
+      "uses": [
+        {
+          "current": "16.3.0",
+          "latest": "18.1.0",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "coverlet.collector",
+      "uses": [
+        {
+          "current": "6.0.0",
+          "latest": "10.1.1",
+          "project": "krahets/hello-algo@e6bd76fb"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "_fe_analyzer_shared",
+      "uses": [
+        {
+          "current": "107.0.0",
+          "latest": "111.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "analyzer",
+      "uses": [
+        {
+          "current": "14.3.0",
+          "latest": "14.7.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "animations",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "3.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "archive",
+      "uses": [
+        {
+          "current": "3.6.1",
+          "latest": "4.7.1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "built_collection",
+      "uses": [
+        {
+          "current": "5.1.2",
+          "latest": "6.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "built_value",
+      "uses": [
+        {
+          "current": "8.13.0",
+          "latest": "8.13.1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "cli_util",
+      "uses": [
+        {
+          "current": "0.4.2",
+          "latest": "0.6.2",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "coverage",
+      "uses": [
+        {
+          "current": "1.15.1",
+          "latest": "1.16.2",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "devtools_shared",
+      "uses": [
+        {
+          "current": "13.1.0",
+          "latest": "14.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_template_images",
+      "uses": [
+        {
+          "current": "5.0.0",
+          "latest": "5.0.1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "gcloud",
+      "uses": [
+        {
+          "current": "0.8.19",
+          "latest": "0.9.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_fonts",
+      "uses": [
+        {
+          "current": "6.3.3",
+          "latest": "9.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_mobile_ads",
+      "uses": [
+        {
+          "current": "8.0.0",
+          "latest": "9.2.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "googleapis",
+      "uses": [
+        {
+          "current": "14.0.0",
+          "latest": "19.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "googleapis_auth",
+      "uses": [
+        {
+          "current": "2.3.7",
+          "latest": "2.4.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "hooks_runner",
+      "uses": [
+        {
+          "current": "1.6.4",
+          "latest": "2.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "image",
+      "uses": [
+        {
+          "current": "4.5.3",
+          "latest": "4.13.1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "material_color_utilities",
+      "uses": [
+        {
+          "current": "0.13.0",
+          "latest": "0.13.1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "material_ui",
+      "uses": [
+        {
+          "current": "1.11.1",
+          "latest": "1.12.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "native_stack_traces",
+      "uses": [
+        {
+          "current": "0.6.1",
+          "latest": "0.7.1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "package_config",
+      "uses": [
+        {
+          "current": "2.2.0",
+          "latest": "3.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "petitparser",
+      "uses": [
+        {
+          "current": "7.1.0",
+          "latest": "7.2.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "skills_lint",
+      "uses": [
+        {
+          "current": "0.5.3",
+          "latest": "0.5.3+1",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sse",
+      "uses": [
+        {
+          "current": "4.2.0",
+          "latest": "5.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sync_http",
+      "uses": [
+        {
+          "current": "0.3.1",
+          "latest": "0.3.2",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_android",
+      "uses": [
+        {
+          "current": "6.3.33",
+          "latest": "6.3.35",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_windows",
+      "uses": [
+        {
+          "current": "3.1.6",
+          "latest": "3.1.7",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "video_player_android",
+      "uses": [
+        {
+          "current": "2.12.4",
+          "latest": "2.13.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "video_player_avfoundation",
+      "uses": [
+        {
+          "current": "2.12.4",
+          "latest": "2.12.6",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "webview_flutter_wkwebview",
+      "uses": [
+        {
+          "current": "3.27.0",
+          "latest": "3.27.2",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "xml",
+      "uses": [
+        {
+          "current": "6.6.1",
+          "latest": "7.2.0",
+          "project": "flutter/flutter@035109aa"
         }
       ]
     },
@@ -278,15 +8238,1063 @@
   ],
   "projects": [
     {
-      "errors": 236,
-      "outdated": 25,
+      "errors": 0,
+      "outdated": 80,
+      "project": "microsoft/PowerToys@fbf32347",
+      "security": 1,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 99,
+      "unused": 0
+    },
+    {
+      "errors": 15,
+      "outdated": 41,
+      "project": "flutter/flutter@035109aa",
+      "security": 2,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 186,
+      "unused": 0
+    },
+    {
+      "errors": 1,
+      "outdated": 81,
+      "project": "ollama/ollama@e0e73013",
+      "security": 7,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 138,
+      "unused": 0
+    },
+    {
+      "errors": 0,
+      "outdated": 7,
+      "project": "krahets/hello-algo@e6bd76fb",
+      "security": 1,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 7,
+      "unused": 0
+    },
+    {
+      "errors": 9,
+      "outdated": 286,
+      "project": "react/react@65cb72f3",
+      "security": 31,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 362,
+      "unused": 0
+    },
+    {
+      "errors": 0,
+      "outdated": 0,
+      "project": "yt-dlp/yt-dlp@2cae166f",
+      "security": 0,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 0,
+      "unused": 0
+    },
+    {
+      "errors": 0,
+      "outdated": 197,
       "project": "openai/codex@5a118783",
       "security": 10,
       "security_errors": 0,
       "timed_out": false,
       "total": 264,
       "unused": 0
+    },
+    {
+      "errors": 1,
+      "outdated": 91,
+      "project": "excalidraw/excalidraw@6515c7d2",
+      "security": 6,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 116,
+      "unused": 0
     }
   ],
-  "shared": []
+  "shared": [
+    {
+      "ecosystem": "cargo",
+      "name": "indexmap",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "2.13.0"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "2.14.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "rand",
+      "versions": [
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "0.10.1"
+        },
+        {
+          "projects": [
+            "krahets/hello-algo@e6bd76fb"
+          ],
+          "version": "0.8.5"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "openai/codex@5a118783"
+          ],
+          "version": "1.0.228"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "serde_json",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "openai/codex@5a118783"
+          ],
+          "version": "1.0.149"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "similar",
+      "versions": [
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "2.7.0"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "3.1.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "walkdir",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "openai/codex@5a118783"
+          ],
+          "version": "2.5.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@babel/preset-env",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "7.26.9"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@eslint/js",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "9.13.0"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "9.28.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@heroicons/react",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "1.0.6"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "2.2.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@modelcontextprotocol/sdk",
+      "versions": [
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "1.24.0"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "1.9.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/jest-dom",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "5.14.1"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "6.6.3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/react",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "13.0.0"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "16.2.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/jest",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "27.4.0"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "openai/codex@5a118783"
+          ],
+          "version": "29.5.14"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/node",
+      "versions": [
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "20.19.18"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "20.2.5"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "22.13.10"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "24.7.2"
+        },
+        {
+          "projects": [
+            "krahets/hello-algo@e6bd76fb"
+          ],
+          "version": "24.9.2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "19"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "19.0.10"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "19.1.7"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react-dom",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "19"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "19.0.4"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "19.1.6"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitejs/plugin-react",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "3.1.0"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "4.5.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/coverage-v8",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "3.0.7"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "3.2.4"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitest/ui",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "2.0.5"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "3.2.4"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "autoprefixer",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "10.4.13"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "10.4.21"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "10.4.7"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "clsx",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "1.1.1"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "1.2.1"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "2.1.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "cross-env",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "7.0.3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "dotenv",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "10.0.0"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "16.0.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "esbuild",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "0.19.10"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "0.25.0"
+        },
+        {
+          "projects": [
+            "microsoft/PowerToys@fbf32347"
+          ],
+          "version": "0.28.2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "7.32.0"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "7.7.0"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "9.28.0"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "9.36.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-config-prettier",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "6.9.0"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "8.5.0"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "9.1.2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-jest",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "28.4.0"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "29.0.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-react",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "6.7.1"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "7.32.2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "http-server",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "0.10.0"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "14.1.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest",
+      "versions": [
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "29.7.0"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "30.4.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jest-diff",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "29.7.0"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "30.4.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jsdom",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "22.1.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "monaco-editor",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "0.52.0"
+        },
+        {
+          "projects": [
+            "microsoft/PowerToys@fbf32347"
+          ],
+          "version": "0.57.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "next",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "14.1"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "15.5.9"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "playwright",
+      "versions": [
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "1.53.2"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "1.58.2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "postcss-preset-env",
+      "versions": [
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "10.2.4"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "7.0.1"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "prettier",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "2.6.2"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "3.3.3"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "3.5.3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "19.0.0"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "19.1.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "19.0.0"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "19.1.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-markdown",
+      "versions": [
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "10.1.0"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "3.2.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "rimraf",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "3.0.0"
+        },
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "5.0.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "sass-loader",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "10.4.1"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "12.3.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tailwindcss",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "3.0.2"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "4.1.11"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ts-jest",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "29.3.2"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "29.3.4"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "ts-node",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3",
+            "openai/codex@5a118783"
+          ],
+          "version": "10.9.2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tsup",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "8.4.0"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "8.5.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "5.4.3"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "5.8.3"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "5.9.2"
+        },
+        {
+          "projects": [
+            "krahets/hello-algo@e6bd76fb",
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "5.9.3"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript-eslint",
+      "versions": [
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "8.16.0"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "8.34.0"
+        },
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "8.45.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vite",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "5.4.21"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "6.3.5"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vitest",
+      "versions": [
+        {
+          "projects": [
+            "excalidraw/excalidraw@6515c7d2"
+          ],
+          "version": "3.0.6"
+        },
+        {
+          "projects": [
+            "ollama/ollama@e0e73013"
+          ],
+          "version": "3.2.4"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "zod",
+      "versions": [
+        {
+          "projects": [
+            "openai/codex@5a118783"
+          ],
+          "version": "3.24.2"
+        },
+        {
+          "projects": [
+            "react/react@65cb72f3"
+          ],
+          "version": "3.25.0"
+        }
+      ]
+    }
+  ]
 }

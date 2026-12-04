@@ -31,7 +31,7 @@ subset (the portfolio pass then scopes to the selected clone):
 `./demo/demo.sh --only rust-codex` or `pwsh -File demo\demo.ps1 -Only rust-codex`.
 
 Useful knobs: `DEMO_TIMEOUT` (per-run `--max-time`, default 90 s),
-`DEMO_WORK` (clone directory), `DEPS_WATCH_BIN` (explicit binary).
+`DEMO_WORK` (clone directory), `DEPS_WATCH_BIN` (explicit binary), `DEMO_COOLDOWN` (pause before the portfolio pass, default 60 s), `DEMO_PORTFOLIO_TIMEOUT` (portfolio pass `--max-time`, default 300 s).
 
 ## What is exercised
 

@@ -1,0 +1,3049 @@
+{
+  "errors": 0,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.8.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.10.2",
+      "name": "@docmd/core",
+      "repo": "git+https://github.com/docmd-io/docmd.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "2.0.2-beta",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 17,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1.0.0",
+      "name": "AdaptiveCards.ObjectModel.WinUI3",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.IncrementalRendering/IncrementalAdaptiveCardUpdater.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.IncrementalRendering/IncrementalAdaptiveCardVisualTree.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveCardPolyfills.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveContainerDecoratorRenderer.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveCustomElementJson.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveFallbackRenderer.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveVisualElement.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/AdaptiveCardParserRegistrations.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentFormViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveCustomElementJson.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveCustomInputValue.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveFilePathInputElement.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveInputValidation.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveKeyValueListInputElement.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveListInputElements.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ContentFormControl.xaml.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockPageNavigationViewModelTests.cs"
+        ],
+        "references": 17,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "2.2.4-beta",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 12,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1.0.2",
+      "name": "AdaptiveCards.Rendering.WinUI3",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.IncrementalRendering/IncrementalAdaptiveCardUpdater.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.IncrementalRendering/IncrementalAdaptiveCardVisualTree.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveCardPolyfills.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveContainerDecoratorRenderer.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveFallbackRenderer.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveVisualElement.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveCustomInputValue.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveFilePathInputElement.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveKeyValueListInputElement.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveListInputElements.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCardsConfig.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ContentFormControl.xaml.cs"
+        ],
+        "references": 12,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "8.4.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "8.4.2",
+      "name": "CommunityToolkit.Common",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/SourceRequestedEventArgs.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "0.1.261027-build.2704",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "0.1.251217-build.2433",
+      "name": "CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "0.1.261027-build.2704",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "0.1.251217-build.2433",
+      "name": "CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "8.4.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 156,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "8.4.2",
+      "name": "CommunityToolkit.Mvvm",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste/AdvancedPasteXAML/Controls/PromptBox.xaml.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/ViewModels/OptionsViewModel.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariablesUILib/EnvironmentVariablesMainPage.xaml.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariablesUILib/Models/ProfileVariablesSet.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariablesUILib/Models/Variable.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariablesUILib/Models/VariablesSet.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariablesUILib/ViewModels/MainViewModel.cs",
+          "src/modules/FileLocksmith/FileLocksmithUI/ViewModels/MainViewModel.cs",
+          "src/modules/Hosts/HostsUILib/HostsMainPage.xaml.cs",
+          "src/modules/Hosts/HostsUILib/Models/Entry.cs",
+          "src/modules/Hosts/HostsUILib/ViewModels/MainViewModel.cs",
+          "src/modules/PowerOCR/PowerOCR/ViewModels/OverlaySessionViewModel.cs",
+          "src/modules/Workspaces/WorkspacesCsharpLibrary/Models/BaseApplication.cs",
+          "src/modules/Workspaces/WorkspacesEditor.UnitTests/WorkspaceEditSessionTests.cs",
+          "src/modules/Workspaces/WorkspacesEditor.UnitTests/WorkspaceEditorStorageTests.cs",
+          "src/modules/Workspaces/WorkspacesEditor.UnitTests/WorkspaceShortcutRegressionTests.cs",
+          "src/modules/Workspaces/WorkspacesEditor.WinUI/Models/Application.cs",
+          "src/modules/Workspaces/WorkspacesEditor.WinUI/Models/Project.cs",
+          "src/modules/Workspaces/WorkspacesEditor.WinUI/ViewModels/MainViewModel.cs",
+          "src/modules/Workspaces/WorkspacesEditor.WinUI/Views/App.xaml.cs",
+          "src/modules/Workspaces/WorkspacesEditor.WinUI/Views/MainWindow.xaml.cs",
+          "src/modules/Workspaces/WorkspacesEditor.WinUI/Views/SnapshotWindow.xaml.cs",
+          "src/modules/Workspaces/WorkspacesLauncherUI.WinUI/Models/AppLaunching.cs",
+          "src/modules/Workspaces/WorkspacesLauncherUI.WinUI/ViewModels/MainViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/AliasManager.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/AppearanceSettingsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandBarViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandItemViewModelAdapter.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/MainListPage.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/MainListPageSearchTelemetry.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/OpenSettingsCommand.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/QuitAction.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/ReloadExtensionsCommand.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentFormViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentPageViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContextMenuViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DetailsLinkViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockBandSettingsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockMonitorConfigViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockPageNavigationViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockWindowViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DockAppearanceSettingsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ExtensionObjectViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/FallbackSettingsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Gallery/ExtensionGalleryItemViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Gallery/ExtensionGalleryViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Gallery/GallerySourceViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/GridItemGroupViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/HotkeyManager.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/IconDataViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/IconInfoViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ListViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/MainWindowViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/PageViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ParametersViewModels.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ProviderSettingsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/QuickAccessShelfViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/SettingsExtensionsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/SettingsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ShellViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ToastViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TopLevelCommandManager.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TopLevelViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TrayPaletteViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/WinGet/WinGetOperationViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/WinGet/WinGetOperationsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/App.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/CommandPaletteContextMenuFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveFilePicker.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/CommandBar.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/DetailsPane.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/FiltersDropDown.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ParameterRunTemplateSelector.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/SearchBar.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ShortcutControl/ShortcutControl.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockControl.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockPageFlyoutController.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ExtViews/Controls/ImageContentViewer.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ExtViews/ListItemsView.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/TelemetryForwarder.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/TrayIconService.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/MainWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Pages/ShellPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Services/ExternalCommandLinkCoordinator.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Services/ExternalCommandLinkCoordinatorFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Services/ExternalCommandLinkPresenter.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Services/ItemActionController.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/AppearancePage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/ExtensionGalleryItemPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/ExtensionsPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/InternalPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/SettingsWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ToastWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Tray/TrayPaletteWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ViewModels/DevRibbonViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ViewModels/LogEntryViewModel.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ManualTests/ManualListItemsViewTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/ItemActionControllerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelLifecycleTests.TopLevel.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelLifecycleTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ContextMenuViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockPageNavigationViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ListViewModelNavigationTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/OpenSettingsCommandTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageCleanupTests.Races.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageCleanupTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ShellViewModelTests.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Commands/CalculatorPasteCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Commands/PasteCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/Commands/CloseWindowCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/Commands/EndTaskCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/Pages/WindowWalkerListPage.cs",
+          "src/modules/colorPicker/ColorPickerUI.UnitTests/ViewModels/ColorEditorViewModelTests.cs",
+          "src/modules/colorPicker/ColorPickerUI/Models/ColorFormatModel.cs",
+          "src/modules/colorPicker/ColorPickerUI/ViewModels/ColorEditorViewModel.cs",
+          "src/modules/colorPicker/ColorPickerUI/ViewModels/MainViewModel.cs",
+          "src/modules/imageresizer/ui/Models/AiSize.cs",
+          "src/modules/imageresizer/ui/Models/ResizeSize.cs",
+          "src/modules/imageresizer/ui/ViewModels/InputViewModel.cs",
+          "src/modules/imageresizer/ui/ViewModels/MainViewModel.cs",
+          "src/modules/imageresizer/ui/ViewModels/ProgressViewModel.cs",
+          "src/modules/imageresizer/ui/ViewModels/ResultsViewModel.cs",
+          "src/modules/peek/Peek.FilePreviewer/Controls/DriveControl.xaml.cs",
+          "src/modules/peek/Peek.FilePreviewer/Controls/ShellPreviewHandlerControl.xaml.cs",
+          "src/modules/peek/Peek.FilePreviewer/Controls/SpecialFolderPreview/SpecialFolderPreview.xaml.cs",
+          "src/modules/peek/Peek.FilePreviewer/Controls/UnsupportedFilePreview/InformationalPreviewControl.xaml.cs",
+          "src/modules/peek/Peek.FilePreviewer/Controls/UnsupportedFilePreview/UnsupportedFilePreview.xaml.cs",
+          "src/modules/peek/Peek.FilePreviewer/FilePreview.xaml.cs",
+          "src/modules/peek/Peek.FilePreviewer/Models/SpecialFolderPreviewData.cs",
+          "src/modules/peek/Peek.FilePreviewer/Models/UnsupportedFilePreviewData.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/Archives/ArchivePreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/Archives/Models/ArchiveItem.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/Drive/DrivePreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/Drive/Models/DrivePreviewData.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/MediaPreviewer/AudioPreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/MediaPreviewer/ImagePreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/MediaPreviewer/Models/AudioPreviewData.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/MediaPreviewer/VideoPreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/SQLitePreviewer/SQLitePreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/ShellPreviewHandlerPreviewer/ShellPreviewHandlerPreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/SpecialFolderPreviewer/SpecialFolderPreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/UnsupportedFilePreviewer/UnsupportedFilePreviewer.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/WebBrowserPreviewer/WebBrowserPreviewer.cs",
+          "src/modules/peek/Peek.UI/MainWindowViewModel.cs",
+          "src/modules/peek/Peek.UI/PeekXAML/Views/TitleBar.xaml.cs",
+          "src/modules/peek/Peek.UI/Services/NeighboringItemsQuery.cs",
+          "src/modules/poweraccent/PowerAccent.UI/SelectorViewModel.cs",
+          "src/modules/powerdisplay/PowerDisplay/ViewModels/MainViewModel.cs",
+          "src/modules/powerdisplay/PowerDisplay/ViewModels/MonitorViewModel.cs",
+          "src/modules/registrypreview/RegistryPreviewUILib/Controls/MonacoEditor/MonacoEditorControl.xaml.cs",
+          "src/modules/registrypreview/RegistryPreviewUILib/RegistryKey.xaml.cs",
+          "src/modules/registrypreview/RegistryPreviewUILib/RegistryValue.xaml.cs"
+        ],
+        "references": 196,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.0.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "7.0.4",
+      "name": "ControlzEx",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/Common.UI/CustomLibraryThemeProvider.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.24.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2015.1.715",
+      "name": "HelixToolkit",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/previewpane/StlThumbnailProvider/StlThumbnailProvider.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.24.0",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "2.27.3",
+      "name": "HelixToolkit.Core.Wpf",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.12.3",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.13.1",
+      "name": "HtmlAgilityPack",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste.Core/MarkdownConverter.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Helpers/HtmlToTextHelper.cs"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(MSTestVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "4.5.3",
+      "name": "MSTest",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(MSTestVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "4.5.3",
+      "name": "MSTest.TestFramework",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.0.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "3.0.1",
+      "name": "Mages",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator/CalculateEngine.cs",
+          "src/modules/launcher/PowerLauncher/ViewModel/MainViewModel.cs"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.34.0",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "1.6.0",
+      "name": "Markdig.Signed",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.1.9",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "4.0.0",
+      "name": "MessagePack",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2.5.0",
+      "name": "Microsoft.AI.Foundry.Local",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/LanguageModelProvider/FoundryLocal/FoundryClient.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "Microsoft.Bcl.AsyncInterfaces",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.11.260520004",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 620,
+        "modules": [
+          "src"
+        ],
+        "risk": "high"
+      },
+      "latest": "0.12.260812002",
+      "name": "Microsoft.CommandPalette.Extensions",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/TemplateCmdPalExtension/Helpers/SettingsManager.cs",
+          "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/TemplateCmdPalExtension/Pages/TemplateCmdPalExtensionPage.cs",
+          "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/TemplateCmdPalExtension/Program.cs",
+          "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/TemplateCmdPalExtension/TemplateCmdPalExtension.cs",
+          "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/TemplateCmdPalExtension/TemplateCmdPalExtensionCommandsProvider.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Commands/RunAsAdministratorCommand.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Helpers/ExtensionHostInstance.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Helpers/PinnedDockItem.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Helpers/ProviderCrashSentinel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Helpers/WellKnownKeyChords.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Services/ApplicationInfoService.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Services/IExtensionWrapper.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/AccessKeyModeController.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/AppExtensionHost.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandContextItemViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandItemViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandPaletteContentPageViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandPaletteHost.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandPalettePageViewModelFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandProviderWrapper.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandSettingsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/BuiltInsCommandProvider.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/CreatedExtensionForm.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/FallbackLogItem.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/FallbackReloadItem.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/MainListPage.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/MainListPageResultFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/MainListPageSearchTelemetry.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/NewExtensionForm.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/NewExtensionFormBase.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/NewExtensionPage.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/OpenGallerySettingsCommand.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/OpenSettingsCommand.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/QuitAction.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/RecentCommandListItem.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Commands/ReloadExtensionsCommand.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ConfirmResultViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentFormViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentImageViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentMarkdownViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentPageViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentPlainTextViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentTreeViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentViewModelFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContextMenuViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DefaultContextMenuFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DetailsCommandsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DetailsElementViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DetailsLinkViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DetailsSeparatorViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DetailsTagsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/DetailsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockBandViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockLabelWidthConstraints.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockPageNavigationViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Dock/DockViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ExtensionPropertySubscription.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/FallbackInvocationViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/FallbackResultListItem.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/FallbackResultQueryManager.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/FallbackSnapshotLease.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/FilterItemViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/FiltersViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Gallery/ExtensionGalleryItemViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Gallery/ExtensionGalleryViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/GalleryGridPropertiesViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/GridItemsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/IContextMenuFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/IRootPageAccessor.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/IconDataViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/IconInfoViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Icons.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ListItemViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ListViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/LoadMoreFallbackResultsCommand.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/LoadingPageViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/MediumGridPropertiesViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Messages/HandleCommandResultMessage.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Messages/IContextMenuContext.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Messages/PerformCommandMessage.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Models/ExtensionWrapper.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/NumberedItemShortcuts.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/PageNavigationService.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/PageViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ParametersViewModels.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ProgressViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ProviderSettings.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/QuickAccessShelfItem.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/QuickAccessShelfShortcuts.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/QuickAccessShelfViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/SeparatorViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Services/BuiltInExtensionService.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Services/DefaultCommandProviderCache.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Services/WinRTExtensionService.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/SettingsExtensionsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/SettingsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ShellViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ShowDetailsCommand.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/SmallGridPropertiesViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/StatusMessageViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TagViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TopLevelCommandManager.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TopLevelCommandResolver.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TopLevelFallbackViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TopLevelViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/WinGet/WinGetOperationsViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/App.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/CommandPaletteContextMenuFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/CommandBar.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ContextMenu.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ParameterRunTemplateSelector.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/SearchBar.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/Tag.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Converters/DetailsSizeToGridLengthConverter.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Converters/KeyChordToStringConverter.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Converters/ListItemContainerStyleSelector.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Converters/MessageStateToSeverityConverter.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/DeferredRootPageAccessor.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockControl.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockPageCommandBar.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockPageControl.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockPageFlyoutController.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Events/CmdPalDismissedOnLostFocus.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Events/CmdPalHotkeySummoned.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Events/CmdPalInvokeResult.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Events/CmdPalProcessStarted.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ExtViews/Controls/ImageContentViewer.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ExtViews/Controls/PlainTextContentViewer.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/DockFocusNavigation.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/DockItemActions.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/AppIconProtocolProcessor.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/IconProvider.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/ShellItemIconExtractor.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/ShellItemIconLocator.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/ShellItemIconProtocolProcessor.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/ShellItemIconRequestClassifier.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/ShellItemImageFactoryIconExtractor.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/OptionalColorToBrushConverter.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/QuickAccessShelfItemActions.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/MainWindow.AccessKeys.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Pages/ShellPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/PowerToysRootPageService.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Services/ItemActionController.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/InternalPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Tray/TrayPaletteWindow.xaml.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Apps.UnitTests/AllAppsPageTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Apps.UnitTests/MockUWPApplication.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Bookmarks.UnitTests/BookmarkListItemAdministratorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Bookmarks.UnitTests/BookmarkPlaceholderPageTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Bookmarks.UnitTests/BookmarksCommandProviderTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Calc.UnitTests/CloseOnEnterTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Calc.UnitTests/ExtendedCalculatorParserTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Calc.UnitTests/PrimaryActionTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Calc.UnitTests/QueryTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Indexer.UnitTests/IndexerFallbackResultSourceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.PerformanceMonitor.UnitTests/PageActivationTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.PerformanceMonitor.UnitTests/PerformanceMonitorDockItemPresentationTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.PowerToys.UnitTests/AwakeCommandResultTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.PowerToys.UnitTests/ModuleAdministratorShortcutTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.PowerToys.UnitTests/PowerToysFallbackResultSourceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Registry.UnitTests/QueryTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Shell.UnitTests/RunItemShortcutTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.System.UnitTests/BasicTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.System.UnitTests/ImageTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.System.UnitTests/QueryTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.TimeDate.UnitTests/CustomClockIdTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.TimeDate.UnitTests/NowDockBandTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.TimeDate.UnitTests/OnLoadDynamicListPageTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.TimeDate.UnitTests/SettingsManagerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.TimeDate.UnitTests/TimeDateCalculatorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.TimeDate.UnitTests/TimeDateCommandsProviderTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.UnitTestsBase/CommandPaletteUnitTestBase.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.WebSearch.UnitTests/QueryTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.WinGet.UnitTests/WinGetExtensionCommandsProviderTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.WindowWalker.UnitTests/WindowSearchScorerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.WindowsPalettes.UnitTests/WindowsPalettesProviderTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.WindowsSettings.UnitTests/FallbackWindowsSettingsItemTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.WindowsSettings.UnitTests/WindowsSettingsSearchTest.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.WindowsTerminal.UnitTests/ProfilesListPageTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ManualTests/ManualListItemsViewTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/AppIconProtocolProcessorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/CachedIconSourceProviderTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/DockFocusNavigationTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/DockItemActionsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/IconLoadDiagnosticsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/IconProtocolRegistryTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/ItemActionControllerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/JumboShellIconTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/ListItemDoubleTapTargetTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/QuickAccessShelfItemActionsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/ShellItemIconLocatorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/ShellItemIconRequestClassifierTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/ShortcutThumbnailTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/AccessKeyModeControllerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/AppExtensionHostTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandContextSourceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelLifecycleTests.Children.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelLifecycleTests.TopLevel.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelLifecycleTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ContentPageViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ContextMenuViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DetailsViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockBandViewModelLifecycleTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockBandsCollectionTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockItemViewModel.PinningTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockItemViewModel.WidthTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockItemViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockLabelPersistenceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockLabelWidthConstraintsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockPageNavigationViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/EarlyFrameRelevanceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/FallbackCommandHostTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/FallbackLogItemTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/FastFirstPaintTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/GridItemsViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/InProcObjectTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ListItemInitializationCoordinatorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ListViewModelNavigationTests.EmptyContent.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ListViewModelNavigationTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ListViewModelTests.Gallery.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ListViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/MainListPageCacheTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/MainListPageRefreshTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/MainListPageResultFactoryTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/MainListPageScoringTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/NumberedItemShortcutsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageCleanupTests.Failures.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageCleanupTests.Races.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageCleanupTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageInteractionCoordinatorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageNavigationServiceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ParametersPageViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ProviderFallbackSettingsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ProviderWeightingTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/QuickAccessShelfResolverTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/QuickAccessShelfViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/RecentCommandsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/RelevanceHarnessTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ScoringParallelEquivalenceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ScoringTestCatalog.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ScoringThroughputHarnessTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/SearchTelemetryTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/SettingsSearchTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/SettingsViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ShellViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ShowToastMessageTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/TopLevelCommandManagerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/TopLevelItemPageContextTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/TrayPaletteViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CommandPalette.Extensions.Toolkit.UnitTests/AppIconProtocolTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CommandPalette.Extensions.Toolkit.UnitTests/FuzzyMatcherComparisonTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CommandPalette.Extensions.Toolkit.UnitTests/ShellItemIconProtocolTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CommandPalette.Extensions.Toolkit.UnitTests/ThumbnailHelperTests.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Actions/ActionsCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Actions/ActionsTest.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Actions/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Actions/Pages/ActionsTestPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/AllAppsCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/AllAppsPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/AllAppsSettings.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/AppCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/AppItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/AppListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Commands/RunAsAdminCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Commands/RunAsUserCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Commands/UninstallApplicationCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Commands/UninstallApplicationConfirmation.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/KeyChords.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Programs/IUWPApplication.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Programs/UWPApplication.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Programs/Win32Program.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/BookmarksCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/Commands/LaunchBookmarkCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/GlobalUsings.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/KeyChords.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/Pages/AddBookmarkPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/Pages/BookmarkDockItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/Pages/BookmarkListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/Pages/BookmarkPlaceholderPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/Services/IBookmarkIconLocator.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Bookmark/Services/IconLocator.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/CalculatorCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Commands/CalculatorCopyCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Commands/CalculatorPasteCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Commands/ClearHistoryCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Commands/DeleteHistoryItemCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Commands/ReplaceQueryCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Commands/SaveCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Helper/ErrorHandler.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Helper/PasteHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Helper/QueryHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Helper/ResultHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Helper/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/KeyChords.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Pages/CalculatorListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Calc/Pages/FallbackCalculatorItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/ClipboardHistoryCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Commands/CopyCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Commands/DeleteItemCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Commands/PasteCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/Analyzers/IClipboardMetadataProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/Analyzers/ImageMetadataProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/Analyzers/ProviderAction.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/Analyzers/TextFileSystemMetadataProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/Analyzers/TextMetadataProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/Analyzers/WebLinkMetadataProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/ClipboardHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/ClipboardThreadScheduler.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Helpers/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/KeyChords.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Pages/ClipboardHistoryListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.ClipboardHistory/Pages/ClipboardListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Commands/ExecuteActionCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Commands/PeekFileCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Data/IndexerListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/FallbackOpenFileItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Helpers/DataPackageHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/IIndexerFallbackSearchEngine.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Indexer/SearchFilters.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/IndexerCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/IndexerFallbackResultSource.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/IndexerFallbackSearchSession.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/KeyChords.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Pages/ActionsListContextItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Pages/DirectoryExplorePage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Pages/DirectoryPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Pages/ExploreListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/Pages/IndexerPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Indexer/SearchEngine.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PerformanceMonitor/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PerformanceMonitor/OnLoadStaticPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PerformanceMonitor/PerformanceMonitorCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PerformanceMonitor/PerformanceMonitorDisabledPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PerformanceMonitor/PerformanceMonitorDockItemPresentation.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PerformanceMonitor/PerformanceWidgetsPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PerformanceMonitor/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PerformanceMonitor/SystemOverviewWidgetPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/AdvancedPaste/OpenAdvancedPasteCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/Awake/RefreshAwakeStatusCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/Awake/StartAwakeCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/Awake/StopAwakeCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/ColorPicker/CopySavedColorCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/ColorPicker/OpenColorPickerCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/CropAndLock/CropAndLockReparentCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/CropAndLock/CropAndLockScreenshotCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/CropAndLock/CropAndLockThumbnailCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/EnvironmentVariables/OpenEnvironmentVariablesAdminCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/EnvironmentVariables/OpenEnvironmentVariablesCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/FancyZones/ApplyFancyZonesLayoutCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/FancyZones/FancyZonesLayoutListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/FancyZones/FancyZonesMonitorListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/FancyZones/IdentifyFancyZonesMonitorCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/FancyZones/OpenFancyZonesEditorCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/Hosts/OpenHostsEditorAdminCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/Hosts/OpenHostsEditorCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/KeyboardManager/OpenNewKeyboardManagerEditorCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/LaunchModuleCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/LightSwitch/ToggleLightSwitchCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/MouseUtils/ShowMouseJumpPreviewCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/MouseUtils/ToggleCursorWrapCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/MouseUtils/ToggleFindMyMouseCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/MouseUtils/ToggleMouseCrosshairsCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/MouseUtils/ToggleMouseHighlighterCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/MouseWithoutBorders/MWBReconnectCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/MouseWithoutBorders/ToggleMWBEasyMouseCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/OpenInSettingsCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/OpenPowerToysSettingsCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/RegistryPreview/OpenRegistryPreviewCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/ScreenRuler/ToggleScreenRulerCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/ShortcutGuide/ToggleShortcutGuideCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/TextExtractor/ToggleTextExtractorCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/Workspaces/LaunchWorkspaceCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/Workspaces/OpenWorkspaceEditorCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/Workspaces/WorkspaceListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Commands/ZoomIt/ZoomItActionCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Helpers/ColorSwatchIconFactory.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Helpers/FancyZonesContextHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Helpers/FancyZonesMonitorPreviewRenderer.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Helpers/FancyZonesThumbnailRenderer.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Helpers/ModuleCommandCatalog.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Helpers/PowerToysFallbackResultSource.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Helpers/PowerToysResourcesHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/KeyChords.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/AdvancedPasteModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/AlwaysOnTopModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/AwakeModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/ColorPickerModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/CommandNotFoundModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/CropAndLockModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/EnvironmentVariablesModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/FancyZonesModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/FileExplorerAddonsModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/FileLocksmithModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/HostsModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/ImageResizerModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/KeyboardManagerModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/LightSwitchModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/ModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/MouseUtilsModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/MouseWithoutBordersModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/NewPlusModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/PeekModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/PowerRenameModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/PowerToysRunModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/QuickAccentModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/RegistryPreviewModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/ScreenRulerModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/ShortcutGuideModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/TextExtractorModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/WorkspacesModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Modules/ZoomItModuleCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Pages/ColorPickerSavedColorsPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Pages/FancyZonesLayoutsPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Pages/FancyZonesMonitorLayoutPickerPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Pages/FancyZonesMonitorsPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Pages/PowerToysExtensionPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Pages/PowerToysListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/PowerToysCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/PowerToysExtension.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/PowerToysExtensionCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Program.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Registry/Commands/CopyRegistryInfoCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Registry/Commands/OpenKeyInEditorCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Registry/Helpers/ContextMenuHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Registry/Helpers/ResultHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Registry/Helpers/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Registry/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Registry/Pages/RegistryListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Registry/RegistryCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.RemoteDesktop/Commands/ConnectionListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.RemoteDesktop/Commands/FallbackRemoteDesktopItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.RemoteDesktop/Commands/OpenRemoteDesktopCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.RemoteDesktop/Helper/ConnectionHelpers.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.RemoteDesktop/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.RemoteDesktop/Pages/RemoteDesktopListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.RemoteDesktop/RemoteDesktopCommandProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.RemoteDesktop/Settings/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Commands/OpenUrlWithHistoryCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/FallbackExecuteItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Helpers/ShellListPageHelpers.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Run/AsyncDynamicListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Run/FileItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Run/RunDialogHelpers.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Run/RunExeItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Run/RunListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/Settings/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Shell/ShellCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/EmptyRecycleBinCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/EmptyRecycleBinConfirmation.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/ExecuteCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/ExecuteCommandConfirmation.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/FallbackSystemCommandItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/Helpers/Commands.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/Helpers/OpenInShellHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/Helpers/ResultHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/Helpers/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/Helpers/WindowsUpdateHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/OpenInShellCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/Pages/SystemCommandPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.System/SystemCommandExtensionProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/ClockUpdateService.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/CopyCurrentClockFormatCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/CustomClockDockBand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/CustomClockManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/FallbackTimeDateItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Helpers/AvailableResult.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Helpers/ResultHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Helpers/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Helpers/TimeDateCalculator.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/NowDockBand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Pages/CustomClockDetailPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Pages/CustomClockListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Pages/EditCustomClockPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Pages/EditDefaultDockClockPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Pages/OnLoadDockBandItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Pages/OnLoadDynamicListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/Pages/TimeDateExtensionPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.TimeDate/TimeDateCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/Commands/OpenURLCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/Commands/SearchWebCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/FallbackExecuteSearchItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/FallbackOpenURLItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/Helpers/Browser/BrowserInfoServiceExtensions.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/Helpers/ISettingsInterface.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/Helpers/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/Pages/WebSearchListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/WebSearchCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WebSearch/WebSearchTopLevelCommandItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WinGet/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WinGet/Pages/InstallPackageCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WinGet/Pages/InstallPackageListItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WinGet/Pages/WinGetExtensionPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WinGet/WinGetExtensionCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WinGet/WinGetFallback.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WinGet/WinGetStatics.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/Commands/CloseWindowCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/Commands/EndTaskCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/Commands/ExplorerInfoResultCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/Commands/SwitchToWindowCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/GlobalUsings.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/Pages/WindowWalkerListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowWalker/WindowWalkerCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WindowsPalettesCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WindowsPalettesPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WindowsPalettesSettings.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupChildrenPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupCommandFactory.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupDetailsAdapter.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupExtensionHost.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupIconAdapter.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupInvokerCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupListItemAdapter.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupResultMerger.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupSourceDescriptor.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupSourcePage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupSystemQueryPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupTemplateContentAdapter.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsPalettes/WupTextAdapter.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsServices/Commands/OpenServicesCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsServices/Commands/RestartServiceCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsServices/Commands/ServiceCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsServices/Helpers/ServiceHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsServices/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsServices/Pages/ServicesListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsServices/WindowsServicesCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsSettings/Commands/OpenSettingsCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsSettings/Helpers/ContextMenuHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsSettings/Helpers/ResultHelper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsSettings/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsSettings/Pages/FallbackWindowsSettingsItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsSettings/Pages/WindowsSettingsListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsSettings/WindowsSettingsCommandsProvider.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/Commands/LaunchProfileAsAdminCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/Commands/LaunchProfileCommand.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/Helpers/AppSettings.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/Helpers/AppSettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/Helpers/SettingsManager.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/Icons.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/Pages/ProfilesListPage.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/Pages/TerminalChannelFilters.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/TerminalTopLevelCommandItem.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.WindowsTerminal/WindowsTerminalCommandsProvider.cs",
+          "src/modules/cmdpal/ext/ProcessMonitorExtension/ProcessListPage.cs",
+          "src/modules/cmdpal/ext/ProcessMonitorExtension/ProcessMonitorCommandProvider.cs",
+          "src/modules/cmdpal/ext/ProcessMonitorExtension/Program.cs",
+          "src/modules/cmdpal/ext/ProcessMonitorExtension/SampleExtension.cs",
+          "src/modules/cmdpal/ext/ProcessMonitorExtension/SwitchToProcess.cs",
+          "src/modules/cmdpal/ext/ProcessMonitorExtension/TerminateProcess.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/EvilSampleListPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/EvilSamplesPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/ExplodeInFiveSeconds.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/OnLoadPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/IssueSpecificPages/AllIssueSamplesIndexPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/IssueSpecificPages/SampleCompactPinToDockPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/IssueSpecificPages/SamplePageForGridVirtualization.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/IssueSpecificPages/SamplePageForIssue42827_FilterDropDownStaysVisibleAfterSwitchingFromListToContentPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/ParameterSamples.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleChartsForm.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleChartsPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleClipboardPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleCommentsPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleContentPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleDynamicListPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleGalleryListPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleGridsListPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleIconPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleIncrementalLoadingPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleListPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleListPageWithDetails.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleListSettingsPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleLiveDetailsPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleMarkdownDetails.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleMarkdownImagesPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleMarkdownManyBodies.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleMarkdownPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleSettingsPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleShellItemIconPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleSuggestionsPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleSvgIconPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleSwatchIconPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SampleToastsPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SectionsPages/SampleListPageWithSections.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SectionsPages/SectionsIndexPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SendMessageCommand.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/ShellItemIconSampleListItem.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/SlowListPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Pages/ToastCommand.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Program.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SampleActiveFallback.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SampleButtonsDockBand.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SampleDataTransferPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SampleDockBand.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SampleExtension.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SamplePageFallback.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SamplePagesCommandsProvider.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SamplePassiveFallback.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SampleQueryPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SampleResultFallback.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SampleUpdatingItemsPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SamplesListPage.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/SelfImmolateCommand.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/ShowToastCommand.cs",
+          "src/modules/cmdpal/extensionsdk/Microsoft.CommandPalette.Extensions.Toolkit/Commands/ConfirmableCommand.cs",
+          "src/modules/cmdpal/extensionsdk/Microsoft.CommandPalette.Extensions.Toolkit/Commands/CopyPathCommand.cs",
+          "src/modules/cmdpal/extensionsdk/Microsoft.CommandPalette.Extensions.Toolkit/Commands/OpenFileCommand.cs",
+          "src/modules/cmdpal/extensionsdk/Microsoft.CommandPalette.Extensions.Toolkit/Commands/OpenInConsoleCommand.cs",
+          "src/modules/cmdpal/extensionsdk/Microsoft.CommandPalette.Extensions.Toolkit/Commands/OpenPropertiesCommand.cs",
+          "src/modules/cmdpal/extensionsdk/Microsoft.CommandPalette.Extensions.Toolkit/Commands/OpenWithCommand.cs"
+        ],
+        "references": 885,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "11.0.0",
+      "name": "Microsoft.Data.Sqlite",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/launcher/Plugins/Community.PowerToys.Run.Plugin.VSCodeWorkspaces/WorkspacesHelper/VSCodeWorkspacesApi.cs",
+          "src/modules/peek/Peek.FilePreviewer/Previewers/SQLitePreviewer/SQLitePreviewer.cs"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.1.16",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "4.0.2",
+      "name": "Microsoft.Diagnostics.Tracing.TraceEvent",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "11.0.1",
+      "name": "Microsoft.Extensions.AI",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/LanguageModelProvider/FoundryLocalModelProvider.cs",
+          "src/common/LanguageModelProvider/ILanguageModelProvider.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/FoundryLocalPasteProvider.cs"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.1",
+      "name": "Microsoft.Extensions.AI.OpenAI",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 53,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "11.0.0",
+      "name": "Microsoft.Extensions.DependencyInjection",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste.CLI/Program.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.Engine/AdvancedPasteServiceCollectionExtensions.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/KernelProviderRoutingTests.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/AdvancedPasteXAML/App.xaml.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariables/EnvironmentVariablesXAML/App.xaml.cs",
+          "src/modules/Hosts/Hosts/HostsXAML/App.xaml.cs",
+          "src/modules/MouseWithoutBorders/App/Service/Program.cs",
+          "src/modules/PowerOCR/PowerOCR/PowerOCRXAML/App.xaml.cs",
+          "src/modules/PowerOCR/PowerOCR/Services/OverlayManager.cs",
+          "src/modules/PowerOCR/PowerOCR/Services/OverlayWindowFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Logging/CmdPalLoggingExtensions.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/CommandProviderWrapper.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TopLevelCommandManager.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/TopLevelViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/App.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ContextMenu.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/FallbackRanker.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/SearchBar.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/WinGetOperationsButton.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockControl.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockPageControl.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockWindowManager.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ExtViews/Controls/ImageContentViewer.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ExtViews/ListItemsView.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/GalleryServiceRegistration.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/IconProvider.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/Icons/IconServiceRegistration.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Helpers/WinGetServiceRegistration.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/MainWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Pages/ShellPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/AppearancePage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/DockSettingsPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/ExtensionGalleryPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/ExtensionPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/ExtensionsPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/GeneralPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/InternalPage.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ToastWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Tray/TrayPaletteWindow.xaml.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/PowerToysRootPageServiceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelLifecycleTests.TopLevel.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockBandsCollectionTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockLabelPersistenceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/FallbackCommandHostTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ProviderFallbackSettingsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/SettingsSearchTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/TopLevelCommandManagerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/TrayPaletteViewModelTests.cs",
+          "src/modules/colorPicker/ColorPickerUI.UnitTests/Foundation/ServiceProviderSmokeTests.cs",
+          "src/modules/colorPicker/ColorPickerUI/Foundation/AppServices.cs",
+          "src/modules/peek/Peek.UI/PeekXAML/App.xaml.cs"
+        ],
+        "references": 54,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 5,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "11.0.0",
+      "name": "Microsoft.Extensions.Hosting",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste.CLI/Program.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/AdvancedPasteXAML/App.xaml.cs",
+          "src/modules/MouseWithoutBorders/App/Service/Program.cs",
+          "src/modules/MouseWithoutBorders/App/Service/Worker.cs",
+          "src/modules/peek/Peek.UI/PeekXAML/App.xaml.cs"
+        ],
+        "references": 5,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "Microsoft.Extensions.Hosting.WindowsServices",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 13,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "11.0.0",
+      "name": "Microsoft.Extensions.Logging",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/MouseWithoutBorders/App/Service/Worker.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/ExtensionGallery/Services/ExtensionGalleryHttpClient.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/ExtensionGallery/Services/ExtensionGalleryService.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Logging/CmdPalLogger.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Logging/CmdPalLoggingExtensions.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Services/HttpCaching/FileSystemHttpResourceCacheStore.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Services/HttpCaching/HttpResourceCacheHandler.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Gallery/ExtensionGalleryItemViewModel.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Gallery/ExtensionGalleryItemViewModelFactory.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/Gallery/ExtensionGalleryViewModel.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Common.UnitTests/ExtensionGallery/Services/ExtensionGalleryServiceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ExtensionGalleryItemViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ExtensionGalleryViewModelTests.cs"
+        ],
+        "references": 13,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.71.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 9,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1.82.0",
+      "name": "Microsoft.SemanticKernel",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/KernelProviderRoutingTests.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/SemanticKernelPasteProviderTests.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Helpers/AIServiceUsageHelper.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Helpers/KernelExtensions.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/AdvancedAIKernelService.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/CustomActionTransformService.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/PasteAIConfig.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/SemanticKernelPasteProvider.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/KernelServiceBase.cs"
+        ],
+        "references": 21,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.71.0-beta",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.82.0-beta",
+      "name": "Microsoft.SemanticKernel.Connectors.AzureAIInference",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/SemanticKernelPasteProvider.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.71.0-alpha",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.82.0-alpha",
+      "name": "Microsoft.SemanticKernel.Connectors.Google",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/SemanticKernelPasteProvider.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.71.0-alpha",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.82.0-alpha",
+      "name": "Microsoft.SemanticKernel.Connectors.MistralAI",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/SemanticKernelPasteProvider.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.71.0-alpha",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.82.0-alpha",
+      "name": "Microsoft.SemanticKernel.Connectors.Ollama",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActions/SemanticKernelPasteProvider.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "7.1.2",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "7.1.3",
+      "name": "Microsoft.Toolkit.Uwp.Notifications",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/launcher/PowerLauncher/PublicAPIInstance.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "1.0.4314.35",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 10,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1.0.4370.26",
+      "name": "Microsoft.Web.WebView2",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/peek/Peek.FilePreviewer/Controls/BrowserControl.xaml.cs",
+          "src/modules/peek/Peek.FilePreviewer/FilePreview.xaml.cs",
+          "src/modules/previewpane/MarkdownPreviewHandler/MarkdownPreviewHandlerControl.cs",
+          "src/modules/previewpane/MonacoPreviewHandler/MonacoPreviewHandlerControl.cs",
+          "src/modules/previewpane/SvgPreviewHandler/SvgPreviewControl.cs",
+          "src/modules/previewpane/SvgThumbnailProvider/SvgThumbnailProvider.cs",
+          "src/modules/previewpane/UnitTests-MarkdownPreviewHandler/MarkdownPreviewHandlerTest.cs",
+          "src/modules/previewpane/UnitTests-SvgPreviewHandler/SvgPreviewControlTests.cs",
+          "src/modules/previewpane/common/examplehandler/CustomControlTest.cs",
+          "src/modules/registrypreview/RegistryPreviewUILib/Controls/MonacoEditor/MonacoEditorControl.xaml.cs"
+        ],
+        "references": 16,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "Microsoft.Win32.SystemEvents",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.3.269",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "0.3.371",
+      "name": "Microsoft.Windows.CsWin32",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "10.0.26100.9169",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "10.0.28000.3231",
+      "name": "Microsoft.Windows.SDK.BuildTools",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.7.251221100",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "1.7.261201100",
+      "name": "Microsoft.Windows.SDK.BuildTools.MSIX",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.6.5",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "2.7.0",
+      "name": "Microsoft.WindowsAppSDK",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.6.5",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "2.7.0",
+      "name": "Microsoft.WindowsAppSDK.AI",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.10.340",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "1.29.380",
+      "name": "Microsoft.WindowsPackageManager.ComInterop",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.0.9",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "3.0.1",
+      "name": "Microsoft.Xaml.Behaviors.WinUI.Managed",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.1.39",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "1.1.161",
+      "name": "Microsoft.Xaml.Behaviors.Wpf",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.9.4",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "0.9.6",
+      "name": "ModernWpfUI",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.18.4",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 104,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "4.21.0",
+      "name": "Moq",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/CustomActionKernelQueryCacheServiceTests.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/KernelProviderRoutingTests.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/PasteFormatExecutorTests.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/PromptModerationServiceTests.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/ProviderPolicyBoundaryTests.cs",
+          "src/modules/Hosts/Hosts.FuzzTests/FuzzTests.cs",
+          "src/modules/Hosts/Hosts.Tests/BackupManagerTest.cs",
+          "src/modules/Hosts/Hosts.Tests/HostsServiceTest.cs",
+          "src/modules/Hosts/Hosts.Tests/MainViewModelHostTest.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Common.UnitTests/Text/PrecomputedFuzzyMatcherTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Apps.UnitTests/AppxIconLoaderTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Bookmarks.UnitTests/BookmarkListItemAdministratorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Shell.UnitTests/RunItemShortcutTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Shell.UnitTests/RunPageTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.Shell.UnitTests/ShellCommandProviderTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.Ext.WinGet.UnitTests/WinGetExtensionCommandsProviderTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ManualTests/ManualListItemsViewTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/ContextMenuHostTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/DockItemActionsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/HeartbeatTelemetryTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/ItemActionControllerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/LanguageServiceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.UnitTests/PowerToysRootPageServiceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/AccessKeyModeControllerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/AliasManagerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/AppExtensionHostTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/AppStateServiceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandContextSourceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelLifecycleTests.TopLevel.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/CommandItemViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ContextMenuViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockBandViewModelLifecycleTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockItemViewModel.PinningTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockItemViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockMonitorDisplayNameTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockMonitorRenameTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockMultiMonitorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockPageNavigationViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ExtensionGalleryItemViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ExtensionGalleryViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/FallbackCommandHostTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/FallbackLogItemTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ListViewModelNavigationTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/MainListPageCacheTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/MainListPageRefreshTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/MainListPageScoringTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageCleanupTests.Failures.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageCleanupTests.Races.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageCleanupTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageInteractionCoordinatorTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageNavigationServiceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/PageViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ProviderFallbackSettingsTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/SettingsSearchTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/SettingsServiceTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/SettingsViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ShellViewModelTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/ShowToastMessageTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/TopLevelCommandManagerTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/TopLevelItemPageContextTests.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/TrayPaletteViewModelTests.cs",
+          "src/modules/imageresizer/tests/Models/ResizeBatchTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder.UnitTests/DriveOrSharedFolderTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder.UnitTests/QueryEnvironmentVariableTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program.UnitTests/Programs/UWPTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program.UnitTests/Programs/Win32Tests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program.UnitTests/Storage/Win32ProgramRepositoryTest.cs",
+          "src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.Calculator.UnitTest/QueryTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/ImageTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.System.UnitTests/QueryTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.TimeDate.UnitTests/ImageTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.TimeDate.UnitTests/QueryTests.cs",
+          "src/modules/launcher/Wox.Test/PluginManagerTest.cs",
+          "src/modules/launcher/Wox.Test/Plugins/FolderPluginTest.cs",
+          "src/modules/launcher/Wox.Test/Plugins/WindowsIndexerTest.cs",
+          "src/modules/launcher/Wox.Test/ResultViewModelTest.cs",
+          "src/modules/launcher/Wox.Test/ThemeHelperTest.cs",
+          "src/modules/previewpane/UnitTests-BgcodePreviewHandler/BgcodePreviewHandlerTest.cs",
+          "src/modules/previewpane/UnitTests-GcodePreviewHandler/GcodePreviewHandlerTest.cs",
+          "src/modules/previewpane/UnitTests-PdfPreviewHandler/PdfPreviewHandlerTest.cs",
+          "src/modules/previewpane/UnitTests-PdfThumbnailProvider/PdfThumbnailProviderTests.cs",
+          "src/modules/previewpane/UnitTests-PreviewHandlerCommon/StreamWrapperTests.cs",
+          "src/modules/previewpane/UnitTests-QoiPreviewHandler/QoiPreviewHandlerTest.cs",
+          "src/modules/previewpane/UnitTests-SvgPreviewHandler/SvgPreviewControlTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/BackwardsCompatibility/BackCompatTestProperties.cs",
+          "src/settings-ui/Settings.UI.UnitTests/LightSwitchSettingsWatcherTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/Mocks/IIOProviderMocks.cs",
+          "src/settings-ui/Settings.UI.UnitTests/Mocks/ISettingsUtilsMocks.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/AltWindowCycle.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/ColorPicker.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/FancyZones.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/General.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/ImageResizer.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/MeasureTool.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/MouseWithoutBorders.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/NewPlusViewModelTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/PowerDisplay.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/PowerDisplayProfileReorderingTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/PowerLauncherViewModelTest.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/PowerOcr.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/PowerPreview.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/PowerRename.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/ShortcutConflictViewModelTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/ShortcutGuide.cs"
+        ],
+        "references": 105,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "11.4.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "11.6.2",
+      "name": "NJsonSchema",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/dsc/v3/PowerToys.DSC/Models/FunctionData/BaseFunctionData.cs",
+          "src/dsc/v3/PowerToys.DSC/Models/ResourceObjects/SettingsResourceObject`1.cs"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.2.8",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "6.2.2",
+      "name": "NLog",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/launcher/PowerLauncher/Helper/ErrorReporting.cs",
+          "src/modules/launcher/Wox.Plugin/Logger/Log.cs"
+        ],
+        "references": 4,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.3.8",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "6.3.0",
+      "name": "NLog.Extensions.Logging",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.2.8",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "6.2.2",
+      "name": "NLog.Schema",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.14.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "2.15.0",
+      "name": "OpenAI",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/LanguageModelProvider/FoundryLocalModelProvider.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/OpenAI/PromptModerationService.cs"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.1.0",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "6.3.1",
+      "name": "ReverseMarkdown",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.0.1",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "3.1.1",
+      "name": "ScipBe.Common.Office.OneNote",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/launcher/Plugins/Microsoft.PowerToys.Run.Plugin.OneNote/Main.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.6.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "7.0.1",
+      "name": "ScreenRecorderLib",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/UITestAutomation/ScreenRecording.cs"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.50.1",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1.0.0",
+      "name": "SharpCompress",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/peek/Peek.FilePreviewer/Previewers/Archives/ArchivePreviewer.cs"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.1.1",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "2.2.1",
+      "name": "Shmuelie.WinRTServer",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/TemplateCmdPalExtension/Program.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.PowerToys/Program.cs",
+          "src/modules/cmdpal/ext/SamplePagesExtension/Program.cs"
+        ],
+        "references": 6,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.88.9",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "4.159.0",
+      "name": "SkiaSharp.Views.WinUI",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.21.69",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 9,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2.26.150",
+      "name": "StreamJsonRpc",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/MouseWithoutBorders/App/Class/IClipboardHelper.cs",
+          "src/modules/MouseWithoutBorders/App/Class/IpcChannel.cs",
+          "src/modules/MouseWithoutBorders/App/Class/Program.cs",
+          "src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/IpcSerializationCompatibilityTests.cs",
+          "src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsIpcIdentityTests.cs",
+          "src/modules/MouseWithoutBorders/Tests/ClipboardHelper.PipeTestHost/Program.cs",
+          "src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcCommandTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersIpcSecurityTests.cs",
+          "src/settings-ui/Settings.UI/ViewModels/MouseWithoutBordersViewModel.cs"
+        ],
+        "references": 9,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.15.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.17.0",
+      "name": "System.ClientModel",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/LanguageModelProvider/FoundryLocalModelProvider.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/OpenAI/PromptModerationService.cs"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "System.CodeDom",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.0.12",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 59,
+        "modules": [
+          "src"
+        ],
+        "risk": "high"
+      },
+      "latest": "3.0.0",
+      "name": "System.CommandLine",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/dsc/v3/PowerToys.DSC.UnitTests/BaseDscTest.cs",
+          "src/dsc/v3/PowerToys.DSC/Commands/BaseCommand.cs",
+          "src/dsc/v3/PowerToys.DSC/Commands/ExportCommand.cs",
+          "src/dsc/v3/PowerToys.DSC/Commands/GetCommand.cs",
+          "src/dsc/v3/PowerToys.DSC/Commands/ManifestCommand.cs",
+          "src/dsc/v3/PowerToys.DSC/Commands/ModulesCommand.cs",
+          "src/dsc/v3/PowerToys.DSC/Commands/SchemaCommand.cs",
+          "src/dsc/v3/PowerToys.DSC/Commands/SetCommand.cs",
+          "src/dsc/v3/PowerToys.DSC/Commands/TestCommand.cs",
+          "src/dsc/v3/PowerToys.DSC/Options/InputOption.cs",
+          "src/dsc/v3/PowerToys.DSC/Options/ModuleOption.cs",
+          "src/dsc/v3/PowerToys.DSC/Options/OutputDirectoryOption.cs",
+          "src/dsc/v3/PowerToys.DSC/Options/ResourceOption.cs",
+          "src/dsc/v3/PowerToys.DSC/Program.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.CLI/Program.cs",
+          "src/modules/LightSwitch/LightSwitch.Cli/CliCommandLine.cs",
+          "src/modules/awake/Awake/Program.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/FancyZonesBaseCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/GetActiveLayoutCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/GetHotkeysCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/GetLayoutsCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/GetMonitorsCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/OpenEditorCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/OpenSettingsCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/RemoveHotkeyCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/SetHotkeyCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/Commands/SetLayoutCommand.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/FancyZonesCliCommandFactory.cs",
+          "src/modules/fancyzones/FancyZonesCLI/CommandLine/FancyZonesCliUsage.cs",
+          "src/modules/fancyzones/FancyZonesCLI/Program.cs",
+          "src/modules/imageresizer/ui/Cli/Commands/ImageResizerRootCommand.cs",
+          "src/modules/imageresizer/ui/Cli/Options/DestinationOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/FileNameOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/FilesArgument.cs",
+          "src/modules/imageresizer/ui/Cli/Options/FitOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/HeightOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/HelpOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/IgnoreOrientationOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/KeepDateModifiedOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/ProgressLinesOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/QualityOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/RemoveMetadataOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/ReplaceOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/ShowConfigOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/ShrinkOnlyOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/SizeOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/UnitOption.cs",
+          "src/modules/imageresizer/ui/Cli/Options/WidthOption.cs",
+          "src/modules/imageresizer/ui/Models/CliOptions.cs",
+          "src/modules/powerdisplay/PowerDisplay.Cli.UnitTests/BatchMonitorTests.cs",
+          "src/modules/powerdisplay/PowerDisplay.Cli.UnitTests/ProgramTokenTests.cs",
+          "src/modules/powerdisplay/PowerDisplay.Cli/Commands/PowerDisplayRootCommand.cs",
+          "src/modules/powerdisplay/PowerDisplay.Cli/Options/CliOptions.cs",
+          "src/modules/powerdisplay/PowerDisplay.Cli/Program.cs",
+          "src/settings-ui/Settings.UI.Cli/Commands/DisableCommand.cs",
+          "src/settings-ui/Settings.UI.Cli/Commands/EnableCommand.cs",
+          "src/settings-ui/Settings.UI.Cli/Commands/ListCommand.cs",
+          "src/settings-ui/Settings.UI.Cli/Commands/StatusCommand.cs",
+          "src/settings-ui/Settings.UI.Cli/Program.cs"
+        ],
+        "references": 74,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "System.Configuration.ConfigurationManager",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "11.0.0",
+      "name": "System.Data.OleDb",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Indexer/SearchHelper/OleDBSearch.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "System.Diagnostics.EventLog",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "System.Diagnostics.PerformanceCounter",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "System.Drawing.Common",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "22.0.13",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 104,
+        "modules": [
+          "src"
+        ],
+        "risk": "high"
+      },
+      "latest": "23.1.0",
+      "name": "System.IO.Abstractions",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste.Engine/AdvancedPasteServiceCollectionExtensions.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/CustomActionKernelQueryCacheServiceTests.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Helpers/UserSettings.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/Services/CustomActionKernelQueryCacheService.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/ViewModels/OptionsViewModel.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariables/EnvironmentVariablesXAML/App.xaml.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariablesUILib/Helpers/EnvironmentVariablesService.cs",
+          "src/modules/Hosts/Hosts.Tests/BackupManagerTest.cs",
+          "src/modules/Hosts/Hosts.Tests/HostsServiceTest.cs",
+          "src/modules/Hosts/Hosts.Tests/Mocks/CustomMockFileSystem.cs",
+          "src/modules/Hosts/Hosts.Tests/Mocks/MockFileSystemWatcher.cs",
+          "src/modules/Hosts/Hosts.Tests/Mocks/MockFileSystemWatcherFactory.cs",
+          "src/modules/Hosts/Hosts/HostsXAML/App.xaml.cs",
+          "src/modules/Hosts/Hosts/Settings/UserSettings.cs",
+          "src/modules/Hosts/HostsUILib/Helpers/BackupManager.cs",
+          "src/modules/Hosts/HostsUILib/Helpers/HostsService.cs",
+          "src/modules/MouseUtils/MouseJump.WinUI3/Helpers/SettingsHelper.cs",
+          "src/modules/MouseWithoutBorders/App/Class/Setting.cs",
+          "src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsPersistenceTests.cs",
+          "src/modules/MouseWithoutBorders/MouseWithoutBorders.UnitTests/SettingsReloadTests.cs",
+          "src/modules/PowerOCR/PowerOCR/Settings/UserSettings.cs",
+          "src/modules/Workspaces/WorkspacesCsharpLibrary/Utils/IOUtils.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Programs/IFileVersionInfoWrapper.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Programs/UWP.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Programs/UWPApplication.cs",
+          "src/modules/cmdpal/ext/Microsoft.CmdPal.Ext.Apps/Programs/Win32Program.cs",
+          "src/modules/colorPicker/ColorPickerUI/Mouse/CursorManager.cs",
+          "src/modules/colorPicker/ColorPickerUI/Settings/UserSettings.cs",
+          "src/modules/fancyzones/FancyZonesEditor.UnitTests/FancyZonesDataIOTests.cs",
+          "src/modules/fancyzones/FancyZonesEditorCommon/Utils/IOUtils.cs",
+          "src/modules/imageresizer/tests/Test/AssertEx.cs",
+          "src/modules/imageresizer/ui/Models/ResizeBatch.cs",
+          "src/modules/imageresizer/ui/Models/ResizeOperation.cs",
+          "src/modules/imageresizer/ui/Properties/Settings.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder.UnitTests/InternalQueryFolderTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder.UnitTests/QueryEnvironmentVariableTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder/ContextMenuLoader.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder/Main.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder/Sources/Path/DriveInformation.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder/Sources/QueryEnvironmentVariable.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder/Sources/QueryFileSystemInfo.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder/Sources/QueryInternalDirectory.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder/Sources/Result/FileItemResult.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Indexer/ContextMenuLoader.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Indexer/Main.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program.UnitTests/Storage/Win32ProgramRepositoryTest.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program/ProgramSource.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program/Programs/UWP.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program/Programs/UWPApplication.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program/Programs/Win32Program.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Program/Storage/Win32ProgramRepository.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Shell/Main.cs",
+          "src/modules/launcher/PowerLauncher/Helper/SingleInstance`1.cs",
+          "src/modules/launcher/PowerLauncher/Plugin/PluginConfig.cs",
+          "src/modules/launcher/PowerLauncher/Plugin/PluginManager.cs",
+          "src/modules/launcher/PowerLauncher/ReportWindow.xaml.cs",
+          "src/modules/launcher/PowerLauncher/SettingsReader.cs",
+          "src/modules/launcher/Wox.Infrastructure/FileSystemHelper/FileVersionInfoWrapper.cs",
+          "src/modules/launcher/Wox.Infrastructure/Helper.cs",
+          "src/modules/launcher/Wox.Infrastructure/Image/ImageLoader.cs",
+          "src/modules/launcher/Wox.Infrastructure/Image/WindowsThumbnailProvider.cs",
+          "src/modules/launcher/Wox.Infrastructure/Storage/JsonStorage`1.cs",
+          "src/modules/launcher/Wox.Infrastructure/Storage/PluginJsonStorage`1.cs",
+          "src/modules/launcher/Wox.Infrastructure/Storage/StoragePowerToysVersionInfo.cs",
+          "src/modules/launcher/Wox.Infrastructure/Storage/WoxJsonStorage`1.cs",
+          "src/modules/launcher/Wox.Plugin/Constant.cs",
+          "src/modules/launcher/Wox.Plugin/Logger/Log.cs",
+          "src/modules/launcher/Wox.Plugin/PluginMetadata.cs",
+          "src/modules/launcher/Wox.Plugin/Result.cs",
+          "src/modules/peek/Peek.FilePreviewer/Models/PreviewSettings.cs",
+          "src/modules/peek/Peek.UI/Services/UserSettings.cs",
+          "src/modules/poweraccent/PowerAccent.Core/Services/SettingsService.cs",
+          "src/modules/previewpane/MarkdownPreviewHandler/MarkdownPreviewHandlerControl.cs",
+          "src/settings-ui/Settings.UI.Library/LanguageModel.cs",
+          "src/settings-ui/Settings.UI.Library/SettingPath.cs",
+          "src/settings-ui/Settings.UI.Library/SettingsUtils.cs",
+          "src/settings-ui/Settings.UI.Library/UpdatingSettings.cs",
+          "src/settings-ui/Settings.UI.Library/Utilities/Helper.cs",
+          "src/settings-ui/Settings.UI.Library/Utilities/SystemIOProvider.cs",
+          "src/settings-ui/Settings.UI.UnitTests/BackwardsCompatibility/BackCompatTestProperties.cs",
+          "src/settings-ui/Settings.UI.UnitTests/Cmd/SetSettingCommandTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/Cmd/SettingsCliTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/LightSwitchSettingsWatcherTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/Mocks/IIOProviderMocks.cs",
+          "src/settings-ui/Settings.UI.UnitTests/Mocks/ISettingsUtilsMocks.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ModelsTests/MouseWithoutBordersSettingsTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ModelsTests/SettingsUtilsTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersPairingPresentationTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/AltWindowCycle.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/FancyZones.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/ImageResizer.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/MeasureTool.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/MouseWithoutBorders.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/PowerOcr.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/ShortcutGuide.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/Views/AwakePage.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/Views/KeyboardManagerPage.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/Views/LightSwitchPage.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/Views/MouseWithoutBordersPage.xaml.cs",
+          "src/settings-ui/Settings.UI/ViewModels/AdvancedPasteViewModel.cs",
+          "src/settings-ui/Settings.UI/ViewModels/CmdPalViewModel.cs",
+          "src/settings-ui/Settings.UI/ViewModels/DashboardViewModel.cs",
+          "src/settings-ui/Settings.UI/ViewModels/PeekViewModel.cs",
+          "src/settings-ui/Settings.UI/ViewModels/UpdateViewModel.cs"
+        ],
+        "references": 106,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "22.0.13",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 13,
+        "modules": [
+          "src"
+        ],
+        "risk": "high"
+      },
+      "latest": "23.1.0",
+      "name": "System.IO.Abstractions.TestingHelpers",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/AdvancedPaste/AdvancedPaste.UnitTests/ServicesTests/CustomActionKernelQueryCacheServiceTests.cs",
+          "src/modules/Hosts/Hosts.Tests/BackupManagerTest.cs",
+          "src/modules/Hosts/Hosts.Tests/HostsServiceTest.cs",
+          "src/modules/Hosts/Hosts.Tests/Mocks/CustomMockFileSystem.cs",
+          "src/modules/fancyzones/FancyZonesEditor.UnitTests/FancyZonesDataIOTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder.UnitTests/InternalQueryFolderTests.cs",
+          "src/modules/launcher/Plugins/Microsoft.Plugin.Folder.UnitTests/QueryEnvironmentVariableTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/Cmd/SetSettingCommandTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/Cmd/SettingsCliTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ModelsTests/MouseWithoutBordersSettingsTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ModelsTests/SettingsUtilsTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/MouseWithoutBordersPairingPresentationTests.cs",
+          "src/settings-ui/Settings.UI.UnitTests/ViewModelTests/ImageResizer.cs"
+        ],
+        "references": 13,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "11.0.0",
+      "name": "System.Management",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/ManagedCommon/ThemeListener.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.0.1",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "src"
+        ],
+        "risk": "high"
+      },
+      "latest": "7.0.0",
+      "name": "System.Reactive",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/awake/Awake/Core/Manager.cs",
+          "src/modules/awake/Awake/Program.cs",
+          "src/modules/launcher/PowerLauncher/MainWindow.xaml.cs"
+        ],
+        "references": 4,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.0.1",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "11.0.0",
+      "name": "System.Reflection.Metadata",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/MouseWithoutBorders/MouseWithoutBorders.UITests/Scripts/MwbReadyToRunMetadata.cs",
+          "src/modules/MouseWithoutBorders/MouseWithoutBorders.UITests/TwoEndpointFixture.cs"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "System.Runtime.Caching",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "11.0.0",
+      "name": "System.ServiceProcess.ServiceController",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "3.1.0.3",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "3.1.0.4",
+      "name": "ToolGood.Words.Pinyin",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/cmdpal/Microsoft.CmdPal.Common/Text/PrecomputedFuzzyMatcherWithPinyin.cs",
+          "src/modules/cmdpal/Tests/Microsoft.CommandPalette.Extensions.Toolkit.UnitTests/Legacy/LegacyFuzzyStringMatcher.cs",
+          "src/modules/cmdpal/extensionsdk/Microsoft.CommandPalette.Extensions.Toolkit/FuzzyStringMatcher.cs"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.6.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "2.8.0",
+      "name": "UTF.Unknown",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/peek/Peek.FilePreviewer/Previewers/Archives/ArchivePreviewer.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.56.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "5.75.1",
+      "name": "UnitsNet",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/launcher/Plugins/Community.PowerToys.Run.Plugin.UnitConverter/InputInterpreter.cs",
+          "src/modules/launcher/Plugins/Community.PowerToys.Run.Plugin.UnitConverter/UnitConversionResult.cs",
+          "src/modules/launcher/Plugins/Community.PowerToys.Run.Plugin.UnitConverter/UnitHandler.cs"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.8.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 44,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2.9.3",
+      "name": "WinUIEx",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/Common.UI.Controls/Window/FlyoutWindowHelper.cs",
+          "src/common/Common.UI.Controls/Window/TransparentWindow/TransparentWindow.cs",
+          "src/common/Common.UI.Controls/Window/WindowMessageHook.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/AdvancedPasteXAML/App.xaml.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/AdvancedPasteXAML/MainWindow.xaml.cs",
+          "src/modules/AdvancedPaste/AdvancedPaste/ViewModels/OptionsViewModel.cs",
+          "src/modules/EnvironmentVariables/EnvironmentVariables/EnvironmentVariablesXAML/MainWindow.xaml.cs",
+          "src/modules/FileLocksmith/FileLocksmithUI/FileLocksmithXAML/MainWindow.xaml.cs",
+          "src/modules/Hosts/Hosts/HostsXAML/MainWindow.xaml.cs",
+          "src/modules/MeasureTool/MeasureToolUI/MeasureToolXAML/MainWindow.xaml.cs",
+          "src/modules/PowerOCR/PowerOCR/PowerOCRXAML/App.xaml.cs",
+          "src/modules/PowerOCR/PowerOCR/PowerOCRXAML/OCROverlay.xaml.cs",
+          "src/modules/PowerOCR/PowerOCR/PowerOCRXAML/Views/OverlayPage.NativeSelection.cs",
+          "src/modules/PowerOCR/PowerOCR/Services/OverlayManager.cs",
+          "src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/OverlayWindow.xaml.cs",
+          "src/modules/Workspaces/WorkspacesEditor.WinUI/Views/MainWindow.xaml.cs",
+          "src/modules/Workspaces/WorkspacesEditor.WinUI/Views/SnapshotWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Dock/DockWindowManager.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/MainWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/CompactPositionPickerWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Settings/SettingsWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/ToastWindow.xaml.cs",
+          "src/modules/cmdpal/Microsoft.CmdPal.UI/Tray/TrayPaletteWindow.xaml.cs",
+          "src/modules/colorPicker/ColorPickerUI/ColorPickerXAML/App.xaml.cs",
+          "src/modules/colorPicker/ColorPickerUI/ColorPickerXAML/ColorEditorWindow.xaml.cs",
+          "src/modules/colorPicker/ColorPickerUI/ColorPickerXAML/ColorPickerOverlayWindow.xaml.cs",
+          "src/modules/colorPicker/ColorPickerUI/Helpers/AppStateHandler.cs",
+          "src/modules/imageresizer/ui/ImageResizerXAML/MainWindow.xaml.cs",
+          "src/modules/keyboardmanager/KeyboardManagerEditorUI/KeyboardManagerEditorXAML/MainWindow.xaml.cs",
+          "src/modules/peek/Peek.UI/Extensions/WindowExtensions.cs",
+          "src/modules/peek/Peek.UI/PeekXAML/MainWindow.xaml.cs",
+          "src/modules/powerdisplay/PowerDisplay/PowerDisplayXAML/IdentifyWindow.xaml.cs",
+          "src/modules/powerdisplay/PowerDisplay/PowerDisplayXAML/MainWindow.xaml.cs",
+          "src/modules/registrypreview/RegistryPreview/MainWindow.Events.cs",
+          "src/modules/registrypreview/RegistryPreview/MainWindow.Utilities.cs",
+          "src/modules/registrypreview/RegistryPreview/RegistryPreviewXAML/MainWindow.xaml.cs",
+          "src/settings-ui/QuickAccess.UI/QuickAccessXAML/MainWindow.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/App.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/Controls/Dashboard/ShortcutConflictWindow.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/MainWindow.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/OobeWindow.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/ScoobeWindow.xaml.cs",
+          "src/settings-ui/Settings.UI/SettingsXAML/Views/PowerAccentReferenceGuideWindow.xaml.cs"
+        ],
+        "references": 47,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.14.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "7.4.0",
+      "name": "WmiLight",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/powerdisplay/PowerDisplay.Lib/Drivers/WMI/WmiController.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "16.3.0",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "18.1.0",
+      "name": "YamlDotNet",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/ShortcutGuide/ShortcutGuide.Ui/Helpers/ManifestInterpreter.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.4.17",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "3.5.1",
+      "name": "dompurify",
+      "repo": "git://github.com/cure53/DOMPurify.git",
+      "usage": {
+        "files": [
+          "src/Monaco/build.mjs"
+        ],
+        "references": 4,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.57.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 5,
+        "modules": [
+          "src"
+        ],
+        "risk": "high"
+      },
+      "latest": "0.58.0",
+      "name": "monaco-editor",
+      "repo": "git+https://github.com/microsoft/monaco-editor.git",
+      "usage": {
+        "files": [
+          "src/Monaco/build.mjs",
+          "src/Monaco/src/features.js",
+          "src/Monaco/src/languages.js",
+          "src/Monaco/src/main.js",
+          "src/Monaco/tools/generate-languages.mjs"
+        ],
+        "references": 47,
+        "unused": false
+      }
+    }
+  ],
+  "project": "microsoft/PowerToys@fbf32347",
+  "security": [],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 99,
+  "unused": [
+    {
+      "current": "$(MSTestVersion)",
+      "ecosystem": "nuget",
+      "name": "MSTest"
+    },
+    {
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Controls.SettingsControls"
+    },
+    {
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Controls.Primitives"
+    },
+    {
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Extensions"
+    },
+    {
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Converters"
+    },
+    {
+      "current": "2.6.5",
+      "ecosystem": "nuget",
+      "name": "Microsoft.WindowsAppSDK"
+    },
+    {
+      "current": "0.1.261027-build.2704",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView"
+    },
+    {
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Controls.Segmented"
+    },
+    {
+      "current": "0.1.261027-build.2704",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock"
+    },
+    {
+      "current": "3.1.9",
+      "ecosystem": "nuget",
+      "name": "MessagePack"
+    },
+    {
+      "current": "10.0.26100.9169",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Windows.SDK.BuildTools"
+    },
+    {
+      "current": "2.0.9",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Xaml.Behaviors.WinUI.Managed"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Bcl.AsyncInterfaces"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "System.Drawing.Common"
+    },
+    {
+      "current": "7.1.2",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.UI.Controls.DataGrid"
+    },
+    {
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Controls.Sizers"
+    },
+    {
+      "current": "2.88.9",
+      "ecosystem": "nuget",
+      "name": "SkiaSharp.Views.WinUI"
+    },
+    {
+      "current": "2.24.0",
+      "ecosystem": "nuget",
+      "name": "HelixToolkit.Core.Wpf"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "System.CodeDom"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "System.Diagnostics.EventLog"
+    },
+    {
+      "current": "0.3.269",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Windows.CsWin32"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "System.ServiceProcess.ServiceController"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.Hosting.WindowsServices"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "System.Configuration.ConfigurationManager"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "System.Diagnostics.PerformanceCounter"
+    },
+    {
+      "current": "5.3.8",
+      "ecosystem": "nuget",
+      "name": "NLog.Extensions.Logging"
+    },
+    {
+      "current": "5.2.8",
+      "ecosystem": "nuget",
+      "name": "NLog.Schema"
+    },
+    {
+      "current": "4.1.1",
+      "ecosystem": "nuget",
+      "name": "hyjiacan.pinyin4net"
+    },
+    {
+      "current": "1.1.0.2",
+      "ecosystem": "nuget",
+      "name": "Interop.Microsoft.Office.Interop.OneNote"
+    },
+    {
+      "current": "1.1.39",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Xaml.Behaviors.Wpf"
+    },
+    {
+      "current": "2.6.5",
+      "ecosystem": "nuget",
+      "name": "Microsoft.WindowsAppSDK.AI"
+    },
+    {
+      "current": "0.9.4",
+      "ecosystem": "nuget",
+      "name": "ModernWpfUI"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Win32.SystemEvents"
+    },
+    {
+      "current": "1.4.0",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Graphics.Win2D"
+    },
+    {
+      "current": "4.23.1",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Bot.AdaptiveExpressions.Core"
+    },
+    {
+      "current": "1.10.340",
+      "ecosystem": "nuget",
+      "name": "Microsoft.WindowsPackageManager.ComInterop"
+    },
+    {
+      "current": "2.3.1",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Windows.CsWinRT"
+    },
+    {
+      "current": "1.7.251221100",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Windows.SDK.BuildTools.MSIX"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "System.Runtime.Caching"
+    },
+    {
+      "current": "4.1.0",
+      "ecosystem": "nuget",
+      "name": "ReverseMarkdown"
+    },
+    {
+      "current": "$(MSTestVersion)",
+      "ecosystem": "nuget",
+      "name": "MSTest.TestFramework"
+    },
+    {
+      "current": "3.1.16",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Diagnostics.Tracing.TraceEvent"
+    },
+    {
+      "current": "$(DotNetRuntimePackageVersion)",
+      "ecosystem": "nuget",
+      "name": "Microsoft.Extensions.AI.OpenAI"
+    },
+    {
+      "current": "0.34.0",
+      "ecosystem": "nuget",
+      "name": "Markdig.Signed"
+    },
+    {
+      "current": "0.8.6",
+      "ecosystem": "npm",
+      "name": "@docmd/core"
+    }
+  ],
+  "usage_complete": false
+}

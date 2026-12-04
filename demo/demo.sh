@@ -11,6 +11,7 @@
 #   DEPS_WATCH_BIN  explicit binary (default: newest of target/release|debug)
 #   DEMO_WORK       clone directory (default: <repo>/.demo-work)
 #   DEMO_TIMEOUT    per-run --max-time seconds (default: 90)
+#   DEMO_PORTFOLIO_TIMEOUT     portfolio pass --max-time seconds (default: 300)
 #
 # Two deliberate design points:
 #
@@ -31,6 +32,7 @@ REPO_ROOT="$(cd "$DEMO_DIR/.." && pwd)"
 REPORTS="$DEMO_DIR/reports"
 WORK="${DEMO_WORK:-$REPO_ROOT/.demo-work}"
 TIMEOUT="${DEMO_TIMEOUT:-90}"
+PORTFOLIO_TIMEOUT="${DEMO_PORTFOLIO_TIMEOUT:-300}"
 NO_CLONE=0
 ONLY=""
 while [ $# -gt 0 ]; do
@@ -337,6 +339,14 @@ if [ -n "$ONLY" ]; then
   PORTFOLIO_ROOT="$WORK/$first_slug"
 fi
 echo "== portfolio"
+# Registry rate limits: crates.io answers 429 under a burst fired right
+# after the per-project passes. Cool down before the portfolio pass;
+# DEMO_COOLDOWN seconds (default 60, 0 disables).
+COOLDOWN="${DEMO_COOLDOWN:-60}"
+if [ "$COOLDOWN" -gt 0 ] 2>/dev/null; then
+  echo "   cooling down ${COOLDOWN}s before portfolio pass"
+  sleep "$COOLDOWN"
+fi
 portfolio_timings="$REPORTS/timings.txt"
 : > "$portfolio_timings"
 portfolio_stderr="$REPORTS/portfolio.stderr.log"
@@ -344,11 +354,11 @@ printf '## portfolio + extras\n' > "$portfolio_stderr"
 portfolio_total=0
 
 run_step 'portfolio-json' "$REPORTS/portfolio.json" "$portfolio_stderr" "$portfolio_timings" \
-  --portfolio "$PORTFOLIO_ROOT" --json --security --max-time "$TIMEOUT" --timeout 15
+  --portfolio "$PORTFOLIO_ROOT" --json --security --max-time "$PORTFOLIO_TIMEOUT" --timeout 15
 portfolio_total=$((portfolio_total + STEP_SECS))
 
 run_step 'portfolio-text' "$REPORTS/portfolio.txt" "$portfolio_stderr" "$portfolio_timings" \
-  --portfolio "$PORTFOLIO_ROOT" --security --max-time "$TIMEOUT" --timeout 15
+  --portfolio "$PORTFOLIO_ROOT" --security --max-time "$PORTFOLIO_TIMEOUT" --timeout 15
 portfolio_total=$((portfolio_total + STEP_SECS))
 
 # Portfolio rows reference every clone dir; relabel each one individually.

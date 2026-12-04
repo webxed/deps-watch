@@ -1,0 +1,442 @@
+project: microsoft/PowerToys
+### report-json
+deps-watch 0.31.0
+microsoft/PowerToys@fbf32347
+[1/4] scanning manifests...
+      found 99 direct deps in 0.08s
+[2/4] querying registries (99 deps, 8 workers)...
+  [2/99] [nuget] System.CommandLine: 2.0.12 -> 3.0.0
+  [8/99] [nuget] Moq: 4.18.4 -> 4.21.0
+  [5/99] [nuget] System.IO.Abstractions: 22.0.13 -> 23.1.0
+  [4/99] [nuget] System.IO.Abstractions.TestingHelpers: 22.0.13 -> 23.1.0
+  [6/99] [nuget] CommunityToolkit.WinUI.Controls.SettingsControls: 8.2.251219 (up to date)
+  [3/99] [nuget] CommunityToolkit.WinUI.Extensions: 8.2.251219 (up to date)
+  [1/99] [nuget] MSTest: $(MSTestVersion) -> 4.5.3
+  [9/99] [nuget] Microsoft.WindowsAppSDK: 2.6.5 -> 2.7.0
+  [7/99] [nuget] CommunityToolkit.WinUI.Controls.Primitives: 8.2.251219 (up to date)
+  [13/99] [nuget] CommunityToolkit.WinUI.Animations: 8.2.251219 (up to date)
+  [10/99] [nuget] WinUIEx: 2.8.0 -> 2.9.3
+  [15/99] [nuget] CommunityToolkit.WinUI.Converters: 8.2.251219 (up to date)
+  [14/99] [nuget] MessagePack: 3.1.9 -> 4.0.0
+  [12/99] [nuget] CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView: 0.1.261027-build.2704 -> 0.1.251217-build.2433
+  [16/99] [nuget] Microsoft.Xaml.Behaviors.WinUI.Managed: 2.0.9 -> 3.0.1
+  [11/99] [nuget] CommunityToolkit.WinUI.Controls.Segmented: 8.2.251219 (up to date)
+  [22/99] [nuget] Microsoft.Extensions.Hosting: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [17/99] [nuget] CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock: 0.1.261027-build.2704 -> 0.1.251217-build.2433
+  [20/99] [nuget] Microsoft.Windows.SDK.BuildTools: 10.0.26100.9169 -> 10.0.28000.3231
+  [19/99] [nuget] StreamJsonRpc: 2.21.69 -> 2.26.150
+  [25/99] [nuget] System.Drawing.Common: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [26/99] [nuget] Microsoft.Bcl.AsyncInterfaces: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [18/99] [nuget] CommunityToolkit.Common: 8.4.0 -> 8.4.2
+  [24/99] [nuget] Microsoft.Web.WebView2: 1.0.4314.35 -> 1.0.4370.26
+  [29/99] [nuget] System.CodeDom: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [32/99] [nuget] YamlDotNet: 16.3.0 -> 18.1.0
+  [28/99] [nuget] CommunityToolkit.Mvvm: 8.4.0 -> 8.4.2
+  [33/99] [nuget] Microsoft.Extensions.Logging: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [30/99] [nuget] CommunityToolkit.WinUI.Controls.Sizers: 8.2.251219 (up to date)
+  [31/99] [nuget] CommunityToolkit.WinUI.UI.Controls.DataGrid: 7.1.2 (up to date)
+  [34/99] [nuget] System.Diagnostics.EventLog: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [35/99] [nuget] Microsoft.Extensions.DependencyInjection: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [36/99] [nuget] Interop.Microsoft.Office.Interop.OneNote: 1.1.0.2 (up to date)
+  [40/99] [nuget] System.ServiceProcess.ServiceController: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [37/99] [nuget] Microsoft.Windows.CsWin32: 0.3.269 -> 0.3.371
+  [38/99] [nuget] WmiLight: 6.14.0 -> 7.4.0
+  [39/99] [nuget] Microsoft.Extensions.Hosting.WindowsServices: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [43/99] [nuget] System.Diagnostics.PerformanceCounter: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [44/99] [nuget] System.Configuration.ConfigurationManager: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [42/99] [nuget] hyjiacan.pinyin4net: 4.1.1 (up to date)
+  [41/99] [nuget] UnitsNet: 5.56.0 -> 5.75.1
+  [48/99] [nuget] System.Data.OleDb: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [45/99] [nuget] Mages: 3.0.0 -> 3.0.1
+  [46/99] [nuget] Microsoft.Toolkit.Uwp.Notifications: 7.1.2 -> 7.1.3
+  [47/99] [nuget] LazyCache: 2.4.0 (up to date)
+  [50/99] [nuget] AdaptiveCards.Templating: 2.0.6 (up to date)
+  [49/99] [nuget] Microsoft.Bot.AdaptiveExpressions.Core: 4.23.1 (up to date)
+  [51/99] [nuget] Microsoft.WindowsAppSDK.AI: 2.6.5 -> 2.7.0
+  [52/99] [nuget] ModernWpfUI: 0.9.4 -> 0.9.6
+  [54/99] [nuget] Microsoft.Windows.SDK.BuildTools.MSIX: 1.7.251221100 -> 1.7.261201100
+  [53/99] [nuget] CommunityToolkit.WinUI.Collections: 8.2.251219 (up to date)
+  [56/99] [nuget] Microsoft.WindowsPackageManager.ComInterop: 1.10.340 -> 1.29.380
+  [55/99] [nuget] ToolGood.Words.Pinyin: 3.1.0.3 -> 3.1.0.4
+  [21/99] [npm] dompurify: 3.4.17 -> 3.5.1
+  [57/99] [nuget] AdaptiveCards.Rendering.WinUI3: 2.2.4-beta -> 1.0.2
+  [60/99] [nuget] System.Runtime.Caching: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [61/99] [nuget] OpenAI: 2.14.0 -> 2.15.0
+  [62/99] [nuget] SkiaSharp.Views.WinUI: 2.88.9 -> 4.159.0
+  [58/99] [nuget] Microsoft.SemanticKernel.Connectors.Ollama: 1.71.0-alpha -> 1.82.0-alpha
+  [59/99] [nuget] AdaptiveCards.ObjectModel.WinUI3: 2.0.2-beta -> 1.0.0
+  [65/99] [nuget] System.Management: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [63/99] [nuget] Microsoft.SemanticKernel: 1.71.0 -> 1.82.0
+  [66/99] [nuget] Microsoft.Data.Sqlite: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [67/99] [nuget] Microsoft.Diagnostics.Tracing.TraceEvent: 3.1.16 -> 4.0.2
+  [27/99] [npm] monaco-editor: 0.57.0 -> 0.58.0
+  [69/99] [nuget] HtmlAgilityPack: 1.12.3 -> 1.13.1
+  [68/99] [nuget] Newtonsoft.Json: 13.0.4 (up to date)
+  [71/99] [nuget] System.Reflection.Metadata: 8.0.1 -> 11.0.0
+  [64/99] [nuget] ReverseMarkdown: 4.1.0 -> 6.3.1
+  [70/99] [nuget] NLog: 5.2.8 -> 6.2.2
+  [74/99] [nuget] System.ClientModel: 1.15.0 -> 1.17.0
+  [75/99] [nuget] Microsoft.Extensions.AI: $(DotNetRuntimePackageVersion) -> 11.0.1
+  [76/99] [nuget] Microsoft.Xaml.Behaviors.Wpf: 1.1.39 -> 1.1.161
+  [77/99] [nuget] Microsoft.Extensions.AI.OpenAI: $(DotNetRuntimePackageVersion) -> 11.0.1
+  [72/99] [nuget] HelixToolkit: 2.24.0 -> 2015.1.715
+  [73/99] [nuget] Microsoft.AI.Foundry.Local: 0.3.0 -> 2.5.0
+  [78/99] [nuget] Microsoft.Win32.SystemEvents: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [79/99] [nuget] SharpCompress: 0.50.1 -> 1.0.0
+  [81/99] [nuget] NLog.Extensions.Logging: 5.3.8 -> 6.3.0
+  [82/99] [nuget] ScipBe.Common.Office.OneNote: 3.0.1 -> 3.1.1
+  [80/99] [nuget] Microsoft.CommandPalette.Extensions: 0.11.260520004 -> 0.12.260812002
+  [84/99] [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1.71.0-beta -> 1.82.0-beta
+  [83/99] [nuget] Microsoft.Graphics.Win2D: 1.4.0 (up to date)
+  [85/99] [nuget] NJsonSchema: 11.4.0 -> 11.6.2
+  [86/99] [nuget] Microsoft.Windows.CsWinRT: 2.3.1 (up to date)
+  [87/99] [nuget] Markdig.Signed: 0.34.0 -> 1.6.0
+  [88/99] [nuget] Microsoft.SemanticKernel.Connectors.Google: 1.71.0-alpha -> 1.82.0-alpha
+  [89/99] [nuget] MSTest.TestFramework: $(MSTestVersion) -> 4.5.3
+  [90/99] [nuget] ControlzEx: 6.0.0 -> 7.0.4
+  [23/99] [npm] esbuild: 0.28.2 (up to date)
+  [91/99] [nuget] HelixToolkit.Core.Wpf: 2.24.0 -> 2.27.3
+  [92/99] [nuget] UTF.Unknown: 2.6.0 -> 2.8.0
+  [93/99] [nuget] NLog.Schema: 5.2.8 -> 6.2.2
+  [94/99] [nuget] System.Reactive: 6.0.1 -> 7.0.0
+  [95/99] [nuget] WyHash: 1.0.5 (up to date)
+  [96/99] [nuget] Shmuelie.WinRTServer: 2.1.1 -> 2.2.1
+  [97/99] [nuget] Microsoft.SemanticKernel.Connectors.MistralAI: 1.71.0-alpha -> 1.82.0-alpha
+  [98/99] [nuget] ScreenRecorderLib: 6.6.0 -> 7.0.1
+  [99/99] [npm] @docmd/core: 0.8.6 -> 0.10.2
+      done: 80 outdated, 0 errors in 22.23s
+[3/4] checking security advisories (OSV.dev)...
+  [12/99] [npm] dompurify 3.4.17: 2 advisories
+      done: 1 findings, 0 errors in 18.18s
+== done in 40.49s | deps 99 | outdated 80 | security 1 | errors 0 ==
+### report-text
+deps-watch 0.31.0
+microsoft/PowerToys@fbf32347
+[1/4] scanning manifests...
+      found 99 direct deps in 0.06s
+[2/4] querying registries (99 deps, 8 workers)...
+  [5/99] [nuget] CommunityToolkit.WinUI.Controls.SettingsControls: 8.2.251219 (up to date)
+  [3/99] [nuget] Moq: 4.18.4 -> 4.21.0
+  [6/99] [nuget] CommunityToolkit.WinUI.Controls.Primitives: 8.2.251219 (up to date)
+  [1/99] [nuget] MSTest: $(MSTestVersion) -> 4.5.3
+  [4/99] [nuget] System.IO.Abstractions: 22.0.13 -> 23.1.0
+  [7/99] [nuget] System.IO.Abstractions.TestingHelpers: 22.0.13 -> 23.1.0
+  [9/99] [nuget] CommunityToolkit.WinUI.Animations: 8.2.251219 (up to date)
+  [10/99] [nuget] WinUIEx: 2.8.0 -> 2.9.3
+  [11/99] [nuget] CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock: 0.1.261027-build.2704 -> 0.1.251217-build.2433
+  [12/99] [nuget] CommunityToolkit.WinUI.Converters: 8.2.251219 (up to date)
+  [13/99] [nuget] CommunityToolkit.WinUI.Controls.Segmented: 8.2.251219 (up to date)
+  [8/99] [nuget] System.CommandLine: 2.0.12 -> 3.0.0
+  [14/99] [nuget] CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView: 0.1.261027-build.2704 -> 0.1.251217-build.2433
+  [15/99] [nuget] CommunityToolkit.Common: 8.4.0 -> 8.4.2
+  [16/99] [nuget] StreamJsonRpc: 2.21.69 -> 2.26.150
+  [17/99] [nuget] Microsoft.Bcl.AsyncInterfaces: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [18/99] [nuget] Microsoft.Windows.SDK.BuildTools: 10.0.26100.9169 -> 10.0.28000.3231
+  [19/99] [nuget] Microsoft.Web.WebView2: 1.0.4314.35 -> 1.0.4370.26
+  [20/99] [nuget] Microsoft.WindowsAppSDK: 2.6.5 -> 2.7.0
+  [21/99] [nuget] Microsoft.Extensions.Hosting: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [22/99] [nuget] CommunityToolkit.WinUI.UI.Controls.DataGrid: 7.1.2 (up to date)
+  [23/99] [nuget] CommunityToolkit.Mvvm: 8.4.0 -> 8.4.2
+  [24/99] [nuget] CommunityToolkit.WinUI.Controls.Sizers: 8.2.251219 (up to date)
+  [28/99] [nuget] System.Drawing.Common: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [26/99] [nuget] YamlDotNet: 16.3.0 -> 18.1.0
+  [27/99] [nuget] Microsoft.Xaml.Behaviors.WinUI.Managed: 2.0.9 -> 3.0.1
+  [29/99] [nuget] WmiLight: 6.14.0 -> 7.4.0
+  [30/99] [nuget] Microsoft.Extensions.DependencyInjection: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [31/99] [nuget] Microsoft.Windows.CsWin32: 0.3.269 -> 0.3.371
+  [33/99] [nuget] System.Diagnostics.EventLog: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [32/99] [nuget] System.CodeDom: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [37/99] [nuget] System.Diagnostics.PerformanceCounter: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [38/99] [nuget] Microsoft.Extensions.Hosting.WindowsServices: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [36/99] [nuget] System.ServiceProcess.ServiceController: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [39/99] [nuget] Microsoft.Extensions.Logging: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [35/99] [nuget] System.Configuration.ConfigurationManager: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [40/99] [nuget] Microsoft.Toolkit.Uwp.Notifications: 7.1.2 -> 7.1.3
+  [41/99] [nuget] Mages: 3.0.0 -> 3.0.1
+  [42/99] [nuget] hyjiacan.pinyin4net: 4.1.1 (up to date)
+  [44/99] [nuget] LazyCache: 2.4.0 (up to date)
+  [43/99] [nuget] Interop.Microsoft.Office.Interop.OneNote: 1.1.0.2 (up to date)
+  [45/99] [nuget] ModernWpfUI: 0.9.4 -> 0.9.6
+  [46/99] [nuget] Microsoft.WindowsAppSDK.AI: 2.6.5 -> 2.7.0
+  [47/99] [nuget] System.Data.OleDb: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [48/99] [nuget] CommunityToolkit.WinUI.Collections: 8.2.251219 (up to date)
+  [49/99] [nuget] UnitsNet: 5.56.0 -> 5.75.1
+  [50/99] [nuget] AdaptiveCards.Rendering.WinUI3: 2.2.4-beta -> 1.0.2
+  [51/99] [nuget] Microsoft.WindowsPackageManager.ComInterop: 1.10.340 -> 1.29.380
+  [52/99] [nuget] AdaptiveCards.Templating: 2.0.6 (up to date)
+  [53/99] [nuget] AdaptiveCards.ObjectModel.WinUI3: 2.0.2-beta -> 1.0.0
+  [2/99] [nuget] CommunityToolkit.WinUI.Extensions: 8.2.251219 (up to date)
+  [54/99] [nuget] Microsoft.Bot.AdaptiveExpressions.Core: 4.23.1 (up to date)
+  [55/99] [nuget] Microsoft.SemanticKernel: 1.71.0 -> 1.82.0
+  [56/99] [nuget] System.Runtime.Caching: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [57/99] [nuget] Microsoft.Windows.SDK.BuildTools.MSIX: 1.7.251221100 -> 1.7.261201100
+  [58/99] [nuget] Newtonsoft.Json: 13.0.4 (up to date)
+  [60/99] [nuget] ToolGood.Words.Pinyin: 3.1.0.3 -> 3.1.0.4
+  [59/99] [nuget] MessagePack: 3.1.9 -> 4.0.0
+  [61/99] [nuget] HtmlAgilityPack: 1.12.3 -> 1.13.1
+  [62/99] [nuget] ReverseMarkdown: 4.1.0 -> 6.3.1
+  [63/99] [nuget] Microsoft.SemanticKernel.Connectors.Ollama: 1.71.0-alpha -> 1.82.0-alpha
+  [64/99] [nuget] System.ClientModel: 1.15.0 -> 1.17.0
+  [65/99] [nuget] OpenAI: 2.14.0 -> 2.15.0
+  [67/99] [nuget] Microsoft.AI.Foundry.Local: 0.3.0 -> 2.5.0
+  [68/99] [nuget] Microsoft.Extensions.AI: $(DotNetRuntimePackageVersion) -> 11.0.1
+  [69/99] [nuget] Microsoft.Diagnostics.Tracing.TraceEvent: 3.1.16 -> 4.0.2
+  [71/99] [nuget] System.Management: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [70/99] [nuget] Microsoft.Extensions.AI.OpenAI: $(DotNetRuntimePackageVersion) -> 11.0.1
+  [34/99] [npm] esbuild: 0.28.2 (up to date)
+  [73/99] [nuget] HelixToolkit.Core.Wpf: 2.24.0 -> 2.27.3
+  [74/99] [nuget] UTF.Unknown: 2.6.0 -> 2.8.0
+  [72/99] [nuget] System.Reflection.Metadata: 8.0.1 -> 11.0.0
+  [75/99] [nuget] NLog.Schema: 5.2.8 -> 6.2.2
+  [25/99] [npm] monaco-editor: 0.57.0 -> 0.58.0
+  [77/99] [nuget] HelixToolkit: 2.24.0 -> 2015.1.715
+  [78/99] [nuget] SharpCompress: 0.50.1 -> 1.0.0
+  [76/99] [nuget] System.Reactive: 6.0.1 -> 7.0.0
+  [80/99] [nuget] WyHash: 1.0.5 (up to date)
+  [81/99] [nuget] Shmuelie.WinRTServer: 2.1.1 -> 2.2.1
+  [79/99] [nuget] NLog.Extensions.Logging: 5.3.8 -> 6.3.0
+  [82/99] [nuget] Microsoft.SemanticKernel.Connectors.MistralAI: 1.71.0-alpha -> 1.82.0-alpha
+  [83/99] [nuget] ScipBe.Common.Office.OneNote: 3.0.1 -> 3.1.1
+  [84/99] [nuget] ScreenRecorderLib: 6.6.0 -> 7.0.1
+  [85/99] [nuget] Microsoft.Graphics.Win2D: 1.4.0 (up to date)
+  [66/99] [npm] dompurify: 3.4.17 -> 3.5.1
+  [86/99] [npm] @docmd/core: 0.8.6 -> 0.10.2
+  [87/99] [nuget] Microsoft.Windows.CsWinRT: 2.3.1 (up to date)
+  [88/99] [nuget] SkiaSharp.Views.WinUI: 2.88.9 -> 4.159.0
+  [89/99] [nuget] Microsoft.SemanticKernel.Connectors.Google: 1.71.0-alpha -> 1.82.0-alpha
+  [90/99] [nuget] Microsoft.Data.Sqlite: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [91/99] [nuget] MSTest.TestFramework: $(MSTestVersion) -> 4.5.3
+  [92/99] [nuget] NLog: 5.2.8 -> 6.2.2
+  [93/99] [nuget] ControlzEx: 6.0.0 -> 7.0.4
+  [94/99] [nuget] Microsoft.Xaml.Behaviors.Wpf: 1.1.39 -> 1.1.161
+  [95/99] [nuget] Microsoft.Win32.SystemEvents: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [96/99] [nuget] Microsoft.CommandPalette.Extensions: 0.11.260520004 -> 0.12.260812002
+  [97/99] [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1.71.0-beta -> 1.82.0-beta
+  [98/99] [nuget] NJsonSchema: 11.4.0 -> 11.6.2
+  [99/99] [nuget] Markdig.Signed: 0.34.0 -> 1.6.0
+      done: 80 outdated, 0 errors in 4.73s
+[3/4] checking security advisories (OSV.dev)...
+  [17/99] [npm] dompurify 3.4.17: 2 advisories
+      done: 1 findings, 0 errors in 4.79s
+== done in 9.58s | deps 99 | outdated 80 | security 1 | errors 0 ==
+### usage-json
+deps-watch 0.31.0
+microsoft/PowerToys@fbf32347
+[1/4] scanning manifests...
+      found 99 direct deps in 0.06s
+      usage: 54 referenced, 45 not referenced (11.20s)
+      WARNING: usage scan incomplete (1 file(s) unreadable, budget exhausted);                             `unused` is NOT authoritative
+[2/4] querying registries (99 deps, 8 workers)...
+  [7/99] [nuget] System.CommandLine: 2.0.12 -> 3.0.0
+  [3/99] [nuget] Moq: 4.18.4 -> 4.21.0
+  [1/99] [nuget] MSTest: $(MSTestVersion) -> 4.5.3
+  [6/99] [nuget] CommunityToolkit.WinUI.Controls.SettingsControls: 8.2.251219 (up to date)
+  [8/99] [nuget] CommunityToolkit.WinUI.Extensions: 8.2.251219 (up to date)
+  [4/99] [nuget] System.IO.Abstractions.TestingHelpers: 22.0.13 -> 23.1.0
+  [2/99] [nuget] CommunityToolkit.WinUI.Controls.Primitives: 8.2.251219 (up to date)
+  [10/99] [nuget] WinUIEx: 2.8.0 -> 2.9.3
+  [9/99] [nuget] Microsoft.WindowsAppSDK: 2.6.5 -> 2.7.0
+  [13/99] [nuget] MessagePack: 3.1.9 -> 4.0.0
+  [5/99] [nuget] System.IO.Abstractions: 22.0.13 -> 23.1.0
+  [11/99] [nuget] CommunityToolkit.WinUI.Converters: 8.2.251219 (up to date)
+  [12/99] [nuget] CommunityToolkit.WinUI.Animations: 8.2.251219 (up to date)
+  [14/99] [nuget] CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView: 0.1.261027-build.2704 -> 0.1.251217-build.2433
+  [15/99] [nuget] CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock: 0.1.261027-build.2704 -> 0.1.251217-build.2433
+  [16/99] [nuget] StreamJsonRpc: 2.21.69 -> 2.26.150
+  [19/99] [nuget] CommunityToolkit.WinUI.Controls.Segmented: 8.2.251219 (up to date)
+  [17/99] [nuget] Microsoft.Xaml.Behaviors.WinUI.Managed: 2.0.9 -> 3.0.1
+  [20/99] [nuget] Microsoft.Windows.SDK.BuildTools: 10.0.26100.9169 -> 10.0.28000.3231
+  [21/99] [nuget] CommunityToolkit.Common: 8.4.0 -> 8.4.2
+  [23/99] [nuget] Microsoft.Bcl.AsyncInterfaces: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [22/99] [nuget] Microsoft.Extensions.Hosting: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [24/99] [nuget] CommunityToolkit.Mvvm: 8.4.0 -> 8.4.2
+  [25/99] [nuget] Microsoft.Web.WebView2: 1.0.4314.35 -> 1.0.4370.26
+  [30/99] [nuget] System.Drawing.Common: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [31/99] [nuget] Microsoft.Extensions.DependencyInjection: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [29/99] [nuget] CommunityToolkit.WinUI.Controls.Sizers: 8.2.251219 (up to date)
+  [33/99] [nuget] System.CodeDom: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [34/99] [nuget] System.ServiceProcess.ServiceController: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [32/99] [nuget] YamlDotNet: 16.3.0 -> 18.1.0
+  [36/99] [nuget] Microsoft.Extensions.Logging: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [37/99] [nuget] hyjiacan.pinyin4net: 4.1.1 (up to date)
+  [35/99] [nuget] Microsoft.Windows.CsWin32: 0.3.269 -> 0.3.371
+  [38/99] [nuget] System.Diagnostics.EventLog: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [41/99] [nuget] System.Diagnostics.PerformanceCounter: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [18/99] [npm] dompurify: 3.4.17 -> 3.5.1
+  [39/99] [nuget] Interop.Microsoft.Office.Interop.OneNote: 1.1.0.2 (up to date)
+  [40/99] [nuget] System.Data.OleDb: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [28/99] [nuget] CommunityToolkit.WinUI.UI.Controls.DataGrid: 7.1.2 (up to date)
+  [42/99] [nuget] Microsoft.Extensions.Hosting.WindowsServices: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [45/99] [nuget] UnitsNet: 5.56.0 -> 5.75.1
+  [43/99] [nuget] Microsoft.Toolkit.Uwp.Notifications: 7.1.2 -> 7.1.3
+  [44/99] [nuget] SkiaSharp.Views.WinUI: 2.88.9 -> 4.159.0
+  [46/99] [nuget] AdaptiveCards.Templating: 2.0.6 (up to date)
+  [26/99] [npm] esbuild: 0.28.2 (up to date)
+  [48/99] [nuget] Mages: 3.0.0 -> 3.0.1
+  [53/99] [nuget] HelixToolkit.Core.Wpf: 2.24.0 -> 2.27.3
+  [51/99] [nuget] Microsoft.Data.Sqlite: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [52/99] [nuget] Microsoft.Windows.SDK.BuildTools.MSIX: 1.7.251221100 -> 1.7.261201100
+  [57/99] [nuget] Microsoft.SemanticKernel.Connectors.Ollama: 1.71.0-alpha -> 1.82.0-alpha
+  [49/99] [nuget] Microsoft.Bot.AdaptiveExpressions.Core: 4.23.1 (up to date)
+  [47/99] [nuget] WmiLight: 6.14.0 -> 7.4.0
+  [54/99] [nuget] Microsoft.WindowsAppSDK.AI: 2.6.5 -> 2.7.0
+  [56/99] [nuget] NLog: 5.2.8 -> 6.2.2
+  [55/99] [nuget] UTF.Unknown: 2.6.0 -> 2.8.0
+  [60/99] [nuget] System.Configuration.ConfigurationManager: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [63/99] [nuget] NLog.Schema: 5.2.8 -> 6.2.2
+  [58/99] [nuget] Microsoft.Diagnostics.Tracing.TraceEvent: 3.1.16 -> 4.0.2
+  [59/99] [nuget] ToolGood.Words.Pinyin: 3.1.0.3 -> 3.1.0.4
+  [27/99] [npm] monaco-editor: 0.57.0 -> 0.58.0
+  [65/99] [nuget] System.Reactive: 6.0.1 -> 7.0.0
+  [61/99] [nuget] Microsoft.WindowsPackageManager.ComInterop: 1.10.340 -> 1.29.380
+  [64/99] [nuget] LazyCache: 2.4.0 (up to date)
+  [66/99] [nuget] System.Reflection.Metadata: 8.0.1 -> 11.0.0
+  [69/99] [nuget] WyHash: 1.0.5 (up to date)
+  [70/99] [nuget] System.Runtime.Caching: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [68/99] [nuget] HelixToolkit: 2.24.0 -> 2015.1.715
+  [62/99] [nuget] Microsoft.Xaml.Behaviors.Wpf: 1.1.39 -> 1.1.161
+  [72/99] [nuget] Shmuelie.WinRTServer: 2.1.1 -> 2.2.1
+  [71/99] [nuget] CommunityToolkit.WinUI.Collections: 8.2.251219 (up to date)
+  [67/99] [nuget] OpenAI: 2.14.0 -> 2.15.0
+  [50/99] [nuget] ModernWpfUI: 0.9.4 -> 0.9.6
+  [78/99] [nuget] System.Management: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [74/99] [nuget] SharpCompress: 0.50.1 -> 1.0.0
+  [75/99] [nuget] Microsoft.Win32.SystemEvents: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [73/99] [nuget] ReverseMarkdown: 4.1.0 -> 6.3.1
+  [77/99] [nuget] AdaptiveCards.ObjectModel.WinUI3: 2.0.2-beta -> 1.0.0
+  [80/99] [nuget] NLog.Extensions.Logging: 5.3.8 -> 6.3.0
+  [81/99] [nuget] Microsoft.CommandPalette.Extensions: 0.11.260520004 -> 0.12.260812002
+  [79/99] [nuget] AdaptiveCards.Rendering.WinUI3: 2.2.4-beta -> 1.0.2
+  [76/99] [nuget] Microsoft.SemanticKernel.Connectors.MistralAI: 1.71.0-alpha -> 1.82.0-alpha
+  [83/99] [nuget] Newtonsoft.Json: 13.0.4 (up to date)
+  [82/99] [nuget] Microsoft.Extensions.AI: $(DotNetRuntimePackageVersion) -> 11.0.1
+  [84/99] [nuget] ScipBe.Common.Office.OneNote: 3.0.1 -> 3.1.1
+  [85/99] [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1.71.0-beta -> 1.82.0-beta
+  [87/99] [nuget] ScreenRecorderLib: 6.6.0 -> 7.0.1
+  [88/99] [nuget] System.ClientModel: 1.15.0 -> 1.17.0
+  [89/99] [nuget] Microsoft.Graphics.Win2D: 1.4.0 (up to date)
+  [86/99] [nuget] Microsoft.SemanticKernel: 1.71.0 -> 1.82.0
+  [90/99] [nuget] NJsonSchema: 11.4.0 -> 11.6.2
+  [91/99] [npm] @docmd/core: 0.8.6 -> 0.10.2
+  [93/99] [nuget] Microsoft.Windows.CsWinRT: 2.3.1 (up to date)
+  [95/99] [nuget] Markdig.Signed: 0.34.0 -> 1.6.0
+  [92/99] [nuget] Microsoft.Extensions.AI.OpenAI: $(DotNetRuntimePackageVersion) -> 11.0.1
+  [96/99] [nuget] Microsoft.SemanticKernel.Connectors.Google: 1.71.0-alpha -> 1.82.0-alpha
+  [94/99] [nuget] HtmlAgilityPack: 1.12.3 -> 1.13.1
+  [98/99] [nuget] Microsoft.AI.Foundry.Local: 0.3.0 -> 2.5.0
+  [97/99] [nuget] MSTest.TestFramework: $(MSTestVersion) -> 4.5.3
+  [99/99] [nuget] ControlzEx: 6.0.0 -> 7.0.4
+      done: 80 outdated, 0 errors in 4.24s
+== done in 15.50s | deps 99 | outdated 80 | security 0 | errors 0 ==
+### incremental-cold
+deps-watch 0.31.0
+microsoft/PowerToys@fbf32347
+[1/4] scanning manifests...
+      found 99 direct deps in 0.06s
+[2/4] querying registries (99 deps, 8 workers)...
+  [6/99] [nuget] CommunityToolkit.WinUI.Controls.SettingsControls: 8.2.251219 (up to date)
+  [5/99] [nuget] System.IO.Abstractions: 22.0.13 -> 23.1.0
+  [2/99] [nuget] System.CommandLine: 2.0.12 -> 3.0.0
+  [1/99] [nuget] MSTest: $(MSTestVersion) -> 4.5.3
+  [7/99] [nuget] CommunityToolkit.WinUI.Controls.Primitives: 8.2.251219 (up to date)
+  [4/99] [nuget] System.IO.Abstractions.TestingHelpers: 22.0.13 -> 23.1.0
+  [8/99] [nuget] CommunityToolkit.WinUI.Extensions: 8.2.251219 (up to date)
+  [3/99] [nuget] Moq: 4.18.4 -> 4.21.0
+  [9/99] [nuget] CommunityToolkit.WinUI.Animations: 8.2.251219 (up to date)
+  [10/99] [nuget] CommunityToolkit.WinUI.Controls.Segmented: 8.2.251219 (up to date)
+  [11/99] [nuget] Microsoft.WindowsAppSDK: 2.6.5 -> 2.7.0
+  [12/99] [nuget] CommunityToolkit.WinUI.Converters: 8.2.251219 (up to date)
+  [13/99] [nuget] CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock: 0.1.261027-build.2704 -> 0.1.251217-build.2433
+  [14/99] [nuget] CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView: 0.1.261027-build.2704 -> 0.1.251217-build.2433
+  [15/99] [nuget] MessagePack: 3.1.9 -> 4.0.0
+  [17/99] [nuget] CommunityToolkit.Common: 8.4.0 -> 8.4.2
+  [16/99] [nuget] WinUIEx: 2.8.0 -> 2.9.3
+  [18/99] [nuget] Microsoft.Web.WebView2: 1.0.4314.35 -> 1.0.4370.26
+  [19/99] [nuget] Microsoft.Xaml.Behaviors.WinUI.Managed: 2.0.9 -> 3.0.1
+  [20/99] [nuget] Microsoft.Windows.SDK.BuildTools: 10.0.26100.9169 -> 10.0.28000.3231
+  [21/99] [nuget] Microsoft.Bcl.AsyncInterfaces: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [22/99] [nuget] Microsoft.Extensions.Hosting: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [24/99] [nuget] CommunityToolkit.WinUI.UI.Controls.DataGrid: 7.1.2 (up to date)
+  [26/99] [nuget] YamlDotNet: 16.3.0 -> 18.1.0
+  [25/99] [nuget] StreamJsonRpc: 2.21.69 -> 2.26.150
+  [29/99] [nuget] CommunityToolkit.WinUI.Controls.Sizers: 8.2.251219 (up to date)
+  [30/99] [nuget] System.Drawing.Common: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [31/99] [nuget] WmiLight: 6.14.0 -> 7.4.0
+  [32/99] [nuget] System.Diagnostics.EventLog: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [33/99] [nuget] CommunityToolkit.Mvvm: 8.4.0 -> 8.4.2
+  [34/99] [nuget] Microsoft.Windows.CsWin32: 0.3.269 -> 0.3.371
+  [35/99] [nuget] System.CodeDom: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [37/99] [nuget] Microsoft.Extensions.Hosting.WindowsServices: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [36/99] [nuget] System.Configuration.ConfigurationManager: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [38/99] [nuget] Microsoft.Extensions.DependencyInjection: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [39/99] [nuget] System.Diagnostics.PerformanceCounter: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [40/99] [nuget] Microsoft.Extensions.Logging: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [42/99] [nuget] LazyCache: 2.4.0 (up to date)
+  [41/99] [nuget] Mages: 3.0.0 -> 3.0.1
+  [43/99] [nuget] System.ServiceProcess.ServiceController: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [44/99] [nuget] Microsoft.Toolkit.Uwp.Notifications: 7.1.2 -> 7.1.3
+  [45/99] [nuget] Interop.Microsoft.Office.Interop.OneNote: 1.1.0.2 (up to date)
+  [46/99] [nuget] CommunityToolkit.WinUI.Collections: 8.2.251219 (up to date)
+  [47/99] [nuget] Microsoft.WindowsAppSDK.AI: 2.6.5 -> 2.7.0
+  [48/99] [nuget] hyjiacan.pinyin4net: 4.1.1 (up to date)
+  [49/99] [nuget] ModernWpfUI: 0.9.4 -> 0.9.6
+  [52/99] [nuget] Microsoft.WindowsPackageManager.ComInterop: 1.10.340 -> 1.29.380
+  [51/99] [nuget] AdaptiveCards.ObjectModel.WinUI3: 2.0.2-beta -> 1.0.0
+  [50/99] [nuget] UnitsNet: 5.56.0 -> 5.75.1
+  [53/99] [nuget] System.Data.OleDb: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [54/99] [nuget] AdaptiveCards.Rendering.WinUI3: 2.2.4-beta -> 1.0.2
+  [56/99] [nuget] Newtonsoft.Json: 13.0.4 (up to date)
+  [55/99] [nuget] System.Runtime.Caching: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [23/99] [npm] dompurify: 3.4.17 -> 3.5.1
+  [57/99] [nuget] Microsoft.Bot.AdaptiveExpressions.Core: 4.23.1 (up to date)
+  [58/99] [nuget] AdaptiveCards.Templating: 2.0.6 (up to date)
+  [59/99] [nuget] Microsoft.SemanticKernel: 1.71.0 -> 1.82.0
+  [60/99] [nuget] System.ClientModel: 1.15.0 -> 1.17.0
+  [61/99] [nuget] ReverseMarkdown: 4.1.0 -> 6.3.1
+  [62/99] [nuget] SkiaSharp.Views.WinUI: 2.88.9 -> 4.159.0
+  [63/99] [nuget] ToolGood.Words.Pinyin: 3.1.0.3 -> 3.1.0.4
+  [27/99] [npm] esbuild: 0.28.2 (up to date)
+  [64/99] [nuget] Microsoft.Windows.SDK.BuildTools.MSIX: 1.7.251221100 -> 1.7.261201100
+  [65/99] [nuget] HtmlAgilityPack: 1.12.3 -> 1.13.1
+  [66/99] [nuget] Microsoft.Extensions.AI.OpenAI: $(DotNetRuntimePackageVersion) -> 11.0.1
+  [67/99] [nuget] Microsoft.Extensions.AI: $(DotNetRuntimePackageVersion) -> 11.0.1
+  [69/99] [nuget] OpenAI: 2.14.0 -> 2.15.0
+  [70/99] [nuget] HelixToolkit.Core.Wpf: 2.24.0 -> 2.27.3
+  [71/99] [nuget] Microsoft.SemanticKernel.Connectors.Ollama: 1.71.0-alpha -> 1.82.0-alpha
+  [68/99] [nuget] Microsoft.Data.Sqlite: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [72/99] [nuget] Microsoft.AI.Foundry.Local: 0.3.0 -> 2.5.0
+  [73/99] [nuget] System.Management: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [74/99] [nuget] UTF.Unknown: 2.6.0 -> 2.8.0
+  [75/99] [nuget] Microsoft.Diagnostics.Tracing.TraceEvent: 3.1.16 -> 4.0.2
+  [76/99] [nuget] NLog: 5.2.8 -> 6.2.2
+  [77/99] [nuget] NLog.Schema: 5.2.8 -> 6.2.2
+  [79/99] [nuget] Microsoft.Xaml.Behaviors.Wpf: 1.1.39 -> 1.1.161
+  [78/99] [nuget] System.Reflection.Metadata: 8.0.1 -> 11.0.0
+  [80/99] [nuget] System.Reactive: 6.0.1 -> 7.0.0
+  [81/99] [nuget] Microsoft.Win32.SystemEvents: $(DotNetRuntimePackageVersion) -> 11.0.0
+  [28/99] [npm] monaco-editor: 0.57.0 -> 0.58.0
+  [82/99] [nuget] WyHash: 1.0.5 (up to date)
+  [83/99] [nuget] Microsoft.CommandPalette.Extensions: 0.11.260520004 -> 0.12.260812002
+  [84/99] [nuget] HelixToolkit: 2.24.0 -> 2015.1.715
+  [85/99] [nuget] Shmuelie.WinRTServer: 2.1.1 -> 2.2.1
+  [86/99] [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1.71.0-beta -> 1.82.0-beta
+  [87/99] [nuget] SharpCompress: 0.50.1 -> 1.0.0
+  [88/99] [nuget] Microsoft.SemanticKernel.Connectors.MistralAI: 1.71.0-alpha -> 1.82.0-alpha
+  [89/99] [nuget] NJsonSchema: 11.4.0 -> 11.6.2
+  [90/99] [nuget] NLog.Extensions.Logging: 5.3.8 -> 6.3.0
+  [91/99] [nuget] ScreenRecorderLib: 6.6.0 -> 7.0.1
+  [93/99] [nuget] ScipBe.Common.Office.OneNote: 3.0.1 -> 3.1.1
+  [92/99] [nuget] Markdig.Signed: 0.34.0 -> 1.6.0
+  [94/99] [npm] @docmd/core: 0.8.6 -> 0.10.2
+  [95/99] [nuget] Microsoft.Graphics.Win2D: 1.4.0 (up to date)
+  [96/99] [nuget] Microsoft.Windows.CsWinRT: 2.3.1 (up to date)
+  [97/99] [nuget] Microsoft.SemanticKernel.Connectors.Google: 1.71.0-alpha -> 1.82.0-alpha
+  [98/99] [nuget] MSTest.TestFramework: $(MSTestVersion) -> 4.5.3
+  [99/99] [nuget] ControlzEx: 6.0.0 -> 7.0.4
+      done: 80 outdated, 0 errors in 3.47s
+[3/4] checking security advisories (OSV.dev)...
+  [20/99] [npm] dompurify 3.4.17: 2 advisories
+      done: 1 findings, 0 errors in 6.58s
+== done in 10.12s | deps 99 | outdated 80 | security 1 | errors 0 ==
+### incremental-warm
+incremental: reusing the stored report (inputs unchanged)

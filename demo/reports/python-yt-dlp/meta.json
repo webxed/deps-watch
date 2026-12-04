@@ -1,0 +1,8 @@
+{
+  "project": "yt-dlp/yt-dlp@2cae166f",
+  "repository": "https://github.com/yt-dlp/yt-dlp",
+  "ecosystem": "Python",
+  "commit": "2cae166fe498a2eddf93ce2b363cc171f40612ea",
+  "commit_date": "2026-12-04",
+  "deps_watch": "deps-watch"
+}

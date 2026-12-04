@@ -1,0 +1,11 @@
+krahets/hello-algo@e6bd76fb
+scanned: 7 | outdated: 7 | security findings: 1 | errors: 0 | security errors: 0
+  [npm] @types/node: 24.9.2 -> 26.6.11 [major]
+  [nuget] Microsoft.NET.Test.Sdk: 17.8.0 -> 18.12.0 [major]
+  [nuget] NUnit: 3.14.0 -> 5.0.0 [major]
+  [nuget] NUnit3TestAdapter: 4.5.0 -> 6.4.0 [major]
+  [nuget] coverlet.collector: 6.0.0 -> 10.1.1 [major]
+  [cargo] rand: 0.8.5 -> 0.10.4 [major]
+  [npm] typescript: 5.9.3 -> 7.0.2 [major]
+  SECURITY [cargo] rand 0.8.5
+    - GHSA-cq8v-f236-94qc LOW: Rand is unsound with a custom logger using rand::rng()

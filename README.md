@@ -451,8 +451,12 @@ dependency versions with the projects using them, and the outdated union with a
 per-project breakdown. Exit codes match the single-project mode (`1` if any
 project had errors, `3` on deadline, `2` when the root is not a readable
 directory). A discovered project is a boundary — `manifest::scan` already
-recurses into it, so its nested projects are never counted twice. `shared`
-covers **all** direct dependencies, up-to-date ones included.
+recurses into it, so its nested projects are never counted twice. A nested
+directory holding its own `.git` is a boundary too even when its top level
+has no manifest (solution wrappers, monorepo checkouts): without it one big
+clone's nested manifests would consume the whole budget and its siblings
+would never appear in the report. `shared` covers **all** direct
+dependencies, up-to-date ones included.
 
 ## Incremental runs
 

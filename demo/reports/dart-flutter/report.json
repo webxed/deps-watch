@@ -1,0 +1,513 @@
+{
+  "errors": 15,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "107.0.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "111.0.0",
+      "name": "_fe_analyzer_shared",
+      "repo": "https://github.com/dart-lang/sdk/tree/main/pkg/_fe_analyzer_shared",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "14.3.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "14.7.0",
+      "name": "analyzer",
+      "repo": "https://github.com/dart-lang/sdk/tree/main/pkg/analyzer",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "3.0.0",
+      "name": "animations",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/animations",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.6.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "4.7.1",
+      "name": "archive",
+      "repo": "https://github.com/brendan-duncan/archive",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.1.2",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "6.0.0",
+      "name": "built_collection",
+      "repo": "https://github.com/dart-lang/build/tree/master/built_types/built_collection",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "8.13.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "8.13.1",
+      "name": "built_value",
+      "repo": "https://github.com/dart-lang/build/tree/master/built_types/built_value",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.4.2",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.6.2",
+      "name": "cli_util",
+      "repo": "https://github.com/dart-lang/tools/tree/main/pkgs/cli_util",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "9.3.1",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "2.3.0",
+      "name": "com.android.tools.build:gradle",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "28.1-android",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "33.8.0-jre",
+      "name": "com.google.guava:guava",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "69.1",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "79.1",
+      "name": "com.ibm.icu:icu4j",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.15.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "1.16.2",
+      "name": "coverage",
+      "repo": "https://github.com/dart-lang/tools/tree/main/pkgs/coverage",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "13.1.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "14.0.0",
+      "name": "devtools_shared",
+      "repo": "https://github.com/flutter/devtools/tree/master/packages/devtools_shared",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.0.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "5.0.1",
+      "name": "flutter_template_images",
+      "repo": "https://github.com/flutter/core-packages/tree/main/packages/flutter_template_images",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.8.19",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.9.0",
+      "name": "gcloud",
+      "repo": "https://github.com/dart-lang/labs/tree/main/pkgs/gcloud",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.3.3",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "google_fonts",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/google_fonts",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.0.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "9.2.0",
+      "name": "google_mobile_ads",
+      "repo": "https://github.com/googleads/googleads-mobile-flutter/tree/main/packages/google_mobile_ads",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "14.0.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "19.0.0",
+      "name": "googleapis",
+      "repo": "https://github.com/google/googleapis.dart/tree/master/generated/googleapis",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.3.7",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "googleapis_auth",
+      "repo": "https://github.com/google/googleapis.dart/tree/master/googleapis_auth",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.6.4",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "2.0.0",
+      "name": "hooks_runner",
+      "repo": "https://github.com/dart-lang/native/tree/main/pkgs/hooks_runner",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.5.3",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "4.13.1",
+      "name": "image",
+      "repo": "https://github.com/brendan-duncan/image",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "1.14.11",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "1.9.kotlin12",
+      "name": "io.mockk:mockk",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "4.13.2",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "4.9",
+      "name": "junit:junit",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.13.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.13.1",
+      "name": "material_color_utilities",
+      "repo": "https://github.com/material-foundation/material-color-utilities/tree/main/dart",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.11.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "1.12.0",
+      "name": "material_ui",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/material_ui",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.6.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.7.1",
+      "name": "native_stack_traces",
+      "repo": "https://github.com/dart-lang/sdk/tree/main/pkg/native_stack_traces",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.4.10",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "2.5.0",
+      "name": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.6.0",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "2.5.0",
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.11.0",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "1.13.0",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.20.0",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "5.25.0",
+      "name": "org.mockito:mockito-core",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.17",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "4.18.1",
+      "name": "org.robolectric:robolectric",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "3.0.0",
+      "name": "package_config",
+      "repo": "https://github.com/dart-lang/tools/tree/main/pkgs/package_config",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "7.1.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "7.2.0",
+      "name": "petitparser",
+      "repo": "https://github.com/petitparser/dart-petitparser",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "0.5.3",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.5.3+1",
+      "name": "skills_lint",
+      "repo": "https://github.com/google/skills_lint.dart",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.2.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "5.0.0",
+      "name": "sse",
+      "repo": "https://github.com/dart-lang/tools/tree/main/pkgs/sse",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.3.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.3.2",
+      "name": "sync_http",
+      "repo": "https://github.com/google/sync_http.dart",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "6.3.33",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "6.3.35",
+      "name": "url_launcher_android",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/url_launcher/url_launcher_android",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.1.6",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "3.1.7",
+      "name": "url_launcher_windows",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/url_launcher/url_launcher_windows",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.12.4",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "2.13.0",
+      "name": "video_player_android",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/video_player/video_player_android",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.12.4",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "2.12.6",
+      "name": "video_player_avfoundation",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/video_player/video_player_avfoundation",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.27.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "3.27.2",
+      "name": "webview_flutter_wkwebview",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/webview_flutter/webview_flutter_wkwebview",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.6.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "7.2.0",
+      "name": "xml",
+      "repo": "https://github.com/renggli/dart-xml",
+      "usage": null
+    }
+  ],
+  "project": "flutter/flutter@035109aa",
+  "security": [
+    {
+      "current": "28.1-android",
+      "ecosystem": "maven",
+      "indirect": false,
+      "name": "com.google.guava:guava",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2020-8908",
+            "SNYK-JAVA-COMGOOGLEGUAVA-1015415"
+          ],
+          "id": "GHSA-5mg8-w23w-74h3",
+          "severity": "LOW",
+          "summary": "Information Disclosure in Guava"
+        },
+        {
+          "aliases": [
+            "CVE-2023-2976"
+          ],
+          "id": "GHSA-7g45-4rm6-3mm3",
+          "severity": "MODERATE",
+          "summary": "Guava vulnerable to insecure use of temporary directory"
+        },
+        {
+          "aliases": [
+            "CVE-2026-102554"
+          ],
+          "id": "GHSA-xxph-c9ww-hj94",
+          "severity": "HIGH",
+          "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation"
+        }
+      ]
+    },
+    {
+      "current": "2.4.10",
+      "ecosystem": "maven",
+      "indirect": false,
+      "name": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-53914"
+          ],
+          "id": "GHSA-r937-wjx7-w2jp",
+          "severity": "MODERATE",
+          "summary": "JetBrains Kotlin: Unsafe Deserialization in Kotlin Build Cache Enables Code Execution"
+        }
+      ]
+    }
+  ],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 186,
+  "unused": [],
+  "usage_complete": true
+}

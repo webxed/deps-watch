@@ -13,7 +13,19 @@ Manual installation instructions in both READMEs (previously only a three-line
   the `<asset>` directory, the Windows `.zip` is flat (`deps-watch.exe` plus
   ``README.md`, `README.ru.md`, `LICENSE`), and asset names carry the `v` prefix
   (`deps-watch-v0.30.0-…`).
-- No code changes; tests stay at 95.
+Code fixes ride along:
+
+- portfolio discovery treats a nested directory holding its own `.git` as a
+  project boundary when the directory itself carries no manifest (solution
+  wrappers, monorepo checkouts); without it one big clone soaked up the whole
+  200-project budget through its nested manifests and every sibling vanished
+  from the report. New unit test; tests 95 -> 96.
+- crates.io `429` replies now retry twice with 2 s/4 s backoff before giving
+  up (404/5xx still fail fast), so bursts from the worker pool stop showing
+  up as per-dependency errors.
+- demo scripts: portfolio pass uses its own budget `DEMO_PORTFOLIO_TIMEOUT`
+  (default 300 s) instead of reusing the 90 s per-project `DEMO_TIMEOUT`;
+  committed reports regenerated with the fixed binary, zero `TIMED OUT` rows.
 
 ## 0.30.0 - 2026-12-04
 README marks: Rust logo and Ferris, kept small.

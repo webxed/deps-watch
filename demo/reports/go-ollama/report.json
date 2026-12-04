@@ -1,0 +1,1152 @@
+{
+  "errors": 1,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.6.1",
+      "name": "@chromatic-com/storybook",
+      "repo": "git+https://github.com/chromaui/addon-visual-tests.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.28.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.1",
+      "name": "@eslint/js",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.2.10",
+      "name": "@headlessui/react",
+      "repo": "git+https://github.com/tailwindlabs/headlessui.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/addon-a11y",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/addon-docs",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/addon-onboarding",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/addon-vitest",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "@storybook/react-vite",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.5.16",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.5.20",
+      "name": "@tailwindcss/typography",
+      "repo": "git+https://github.com/tailwindlabs/tailwindcss-typography.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.1.11",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.3.5",
+      "name": "@tailwindcss/vite",
+      "repo": "https://github.com/tailwindlabs/tailwindcss.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.80.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.108.4",
+      "name": "@tanstack/react-query",
+      "repo": "git+https://github.com/TanStack/query.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.120.20",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.170.46",
+      "name": "@tanstack/react-router",
+      "repo": "git+https://github.com/TanStack/router.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.120.20",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.167.4",
+      "name": "@tanstack/react-router-devtools",
+      "repo": "git+https://github.com/TanStack/router.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.120.20",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.170.0",
+      "name": "@tanstack/router-plugin",
+      "repo": "git+https://github.com/TanStack/router.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "24.7.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "26.6.11",
+      "name": "@types/node",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.3",
+      "name": "@types/react",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.0",
+      "name": "@types/react-dom",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "@types/react-test-renderer",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.5.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.3.1",
+      "name": "@vitejs/plugin-react",
+      "repo": "git+https://github.com/vitejs/vite-plugin-react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.2",
+      "name": "@vitest/browser",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.2",
+      "name": "@vitest/coverage-v8",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.2",
+      "name": "@vitest/ui",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.4.21",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.7.1",
+      "name": "autoprefixer",
+      "repo": "git+https://github.com/postcss/autoprefixer.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.28.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.16.0",
+      "name": "eslint",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.1.1",
+      "name": "eslint-plugin-react-hooks",
+      "repo": "git+https://github.com/facebook/react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.4.20",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.5.8",
+      "name": "eslint-plugin-react-refresh",
+      "repo": "git+https://github.com/ArnaudBarre/eslint-plugin-react-refresh.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "eslint-plugin-storybook",
+      "repo": "https://github.com/storybookjs/storybook",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "12.17.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.14.0",
+      "name": "framer-motion",
+      "repo": "git+https://github.com/motiondivision/motion.git",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.0.0-20180517000239-4f5cfb03fabf",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.0-20200114052255-2654d97dbd3d",
+      "name": "github.com/TheTitanrain/w32",
+      "repo": "https://github.com/TheTitanrain/w32",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.1.1",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.2.2",
+      "name": "github.com/agnivade/levenshtein",
+      "repo": "https://github.com/agnivade/levenshtein",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.1.2",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.6.1",
+      "name": "github.com/buger/jsonparser",
+      "repo": "https://github.com/buger/jsonparser",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.15.4",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.15.5",
+      "name": "github.com/bytedance/sonic",
+      "repo": "https://github.com/bytedance/sonic",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.3.10",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.3.11",
+      "name": "github.com/charmbracelet/bubbletea",
+      "repo": "https://github.com/charmbracelet/bubbletea",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.2.3-0.20250311203215-f60798e515dc",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.4.3",
+      "name": "github.com/charmbracelet/colorprofile",
+      "repo": "https://github.com/charmbracelet/colorprofile",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.1.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.1.1",
+      "name": "github.com/charmbracelet/lipgloss",
+      "repo": "https://github.com/charmbracelet/lipgloss",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.10.1",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.12.0",
+      "name": "github.com/charmbracelet/x/ansi",
+      "repo": "https://github.com/charmbracelet/x",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v0.0.13-0.20250311204145-2c3ea96c31dd",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.15",
+      "name": "github.com/charmbracelet/x/cellbuf",
+      "repo": "https://github.com/charmbracelet/x",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v0.2.1",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.2.2",
+      "name": "github.com/charmbracelet/x/term",
+      "repo": "https://github.com/charmbracelet/x",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.0.3",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.0.5",
+      "name": "github.com/containerd/console",
+      "repo": "https://github.com/containerd/console",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.7.9",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.7.11",
+      "name": "github.com/gin-contrib/cors",
+      "repo": "https://github.com/gin-contrib/cors",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.1.2",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.2.1",
+      "name": "github.com/gin-contrib/sse",
+      "repo": "https://github.com/gin-contrib/sse",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v10.30.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v10.30.6",
+      "name": "github.com/go-playground/validator/v10",
+      "repo": "https://github.com/go-playground/validator",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.11.2",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.12.0",
+      "name": "github.com/goccy/go-json",
+      "repo": "https://github.com/goccy/go-json",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.20.3",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.20.5",
+      "name": "github.com/klauspost/compress",
+      "repo": "https://github.com/klauspost/compress",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v2.4.1",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v2.4.2",
+      "name": "github.com/klauspost/cpuid/v2",
+      "repo": "https://github.com/klauspost/cpuid",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.0.0-20261020125853-5e46805f718e",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.0-20261125152515-e8918f005efa",
+      "name": "github.com/ledongthuc/pdf",
+      "repo": "https://github.com/ledongthuc/pdf",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.2.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.4.1",
+      "name": "github.com/lucasb-eyer/go-colorful",
+      "repo": "https://github.com/lucasb-eyer/go-colorful",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.7.7",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.9.2",
+      "name": "github.com/mailru/easyjson",
+      "repo": "https://github.com/mailru/easyjson",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.0.2-0.20220822084737-6bae6c923850",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.1",
+      "name": "github.com/mattn/go-localereader",
+      "repo": "https://github.com/mattn/go-localereader",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v0.0.16",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.31",
+      "name": "github.com/mattn/go-runewidth",
+      "repo": "https://github.com/mattn/go-runewidth",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v1.14.52",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.14.53",
+      "name": "github.com/mattn/go-sqlite3",
+      "repo": "https://github.com/mattn/go-sqlite3",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.0.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.1.5",
+      "name": "github.com/olekukonko/tablewriter",
+      "repo": "https://github.com/olekukonko/tablewriter",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.64.1",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.66.0",
+      "name": "github.com/quic-go/quic-go",
+      "repo": "https://github.com/quic-go/quic-go",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.7.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.10.2",
+      "name": "github.com/spf13/cobra",
+      "repo": "https://github.com/spf13/cobra",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v1.0.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.1.0",
+      "name": "github.com/spf13/pflag",
+      "repo": "https://github.com/spf13/pflag",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v0.5.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.5.8",
+      "name": "github.com/tkrajina/go-reflector",
+      "repo": "https://github.com/tkrajina/go-reflector",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.25.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.24.0",
+      "name": "github.com/tree-sitter/go-tree-sitter",
+      "repo": "https://github.com/tree-sitter/go-tree-sitter",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.0.0-20220910002029-abceb7e1c41e",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v1.3.1",
+      "name": "github.com/xo/terminfo",
+      "repo": "https://github.com/xo/terminfo",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "16.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "17.15.0",
+      "name": "globals",
+      "repo": "git+https://github.com/sindresorhus/globals.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "v2.9.2",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v2.10.1",
+      "name": "go.mongodb.org/mongo-driver/v2",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "v3.0.5",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v3.0.6",
+      "name": "go.yaml.in/yaml/v3",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.32.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.33.0",
+      "name": "golang.org/x/arch",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "v0.0.0-20250218142911-aa4b98e5adaa",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.0.0-20261201173642-769317750722",
+      "name": "golang.org/x/exp",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.47.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.48.0",
+      "name": "golang.org/x/image",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.42.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.43.0",
+      "name": "golang.org/x/mod",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.16.22",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.19.1",
+      "name": "katex",
+      "repo": "git+https://github.com/KaTeX/KaTeX.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.1.1-20250610",
+      "name": "micromark-extension-llm-math",
+      "repo": "git+https://github.com/ofk/micromark-extension-llm-math.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.6.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.6.4",
+      "name": "ollama",
+      "repo": "git+https://github.com/ollama/ollama-js.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.53.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.65.2",
+      "name": "playwright",
+      "repo": "git+https://github.com/microsoft/playwright.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "10.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.6.3",
+      "name": "postcss-preset-env",
+      "repo": "git+https://github.com/csstools/postcss-plugins.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react-dom",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react-test-renderer",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.0.2",
+      "name": "rehype-prism-plus",
+      "repo": "git+https://github.com/timlrx/rehype-prism-plus.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.2",
+      "name": "storybook",
+      "repo": "https://github.com/storybookjs/storybook.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.4.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.8.1",
+      "name": "streamdown",
+      "repo": "git+https://github.com/vercel/streamdown.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.1.11",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.3.5",
+      "name": "tailwindcss",
+      "repo": "https://github.com/tailwindlabs/tailwindcss.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.8.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.2",
+      "name": "typescript",
+      "repo": "git+https://github.com/microsoft/TypeScript.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.34.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.74.0",
+      "name": "typescript-eslint",
+      "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.1.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.1.1",
+      "name": "vite-tsconfig-paths",
+      "repo": "git+https://github.com/aleclarson/vite-tsconfig-paths.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.2",
+      "name": "vitest",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": null
+    }
+  ],
+  "project": "ollama/ollama@e0e73013",
+  "security": [
+    {
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "@storybook/addon-vitest",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-114125"
+          ],
+          "id": "GHSA-f2ph-cmg5-wxc8",
+          "severity": "CRITICAL",
+          "summary": "Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites"
+        },
+        {
+          "aliases": [
+            "CVE-2026-114126"
+          ],
+          "id": "GHSA-px85-f4q5-jh77",
+          "severity": "HIGH",
+          "summary": "Storybook dev server vulnerable to code injection from the local network"
+        }
+      ]
+    },
+    {
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "@vitest/browser",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-53633"
+          ],
+          "id": "GHSA-g8mr-85jm-7xhm",
+          "severity": "CRITICAL",
+          "summary": "Vitest Browser: Exposed Browser Mode API Can Proxy CDP and Overwrite Config Files, Leading to RCE"
+        },
+        {
+          "aliases": [
+            "CVE-2026-73653"
+          ],
+          "id": "GHSA-p63j-vcc4-9vmv",
+          "severity": "CRITICAL",
+          "summary": "@vitest/browser: Browser Mode provider commands bypass the file-access permission gate"
+        }
+      ]
+    },
+    {
+      "current": "0.16.22",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "katex",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-103923"
+          ],
+          "id": "GHSA-238p-pmpm-9mq7",
+          "severity": "LOW",
+          "summary": "KaTeX: Existing prototype pollution can bypass trust restrictions"
+        }
+      ]
+    },
+    {
+      "current": "1.53.2",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "playwright",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2025-59288"
+          ],
+          "id": "GHSA-7mvr-c777-76hp",
+          "severity": "HIGH",
+          "summary": "Playwright downloads and installs browsers without verifying the authenticity of the SSL certificate"
+        }
+      ]
+    },
+    {
+      "current": "9.0.14",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "storybook",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2025-68429"
+          ],
+          "id": "GHSA-8452-54wp-rmv6",
+          "severity": "HIGH",
+          "summary": "Storybook manager bundle may expose environment variables during build"
+        },
+        {
+          "aliases": [
+            "CVE-2026-114125"
+          ],
+          "id": "GHSA-f2ph-cmg5-wxc8",
+          "severity": "CRITICAL",
+          "summary": "Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites"
+        },
+        {
+          "aliases": [
+            "CVE-2026-27148"
+          ],
+          "id": "GHSA-mjf5-7g4m-gx5w",
+          "severity": "HIGH",
+          "summary": "Storybook Dev Server is Vulnerable to WebSocket Hijacking"
+        },
+        {
+          "aliases": [
+            "CVE-2026-114126"
+          ],
+          "id": "GHSA-px85-f4q5-jh77",
+          "severity": "HIGH",
+          "summary": "Storybook dev server vulnerable to code injection from the local network"
+        }
+      ]
+    },
+    {
+      "current": "6.3.5",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "vite",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-39365"
+          ],
+          "id": "GHSA-4w7w-66w2-5vf9",
+          "severity": "MODERATE",
+          "summary": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling"
+        },
+        {
+          "aliases": [
+            "CVE-2026-112942"
+          ],
+          "id": "GHSA-587h-7wmj-h5pm",
+          "severity": "HIGH",
+          "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows"
+        },
+        {
+          "aliases": [
+            "CVE-2026-112943"
+          ],
+          "id": "GHSA-698v-4r3x-3vcv",
+          "severity": "MODERATE",
+          "summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows"
+        },
+        {
+          "aliases": [
+            "CVE-2025-62522"
+          ],
+          "id": "GHSA-93m4-6634-74q7",
+          "severity": "MODERATE",
+          "summary": "vite allows server.fs.deny bypass via backslash on Windows"
+        },
+        {
+          "aliases": [
+            "CVE-2026-112945"
+          ],
+          "id": "GHSA-9jrq-w75r-8gcw",
+          "severity": "LOW",
+          "summary": "Vite: Cross origin script execution through Vite custom middleware"
+        },
+        {
+          "aliases": [
+            "CVE-2026-53571"
+          ],
+          "id": "GHSA-fx2h-pf6j-xcff",
+          "severity": "MODERATE",
+          "summary": "vite: `server.fs.deny` bypass on Windows alternate paths"
+        },
+        {
+          "aliases": [
+            "CVE-2025-58751"
+          ],
+          "id": "GHSA-g4jq-h2w9-997c",
+          "severity": "LOW",
+          "summary": "Vite middleware may serve files starting with the same name with the public directory"
+        },
+        {
+          "aliases": [
+            "CVE-2025-58752"
+          ],
+          "id": "GHSA-jqfw-vq24-v9c3",
+          "severity": "LOW",
+          "summary": "Vite's `server.fs` settings were not applied to HTML files"
+        },
+        {
+          "aliases": [
+            "CVE-2026-39363"
+          ],
+          "id": "GHSA-p9ff-h696-f583",
+          "severity": "HIGH",
+          "summary": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket"
+        },
+        {
+          "aliases": [
+            "CVE-2026-112944"
+          ],
+          "id": "GHSA-r825-w8mm-5pxw",
+          "severity": "MODERATE",
+          "summary": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors"
+        },
+        {
+          "aliases": [
+            "CVE-2026-112946"
+          ],
+          "id": "GHSA-rq7h-c2jc-7f22",
+          "severity": "MODERATE",
+          "summary": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine"
+        },
+        {
+          "aliases": [
+            "CVE-2026-53632"
+          ],
+          "id": "GHSA-v6wh-96g9-6wx3",
+          "severity": "MODERATE",
+          "summary": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows"
+        }
+      ]
+    },
+    {
+      "current": "3.2.4",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "vitest",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-47429"
+          ],
+          "id": "GHSA-5xrq-8626-4rwp",
+          "severity": "CRITICAL",
+          "summary": "When Vitest UI server is listening, arbitrary file can be read and executed"
+        },
+        {
+          "aliases": [
+            "CVE-2026-84373"
+          ],
+          "id": "GHSA-82fw-gwwq-j7x9",
+          "severity": "MODERATE",
+          "summary": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock"
+        }
+      ]
+    }
+  ],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 138,
+  "unused": [],
+  "usage_complete": true
+}

@@ -30,6 +30,7 @@
     DEPS_WATCH_BIN  explicit binary (default: newest of target\release, target\debug)
     DEMO_WORK       clone directory (default: <repo>\.demo-work)
     DEMO_TIMEOUT    per-run --max-time seconds (default: 90)
+        DEMO_PORTFOLIO_TIMEOUT     portfolio pass --max-time seconds (default: 300)
 
 .EXAMPLE
     pwsh -File demo\demo.ps1
@@ -232,7 +233,9 @@ foreach ($p in $projects) {
         $watch = [System.Diagnostics.Stopwatch]::StartNew()
         # http.sslBackend=openssl: Git for Windows otherwise wants a credential
         # store, unavailable in locked-down CI/sandboxes. Ignored on Linux/macOS.
-        & git -c http.sslBackend=openssl clone --depth 1 --single-branch --quiet $url $dest `
+        # core.longpaths=true: flutter's tree has file names past Windows
+        # MAX_PATH, checkout fails without it. Ignored on Linux/macOS.
+        & git -c http.sslBackend=openssl -c core.longpaths=true clone --depth 1 --single-branch --quiet $url $dest `
             2> (Join-Path $out 'clone.log')
         $watch.Stop()
         $secs = [math]::Round($watch.Elapsed.TotalSeconds, 2)
@@ -321,14 +324,25 @@ foreach ($p in $projects) {
 # With a single -Only slug, scope the portfolio to that clone; otherwise it
 # scans every clone in the work dir.
 Write-Host '== portfolio'
+# Registry rate limits: crates.io answers 429 under a burst fired right
+# after the per-project passes. Cool down before the portfolio pass;
+# DEMO_COOLDOWN seconds (default 60, 0 disables).
+$cooldown = if ($env:DEMO_COOLDOWN) { [double]$env:DEMO_COOLDOWN } else { 60.0 }
+# Portfolio aggregates every clone, so it needs a larger budget than a
+# single-project run; DEMO_PORTFOLIO_TIMEOUT overrides it.
+$portfolioTime = if ($env:DEMO_PORTFOLIO_TIMEOUT) { $env:DEMO_PORTFOLIO_TIMEOUT } else { '300' }
+if ($cooldown -gt 0) {
+    Write-Host ("   cooling down {0:N0}s before portfolio pass" -f $cooldown)
+    Start-Sleep -Seconds $cooldown
+}
 $portfolioRoot = if ($Only -and $projects.Count -eq 1) { (Join-Path $work $projects[0].Slug) } else { $work }
 $portfolioTimings = New-Object System.Collections.Generic.List[string]
 $portfolioStderr  = Join-Path $reports 'portfolio.stderr.log'
 Set-Content -Path $portfolioStderr -Value '## portfolio + extras' -Encoding utf8
 $totalSecs = 0.0
 
-$totalSecs += Invoke-Step 'portfolio-json' @('--portfolio', $portfolioRoot, '--json', '--security', '--max-time', $maxTime, '--timeout', '15') (Join-Path $reports 'portfolio.json') $portfolioStderr $portfolioTimings
-$totalSecs += Invoke-Step 'portfolio-text' @('--portfolio', $portfolioRoot, '--security', '--max-time', $maxTime, '--timeout', '15')           (Join-Path $reports 'portfolio.txt')  $portfolioStderr $portfolioTimings
+$totalSecs += Invoke-Step 'portfolio-json' @('--portfolio', $portfolioRoot, '--json', '--security', '--max-time', $portfolioTime, '--timeout', '15') (Join-Path $reports 'portfolio.json') $portfolioStderr $portfolioTimings
+$totalSecs += Invoke-Step 'portfolio-text' @('--portfolio', $portfolioRoot, '--security', '--max-time', $portfolioTime, '--timeout', '15')           (Join-Path $reports 'portfolio.txt')  $portfolioStderr $portfolioTimings
 
 # Portfolio rows reference each clone dir; relabel to owner/repo@commit.
 foreach ($p in $projects) {

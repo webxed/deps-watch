@@ -1,6 +1,13 @@
-deps-watch demo - 2026-12-04T07:31:11Z
+deps-watch demo - 2026-12-04T11:36:06Z
 ●→ deps-watch 0.31.0
    9 ecosystems · no git · one binary · CLI + MCP server
 
 project                ecosystem       commit  deps  outdated   vulns  unused  errors truncated     secs
-rust-codex             Rust          5a118783   264       197      10      65       0       no    354,2
+rust-codex             Rust          5a118783   264       197      10      65       0       no    324,8
+python-yt-dlp          Python        2cae166f     0         0       0       0       0       no      0,2
+javascript-react       JavaScript    65cb72f3   362       286      31      78       9       no    415,0
+typescript-excalidraw  TypeScript    6515c7d2   116        91       6      46       1       no    209,0
+go-ollama              Go            e0e73013   138        81       7      73       1       no    313,6
+dart-flutter           Dart          035109aa   186        41       2      81      15       no    145,5
+csharp-powertoys       C#            fbf32347    99        80       1      45       0       no     76,7
+java-hello-algo        Java          e6bd76fb     7         7       1       5       0       no     34,3

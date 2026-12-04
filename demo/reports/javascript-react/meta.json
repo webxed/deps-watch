@@ -1,0 +1,8 @@
+{
+  "project": "react/react@65cb72f3",
+  "repository": "https://github.com/react/react",
+  "ecosystem": "JavaScript",
+  "commit": "65cb72f3257a847b44b8f318f9d81b275681f294",
+  "commit_date": "2026-12-03",
+  "deps_watch": "deps-watch"
+}

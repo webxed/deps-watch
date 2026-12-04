@@ -72,7 +72,19 @@ fn walk(root: &Path, depth: usize, out: &mut Vec<PathBuf>) {
         }
         if crate::manifest::is_project_root(&dir) {
             // A project boundary: `manifest::scan` already recurses into it, so
-            // descending further would count its dependencies twice.
+            // descending further would count its dependencies twice. (`root`
+            // itself never reaches here: `discover` returns it up front.)
+            out.push(dir);
+            if out.len() >= MAX_PROJECTS {
+                return;
+            }
+            continue;
+        }
+        // A nested checkout is a boundary too, even when its top level holds no
+        // manifest (solution files, monorepo wrappers). Without this the walk
+        // runs straight through the repository and one clone's nested manifests
+        // consume the whole budget, hiding every sibling.
+        if dir.join(".git").exists() {
             out.push(dir);
             if out.len() >= MAX_PROJECTS {
                 return;
@@ -406,6 +418,34 @@ mod tests {
             .collect();
         // The root is itself a project and recursively includes child manifests.
         assert_eq!(found, vec!["".to_string()]);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn treats_nested_checkouts_as_boundaries() {
+        // A folder of clones: one project per checkout, however deep its
+        // manifests run. Without the .git boundary the first clone fills the
+        // whole budget and every sibling vanishes from the report.
+        let root = std::env::temp_dir().join(format!("dw-portfolio-git-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        for d in ["big/.git", "big/nested/deeper", "plain/.git", "plain/src/app"] {
+            std::fs::create_dir_all(root.join(d)).unwrap();
+        }
+        std::fs::write(root.join("big/Cargo.toml"), "[package]\n").unwrap();
+        std::fs::write(root.join("big/nested/deeper/package.json"), "{}").unwrap();
+        // A checkout with no manifest at its top level (solution-style repo).
+        std::fs::write(root.join("plain/src/app/app.csproj"), "<Project/>").unwrap();
+
+        let found: Vec<String> = discover(&root)
+            .iter()
+            .map(|p| {
+                p.strip_prefix(&root)
+                    .unwrap()
+                    .to_string_lossy()
+                    .replace('\\', "/")
+            })
+            .collect();
+        assert_eq!(found, vec!["big".to_string(), "plain".to_string()]);
         let _ = std::fs::remove_dir_all(&root);
     }
 

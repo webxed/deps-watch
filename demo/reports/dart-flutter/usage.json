@@ -1,0 +1,1221 @@
+{
+  "errors": 15,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "107.0.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "111.0.0",
+      "name": "_fe_analyzer_shared",
+      "repo": "https://github.com/dart-lang/sdk/tree/main/pkg/_fe_analyzer_shared",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "14.3.0",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 43,
+        "modules": [
+          "dev",
+          "engine"
+        ],
+        "risk": "medium"
+      },
+      "latest": "14.7.0",
+      "name": "analyzer",
+      "repo": "https://github.com/dart-lang/sdk/tree/main/pkg/analyzer",
+      "usage": {
+        "files": [
+          "dev/bots/utils.dart",
+          "dev/flutter_analyzer_plugin/lib/src/flutter_analysis_rule.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/access_debug_members_only_in_asserts.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/avoid_future_catch_error.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/deprecation_syntax.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/golden_test_tags.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/integration_test_timeouts.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/issue_link_syntax.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/lazy_initialized_debug_expensive_fields.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/no_bad_imports_in_flutter.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/no_double_clamp.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/no_runtimetype_in_tostring.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/no_stopwatches.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/no_sync_async_star.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/no_test_imports.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/protect_public_state_subtypes.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/render_box_intrinsics.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/repository_link_syntax.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/skip_test_comments.dart",
+          "dev/flutter_analyzer_plugin/lib/src/rules/taboo_documentation.dart",
+          "dev/flutter_analyzer_plugin/test/access_debug_members_only_in_asserts_test.dart",
+          "dev/flutter_analyzer_plugin/test/avoid_future_catch_error_test.dart",
+          "dev/flutter_analyzer_plugin/test/deprecation_syntax_test.dart",
+          "dev/flutter_analyzer_plugin/test/golden_test_tags_test.dart",
+          "dev/flutter_analyzer_plugin/test/integration_test_timeouts_test.dart",
+          "dev/flutter_analyzer_plugin/test/issue_link_syntax_test.dart",
+          "dev/flutter_analyzer_plugin/test/lazy_initialized_debug_expensive_fields_test.dart",
+          "dev/flutter_analyzer_plugin/test/no_bad_imports_in_flutter_test.dart",
+          "dev/flutter_analyzer_plugin/test/no_double_clamp_test.dart",
+          "dev/flutter_analyzer_plugin/test/no_runtimetype_in_tostring_test.dart",
+          "dev/flutter_analyzer_plugin/test/no_stopwatches_test.dart",
+          "dev/flutter_analyzer_plugin/test/no_sync_async_star_test.dart",
+          "dev/flutter_analyzer_plugin/test/no_test_imports_test.dart",
+          "dev/flutter_analyzer_plugin/test/protect_public_state_subtypes_test.dart",
+          "dev/flutter_analyzer_plugin/test/render_box_intrinsics_test.dart",
+          "dev/flutter_analyzer_plugin/test/repository_link_syntax_test.dart",
+          "dev/flutter_analyzer_plugin/test/skip_test_comments_test.dart",
+          "dev/flutter_analyzer_plugin/test/taboo_documentation_test.dart",
+          "dev/snippets/lib/src/analysis.dart",
+          "dev/snippets/test/filesystem_resource_provider.dart",
+          "engine/src/flutter/tools/api_check/lib/apicheck.dart",
+          "engine/src/flutter/tools/api_check/test/apicheck_test.dart",
+          "engine/src/flutter/web_sdk/test/api_conform_test.dart"
+        ],
+        "references": 173,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 12,
+        "modules": [
+          "dev"
+        ],
+        "risk": "high"
+      },
+      "latest": "3.0.0",
+      "name": "animations",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/animations",
+      "usage": {
+        "files": [
+          "dev/integration_tests/new_gallery/lib/demos/material/bottom_navigation_demo.dart",
+          "dev/integration_tests/new_gallery/lib/demos/reference/motion_demo_container_transition.dart",
+          "dev/integration_tests/new_gallery/lib/demos/reference/motion_demo_fade_scale_transition.dart",
+          "dev/integration_tests/new_gallery/lib/demos/reference/motion_demo_fade_through_transition.dart",
+          "dev/integration_tests/new_gallery/lib/demos/reference/motion_demo_shared_x_axis_transition.dart",
+          "dev/integration_tests/new_gallery/lib/demos/reference/motion_demo_shared_y_axis_transition.dart",
+          "dev/integration_tests/new_gallery/lib/demos/reference/motion_demo_shared_z_axis_transition.dart",
+          "dev/integration_tests/new_gallery/lib/studies/rally/app.dart",
+          "dev/integration_tests/new_gallery/lib/studies/rally/finance.dart",
+          "dev/integration_tests/new_gallery/lib/studies/reply/adaptive_nav.dart",
+          "dev/integration_tests/new_gallery/lib/studies/reply/app.dart",
+          "dev/integration_tests/new_gallery/lib/studies/reply/mail_card_preview.dart"
+        ],
+        "references": 12,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.6.1",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 6,
+        "modules": [
+          "dev",
+          "engine"
+        ],
+        "risk": "high"
+      },
+      "latest": "4.7.1",
+      "name": "archive",
+      "repo": "https://github.com/brendan-duncan/archive",
+      "usage": {
+        "files": [
+          "dev/bots/suite_runners/run_framework_tests.dart",
+          "dev/devicelab/lib/tasks/build_android_host_app_with_module_aar.dart",
+          "dev/tools/create_api_docs.dart",
+          "dev/tools/test/update_dart_sdk_test.dart",
+          "engine/src/flutter/lib/web_ui/dev/chrome_installer.dart",
+          "engine/src/flutter/lib/web_ui/dev/steps/copy_artifacts_step.dart"
+        ],
+        "references": 7,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.1.2",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "6.0.0",
+      "name": "built_collection",
+      "repo": "https://github.com/dart-lang/build/tree/master/built_types/built_collection",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "8.13.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "8.13.1",
+      "name": "built_value",
+      "repo": "https://github.com/dart-lang/build/tree/master/built_types/built_value",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.4.2",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.6.2",
+      "name": "cli_util",
+      "repo": "https://github.com/dart-lang/tools/tree/main/pkgs/cli_util",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "9.3.1",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "2.3.0",
+      "name": "com.android.tools.build:gradle",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "28.1-android",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "33.8.0-jre",
+      "name": "com.google.guava:guava",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "69.1",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "79.1",
+      "name": "com.ibm.icu:icu4j",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.15.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "1.16.2",
+      "name": "coverage",
+      "repo": "https://github.com/dart-lang/tools/tree/main/pkgs/coverage",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "13.1.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "14.0.0",
+      "name": "devtools_shared",
+      "repo": "https://github.com/flutter/devtools/tree/master/packages/devtools_shared",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.0.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "5.0.1",
+      "name": "flutter_template_images",
+      "repo": "https://github.com/flutter/core-packages/tree/main/packages/flutter_template_images",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.8.19",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.9.0",
+      "name": "gcloud",
+      "repo": "https://github.com/dart-lang/labs/tree/main/pkgs/gcloud",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.3.3",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 12,
+        "modules": [
+          "dev"
+        ],
+        "risk": "high"
+      },
+      "latest": "9.0.0",
+      "name": "google_fonts",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/google_fonts",
+      "usage": {
+        "files": [
+          "dev/benchmarks/multiple_flutters/module/lib/main.dart",
+          "dev/integration_tests/engine_integration_golden_test/integration_test/engine_integration_golden_test.dart",
+          "dev/integration_tests/engine_integration_golden_test/lib/text_main.dart",
+          "dev/integration_tests/new_gallery/lib/main.dart",
+          "dev/integration_tests/new_gallery/lib/pages/demo.dart",
+          "dev/integration_tests/new_gallery/lib/studies/crane/theme.dart",
+          "dev/integration_tests/new_gallery/lib/studies/fortnightly/shared.dart",
+          "dev/integration_tests/new_gallery/lib/studies/rally/app.dart",
+          "dev/integration_tests/new_gallery/lib/studies/reply/app.dart",
+          "dev/integration_tests/new_gallery/lib/studies/shrine/theme.dart",
+          "dev/integration_tests/new_gallery/lib/themes/gallery_theme_data.dart",
+          "dev/integration_tests/widget_preview_scaffold/lib/src/theme/theme.dart"
+        ],
+        "references": 12,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.0.0",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "dev"
+        ],
+        "risk": "medium"
+      },
+      "latest": "9.2.0",
+      "name": "google_mobile_ads",
+      "repo": "https://github.com/googleads/googleads-mobile-flutter/tree/main/packages/google_mobile_ads",
+      "usage": {
+        "files": [
+          "dev/benchmarks/platform_views_layout/lib/main_ad_banners.dart",
+          "dev/benchmarks/platform_views_layout/lib/main_bottom_ad_banner.dart"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "14.0.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "19.0.0",
+      "name": "googleapis",
+      "repo": "https://github.com/google/googleapis.dart/tree/master/generated/googleapis",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.3.7",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "googleapis_auth",
+      "repo": "https://github.com/google/googleapis.dart/tree/master/googleapis_auth",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.6.4",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "2.0.0",
+      "name": "hooks_runner",
+      "repo": "https://github.com/dart-lang/native/tree/main/pkgs/hooks_runner",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.5.3",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 10,
+        "modules": [
+          "dev",
+          "engine"
+        ],
+        "risk": "medium"
+      },
+      "latest": "4.13.1",
+      "name": "image",
+      "repo": "https://github.com/brendan-duncan/image",
+      "usage": {
+        "files": [
+          "dev/integration_tests/android_hardware_smoke_test/test/image_utils_test.dart",
+          "dev/integration_tests/android_hardware_smoke_test/test/widget_test.dart",
+          "dev/integration_tests/android_hardware_smoke_test/test_driver/driver_test.dart",
+          "dev/integration_tests/android_hardware_smoke_test/test_driver/image_utils.dart",
+          "engine/src/flutter/lib/web_ui/dev/browser.dart",
+          "engine/src/flutter/lib/web_ui/dev/chrome.dart",
+          "engine/src/flutter/lib/web_ui/dev/test_platform.dart",
+          "engine/src/flutter/lib/web_ui/dev/webdriver_browser.dart",
+          "engine/src/flutter/web_sdk/web_test_utils/lib/image_compare.dart",
+          "engine/src/flutter/web_sdk/web_test_utils/test/image_compare_test.dart"
+        ],
+        "references": 10,
+        "unused": false
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "1.14.11",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "1.9.kotlin12",
+      "name": "io.mockk:mockk",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "4.13.2",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "4.9",
+      "name": "junit:junit",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.13.0",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "packages"
+        ],
+        "risk": "low"
+      },
+      "latest": "0.13.1",
+      "name": "material_color_utilities",
+      "repo": "https://github.com/material-foundation/material-color-utilities/tree/main/dart",
+      "usage": {
+        "files": [
+          "packages/flutter/lib/src/material/color_scheme.dart",
+          "packages/flutter/test/material/color_scheme_test.dart"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.11.1",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 53,
+        "modules": [
+          "dev",
+          "examples",
+          "packages"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1.12.0",
+      "name": "material_ui",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/material_ui",
+      "usage": {
+        "files": [
+          "dev/bots/cross_imports_checker_utils.dart",
+          "dev/bots/test/check_examples_cross_imports_test.dart",
+          "dev/bots/test/check_tests_cross_imports_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/lib/src/controls.dart",
+          "dev/integration_tests/widget_preview_scaffold/lib/src/split.dart",
+          "dev/integration_tests/widget_preview_scaffold/lib/src/theme/theme.dart",
+          "dev/integration_tests/widget_preview_scaffold/lib/src/utils.dart",
+          "dev/integration_tests/widget_preview_scaffold/lib/src/widget_preview_rendering.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/custom_previews_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/error_widget_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/filter_by_selected_file_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/localizations_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/preview_search_controls_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/responsive_layout_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/split_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/theme_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/theming_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/utils/widget_preview_scaffold_test_utils.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/zoom_test.dart",
+          "dev/tools/localization/gen_material_localizations.dart",
+          "examples/image_list/lib/main.dart",
+          "examples/layers/rendering/touch_input.dart",
+          "examples/layers/services/isolate.dart",
+          "examples/layers/test/gestures_test.dart",
+          "examples/layers/widgets/gestures.dart",
+          "examples/layers/widgets/media_query.dart",
+          "examples/layers/widgets/sectors.dart",
+          "examples/layers/widgets/spinning_mixed.dart",
+          "examples/layers/widgets/styled_text.dart",
+          "examples/multiple_windows/lib/app/dialog_window_content.dart",
+          "examples/multiple_windows/lib/app/dialog_window_edit_dialog.dart",
+          "examples/multiple_windows/lib/app/main_window.dart",
+          "examples/multiple_windows/lib/app/popup_button.dart",
+          "examples/multiple_windows/lib/app/popup_window_content.dart",
+          "examples/multiple_windows/lib/app/popup_window_edit_dialog.dart",
+          "examples/multiple_windows/lib/app/rotated_wire_cube.dart",
+          "examples/multiple_windows/lib/app/satellite_window_content.dart",
+          "examples/multiple_windows/lib/app/satellite_window_edit_dialog.dart",
+          "examples/multiple_windows/lib/app/tooltip_button.dart",
+          "examples/multiple_windows/lib/app/tooltip_window_content.dart",
+          "examples/multiple_windows/lib/app/tooltip_window_edit_dialog.dart",
+          "examples/multiple_windows/lib/app/window_content.dart",
+          "examples/multiple_windows/lib/app/window_edit_dialog.dart",
+          "examples/multiple_windows/lib/app/window_settings_dialog.dart",
+          "examples/multiple_windows/lib/main.dart",
+          "examples/multiple_windows/test/multiple_windows_test.dart",
+          "examples/platform_channel/lib/main.dart",
+          "examples/platform_channel_swift/lib/main.dart",
+          "examples/platform_view/lib/main.dart",
+          "examples/splash/lib/main.dart",
+          "examples/splash/test/splash_test.dart",
+          "examples/texture/lib/main.dart",
+          "packages/flutter/lib/material.dart"
+        ],
+        "references": 55,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.6.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.7.1",
+      "name": "native_stack_traces",
+      "repo": "https://github.com/dart-lang/sdk/tree/main/pkg/native_stack_traces",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.4.10",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "2.5.0",
+      "name": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.6.0",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "2.5.0",
+      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.11.0",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "1.13.0",
+      "name": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.20.0",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "5.25.0",
+      "name": "org.mockito:mockito-core",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.17",
+      "ecosystem": "maven",
+      "impact": null,
+      "latest": "4.18.1",
+      "name": "org.robolectric:robolectric",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "engine"
+        ],
+        "risk": "medium"
+      },
+      "latest": "3.0.0",
+      "name": "package_config",
+      "repo": "https://github.com/dart-lang/tools/tree/main/pkgs/package_config",
+      "usage": {
+        "files": [
+          "engine/src/flutter/lib/web_ui/dev/test_platform.dart"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "7.1.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "7.2.0",
+      "name": "petitparser",
+      "repo": "https://github.com/petitparser/dart-petitparser",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "0.5.3",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "dev"
+        ],
+        "risk": "low"
+      },
+      "latest": "0.5.3+1",
+      "name": "skills_lint",
+      "repo": "https://github.com/google/skills_lint.dart",
+      "usage": {
+        "files": [
+          "dev/tools/test/check_backticks_relative_paths_rule.dart",
+          "dev/tools/test/validate_skills_test.dart"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.2.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "5.0.0",
+      "name": "sse",
+      "repo": "https://github.com/dart-lang/tools/tree/main/pkgs/sse",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.3.1",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "0.3.2",
+      "name": "sync_http",
+      "repo": "https://github.com/google/sync_http.dart",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "6.3.33",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "6.3.35",
+      "name": "url_launcher_android",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/url_launcher/url_launcher_android",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.1.6",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "3.1.7",
+      "name": "url_launcher_windows",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/url_launcher/url_launcher_windows",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.12.4",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "2.13.0",
+      "name": "video_player_android",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/video_player/video_player_android",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.12.4",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "2.12.6",
+      "name": "video_player_avfoundation",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/video_player/video_player_avfoundation",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.27.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "3.27.2",
+      "name": "webview_flutter_wkwebview",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/webview_flutter/webview_flutter_wkwebview",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.6.1",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "dev"
+        ],
+        "risk": "high"
+      },
+      "latest": "7.2.0",
+      "name": "xml",
+      "repo": "https://github.com/renggli/dart-xml",
+      "usage": {
+        "files": [
+          "dev/devicelab/lib/framework/android_manifest_utils.dart",
+          "dev/devicelab/lib/tasks/perf_tests.dart",
+          "dev/tools/vitool/lib/vitool.dart"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    }
+  ],
+  "project": "flutter/flutter@035109aa",
+  "security": [],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 186,
+  "unused": [
+    {
+      "current": "1.0.8",
+      "ecosystem": "pub",
+      "name": "_discoveryapis_commons"
+    },
+    {
+      "current": "107.0.0",
+      "ecosystem": "pub",
+      "name": "_fe_analyzer_shared"
+    },
+    {
+      "current": "2.1.2",
+      "ecosystem": "pub",
+      "name": "boolean_selector"
+    },
+    {
+      "current": "2.0.4",
+      "ecosystem": "pub",
+      "name": "checked_yaml"
+    },
+    {
+      "current": "0.2.0",
+      "ecosystem": "pub",
+      "name": "cli_config"
+    },
+    {
+      "current": "1.15.1",
+      "ecosystem": "pub",
+      "name": "coverage"
+    },
+    {
+      "current": "1.0.2",
+      "ecosystem": "pub",
+      "name": "csslib"
+    },
+    {
+      "current": "2.0.0",
+      "ecosystem": "pub",
+      "name": "cupertino_icons"
+    },
+    {
+      "current": "1.1.1",
+      "ecosystem": "pub",
+      "name": "fixnum"
+    },
+    {
+      "current": "1.0.2",
+      "ecosystem": "pub",
+      "name": "flutter_gallery_assets"
+    },
+    {
+      "current": "4.2.0",
+      "ecosystem": "pub",
+      "name": "frontend_server_client"
+    },
+    {
+      "current": "0.8.19",
+      "ecosystem": "pub",
+      "name": "gcloud"
+    },
+    {
+      "current": "0.3.3+1",
+      "ecosystem": "pub",
+      "name": "google_identity_services_web"
+    },
+    {
+      "current": "14.0.0",
+      "ecosystem": "pub",
+      "name": "googleapis"
+    },
+    {
+      "current": "2.3.7",
+      "ecosystem": "pub",
+      "name": "googleapis_auth"
+    },
+    {
+      "current": "4.1.2",
+      "ecosystem": "pub",
+      "name": "http_parser"
+    },
+    {
+      "current": "1.1.0",
+      "ecosystem": "pub",
+      "name": "io"
+    },
+    {
+      "current": "4.12.0",
+      "ecosystem": "pub",
+      "name": "json_annotation"
+    },
+    {
+      "current": "2.1.0",
+      "ecosystem": "pub",
+      "name": "mime"
+    },
+    {
+      "current": "2.0.2",
+      "ecosystem": "pub",
+      "name": "node_preamble"
+    },
+    {
+      "current": "2.3.1",
+      "ecosystem": "pub",
+      "name": "path_provider_android"
+    },
+    {
+      "current": "2.6.0",
+      "ecosystem": "pub",
+      "name": "path_provider_foundation"
+    },
+    {
+      "current": "2.2.2",
+      "ecosystem": "pub",
+      "name": "path_provider_linux"
+    },
+    {
+      "current": "2.1.3",
+      "ecosystem": "pub",
+      "name": "path_provider_platform_interface"
+    },
+    {
+      "current": "2.3.0",
+      "ecosystem": "pub",
+      "name": "path_provider_windows"
+    },
+    {
+      "current": "7.1.0",
+      "ecosystem": "pub",
+      "name": "petitparser"
+    },
+    {
+      "current": "2.1.8",
+      "ecosystem": "pub",
+      "name": "plugin_platform_interface"
+    },
+    {
+      "current": "1.7.0",
+      "ecosystem": "pub",
+      "name": "pubspec_parse"
+    },
+    {
+      "current": "3.0.1",
+      "ecosystem": "pub",
+      "name": "rally_assets"
+    },
+    {
+      "current": "2.0.2",
+      "ecosystem": "pub",
+      "name": "shrine_images"
+    },
+    {
+      "current": "2.1.2",
+      "ecosystem": "pub",
+      "name": "source_map_stack_trace"
+    },
+    {
+      "current": "0.10.14",
+      "ecosystem": "pub",
+      "name": "source_maps"
+    },
+    {
+      "current": "0.0.1+5",
+      "ecosystem": "pub",
+      "name": "standard_message_codec"
+    },
+    {
+      "current": "0.3.1",
+      "ecosystem": "pub",
+      "name": "sync_http"
+    },
+    {
+      "current": "1.2.2",
+      "ecosystem": "pub",
+      "name": "term_glyph"
+    },
+    {
+      "current": "6.3.33",
+      "ecosystem": "pub",
+      "name": "url_launcher_android"
+    },
+    {
+      "current": "6.4.2",
+      "ecosystem": "pub",
+      "name": "url_launcher_ios"
+    },
+    {
+      "current": "3.2.3",
+      "ecosystem": "pub",
+      "name": "url_launcher_linux"
+    },
+    {
+      "current": "3.2.6",
+      "ecosystem": "pub",
+      "name": "url_launcher_macos"
+    },
+    {
+      "current": "2.3.2",
+      "ecosystem": "pub",
+      "name": "url_launcher_platform_interface"
+    },
+    {
+      "current": "2.4.3",
+      "ecosystem": "pub",
+      "name": "url_launcher_web"
+    },
+    {
+      "current": "3.1.6",
+      "ecosystem": "pub",
+      "name": "url_launcher_windows"
+    },
+    {
+      "current": "2.12.4",
+      "ecosystem": "pub",
+      "name": "video_player_android"
+    },
+    {
+      "current": "2.12.4",
+      "ecosystem": "pub",
+      "name": "video_player_avfoundation"
+    },
+    {
+      "current": "6.9.0",
+      "ecosystem": "pub",
+      "name": "video_player_platform_interface"
+    },
+    {
+      "current": "2.4.0",
+      "ecosystem": "pub",
+      "name": "video_player_web"
+    },
+    {
+      "current": "0.7.6",
+      "ecosystem": "pub",
+      "name": "vm_snapshot_analysis"
+    },
+    {
+      "current": "1.0.1",
+      "ecosystem": "pub",
+      "name": "web_socket"
+    },
+    {
+      "current": "4.14.1",
+      "ecosystem": "pub",
+      "name": "webview_flutter_android"
+    },
+    {
+      "current": "2.15.1",
+      "ecosystem": "pub",
+      "name": "webview_flutter_platform_interface"
+    },
+    {
+      "current": "3.27.0",
+      "ecosystem": "pub",
+      "name": "webview_flutter_wkwebview"
+    },
+    {
+      "current": "1.1.0",
+      "ecosystem": "pub",
+      "name": "xdg_directories"
+    },
+    {
+      "current": "0.4.2",
+      "ecosystem": "pub",
+      "name": "cli_util"
+    },
+    {
+      "current": "3.1.14",
+      "ecosystem": "pub",
+      "name": "dart_style"
+    },
+    {
+      "current": "3.1.0",
+      "ecosystem": "pub",
+      "name": "file_testing"
+    },
+    {
+      "current": "6.0.0",
+      "ecosystem": "pub",
+      "name": "flutter_lints"
+    },
+    {
+      "current": "6.1.0",
+      "ecosystem": "pub",
+      "name": "lints"
+    },
+    {
+      "current": "1.1.0",
+      "ecosystem": "pub",
+      "name": "dap_adapters"
+    },
+    {
+      "current": "5.4.0",
+      "ecosystem": "pub",
+      "name": "dds"
+    },
+    {
+      "current": "27.2.1",
+      "ecosystem": "pub",
+      "name": "dwds"
+    },
+    {
+      "current": "4.13.0",
+      "ecosystem": "pub",
+      "name": "code_builder"
+    },
+    {
+      "current": "1.0.2",
+      "ecosystem": "pub",
+      "name": "completion"
+    },
+    {
+      "current": "5.0.0",
+      "ecosystem": "pub",
+      "name": "flutter_template_images"
+    },
+    {
+      "current": "0.3.3+1",
+      "ecosystem": "pub",
+      "name": "multicast_dns"
+    },
+    {
+      "current": "2.0.6",
+      "ecosystem": "pub",
+      "name": "mustache_template"
+    },
+    {
+      "current": "0.6.1",
+      "ecosystem": "pub",
+      "name": "native_stack_traces"
+    },
+    {
+      "current": "4.6.0",
+      "ecosystem": "pub",
+      "name": "uuid"
+    },
+    {
+      "current": "8.4.0",
+      "ecosystem": "pub",
+      "name": "unified_analytics"
+    },
+    {
+      "current": "2.3.2",
+      "ecosystem": "pub",
+      "name": "graphs"
+    },
+    {
+      "current": "1.6.4",
+      "ecosystem": "pub",
+      "name": "hooks_runner"
+    },
+    {
+      "current": "1.2.0",
+      "ecosystem": "pub",
+      "name": "browser_launcher"
+    },
+    {
+      "current": "5.1.2",
+      "ecosystem": "pub",
+      "name": "built_collection"
+    },
+    {
+      "current": "8.13.0",
+      "ecosystem": "pub",
+      "name": "built_value"
+    },
+    {
+      "current": "1.4.0",
+      "ecosystem": "pub",
+      "name": "dap"
+    },
+    {
+      "current": "2.1.0",
+      "ecosystem": "pub",
+      "name": "dds_service_extensions"
+    },
+    {
+      "current": "13.1.0",
+      "ecosystem": "pub",
+      "name": "devtools_shared"
+    },
+    {
+      "current": "2.1.1",
+      "ecosystem": "pub",
+      "name": "extension_discovery"
+    },
+    {
+      "current": "1.0.5",
+      "ecosystem": "pub",
+      "name": "shelf_proxy"
+    },
+    {
+      "current": "7.0.0",
+      "ecosystem": "pub",
+      "name": "sprintf"
+    },
+    {
+      "current": "4.2.0",
+      "ecosystem": "pub",
+      "name": "sse"
+    },
+    {
+      "current": "2.0.1",
+      "ecosystem": "pub",
+      "name": "vm_service_interface"
+    }
+  ],
+  "usage_complete": false
+}

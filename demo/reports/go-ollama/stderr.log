@@ -1,0 +1,956 @@
+project: ollama/ollama
+### report-json
+deps-watch 0.31.0
+ollama/ollama@e0e73013
+[1/4] scanning manifests...
+      found 138 direct deps in 0.01s
+[2/4] querying registries (138 deps, 8 workers)...
+  [6/138] [go] github.com/containerd/console: v1.0.3 -> v1.0.5
+  [3/138] [go] github.com/olekukonko/tablewriter: v0.0.5 -> v1.1.5
+  [8/138] [go] github.com/gin-gonic/gin: v1.12.0 (up to date)
+  [10/138] [go] github.com/charmbracelet/lipgloss: v1.1.0 -> v1.1.1
+  [1/138] [go] github.com/TheTitanrain/w32: v0.0.0-20180517000239-4f5cfb03fabf -> v0.0.0-20200114052255-2654d97dbd3d
+  [7/138] [go] github.com/mattn/go-sqlite3: v1.14.52 -> v1.14.53
+  [2/138] [go] github.com/ledongthuc/pdf: v0.0.0-20261020125853-5e46805f718e -> v0.0.0-20261125152515-e8918f005efa
+  [4/138] [go] github.com/google/go-cmp: v0.7.0 (up to date)
+  [5/138] [go] github.com/google/uuid: v1.6.0 (up to date)
+  [11/138] [go] github.com/x448/float16: v0.8.4 (up to date)
+  [12/138] [go] github.com/tkrajina/typescriptify-golang-structs: v0.2.0 (up to date)
+  [13/138] [go] github.com/spf13/cobra: v1.7.0 -> v1.10.2
+  [15/138] [go] github.com/agnivade/levenshtein: v1.1.1 -> v1.2.2
+  [16/138] [go] golang.org/x/sync: v0.25.0 (up to date)
+  [17/138] [go] golang.org/x/sys: v0.50.0 (up to date)
+  [9/138] [go] github.com/stretchr/testify: v1.12.1 (up to date)
+  [18/138] [go] github.com/emirpasic/gods/v2: v2.0.0-alpha (up to date)
+  [14/138] [go] github.com/charmbracelet/bubbletea: v1.3.10 -> v1.3.11
+  [19/138] [go] github.com/buger/jsonparser: v1.1.2 -> v1.6.1
+  [20/138] [go] github.com/charmbracelet/x/ansi: v0.10.1 -> v0.12.0
+  [22/138] [go] github.com/klauspost/compress: v1.20.3 -> v1.20.5
+  [21/138] [go] github.com/pelletier/go-toml/v2: v2.4.3 (up to date)
+  [25/138] [go] github.com/wk8/go-ordered-map/v2: v2.1.8 (up to date)
+  [27/138] [go] github.com/goccy/go-yaml: v1.19.2 (up to date)
+  [23/138] [go] github.com/mattn/go-runewidth: v0.0.16 -> v0.0.31
+  [28/138] [go] github.com/tree-sitter/go-tree-sitter: v0.25.0 -> v0.24.0
+  [29/138] [go] golang.org/x/image: v0.47.0 -> v0.48.0
+  [30/138] [go] github.com/aymanbagabas/go-osc52/v2: v2.0.1 (up to date)
+  [31/138] [go] github.com/charmbracelet/colorprofile: v0.2.3-0.20250311203215-f60798e515dc -> v0.4.3
+  [32/138] [go] github.com/quic-go/qpack: v0.6.0 (up to date)
+  [33/138] [go] golang.org/x/mod: v0.42.0 -> v0.43.0
+  [34/138] [go] github.com/bytedance/gopkg: v0.1.4 (up to date)
+  [35/138] [go] github.com/charmbracelet/x/cellbuf: v0.0.13-0.20250311204145-2c3ea96c31dd -> v0.0.15
+  [36/138] [go] github.com/cloudwego/base64x: v0.1.7 (up to date)
+  [37/138] [go] github.com/mattn/go-localereader: v0.0.2-0.20220822084737-6bae6c923850 -> v0.0.1
+  [39/138] [go] github.com/charmbracelet/x/term: v0.2.1 -> v0.2.2
+  [38/138] [go] github.com/gabriel-vasile/mimetype: v1.4.16 (up to date)
+  [41/138] [go] github.com/mattn/go-pointer: v0.0.1 (up to date)
+  [40/138] [go] github.com/lucasb-eyer/go-colorful: v1.2.0 -> v1.4.1
+  [42/138] [go] github.com/muesli/cancelreader: v0.2.2 (up to date)
+  [45/138] [go] github.com/json-iterator/go: v1.1.12 (up to date)
+  [43/138] [go] github.com/tkrajina/go-reflector: v0.5.5 -> v0.5.8
+  [44/138] [go] github.com/muesli/ansi: v0.0.0-20230316100256-276c6243b2f6 (up to date)
+  [46/138] [go] github.com/xo/terminfo: v0.0.0-20220910002029-abceb7e1c41e -> v1.3.1
+  [48/138] [go] go.yaml.in/yaml/v3: v3.0.5 -> v3.0.6
+  [49/138] [go] github.com/ugorji/go/codec: v1.3.2 (up to date)
+  [51/138] [go] go.mongodb.org/mongo-driver/v2: v2.9.2 -> v2.10.1
+  [47/138] [go] github.com/quic-go/quic-go: v0.64.1 -> v0.66.0
+  [50/138] [go] github.com/go-playground/locales: v0.14.2 (up to date)
+  [54/138] [go] gopkg.in/yaml.v3: v3.0.1 (up to date)
+  [52/138] [go] github.com/go-playground/universal-translator: v0.18.2 (up to date)
+  [55/138] [go] github.com/go-playground/validator/v10: v10.30.5 -> v10.30.6
+  [53/138] [go] github.com/goccy/go-json: v0.11.2 -> v0.12.0
+  [57/138] [go] github.com/mattn/go-isatty: v0.0.24 (up to date)
+  [59/138] [go] github.com/modern-go/concurrent: v0.0.0-20180306012644-bacd9c7ef1dd (up to date)
+  [60/138] [go] github.com/modern-go/reflect2: v1.0.2 (up to date)
+  [62/138] [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261201173642-769317750722
+  [64/138] [go] golang.org/x/term: v0.48.0 (up to date)
+  [24/138] [go] github.com/d4l3k/go-bfloat16: v0.0.0-20211005043715-690c3bdd05f1 (up to date)
+  [26/138] [go] github.com/pkg/browser: v0.0.0-20240102092130-5ac0b6a4141c (up to date)
+  [58/138] [npm] katex: 0.16.22 -> 0.19.1
+  [67/138] [go] github.com/tree-sitter/tree-sitter-cpp: v0.23.4 (up to date)
+  [68/138] [go] github.com/bahlo/generic-list-go: v0.2.0 (up to date)
+  [69/138] [npm] rehype-sanitize: 6.0.0 (up to date)
+  [71/138] [go] github.com/erikgeiser/coninput: v0.0.0-20211004153227-1c3628e74d0f (up to date)
+  [70/138] [go] github.com/bytedance/sonic/loader: v0.5.3 (up to date)
+  [65/138] [npm] @tanstack/react-query: 5.80.7 -> 5.108.4
+  [56/138] [go] github.com/gin-contrib/cors: v1.7.9 -> v1.7.11
+  [61/138] [go] github.com/spf13/pflag: v1.0.5 -> v1.1.0
+  [73/138] [go] github.com/muesli/termenv: v0.16.0 (up to date)
+  [74/138] [go] github.com/mailru/easyjson: v0.7.7 -> v0.9.2
+  [66/138] [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.4
+  [63/138] [go] golang.org/x/net: v0.63.0 (up to date)
+  [76/138] [go] github.com/klauspost/cpuid/v2: v2.4.1 -> v2.4.2
+  [80/138] [npm] rehype-katex: 7.0.1 (up to date)
+  [78/138] [go] github.com/bytedance/sonic: v1.15.4 -> v1.15.5
+  [77/138] [go] golang.org/x/text: v0.44.0 (up to date)
+  [79/138] [go] github.com/rivo/uniseg: v0.4.7 (up to date)
+  [82/138] [go] golang.org/x/arch: v0.32.0 -> v0.33.0
+  [84/138] [go] github.com/inconshreveable/mousetrap: v1.1.0 (up to date)
+  [86/138] [go] github.com/gin-contrib/sse: v1.1.2 -> v1.2.1
+  [88/138] [go] github.com/twitchyliquid64/golang-asm: v0.15.1 (up to date)
+  [89/138] [go] github.com/leodido/go-urn: v1.5.0 (up to date)
+  [90/138] [go] google.golang.org/protobuf: v1.36.12 (up to date)
+  [85/138] [npm] clsx: 2.1.1 (up to date)
+  [91/138] [go] golang.org/x/crypto: v0.59.0 (up to date)
+  [93/138] [npm] rehype-prism-plus: 2.0.1 -> 2.0.2
+  [95/138] [npm] @eslint/js: 9.28.0 -> 10.0.1
+  [94/138] [npm] @heroicons/react: 2.2.0 (up to date)
+  [97/138] [npm] ollama: 0.6.0 -> 0.6.4
+  [75/138] [npm] react: 19.1.0 -> 19.3.1
+  [98/138] [npm] streamdown: 1.4.0 -> 2.8.1
+  [99/138] [npm] unist-builder: 4.0.0 (up to date)
+  [87/138] [npm] @headlessui/react: 2.2.4 -> 2.2.10
+  [83/138] [npm] @chromatic-com/storybook: 4.0.1 -> 5.6.1
+  [102/138] [npm] micromark-extension-llm-math: 3.1.0 -> 3.1.1-20250610
+  [96/138] [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.0
+  [104/138] [npm] remark-math: 6.0.0 (up to date)
+  [81/138] [npm] @tanstack/react-router: 1.120.20 -> 1.170.46
+  [105/138] [npm] @vitest/ui: 3.2.4 -> 5.1.2
+  [103/138] [npm] @tailwindcss/vite: 4.1.11 -> 4.3.5
+  [108/138] [npm] postcss-preset-env: 10.2.4 -> 11.6.3
+  [109/138] [npm] @vitest/coverage-v8: 3.2.4 -> 5.1.2
+  [100/138] [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.2
+  [72/138] [npm] @storybook/addon-docs: 9.0.14 -> 11.0.2
+  [112/138] [npm] @types/react-test-renderer: 19.1.0 -> 19.3.1
+  [114/138] [npm] eslint-plugin-react-refresh: 0.4.20 -> 0.5.8
+  [115/138] [npm] remark-gfm: 4.0.1 (up to date)
+  [113/138] [npm] @types/react: 19.1.7 -> 19.3.3
+  [92/138] [npm] framer-motion: 12.17.0 -> 14.14.0
+  [110/138] [npm] typescript: 5.8.3 -> 7.0.2
+  [118/138] [npm] rehype-raw: 7.0.0 (up to date)
+  [101/138] [npm] @storybook/react-vite: 9.0.14 -> 11.0.2
+  [106/138] [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.2
+  [120/138] [npm] @vitejs/plugin-react: 4.5.1 -> 6.3.1
+  [121/138] [npm] @types/react-dom: 19.1.6 -> 19.3.0
+  [107/138] [npm] react-dom: 19.1.0 -> 19.3.1
+  [124/138] [npm] unist-util-parents: 3.0.0 (up to date)
+  [117/138] [npm] eslint: 9.28.0 -> 10.16.0
+  [122/138] [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.2
+  [125/138] [npm] @tailwindcss/typography: 0.5.16 -> 0.5.20
+  [127/138] [npm] remark-stringify: 11.0.0 (up to date)
+  [116/138] [npm] vitest: 3.2.4 -> 5.1.2
+  [128/138] [npm] @vitest/browser: 3.2.4 -> 5.1.2
+  [129/138] [npm] globals: 16.2.0 -> 17.15.0
+  [119/138] [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.2
+  [131/138] [npm] @types/node: 24.7.2 -> 26.6.11
+  [132/138] [npm] autoprefixer: 10.4.21 -> 10.7.1
+  [133/138] [npm] react-markdown: 10.1.0 (up to date)
+  [134/138] [npm] typescript-eslint: 8.34.0 -> 8.74.0
+  [111/138] [npm] playwright: 1.53.2 -> 1.65.2
+  [126/138] [npm] react-test-renderer: 19.1.0 -> 19.3.1
+  [136/138] [npm] vite: ERROR body too large (39058875 bytes)
+  [123/138] [npm] eslint-plugin-react-hooks: 5.2.0 -> 7.1.1
+  [137/138] [npm] remark: 15.0.1 (up to date)
+  [138/138] [npm] vite-tsconfig-paths: 5.1.4 -> 6.1.1
+  [135/138] [npm] tailwindcss: 4.1.11 -> 4.3.5
+  [130/138] [npm] storybook: 9.0.14 -> 11.0.2
+      done: 81 outdated, 1 errors in 67.13s
+[3/4] checking security advisories (OSV.dev)...
+  [80/138] [npm] katex 0.16.22: 1 advisories
+  [106/138] [npm] @storybook/addon-vitest 9.0.14: 2 advisories
+  [115/138] [npm] @vitest/browser 3.2.4: 2 advisories
+  [125/138] [npm] vite 6.3.5: 12 advisories
+  [130/138] [npm] playwright 1.53.2: 1 advisories
+  [131/138] [npm] storybook 9.0.14: 4 advisories
+  [137/138] [npm] vitest 3.2.4: 2 advisories
+      done: 7 findings, 0 errors in 6.94s
+== done in 74.08s | deps 138 | outdated 81 | security 7 | errors 1 ==
+### report-text
+deps-watch 0.31.0
+ollama/ollama@e0e73013
+[1/4] scanning manifests...
+      found 138 direct deps in 0.02s
+[2/4] querying registries (138 deps, 8 workers)...
+  [8/138] [go] github.com/gin-gonic/gin: v1.12.0 (up to date)
+  [3/138] [go] github.com/olekukonko/tablewriter: v0.0.5 -> v1.1.5
+  [1/138] [go] github.com/TheTitanrain/w32: v0.0.0-20180517000239-4f5cfb03fabf -> v0.0.0-20200114052255-2654d97dbd3d
+  [6/138] [go] github.com/ledongthuc/pdf: v0.0.0-20261020125853-5e46805f718e -> v0.0.0-20261125152515-e8918f005efa
+  [5/138] [go] github.com/google/uuid: v1.6.0 (up to date)
+  [9/138] [go] github.com/x448/float16: v0.8.4 (up to date)
+  [2/138] [go] github.com/containerd/console: v1.0.3 -> v1.0.5
+  [4/138] [go] github.com/google/go-cmp: v0.7.0 (up to date)
+  [10/138] [go] github.com/charmbracelet/lipgloss: v1.1.0 -> v1.1.1
+  [7/138] [go] github.com/mattn/go-sqlite3: v1.14.52 -> v1.14.53
+  [11/138] [go] github.com/spf13/cobra: v1.7.0 -> v1.10.2
+  [12/138] [go] github.com/agnivade/levenshtein: v1.1.1 -> v1.2.2
+  [13/138] [go] golang.org/x/sys: v0.50.0 (up to date)
+  [14/138] [go] github.com/emirpasic/gods/v2: v2.0.0-alpha (up to date)
+  [15/138] [go] github.com/stretchr/testify: v1.12.1 (up to date)
+  [16/138] [go] golang.org/x/sync: v0.25.0 (up to date)
+  [18/138] [go] github.com/charmbracelet/bubbletea: v1.3.10 -> v1.3.11
+  [17/138] [go] github.com/tkrajina/typescriptify-golang-structs: v0.2.0 (up to date)
+  [21/138] [go] github.com/mattn/go-runewidth: v0.0.16 -> v0.0.31
+  [22/138] [go] github.com/wk8/go-ordered-map/v2: v2.1.8 (up to date)
+  [19/138] [go] github.com/charmbracelet/x/ansi: v0.10.1 -> v0.12.0
+  [20/138] [go] github.com/pelletier/go-toml/v2: v2.4.3 (up to date)
+  [23/138] [go] github.com/d4l3k/go-bfloat16: v0.0.0-20211005043715-690c3bdd05f1 (up to date)
+  [24/138] [go] github.com/klauspost/compress: v1.20.3 -> v1.20.5
+  [26/138] [go] github.com/buger/jsonparser: v1.1.2 -> v1.6.1
+  [25/138] [go] github.com/pkg/browser: v0.0.0-20240102092130-5ac0b6a4141c (up to date)
+  [29/138] [go] github.com/tree-sitter/go-tree-sitter: v0.25.0 -> v0.24.0
+  [27/138] [go] golang.org/x/mod: v0.42.0 -> v0.43.0
+  [30/138] [go] github.com/aymanbagabas/go-osc52/v2: v2.0.1 (up to date)
+  [28/138] [go] github.com/charmbracelet/colorprofile: v0.2.3-0.20250311203215-f60798e515dc -> v0.4.3
+  [32/138] [go] golang.org/x/image: v0.47.0 -> v0.48.0
+  [34/138] [go] github.com/bahlo/generic-list-go: v0.2.0 (up to date)
+  [33/138] [go] github.com/goccy/go-yaml: v1.19.2 (up to date)
+  [36/138] [go] github.com/charmbracelet/x/term: v0.2.1 -> v0.2.2
+  [35/138] [go] github.com/bytedance/gopkg: v0.1.4 (up to date)
+  [38/138] [go] github.com/mattn/go-localereader: v0.0.2-0.20220822084737-6bae6c923850 -> v0.0.1
+  [37/138] [go] github.com/cloudwego/base64x: v0.1.7 (up to date)
+  [39/138] [go] github.com/charmbracelet/x/cellbuf: v0.0.13-0.20250311204145-2c3ea96c31dd -> v0.0.15
+  [41/138] [go] github.com/quic-go/qpack: v0.6.0 (up to date)
+  [40/138] [go] github.com/erikgeiser/coninput: v0.0.0-20211004153227-1c3628e74d0f (up to date)
+  [42/138] [go] github.com/muesli/ansi: v0.0.0-20230316100256-276c6243b2f6 (up to date)
+  [45/138] [go] github.com/muesli/cancelreader: v0.2.2 (up to date)
+  [43/138] [go] github.com/lucasb-eyer/go-colorful: v1.2.0 -> v1.4.1
+  [44/138] [go] github.com/tkrajina/go-reflector: v0.5.5 -> v0.5.8
+  [48/138] [go] github.com/muesli/termenv: v0.16.0 (up to date)
+  [46/138] [go] github.com/mattn/go-pointer: v0.0.1 (up to date)
+  [49/138] [go] go.mongodb.org/mongo-driver/v2: v2.9.2 -> v2.10.1
+  [47/138] [go] github.com/gabriel-vasile/mimetype: v1.4.16 (up to date)
+  [50/138] [go] go.yaml.in/yaml/v3: v3.0.5 -> v3.0.6
+  [51/138] [go] github.com/quic-go/quic-go: v0.64.1 -> v0.66.0
+  [52/138] [go] github.com/go-playground/locales: v0.14.2 (up to date)
+  [31/138] [go] github.com/tree-sitter/tree-sitter-cpp: v0.23.4 (up to date)
+  [53/138] [go] github.com/bytedance/sonic: v1.15.4 -> v1.15.5
+  [56/138] [go] github.com/json-iterator/go: v1.1.12 (up to date)
+  [54/138] [go] github.com/xo/terminfo: v0.0.0-20220910002029-abceb7e1c41e -> v1.3.1
+  [55/138] [go] github.com/go-playground/validator/v10: v10.30.5 -> v10.30.6
+  [59/138] [go] github.com/mattn/go-isatty: v0.0.24 (up to date)
+  [58/138] [go] github.com/gin-contrib/cors: v1.7.9 -> v1.7.11
+  [57/138] [go] github.com/goccy/go-json: v0.11.2 -> v0.12.0
+  [60/138] [go] github.com/bytedance/sonic/loader: v0.5.3 (up to date)
+  [63/138] [go] github.com/go-playground/universal-translator: v0.18.2 (up to date)
+  [64/138] [go] github.com/modern-go/reflect2: v1.0.2 (up to date)
+  [61/138] [go] github.com/inconshreveable/mousetrap: v1.1.0 (up to date)
+  [66/138] [go] github.com/klauspost/cpuid/v2: v2.4.1 -> v2.4.2
+  [62/138] [go] github.com/ugorji/go/codec: v1.3.2 (up to date)
+  [67/138] [go] github.com/spf13/pflag: v1.0.5 -> v1.1.0
+  [65/138] [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261201173642-769317750722
+  [71/138] [go] github.com/twitchyliquid64/golang-asm: v0.15.1 (up to date)
+  [68/138] [go] github.com/mailru/easyjson: v0.7.7 -> v0.9.2
+  [73/138] [go] gopkg.in/yaml.v3: v3.0.1 (up to date)
+  [69/138] [go] github.com/modern-go/concurrent: v0.0.0-20180306012644-bacd9c7ef1dd (up to date)
+  [72/138] [go] golang.org/x/arch: v0.32.0 -> v0.33.0
+  [74/138] [go] golang.org/x/text: v0.44.0 (up to date)
+  [70/138] [go] golang.org/x/term: v0.48.0 (up to date)
+  [77/138] [go] github.com/rivo/uniseg: v0.4.7 (up to date)
+  [76/138] [go] google.golang.org/protobuf: v1.36.12 (up to date)
+  [79/138] [go] golang.org/x/net: v0.63.0 (up to date)
+  [83/138] [go] github.com/gin-contrib/sse: v1.1.2 -> v1.2.1
+  [86/138] [go] github.com/leodido/go-urn: v1.5.0 (up to date)
+  [81/138] [npm] clsx: 2.1.1 (up to date)
+  [87/138] [go] golang.org/x/crypto: v0.59.0 (up to date)
+  [88/138] [npm] rehype-prism-plus: 2.0.1 -> 2.0.2
+  [78/138] [npm] katex: 0.16.22 -> 0.19.1
+  [90/138] [npm] @eslint/js: 9.28.0 -> 10.0.1
+  [91/138] [npm] rehype-sanitize: 6.0.0 (up to date)
+  [82/138] [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.4
+  [75/138] [npm] @tanstack/react-query: 5.80.7 -> 5.108.4
+  [94/138] [npm] rehype-katex: 7.0.1 (up to date)
+  [89/138] [npm] @heroicons/react: 2.2.0 (up to date)
+  [97/138] [npm] ollama: 0.6.0 -> 0.6.4
+  [98/138] [npm] streamdown: 1.4.0 -> 2.8.1
+  [80/138] [npm] @headlessui/react: 2.2.4 -> 2.2.10
+  [100/138] [npm] micromark-extension-llm-math: 3.1.0 -> 3.1.1-20250610
+  [101/138] [npm] remark-math: 6.0.0 (up to date)
+  [85/138] [npm] @tanstack/react-router: 1.120.20 -> 1.170.46
+  [96/138] [npm] @chromatic-com/storybook: 4.0.1 -> 5.6.1
+  [92/138] [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.0
+  [105/138] [npm] @vitest/ui: 3.2.4 -> 5.1.2
+  [104/138] [npm] @tailwindcss/vite: 4.1.11 -> 4.3.5
+  [95/138] [npm] react: 19.1.0 -> 19.3.1
+  [108/138] [npm] unist-builder: 4.0.0 (up to date)
+  [107/138] [npm] @vitest/coverage-v8: 3.2.4 -> 5.1.2
+  [106/138] [npm] postcss-preset-env: 10.2.4 -> 11.6.3
+  [102/138] [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.2
+  [112/138] [npm] @types/react-dom: 19.1.6 -> 19.3.0
+  [84/138] [npm] framer-motion: 12.17.0 -> 14.14.0
+  [114/138] [npm] rehype-raw: 7.0.0 (up to date)
+  [99/138] [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.2
+  [116/138] [npm] @types/react-test-renderer: 19.1.0 -> 19.3.1
+  [117/138] [npm] eslint-plugin-react-refresh: 0.4.20 -> 0.5.8
+  [118/138] [npm] remark-gfm: 4.0.1 (up to date)
+  [103/138] [npm] react-dom: 19.1.0 -> 19.3.1
+  [120/138] [npm] unist-util-parents: 3.0.0 (up to date)
+  [93/138] [npm] @storybook/addon-docs: 9.0.14 -> 11.0.2
+  [113/138] [npm] eslint-plugin-react-hooks: 5.2.0 -> 7.1.1
+  [123/138] [npm] remark: 15.0.1 (up to date)
+  [109/138] [npm] @storybook/react-vite: 9.0.14 -> 11.0.2
+  [121/138] [npm] @tailwindcss/typography: 0.5.16 -> 0.5.20
+  [124/138] [npm] vite-tsconfig-paths: 5.1.4 -> 6.1.1
+  [125/138] [npm] @vitejs/plugin-react: 4.5.1 -> 6.3.1
+  [126/138] [npm] @vitest/browser: 3.2.4 -> 5.1.2
+  [122/138] [npm] @types/react: 19.1.7 -> 19.3.3
+  [128/138] [npm] globals: 16.2.0 -> 17.15.0
+  [119/138] [npm] vitest: 3.2.4 -> 5.1.2
+  [129/138] [npm] eslint: 9.28.0 -> 10.16.0
+  [127/138] [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.2
+  [132/138] [npm] remark-stringify: 11.0.0 (up to date)
+  [131/138] [npm] react-test-renderer: 19.1.0 -> 19.3.1
+  [133/138] [npm] vite: ERROR body too large (39058875 bytes)
+  [115/138] [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.2
+  [110/138] [npm] playwright: 1.53.2 -> 1.65.2
+  [111/138] [npm] typescript: 5.8.3 -> 7.0.2
+  [134/138] [npm] @types/node: 24.7.2 -> 26.6.11
+  [136/138] [npm] autoprefixer: 10.4.21 -> 10.7.1
+  [130/138] [npm] storybook: 9.0.14 -> 11.0.2
+  [137/138] [npm] react-markdown: 10.1.0 (up to date)
+  [135/138] [npm] tailwindcss: 4.1.11 -> 4.3.5
+  [138/138] [npm] typescript-eslint: 8.34.0 -> 8.74.0
+      done: 81 outdated, 1 errors in 39.86s
+[3/4] checking security advisories (OSV.dev)...
+  [82/138] [npm] katex 0.16.22: 1 advisories
+  [108/138] [npm] @storybook/addon-vitest 9.0.14: 2 advisories
+  [116/138] [npm] @vitest/browser 3.2.4: 2 advisories
+  [123/138] [npm] playwright 1.53.2: 1 advisories
+  [131/138] [npm] storybook 9.0.14: 4 advisories
+  [128/138] [npm] vite 6.3.5: 12 advisories
+  [136/138] [npm] vitest 3.2.4: 2 advisories
+      done: 7 findings, 0 errors in 6.52s
+== done in 46.40s | deps 138 | outdated 81 | security 7 | errors 1 ==
+### usage-json
+deps-watch 0.31.0
+ollama/ollama@e0e73013
+[1/4] scanning manifests...
+      found 138 direct deps in 0.01s
+      usage: 65 referenced, 73 not referenced (9.57s)
+[2/4] querying registries (138 deps, 8 workers)...
+  [1/138] [go] github.com/TheTitanrain/w32: v0.0.0-20180517000239-4f5cfb03fabf -> v0.0.0-20200114052255-2654d97dbd3d
+  [8/138] [go] github.com/olekukonko/tablewriter: v0.0.5 -> v1.1.5
+  [7/138] [go] github.com/containerd/console: v1.0.3 -> v1.0.5
+  [4/138] [go] github.com/google/go-cmp: v0.7.0 (up to date)
+  [5/138] [go] github.com/google/uuid: v1.6.0 (up to date)
+  [10/138] [go] github.com/charmbracelet/lipgloss: v1.1.0 -> v1.1.1
+  [9/138] [go] github.com/spf13/cobra: v1.7.0 -> v1.10.2
+  [6/138] [go] github.com/ledongthuc/pdf: v0.0.0-20261020125853-5e46805f718e -> v0.0.0-20261125152515-e8918f005efa
+  [2/138] [go] github.com/mattn/go-sqlite3: v1.14.52 -> v1.14.53
+  [11/138] [go] github.com/stretchr/testify: v1.12.1 (up to date)
+  [3/138] [go] github.com/gin-gonic/gin: v1.12.0 (up to date)
+  [12/138] [go] golang.org/x/sync: v0.25.0 (up to date)
+  [13/138] [go] golang.org/x/sys: v0.50.0 (up to date)
+  [15/138] [go] github.com/charmbracelet/x/ansi: v0.10.1 -> v0.12.0
+  [17/138] [go] github.com/charmbracelet/bubbletea: v1.3.10 -> v1.3.11
+  [14/138] [go] github.com/tkrajina/typescriptify-golang-structs: v0.2.0 (up to date)
+  [16/138] [go] github.com/agnivade/levenshtein: v1.1.1 -> v1.2.2
+  [18/138] [go] github.com/d4l3k/go-bfloat16: v0.0.0-20211005043715-690c3bdd05f1 (up to date)
+  [19/138] [go] github.com/x448/float16: v0.8.4 (up to date)
+  [21/138] [go] github.com/mattn/go-runewidth: v0.0.16 -> v0.0.31
+  [25/138] [go] github.com/pelletier/go-toml/v2: v2.4.3 (up to date)
+  [22/138] [go] github.com/tree-sitter/go-tree-sitter: v0.25.0 -> v0.24.0
+  [24/138] [go] github.com/buger/jsonparser: v1.1.2 -> v1.6.1
+  [23/138] [go] github.com/pkg/browser: v0.0.0-20240102092130-5ac0b6a4141c (up to date)
+  [20/138] [go] github.com/klauspost/compress: v1.20.3 -> v1.20.5
+  [26/138] [go] github.com/tree-sitter/tree-sitter-cpp: v0.23.4 (up to date)
+  [27/138] [go] github.com/emirpasic/gods/v2: v2.0.0-alpha (up to date)
+  [30/138] [go] github.com/bytedance/gopkg: v0.1.4 (up to date)
+  [28/138] [go] golang.org/x/mod: v0.42.0 -> v0.43.0
+  [32/138] [go] github.com/bahlo/generic-list-go: v0.2.0 (up to date)
+  [33/138] [go] golang.org/x/image: v0.47.0 -> v0.48.0
+  [31/138] [go] github.com/goccy/go-yaml: v1.19.2 (up to date)
+  [29/138] [go] github.com/aymanbagabas/go-osc52/v2: v2.0.1 (up to date)
+  [34/138] [go] github.com/bytedance/sonic/loader: v0.5.3 (up to date)
+  [35/138] [go] github.com/wk8/go-ordered-map/v2: v2.1.8 (up to date)
+  [37/138] [go] github.com/charmbracelet/x/term: v0.2.1 -> v0.2.2
+  [36/138] [go] github.com/lucasb-eyer/go-colorful: v1.2.0 -> v1.4.1
+  [41/138] [go] github.com/cloudwego/base64x: v0.1.7 (up to date)
+  [40/138] [go] github.com/quic-go/qpack: v0.6.0 (up to date)
+  [38/138] [go] github.com/erikgeiser/coninput: v0.0.0-20211004153227-1c3628e74d0f (up to date)
+  [39/138] [go] github.com/charmbracelet/x/cellbuf: v0.0.13-0.20250311204145-2c3ea96c31dd -> v0.0.15
+  [42/138] [go] github.com/mailru/easyjson: v0.7.7 -> v0.9.2
+  [43/138] [go] github.com/charmbracelet/colorprofile: v0.2.3-0.20250311203215-f60798e515dc -> v0.4.3
+  [44/138] [go] github.com/muesli/ansi: v0.0.0-20230316100256-276c6243b2f6 (up to date)
+  [45/138] [go] github.com/quic-go/quic-go: v0.64.1 -> v0.66.0
+  [46/138] [go] github.com/muesli/cancelreader: v0.2.2 (up to date)
+  [48/138] [go] github.com/muesli/termenv: v0.16.0 (up to date)
+  [47/138] [go] github.com/gabriel-vasile/mimetype: v1.4.16 (up to date)
+  [49/138] [go] github.com/mattn/go-pointer: v0.0.1 (up to date)
+  [50/138] [go] github.com/rivo/uniseg: v0.4.7 (up to date)
+  [51/138] [go] github.com/mattn/go-localereader: v0.0.2-0.20220822084737-6bae6c923850 -> v0.0.1
+  [52/138] [go] go.mongodb.org/mongo-driver/v2: v2.9.2 -> v2.10.1
+  [54/138] [go] go.yaml.in/yaml/v3: v3.0.5 -> v3.0.6
+  [57/138] [go] github.com/xo/terminfo: v0.0.0-20220910002029-abceb7e1c41e -> v1.3.1
+  [53/138] [go] github.com/gin-contrib/cors: v1.7.9 -> v1.7.11
+  [56/138] [go] github.com/json-iterator/go: v1.1.12 (up to date)
+  [55/138] [go] github.com/bytedance/sonic: v1.15.4 -> v1.15.5
+  [58/138] [go] github.com/gin-contrib/sse: v1.1.2 -> v1.2.1
+  [59/138] [go] github.com/tkrajina/go-reflector: v0.5.5 -> v0.5.8
+  [60/138] [go] github.com/go-playground/validator/v10: v10.30.5 -> v10.30.6
+  [61/138] [go] github.com/goccy/go-json: v0.11.2 -> v0.12.0
+  [63/138] [go] github.com/klauspost/cpuid/v2: v2.4.1 -> v2.4.2
+  [65/138] [go] github.com/inconshreveable/mousetrap: v1.1.0 (up to date)
+  [62/138] [go] github.com/go-playground/universal-translator: v0.18.2 (up to date)
+  [64/138] [go] github.com/ugorji/go/codec: v1.3.2 (up to date)
+  [66/138] [go] github.com/leodido/go-urn: v1.5.0 (up to date)
+  [67/138] [go] github.com/go-playground/locales: v0.14.2 (up to date)
+  [68/138] [go] github.com/modern-go/reflect2: v1.0.2 (up to date)
+  [69/138] [go] github.com/spf13/pflag: v1.0.5 -> v1.1.0
+  [72/138] [go] github.com/modern-go/concurrent: v0.0.0-20180306012644-bacd9c7ef1dd (up to date)
+  [73/138] [go] gopkg.in/yaml.v3: v3.0.1 (up to date)
+  [70/138] [go] golang.org/x/arch: v0.32.0 -> v0.33.0
+  [71/138] [go] github.com/twitchyliquid64/golang-asm: v0.15.1 (up to date)
+  [74/138] [go] golang.org/x/crypto: v0.59.0 (up to date)
+  [75/138] [go] github.com/mattn/go-isatty: v0.0.24 (up to date)
+  [76/138] [go] golang.org/x/term: v0.48.0 (up to date)
+  [81/138] [go] google.golang.org/protobuf: v1.36.12 (up to date)
+  [78/138] [go] golang.org/x/net: v0.63.0 (up to date)
+  [77/138] [go] golang.org/x/text: v0.44.0 (up to date)
+  [83/138] [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261201173642-769317750722
+  [87/138] [npm] clsx: 2.1.1 (up to date)
+  [89/138] [npm] rehype-prism-plus: 2.0.1 -> 2.0.2
+  [82/138] [npm] @heroicons/react: 2.2.0 (up to date)
+  [79/138] [npm] katex: 0.16.22 -> 0.19.1
+  [91/138] [npm] ollama: 0.6.0 -> 0.6.4
+  [90/138] [npm] @eslint/js: 9.28.0 -> 10.0.1
+  [92/138] [npm] rehype-sanitize: 6.0.0 (up to date)
+  [93/138] [npm] streamdown: 1.4.0 -> 2.8.1
+  [84/138] [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.4
+  [97/138] [npm] rehype-katex: 7.0.1 (up to date)
+  [80/138] [npm] @headlessui/react: 2.2.4 -> 2.2.10
+  [88/138] [npm] @tanstack/react-query: 5.80.7 -> 5.108.4
+  [99/138] [npm] micromark-extension-llm-math: 3.1.0 -> 3.1.1-20250610
+  [101/138] [npm] remark-math: 6.0.0 (up to date)
+  [86/138] [npm] @tanstack/react-router: 1.120.20 -> 1.170.46
+  [94/138] [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.0
+  [104/138] [npm] @vitest/ui: 3.2.4 -> 5.1.2
+  [105/138] [npm] postcss-preset-env: 10.2.4 -> 11.6.3
+  [98/138] [npm] @chromatic-com/storybook: 4.0.1 -> 5.6.1
+  [100/138] [npm] react: 19.1.0 -> 19.3.1
+  [96/138] [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.2
+  [108/138] [npm] unist-builder: 4.0.0 (up to date)
+  [109/138] [npm] @types/react-test-renderer: 19.1.0 -> 19.3.1
+  [111/138] [npm] eslint-plugin-react-refresh: 0.4.20 -> 0.5.8
+  [112/138] [npm] remark-gfm: 4.0.1 (up to date)
+  [102/138] [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.2
+  [114/138] [npm] @types/react-dom: 19.1.6 -> 19.3.0
+  [107/138] [npm] @tailwindcss/vite: 4.1.11 -> 4.3.5
+  [116/138] [npm] @vitest/coverage-v8: 3.2.4 -> 5.1.2
+  [85/138] [npm] framer-motion: 12.17.0 -> 14.14.0
+  [118/138] [npm] rehype-raw: 7.0.0 (up to date)
+  [113/138] [npm] vitest: 3.2.4 -> 5.1.2
+  [95/138] [npm] @storybook/addon-docs: 9.0.14 -> 11.0.2
+  [103/138] [npm] react-dom: 19.1.0 -> 19.3.1
+  [121/138] [npm] unist-util-parents: 3.0.0 (up to date)
+  [122/138] [npm] @tailwindcss/typography: 0.5.16 -> 0.5.20
+  [115/138] [npm] eslint-plugin-react-hooks: 5.2.0 -> 7.1.1
+  [120/138] [npm] @types/react: 19.1.7 -> 19.3.3
+  [124/138] [npm] remark: 15.0.1 (up to date)
+  [123/138] [npm] @vitest/browser: 3.2.4 -> 5.1.2
+  [126/138] [npm] vite-tsconfig-paths: 5.1.4 -> 6.1.1
+  [127/138] [npm] globals: 16.2.0 -> 17.15.0
+  [110/138] [npm] @storybook/react-vite: 9.0.14 -> 11.0.2
+  [129/138] [npm] @vitejs/plugin-react: 4.5.1 -> 6.3.1
+  [125/138] [npm] eslint: 9.28.0 -> 10.16.0
+  [106/138] [npm] typescript: 5.8.3 -> 7.0.2
+  [119/138] [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.2
+  [117/138] [npm] playwright: 1.53.2 -> 1.65.2
+  [130/138] [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.2
+  [134/138] [npm] remark-stringify: 11.0.0 (up to date)
+  [131/138] [npm] react-test-renderer: 19.1.0 -> 19.3.1
+  [135/138] [npm] vite: ERROR body too large (39058875 bytes)
+  [132/138] [npm] @types/node: 24.7.2 -> 26.6.11
+  [133/138] [npm] tailwindcss: 4.1.11 -> 4.3.5
+  [136/138] [npm] autoprefixer: 10.4.21 -> 10.7.1
+  [137/138] [npm] react-markdown: 10.1.0 (up to date)
+  [128/138] [npm] storybook: 9.0.14 -> 11.0.2
+  [138/138] [npm] typescript-eslint: 8.34.0 -> 8.74.0
+      done: 81 outdated, 1 errors in 31.24s
+== done in 40.83s | deps 138 | outdated 81 | security 0 | errors 1 ==
+### transitive
+deps-watch 0.31.0
+ollama/ollama@e0e73013
+[1/4] scanning manifests...
+      found 138 direct deps in 0.01s
+[2/4] querying registries (138 deps, 8 workers)...
+  [2/138] [go] github.com/containerd/console: v1.0.3 -> v1.0.5
+  [7/138] [go] github.com/mattn/go-sqlite3: v1.14.52 -> v1.14.53
+  [1/138] [go] github.com/TheTitanrain/w32: v0.0.0-20180517000239-4f5cfb03fabf -> v0.0.0-20200114052255-2654d97dbd3d
+  [3/138] [go] github.com/gin-gonic/gin: v1.12.0 (up to date)
+  [6/138] [go] github.com/ledongthuc/pdf: v0.0.0-20261020125853-5e46805f718e -> v0.0.0-20261125152515-e8918f005efa
+  [4/138] [go] github.com/google/go-cmp: v0.7.0 (up to date)
+  [8/138] [go] github.com/olekukonko/tablewriter: v0.0.5 -> v1.1.5
+  [5/138] [go] github.com/google/uuid: v1.6.0 (up to date)
+  [9/138] [go] github.com/stretchr/testify: v1.12.1 (up to date)
+  [10/138] [go] github.com/charmbracelet/bubbletea: v1.3.10 -> v1.3.11
+  [11/138] [go] github.com/spf13/cobra: v1.7.0 -> v1.10.2
+  [12/138] [go] github.com/x448/float16: v0.8.4 (up to date)
+  [13/138] [go] github.com/agnivade/levenshtein: v1.1.1 -> v1.2.2
+  [15/138] [go] github.com/charmbracelet/lipgloss: v1.1.0 -> v1.1.1
+  [14/138] [go] golang.org/x/sync: v0.25.0 (up to date)
+  [16/138] [go] golang.org/x/sys: v0.50.0 (up to date)
+  [17/138] [go] github.com/d4l3k/go-bfloat16: v0.0.0-20211005043715-690c3bdd05f1 (up to date)
+  [18/138] [go] github.com/pkg/browser: v0.0.0-20240102092130-5ac0b6a4141c (up to date)
+  [19/138] [go] github.com/charmbracelet/x/ansi: v0.10.1 -> v0.12.0
+  [20/138] [go] github.com/emirpasic/gods/v2: v2.0.0-alpha (up to date)
+  [21/138] [go] github.com/pelletier/go-toml/v2: v2.4.3 (up to date)
+  [23/138] [go] github.com/klauspost/compress: v1.20.3 -> v1.20.5
+  [24/138] [go] github.com/mattn/go-runewidth: v0.0.16 -> v0.0.31
+  [22/138] [go] github.com/tkrajina/typescriptify-golang-structs: v0.2.0 (up to date)
+  [25/138] [go] github.com/tree-sitter/tree-sitter-cpp: v0.23.4 (up to date)
+  [26/138] [go] github.com/bahlo/generic-list-go: v0.2.0 (up to date)
+  [27/138] [go] github.com/tree-sitter/go-tree-sitter: v0.25.0 -> v0.24.0
+  [28/138] [go] github.com/wk8/go-ordered-map/v2: v2.1.8 (up to date)
+  [29/138] [go] github.com/aymanbagabas/go-osc52/v2: v2.0.1 (up to date)
+  [30/138] [go] golang.org/x/image: v0.47.0 -> v0.48.0
+  [31/138] [go] golang.org/x/mod: v0.42.0 -> v0.43.0
+  [32/138] [go] github.com/buger/jsonparser: v1.1.2 -> v1.6.1
+  [33/138] [go] github.com/bytedance/sonic/loader: v0.5.3 (up to date)
+  [34/138] [go] github.com/erikgeiser/coninput: v0.0.0-20211004153227-1c3628e74d0f (up to date)
+  [35/138] [go] github.com/bytedance/gopkg: v0.1.4 (up to date)
+  [36/138] [go] github.com/charmbracelet/colorprofile: v0.2.3-0.20250311203215-f60798e515dc -> v0.4.3
+  [37/138] [go] github.com/cloudwego/base64x: v0.1.7 (up to date)
+  [38/138] [go] github.com/charmbracelet/x/cellbuf: v0.0.13-0.20250311204145-2c3ea96c31dd -> v0.0.15
+  [39/138] [go] github.com/charmbracelet/x/term: v0.2.1 -> v0.2.2
+  [40/138] [go] github.com/goccy/go-yaml: v1.19.2 (up to date)
+  [41/138] [go] github.com/mailru/easyjson: v0.7.7 -> v0.9.2
+  [42/138] [go] github.com/muesli/termenv: v0.16.0 (up to date)
+  [43/138] [go] github.com/lucasb-eyer/go-colorful: v1.2.0 -> v1.4.1
+  [44/138] [go] github.com/mattn/go-localereader: v0.0.2-0.20220822084737-6bae6c923850 -> v0.0.1
+  [45/138] [go] github.com/muesli/cancelreader: v0.2.2 (up to date)
+  [46/138] [go] github.com/mattn/go-pointer: v0.0.1 (up to date)
+  [47/138] [go] github.com/muesli/ansi: v0.0.0-20230316100256-276c6243b2f6 (up to date)
+  [48/138] [go] github.com/quic-go/qpack: v0.6.0 (up to date)
+  [49/138] [go] github.com/rivo/uniseg: v0.4.7 (up to date)
+  [50/138] [go] github.com/bytedance/sonic: v1.15.4 -> v1.15.5
+  [51/138] [go] github.com/quic-go/quic-go: v0.64.1 -> v0.66.0
+  [52/138] [go] github.com/tkrajina/go-reflector: v0.5.5 -> v0.5.8
+  [53/138] [go] go.yaml.in/yaml/v3: v3.0.5 -> v3.0.6
+  [54/138] [go] github.com/xo/terminfo: v0.0.0-20220910002029-abceb7e1c41e -> v1.3.1
+  [55/138] [go] go.mongodb.org/mongo-driver/v2: v2.9.2 -> v2.10.1
+  [56/138] [go] github.com/gabriel-vasile/mimetype: v1.4.16 (up to date)
+  [57/138] [go] github.com/gin-contrib/sse: v1.1.2 -> v1.2.1
+  [58/138] [go] github.com/inconshreveable/mousetrap: v1.1.0 (up to date)
+  [59/138] [go] github.com/gin-contrib/cors: v1.7.9 -> v1.7.11
+  [60/138] [go] github.com/go-playground/locales: v0.14.2 (up to date)
+  [61/138] [go] github.com/goccy/go-json: v0.11.2 -> v0.12.0
+  [65/138] [go] github.com/leodido/go-urn: v1.5.0 (up to date)
+  [63/138] [go] github.com/go-playground/validator/v10: v10.30.5 -> v10.30.6
+  [64/138] [go] github.com/json-iterator/go: v1.1.12 (up to date)
+  [62/138] [go] github.com/go-playground/universal-translator: v0.18.2 (up to date)
+  [66/138] [go] github.com/twitchyliquid64/golang-asm: v0.15.1 (up to date)
+  [68/138] [go] github.com/mattn/go-isatty: v0.0.24 (up to date)
+  [67/138] [go] github.com/klauspost/cpuid/v2: v2.4.1 -> v2.4.2
+  [69/138] [go] github.com/spf13/pflag: v1.0.5 -> v1.1.0
+  [70/138] [go] golang.org/x/crypto: v0.59.0 (up to date)
+  [71/138] [go] github.com/modern-go/reflect2: v1.0.2 (up to date)
+  [73/138] [go] github.com/modern-go/concurrent: v0.0.0-20180306012644-bacd9c7ef1dd (up to date)
+  [72/138] [go] github.com/ugorji/go/codec: v1.3.2 (up to date)
+  [76/138] [go] golang.org/x/arch: v0.32.0 -> v0.33.0
+  [75/138] [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261201173642-769317750722
+  [77/138] [go] golang.org/x/text: v0.44.0 (up to date)
+  [79/138] [go] golang.org/x/term: v0.48.0 (up to date)
+  [80/138] [go] golang.org/x/net: v0.63.0 (up to date)
+  [81/138] [go] gopkg.in/yaml.v3: v3.0.1 (up to date)
+  [74/138] [go] google.golang.org/protobuf: v1.36.12 (up to date)
+  [84/138] [npm] clsx: 2.1.1 (up to date)
+  [78/138] [npm] @heroicons/react: 2.2.0 (up to date)
+  [89/138] [npm] rehype-prism-plus: 2.0.1 -> 2.0.2
+  [90/138] [npm] ollama: 0.6.0 -> 0.6.4
+  [91/138] [npm] @eslint/js: 9.28.0 -> 10.0.1
+  [87/138] [npm] katex: 0.16.22 -> 0.19.1
+  [94/138] [npm] rehype-sanitize: 6.0.0 (up to date)
+  [85/138] [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.4
+  [92/138] [npm] streamdown: 1.4.0 -> 2.8.1
+  [96/138] [npm] rehype-katex: 7.0.1 (up to date)
+  [83/138] [npm] @tanstack/react-query: 5.80.7 -> 5.108.4
+  [82/138] [npm] @headlessui/react: 2.2.4 -> 2.2.10
+  [100/138] [npm] micromark-extension-llm-math: 3.1.0 -> 3.1.1-20250610
+  [101/138] [npm] remark-math: 6.0.0 (up to date)
+  [93/138] [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.0
+  [86/138] [npm] @tanstack/react-router: 1.120.20 -> 1.170.46
+  [103/138] [npm] @vitest/ui: 3.2.4 -> 5.1.2
+  [105/138] [npm] postcss-preset-env: 10.2.4 -> 11.6.3
+  [98/138] [npm] @chromatic-com/storybook: 4.0.1 -> 5.6.1
+  [97/138] [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.2
+  [102/138] [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.2
+  [108/138] [npm] @types/react-test-renderer: 19.1.0 -> 19.3.1
+  [110/138] [npm] eslint-plugin-react-refresh: 0.4.20 -> 0.5.8
+  [107/138] [npm] @tailwindcss/vite: 4.1.11 -> 4.3.5
+  [111/138] [npm] remark-gfm: 4.0.1 (up to date)
+  [109/138] [npm] @types/react-dom: 19.1.6 -> 19.3.0
+  [88/138] [npm] framer-motion: 12.17.0 -> 14.14.0
+  [115/138] [npm] rehype-raw: 7.0.0 (up to date)
+  [112/138] [npm] @vitest/coverage-v8: 3.2.4 -> 5.1.2
+  [99/138] [npm] react: 19.1.0 -> 19.3.1
+  [118/138] [npm] unist-builder: 4.0.0 (up to date)
+  [113/138] [npm] vitest: 3.2.4 -> 5.1.2
+  [95/138] [npm] @storybook/addon-docs: 9.0.14 -> 11.0.2
+  [104/138] [npm] react-dom: 19.1.0 -> 19.3.1
+  [121/138] [npm] unist-util-parents: 3.0.0 (up to date)
+  [122/138] [npm] @tailwindcss/typography: 0.5.16 -> 0.5.20
+  [106/138] [npm] typescript: 5.8.3 -> 7.0.2
+  [116/138] [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.2
+  [120/138] [npm] @types/react: 19.1.7 -> 19.3.3
+  [123/138] [npm] @vitest/browser: 3.2.4 -> 5.1.2
+  [114/138] [npm] eslint-plugin-react-hooks: 5.2.0 -> 7.1.1
+  [127/138] [npm] remark: 15.0.1 (up to date)
+  [126/138] [npm] globals: 16.2.0 -> 17.15.0
+  [119/138] [npm] @storybook/react-vite: 9.0.14 -> 11.0.2
+  [128/138] [npm] vite-tsconfig-paths: 5.1.4 -> 6.1.1
+  [130/138] [npm] @vitejs/plugin-react: 4.5.1 -> 6.3.1
+  [125/138] [npm] eslint: 9.28.0 -> 10.16.0
+  [117/138] [npm] playwright: 1.53.2 -> 1.65.2
+  [131/138] [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.2
+  [134/138] [npm] remark-stringify: 11.0.0 (up to date)
+  [132/138] [npm] react-test-renderer: 19.1.0 -> 19.3.1
+  [124/138] [npm] @types/node: 24.7.2 -> 26.6.11
+  [135/138] [npm] vite: ERROR body too large (39058875 bytes)
+  [136/138] [npm] autoprefixer: 10.4.21 -> 10.7.1
+  [137/138] [npm] react-markdown: 10.1.0 (up to date)
+  [133/138] [npm] tailwindcss: 4.1.11 -> 4.3.5
+  [138/138] [npm] typescript-eslint: 8.34.0 -> 8.74.0
+  [129/138] [npm] storybook: 9.0.14 -> 11.0.2
+      done: 81 outdated, 1 errors in 29.29s
+[3/4] checking security advisories (OSV.dev)...
+  [79/919] [npm] katex 0.16.22: 1 advisories
+  [115/919] [npm] @vitest/browser 3.2.4: 2 advisories
+  [123/919] [npm] playwright 1.53.2: 1 advisories
+  [121/919] [npm] vite 6.3.5: 12 advisories
+  [127/919] [npm] storybook 9.0.14: 4 advisories
+  [145/919] [npm] tar 7.4.3: 24 advisories (transitive)
+  [163/919] [npm] picomatch 2.3.1: 2 advisories (transitive)
+  [173/919] [npm] ws 8.18.3: 3 advisories (transitive)
+  [175/919] [npm] seroval 1.3.2: 10 advisories (transitive)
+  [177/919] [npm] @eslint/plugin-kit 0.3.3: 1 advisories (transitive)
+  [191/919] [npm] flatted 3.3.3: 2 advisories (transitive)
+  [196/919] [npm] @humanfs/node 0.16.6: 1 advisories (transitive)
+  [108/919] [npm] @storybook/addon-vitest 9.0.14: 2 advisories
+  [238/919] [npm] vitest 3.2.4: 2 advisories
+  [236/919] [npm] postcss 8.5.4: 4 advisories (transitive)
+  [263/919] [npm] uuid 11.1.0: 1 advisories (transitive)
+  [352/919] [npm] rollup 4.42.0: 1 advisories (transitive)
+  [358/919] [npm] browserslist 4.25.0: 2 advisories (transitive)
+  [369/919] [npm] @babel/core 7.27.4: 1 advisories (transitive)
+  [379/919] [npm] @vitest/mocker 3.2.4: 2 advisories (transitive)
+  [390/919] [npm] ajv 6.12.6: 1 advisories (transitive)
+  [400/919] [npm] source-map-js 1.2.1: 1 advisories (transitive)
+  [443/919] [npm] fflate 0.8.2: 1 advisories (transitive)
+  [448/919] [npm] lodash 4.17.21: 2 advisories (transitive)
+  [464/919] [npm] brace-expansion 1.1.12: 7 advisories (transitive)
+  [488/919] [npm] js-yaml 4.1.0: 5 advisories (transitive)
+  [509/919] [npm] mdast-util-to-hast 13.2.0: 1 advisories (transitive)
+  [516/919] [npm] diff 7.0.0: 1 advisories (transitive)
+  [561/919] [npm] minimatch 3.1.2: 3 advisories (transitive)
+  [636/919] [npm] tinypool 1.1.1: 2 advisories (transitive)
+  [681/919] [npm] mermaid 11.12.1: 9 advisories (transitive)
+  [693/919] [npm] cross-spawn 7.0.6: 2 advisories (transitive)
+  [719/919] [npm] dompurify 3.3.0: 23 advisories (transitive)
+  [796/919] [npm] nanoid 3.3.11: 3 advisories (transitive)
+  [812/919] [npm] postcss-selector-parser 6.0.10: 1 advisories (transitive)
+  [813/919] [npm] glob 10.4.5: 2 advisories (transitive)
+  [864/919] [npm] zod 3.25.57: 1 advisories (transitive)
+  [890/919] [npm] lodash-es 4.17.21: 2 advisories (transitive)
+      done: 38 findings, 0 errors in 48.38s
+== done in 77.69s | deps 138 | outdated 81 | security 38 | errors 1 ==
+### incremental-cold
+deps-watch 0.31.0
+ollama/ollama@e0e73013
+[1/4] scanning manifests...
+      found 138 direct deps in 0.01s
+[2/4] querying registries (138 deps, 8 workers)...
+  [7/138] [go] github.com/mattn/go-sqlite3: v1.14.52 -> v1.14.53
+  [4/138] [go] github.com/google/go-cmp: v0.7.0 (up to date)
+  [9/138] [go] github.com/charmbracelet/bubbletea: v1.3.10 -> v1.3.11
+  [3/138] [go] github.com/gin-gonic/gin: v1.12.0 (up to date)
+  [6/138] [go] github.com/containerd/console: v1.0.3 -> v1.0.5
+  [2/138] [go] github.com/ledongthuc/pdf: v0.0.0-20261020125853-5e46805f718e -> v0.0.0-20261125152515-e8918f005efa
+  [5/138] [go] github.com/google/uuid: v1.6.0 (up to date)
+  [1/138] [go] github.com/TheTitanrain/w32: v0.0.0-20180517000239-4f5cfb03fabf -> v0.0.0-20200114052255-2654d97dbd3d
+  [8/138] [go] github.com/olekukonko/tablewriter: v0.0.5 -> v1.1.5
+  [10/138] [go] golang.org/x/sync: v0.25.0 (up to date)
+  [15/138] [go] golang.org/x/sys: v0.50.0 (up to date)
+  [16/138] [go] github.com/spf13/cobra: v1.7.0 -> v1.10.2
+  [12/138] [go] github.com/x448/float16: v0.8.4 (up to date)
+  [11/138] [go] github.com/pkg/browser: v0.0.0-20240102092130-5ac0b6a4141c (up to date)
+  [13/138] [go] github.com/stretchr/testify: v1.12.1 (up to date)
+  [14/138] [go] github.com/agnivade/levenshtein: v1.1.1 -> v1.2.2
+  [17/138] [go] github.com/charmbracelet/lipgloss: v1.1.0 -> v1.1.1
+  [18/138] [go] github.com/klauspost/compress: v1.20.3 -> v1.20.5
+  [22/138] [go] github.com/bahlo/generic-list-go: v0.2.0 (up to date)
+  [21/138] [go] github.com/emirpasic/gods/v2: v2.0.0-alpha (up to date)
+  [24/138] [go] github.com/pelletier/go-toml/v2: v2.4.3 (up to date)
+  [20/138] [go] github.com/charmbracelet/x/ansi: v0.10.1 -> v0.12.0
+  [25/138] [go] github.com/tkrajina/typescriptify-golang-structs: v0.2.0 (up to date)
+  [19/138] [go] github.com/mattn/go-runewidth: v0.0.16 -> v0.0.31
+  [23/138] [go] github.com/d4l3k/go-bfloat16: v0.0.0-20211005043715-690c3bdd05f1 (up to date)
+  [26/138] [go] golang.org/x/image: v0.47.0 -> v0.48.0
+  [28/138] [go] github.com/wk8/go-ordered-map/v2: v2.1.8 (up to date)
+  [30/138] [go] github.com/tree-sitter/go-tree-sitter: v0.25.0 -> v0.24.0
+  [29/138] [go] github.com/aymanbagabas/go-osc52/v2: v2.0.1 (up to date)
+  [27/138] [go] github.com/erikgeiser/coninput: v0.0.0-20211004153227-1c3628e74d0f (up to date)
+  [32/138] [go] golang.org/x/mod: v0.42.0 -> v0.43.0
+  [31/138] [go] github.com/buger/jsonparser: v1.1.2 -> v1.6.1
+  [33/138] [go] github.com/tree-sitter/tree-sitter-cpp: v0.23.4 (up to date)
+  [34/138] [go] github.com/charmbracelet/x/cellbuf: v0.0.13-0.20250311204145-2c3ea96c31dd -> v0.0.15
+  [36/138] [go] github.com/bytedance/gopkg: v0.1.4 (up to date)
+  [35/138] [go] github.com/charmbracelet/colorprofile: v0.2.3-0.20250311203215-f60798e515dc -> v0.4.3
+  [38/138] [go] github.com/muesli/termenv: v0.16.0 (up to date)
+  [40/138] [go] github.com/goccy/go-yaml: v1.19.2 (up to date)
+  [41/138] [go] github.com/bytedance/sonic/loader: v0.5.3 (up to date)
+  [37/138] [go] github.com/cloudwego/base64x: v0.1.7 (up to date)
+  [39/138] [go] github.com/charmbracelet/x/term: v0.2.1 -> v0.2.2
+  [42/138] [go] github.com/mattn/go-pointer: v0.0.1 (up to date)
+  [43/138] [go] github.com/lucasb-eyer/go-colorful: v1.2.0 -> v1.4.1
+  [44/138] [go] github.com/mattn/go-localereader: v0.0.2-0.20220822084737-6bae6c923850 -> v0.0.1
+  [46/138] [go] github.com/quic-go/qpack: v0.6.0 (up to date)
+  [49/138] [go] github.com/muesli/ansi: v0.0.0-20230316100256-276c6243b2f6 (up to date)
+  [45/138] [go] github.com/bytedance/sonic: v1.15.4 -> v1.15.5
+  [48/138] [go] github.com/muesli/cancelreader: v0.2.2 (up to date)
+  [47/138] [go] github.com/mailru/easyjson: v0.7.7 -> v0.9.2
+  [50/138] [go] github.com/xo/terminfo: v0.0.0-20220910002029-abceb7e1c41e -> v1.3.1
+  [55/138] [go] github.com/inconshreveable/mousetrap: v1.1.0 (up to date)
+  [53/138] [go] github.com/gabriel-vasile/mimetype: v1.4.16 (up to date)
+  [54/138] [go] go.mongodb.org/mongo-driver/v2: v2.9.2 -> v2.10.1
+  [57/138] [go] github.com/rivo/uniseg: v0.4.7 (up to date)
+  [56/138] [go] go.yaml.in/yaml/v3: v3.0.5 -> v3.0.6
+  [52/138] [go] github.com/tkrajina/go-reflector: v0.5.5 -> v0.5.8
+  [51/138] [go] github.com/quic-go/quic-go: v0.64.1 -> v0.66.0
+  [58/138] [go] github.com/go-playground/universal-translator: v0.18.2 (up to date)
+  [61/138] [go] github.com/go-playground/validator/v10: v10.30.5 -> v10.30.6
+  [60/138] [go] github.com/json-iterator/go: v1.1.12 (up to date)
+  [64/138] [go] github.com/go-playground/locales: v0.14.2 (up to date)
+  [63/138] [go] github.com/goccy/go-json: v0.11.2 -> v0.12.0
+  [59/138] [go] github.com/twitchyliquid64/golang-asm: v0.15.1 (up to date)
+  [62/138] [go] github.com/gin-contrib/sse: v1.1.2 -> v1.2.1
+  [65/138] [go] github.com/gin-contrib/cors: v1.7.9 -> v1.7.11
+  [66/138] [go] github.com/modern-go/concurrent: v0.0.0-20180306012644-bacd9c7ef1dd (up to date)
+  [67/138] [go] github.com/modern-go/reflect2: v1.0.2 (up to date)
+  [72/138] [go] github.com/leodido/go-urn: v1.5.0 (up to date)
+  [71/138] [go] google.golang.org/protobuf: v1.36.12 (up to date)
+  [70/138] [go] github.com/spf13/pflag: v1.0.5 -> v1.1.0
+  [68/138] [go] github.com/ugorji/go/codec: v1.3.2 (up to date)
+  [69/138] [go] github.com/mattn/go-isatty: v0.0.24 (up to date)
+  [73/138] [go] github.com/klauspost/cpuid/v2: v2.4.1 -> v2.4.2
+  [74/138] [go] golang.org/x/net: v0.63.0 (up to date)
+  [75/138] [go] golang.org/x/term: v0.48.0 (up to date)
+  [78/138] [go] golang.org/x/text: v0.44.0 (up to date)
+  [79/138] [go] gopkg.in/yaml.v3: v3.0.1 (up to date)
+  [80/138] [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261201173642-769317750722
+  [81/138] [go] golang.org/x/arch: v0.32.0 -> v0.33.0
+  [76/138] [go] golang.org/x/crypto: v0.59.0 (up to date)
+  [84/138] [npm] clsx: 2.1.1 (up to date)
+  [89/138] [npm] rehype-prism-plus: 2.0.1 -> 2.0.2
+  [90/138] [npm] @eslint/js: 9.28.0 -> 10.0.1
+  [88/138] [npm] @heroicons/react: 2.2.0 (up to date)
+  [92/138] [npm] ollama: 0.6.0 -> 0.6.4
+  [85/138] [npm] katex: 0.16.22 -> 0.19.1
+  [83/138] [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.4
+  [94/138] [npm] rehype-sanitize: 6.0.0 (up to date)
+  [93/138] [npm] streamdown: 1.4.0 -> 2.8.1
+  [95/138] [npm] rehype-katex: 7.0.1 (up to date)
+  [86/138] [npm] @tanstack/react-query: 5.80.7 -> 5.108.4
+  [87/138] [npm] @headlessui/react: 2.2.4 -> 2.2.10
+  [100/138] [npm] micromark-extension-llm-math: 3.1.0 -> 3.1.1-20250610
+  [82/138] [npm] @tanstack/react-router: 1.120.20 -> 1.170.46
+  [91/138] [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.0
+  [101/138] [npm] remark-math: 6.0.0 (up to date)
+  [103/138] [npm] @vitest/ui: 3.2.4 -> 5.1.2
+  [105/138] [npm] postcss-preset-env: 10.2.4 -> 11.6.3
+  [98/138] [npm] @chromatic-com/storybook: 4.0.1 -> 5.6.1
+  [107/138] [npm] @tailwindcss/vite: 4.1.11 -> 4.3.5
+  [97/138] [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.2
+  [108/138] [npm] @vitest/coverage-v8: 3.2.4 -> 5.1.2
+  [77/138] [npm] framer-motion: 12.17.0 -> 14.14.0
+  [111/138] [npm] rehype-raw: 7.0.0 (up to date)
+  [109/138] [npm] @types/react-test-renderer: 19.1.0 -> 19.3.1
+  [113/138] [npm] eslint-plugin-react-refresh: 0.4.20 -> 0.5.8
+  [99/138] [npm] react: 19.1.0 -> 19.3.1
+  [114/138] [npm] remark-gfm: 4.0.1 (up to date)
+  [115/138] [npm] unist-builder: 4.0.0 (up to date)
+  [116/138] [npm] vitest: 3.2.4 -> 5.1.2
+  [102/138] [npm] react-dom: 19.1.0 -> 19.3.1
+  [118/138] [npm] unist-util-parents: 3.0.0 (up to date)
+  [119/138] [npm] @tailwindcss/typography: 0.5.16 -> 0.5.20
+  [106/138] [npm] typescript: 5.8.3 -> 7.0.2
+  [120/138] [npm] @vitest/browser: 3.2.4 -> 5.1.2
+  [104/138] [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.2
+  [112/138] [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.2
+  [121/138] [npm] globals: 16.2.0 -> 17.15.0
+  [122/138] [npm] @types/react-dom: 19.1.6 -> 19.3.0
+  [96/138] [npm] @storybook/addon-docs: 9.0.14 -> 11.0.2
+  [117/138] [npm] @storybook/react-vite: 9.0.14 -> 11.0.2
+  [126/138] [npm] @types/react: 19.1.7 -> 19.3.3
+  [127/138] [npm] @vitejs/plugin-react: 4.5.1 -> 6.3.1
+  [123/138] [npm] @types/node: 24.7.2 -> 26.6.11
+  [128/138] [npm] eslint: 9.28.0 -> 10.16.0
+  [130/138] [npm] autoprefixer: 10.4.21 -> 10.7.1
+  [132/138] [npm] react-markdown: 10.1.0 (up to date)
+  [129/138] [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.2
+  [134/138] [npm] remark-stringify: 11.0.0 (up to date)
+  [125/138] [npm] eslint-plugin-react-hooks: 5.2.0 -> 7.1.1
+  [135/138] [npm] remark: 15.0.1 (up to date)
+  [110/138] [npm] playwright: 1.53.2 -> 1.65.2
+  [136/138] [npm] vite-tsconfig-paths: 5.1.4 -> 6.1.1
+  [133/138] [npm] typescript-eslint: 8.34.0 -> 8.74.0
+  [131/138] [npm] react-test-renderer: 19.1.0 -> 19.3.1
+  [138/138] [npm] vite: ERROR body too large (39058875 bytes)
+  [137/138] [npm] tailwindcss: 4.1.11 -> 4.3.5
+  [124/138] [npm] storybook: 9.0.14 -> 11.0.2
+      done: 81 outdated, 1 errors in 29.50s
+[3/4] checking security advisories (OSV.dev)...
+  [82/138] [npm] katex 0.16.22: 1 advisories
+  [114/138] [npm] @storybook/addon-vitest 9.0.14: 2 advisories
+  [116/138] [npm] @vitest/browser 3.2.4: 2 advisories
+  [123/138] [npm] playwright 1.53.2: 1 advisories
+  [128/138] [npm] vite 6.3.5: 12 advisories
+  [134/138] [npm] storybook 9.0.14: 4 advisories
+  [138/138] [npm] vitest 3.2.4: 2 advisories
+      done: 7 findings, 0 errors in 6.63s
+== done in 36.14s | deps 138 | outdated 81 | security 7 | errors 1 ==
+incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)
+### incremental-warm
+deps-watch 0.31.0
+ollama/ollama@e0e73013
+[1/4] scanning manifests...
+      found 138 direct deps in 0.01s
+[2/4] querying registries (138 deps, 8 workers)...
+  [5/138] [go] github.com/google/uuid: v1.6.0 (up to date)
+  [3/138] [go] github.com/gin-gonic/gin: v1.12.0 (up to date)
+  [4/138] [go] github.com/google/go-cmp: v0.7.0 (up to date)
+  [1/138] [go] github.com/TheTitanrain/w32: v0.0.0-20180517000239-4f5cfb03fabf -> v0.0.0-20200114052255-2654d97dbd3d
+  [2/138] [go] github.com/ledongthuc/pdf: v0.0.0-20261020125853-5e46805f718e -> v0.0.0-20261125152515-e8918f005efa
+  [6/138] [go] github.com/containerd/console: v1.0.3 -> v1.0.5
+  [8/138] [go] github.com/mattn/go-sqlite3: v1.14.52 -> v1.14.53
+  [7/138] [go] github.com/olekukonko/tablewriter: v0.0.5 -> v1.1.5
+  [9/138] [go] golang.org/x/sys: v0.50.0 (up to date)
+  [10/138] [go] github.com/x448/float16: v0.8.4 (up to date)
+  [11/138] [go] golang.org/x/sync: v0.25.0 (up to date)
+  [12/138] [go] github.com/spf13/cobra: v1.7.0 -> v1.10.2
+  [13/138] [go] github.com/agnivade/levenshtein: v1.1.1 -> v1.2.2
+  [14/138] [go] github.com/stretchr/testify: v1.12.1 (up to date)
+  [16/138] [go] github.com/charmbracelet/lipgloss: v1.1.0 -> v1.1.1
+  [15/138] [go] github.com/charmbracelet/bubbletea: v1.3.10 -> v1.3.11
+  [17/138] [go] github.com/mattn/go-runewidth: v0.0.16 -> v0.0.31
+  [18/138] [go] github.com/emirpasic/gods/v2: v2.0.0-alpha (up to date)
+  [19/138] [go] github.com/klauspost/compress: v1.20.3 -> v1.20.5
+  [20/138] [go] github.com/charmbracelet/x/ansi: v0.10.1 -> v0.12.0
+  [22/138] [go] github.com/d4l3k/go-bfloat16: v0.0.0-20211005043715-690c3bdd05f1 (up to date)
+  [21/138] [go] github.com/pelletier/go-toml/v2: v2.4.3 (up to date)
+  [24/138] [go] github.com/pkg/browser: v0.0.0-20240102092130-5ac0b6a4141c (up to date)
+  [23/138] [go] github.com/tkrajina/typescriptify-golang-structs: v0.2.0 (up to date)
+  [25/138] [go] golang.org/x/mod: v0.42.0 -> v0.43.0
+  [26/138] [go] github.com/wk8/go-ordered-map/v2: v2.1.8 (up to date)
+  [27/138] [go] golang.org/x/image: v0.47.0 -> v0.48.0
+  [29/138] [go] github.com/tree-sitter/tree-sitter-cpp: v0.23.4 (up to date)
+  [30/138] [go] github.com/aymanbagabas/go-osc52/v2: v2.0.1 (up to date)
+  [28/138] [go] github.com/tree-sitter/go-tree-sitter: v0.25.0 -> v0.24.0
+  [31/138] [go] github.com/bahlo/generic-list-go: v0.2.0 (up to date)
+  [32/138] [go] github.com/buger/jsonparser: v1.1.2 -> v1.6.1
+  [33/138] [go] github.com/charmbracelet/x/term: v0.2.1 -> v0.2.2
+  [34/138] [go] github.com/charmbracelet/colorprofile: v0.2.3-0.20250311203215-f60798e515dc -> v0.4.3
+  [35/138] [go] github.com/charmbracelet/x/cellbuf: v0.0.13-0.20250311204145-2c3ea96c31dd -> v0.0.15
+  [36/138] [go] github.com/bytedance/sonic/loader: v0.5.3 (up to date)
+  [38/138] [go] github.com/bytedance/gopkg: v0.1.4 (up to date)
+  [39/138] [go] github.com/erikgeiser/coninput: v0.0.0-20211004153227-1c3628e74d0f (up to date)
+  [37/138] [go] github.com/cloudwego/base64x: v0.1.7 (up to date)
+  [40/138] [go] github.com/goccy/go-yaml: v1.19.2 (up to date)
+  [41/138] [go] github.com/muesli/ansi: v0.0.0-20230316100256-276c6243b2f6 (up to date)
+  [42/138] [go] github.com/mattn/go-localereader: v0.0.2-0.20220822084737-6bae6c923850 -> v0.0.1
+  [43/138] [go] github.com/mattn/go-pointer: v0.0.1 (up to date)
+  [44/138] [go] github.com/mailru/easyjson: v0.7.7 -> v0.9.2
+  [45/138] [go] github.com/lucasb-eyer/go-colorful: v1.2.0 -> v1.4.1
+  [46/138] [go] github.com/muesli/termenv: v0.16.0 (up to date)
+  [47/138] [go] github.com/muesli/cancelreader: v0.2.2 (up to date)
+  [49/138] [go] go.mongodb.org/mongo-driver/v2: v2.9.2 -> v2.10.1
+  [48/138] [go] github.com/quic-go/qpack: v0.6.0 (up to date)
+  [50/138] [go] github.com/tkrajina/go-reflector: v0.5.5 -> v0.5.8
+  [51/138] [go] github.com/xo/terminfo: v0.0.0-20220910002029-abceb7e1c41e -> v1.3.1
+  [52/138] [go] github.com/rivo/uniseg: v0.4.7 (up to date)
+  [54/138] [go] github.com/bytedance/sonic: v1.15.4 -> v1.15.5
+  [53/138] [go] github.com/quic-go/quic-go: v0.64.1 -> v0.66.0
+  [56/138] [go] github.com/go-playground/validator/v10: v10.30.5 -> v10.30.6
+  [55/138] [go] go.yaml.in/yaml/v3: v3.0.5 -> v3.0.6
+  [58/138] [go] github.com/go-playground/locales: v0.14.2 (up to date)
+  [57/138] [go] github.com/gabriel-vasile/mimetype: v1.4.16 (up to date)
+  [59/138] [go] github.com/go-playground/universal-translator: v0.18.2 (up to date)
+  [60/138] [go] github.com/gin-contrib/sse: v1.1.2 -> v1.2.1
+  [63/138] [go] github.com/modern-go/reflect2: v1.0.2 (up to date)
+  [61/138] [go] github.com/inconshreveable/mousetrap: v1.1.0 (up to date)
+  [62/138] [go] github.com/gin-contrib/cors: v1.7.9 -> v1.7.11
+  [64/138] [go] github.com/goccy/go-json: v0.11.2 -> v0.12.0
+  [65/138] [go] github.com/mattn/go-isatty: v0.0.24 (up to date)
+  [66/138] [go] github.com/json-iterator/go: v1.1.12 (up to date)
+  [67/138] [go] github.com/modern-go/concurrent: v0.0.0-20180306012644-bacd9c7ef1dd (up to date)
+  [69/138] [go] golang.org/x/term: v0.48.0 (up to date)
+  [70/138] [go] github.com/twitchyliquid64/golang-asm: v0.15.1 (up to date)
+  [68/138] [go] github.com/leodido/go-urn: v1.5.0 (up to date)
+  [71/138] [go] github.com/klauspost/cpuid/v2: v2.4.1 -> v2.4.2
+  [72/138] [go] github.com/spf13/pflag: v1.0.5 -> v1.1.0
+  [73/138] [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261201173642-769317750722
+  [75/138] [go] golang.org/x/net: v0.63.0 (up to date)
+  [74/138] [go] github.com/ugorji/go/codec: v1.3.2 (up to date)
+  [77/138] [go] google.golang.org/protobuf: v1.36.12 (up to date)
+  [78/138] [go] golang.org/x/crypto: v0.59.0 (up to date)
+  [79/138] [go] golang.org/x/arch: v0.32.0 -> v0.33.0
+  [80/138] [go] golang.org/x/text: v0.44.0 (up to date)
+  [83/138] [go] gopkg.in/yaml.v3: v3.0.1 (up to date)
+  [87/138] [npm] clsx: 2.1.1 (up to date)
+  [89/138] [npm] rehype-prism-plus: 2.0.1 -> 2.0.2
+  [90/138] [npm] @eslint/js: 9.28.0 -> 10.0.1
+  [85/138] [npm] @heroicons/react: 2.2.0 (up to date)
+  [92/138] [npm] ollama: 0.6.0 -> 0.6.4
+  [88/138] [npm] katex: 0.16.22 -> 0.19.1
+  [76/138] [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.4
+  [94/138] [npm] rehype-sanitize: 6.0.0 (up to date)
+  [93/138] [npm] streamdown: 1.4.0 -> 2.8.1
+  [95/138] [npm] rehype-katex: 7.0.1 (up to date)
+  [81/138] [npm] @tanstack/react-query: 5.80.7 -> 5.108.4
+  [91/138] [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.0
+  [82/138] [npm] @tanstack/react-router: 1.120.20 -> 1.170.46
+  [86/138] [npm] @headlessui/react: 2.2.4 -> 2.2.10
+  [102/138] [npm] micromark-extension-llm-math: 3.1.0 -> 3.1.1-20250610
+  [103/138] [npm] remark-math: 6.0.0 (up to date)
+  [100/138] [npm] @vitest/ui: 3.2.4 -> 5.1.2
+  [105/138] [npm] postcss-preset-env: 10.2.4 -> 11.6.3
+  [98/138] [npm] @chromatic-com/storybook: 4.0.1 -> 5.6.1
+  [97/138] [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.2
+  [108/138] [npm] @types/react-test-renderer: 19.1.0 -> 19.3.1
+  [109/138] [npm] eslint-plugin-react-refresh: 0.4.20 -> 0.5.8
+  [99/138] [npm] react: 19.1.0 -> 19.3.1
+  [110/138] [npm] remark-gfm: 4.0.1 (up to date)
+  [111/138] [npm] unist-builder: 4.0.0 (up to date)
+  [107/138] [npm] @tailwindcss/vite: 4.1.11 -> 4.3.5
+  [114/138] [npm] @vitest/coverage-v8: 3.2.4 -> 5.1.2
+  [112/138] [npm] vitest: 3.2.4 -> 5.1.2
+  [104/138] [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.2
+  [84/138] [npm] framer-motion: 12.17.0 -> 14.14.0
+  [117/138] [npm] rehype-raw: 7.0.0 (up to date)
+  [116/138] [npm] @types/react-dom: 19.1.6 -> 19.3.0
+  [101/138] [npm] react-dom: 19.1.0 -> 19.3.1
+  [120/138] [npm] unist-util-parents: 3.0.0 (up to date)
+  [121/138] [npm] @tailwindcss/typography: 0.5.16 -> 0.5.20
+  [122/138] [npm] @vitest/browser: 3.2.4 -> 5.1.2
+  [123/138] [npm] globals: 16.2.0 -> 17.15.0
+  [119/138] [npm] eslint-plugin-react-hooks: 5.2.0 -> 7.1.1
+  [125/138] [npm] remark: 15.0.1 (up to date)
+  [126/138] [npm] vite-tsconfig-paths: 5.1.4 -> 6.1.1
+  [96/138] [npm] @storybook/addon-docs: 9.0.14 -> 11.0.2
+  [113/138] [npm] @storybook/react-vite: 9.0.14 -> 11.0.2
+  [128/138] [npm] @vitejs/plugin-react: 4.5.1 -> 6.3.1
+  [127/138] [npm] @types/react: 19.1.7 -> 19.3.3
+  [118/138] [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.2
+  [106/138] [npm] typescript: 5.8.3 -> 7.0.2
+  [130/138] [npm] eslint: 9.28.0 -> 10.16.0
+  [129/138] [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.2
+  [133/138] [npm] remark-stringify: 11.0.0 (up to date)
+  [115/138] [npm] playwright: 1.53.2 -> 1.65.2
+  [131/138] [npm] @types/node: 24.7.2 -> 26.6.11
+  [132/138] [npm] react-test-renderer: 19.1.0 -> 19.3.1
+  [135/138] [npm] autoprefixer: 10.4.21 -> 10.7.1
+  [136/138] [npm] vite: ERROR body too large (39058875 bytes)
+  [137/138] [npm] react-markdown: 10.1.0 (up to date)
+  [124/138] [npm] storybook: 9.0.14 -> 11.0.2
+  [138/138] [npm] typescript-eslint: 8.34.0 -> 8.74.0
+  [134/138] [npm] tailwindcss: 4.1.11 -> 4.3.5
+      done: 81 outdated, 1 errors in 25.21s
+[3/4] checking security advisories (OSV.dev)...
+  [81/138] [npm] katex 0.16.22: 1 advisories
+  [100/138] [npm] @storybook/addon-vitest 9.0.14: 2 advisories
+  [114/138] [npm] playwright 1.53.2: 1 advisories
+  [125/138] [npm] vite 6.3.5: 12 advisories
+  [128/138] [npm] vitest 3.2.4: 2 advisories
+  [136/138] [npm] @vitest/browser 3.2.4: 2 advisories
+  [138/138] [npm] storybook 9.0.14: 4 advisories
+      done: 7 findings, 0 errors in 12.97s
+== done in 38.18s | deps 138 | outdated 81 | security 7 | errors 1 ==
+incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)

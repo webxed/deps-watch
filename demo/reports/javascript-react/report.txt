@@ -1,0 +1,421 @@
+react/react@65cb72f3
+scanned: 362 | outdated: 275 | security findings: 31 | errors: 20 | security errors: 0
+  [npm] @babel/cli: 7.10.5 -> 8.1.5 [major]
+  [npm] @babel/code-frame: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/core: 7.11.1 -> 8.1.5 [major]
+  [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5 [major]
+  [npm] @babel/generator: 7.19.1 -> 8.1.5 [major]
+  [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/node: 7.14.7 -> 8.1.5 [major]
+  [npm] @babel/parser: 7.11.3 -> 8.1.5 [major]
+  [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6 [minor]
+  [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7 [minor]
+  [npm] @babel/plugin-syntax-jsx: 7.23.3 -> 8.1.5 [major]
+  [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7 [minor]
+  [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5 [major]
+  [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5 [major]
+  [npm] @babel/preset-env: 7.26.9 -> 8.1.5 [major]
+  [npm] @babel/preset-flow: 7.10.4 -> 8.1.5 [major]
+  [npm] @babel/preset-react: 7.23.3 -> 8.1.5 [major]
+  [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5 [major]
+  [npm] @babel/register: 7.14.5 -> 8.1.5 [major]
+  [npm] @babel/runtime: 7.26.10 -> 8.1.5 [major]
+  [npm] @babel/standalone: 7.0.0 -> 8.1.5 [major]
+  [npm] @babel/traverse: 7.11.0 -> 8.1.5 [major]
+  [npm] @babel/types: 7.19.0 -> 8.1.5 [major]
+  [npm] @eslint/js: 9.13.0 -> 10.0.1 [major]
+  [npm] @heroicons/react: 1.0.6 -> 2.2.0 [major]
+  [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0 [minor]
+  [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2 [minor]
+  [npm] @monaco-editor/react: 4.8.0-rc.2 -> 4.7.0
+  [npm] @parcel/watcher: 2.1.0 -> 2.6.0 [minor]
+  [npm] @playwright/test: 1.65.1 -> 1.65.2 [patch]
+  [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3 [major]
+  [npm] @reach/menu-button: 0.16.1 -> 0.18.0 [major]
+  [npm] @reach/tooltip: 0.16.0 -> 0.18.0 [major]
+  [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0 [major]
+  [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.0.3 [major]
+  [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3 [major]
+  [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3 [major]
+  [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1 [minor]
+  [npm] @svgr/webpack: 5.5.0 -> 8.1.0 [major]
+  [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0 [major]
+  [npm] @testing-library/react: 13.0.0 -> 16.3.3 [major]
+  [npm] @testing-library/user-event: 13.2.1 -> 14.6.14 [major]
+  [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9 [patch]
+  [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0 [minor]
+  [npm] @types/estree: 1.0.6 -> 1.0.11 [patch]
+  [npm] @types/fbt: 1.0.4 -> 1.0.5 [patch]
+  [npm] @types/glob: 8.1.0 -> 9.0.0 [major]
+  [npm] @types/invariant: 2.2.35 -> 2.2.37 [patch]
+  [npm] @types/jest: 29.5.14 -> 30.0.0 [major]
+  [npm] @types/node: 20.2.5 -> 26.6.11 [major]
+  [npm] @types/parcel-env: 0.0.6 -> 0.0.9 [patch]
+  [npm] @types/react: 19 -> 19.3.3 [minor]
+  [npm] @types/react-dom: 19 -> 19.3.0 [minor]
+  [npm] @types/vscode: 1.96.0 -> 1.146.0 [minor]
+  [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.74.0 [major]
+  [npm] @typescript-eslint/parser: 6.21.0 -> 8.74.0 [major]
+  [npm] @use-gesture/react: 10.2.22 -> 10.3.1 [minor]
+  [npm] @vscode/test-cli: 0.0.10 -> 0.0.15 [patch]
+  [npm] @vscode/test-electron: 2.4.1 -> 3.1.0 [major]
+  [npm] acorn-jsx: 5.2.0 -> 5.3.2 [minor]
+  [npm] acorn-loose: 8.3.0 -> 8.5.2 [minor]
+  [npm] algoliasearch: 5.23.3 -> 5.65.1 [minor]
+  [npm] archiver: 3.0.0 -> 8.0.0 [major]
+  [npm] art: 0.10.1 -> 0.10.3 [patch]
+  [npm] autocannon: 8.0.0 -> 9.0.0 [major]
+  [npm] autoprefixer: 10.4.13 -> 10.7.1 [minor]
+  [npm] babel-core: 7.0.0-bridge -> 6.26.3
+  [npm] babel-eslint: 9.0.0 -> 10.1.0 [major]
+  [npm] babel-jest: 30.4.1 -> 30.5.2 [minor]
+  [npm] babel-loader: 8.0.4 -> 10.1.1 [major]
+  [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0 [major]
+  [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0 [minor]
+  [npm] babel-preset-minify: 0.5.1 -> 0.5.2 [patch]
+  [npm] babel-preset-react-app: 10.0.0 -> 10.1.0 [minor]
+  [npm] body-parser: 1.20.1 -> 2.4.0 [major]
+  [npm] browserify: 13.3.0 -> 17.0.1 [major]
+  [npm] browserslist: 4.18.1 -> 4.29.6 [minor]
+  [npm] brunch: 2.9.1 -> 5.0.1 [major]
+  [npm] camelcase: 6.2.1 -> 10.0.0 [major]
+  [npm] canvas: 3.1.0 -> 3.2.3 [minor]
+  [npm] chalk: 3.0.0 -> 6.0.1 [major]
+  [npm] cheerio: 1.0.0 -> 1.2.0 [minor]
+  [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0 [minor]
+  [npm] chrome-launcher: 0.10.5 -> 1.2.3 [major]
+  [npm] classnames: 2.2.5 -> 2.5.1 [minor]
+  [npm] cli-spinners: 1.1.0 -> 3.4.0 [major]
+  [npm] cli-table: 0.3.1 -> 0.3.11 [patch]
+  [npm] clsx: 1.2.1 -> 2.1.1 [major]
+  [npm] codemirror: 5.40.0 -> 6.0.2 [major]
+  [npm] command-line-args: 4.0.7 -> 6.0.2 [major]
+  [npm] command-line-usage: 4.0.1 -> 7.0.4 [major]
+  [npm] compare-versions: 5.0.3 -> 6.1.1 [major]
+  [npm] compression: 1.7.4 -> 1.8.2 [minor]
+  [npm] concurrently: 3.1.0 -> 10.1.0 [major]
+  [npm] confusing-browser-globals: 1.0.9 -> 1.0.11 [patch]
+  [npm] core-js: 3.6.4 -> 3.51.0 [minor]
+  [npm] create-react-class: 15.6.3 -> 15.7.0 [minor]
+  [npm] cross-env: 7.0.3 -> 10.1.0 [major]
+  [npm] cross-spawn: 7.0.6 -> 8.0.0 [major]
+  [npm] crx: 5.0.0 -> 5.0.1 [patch]
+  [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0 [major]
+  [npm] dagre: 0.7.4 -> 0.8.5 [major]
+  [npm] diff: 3.5.0 -> 9.0.0 [major]
+  [npm] dotenv: 10.0.0 -> 18.0.10 [major]
+  [npm] dotenv-expand: 5.1.0 -> 1000.0.0 [major]
+  [npm] electron: 39.8.10 -> 45.6.1 [major]
+  [npm] envify: 4.0.0 -> 4.1.0 [minor]
+  [npm] error-stack-parser: 2.0.6 -> 2.1.4 [minor]
+  [npm] esbuild: 0.25.0 -> 0.28.2 [major]
+  [npm] eslint: 7.7.0 -> 10.16.0 [major]
+  [npm] eslint-config-next: 15.5.2 -> 16.5.0 [major]
+  [npm] eslint-config-prettier: 6.9.0 -> 10.1.9 [major]
+  [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1 [patch]
+  [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2 [major]
+  [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11 [major]
+  [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2 [major]
+  [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1 [patch]
+  [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0 [minor]
+  [npm] eslint-plugin-react: 6.7.1 -> 7.37.5 [major]
+  [npm] eslint-plugin-react-hooks-published: 5.2.0 -> 0.0.1-security
+  [npm] eslint-v7: 7.7.0 -> 0.0.1-security
+  [npm] eslint-v9: 9.0.0 -> 0.0.1-security
+  [npm] express: 4.14.0 -> 5.3.0 [major]
+  [npm] fast-glob: 3.3.2 -> 3.3.3 [patch]
+  [npm] file-loader: 6.1.0 -> 6.2.0 [minor]
+  [npm] file-saver: 1.3.3 -> 2.0.5 [major]
+  [npm] filesize: 6.0.1 -> 11.0.35 [major]
+  [npm] flow-bin: 0.317.0 -> 0.344.0 [major]
+  [npm] flow-remove-types: 2.317.0 -> 2.344.0 [minor]
+  [npm] folder-hash: 2.1.2 -> 4.1.4 [major]
+  [npm] fs-extra: 4.0.2 -> 11.4.1 [major]
+  [npm] glob: 7.1.6 -> 15.0.0 [major]
+  [npm] glob-stream: 6.1.0 -> 8.0.4 [major]
+  [npm] google-closure-compiler: 20230206.0.0 -> 20261201.0.0 [major]
+  [npm] gzip-size: 5.1.1 -> 7.0.0 [major]
+  [npm] hermes-eslint: 0.36.1 -> 0.37.0 [major]
+  [npm] hermes-parser: 0.36.1 -> 0.37.0 [major]
+  [npm] html-to-text: 9.0.5 -> 10.0.1 [major]
+  [npm] html-webpack-plugin: 5.5.0 -> 5.6.8 [minor]
+  [npm] http-proxy-middleware: 3.0.3 -> 4.2.2 [major]
+  [npm] http-server: 0.10.0 -> 14.1.1 [major]
+  [npm] http2: 3.3.6 -> 3.3.7 [patch]
+  [npm] immutable: 4.3.9 -> 5.2.1 [major]
+  [npm] inquirer: 8.1.2 -> 14.3.1 [major]
+  [npm] internal-ip: 6.2.0 -> 9.0.0 [major]
+  [npm] javascript-brunch: 2.0.0 -> 2.10.0 [minor]
+  [npm] jest: 30.4.1 -> 30.5.2 [minor]
+  [npm] jest-cli: 30.4.1 -> 30.5.2 [minor]
+  [npm] jest-diff: 30.4.1 -> 30.5.2 [minor]
+  [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2 [minor]
+  [npm] jest-fetch-mock: 3.0.3 -> 4.2.0 [major]
+  [npm] jest-resolve: 27.4.2 -> 30.5.1 [major]
+  [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0 [major]
+  [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1 [major]
+  [npm] jiti: 2.4.2 -> 2.7.0 [minor]
+  [npm] jsdom: 22.1.0 -> 31.0.1 [major]
+  [npm] lighthouse: 3.2.1 -> 13.7.0 [major]
+  [npm] log-update: 2.1.0 -> 8.0.0 [major]
+  [npm] lru-cache: 11.2.2 -> 11.5.4 [minor]
+  [npm] mime: 1.3.6 -> 4.1.2 [major]
+  [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2 [minor]
+  [npm] minimatch: 3.0.4 -> 11.0.10 [major]
+  [npm] minimist: 1.2.3 -> 1.2.8 [patch]
+  [npm] mkdirp: 0.5.1 -> 3.0.1 [major]
+  [npm] mocha: 11.0.1 -> 12.0.3 [major]
+  [npm] monaco-editor: 0.52.0 -> 0.58.0 [major]
+  [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1 [patch]
+  [npm] neo-async: 2.6.1 -> 2.6.2 [patch]
+  [npm] next: 15.5.9 -> 16.5.0 [major]
+  [npm] node-fetch: 1.6.3 -> 3.3.2 [major]
+  [npm] nodegit: 0.18.3 -> 0.27.0 [major]
+  [npm] nodemon: 2.0.6 -> 3.1.14 [major]
+  [npm] notistack: 3.0.0-alpha.7 -> 3.0.2 [patch]
+  [npm] nullthrows: 1.0.0 -> 1.1.1 [minor]
+  [npm] open: 7.0.2 -> 11.0.4 [major]
+  [npm] ora: 5.4.1 -> 10.0.0 [major]
+  [npm] os-name: 3.1.0 -> 7.0.1 [major]
+  [npm] postcss: 8.4.4 -> 8.5.34 [minor]
+  [npm] postcss-loader: 6.2.1 -> 8.2.2 [major]
+  [npm] postcss-normalize: 10.0.1 -> 13.0.1 [major]
+  [npm] postcss-preset-env: 7.0.1 -> 11.6.3 [major]
+  [npm] prettier: 3.3.3 -> 3.10.2 [minor]
+  [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0 [major]
+  [npm] pretty-format: 30.4.1 -> 30.5.1 [minor]
+  [npm] progress-estimator: 0.2.1 -> 0.3.1 [major]
+  [npm] prop-types: 15.6.2 -> 15.8.1 [minor]
+  [npm] puppeteer: 1.13.0 -> 26.0.0 [major]
+  [npm] pushstate-server: 3.0.1 -> 3.1.0 [minor]
+  [npm] query-string: 4.2.3 -> 10.0.0 [major]
+  [npm] raw-loader: 3.1.0 -> 4.0.2 [major]
+  [npm] re-resizable: 6.9.16 -> 6.11.2 [minor]
+  [npm] react: 19.0.0 -> 19.3.1 [minor]
+  [npm] react-15: 15 -> 0.2.1
+  [npm] react-17: 17 -> 0.0.1
+  [npm] react-art: 19.0.0 -> 19.3.1 [minor]
+  [npm] react-dom: 19.0.0 -> 19.3.1 [minor]
+  [npm] react-draggable: 2.2.6 -> 4.7.2 [major]
+  [npm] react-error-boundary: 3.1.3 -> 6.1.6 [major]
+  [npm] react-is: 19.3.0 -> 19.3.1 [patch]
+  [npm] react-markdown: 3.2.0 -> 10.1.0 [major]
+  [npm] react-motion: 0.5.0 -> 0.5.2 [patch]
+  [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4 [major]
+  [npm] react-redux: 7.2.1 -> 9.3.1 [major]
+  [npm] react-refresh: 0.11.0 -> 0.19.0 [major]
+  [npm] react-router-dom: 5.2.0 -> 7.18.7 [major]
+  [npm] react-virtualized: 9.9.0 -> 10.0.2 [major]
+  [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4 [major]
+  [npm] react-window: 1.8.10 -> 2.5.4 [major]
+  [npm] redux: 4.0.5 -> 5.0.1 [major]
+  [npm] requirejs: 2.3.2 -> 2.3.8 [patch]
+  [npm] resolve: 1.12.0 -> 1.22.14 [minor]
+  [npm] resolve-url-loader: 4.0.0 -> 5.0.0 [major]
+  [npm] rimraf: 3.0.0 -> 6.1.4 [major]
+  [npm] rollup: 3.29.5 -> 4.69.3 [major]
+  [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1 [minor]
+  [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0 [minor]
+  [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0 [minor]
+  [npm] rsc-html-stream: 0.0.4 -> 0.0.8 [patch]
+  [npm] rxjs: 5.5.6 -> 7.8.2 [major]
+  [npm] sass-loader: 12.3.0 -> 17.1.1 [major]
+  [npm] scheduler-0-13: 0.13.0 -> 0.0.1-security
+  [npm] semver: 7.1.1 -> 7.8.6 [minor]
+  [npm] shell-quote: 1.11.0 -> 1.12.0 [minor]
+  [npm] shelljs: 0.8.5 -> 0.10.0 [major]
+  [npm] source-map-js: 0.6.2 -> 1.3.0 [major]
+  [npm] source-map-loader: 3.0.0 -> 5.0.0 [major]
+  [npm] systemjs-builder: 0.15.34 -> 0.16.15 [major]
+  [npm] tailwindcss: 3.0.2 -> 4.3.5 [major]
+  [npm] through2: 3.0.1 -> 5.0.13 [major]
+  [npm] tmp: 0.1.0 -> 0.2.7 [major]
+  [npm] to-fast-properties: 2.0.0 -> 4.0.0 [major]
+  [npm] ts-jest: 29.3.2 -> 29.4.15 [minor]
+  [npm] tsup: 8.4.0 -> 9.0.0 [major]
+  [npm] typescript: 5.4.3 -> 7.0.2 [major]
+  [npm] typescript-eslint: 8.16.0 -> 8.74.0 [minor]
+  [npm] undici: 5.28.4 -> 8.14.0 [major]
+  [npm] use-sync-external-store: 1.5.0 -> 1.7.0 [minor]
+  [npm] util: 0.10.4 -> 0.12.5 [major]
+  [npm] victory: 0.25.6 -> 38.1.1 [major]
+  [npm] vscode-languageclient: 9.0.1 -> 12.0.0 [major]
+  [npm] vscode-languageserver: 9.0.1 -> 11.0.2 [major]
+  [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16 [patch]
+  [npm] wait-on: 7.2.0 -> 9.5.1 [major]
+  [npm] web-ext: 10.8.0 -> 10.9.0 [minor]
+  [npm] web-streams-polyfill: 3.1.1 -> 4.5.1 [major]
+  [npm] web-vitals: 2.1.0 -> 6.2.3 [major]
+  [npm] webpack: 5.104.1 -> 5.113.0 [minor]
+  [npm] webpack-cli: 5.1.1 -> 7.3.1 [major]
+  [npm] webpack-dev-middleware: 5.3.4 -> 8.6.3 [major]
+  [npm] webpack-dev-server: 5.2.7 -> 6.1.0 [major]
+  [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1 [minor]
+  [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1 [major]
+  [npm] webpack-sources: 3.2.0 -> 3.7.1 [minor]
+  [npm] ws: 7.5.11 -> 8.23.1 [major]
+  [npm] yargs: 15.3.1 -> 18.2.0 [major]
+  [npm] zod: 3.25.0 -> 4.6.7 [major]
+  [npm] zod-validation-error: 3.5.0 -> 5.0.0 [major]
+  SECURITY [npm] @babel/core 7.11.1
+    - GHSA-4x5r-pxfx-6jf8 LOW: @babel/core: Arbitrary File Read via sourceMappingURL Comment
+  SECURITY [npm] @babel/traverse 7.11.0
+    - GHSA-67hx-6x53-jw92 CRITICAL: Babel vulnerable to arbitrary code execution when compiling specifically crafted malicious code
+  SECURITY [npm] @modelcontextprotocol/sdk 1.9.0
+    - GHSA-46jr-4wx8-v453 HIGH: MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation
+    - GHSA-6prh-2h8m-c8cw MODERATE: MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies
+    - GHSA-8r9q-7v3j-jr4g HIGH: Anthropic's MCP TypeScript SDK has a ReDoS vulnerability
+    - GHSA-rvq5-wwqv-78pq MODERATE: MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service
+    - GHSA-w48q-cv73-mx4w HIGH: Model Context Protocol (MCP) TypeScript SDK does not enable DNS rebinding protection by default
+  SECURITY [npm] body-parser 1.20.1
+    - GHSA-27r3-jxmh-p828 HIGH: body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body
+    - GHSA-qwcr-r2fm-qrc7 HIGH: body-parser vulnerable to denial of service when url encoding is enabled
+    - GHSA-v422-hmwv-36x6 LOW: body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement
+  SECURITY [npm] browserslist 4.18.1
+    - GHSA-73wf-gq98-2v4g HIGH: Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)
+    - GHSA-c83g-rgw3-j3cx HIGH: Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM
+  SECURITY [npm] chrome-launcher 0.10.5
+    - GHSA-gp2j-mg4w-2rh5 CRITICAL: chrome-launcher subject to OS Command Injection
+  SECURITY [npm] codemirror 5.40.0
+    - GHSA-4gw3-8f77-f72c MODERATE: Regular expression denial of service in codemirror
+  SECURITY [npm] compression 1.7.4
+    - GHSA-vc2v-76pw-4v95 HIGH: compression vulnerable to Denial of Service via memory leak on premature response close
+  SECURITY [npm] cross-spawn 7.0.6
+    - GHSA-ghv9-86vm-4v8m CRITICAL: cross-spawn: Command injection on Windows when spawning batch files
+    - GHSA-m6qr-m48x-3xhh HIGH: cross-spawn: Argument injection on Windows via backslashes before a double quote
+  SECURITY [npm] diff 3.5.0
+    - GHSA-73rr-hh4g-fpgx LOW: jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch
+  SECURITY [npm] electron 39.8.10
+    - GHSA-2p8c-gr87-2676 MODERATE: Electron: SameSite cookie restrictions are not applied to windows opened from links
+    - GHSA-3qxv-5xgr-q7w9 LOW: Electron: Frame subscription trusts GPU-supplied frame geometry
+    - GHSA-98mx-cjp9-gchm LOW: Electron: Extension tabs.query returns tab URLs and titles without the tabs permission
+    - GHSA-997q-gvvc-jwmx MODERATE: Electron: openExternal permission requests can be attributed to the wrong origin
+    - GHSA-9qh4-3jw8-366w HIGH: Electron: <webview> can enable Node.js integration in Web Workers despite embedder restrictions
+    - GHSA-fw47-9c62-h3vw MODERATE: Electron: HID and USB permission checks can be attributed to the wrong origin
+    - GHSA-gr2m-v5gq-v685 HIGH: Electron: Windows opened from a sandboxed top-level document do not inherit its sandbox restrictions
+    - GHSA-h3v5-h239-pg29 LOW: Electron: Off-screen rendering on macOS trusts GPU-supplied frame geometry
+    - GHSA-hq2x-r82h-9wj4 HIGH: Electron drops inherited HTML sandbox restrictions for popups opened through OpenURLFromTab
+    - GHSA-j84w-jfhq-vhvj HIGH: Electron: File and HTTP protocol handlers allow cross-origin reads without corsEnabled
+    - GHSA-jr5w-w6x2-84p9 HIGH: Electron: Mitigation for compromised eMudhra intermediate certificates
+    - GHSA-x562-297c-g43g MODERATE: Electron: Pointer lock permission requests can be attributed to the wrong frame
+  SECURITY [npm] eslint-plugin-react-hooks-published 5.2.0
+    - MAL-2025-191488 : Malicious code in eslint-plugin-react-hooks-published (npm)
+  SECURITY [npm] eslint-v7 7.7.0
+    - MAL-2024-9598 : Malicious code in eslint-v7 (npm)
+  SECURITY [npm] eslint-v9 9.0.0
+    - MAL-2025-653 : Malicious code in eslint-v9 (npm)
+  SECURITY [npm] express 4.14.0
+    - GHSA-qw6h-vgh9-j6wx LOW: express vulnerable to XSS via response.redirect()
+    - GHSA-rv95-896h-c2vc MODERATE: Express.js Open Redirect in malformed URLs
+  SECURITY [npm] http-proxy-middleware 3.0.3
+    - GHSA-4www-5p9h-95mh MODERATE: http-proxy-middleware can call writeBody twice because "else if" is not used
+    - GHSA-64mm-vxmg-q3vj MODERATE: http-proxy-middleware `router` host+path substring matching allows Host-header-driven backend routing bypass
+    - GHSA-9gqv-wp59-fq42 MODERATE: http-proxy-middleware allows fixRequestBody to proceed even if bodyParser has failed
+    - GHSA-hvp5-3mrg-q5hg HIGH: http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)
+  SECURITY [npm] mime 1.3.6
+    - GHSA-wrvr-8mpx-r7pp HIGH: mime Regular Expression Denial of Service when MIME lookup performed on untrusted user input
+  SECURITY [npm] minimatch 3.0.4
+    - GHSA-23c5-xmqv-rm74 HIGH: minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions
+    - GHSA-3ppc-4f35-3m26 HIGH: minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern
+    - GHSA-7r86-cg39-jmmj HIGH: minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments
+    - GHSA-f8q6-p94x-37v3 HIGH: minimatch ReDoS vulnerability
+  SECURITY [npm] minimist 1.2.3
+    - GHSA-xvch-5gv4-984h CRITICAL: Prototype Pollution in minimist
+  SECURITY [npm] next 15.5.9
+    - GHSA-2464-fhr4-w9xw CRITICAL: Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used
+    - GHSA-267c-6grr-h53f HIGH: Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes
+    - GHSA-26hh-7cqf-hhc6 HIGH: Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up
+    - GHSA-2xp9-vwfh-vxw4 CRITICAL: Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used
+    - GHSA-36qx-fr4f-26g5 HIGH: Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n
+    - GHSA-3g8h-86w9-wvmq LOW: Next.js's Middleware / Proxy redirects can be cache-poisoned
+    - GHSA-3x4c-7xq6-9pq8 MODERATE: Next.js: Unbounded next/image disk cache growth can exhaust storage
+    - GHSA-4633-3j49-mh5q MODERATE: Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences
+    - GHSA-492v-c6pp-mqqv HIGH: Next.js has a Middleware / Proxy bypass through dynamic route parameter injection
+    - GHSA-4c39-4ccg-62r3 MODERATE: Next.js: Unbounded Server Action payload in Edge runtime
+    - GHSA-4jqv-mc3x-m676 MODERATE: Next.js has cache poisoning of SSG and ISR pages in self-hosted applications
+    - GHSA-68g3-v927-f742 MODERATE: Next.js: Cache confusion of response bodies for requests with bodies
+    - GHSA-7qx7-33qx-rqx2 MODERATE: Next.js: SVG rejection bypass in the image optimization
+    - GHSA-89xv-2m56-2m9x HIGH: Next.js: Server-Side Request Forgery in Server Actions on custom servers
+    - GHSA-8h8q-6873-q5fj HIGH: Next.js Vulnerable to Denial of Service with Server Components
+    - GHSA-955p-x3mx-jcvp MODERATE: Next.js: Unauthenticated disclosure of internal Server Function endpoints
+    - GHSA-9g9p-9gw9-jx7f MODERATE: Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration
+    - GHSA-c4j6-fc7j-m34r HIGH: Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades
+    - GHSA-f3mh-rxg3-f5g2 MODERATE: Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes
+    - GHSA-ffhc-5mcf-pf4q MODERATE: Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces
+    - GHSA-ggv3-7p47-pfv8 MODERATE: Next.js: HTTP request smuggling in rewrites
+    - GHSA-gx5p-jg67-6x7h MODERATE: Next.js has cross-site scripting in beforeInteractive scripts with untrusted input
+    - GHSA-h25m-26qc-wcjf HIGH: Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components
+    - GHSA-h64f-5h5j-jqjh MODERATE: Next.js has a Denial of Service in the Image Optimization API
+    - GHSA-m99w-x7hq-7vfj HIGH: Next.js: Denial of Service in App Router using Server Actions
+    - GHSA-mcj8-r9mp-w47p MODERATE: Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service
+    - GHSA-mg66-mrh9-m8jx HIGH: Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components
+    - GHSA-p293-qw3h-jr36 CRITICAL: Next.js: Unauthenticated Remote Code Execution on windows-hosted servers
+    - GHSA-p3m5-59mp-jv5r HIGH: Next.js: Denial of Service in App Router using Server Actions
+    - GHSA-p9j2-gv94-2wf4 HIGH: Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname
+    - GHSA-pc58-hwjq-p385 MODERATE: Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses
+    - GHSA-q4gf-8mx6-v5v3 HIGH: Next.js has a Denial of Service with Server Components
+    - GHSA-q8wf-6r8g-63ch MODERATE: Next.js: Denial of Service in the Image Optimization API using SVGs
+    - GHSA-vfv6-92ff-j949 LOW: Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting
+    - GHSA-wfc6-r584-vfw7 MODERATE: Next.js vulnerable to cache poisoning in React Server Component responses
+  SECURITY [npm] node-fetch 1.6.3
+    - GHSA-r683-j2x4-v87g HIGH: node-fetch forwards secure headers to untrusted sites
+  SECURITY [npm] postcss 8.4.4
+    - GHSA-6g55-p6wh-862q HIGH: PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments
+    - GHSA-7fh5-64p2-3v2j MODERATE: PostCSS line return parsing error
+    - GHSA-fxqj-rqcc-2cmp MODERATE: PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset
+    - GHSA-qx2v-qp2m-jg93 MODERATE: PostCSS has XSS via Unescaped </style> in its CSS Stringify Output
+    - GHSA-r28c-9q8g-f849 HIGH: PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure
+  SECURITY [npm] requirejs 2.3.2
+    - GHSA-x3m3-4wpv-5vgc HIGH: jrburke requirejs vulnerable to prototype pollution
+  SECURITY [npm] rollup 3.29.5
+    - GHSA-mw96-cpmx-2vgc HIGH: Rollup 4 has Arbitrary File Write via Path Traversal
+  SECURITY [npm] scheduler-0-13 0.13.0
+    - MAL-2022-5961 : Malicious code in scheduler-0-13 (npm)
+  SECURITY [npm] semver 7.1.1
+    - GHSA-c2qf-rxjj-qqgw HIGH: semver vulnerable to Regular Expression Denial of Service
+  SECURITY [npm] tmp 0.1.0
+    - GHSA-52f5-9888-hmc6 LOW: tmp allows arbitrary temporary file / directory write via symbolic link `dir` parameter
+    - GHSA-ph9p-34f9-6g65 HIGH: tmp has Path Traversal via unsanitized prefix/postfix that enables directory escape
+  SECURITY [npm] undici 5.28.4
+    - GHSA-2m5v-pch6-74hx HIGH: undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent
+    - GHSA-2mjp-6q6p-2qxm MODERATE: Undici has an HTTP Request/Response Smuggling issue
+    - GHSA-35p6-xmwp-9g52 LOW: undici vulnerable to HTTP response queue poisoning via keep-alive socket reuse
+    - GHSA-4992-7rv2-5pvq MODERATE: Undici has CRLF Injection in undici via `upgrade` option
+    - GHSA-8xcm-r25x-g524 MODERATE: undici vulnerable to downstream response desynchronization via retry interceptor
+    - GHSA-9fm3-97px-rjf6 MODERATE: undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering
+    - GHSA-c76h-2ccp-4975 MODERATE: Use of Insufficiently Random Values in undici
+    - GHSA-cxrh-j4jr-qwg3 LOW: undici Denial of Service attack via bad certificate data
+    - GHSA-g8m3-5g58-fq7m LOW: undici vulnerable to Set-Cookie SameSite attribute downgrade via permissive substring matching
+    - GHSA-g9mf-h72j-4rw9 MODERATE: Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion
+    - GHSA-m8rv-5g2x-5cg5 MODERATE: undici vulnerable to CRLF Injection via blob-like body 'type' property
+    - GHSA-p88m-4jfj-68fv MODERATE: undici vulnerable to HTTP header injection via Set-Cookie percent-decoding
+    - GHSA-qrxm-fqhp-jwvm HIGH: undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation
+    - GHSA-r53p-7pc4-xj5r LOW: undici vulnerable to downstream response splitting via retry interceptor
+    - GHSA-v3r7-h72x-cjcm MODERATE: undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields
+    - GHSA-v9p9-hfj2-hcw8 HIGH: Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation
+    - GHSA-vrm6-8vpv-qv8q HIGH: Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression
+    - GHSA-vxpw-j846-p89q HIGH: undici WebSocket client vulnerable to denial of service via fragment count bypass
+  SECURITY [npm] webpack-dev-middleware 5.3.4
+    - GHSA-g84c-rxfj-3j2c HIGH: webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath
+  SECURITY [npm] ws 7.5.11
+    - GHSA-37g9-w4hg-h9qr HIGH: ws: Memory exhaustion DoS via unbounded automatic pong responses
+  SECURITY [npm] zod 3.25.0
+    - GHSA-mrhx-c7xc-m3w5 HIGH: Zod can exhaust memory while validating oversized constrained collections

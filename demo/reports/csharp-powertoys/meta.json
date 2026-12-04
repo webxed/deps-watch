@@ -1,0 +1,8 @@
+{
+  "project": "microsoft/PowerToys@fbf32347",
+  "repository": "https://github.com/microsoft/PowerToys",
+  "ecosystem": "C#",
+  "commit": "fbf3234706d6c4be49b9e424623a50ade6037b7a",
+  "commit_date": "2026-12-04",
+  "deps_watch": "deps-watch"
+}

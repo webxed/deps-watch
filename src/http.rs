@@ -9,6 +9,7 @@ use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
+use std::thread;
 use std::time::Duration;
 
 const UA: &str = "deps-watch/0.1";
@@ -579,7 +580,19 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
         let req = format!(
             "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
         );
-        let resp = pool().request(&host, &req)?;
+        let mut resp = pool().request(&host, &req)?;
+        // crates.io answers 429 when the worker pool bursts at it;
+        // a couple of waits turns rate limits into slow successes.
+        // only 429 retries: a repeated 404/5xx is a real failure.
+        let mut backoff = 2u64;
+        for _ in 0..2 {
+            if resp.status != 429 {
+                break;
+            }
+            thread::sleep(Duration::from_secs(backoff));
+            backoff *= 2;
+            resp = pool().request(&host, &req)?;
+        }
         if resp.status == 200 {
             return Ok(resp.body);
         }
