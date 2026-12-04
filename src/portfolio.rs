@@ -450,6 +450,34 @@ mod tests {
     }
 
     #[test]
+    fn git_file_worktree_is_a_boundary() {
+        // `git worktree add` and submodule checkouts keep `.git` as a *file*
+        // ("gitdir: ...") instead of a directory; it is a boundary all the same.
+        let root = std::env::temp_dir().join(format!("dw-portfolio-gitfile-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        for d in ["sub/src/deep", "wt/src/deep"] {
+            std::fs::create_dir_all(root.join(d)).unwrap();
+        }
+        std::fs::write(root.join("sub/.git"), "gitdir: ../.git/modules/sub\n").unwrap();
+        std::fs::write(root.join("wt/.git"), "gitdir: /elsewhere/worktrees/wt\n").unwrap();
+        std::fs::write(root.join("wt/Cargo.toml"), "[package]\n").unwrap();
+        std::fs::write(root.join("sub/src/deep/package.json"), "{}").unwrap();
+        std::fs::write(root.join("wt/src/deep/package.json"), "{}").unwrap();
+
+        let found: Vec<String> = discover(&root)
+            .iter()
+            .map(|p| {
+                p.strip_prefix(&root)
+                    .unwrap()
+                    .to_string_lossy()
+                    .replace('\\', "/")
+            })
+            .collect();
+        assert_eq!(found, vec!["sub".to_string(), "wt".to_string()]);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn shared_and_union_reports() {
         let entries = vec![
             entry(

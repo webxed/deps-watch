@@ -27,6 +27,20 @@ Code fixes ride along:
   (default 300 s) instead of reusing the 90 s per-project `DEMO_TIMEOUT`;
   committed reports regenerated with the fixed binary, zero `TIMED OUT` rows.
 
+Audit #7 follow-ups:
+- `429` retries honour `Retry-After` (delta-seconds form) and the policy lives
+  in `retry_delays`/`parse_retry_after`, so it is unit tested instead of inline
+  sleeps; a hint above 30 s means "come back much later" and fails fast instead
+  of stalling the shared worker pool.
+- portfolio boundary test now also covers `.git` as a *file* (worktree and
+  submodule checkouts), not only as a directory.
+- demo scripts validate `DEMO_COOLDOWN` identically: a non-numeric or negative
+  value warns and falls back to 60 s instead of aborting (PowerShell threw
+  before); the `.ENVIRONMENT` / `# Environment:` blocks are aligned and list
+  the knob.
+- `.gitignore`: dropped the duplicated `/.demo-work/` entry.
+Tests 96 -> 100.
+
 ## 0.30.0 - 2026-12-04
 README marks: Rust logo and Ferris, kept small.
 

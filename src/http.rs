@@ -524,6 +524,7 @@ const MAX_BODY: usize = 32 * 1024 * 1024;
 struct Response {
     status: u16,
     location: Option<String>,
+    retry_after: Option<String>,
     body: String,
     reusable: bool,
 }
@@ -572,6 +573,35 @@ fn redirect_target(
     Err(format!("unsupported redirect Location: {loc}"))
 }
 
+/// How many times a 429 reply is retried.
+const RETRY_ATTEMPTS: usize = 2;
+
+/// Longest `Retry-After` we are willing to wait out. The worker pool is shared,
+/// so a "come back in an hour" hint must not stall the whole scan: beyond this
+/// cap we fail fast instead of retrying.
+const RETRY_AFTER_CAP_SECS: u64 = 30;
+
+/// `Retry-After` as delta-seconds. The HTTP-date form (and anything else) maps
+/// to `None`, which falls back to the default backoff.
+fn parse_retry_after(raw: &str) -> Option<u64> {
+    raw.trim().parse::<u64>().ok()
+}
+
+/// Delays to sleep through before each retry of a 429 reply. Empty means "do
+/// not retry at all".
+///
+/// Without a usable `Retry-After` the waits double from 2 s (2 s, then 4 s);
+/// with a hint every retry waits what the server asked for.
+fn retry_delays(retry_after: Option<&str>) -> Vec<Duration> {
+    match retry_after.and_then(parse_retry_after) {
+        Some(secs) if secs > RETRY_AFTER_CAP_SECS => Vec::new(),
+        Some(secs) => vec![Duration::from_secs(secs); RETRY_ATTEMPTS],
+        None => (0..RETRY_ATTEMPTS)
+            .map(|i| Duration::from_secs(2 << i))
+            .collect(),
+    }
+}
+
 /// Perform one HTTPS GET (following up to 5 redirects) and return the body.
 pub fn https_get(host: &str, path: &str) -> Result<String, String> {
     let mut host = host.to_string();
@@ -581,17 +611,19 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
             "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
         );
         let mut resp = pool().request(&host, &req)?;
-        // crates.io answers 429 when the worker pool bursts at it;
-        // a couple of waits turns rate limits into slow successes.
-        // only 429 retries: a repeated 404/5xx is a real failure.
-        let mut backoff = 2u64;
-        for _ in 0..2 {
-            if resp.status != 429 {
-                break;
+        // crates.io answers 429 when the worker pool bursts at it; waiting
+        // turns rate limits into slow successes. `Retry-After` is honoured when
+        // the server sends delta-seconds; a hint above `RETRY_AFTER_CAP_SECS`
+        // means "come back much later", so we fail fast instead of burning the
+        // pool time. Only 429 retries: a repeated 404/5xx is a real failure.
+        if resp.status == 429 {
+            for delay in retry_delays(resp.retry_after.as_deref()) {
+                thread::sleep(delay);
+                resp = pool().request(&host, &req)?;
+                if resp.status != 429 {
+                    break;
+                }
             }
-            thread::sleep(Duration::from_secs(backoff));
-            backoff *= 2;
-            resp = pool().request(&host, &req)?;
         }
         if resp.status == 200 {
             return Ok(resp.body);
@@ -698,6 +730,7 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
     let head = String::from_utf8_lossy(&buf[..header_end]).to_string();
     let status = status_code(&head).ok_or_else(|| format!("bad status line: {head:?}"))?;
     let location = header_value(&head, "location");
+    let retry_after = header_value(&head, "retry-after");
     let headers = head.to_lowercase();
     let mut body = buf[header_end + 4..].to_vec();
 
@@ -747,6 +780,7 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
     Ok(Response {
         status,
         location,
+        retry_after,
         body: String::from_utf8_lossy(&body).to_string(),
         reusable,
     })
@@ -792,6 +826,47 @@ fn try_dechunk(body: &[u8]) -> Result<Option<Vec<u8>>, String> {
 mod tests {
     use super::*;
     use std::io::Cursor;
+
+    #[test]
+    fn retry_after_header_is_parsed() {
+        assert_eq!(parse_retry_after("3"), Some(3));
+        assert_eq!(parse_retry_after(" 12 "), Some(12));
+        assert_eq!(parse_retry_after("0"), Some(0));
+        // The HTTP-date form and junk fall back to the default backoff.
+        assert_eq!(parse_retry_after("Wed, 21 Oct 2026 07:28:00 GMT"), None);
+        assert_eq!(parse_retry_after("soon"), None);
+        assert_eq!(parse_retry_after(""), None);
+    }
+
+    #[test]
+    fn retry_delays_back_off_and_honour_retry_after() {
+        // No hint: the waits double from 2 s.
+        assert_eq!(
+            retry_delays(None),
+            vec![Duration::from_secs(2), Duration::from_secs(4)]
+        );
+        // An unparseable hint behaves like no hint.
+        assert_eq!(retry_delays(Some("later")), retry_delays(None));
+        // A usable hint replaces the doubling.
+        assert_eq!(
+            retry_delays(Some("7")),
+            vec![Duration::from_secs(7), Duration::from_secs(7)]
+        );
+        // Above the cap we do not retry at all instead of stalling the pool.
+        assert!(retry_delays(Some("3600")).is_empty());
+        assert!(retry_delays(Some("31")).is_empty());
+        assert_eq!(retry_delays(Some("30")).len(), RETRY_ATTEMPTS);
+    }
+
+    #[test]
+    fn read_response_captures_retry_after() {
+        let mut r = Cursor::new(
+            b"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 5\r\nContent-Length: 0\r\n\r\n".to_vec(),
+        );
+        let resp = read_response(&mut r).unwrap();
+        assert_eq!(resp.status, 429);
+        assert_eq!(resp.retry_after.as_deref(), Some("5"));
+    }
 
     #[test]
     fn find_positions() {

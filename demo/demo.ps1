@@ -27,10 +27,11 @@
     given, the portfolio pass targets that clone alone.
 
 .ENVIRONMENT
-    DEPS_WATCH_BIN  explicit binary (default: newest of target\release, target\debug)
-    DEMO_WORK       clone directory (default: <repo>\.demo-work)
-    DEMO_TIMEOUT    per-run --max-time seconds (default: 90)
-        DEMO_PORTFOLIO_TIMEOUT     portfolio pass --max-time seconds (default: 300)
+    DEPS_WATCH_BIN          explicit binary (default: newest of target\release, target\debug)
+    DEMO_WORK               clone directory (default: <repo>\.demo-work)
+    DEMO_TIMEOUT            per-run --max-time seconds (default: 90)
+    DEMO_PORTFOLIO_TIMEOUT  portfolio pass --max-time seconds (default: 300)
+    DEMO_COOLDOWN           pause before the portfolio pass, seconds (default: 60)
 
 .EXAMPLE
     pwsh -File demo\demo.ps1
@@ -327,7 +328,17 @@ Write-Host '== portfolio'
 # Registry rate limits: crates.io answers 429 under a burst fired right
 # after the per-project passes. Cool down before the portfolio pass;
 # DEMO_COOLDOWN seconds (default 60, 0 disables).
-$cooldown = if ($env:DEMO_COOLDOWN) { [double]$env:DEMO_COOLDOWN } else { 60.0 }
+# A bad DEMO_COOLDOWN must not abort the demo: fall back to 60 s and say so,
+# exactly like demo.sh.
+$cooldown = 60.0
+if ($env:DEMO_COOLDOWN) {
+    $parsed = $env:DEMO_COOLDOWN -as [double]
+    if ($null -ne $parsed -and $parsed -ge 0) {
+        $cooldown = $parsed
+    } else {
+        Write-Host '   DEMO_COOLDOWN is not a non-negative number; using default 60s'
+    }
+}
 # Portfolio aggregates every clone, so it needs a larger budget than a
 # single-project run; DEMO_PORTFOLIO_TIMEOUT overrides it.
 $portfolioTime = if ($env:DEMO_PORTFOLIO_TIMEOUT) { $env:DEMO_PORTFOLIO_TIMEOUT } else { '300' }

@@ -8,10 +8,11 @@
 #   ./demo/demo.sh --only rust-codex      # run a subset (comma-separated)
 #
 # Environment:
-#   DEPS_WATCH_BIN  explicit binary (default: newest of target/release|debug)
-#   DEMO_WORK       clone directory (default: <repo>/.demo-work)
-#   DEMO_TIMEOUT    per-run --max-time seconds (default: 90)
-#   DEMO_PORTFOLIO_TIMEOUT     portfolio pass --max-time seconds (default: 300)
+#   DEPS_WATCH_BIN          explicit binary (default: newest of target/release|debug)
+#   DEMO_WORK               clone directory (default: <repo>/.demo-work)
+#   DEMO_TIMEOUT            per-run --max-time seconds (default: 90)
+#   DEMO_PORTFOLIO_TIMEOUT  portfolio pass --max-time seconds (default: 300)
+#   DEMO_COOLDOWN           pause before the portfolio pass, seconds (default: 60)
 #
 # Two deliberate design points:
 #
@@ -342,8 +343,16 @@ echo "== portfolio"
 # Registry rate limits: crates.io answers 429 under a burst fired right
 # after the per-project passes. Cool down before the portfolio pass;
 # DEMO_COOLDOWN seconds (default 60, 0 disables).
+# A bad DEMO_COOLDOWN must not abort the demo: fall back to 60 s and say so,
+# exactly like demo.ps1. awk compares, so fractional seconds work too.
 COOLDOWN="${DEMO_COOLDOWN:-60}"
-if [ "$COOLDOWN" -gt 0 ] 2>/dev/null; then
+case "$COOLDOWN" in
+  '' | . | *. | *..* | *[!0-9.]*)
+    echo "   DEMO_COOLDOWN is not a non-negative number; using default 60s" >&2
+    COOLDOWN=60
+    ;;
+esac
+if awk "BEGIN { exit !($COOLDOWN > 0) }"; then
   echo "   cooling down ${COOLDOWN}s before portfolio pass"
   sleep "$COOLDOWN"
 fi
