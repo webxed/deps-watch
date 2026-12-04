@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 2026-12-05
+Hardening against hostile input.
+
+- Manifest discovery skips files larger than 8 MiB before any parser reads
+  them, so a hostile or accidentally huge file cannot exhaust memory during a
+  scan.
+- Added an adversarial test suite: malformed, non-ASCII and oversized
+  manifests/lockfiles must never panic the scanner, `report_from_json` survives
+  hostile JSON shapes, and fingerprints handle non-ASCII ids.
+
 ## 1.0.0 - 2026-12-05
 Major release: security findings get a stable identity and a baseline diff, and
 the network layer sends far fewer requests. The jump 0.31.0 → 1.0.0 marks the

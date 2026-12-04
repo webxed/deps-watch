@@ -9,6 +9,10 @@ const SKIP_DIRS: &[&str] = &[
     ".agents", ".codegraph", ".pytest_cache", ".ruff_cache", "dist", ".tmptest",
 ];
 
+/// Skip manifests/lockfiles larger than this; a hostile or generated file must
+/// not exhaust memory before it is even parsed.
+const MAX_MANIFEST_BYTES: u64 = 8 * 1024 * 1024;
+
 type LockMap = HashMap<PathBuf, HashMap<String, String>>;
 
 fn skipped(p: &Path) -> bool {
@@ -34,7 +38,15 @@ fn discover(root: &Path) -> Vec<PathBuf> {
                     stack.push(path);
                 }
             } else if ft.is_file() {
-                out.push(path);
+                // Defensive size cap: skip huge files before any parser reads
+                // them into memory. Metadata errors keep the file.
+                let too_big = e
+                    .metadata()
+                    .map(|m| m.len() > MAX_MANIFEST_BYTES)
+                    .unwrap_or(false);
+                if !too_big {
+                    out.push(path);
+                }
             }
         }
     }
