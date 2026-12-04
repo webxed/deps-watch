@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.30.0 - 2026-12-04
+README marks: Rust logo and Ferris, kept small.
+
+- `assets/rust-logo.svg` / `rust-logo-dark.svg` (24×24, light/dark) and
+  `assets/ferris-orig.svg` (Ferris "Original" from rustacean.net) — rendered as
+  a centred row at `height="26"`, so they read as a footnote, not a banner.
+- Both READMEs get the row and a Branding-table entry; a note records that the
+  Rust logo is a Rust Foundation trademark and Ferris is CC0 by Karen Rustad
+  Tölva — neither belongs to this project's own mark.
+- No code changes; tests stay at 95.
+
 ## 0.29.0 - 2026-12-04
 Audit #6 fixes (journal: `docs/AUDIT-2026-12-04-6.md`).
 

@@ -10,6 +10,14 @@
 Find available dependency updates for a project — **without touching git**.
 One static binary, usable as a CLI **and** as an MCP server.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">
+    <img src="assets/rust-logo.svg" alt="Rust" height="26">
+  </picture>
+  <a href="https://rustacean.net"><img src="assets/ferris-orig.svg" alt="Ferris the crab" height="26"></a>
+</p>
+
 ## Why
 
 Renovate/Dependabot detect and update dependencies through git (clone, branch,
@@ -474,6 +482,8 @@ never serves stale versions.
 | `assets/logo-mark.svg` / `logo-mark-dark.svg` | mark only, 64×64 |
 | `assets/favicon.svg` | 16×16 simplification (dot → arrow) |
 | `assets/social-preview.png` | GitHub *Settings → Social preview* (1280×640) |
+| `assets/rust-logo.svg` / `rust-logo-dark.svg` | Rust logo, README footer row (light/dark) |
+| `assets/ferris-orig.svg` | Ferris the crab, README footer row |
 
 The mark also ships inside the binary: `deps-watch --version` and `--help` open
 with
@@ -487,6 +497,11 @@ $ deps-watch --version
 The mark is tinted with the accent colour only when stdout is a real terminal;
 piped output stays plain so logs, greps and snapshot tests never see ANSI codes
 (`NO_COLOR` also disables it).
+
+Third-party marks in `assets/` are not ours: the Rust logo belongs to the Rust
+Foundation (trademark, used to say "written in Rust"), and Ferris is by
+Karen Rustad Tölva ([rustacean.net](https://rustacean.net), CC0). Both are shown
+small and are not part of the project's own mark.
 
 The mark reads "9 ecosystems → one output": three source dots converge into the
 accent `>` (the report). Ink `#2b2b2b`, accent `#e8890c`.

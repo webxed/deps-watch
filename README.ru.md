@@ -10,6 +10,14 @@
 Поиск доступных обновлений зависимостей проекта — **без git-операций**.
 Один статический бинарник, работает как CLI **и** как MCP-сервер.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">
+    <img src="assets/rust-logo.svg" alt="Rust" height="26">
+  </picture>
+  <a href="https://rustacean.net"><img src="assets/ferris-orig.svg" alt="Феррис, краб" height="26"></a>
+</p>
+
 ## Зачем
 
 Renovate/Dependabot ищут и обновляют зависимости через git (клон, ветка, PR) и
@@ -475,6 +483,8 @@ DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` �
 | `assets/logo-mark.svg` / `logo-mark-dark.svg` | только знак, 64×64 |
 | `assets/favicon.svg` | упрощение 16×16 (точка → стрелка) |
 | `assets/social-preview.png` | GitHub *Settings → Social preview* (1280×640) |
+| `assets/rust-logo.svg` / `rust-logo-dark.svg` | логотип Rust, ряд под заголовком (свет/тьма) |
+| `assets/ferris-orig.svg` | Феррис, краб, ряд под заголовком |
 
 Знак живёт и внутри бинарника: `deps-watch --version` и `--help` начинаются с
 
@@ -487,6 +497,11 @@ $ deps-watch --version
 Акцентным цветом знак окрашивается только когда stdout — настоящий терминал;
 в пайпе вывод остаётся простым, поэтому логи, grep и snapshot-тесты не видят
 ANSI-коды (`NO_COLOR` тоже отключает цвет).
+
+Сторонние знаки в `assets/` нам не принадлежат: логотип Rust — Rust Foundation
+(товарный знак, используется как «написано на Rust»), Феррис — Karen Rustad
+Tölva ([rustacean.net](https://rustacean.net), CC0). Оба показаны маленькими и
+не являются частью собственного знака проекта.
 
 Смысл знака — «9 экосистем → один выход»: три точки-источника сходятся в
 акцентный `>` (отчёт). Чернила `#2b2b2b`, акцент `#e8890c`.
