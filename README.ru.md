@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-lockup-horizontal-dark.svg">
+    <img src="assets/logo-lockup-horizontal.svg" alt="deps-watch" width="320">
+  </picture>
+</p>
+
 # deps-watch (Rust)
 
 Поиск доступных обновлений зависимостей проекта — **без git-операций**.
@@ -435,6 +442,20 @@ DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` �
   использования (`--usage`) выросли из его подхода «references». Отдельное
   спасибо за открытый код и понятную архитектуру — было чему поучиться, не
   копируя ни строки.
+
+## Оформление
+
+| Файл | Назначение |
+|---|---|
+| `assets/logo-lockup-horizontal.svg` | шапка README (светлая тема) |
+| `assets/logo-lockup-horizontal-dark.svg` | шапка README (тёмная, через `<picture>`) |
+| `assets/logo-lockup-vertical.svg` | квадратные/стековые контексты |
+| `assets/logo-mark.svg` / `logo-mark-dark.svg` | только знак, 64×64 |
+| `assets/favicon.svg` | упрощение 16×16 (точка → стрелка) |
+| `assets/social-preview.png` | GitHub *Settings → Social preview* (1280×640) |
+
+Смысл знака — «9 экосистем → один выход»: три точки-источника сходятся в
+акцентный `>` (отчёт). Чернила `#2b2b2b`, акцент `#e8890c`.
 
 ## Лицензия
 

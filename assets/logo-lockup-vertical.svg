@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+  <g transform="translate(68,40)">
+    <circle cx="14" cy="14" r="4" fill="#2b2b2b"/>
+    <circle cx="14" cy="32" r="4" fill="#2b2b2b"/>
+    <circle cx="14" cy="50" r="4" fill="#2b2b2b"/>
+    <path d="M18 14 L34 32 M18 32 L34 32 M18 50 L34 32"
+          stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M38 26 L44 32 L38 38" stroke="#e8890c" stroke-width="4"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M47 39 L55 39" stroke="#e8890c" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="100" y="160" text-anchor="middle"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="24" font-weight="600" fill="#2b2b2b">deps-watch</text>
+</svg>

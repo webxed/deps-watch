@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-lockup-horizontal-dark.svg">
+    <img src="assets/logo-lockup-horizontal.svg" alt="deps-watch" width="320">
+  </picture>
+</p>
+
 # deps-watch (Rust)
 
 Find available dependency updates for a project — **without touching git**.
@@ -432,6 +439,20 @@ never serves stale versions.
   planned usage map (`--usage`) grew out of its "references" approach. Thanks
   also for keeping the code open and readable — there was a lot to learn from,
   without copying a single line.
+
+## Branding
+
+| File | Use |
+|---|---|
+| `assets/logo-lockup-horizontal.svg` | README header (light) |
+| `assets/logo-lockup-horizontal-dark.svg` | README header (dark, via `<picture>`) |
+| `assets/logo-lockup-vertical.svg` | square/stacked contexts |
+| `assets/logo-mark.svg` / `logo-mark-dark.svg` | mark only, 64×64 |
+| `assets/favicon.svg` | 16×16 simplification (dot → arrow) |
+| `assets/social-preview.png` | GitHub *Settings → Social preview* (1280×640) |
+
+The mark reads "9 ecosystems → one output": three source dots converge into the
+accent `>` (the report). Ink `#2b2b2b`, accent `#e8890c`.
 
 ## License
 

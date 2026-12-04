@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.26.0 - 2026-12-04
+Branding assets and README header.
+
+- `assets/`: mark (light/dark), horizontal lockup (light/dark), vertical lockup,
+  16×16 favicon and a 1280×640 social preview PNG.
+- The mark reads "9 ecosystems → one output": three source dots converge into
+  the accent `>` (the report). Ink `#2b2b2b`, accent `#e8890c`.
+- README (en/ru): centred header via `<picture>`, so it follows the GitHub
+  colour scheme, plus a Branding table explaining each file.
+- `assets/social-preview.png` is meant for *Settings → Social preview* (GitHub
+  has no file-based way to set it).
+- No code changes; tests unchanged at 88.
+
 ## 0.25.0 - 2026-12-04
 Feature (roadmap #3): **incremental scan**.
 
