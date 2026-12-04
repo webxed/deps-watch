@@ -1,4 +1,4 @@
-//! Manifest discovery and parsing for eight ecosystems.
+//! Manifest discovery and parsing for nine ecosystems.
 
 use crate::model::Dep;
 use std::collections::HashMap;

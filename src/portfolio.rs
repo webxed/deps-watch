@@ -132,24 +132,27 @@ pub fn run(root: &Path, opts: &Options, mut state: Option<&mut crate::state::Sta
     discover(root)
         .into_iter()
         .map(|p| {
-            let cached = state.as_deref_mut().and_then(|st| {
-                let key = format!("{sig}:{}", crate::state::fingerprint(&p)?);
-                st.get(&p, &key).map(|r| (key, r))
-            });
+            // One fingerprint per project, reused for both the cache lookup and
+            // the store, so an uncached project is not walked and hashed twice.
+            let key = crate::state::fingerprint(&p).map(|fp| format!("{sig}:{fp}"));
+            let cached = state
+                .as_deref_mut()
+                .and_then(|st| st.get(&p, key.as_deref()?));
             // Local manifest parse: cheap, and independent of the report cache.
             let deps = crate::manifest::scan(&p);
-            match cached {
-                Some((_, report)) => Entry { report, deps },
+            let report = match cached {
+                Some(report) => report,
                 None => {
                     let report = scan::run(&p, opts);
-                    if let Some(st) = state.as_deref_mut() {
-                        if let Some(fp) = crate::state::fingerprint(&p) {
-                            st.put(&p, format!("{sig}:{fp}"), &report);
+                    if let (Some(st), Some(key)) = (state.as_deref_mut(), key) {
+                        if !st.put(&p, key, &report) && !opts.quiet {
+                            eprintln!("incremental: report not stored: {}", p.display());
                         }
                     }
-                    Entry { report, deps }
+                    report
                 }
-            }
+            };
+            Entry { report, deps }
         })
         .collect()
 }
@@ -307,11 +310,12 @@ pub fn to_text(entries: &[Entry]) -> String {
         out.push_str("\noutdated across the portfolio:\n");
         for ((eco, name), rows) in &union_map {
             let projects = rows.len();
-            let latest = rows
-                .iter()
-                .map(|(_, _, l)| l.clone())
-                .max()
-                .unwrap_or_default();
+            let mut latest = String::new();
+            for (_, _, l) in rows {
+                if latest.is_empty() || crate::registry::version_gt(l, &latest) {
+                    latest = l.clone();
+                }
+            }
             out.push_str(&format!(
                 "  [{eco}] {name}: {projects} project(s) behind, latest {latest}\n"
             ));

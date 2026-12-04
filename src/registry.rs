@@ -77,6 +77,27 @@ fn live_mirror(ecosystem: &str) -> Option<String> {
     }
 }
 
+/// Signature of the registry data sources currently configured (cargo registry
+/// override plus discovered mirrors), so an incremental state key changes when
+/// the registry changes instead of reusing a report from the previous source.
+pub fn source_signature() -> String {
+    let mut out = String::new();
+    if let Some(c) = CARGO_REGISTRY.lock().unwrap().as_ref() {
+        out.push_str(c);
+    }
+    out.push('|');
+    let mirrors = MIRRORS.lock().unwrap();
+    let mut keys: Vec<&String> = mirrors.keys().collect();
+    keys.sort();
+    for k in keys {
+        out.push_str(k);
+        out.push('=');
+        out.push_str(&mirrors[k]);
+        out.push(';');
+    }
+    out
+}
+
 fn json(host: &str, path: &str) -> Result<Value, String> {
     let body = https_get(host, path)?;
     serde_json::from_str(&body).map_err(|e| format!("{host}{path}: json: {e}"))
@@ -115,6 +136,11 @@ fn go_repo(module: &str) -> Option<String> {
 /// Path of a crate in a cargo sparse index.
 fn sparse_path(name: &str) -> String {
     let n = name.to_lowercase();
+    // Crate names are ASCII; guard anyway so an exotic manifest key cannot make
+    // the byte slices below panic on a non-char boundary.
+    if !n.is_ascii() {
+        return n;
+    }
     match n.len() {
         1 => n,
         2 => format!("2/{n}"),
@@ -123,7 +149,7 @@ fn sparse_path(name: &str) -> String {
     }
 }
 
-fn version_gt(a: &str, b: &str) -> bool {
+pub(crate) fn version_gt(a: &str, b: &str) -> bool {
     let pa = semver::Version::parse(a.trim_start_matches('v'));
     let pb = semver::Version::parse(b.trim_start_matches('v'));
     match (pa, pb) {
@@ -466,29 +492,9 @@ fn max_version<'a, I: Iterator<Item = &'a String>>(iter: I) -> Option<String> {
     best.cloned()
 }
 
-fn maven(name: &str) -> Result<Hit, String> {
-    let Some((group, artifact)) = name.split_once(':') else {
-        return Err(format!("maven: bad coordinate {name}"));
-    };
-    let (base, source) = match mirror("maven") {
-        Some(m) => {
-            let source = format!("mirror:{m}");
-            (m, source)
-        }
-        None => (
-            "https://repo1.maven.org/maven2".to_string(),
-            "public".to_string(),
-        ),
-    };
-    let url = format!(
-        "{}/{}/{}/maven-metadata.xml",
-        base.trim_end_matches('/'),
-        group.replace('.', "/"),
-        artifact
-    );
-    let body = get_url(&url)?;
+fn maven_latest(body: &str) -> Option<String> {
     let mut all: Vec<String> = Vec::new();
-    let mut rest = body.as_str();
+    let mut rest = body;
     while let Some(s) = rest.find("<version>") {
         let a = &rest[s + 9..];
         let Some(e) = a.find("</version>") else {
@@ -502,12 +508,35 @@ fn maven(name: &str) -> Result<Hit, String> {
         .filter(|v| !is_prerelease(v) && v.chars().next().is_some_and(|c| c.is_ascii_digit()))
         .cloned()
         .collect();
-    let latest = max_version(stable.iter())
-        .or_else(|| xml_tag(&body, "release"))
-        .or_else(|| xml_tag(&body, "latest"))
+    max_version(stable.iter())
+        .or_else(|| xml_tag(body, "release"))
+        .or_else(|| xml_tag(body, "latest"))
         .or_else(|| max_version(all.iter()))
-        .ok_or_else(|| format!("maven: no version for {name}"))?;
-    Ok((latest, None, source))
+}
+
+fn maven(name: &str) -> Result<Hit, String> {
+    let Some((group, artifact)) = name.split_once(':') else {
+        return Err(format!("maven: bad coordinate {name}"));
+    };
+    let path = format!("/{}/{}/maven-metadata.xml", group.replace('.', "/"), artifact);
+    if let Some(base) = live_mirror("maven") {
+        let url = format!("{}{path}", base.trim_end_matches('/'));
+        match get_url(&url) {
+            Ok(body) => {
+                if let Some(latest) = maven_latest(&body) {
+                    return Ok((latest, None, format!("mirror:{base}")));
+                }
+            }
+            Err(e) => {
+                if breaks_mirror(&e) {
+                    mark_mirror_dead("maven");
+                }
+            }
+        }
+    }
+    let body = get_url(&format!("https://repo1.maven.org/maven2{path}"))?;
+    let latest = maven_latest(&body).ok_or_else(|| format!("maven: no version for {name}"))?;
+    Ok((latest, None, "public".to_string()))
 }
 
 fn composer(name: &str) -> Result<Hit, String> {
@@ -646,6 +675,12 @@ mod tests {
     }
 
     #[test]
+    fn sparse_path_non_ascii_does_not_panic() {
+        // Not a valid crate name, but must not panic on a byte slice.
+        assert_eq!(sparse_path("\u{20ac}\u{20ac}"), "\u{20ac}\u{20ac}");
+    }
+
+    #[test]
     fn prerelease_detection() {
         assert!(is_prerelease("3.0.0-beta3"));
         assert!(is_prerelease("1.0.0-RC1"));
@@ -665,6 +700,9 @@ mod tests {
         assert!(!version_gt("0.9.0", "1.0.0"));
         // non-semver falls back to string comparison
         assert!(version_gt("b", "a"));
+        // a prerelease pin must not look like a downgrade target
+        assert!(!version_gt("1.9.0", "2.0.0-rc.1"));
+        assert!(version_gt("2.0.0", "2.0.0-rc.1"));
     }
 
     #[test]
@@ -696,6 +734,16 @@ mod tests {
         assert_eq!(xml_tag(block, "release").as_deref(), Some("1.2.3"));
         assert_eq!(xml_tag(block, "latest").as_deref(), Some("1.2.4"));
         assert_eq!(xml_tag(block, "missing"), None);
+    }
+
+    #[test]
+    fn maven_latest_prefers_highest_stable() {
+        let body = "<metadata><versioning><versions>\
+            <version>1.9.0</version>\
+            <version>1.10.0</version>\
+            <version>2.0.0-SNAPSHOT</version>\
+            </versions><release>1.10.0</release></versioning></metadata>";
+        assert_eq!(maven_latest(body).as_deref(), Some("1.10.0"));
     }
 
     #[test]

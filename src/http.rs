@@ -39,6 +39,18 @@ pub enum Proxy {
 }
 
 static PROXY: Mutex<Option<Proxy>> = Mutex::new(None);
+
+/// Signature of the configured egress proxy (scheme/host/port only — never the
+/// credentials), used to key the incremental state cache by egress path.
+pub fn proxy_signature() -> String {
+    match PROXY.lock().unwrap().as_ref() {
+        None => "none".to_string(),
+        Some(Proxy::Http { host, port, .. }) => format!("http://{host}:{port}"),
+        Some(Proxy::Https { host, port, .. }) => format!("https://{host}:{port}"),
+        Some(Proxy::Socks5 { host, port, .. }) => format!("socks5://{host}:{port}"),
+        Some(Proxy::Socks4 { host, port }) => format!("socks4://{host}:{port}"),
+    }
+}
 /// Did this error come from the network layer rather than from the server's
 /// answer about a specific package?
 ///
@@ -58,6 +70,8 @@ pub fn is_transport_error(err: &str) -> bool {
         "tls:",
         "write:",
         "read:",
+        "eof",
+        "bad status line",
         "proxy write:",
         "proxy read:",
         "socks5:",
@@ -671,7 +685,7 @@ pub fn get_url(url: &str) -> Result<String, String> {
     } else {
         443
     };
-    let (mut host, port) = match host.rsplit_once(':') {
+    let (mut host, mut port) = match host.rsplit_once(':') {
         Some((h, p)) => (h.to_string(), p.parse().unwrap_or(default_port)),
         None => (host.to_string(), default_port),
     };
@@ -701,6 +715,12 @@ pub fn get_url(url: &str) -> Result<String, String> {
                 return Err(format!("http {} without Location", resp.status));
             };
             let (h, p) = redirect_target(&host, &loc, "http")?;
+            // A redirect can point at a different host, which then uses the
+            // scheme default port; a same-host (relative) redirect keeps the
+            // original port so LAN mirrors on custom ports keep working.
+            if h != host {
+                port = 80;
+            }
             host = h;
             path = p;
             continue;

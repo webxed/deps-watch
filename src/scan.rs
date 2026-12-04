@@ -203,14 +203,11 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         match registry::query(d.ecosystem, &d.name) {
                             Ok((latest, repo, cached)) => {
                                 let tag = if cached { " [cached]" } else { "" };
-                                if latest == d.current {
-                                    if !quiet {
-                                        eprintln!(
-                                            "  [{k}/{total}] [{}] {}: {} (up to date){tag}",
-                                            d.ecosystem, d.name, d.current
-                                        );
-                                    }
-                                } else {
+                                // Only a genuine increase is an update: a different
+                                // but older `latest` (a prerelease pin, or a
+                                // classifier-style version) must not suggest a
+                                // downgrade.
+                                if registry::version_gt(&latest, &d.current) {
                                     if !quiet {
                                         eprintln!(
                                             "  [{k}/{total}] [{}] {}: {} -> {}{tag}",
@@ -227,6 +224,11 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                                         changelog: None,
                                         usage: usage_for(usage_ref, want_usage, d),
                                     });
+                                } else if !quiet {
+                                    eprintln!(
+                                        "  [{k}/{total}] [{}] {}: {} (up to date){tag}",
+                                        d.ecosystem, d.name, d.current
+                                    );
                                 }
                             }
                             Err(e) => {
