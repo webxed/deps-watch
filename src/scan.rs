@@ -6,6 +6,7 @@ use crate::manifest;
 use crate::model::{Bump, Outdated, SecurityFinding};
 use crate::registry;
 use crate::security;
+use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -614,6 +615,34 @@ pub fn to_text(report: &Report) -> String {
         },
         if report.timed_out { " | TIMED OUT" } else { "" }
     );
+    // Human-oriented breakdown so the shape of the problem is visible at a glance.
+    if !report.outdated.is_empty() {
+        let mut by_bump: BTreeMap<&str, usize> = BTreeMap::new();
+        let mut by_eco: BTreeMap<&str, usize> = BTreeMap::new();
+        for o in &report.outdated {
+            if let Some(b) = o.bump {
+                *by_bump.entry(b.as_str()).or_default() += 1;
+            }
+            *by_eco.entry(o.ecosystem).or_default() += 1;
+        }
+        if !by_bump.is_empty() {
+            let parts: Vec<String> = by_bump.iter().map(|(k, v)| format!("{k} {v}")).collect();
+            out.push_str(&format!("  by bump: {}\n", parts.join(" · ")));
+        }
+        let parts: Vec<String> = by_eco.iter().map(|(k, v)| format!("{k} {v}")).collect();
+        out.push_str(&format!("  outdated by ecosystem: {}\n", parts.join(" · ")));
+    }
+    if !report.security.is_empty() {
+        let mut by_sev: BTreeMap<&str, usize> = BTreeMap::new();
+        for f in &report.security {
+            for v in &f.vulns {
+                let sev = v.severity.as_deref().unwrap_or("unknown");
+                *by_sev.entry(sev).or_default() += 1;
+            }
+        }
+        let parts: Vec<String> = by_sev.iter().map(|(k, v)| format!("{k} {v}")).collect();
+        out.push_str(&format!("  advisories by severity: {}\n", parts.join(" · ")));
+    }
     for o in &report.outdated {
         let bump = o
             .bump

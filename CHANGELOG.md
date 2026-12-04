@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 - 2026-12-05
+Human-friendly summary in the text report.
+
+- The text report now starts with a compact breakdown before the per-dependency
+  list: outdated counts by bump level and by ecosystem, and advisories by
+  severity, so the shape of the problem is visible at a glance.
+
 ## 1.2.0 - 2026-12-05
 Portfolio-wide security aggregate.
 
