@@ -96,13 +96,66 @@ flowchart TD
                exit:   0 ок · 1 ошибки запросов · 2 аргументы · 3 таймаут
 ```
 
-## Сборка
+## Установка
+
+### Готовый бинарник (Rust-тулчейн не нужен)
+
+Скачайте архив под свою платформу со страницы
+[последнего релиза](https://github.com/webxed/deps-watch/releases/latest):
+
+| Платформа | Ассет |
+|---|---|
+| Linux x86_64 | `deps-watch-<ver>-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux ARM64 | `deps-watch-<ver>-aarch64-unknown-linux-gnu.tar.gz` |
+| Linux static (musl) | `deps-watch-<ver>-x86_64-unknown-linux-musl.tar.gz` |
+| Windows x86_64 | `deps-watch-<ver>-x86_64-pc-windows-msvc.zip` |
+| macOS Intel | `deps-watch-<ver>-x86_64-apple-darwin.tar.gz` |
+| macOS Apple Silicon | `deps-watch-<ver>-aarch64-apple-darwin.tar.gz` |
+
+**Linux / macOS**
 
 ```bash
-cargo build --release      # бинарник в target/release/deps-watch
+tar xzf deps-watch-v0.30.0-x86_64-unknown-linux-gnu.tar.gz
+mkdir -p ~/.local/bin
+install -m 755 deps-watch-v0.30.0-x86_64-unknown-linux-gnu/deps-watch ~/.local/bin/
+export PATH="$HOME/.local/bin:$PATH"        # допишите в ~/.profile, чтобы закрепить
+deps-watch --version
 ```
 
-Нужен Rust 1.85+. Код без `unsafe`.
+**Windows (PowerShell)**
+
+```powershell
+Expand-Archive deps-watch-v0.30.0-x86_64-pc-windows-msvc.zip -DestinationPath $env:USERPROFILE\bin\deps-watch
+$env:PATH = "$env:USERPROFILE\bin\deps-watch;$env:PATH"
+setx PATH "$env:USERPROFILE\bin\deps-watch;$env:PATH"   # закрепить для новых оболочек
+deps-watch.exe --version
+```
+
+Каждый архив собирает GitHub Actions из помеченного коммита; внутри также
+`README.md`, `README.ru.md` и `LICENSE`. Ничего не ставится в систему, права
+администратора и реестр не затрагиваются — это один статический бинарник.
+
+### Из исходников
+
+Нужен Rust 1.85+. Код без `unsafe` (`#![forbid(unsafe_code)]`).
+
+```bash
+git clone https://github.com/webxed/deps-watch
+cd deps-watch
+cargo build --release          #  -> target/release/deps-watch
+cargo install --path .         # по желанию: в ~/.cargo/bin
+```
+
+### Проверка
+
+```bash
+deps-watch --version           # ●→ deps-watch 0.30.0
+deps-watch --help              # все флаги, коды выхода и цели интеграции
+```
+
+Дальше подключите к своему агенту, например
+`deps-watch mcp-config --target zed` (или `claude`, `vscode`, `codex`,
+`opencode`, `dsh`).
 
 ## Использование
 

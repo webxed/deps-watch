@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.31.0 - 2026-12-04
+Manual installation instructions in both READMEs (previously only a three-line
+"Build" note).
+
+- New "Install" / "Установка" section replaces the old "Build" one:
+  prebuilt-binary table for all six targets, copy-paste commands for
+  Linux/macOS (`tar` + `install` into `~/.local/bin` + PATH) and Windows
+  (PowerShell `Expand-Archive` + PATH + `setx`), building from source, and a
+  final `--version` / `--help` check plus the `mcp-config` pointer.
+- The commands were verified against the real v0.30.0 archives: `tar.gz` keeps
+  the `<asset>` directory, the Windows `.zip` is flat (`deps-watch.exe` plus
+  ``README.md`, `README.ru.md`, `LICENSE`), and asset names carry the `v` prefix
+  (`deps-watch-v0.30.0-…`).
+- No code changes; tests stay at 95.
+
 ## 0.30.0 - 2026-12-04
 README marks: Rust logo and Ferris, kept small.
 

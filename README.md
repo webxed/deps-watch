@@ -96,13 +96,66 @@ The same picture in ASCII (renders everywhere):
                exit:   0 ok · 1 lookup errors · 2 usage · 3 timed out
 ```
 
-## Build
+## Install
+
+### Prebuilt binary (no Rust toolchain needed)
+
+Grab the archive for your platform from the
+[latest release](https://github.com/webxed/deps-watch/releases/latest):
+
+| Platform | Asset |
+|---|---|
+| Linux x86_64 | `deps-watch-<ver>-x86_64-unknown-linux-gnu.tar.gz` |
+| Linux ARM64 | `deps-watch-<ver>-aarch64-unknown-linux-gnu.tar.gz` |
+| Linux static (musl) | `deps-watch-<ver>-x86_64-unknown-linux-musl.tar.gz` |
+| Windows x86_64 | `deps-watch-<ver>-x86_64-pc-windows-msvc.zip` |
+| macOS Intel | `deps-watch-<ver>-x86_64-apple-darwin.tar.gz` |
+| macOS Apple Silicon | `deps-watch-<ver>-aarch64-apple-darwin.tar.gz` |
+
+**Linux / macOS**
 
 ```bash
-cargo build --release      # binary in target/release/deps-watch
+tar xzf deps-watch-v0.30.0-x86_64-unknown-linux-gnu.tar.gz
+mkdir -p ~/.local/bin
+install -m 755 deps-watch-v0.30.0-x86_64-unknown-linux-gnu/deps-watch ~/.local/bin/
+export PATH="$HOME/.local/bin:$PATH"        # add to ~/.profile to keep it
+deps-watch --version
 ```
 
+**Windows (PowerShell)**
+
+```powershell
+Expand-Archive deps-watch-v0.30.0-x86_64-pc-windows-msvc.zip -DestinationPath $env:USERPROFILE\bin\deps-watch
+$env:PATH = "$env:USERPROFILE\bin\deps-watch;$env:PATH"
+setx PATH "$env:USERPROFILE\bin\deps-watch;$env:PATH"   # persist for new shells
+deps-watch.exe --version
+```
+
+Each archive is built by GitHub Actions from the tagged commit and also contains
+`README.md`, `README.ru.md` and `LICENSE`. Nothing is installed system-wide and
+no registry or admin rights are touched — it is a single static binary.
+
+### From source
+
 Requires Rust 1.85+. No unsafe code (`#![forbid(unsafe_code)]`).
+
+```bash
+git clone https://github.com/webxed/deps-watch
+cd deps-watch
+cargo build --release          # -> target/release/deps-watch
+cargo install --path .         # optional: into ~/.cargo/bin
+```
+
+### Check it works
+
+```bash
+deps-watch --version           # ●→ deps-watch 0.30.0
+deps-watch --help              # every flag, exit code and integration target
+```
+
+Then wire it into your agent, for example
+`deps-watch mcp-config --target zed` (or `claude`, `vscode`, `codex`, `opencode`,
+`dsh`).
 
 ## Usage
 
