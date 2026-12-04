@@ -583,6 +583,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "current": f.current,
             "indirect": f.indirect,
             "vulns": f.vulns.iter().map(|v| serde_json::json!({
+                "fingerprint": crate::delta::vuln_fingerprint(f.ecosystem, &f.name, v),
                 "id": v.id,
                 "summary": v.summary,
                 "aliases": v.aliases,

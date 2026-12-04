@@ -41,6 +41,7 @@ OPTIONS
   --json               machine-readable report on stdout (progress stays on stderr)
   --changelogs         fetch changelogs for outdated dependencies
   --security           check OSV.dev advisories for the current versions
+  --baseline FILE      diff security findings against a previous --json report
   --transitive         also check the whole lockfile graph (slower)
   --usage              map where each dependency is imported/used in the code;
                        deps with zero references are flagged `unused`
@@ -300,6 +301,7 @@ fn main() {
         "--nexus",
         "--ca-cert",
         "--portfolio",
+        "--baseline",
         "--state",
         "--state-ttl",
     ];
@@ -339,6 +341,7 @@ fn main() {
     let mut cache_ttl_secs = 3600u64;
     let mut cache_dir: Option<std::path::PathBuf> = None;
     let mut project: Option<String> = None;
+    let mut baseline_file: Option<String> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -390,6 +393,10 @@ fn main() {
             "--portfolio" => match next_value(&args, &mut i) {
                 Some(v) => portfolio = Some(v.to_string()),
                 None => eprintln!("hint: --portfolio expects a directory; ignoring"),
+            },
+            "--baseline" => match next_value(&args, &mut i) {
+                Some(v) => baseline_file = Some(v.to_string()),
+                None => eprintln!("hint: --baseline expects a file; ignoring"),
             },
             "--incremental" => incremental = true,
             "--state-ttl" => {
@@ -573,13 +580,47 @@ fn main() {
     deps_watch::cache::save();
     deps_watch::changelog::save();
 
+    // Baseline delta: compare current findings with a previous `--json` report so
+    // CI can tell new advisories from pre-existing ones.
+    let delta = baseline_file.as_deref().and_then(|path| {
+        if !security {
+            eprintln!("hint: --baseline has no effect without --security");
+        }
+        let text = match std::fs::read_to_string(path) {
+            Ok(t) => t,
+            Err(e) => {
+                eprintln!("hint: cannot read --baseline {path}: {e}; ignoring");
+                return None;
+            }
+        };
+        let value: serde_json::Value = match serde_json::from_str(&text) {
+            Ok(v) => v,
+            Err(e) => {
+                eprintln!("hint: bad --baseline JSON ({e}); ignoring");
+                return None;
+            }
+        };
+        match deps_watch::scan::report_from_json(&value) {
+            Some(base) => Some(deps_watch::delta::diff(&base, &report)),
+            None => {
+                eprintln!("hint: --baseline report has an unexpected shape; ignoring");
+                None
+            }
+        }
+    });
     if json_mode {
-        println!(
-            "{}",
-            serde_json::to_string_pretty(&deps_watch::scan::to_json(&report)).unwrap_or_default()
-        );
+        let mut value = deps_watch::scan::to_json(&report);
+        if let Some(delta) = &delta {
+            if let Some(obj) = value.as_object_mut() {
+                obj.insert("delta".to_string(), delta.to_json());
+            }
+        }
+        println!("{}", serde_json::to_string_pretty(&value).unwrap_or_default());
     } else {
         print!("{}", deps_watch::scan::to_text(&report));
+        if let Some(delta) = &delta {
+            print!("{}", delta.to_text());
+        }
     }
 
     if !report.timed_out {

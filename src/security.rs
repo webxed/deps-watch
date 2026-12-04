@@ -115,7 +115,7 @@ fn past(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
 }
 
-fn canonical_key_of(v: &Vuln) -> String {
+pub(crate) fn canonical_key_of(v: &Vuln) -> String {
     for a in &v.aliases {
         if a.starts_with("RUSTSEC-") || a.starts_with("CVE-") {
             return a.clone();

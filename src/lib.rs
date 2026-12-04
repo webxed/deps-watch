@@ -8,6 +8,7 @@
 
 pub mod cache;
 pub mod changelog;
+pub mod delta;
 pub mod http;
 pub mod manifest;
 pub mod mcp;
