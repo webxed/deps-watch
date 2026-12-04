@@ -225,10 +225,50 @@ fn outdated_union(entries: &[Entry]) -> Union {
     map
 }
 
+/// One advisory seen across the portfolio, with the projects it affects.
+struct VulnAgg {
+    ecosystem: String,
+    package: String,
+    advisory: String,
+    severity: Option<String>,
+    summary: String,
+    projects: Vec<String>,
+}
+
+/// Union of security findings across projects, keyed by finding `fingerprint`
+/// (ecosystem:package:canonical-advisory), so the same advisory on the same
+/// package collapses across projects and versions.
+fn vuln_union(entries: &[Entry]) -> BTreeMap<String, VulnAgg> {
+    let mut map: BTreeMap<String, VulnAgg> = BTreeMap::new();
+    for e in entries {
+        for f in &e.report.security {
+            for v in &f.vulns {
+                let fp = crate::delta::vuln_fingerprint(f.ecosystem, &f.name, v);
+                let slot = map.entry(fp).or_insert_with(|| VulnAgg {
+                    ecosystem: f.ecosystem.to_string(),
+                    package: f.name.clone(),
+                    advisory: crate::security::canonical_key_of(v),
+                    severity: v.severity.clone(),
+                    summary: v.summary.clone(),
+                    projects: Vec::new(),
+                });
+                if !slot.projects.contains(&e.report.project) {
+                    slot.projects.push(e.report.project.clone());
+                }
+            }
+        }
+    }
+    for slot in map.values_mut() {
+        slot.projects.sort();
+    }
+    map
+}
+
 /// Machine-readable portfolio report.
 pub fn to_json(entries: &[Entry]) -> serde_json::Value {
     let shared_map = shared(entries);
     let union_map = outdated_union(entries);
+    let vuln_map = vuln_union(entries);
     serde_json::json!({
         "projects": entries.iter().map(|e| {
             let r = &e.report;
@@ -268,6 +308,17 @@ pub fn to_json(entries: &[Entry]) -> serde_json::Value {
                 }).collect::<Vec<_>>(),
             })
         }).collect::<Vec<_>>(),
+        "vulnerabilities": vuln_map.iter().map(|(fp, v)| {
+            serde_json::json!({
+                "fingerprint": fp,
+                "ecosystem": v.ecosystem,
+                "package": v.package,
+                "advisory": v.advisory,
+                "severity": v.severity,
+                "summary": v.summary,
+                "projects": v.projects,
+            })
+        }).collect::<Vec<_>>(),
     })
 }
 
@@ -283,8 +334,9 @@ pub fn to_text(entries: &[Entry]) -> String {
         .iter()
         .map(|e| e.report.errors + e.report.security_errors)
         .sum();
+    let unique_vulns = vuln_union(entries).len();
     out.push_str(&format!(
-        "portfolio: {} project(s) | deps {total_deps} | outdated {total_outdated} | errors {total_errors}\n",
+        "portfolio: {} project(s) | deps {total_deps} | outdated {total_outdated} | advisories {unique_vulns} | errors {total_errors}\n",
         entries.len()
     ));
     for e in entries {
@@ -331,6 +383,27 @@ pub fn to_text(entries: &[Entry]) -> String {
                 parts.push(format!("{version} ×{}", projects.len()));
             }
             out.push_str(&format!("  [{eco}] {name}: {}\n", parts.join(", ")));
+        }
+    }
+
+    let vuln_map = vuln_union(entries);
+    if !vuln_map.is_empty() {
+        out.push_str("\nvulnerabilities across the portfolio:\n");
+        for v in vuln_map.values() {
+            let sev = v
+                .severity
+                .as_deref()
+                .map(|s| format!(" {s}"))
+                .unwrap_or_default();
+            out.push_str(&format!(
+                "  [{}] {} {}{} — {} project(s): {}\n",
+                v.ecosystem,
+                v.package,
+                v.advisory,
+                sev,
+                v.projects.len(),
+                v.projects.join(", ")
+            ));
         }
     }
     out
@@ -529,5 +602,51 @@ mod tests {
     fn empty_portfolio_is_not_an_error() {
         let t = to_text(&[]);
         assert!(t.contains("no projects found"));
+    }
+
+    fn sec_finding(project: &str, pkg: &str, id: &str, alias: &str) -> Entry {
+        Entry {
+            deps: Vec::new(),
+            report: crate::scan::Report {
+                project: project.to_string(),
+                total: 0,
+                outdated: Vec::new(),
+                security: vec![crate::model::SecurityFinding {
+                    ecosystem: "cargo",
+                    name: pkg.to_string(),
+                    current: "1.0.0".to_string(),
+                    indirect: false,
+                    vulns: vec![crate::model::Vuln {
+                        id: id.to_string(),
+                        summary: "s".to_string(),
+                        aliases: vec![alias.to_string()],
+                        severity: Some("HIGH".to_string()),
+                    }],
+                }],
+                errors: 0,
+                security_errors: 0,
+                timed_out: false,
+                unused: Vec::new(),
+                usage_complete: true,
+            },
+        }
+    }
+
+    #[test]
+    fn vuln_union_aggregates_across_projects() {
+        let a = sec_finding("a", "serde", "GHSA-1", "CVE-1");
+        let b = sec_finding("b", "serde", "GHSA-1", "CVE-1");
+        let c = sec_finding("c", "tokio", "GHSA-2", "CVE-2");
+        let map = vuln_union(&[a, b, c]);
+        assert_eq!(map.len(), 2);
+        let serde = map.get("cargo:serde:CVE-1").expect("serde advisory");
+        assert_eq!(serde.projects, vec!["a".to_string(), "b".to_string()]);
+        assert!(map.contains_key("cargo:tokio:CVE-2"));
+
+        let j = to_json(&[sec_finding("a", "serde", "GHSA-1", "CVE-1")]);
+        let vulns = j["vulnerabilities"].as_array().unwrap();
+        assert_eq!(vulns.len(), 1);
+        assert_eq!(vulns[0]["fingerprint"], "cargo:serde:CVE-1");
+        assert_eq!(vulns[0]["projects"][0], "a");
     }
 }

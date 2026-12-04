@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 - 2026-12-05
+Portfolio-wide security aggregate.
+
+- `--portfolio DIR --security` now also reports the union of advisories across
+  all projects, keyed by the same stable fingerprint as single-project findings:
+  one row per advisory with the affected package and the projects that carry it
+  (`vulnerabilities` in JSON, a section in the text report).
+- The portfolio header reports the number of unique advisories.
+
 ## 1.1.0 - 2026-12-05
 Hardening against hostile input.
 
