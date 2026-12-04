@@ -151,6 +151,44 @@ fn mark_chunk(
     }
 }
 
+/// Apply one `querybatch` `results` array to the per-target id lists.
+///
+/// OSV aligns `results` with the submitted `queries`. A shorter array means the
+/// tail of the chunk was not actually checked, so those targets are marked as
+/// failed instead of being reported as "no advisories". Extra results beyond the
+/// chunk length cannot be matched to a target and are ignored.
+fn absorb_batch(
+    outcomes: &mut [Outcome],
+    index: &[usize],
+    base: usize,
+    chunk_len: usize,
+    ids: &mut [Vec<String>],
+    results: &[Value],
+) {
+    let matched = results.len().min(chunk_len);
+    for (j, res) in results.iter().take(matched).enumerate() {
+        let ti = index[base + j];
+        if let Some(vulns) = res.get("vulns").and_then(|x| x.as_array()) {
+            for vv in vulns {
+                if let Some(id) = vv.get("id").and_then(|x| x.as_str()) {
+                    ids[ti].push(id.to_string());
+                }
+            }
+        }
+    }
+    if matched < chunk_len {
+        mark_chunk(
+            outcomes,
+            index,
+            base + matched,
+            chunk_len - matched,
+            Some(format!(
+                "osv batch: short results ({matched} of {chunk_len})"
+            )),
+        );
+    }
+}
+
 /// Look up advisories for many `(ecosystem, name, version)` targets with OSV
 /// `querybatch` (ids only), then fetch each unique advisory once from
 /// `/v1/vulns/{id}` and share it across targets.
@@ -232,16 +270,14 @@ pub fn query_many(
             );
             continue;
         };
-        for (j, res) in results.iter().take(chunk.len()).enumerate() {
-            let ti = index[base + j];
-            if let Some(vulns) = res.get("vulns").and_then(|x| x.as_array()) {
-                for vv in vulns {
-                    if let Some(id) = vv.get("id").and_then(|x| x.as_str()) {
-                        ids[ti].push(id.to_string());
-                    }
-                }
-            }
-        }
+        absorb_batch(
+            &mut outcomes,
+            &index,
+            base,
+            chunk.len(),
+            &mut ids,
+            results,
+        );
     }
 
     // Phase 2: fetch each unique advisory once.
@@ -408,5 +444,30 @@ mod tests {
         let ids: Vec<&str> = out.iter().map(|v| v.id.as_str()).collect();
         // a and b share CVE-1 -> collapsed; the surviving list is sorted by id.
         assert_eq!(ids, vec!["GHSA-b", "GHSA-c"]);
+    }
+
+    #[test]
+    fn short_batch_results_fail_unmatched_targets() {
+        let mut outcomes = vec![
+            Outcome::Vulns(Vec::new()),
+            Outcome::Vulns(Vec::new()),
+            Outcome::Vulns(Vec::new()),
+        ];
+        let index = vec![0, 1, 2];
+        let mut ids: Vec<Vec<String>> = vec![Vec::new(); 3];
+        let results = vec![serde_json::json!({
+            "vulns": [{ "id": "GHSA-a" }]
+        })];
+
+        absorb_batch(&mut outcomes, &index, 0, 3, &mut ids, &results);
+
+        assert_eq!(ids[0], vec!["GHSA-a".to_string()]);
+        assert!(matches!(&outcomes[0], Outcome::Vulns(_)));
+        for o in &outcomes[1..] {
+            match o {
+                Outcome::Error(msg) => assert!(msg.contains("short results")),
+                _ => panic!("unmatched target must fail closed"),
+            }
+        }
     }
 }
