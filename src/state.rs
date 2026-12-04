@@ -14,7 +14,7 @@
 //! The fingerprint covers every input the scanner actually reads: the whole
 //! project tree (manifests, lockfiles, props files and source files by content;
 //! other files by path, size and modification time). If the tree cannot be read
-//! completely, the fingerprint is empty and the entry can never be reused.
+//! completely, the fingerprint is unavailable and the entry can never be reused.
 
 use crate::scan::{self, Report};
 use std::collections::hash_map::DefaultHasher;
@@ -24,7 +24,7 @@ use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Bumped when the stored shape changes.
-const FORMAT: u32 = 2;
+const FORMAT: u32 = 3;
 
 /// Default reuse window.
 pub const DEFAULT_TTL_SECS: u64 = 3600;
@@ -69,27 +69,8 @@ const SOURCE_EXTS: &[&str] = &[
 
 /// Directories that never contain first-party inputs (mirrors `manifest.rs`).
 const SKIP_DIRS: &[&str] = &[
-    "target",
-    ".delta",
-    "node_modules",
-    ".git",
-    ".hg",
-    ".svn",
-    ".venv",
-    "venv",
-    "__pycache__",
-    "vendor",
-    ".agents",
-    ".codegraph",
-    ".pytest_cache",
-    ".ruff_cache",
-    "dist",
-    ".tmptest",
-    "build",
-    "out",
-    ".dart_tool",
-    ".gradle",
-    "obj",
+    "target", ".delta", "node_modules", ".git", ".venv", "__pycache__", "vendor",
+    ".agents", ".codegraph", ".pytest_cache", ".ruff_cache", "dist", ".tmptest",
 ];
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -186,14 +167,14 @@ impl TreeHasher {
 
     fn walk(&mut self, dir: &Path, rel: &Path) -> Option<()> {
         let entries = std::fs::read_dir(dir).ok()?;
-        let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+        let mut paths: Vec<PathBuf> = entries.map(|e| e.map(|e| e.path())).collect::<std::io::Result<_>>().ok()?;
         paths.sort();
         for path in paths {
             let name = path.file_name().and_then(|n| n.to_str()).unwrap_or_default().to_string();
             let child_rel = rel.join(&name);
             let meta = std::fs::symlink_metadata(&path).ok()?;
             if meta.is_dir() {
-                if name.starts_with('.') || SKIP_DIRS.contains(&name.as_str()) {
+                if SKIP_DIRS.contains(&name.as_str()) {
                     continue;
                 }
                 self.walk(&path, &child_rel)?;
@@ -207,21 +188,19 @@ impl TreeHasher {
 
 /// Fingerprint of everything that determines a project's report inputs.
 ///
-/// An empty string means "unknown": the tree could not be read completely, so
+/// None means "unknown": the tree could not be read completely, so
 /// no entry may ever match it.
-pub fn fingerprint(project: &Path) -> String {
+pub fn fingerprint(project: &Path) -> Option<String> {
     let mut h = TreeHasher {
         hasher: DefaultHasher::new(),
         files: 0,
         bytes: 0,
     };
-    if h.walk(project, Path::new("")).is_none() {
-        return String::new();
-    }
+    h.walk(project, Path::new(""))?;
     if h.files == 0 {
-        return String::new();
+        return None;
     }
-    format!("{:016x}", h.hasher.finish())
+    Some(format!("{:016x}", h.hasher.finish()))
 }
 
 impl State {
@@ -310,26 +289,32 @@ impl State {
     }
 
     /// Write the state back (only when something changed).
-    pub fn save(&mut self) {
-        if !self.dirty {
-            return;
-        }
-        let file = File {
-            format: FORMAT,
-            entries: self.entries.clone(),
+    pub fn save(&mut self) -> std::io::Result<()> {
+        use std::io::Write;
+        if !self.dirty { return Ok(()); }
+        let file = File { format: FORMAT, entries: self.entries.clone() };
+        let data = serde_json::to_vec_pretty(&file).map_err(std::io::Error::other)?;
+        let parent = self.path.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
+        std::fs::create_dir_all(parent)?;
+        let mut attempt = 0u64;
+        let (tmp, mut output) = loop {
+            let tmp = self.path.with_extension(format!("tmp-{}-{attempt}", std::process::id()));
+            match std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
+                Ok(output) => break (tmp, output),
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && attempt < 1000 => attempt += 1,
+                Err(e) => return Err(e),
+            }
         };
-        let Ok(json) = serde_json::to_string_pretty(&file) else {
-            return;
-        };
-        if let Some(parent) = self.path.parent() {
-            let _ = std::fs::create_dir_all(parent);
-        }
-        // Atomic-ish replace: write a sibling temp file, then rename over.
-        let tmp = self.path.with_extension(format!("tmp{}", std::process::id()));
-        if std::fs::write(&tmp, json).is_ok() {
-            let _ = std::fs::rename(&tmp, &self.path);
-        }
-        self.dirty = false;
+        let result = (|| {
+            output.write_all(&data)?;
+            output.sync_all()?;
+            drop(output);
+            std::fs::rename(&tmp, &self.path)?;
+            Ok(())
+        })();
+        if result.is_err() { let _ = std::fs::remove_file(&tmp); }
+        else { self.dirty = false; }
+        result
     }
 }
 
@@ -389,7 +374,7 @@ mod tests {
         std::fs::write(proj.join("src/a.rs"), "fn a() {}\n").unwrap();
 
         let baseline = fingerprint(&proj);
-        assert!(!baseline.is_empty());
+        assert!(baseline.is_some());
         assert_eq!(baseline, fingerprint(&proj));
 
         // Editing a *nested* manifest must change it (the scanner reads it).
@@ -423,7 +408,7 @@ mod tests {
     fn empty_or_unreadable_tree_never_matches() {
         let root = tmp("empty");
         // A directory with no inputs at all.
-        assert!(fingerprint(&root).is_empty());
+        assert!(fingerprint(&root).is_none());
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -449,11 +434,11 @@ mod tests {
         let proj = root.join("p");
         project(&proj);
         let state_file = root.join("state.json");
-        let key = fingerprint(&proj);
+        let key = fingerprint(&proj).unwrap();
 
         let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
         assert!(state.put(&proj, key.clone(), &clean_report(&proj)));
-        state.save();
+        state.save().unwrap();
 
         // Fresh entry: reuse works.
         let mut warm = State::load(&state_file, DEFAULT_TTL_SECS);
@@ -472,7 +457,7 @@ mod tests {
         let proj = root.join("p");
         project(&proj);
         let state_file = root.join("state.json");
-        let key = fingerprint(&proj);
+        let key = fingerprint(&proj).unwrap();
 
         let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
         let mut report = clean_report(&proj);
@@ -489,7 +474,7 @@ mod tests {
 
         // A clean report is accepted.
         assert!(state.put(&proj, key.clone(), &clean_report(&proj)));
-        state.save();
+        state.save().unwrap();
         let mut again = State::load(&state_file, DEFAULT_TTL_SECS);
         assert!(again.get(&proj, &key).is_some());
         let _ = std::fs::remove_dir_all(&root);
@@ -501,13 +486,13 @@ mod tests {
         let proj = root.join("p");
         project(&proj);
         let state_file = root.join("state.json");
-        let key = fingerprint(&proj);
+        let key = fingerprint(&proj).unwrap();
 
         let mut report = clean_report(&proj);
         report.usage_complete = false;
         let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
         assert!(state.put(&proj, key.clone(), &report));
-        state.save();
+        state.save().unwrap();
 
         let mut again = State::load(&state_file, DEFAULT_TTL_SECS);
         let hit = again.get(&proj, &key).expect("hit");

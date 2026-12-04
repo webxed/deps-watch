@@ -42,6 +42,18 @@ const SKIP_DIRS: &[&str] = &[
     ".vscode",
 ];
 
+fn collect_paths(entries: impl Iterator<Item = std::io::Result<PathBuf>>) -> (Vec<PathBuf>, bool) {
+    let mut paths = Vec::new();
+    let mut complete = true;
+    for entry in entries {
+        match entry {
+            Ok(path) => paths.push(path),
+            Err(_) => complete = false,
+        }
+    }
+    (paths, complete)
+}
+
 const MAX_FILES: usize = 20_000;
 const MAX_FILE_BYTES: u64 = 1024 * 1024;
 const MAX_TOTAL_BYTES: usize = 64 * 1024 * 1024;
@@ -92,10 +104,9 @@ fn walk(dir: &Path, exts: &[&str], out: &mut Vec<PathBuf>, budget: &mut usize) -
     let Ok(entries) = std::fs::read_dir(dir) else {
         return false;
     };
-    let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+    let (mut paths, mut complete) = collect_paths(entries.map(|entry| entry.map(|e| e.path())));
     // Deterministic order keeps reports stable across runs and machines.
     paths.sort();
-    let mut complete = true;
     for path in paths {
         if path.is_dir() {
             let name = path
@@ -406,6 +417,18 @@ impl Impact {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn directory_entry_error_makes_walk_incomplete() {
+        let entries = vec![
+            Ok(PathBuf::from("a.rs")),
+            Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, "entry")),
+            Ok(PathBuf::from("b.rs")),
+        ];
+        let (paths, complete) = collect_paths(entries.into_iter());
+        assert!(!complete);
+        assert_eq!(paths, vec![PathBuf::from("a.rs"), PathBuf::from("b.rs")]);
+    }
 
     fn dep(eco: &'static str, name: &str) -> Dep {
         Dep {

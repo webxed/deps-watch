@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.29.0 - 2026-12-04
+Audit #6 fixes (journal: `docs/AUDIT-2026-12-04-6.md`).
+
+- state: fingerprint failures now produce `None`, never an option-prefixed empty
+  key; no partial/unreadable tree can match or be stored. State saves return
+  `io::Result`, and Windows rename failures are reported without clearing dirty
+  state; writes use unique temporary files.
+- portfolio: when the root itself is a project it is the only discovered root;
+  nested manifests are already included by the recursive manifest scanner, so
+  child deps cannot become falsely shared with their parent.
+- usage: read-directory iterator errors now set `complete=false`; incomplete
+  maps emit a warning even when no outdated/unused entries exist.
+- http/registry: `no address for …` and `proxy: eof before response` are
+  classified as transport failures and trip the mirror breaker.
+- tests: 95 total (81 unit + 14 CLI). Bump to 0.29.0.
+
+Process note: the obsolete `.deps-watch/deps_watch.py` was not restored per the
+user request; the separate `deps-watch-python-example/src/deps_watch.py` remains.
+
 ## 0.28.0 - 2026-12-04
 Audit #5 fixes (journal: `docs/AUDIT-2026-12-04-5.md`). The incremental and
 usage modes had correctness holes; these changes make them honest.

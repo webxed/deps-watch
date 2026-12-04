@@ -51,6 +51,8 @@ pub fn is_transport_error(err: &str) -> bool {
     }
     const LAYER: &[&str] = &[
         "dns ",
+        "no address for ",
+        "proxy: eof before response",
         "connect ",
         "tls:",
         "write:",
@@ -877,6 +879,8 @@ mod tests {
     fn transport_errors_are_classified() {
         assert!(is_transport_error("connect proxy:1: connection refused"));
         assert!(is_transport_error("dns example.com: no address"));
+        assert!(is_transport_error("no address for example.com"));
+        assert!(is_transport_error("proxy: eof before response"));
         assert!(is_transport_error("read: timed out"));
         assert!(is_transport_error("tls: invalid peer certificate"));
         assert!(is_transport_error("socks5: bad  reply"));

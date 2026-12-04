@@ -88,7 +88,7 @@ fn walk(root: &Path, depth: usize, out: &mut Vec<PathBuf>) {
 pub fn discover(root: &Path) -> Vec<PathBuf> {
     let mut out = Vec::new();
     if crate::manifest::is_project_root(root) {
-        out.push(root.to_path_buf());
+        return vec![root.to_path_buf()];
     }
     walk(root, 0, &mut out);
     out.sort();
@@ -121,7 +121,7 @@ pub fn run(root: &Path, opts: &Options, mut state: Option<&mut crate::state::Sta
         .into_iter()
         .map(|p| {
             let cached = state.as_deref_mut().and_then(|st| {
-                let key = format!("{sig}:{}", crate::state::fingerprint(&p));
+                let key = format!("{sig}:{}", crate::state::fingerprint(&p)?);
                 st.get(&p, &key).map(|r| (key, r))
             });
             // Local manifest parse: cheap, and independent of the report cache.
@@ -131,9 +131,9 @@ pub fn run(root: &Path, opts: &Options, mut state: Option<&mut crate::state::Sta
                 None => {
                     let report = scan::run(&p, opts);
                     if let Some(st) = state.as_deref_mut() {
-                        let key = format!("{sig}:{}", crate::state::fingerprint(&p));
-                        // Dirty or truncated reports are rejected by `put`.
-                        st.put(&p, key, &report);
+                        if let Some(fp) = crate::state::fingerprint(&p) {
+                            st.put(&p, format!("{sig}:{fp}"), &report);
+                        }
                     }
                     Entry { report, deps }
                 }
@@ -404,10 +404,8 @@ mod tests {
                     .replace('\\', "/")
             })
             .collect();
-        // The root is a project and `a` is a project: `a` is a boundary, so its
-        // own nested project is not counted separately (its deps are already in
-        // `a`'s report). Build/VCS dirs stay out.
-        assert_eq!(found, vec!["".to_string(), "a".to_string()]);
+        // The root is itself a project and recursively includes child manifests.
+        assert_eq!(found, vec!["".to_string()]);
         let _ = std::fs::remove_dir_all(&root);
     }
 

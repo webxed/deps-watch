@@ -608,7 +608,7 @@ pub fn to_text(report: &Report) -> String {
     let checked_usage = report.outdated.iter().any(|o| o.usage.is_some())
         || !report.unused.is_empty();
     let unused = report.unused.len();
-    let partial = checked_usage && !report.usage_complete;
+    let partial = !report.usage_complete;
     let mut out = format!(
         "project: {}\nscanned: {} | outdated: {} | security findings: {} | errors: {} | security errors: {}{}{}\n",
         report.project,

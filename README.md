@@ -396,7 +396,8 @@ incremental: 12 reused, 0 scanned
 - `--no-cache` bypasses the state as well as the registry cache (a hint says so):
   "ask the network" and "reuse a stored answer" are contradictory.
 - A missing or corrupt state file is ignored (a full scan just runs); the file
-  is replaced atomically.
+  is replaced atomically, and failed saves are reported instead of being silently
+  discarded.
 - `--incremental` is the same thing with the state in the default cache dir.
 
 ## Proxies and registry mirrors

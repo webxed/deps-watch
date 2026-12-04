@@ -510,7 +510,7 @@ fn main() {
         );
         deps_watch::cache::save();
         if let Some(st) = state.as_mut() {
-            st.save();
+            if let Err(e) = st.save() { eprintln!("incremental: cannot save state: {e}"); }
             if !quiet {
                 eprintln!(
                     "incremental: {} reused, {} scanned",
@@ -545,12 +545,9 @@ fn main() {
     let project_path = std::path::Path::new(&project);
     let report = match state.as_mut() {
         Some(st) => {
-            let key = format!(
-                "{}:{}",
-                deps_watch::state::options_signature(&opts),
-                deps_watch::state::fingerprint(project_path)
-            );
-            match st.get(project_path, &key) {
+            let key = deps_watch::state::fingerprint(project_path)
+                .map(|fp| format!("{}:{fp}", deps_watch::state::options_signature(&opts)));
+            match key.as_deref().and_then(|key| st.get(project_path, key)) {
                 Some(cached) => {
                     if !quiet {
                         eprintln!("incremental: reusing the stored report (inputs unchanged)");
@@ -559,12 +556,12 @@ fn main() {
                 }
                 None => {
                     let fresh = deps_watch::scan::run(project_path, &opts);
-                    if !st.put(project_path, key, &fresh) && !quiet {
+                    if !key.is_some_and(|key| st.put(project_path, key, &fresh)) && !quiet {
                         eprintln!(
-                            "incremental: report not stored (lookup errors or truncated scan)"
+                            "incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)"
                         );
                     }
-                    st.save();
+                    if let Err(e) = st.save() { eprintln!("incremental: cannot save state: {e}"); }
                     fresh
                 }
             }
