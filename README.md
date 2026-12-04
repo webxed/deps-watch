@@ -146,6 +146,25 @@ cargo build --release          # -> target/release/deps-watch
 cargo install --path .         # optional: into ~/.cargo/bin
 ```
 
+### Running the checks
+
+The same gates run locally and in CI: formatting, lints with warnings denied,
+tests, rustdoc with warnings denied, and an optional release build.
+
+```bash
+scripts/test.sh                # Linux/macOS (also Git Bash on Windows)
+scripts/test.sh --release      # additionally build the release binary
+```
+
+```powershell
+./scripts/test.ps1             # Windows PowerShell 5.1+ / PowerShell 7
+./scripts/test.ps1 -Release
+```
+
+On Windows `scripts\test.cmd` picks `pwsh` when present and falls back to
+Windows PowerShell. CI runs the same checks on Ubuntu, macOS and Windows, a
+PowerShell-specific Windows job, and an MSRV (`1.85`) check.
+
 ### Check it works
 
 ```bash

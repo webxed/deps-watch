@@ -30,6 +30,10 @@ target основного worktree:
 
 Перед коммитом: `cargo test` и `cargo clippy --all-targets` — зелёные.
 
+Всё сразу (fmt, clippy с `-D warnings`, тесты, rustdoc): `scripts/test.sh`
+(Windows: `scripts\test.cmd` или `scripts/test.ps1`). Добавить release-сборку —
+`--release` / `-Release`.
+
 ## Заметки
 
 - Без `tokio`/`reqwest`: синхронные потоки + ручной `rustls`/`TcpStream` (`src/http.rs`).
