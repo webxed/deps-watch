@@ -799,6 +799,36 @@ fn gradle_deps(build: &Path) -> Vec<Dep> {
 
 // ---- entry point ----------------------------------------------------------
 
+/// Does `dir` look like a project root (one of the supported manifests)?
+pub fn is_project_root(dir: &Path) -> bool {
+    const NAMES: &[&str] = &[
+        "Cargo.toml",
+        "pyproject.toml",
+        "requirements.txt",
+        "pubspec.yaml",
+        "package.json",
+        "go.mod",
+        "composer.json",
+        "Gemfile",
+        "pom.xml",
+        "build.gradle",
+        "build.gradle.kts",
+    ];
+    if NAMES.iter().any(|n| dir.join(n).is_file()) {
+        return true;
+    }
+    // C# projects: any *.csproj
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return false;
+    };
+    entries.flatten().any(|e| {
+        e.path()
+            .extension()
+            .map(|x| x == "csproj")
+            .unwrap_or(false)
+    })
+}
+
 /// Scan `root` recursively and return every direct dependency found.
 pub fn scan(root: &Path) -> Vec<Dep> {
     let files = discover(root);

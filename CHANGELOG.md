@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.23.0 - 2026-12-04
+Feature (roadmap #2, inspired by CodeGraph's "graph"): **portfolio mode**.
+
+- `--portfolio DIR` scans every project under DIR (≤5 levels, ≤200 projects,
+  build/VCS dirs skipped) and aggregates: per-project summary, the union of
+  outdated deps with a per-project breakdown, and dependencies shared by 2+
+  projects with every version in use.
+- `--json`: `{projects[], shared[], outdated[]}`. Text report adds
+  `outdated across the portfolio` and `shared dependencies` sections plus
+  `HAS-UNUSED` / `TIMED OUT` markers.
+- Exit codes follow single-project mode: `1` if any project had errors, `3` on
+  a deadline.
+- `manifest::is_project_root()` exposes manifest detection for discovery.
+- Docs: `--help`, README (en/ru) sections; roadmap #2 marked done.
+- tests: 81 (69 unit + 12 CLI).
+
 ## 0.22.0 - 2026-12-04
 Feature (roadmap #1, inspired by CodeGraph's "references"): **usage map**.
 

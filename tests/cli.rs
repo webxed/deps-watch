@@ -225,6 +225,46 @@ fn dashdash_shields_positional_from_global_flags() {
 }
 
 #[test]
+fn portfolio_mode_aggregates_projects() {
+    // A workspace with two dependency-free projects: stays fully offline.
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("target/cli-test/portfolio");
+    let _ = std::fs::remove_dir_all(&root);
+    for name in ["one", "two"] {
+        std::fs::create_dir_all(root.join(name)).unwrap();
+        std::fs::write(
+            root.join(name).join("Cargo.toml"),
+            format!("[package]\nname = \"{name}\"\nversion = \"0.1.0\"\n"),
+        )
+        .unwrap();
+    }
+    // Build noise must not be discovered as a project.
+    std::fs::create_dir_all(root.join("target/fake")).unwrap();
+    std::fs::write(root.join("target/fake/Cargo.toml"), "[package]\n").unwrap();
+
+    let out = run(&["--portfolio", root.to_str().unwrap(), "--no-cache", "--quiet"]);
+    assert_eq!(out.status.code(), Some(0), "status: {:?}", out.status);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("portfolio: 2 project(s)"), "stdout: {stdout}");
+    assert!(stdout.contains("one"), "stdout: {stdout}");
+    assert!(stdout.contains("two"), "stdout: {stdout}");
+
+    // JSON shape
+    let out = run(&[
+        "--portfolio",
+        root.to_str().unwrap(),
+        "--no-cache",
+        "--quiet",
+        "--json",
+    ]);
+    let v: serde_json::Value =
+        serde_json::from_str(&String::from_utf8_lossy(&out.stdout)).expect("valid JSON");
+    assert_eq!(v["projects"].as_array().unwrap().len(), 2);
+    assert!(v["shared"].is_array());
+    assert!(v["outdated"].is_array());
+}
+
+#[test]
 fn exit_code_1_on_registry_errors() {
     // Fully offline: a dead proxy makes every registry lookup fail fast.
     let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/dep-proj");

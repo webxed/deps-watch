@@ -148,6 +148,7 @@ deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 | `--security` | Check OSV.dev advisories for the current versions |
 | `--transitive` | Also check the whole lockfile graph (slower) |
 | `--usage` | Map where each dependency is imported/used; zero-reference deps are flagged `unused` |
+| `--portfolio DIR` | Scan every project under DIR and aggregate (shared deps, outdated union) |
 | `--timeout SECS` | Per-request timeout, connect+read+write (default 20) |
 | `--max-time SECS` | Soft overall deadline, checked between work items; remaining work is truncated (exit 3) |
 | `--proxy URL` | Egress proxy: `socks5://`, `socks4a://`, `http://`, `https://`; credentials inline |
@@ -317,6 +318,31 @@ $ deps-watch . --usage
 - Java/Maven is **not** checked (no reliable import syntax match) and is
   reported as `null`, never as `unused`.
 - Limits keep huge repos bounded: 20 000 files, 1 MiB per file, 64 MiB total.
+
+## Portfolio
+
+`--portfolio DIR` scans every project found under `DIR` (up to 5 levels deep, at
+most 200 projects, build/VCS directories skipped) and aggregates the results —
+the "who else is still on the old version?" question:
+
+```console
+$ deps-watch --portfolio ~/work
+portfolio: 12 project(s) | deps 61 | outdated 54 | errors 1
+  ~/work/api — deps 7 | outdated 2 | security 0 | errors 0
+  ~/work/web — deps 31 | outdated 12 | security 1 | errors 0 | HAS-UNUSED
+
+outdated across the portfolio:
+  [cargo] toml: 3 project(s) behind, latest 1.2.3+spec-1.1.0
+  [npm] lodash: 2 project(s) behind, latest 4.18.1
+
+shared dependencies (same dep in 2+ projects):
+  [cargo] serde: 1.0.229 ×2, 1.0.210 ×1
+```
+
+`--json` returns `{projects[], shared[], outdated[]}`: per-project counts,
+dependency versions with the projects using them, and the outdated union with a
+per-project breakdown. Exit codes match the single-project mode (`1` if any
+project had errors, `3` on deadline).
 
 ## Proxies and registry mirrors
 

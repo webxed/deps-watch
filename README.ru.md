@@ -152,6 +152,7 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 | `--security` | Проверить уязвимости OSV.dev для текущих версий |
 | `--transitive` | Проверить весь граф lockfile (медленнее) |
 | `--usage` | Карта использования: где каждая зависимость импортируется; без ссылок → `unused` |
+| `--portfolio DIR` | Просканировать все проекты под DIR и агрегировать (общие deps, union устаревших) |
 | `--timeout SECS` | Таймаут одного запроса, connect+read+write (по умолчанию 20) |
 | `--max-time SECS` | Мягкий общий дедлайн (проверяется между задачами); остаток работы обрезается (exit 3) |
 | `--proxy URL` | Прокси: `socks5://`, `socks4a://`, `http://`, `https://`; логин/пароль в URL |
@@ -227,6 +228,31 @@ $ deps-watch . --usage
   отдаётся как `null`, но никогда как `unused`.
 - Ограничения держат большие репозитории под контролем: 20 000 файлов,
   1 MiB на файл, 64 MiB суммарно.
+
+## Портфель проектов
+
+`--portfolio DIR` сканирует все проекты под `DIR` (до 5 уровней вглубь, максимум
+200 проектов, служебные каталоги сборки и VCS пропускаются) и агрегирует
+результат — ответ на вопрос «кто ещё сидит на старой версии?»:
+
+```console
+$ deps-watch --portfolio ~/work
+portfolio: 12 project(s) | deps 61 | outdated 54 | errors 1
+  ~/work/api — deps 7 | outdated 2 | security 0 | errors 0
+  ~/work/web — deps 31 | outdated 12 | security 1 | errors 0 | HAS-UNUSED
+
+outdated across the portfolio:
+  [cargo] toml: 3 project(s) behind, latest 1.2.3+spec-1.1.0
+  [npm] lodash: 2 project(s) behind, latest 4.18.1
+
+shared dependencies (same dep in 2+ projects):
+  [cargo] serde: 1.0.229 ×2, 1.0.210 ×1
+```
+
+`--json` отдаёт `{projects[], shared[], outdated[]}`: счётчики по проектам,
+версии зависимостей с перечнем использующих проектов и union устаревших с
+разбивкой по проектам. Коды выхода как в обычном режиме (`1` при ошибках, `3`
+при дедлайне).
 
 ## Прокси и мироры
 

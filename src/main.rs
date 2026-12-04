@@ -19,6 +19,8 @@ OPTIONS
   --usage              map where each dependency is imported/used in the code;
                        deps with zero references are flagged `unused`
                        (Rust/Python/Node/Dart/Go/PHP/C#/Ruby; Java is skipped)
+  --portfolio DIR      scan every project under DIR and aggregate: shared deps,
+                       union of outdated versions, per-project summary
   --timeout SECS       per-request timeout, connect+read+write (default 20)
   --max-time SECS      soft overall deadline, checked between work items;
                        remaining work is truncated (exit 3)
@@ -264,6 +266,7 @@ fn main() {
         "--cargo-registry",
         "--nexus",
         "--ca-cert",
+        "--portfolio",
     ];
     let mut expanded: Vec<String> = Vec::with_capacity(args.len());
     for a in &args {
@@ -293,6 +296,7 @@ fn main() {
     let mut cargo_registry: Option<String> = None;
     let mut nexus: Option<String> = None;
     let mut ca_cert: Option<String> = None;
+    let mut portfolio: Option<String> = None;
     let mut no_cache = false;
     let mut cache_ttl_secs = 3600u64;
     let mut cache_dir: Option<std::path::PathBuf> = None;
@@ -345,6 +349,10 @@ fn main() {
                 Some(v) => ca_cert = Some(v.to_string()),
                 None => eprintln!("hint: --ca-cert expects a PEM file; ignoring"),
             },
+            "--portfolio" => match next_value(&args, &mut i) {
+                Some(v) => portfolio = Some(v.to_string()),
+                None => eprintln!("hint: --portfolio expects a directory; ignoring"),
+            },
             "--" => only_positional = true,
             other if !only_positional && other.starts_with('-') && other != "-" => {
                 eprintln!("hint: unknown option `{other}`. Run `deps-watch --help`.");
@@ -359,9 +367,14 @@ fn main() {
         i += 1;
     }
 
-    let Some(project) = project else {
-        eprintln!("hint: missing <project> path. Run `deps-watch --help` for usage.");
-        std::process::exit(2);
+    // `--portfolio DIR` scans every project under DIR instead of one project.
+    let project = match (&project, &portfolio) {
+        (_, Some(dir)) => dir.clone(),
+        (Some(p), None) => p.clone(),
+        (None, None) => {
+            eprintln!("hint: missing <project> path. Run `deps-watch --help` for usage.");
+            std::process::exit(2);
+        }
     };
 
     if proxy.is_none() {
@@ -416,6 +429,33 @@ fn main() {
         timeout_secs: Some(timeout_secs),
         usage,
     };
+    // Portfolio mode: scan every project under the root and aggregate.
+    if let Some(dir) = portfolio {
+        let entries = deps_watch::portfolio::run(std::path::Path::new(&dir), &opts);
+        deps_watch::cache::save();
+        if json_mode {
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&deps_watch::portfolio::to_json(&entries))
+                    .unwrap_or_default()
+            );
+        } else {
+            print!("{}", deps_watch::portfolio::to_text(&entries));
+        }
+        let timed_out = entries.iter().any(|e| e.report.timed_out);
+        let failed: usize = entries
+            .iter()
+            .map(|e| e.report.errors + e.report.security_errors)
+            .sum();
+        std::process::exit(if timed_out {
+            3
+        } else if failed == 0 {
+            0
+        } else {
+            1
+        });
+    }
+
     let report = deps_watch::scan::run(std::path::Path::new(&project), &opts);
     deps_watch::cache::save();
 
