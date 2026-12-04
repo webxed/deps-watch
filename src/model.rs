@@ -36,6 +36,9 @@ pub struct Outdated {
     pub repo: Option<String>,
     pub bump: Option<Bump>,
     pub changelog: Option<String>,
+    /// Source references (`--usage`). `None` = not requested or not checkable
+    /// for this ecosystem (an empty `Usage` means "checked, never referenced").
+    pub usage: Option<crate::usage::Usage>,
 }
 
 /// A security advisory affecting a dependency version.
@@ -45,6 +48,14 @@ pub struct Vuln {
     pub summary: String,
     pub aliases: Vec<String>,
     pub severity: Option<String>,
+}
+
+/// A direct dependency that is declared but never referenced in the source.
+#[derive(Debug, Clone)]
+pub struct UnusedDep {
+    pub ecosystem: &'static str,
+    pub name: String,
+    pub current: String,
 }
 
 /// A dependency whose current version has known advisories.

@@ -19,7 +19,7 @@ flowchart TD
 
     SCAN["<b>scan.rs</b> — orchestrator<br/>progress → stderr · --timeout / --max-time · parallel workers"]
 
-    SCAN --> M["<b>1 · manifest.rs</b><br/>parse manifests of 9 ecosystems<br/>lockfiles → transitive graph"]
+    SCAN --> M["<b>1 · manifest.rs</b><br/>parse manifests of 9 ecosystems<br/>lockfiles → transitive graph<br/><b>usage.rs</b> (--usage) → source refs"]
     M --> R["<b>2 · registry.rs</b><br/>latest version per dependency"]
     R --> S["<b>3 · security.rs</b> (--security)<br/>OSV.dev advisories · --transitive"]
     S --> C["<b>4 · changelog.rs</b> (--changelogs)<br/>CHANGELOG from the dep's GitHub repo"]
@@ -50,6 +50,7 @@ The same picture in ASCII (renders everywhere):
  1 · MANIFESTS   manifest.rs
                  parse Cargo.toml / package.json / pom.xml / Gemfile / …
                  → direct deps;  lockfiles → transitive graph
+                 usage.rs (--usage) → source references per dep
                               │
                               ▼
  2 · REGISTRIES  registry.rs ◄── cache.rs (on-disk TTL)
@@ -66,7 +67,7 @@ The same picture in ASCII (renders everywhere):
                               │
         stages 2–4 go through ▼
  NETWORK       http.rs
-               rustls · HTTP/1.1 keep-alive pool · redirects · 8 MiB cap
+               rustls · HTTP/1.1 keep-alive pool · redirects · 32 MiB cap
                proxy: socks5 / socks4a / http / https · --ca-cert
                               │
                               ▼
@@ -146,6 +147,7 @@ deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 | `--changelogs` | Fetch changelogs for outdated dependencies |
 | `--security` | Check OSV.dev advisories for the current versions |
 | `--transitive` | Also check the whole lockfile graph (slower) |
+| `--usage` | Map where each dependency is imported/used; zero-reference deps are flagged `unused` |
 | `--timeout SECS` | Per-request timeout, connect+read+write (default 20) |
 | `--max-time SECS` | Soft overall deadline, checked between work items; remaining work is truncated (exit 3) |
 | `--proxy URL` | Egress proxy: `socks5://`, `socks4a://`, `http://`, `https://`; credentials inline |
@@ -175,7 +177,7 @@ hint instead of failing hard.
 
 `deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes one tool,
 `scan_dependencies` with arguments `project`, `include_changelogs`,
-`include_security`, `include_transitive`, `timeout_secs` and `max_time_secs`.
+`include_security`, `include_transitive`, `include_usage`, `timeout_secs` and `max_time_secs`.
 Requests are served on worker threads, so a long scan never blocks `ping` or
 other calls; unknown methods get a proper `-32601` error.
 
@@ -291,6 +293,30 @@ covers all nine registries. Findings appear under `security` in the JSON
 `"indirect": true` and are marked `(transitive)` in the text report. Failed OSV
 lookups are counted in `security_errors` — an OSV outage never looks like
 "zero vulnerabilities".
+
+## Usage map
+
+`--usage` answers "will this upgrade touch my code at all?". Each dependency is
+matched against the source tree (imports / `use` / `require` / quoted module
+specifiers — a lexical scan, no parser, no regex crate):
+
+```console
+$ deps-watch . --usage
+      usage: 6 referenced, 1 not referenced (0.01s)
+  [cargo] rand: 0.9 -> 0.10.4 [major] (unused)
+  [cargo] serde: 1 -> 1.0.229 [patch] (used in 1 file(s))
+  UNUSED [cargo] rand 0.9
+```
+
+- JSON: each `outdated` entry gets `usage: {references, files, unused}`, plus a
+  top-level `unused[]` list of declared-but-never-referenced deps — the removal
+  candidates. Both are `null`/empty without `--usage`.
+- Crate names are matched in both forms (`webpki-roots` → `webpki_roots`), and
+  generated trees (`target/`, `node_modules/`, `vendor/`, …) are skipped, so
+  build output never counts as usage.
+- Java/Maven is **not** checked (no reliable import syntax match) and is
+  reported as `null`, never as `unused`.
+- Limits keep huge repos bounded: 20 000 files, 1 MiB per file, 64 MiB total.
 
 ## Proxies and registry mirrors
 

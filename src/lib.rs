@@ -16,3 +16,4 @@ pub mod nexus;
 pub mod registry;
 pub mod scan;
 pub mod security;
+pub mod usage;

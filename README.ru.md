@@ -19,7 +19,7 @@ flowchart TD
 
     SCAN["<b>scan.rs</b> — оркестратор<br/>прогресс → stderr · --timeout / --max-time · параллельные воркеры"]
 
-    SCAN --> M["<b>1 · manifest.rs</b><br/>парсинг манифестов 9 экосистем<br/>lock-файлы → транзитивный граф"]
+    SCAN --> M["<b>1 · manifest.rs</b><br/>парсинг манифестов 9 экосистем<br/>lock-файлы → транзитивный граф<br/><b>usage.rs</b> (--usage) → ссылки в коде"]
     M --> R["<b>2 · registry.rs</b><br/>последняя версия каждой зависимости"]
     R --> S["<b>3 · security.rs</b> (--security)<br/>адвайзори OSV.dev · --transitive"]
     S --> C["<b>4 · changelog.rs</b> (--changelogs)<br/>CHANGELOG из GitHub-репозитория зависимости"]
@@ -50,6 +50,7 @@ flowchart TD
  1 · МАНИФЕСТЫ  manifest.rs
                 парсинг Cargo.toml / package.json / pom.xml / Gemfile / …
                 → прямые зависимости;  lock-файлы → транзитивный граф
+                usage.rs (--usage) → ссылки на зависимость в исходниках
                               │
                               ▼
  2 · РЕЕСТРЫ    registry.rs ◄── cache.rs (дисковый TTL-кэш)
@@ -66,7 +67,7 @@ flowchart TD
                               │
         стадии 2–4 идут через ▼
  СЕТЬ          http.rs
-               rustls · пул HTTP/1.1 keep-alive · редиректы · лимит 8 MiB
+               rustls · пул HTTP/1.1 keep-alive · редиректы · лимит 32 MiB
                прокси: socks5 / socks4a / http / https · --ca-cert
                               │
                               ▼
@@ -150,6 +151,7 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 | `--changelogs` | Подтянуть ченджлоги для устаревших зависимостей |
 | `--security` | Проверить уязвимости OSV.dev для текущих версий |
 | `--transitive` | Проверить весь граф lockfile (медленнее) |
+| `--usage` | Карта использования: где каждая зависимость импортируется; без ссылок → `unused` |
 | `--timeout SECS` | Таймаут одного запроса, connect+read+write (по умолчанию 20) |
 | `--max-time SECS` | Мягкий общий дедлайн (проверяется между задачами); остаток работы обрезается (exit 3) |
 | `--proxy URL` | Прокси: `socks5://`, `socks4a://`, `http://`, `https://`; логин/пароль в URL |
@@ -200,6 +202,32 @@ CVE и родные фиды остальных экосистем — один 
 `(transitive)` в тексте. Ошибки OSV считаются в `security_errors` — сбой OSV
 никогда не выглядит как «уязвимостей нет».
 
+## Карта использования
+
+`--usage` отвечает на вопрос «затронет ли апгрейд мой код вообще?». Каждая
+зависимость ищется по исходникам (импорты / `use` / `require` / строковые
+спецификаторы — лексический разбор, без парсеров и regex-крейтов):
+
+```console
+$ deps-watch . --usage
+      usage: 6 referenced, 1 not referenced (0.01s)
+  [cargo] rand: 0.9 -> 0.10.4 [major] (unused)
+  [cargo] serde: 1 -> 1.0.229 [patch] (used in 1 file(s))
+  UNUSED [cargo] rand 0.9
+```
+
+- JSON: у каждой записи `outdated` появляется `usage: {references, files,
+  unused}`, а в корне — список `unused[]` объявленных, но ни разу не
+  использованных зависимостей (кандидаты на удаление). Без `--usage` —
+  `null`/пусто.
+- Имена крейтов ищутся в обоих написаниях (`webpki-roots` → `webpki_roots`), а
+  сгенерированные каталоги (`target/`, `node_modules/`, `vendor/`, …)
+  пропускаются — артефакты сборки не считаются использованием.
+- Java/Maven **не** проверяется (нет надёжного сопоставления импортов) и
+  отдаётся как `null`, но никогда как `unused`.
+- Ограничения держат большие репозитории под контролем: 20 000 файлов,
+  1 MiB на файл, 64 MiB суммарно.
+
 ## Прокси и мироры
 
 - `--proxy URL` — исходящий прокси SOCKS5 / SOCKS4a / HTTP / HTTPS (CONNECT) для
@@ -249,7 +277,7 @@ CVE и родные фиды остальных экосистем — один 
 
 `deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструмент
 `scan_dependencies` с аргументами `project`, `include_changelogs`,
-`include_security`, `include_transitive`, `timeout_secs`, `max_time_secs`.
+`include_security`, `include_transitive`, `include_usage`, `timeout_secs`, `max_time_secs`.
 Запросы обрабатываются в рабочих потоках: долгий скан не блокирует `ping` и
 другие вызовы; неизвестные методы получают корректную ошибку `-32601`.
 

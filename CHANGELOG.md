@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.22.0 - 2026-12-04
+Feature (roadmap #1, inspired by CodeGraph's "references"): **usage map**.
+
+- `--usage`: lexical scan of the source tree reports, per dependency, how many
+  lines reference it and in which files — no parser, no `regex` crate.
+  Matched forms: `use` / `extern crate` (Rust, dashes→underscores), `import` /
+  `from` (Python), quoted specifiers + `require` (Node, Go), `package:` (Dart),
+  `use` / `new` (PHP, namespace-normalized), `using` (C#), `require` (Ruby).
+- Zero references → the dep is flagged `unused` in the text report, marked on
+  its `outdated` line, and listed in the new top-level `unused[]` array (removal
+  candidates). Java/Maven is not matched and reports `usage: null`, never
+  "unused".
+- JSON: each `outdated` entry gains `usage: {references, files, unused}`;
+  schema updated (`required` now includes `usage` and `unused`).
+- Safety limits: 20 000 files, 1 MiB per file, 64 MiB total; generated trees
+  (`target/`, `node_modules/`, `vendor/`, `dist/`, `.venv/`, …) are skipped.
+- MCP: `scan_dependencies` gains `include_usage`.
+- Docs: `--help`, README (en/ru) sections + architecture diagrams; stale "8 MiB
+  cap" corrected to 32 MiB.
+- tests: 77 (66 unit + 11 CLI).
+
 ## 0.21.0 - 2026-12-04
 - Authors: `DeepSeek 4.1 (co-author)` → **DeepSeek Harness & Brothers**
   (`Cargo.toml` authors and both READMEs).

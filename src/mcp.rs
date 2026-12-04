@@ -124,6 +124,7 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "include_changelogs": { "type": "boolean", "description": "Fetch changelogs for outdated deps" },
                         "include_security": { "type": "boolean", "description": "Check security advisories (OSV.dev / RustSec) for current versions" },
                         "include_transitive": { "type": "boolean", "description": "Also check the whole lockfile dependency graph for advisories" },
+                        "include_usage": { "type": "boolean", "description": "Report source references per dependency (where it is imported/used); deps with zero references are flagged unused" },
                         "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds for this call only (default 20)" },
                         "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items, an in-flight request is not interrupted; truncated scans report timed_out" }
                     },
@@ -168,6 +169,10 @@ fn call_tool(params: Option<&Value>) -> Value {
                 .get("include_transitive")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
+            let with_usage = args
+                .get("include_usage")
+                .and_then(|x| x.as_bool())
+                .unwrap_or(false);
             // Per-call timeout: applied to this scan's worker threads only, so
             // concurrent calls never overwrite each other's network settings.
             let timeout_secs = args.get("timeout_secs").and_then(|x| x.as_u64());
@@ -183,6 +188,7 @@ fn call_tool(params: Option<&Value>) -> Value {
                 quiet: true,
                 deadline,
                 timeout_secs,
+                usage: with_usage,
             };
             let report = scan::run(Path::new(project), &opts);
             crate::cache::save();

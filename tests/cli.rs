@@ -40,6 +40,23 @@ fn help_and_version() {
 }
 
 #[test]
+fn usage_flag_is_documented_and_accepted() {
+    let out = run(&["--help"]);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("--usage"), "help must document --usage");
+
+    // A project with a dependency-free manifest: the scan stays offline, and
+    // --usage must be accepted (exit 2 would mean "unknown option").
+    let dir = tmp_project();
+    let out = run(&[dir.to_str().unwrap(), "--usage", "--no-cache", "--quiet", "--json"]);
+    assert_eq!(out.status.code(), Some(0), "{:?}", out.status);
+    let report: serde_json::Value =
+        serde_json::from_str(&String::from_utf8_lossy(&out.stdout)).expect("valid JSON report");
+    assert_eq!(report["errors"], 0);
+    assert_eq!(report["outdated"].as_array().unwrap().len(), 0);
+}
+
+#[test]
 fn bare_invocation_prints_help() {
     let out = run(&[]);
     assert!(out.status.success());

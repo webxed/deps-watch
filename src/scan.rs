@@ -22,6 +22,8 @@ pub struct Options {
     pub transitive: bool,
     pub quiet: bool,
     pub deadline: Option<Instant>,
+    /// Count source references per dependency (`--usage`).
+    pub usage: bool,
     /// Per-request network timeout for this scan only (`None` = process default).
     /// Applied per worker thread, so concurrent scans never share it.
     pub timeout_secs: Option<u64>,
@@ -36,6 +38,8 @@ pub struct Report {
     pub errors: usize,
     pub security_errors: usize,
     pub timed_out: bool,
+    /// Declared deps with zero source references (`--usage` only).
+    pub unused: Vec<crate::model::UnusedDep>,
 }
 
 fn workers() -> usize {
@@ -47,6 +51,25 @@ fn workers() -> usize {
 
 fn past_deadline(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
+}
+
+/// Reference counts for one dependency.
+///
+/// `None` means "not checked" (flag off, or the ecosystem is not matchable),
+/// while `Some(Usage::default())` means "checked and never referenced".
+fn usage_for(
+    map: &std::collections::HashMap<(String, String), crate::usage::Usage>,
+    enabled: bool,
+    dep: &crate::model::Dep,
+) -> Option<crate::usage::Usage> {
+    if !enabled || !crate::usage::supported(dep.ecosystem) {
+        return None;
+    }
+    Some(
+        map.get(&(dep.ecosystem.to_string(), dep.name.clone()))
+            .cloned()
+            .unwrap_or_default(),
+    )
 }
 
 /// Direct deps plus (optionally) the whole lockfile graph, de-duplicated.
@@ -101,6 +124,40 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         t.elapsed().as_secs_f64()
     ));
 
+    // Usage map (no network): which deps are actually referenced in the code.
+    let usage_map = if opts.usage {
+        let t = Instant::now();
+        let map = crate::usage::scan(project, &deps);
+        let checkable = deps
+            .iter()
+            .filter(|d| crate::usage::supported(d.ecosystem))
+            .count();
+        let referenced = map.len();
+        let unused = checkable.saturating_sub(referenced);
+        log(format!(
+            "      usage: {referenced} referenced, {unused} not referenced ({:.2}s)",
+            t.elapsed().as_secs_f64()
+        ));
+        map
+    } else {
+        std::collections::HashMap::new()
+    };
+    let usage_ref = &usage_map;
+    let want_usage = opts.usage;
+    // Declared deps that no source file references: removal candidates.
+    let unused_deps: Vec<crate::model::UnusedDep> = deps
+        .iter()
+        .filter(|d| crate::usage::supported(d.ecosystem))
+        .filter(|d| {
+            !usage_map.contains_key(&(d.ecosystem.to_string(), d.name.clone()))
+        })
+        .map(|d| crate::model::UnusedDep {
+            ecosystem: d.ecosystem,
+            name: d.name.clone(),
+            current: d.current.clone(),
+        })
+        .collect();
+
     let n = workers();
     let deps_ref = &deps;
 
@@ -153,6 +210,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                                         repo,
                                         bump: classify(&d.current, &latest),
                                         changelog: None,
+                                        usage: usage_for(usage_ref, want_usage, d),
                                     });
                                 }
                             }
@@ -318,6 +376,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         errors: errors.load(Ordering::Relaxed),
         security_errors: sec_errors.load(Ordering::Relaxed),
         timed_out,
+        unused: if opts.usage { unused_deps } else { Vec::new() },
     }
 }
 
@@ -374,6 +433,16 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "bump": o.bump.map(|b| b.as_str()),
             "repo": o.repo.as_deref(),
             "changelog": o.changelog.as_deref(),
+            "usage": o.usage.as_ref().map(|u| serde_json::json!({
+                "references": u.references,
+                "files": u.files,
+                "unused": u.is_unused(),
+            })),
+        })).collect::<Vec<_>>(),
+        "unused": report.unused.iter().map(|u| serde_json::json!({
+            "ecosystem": u.ecosystem,
+            "name": u.name,
+            "current": u.current,
         })).collect::<Vec<_>>(),
         "security": report.security.iter().map(|f| serde_json::json!({
             "ecosystem": f.ecosystem,
@@ -392,14 +461,22 @@ pub fn to_json(report: &Report) -> serde_json::Value {
 
 /// Human-readable summary.
 pub fn to_text(report: &Report) -> String {
+    let checked_usage = report.outdated.iter().any(|o| o.usage.is_some())
+        || !report.unused.is_empty();
+    let unused = report.unused.len();
     let mut out = format!(
-        "project: {}\nscanned: {} | outdated: {} | security findings: {} | errors: {} | security errors: {}{}\n",
+        "project: {}\nscanned: {} | outdated: {} | security findings: {} | errors: {} | security errors: {}{}{}\n",
         report.project,
         report.total,
         report.outdated.len(),
         report.security.len(),
         report.errors,
         report.security_errors,
+        if checked_usage {
+            format!(" | unused: {unused}")
+        } else {
+            String::new()
+        },
         if report.timed_out { " | TIMED OUT" } else { "" }
     );
     for o in &report.outdated {
@@ -407,9 +484,20 @@ pub fn to_text(report: &Report) -> String {
             .bump
             .map(|b| format!(" [{}]", b.as_str()))
             .unwrap_or_default();
+        let usage = match &o.usage {
+            Some(u) if u.is_unused() => " (unused)".to_string(),
+            Some(u) => format!(" (used in {} file(s))", u.files.len()),
+            None => String::new(),
+        };
         out.push_str(&format!(
-            "  [{}] {}: {} -> {}{}\n",
-            o.ecosystem, o.name, o.current, o.latest, bump
+            "  [{}] {}: {} -> {}{}{}\n",
+            o.ecosystem, o.name, o.current, o.latest, bump, usage
+        ));
+    }
+    for u in &report.unused {
+        out.push_str(&format!(
+            "  UNUSED [{}] {} {}\n",
+            u.ecosystem, u.name, u.current
         ));
     }
     for f in &report.security {
@@ -465,7 +553,11 @@ mod tests {
                 latest: "2.0.0".to_string(),
                 repo: None,
                 bump: Some(Bump::Major),
-                changelog: None,
+                 changelog: None,
+                usage: Some(crate::usage::Usage {
+                    references: 3,
+                    files: vec!["src/a.rs".to_string()],
+                }),
             }],
             security: vec![SecurityFinding {
                 ecosystem: "cargo",
@@ -482,11 +574,18 @@ mod tests {
             errors: 0,
             security_errors: 1,
             timed_out: false,
+            unused: vec![crate::model::UnusedDep {
+                ecosystem: "cargo",
+                name: "gone".to_string(),
+                current: "0.1.0".to_string(),
+            }],
         };
         let j = to_json(&report);
         assert_eq!(j["total"], 2);
         assert_eq!(j["security_errors"], 1);
         assert_eq!(j["outdated"][0]["bump"], "major");
+        assert_eq!(j["outdated"][0]["usage"]["references"], 3);
+        assert_eq!(j["outdated"][0]["usage"]["unused"], false);
         assert_eq!(j["security"][0]["indirect"], true);
         assert_eq!(j["security"][0]["vulns"][0]["id"], "RUSTSEC-1");
 
@@ -494,5 +593,9 @@ mod tests {
         assert!(t.contains("security errors: 1"));
         assert!(t.contains("(transitive)"));
         assert!(t.contains("[cargo] x: 1.0.0 -> 2.0.0 [major]"));
+        assert!(t.contains("(used in 1 file(s))"));
+        assert!(t.contains("| unused: 1"));
+        assert!(t.contains("UNUSED [cargo] gone 0.1.0"));
+        assert_eq!(j["unused"][0]["name"], "gone");
     }
 }

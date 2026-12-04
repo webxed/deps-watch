@@ -1,0 +1,397 @@
+//! Usage map: where each dependency is actually referenced in the source tree.
+//!
+//! Idea borrowed from CodeGraph's "references" concept (see README
+//! acknowledgements): instead of comparing versions blindly, tell the user
+//! whether an upgrade touches any code at all. A dependency with zero
+//! references is a safe candidate for removal.
+//!
+//! Scanning is deliberately lexical: no parsing, no regex crate, and no false
+//! "unused" verdict for ecosystems we cannot match reliably (Java), which are
+//! reported as "not checked" instead.
+//!
+//! All limits exist so a scan of a huge repository cannot hang: at most
+//! `MAX_FILES` files, `MAX_FILE_BYTES` per file and `MAX_TOTAL_BYTES` overall.
+
+use crate::model::Dep;
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+
+/// Directories that never contain first-party source.
+const SKIP_DIRS: &[&str] = &[
+    "target",
+    "node_modules",
+    "vendor",
+    ".git",
+    ".hg",
+    ".svn",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "build",
+    "dist",
+    "out",
+    ".dart_tool",
+    ".gradle",
+    "obj",
+    "bin",
+    "Pods",
+    "coverage",
+    ".next",
+    ".nuxt",
+    ".idea",
+    ".vscode",
+];
+
+const MAX_FILES: usize = 20_000;
+const MAX_FILE_BYTES: u64 = 1024 * 1024;
+const MAX_TOTAL_BYTES: usize = 64 * 1024 * 1024;
+/// Per-file reference cap, so a generated file cannot dominate the count.
+const MAX_REFS_PER_FILE: usize = 1_000;
+
+/// References to one dependency: how many lines mention it, in which files.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Usage {
+    pub references: usize,
+    pub files: Vec<String>,
+}
+
+impl Usage {
+    pub fn is_unused(&self) -> bool {
+        self.references == 0
+    }
+}
+
+/// Ecosystems whose imports we can match reliably.
+pub fn supported(ecosystem: &str) -> bool {
+    matches!(
+        ecosystem,
+        "cargo" | "pypi" | "npm" | "pubdev" | "go" | "composer" | "nuget" | "ruby"
+    )
+}
+
+fn extensions(ecosystem: &str) -> &'static [&'static str] {
+    match ecosystem {
+        "cargo" => &["rs"],
+        "pypi" => &["py", "pyi"],
+        "npm" => &["js", "jsx", "ts", "tsx", "mjs", "cjs", "vue", "svelte"],
+        "pubdev" => &["dart"],
+        "go" => &["go"],
+        "composer" => &["php"],
+        "nuget" => &["cs", "fs", "vb"],
+        "ruby" => &["rb"],
+        _ => &[],
+    }
+}
+
+fn walk(dir: &Path, out: &mut Vec<PathBuf>, budget: &mut usize) {
+    if *budget == 0 {
+        return;
+    }
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+    // Deterministic order keeps reports stable across runs and machines.
+    paths.sort();
+    for path in paths {
+        if *budget == 0 {
+            return;
+        }
+        if path.is_dir() {
+            let name = path
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or_default()
+                .to_string();
+            if name.starts_with('.') || SKIP_DIRS.contains(&name.as_str()) {
+                continue;
+            }
+            walk(&path, out, budget);
+        } else if path.is_file() {
+            out.push(path);
+            *budget -= 1;
+        }
+    }
+}
+
+fn is_ident(ch: char) -> bool {
+    ch.is_alphanumeric() || ch == '_'
+}
+
+/// `name` appears as a standalone identifier (not a prefix of `name_other`).
+fn ident_at(line: &str, name: &str) -> bool {
+    let mut from = 0;
+    while let Some(pos) = line[from..].find(name) {
+        let start = from + pos;
+        let before_ok = line[..start]
+            .chars()
+            .next_back()
+            .map(|c| !is_ident(c))
+            .unwrap_or(true);
+        let end = start + name.len();
+        let after_ok = line[end..]
+            .chars()
+            .next()
+            .map(|c| !is_ident(c))
+            .unwrap_or(true);
+        if before_ok && after_ok {
+            return true;
+        }
+        from = start + name.len().max(1);
+        if from >= line.len() {
+            break;
+        }
+    }
+    false
+}
+
+/// `name` appears as a quoted module specifier, optionally with a subpath.
+fn quoted_at(line: &str, name: &str) -> bool {
+    for quote in ['"', '\''] {
+        let needle = format!("{quote}{name}");
+        let mut from = 0;
+        while let Some(pos) = line[from..].find(&needle) {
+            let after = from + pos + needle.len();
+            let ok = line[after..]
+                .chars()
+                .next()
+                .map(|c| c == quote || c == '/')
+                .unwrap_or(false);
+            if ok {
+                return true;
+            }
+            from = after;
+            if from >= line.len() {
+                break;
+            }
+        }
+    }
+    false
+}
+
+fn starts_with_kw(line: &str, kws: &[&str]) -> bool {
+    let t = line.trim_start();
+    kws.iter().any(|k| t.starts_with(k))
+}
+
+/// Does this source line reference `dep`?
+fn line_hits(line: &str, dep: &Dep) -> bool {
+    match dep.ecosystem {
+        "cargo" => {
+            // Crate names use dashes in Cargo.toml but underscores in Rust code
+            // (`webpki-roots` → `webpki_roots`), so accept both forms.
+            let dashed = dep.name.strip_prefix("r#").unwrap_or(&dep.name);
+            let underscored = dashed.replace('-', "_");
+            let ident = ident_at(line, dashed) || ident_at(line, &underscored);
+            let path = line.contains(&format!("{underscored}::"))
+                || line.contains(&format!("{dashed}::"));
+            ident
+                && (path
+                    || line.contains("use ")
+                    || line.contains("extern crate"))
+        }
+        "pypi" => {
+            let ident = dep.name.replace('-', "_").to_lowercase();
+            let lower = line.to_lowercase();
+            starts_with_kw(&lower, &["import ", "from "])
+                && (ident_at(&lower, &ident) || lower.contains(&format!("import {ident},")))
+        }
+        "npm" => quoted_at(line, &dep.name),
+        "pubdev" => line.contains(&format!("package:{}/", dep.name)),
+        "go" => quoted_at(line, &dep.name),
+        "composer" => {
+            // `vendor/pkg` → `use Vendor\Pkg` / `new Vendor\Pkg\...`.
+            // Namespaces drop dashes, so compare with separators normalized away:
+            // symfony/http-foundation → "symfonyhttpfoundation".
+            let (vendor, pkg) = match dep.name.split_once('/') {
+                Some((v, p)) => (v, p),
+                None => ("", dep.name.as_str()),
+            };
+            let needle: String = format!("{vendor}{pkg}")
+                .to_lowercase()
+                .chars()
+                .filter(|c| c.is_alphanumeric())
+                .collect();
+            if needle.is_empty() {
+                return false;
+            }
+            let lower = line.to_lowercase();
+            if !starts_with_kw(&lower, &["use ", "new ", "extends ", "implements "]) {
+                return false;
+            }
+            let flat: String = lower.chars().filter(|c| c.is_alphanumeric()).collect();
+            flat.contains(&needle)
+        }
+        "nuget" => {
+            let lower = line.to_lowercase();
+            lower.contains(&format!("using {}", dep.name.to_lowercase()))
+        }
+        "ruby" => quoted_at(line, &dep.name),
+        _ => false,
+    }
+}
+
+/// Count references to every supported dependency, keyed by `(ecosystem, name)`.
+/// Dependencies with zero references are absent from the map.
+pub fn scan(project: &Path, deps: &[Dep]) -> HashMap<(String, String), Usage> {
+    let mut result: HashMap<(String, String), Usage> = HashMap::new();
+    let wanted: Vec<&Dep> = deps.iter().filter(|d| supported(d.ecosystem)).collect();
+    if wanted.is_empty() {
+        return result;
+    }
+
+    let mut files = Vec::new();
+    let mut budget = MAX_FILES;
+    walk(project, &mut files, &mut budget);
+
+    let mut total_bytes = 0usize;
+    for path in files {
+        let ext = path
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or_default()
+            .to_lowercase();
+        let here: Vec<&&Dep> = wanted
+            .iter()
+            .filter(|d| extensions(d.ecosystem).contains(&ext.as_str()))
+            .collect();
+        if here.is_empty() {
+            continue;
+        }
+        let size = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(u64::MAX);
+        if size > MAX_FILE_BYTES {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(&path) else {
+            continue;
+        };
+        total_bytes += text.len();
+        if total_bytes > MAX_TOTAL_BYTES {
+            break;
+        }
+        let rel = path
+            .strip_prefix(project)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        for dep in here {
+            let mut hits = 0usize;
+            for line in text.lines() {
+                if hits >= MAX_REFS_PER_FILE {
+                    break;
+                }
+                if line_hits(line, dep) {
+                    hits += 1;
+                }
+            }
+            if hits > 0 {
+                let entry = result
+                    .entry((dep.ecosystem.to_string(), dep.name.clone()))
+                    .or_default();
+                entry.references += hits;
+                entry.files.push(rel.clone());
+            }
+        }
+    }
+
+    for usage in result.values_mut() {
+        usage.files.sort();
+        usage.files.dedup();
+    }
+    result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn dep(eco: &'static str, name: &str) -> Dep {
+        Dep {
+            ecosystem: eco,
+            name: name.to_string(),
+            current: "1.0.0".to_string(),
+            file: "Cargo.toml".to_string(),
+            indirect: false,
+        }
+    }
+
+    #[test]
+    fn ident_matching_respects_boundaries() {
+        assert!(ident_at("use serde::Serialize;", "serde"));
+        assert!(!ident_at("use serde_json::Value;", "serde"));
+        assert!(ident_at("serialize(serde)", "serde"));
+        assert!(!ident_at("myserde_thing", "serde"));
+    }
+
+    #[test]
+    fn quoted_matching_allows_subpaths() {
+        assert!(quoted_at("import x from 'lodash';", "lodash"));
+        assert!(quoted_at("const x = require(\"lodash/fp\");", "lodash"));
+        assert!(!quoted_at("import x from 'lodash-es';", "lodash"));
+    }
+
+    #[test]
+    fn line_hits_per_ecosystem() {
+        assert!(line_hits("use anyhow::Result;", &dep("cargo", "anyhow")));
+        assert!(!line_hits("let x = 1;", &dep("cargo", "anyhow")));
+        // Cargo.toml dashes map to underscores in Rust code.
+        assert!(line_hits(
+            "roots.extend(webpki_roots::TLS_SERVER_ROOTS);",
+            &dep("cargo", "webpki-roots")
+        ));
+        assert!(line_hits("use serde_yaml::Value;", &dep("cargo", "serde_yaml")));
+        assert!(line_hits("from requests.auth import Basic", &dep("pypi", "requests")));
+        assert!(line_hits("import numpy as np", &dep("pypi", "numpy")));
+        assert!(!line_hits("x = 1", &dep("pypi", "numpy")));
+        assert!(line_hits("import 'package:flutter/material.dart';", &dep("pubdev", "flutter")));
+        assert!(line_hits("using Newtonsoft.Json;", &dep("nuget", "Newtonsoft.Json")));
+        assert!(!line_hits(
+            "use Symfony\\Component\\HttpFoundation\\Request;",
+            &dep("composer", "symfony/http-foundation")
+        ));
+        assert!(line_hits("use Symfony\\HttpFoundation\\Request;", &dep("composer", "symfony/http-foundation")));
+        assert!(line_hits("require 'rails'", &dep("ruby", "rails")));
+        assert!(line_hits("import \"github.com/pkg/errors\"", &dep("go", "github.com/pkg/errors")));
+    }
+
+    #[test]
+    fn scans_project_tree() {
+        let root = std::env::temp_dir().join(format!("dw-usage-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("src")).unwrap();
+        std::fs::create_dir_all(root.join("target")).unwrap();
+        std::fs::write(
+            root.join("src/main.rs"),
+            "use anyhow::Result;\nuse anyhow::Context;\nfn main() {}\n",
+        )
+        .unwrap();
+        std::fs::write(root.join("target/generated.rs"), "use anyhow::Result;\n").unwrap();
+        std::fs::write(root.join("src/app.py"), "import requests\nprint(requests)\n").unwrap();
+
+        let deps = vec![
+            dep("cargo", "anyhow"),
+            dep("cargo", "unused-crate"),
+            dep("pypi", "requests"),
+            dep("java", "guava"),
+        ];
+        let map = scan(&root, &deps);
+
+        let anyhow = &map[&("cargo".to_string(), "anyhow".to_string())];
+        assert_eq!(anyhow.references, 2);
+        assert_eq!(anyhow.files, vec!["src/main.rs".to_string()]);
+        // `target/` is skipped, so generated code never counts.
+        assert!(!map.contains_key(&("cargo".to_string(), "unused-crate".to_string())));
+        assert!(map.contains_key(&("pypi".to_string(), "requests".to_string())));
+        assert!(!map.contains_key(&("java".to_string(), "guava".to_string())));
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn java_is_not_checked() {
+        assert!(!supported("java"));
+        assert!(!supported("maven"));
+        assert!(supported("cargo"));
+        assert!(supported("nuget"));
+    }
+}

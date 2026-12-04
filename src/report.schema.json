@@ -5,7 +5,7 @@
   "description": "Report printed by `deps-watch <project> --json`. Progress goes to stderr; this document is on stdout.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security"],
+  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security", "unused"],
   "properties": {
     "project": { "type": "string", "description": "Absolute project path" },
     "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
@@ -17,7 +17,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog"],
+        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage"],
         "properties": {
           "ecosystem": {
             "type": "string",
@@ -32,7 +32,29 @@
             "description": "SemVer bump class; pre-1.0 minor bumps count as major"
           },
           "repo": { "type": ["string", "null"], "description": "Source repository URL, if known" },
-          "changelog": { "type": ["string", "null"], "description": "Changelog snippet when --changelogs is used" }
+          "changelog": { "type": ["string", "null"], "description": "Changelog snippet when --changelogs is used" },
+          "usage": {
+            "type": ["object", "null"],
+            "description": "Source-reference map when --usage is used; null when not requested or not checkable (Java)",
+            "additionalProperties": false,
+            "required": ["references", "files", "unused"],
+            "properties": {
+              "references": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Matching source lines (imports / use / require)"
+              },
+              "files": {
+                "type": "array",
+                 "items": { "type": "string" },
+                "description": "Project-relative files that reference the dependency"
+              },
+              "unused": {
+                "type": "boolean",
+                "description": "True when zero references were found — a removal candidate"
+              }
+            }
+          }
         }
       }
     },
@@ -61,6 +83,20 @@
               }
             }
           }
+        }
+      }
+    },
+    "unused": {
+      "type": "array",
+      "description": "Declared deps with zero source references (--usage). Always empty without --usage; Java is not checked.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "current"],
+        "properties": {
+          "ecosystem": { "type": "string" },
+          "name": { "type": "string" },
+          "current": { "type": "string" }
         }
       }
     }

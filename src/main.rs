@@ -16,6 +16,9 @@ OPTIONS
   --changelogs         fetch changelogs for outdated dependencies
   --security           check OSV.dev advisories for the current versions
   --transitive         also check the whole lockfile graph (slower)
+  --usage              map where each dependency is imported/used in the code;
+                       deps with zero references are flagged `unused`
+                       (Rust/Python/Node/Dart/Go/PHP/C#/Ruby; Java is skipped)
   --timeout SECS       per-request timeout, connect+read+write (default 20)
   --max-time SECS      soft overall deadline, checked between work items;
                        remaining work is truncated (exit 3)
@@ -282,6 +285,7 @@ fn main() {
     let mut changelogs = false;
     let mut security = false;
     let mut transitive = false;
+    let mut usage = false;
     let mut quiet = false;
     let mut timeout_secs = 20u64;
     let mut max_time_secs = 0u64;
@@ -301,6 +305,7 @@ fn main() {
             "--changelogs" => changelogs = true,
             "--security" => security = true,
             "--transitive" => transitive = true,
+            "--usage" => usage = true,
             "--quiet" | "-q" => quiet = true,
             "--no-cache" => no_cache = true,
             "--timeout" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
@@ -409,6 +414,7 @@ fn main() {
         quiet,
         deadline,
         timeout_secs: Some(timeout_secs),
+        usage,
     };
     let report = deps_watch::scan::run(std::path::Path::new(&project), &opts);
     deps_watch::cache::save();
