@@ -1,0 +1,26 @@
+# Pinned coverage corpus. One project per line:
+#   slug|repo|ref|ecosystem|subdir|source|min_deps|note
+#
+# `ref` is a full commit SHA, so a fetch is reproducible. `subdir` is the
+# project root inside the archive ("." = root). `source` is `top100` when the
+# repository is in
+# https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md,
+# otherwise `extended` (see README for why). `min_deps` is the minimum number
+# of parsed dependencies; 0 documents a manifest that declares none.
+#
+# Notes must not contain a pipe character.
+react|react/react|1b7f0e2940856d3bf7aaf4be97b5f236691feec3|npm|.|top100|1|package.json
+vue|vuejs/vue|9e88707940088cb1f4cd7dd210c9168a50dc347c|npm|.|top100|1|legacy Vue 2 manifest
+markitdown|microsoft/markitdown|06dd724d5ea980f03a25de87a02f5d25c68addd3|pypi|packages/markitdown|top100|0|deps use PEP 440 ranges and bare names that parse_req does not read (known gap)
+yt-dlp|yt-dlp/yt-dlp|6f132dc1cedc22e6349cfb42442b727f3f9a3148|pypi|.|top100|0|deps live in optional-dependencies, which the parser ignores
+ollama|ollama/ollama|0171099db251312e8f9c169d8acee51194338439|go|.|top100|1|go.mod and go.sum
+codex|openai/codex|573bd1e1bd57ac977742f6c11159b02a48a01602|cargo|codex-rs|top100|1|Cargo workspace in codex-rs
+axios|axios/axios|1ac7a189c416c7ce37a3d876e3c04c20dcc79627|npm|.|extended|1|plain npm library
+home-assistant|home-assistant/core|a21fa3df3f2c79c743ff5fba928821166df9e068|pypi|.|extended|1|requirements_all.txt with a large pin set
+tauri|tauri-apps/tauri|28cd906810f914aa2683a492612dce540e7d1f05|cargo|.|extended|1|Cargo workspace
+tauri-v1|tauri-apps/tauri|0af553da72a2b2fcb951ee83963e9463496f1a82|cargo|.|extended|1|Tauri 1.x snapshot with an older dependency tree
+composer|composer/composer|479ab66d85de574d177d0f822521272f87781598|composer|.|extended|1|composer.json (PHP is absent from the Top-100)
+commons-text|apache/commons-text|b62ceb4d1be15c248f59065911d0b13004bac15d|maven|.|extended|1|pom.xml (Maven is absent from the Top-100)
+sinatra|sinatra/sinatra|2e3f79139154b8bfdaad7ad516f35dcb0e70446a|ruby|.|extended|1|Gemfile and gemspec (Ruby is absent from the Top-100)
+localsend|localsend/localsend|0b4639adc39535ced99478feb5f634c5022332a8|pub|app|extended|1|Flutter app pubspec.yaml
+command-line-api|dotnet/command-line-api|b73d4e8a38cc615fedd1f0c8b16950fe5da073cc|nuget|.|extended|1|csproj with PackageReference and central versions (light NuGet stand-in)

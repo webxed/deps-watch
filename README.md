@@ -201,6 +201,9 @@ to it gives per-step seconds. `summary.txt` collects one row per project
 seconds). See [`demo/README.md`](demo/README.md) for what each mode costs and
 why the runs are split.
 
+For a reproducible, SHA-pinned regression corpus covering all nine ecosystems
+(including offline parsing checks), see [`testbed/`](testbed/).
+
 ## Usage
 
 ```bash
