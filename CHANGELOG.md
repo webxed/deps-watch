@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.27.0 - 2026-12-04
+The brand mark is now part of the application itself.
+
+- `--version` and `--help` open with the banner:
+  `●→ deps-watch <version>` plus the tagline line.
+- The mark is tinted with the accent colour (256-colour orange) only when
+  stdout is a real terminal; piped/logged output stays plain, so no ANSI codes
+  leak into CI logs or snapshot tests. `NO_COLOR` disables the tint too.
+- README (en/ru): Branding section documents the in-binary banner.
+- tests: 88; the version test now pins the mark, the tagline and the absence of
+  escape codes on a pipe.
+
 ## 0.26.0 - 2026-12-04
 Branding assets and README header.
 

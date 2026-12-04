@@ -1,5 +1,31 @@
 //! deps-watch CLI.
 
+use std::io::IsTerminal;
+
+/// Brand mark: three sources converging into one output (see `assets/`).
+const MARK: &str = "●→";
+/// One-line tagline under the banner.
+const TAGLINE: &str = "9 ecosystems · no git · one binary · CLI + MCP server";
+
+/// Accent colour for the mark, applied only when stdout is a real terminal and
+/// the user has not opted out (NO_COLOR). Piped output stays plain, so logs,
+/// greps and snapshot tests never see escape codes.
+fn mark() -> String {
+    let tty = std::io::stdout().is_terminal();
+    let no_color = std::env::var_os("NO_COLOR").is_some();
+    if tty && !no_color {
+        format!("\x1b[38;5;208m{MARK}\x1b[0m")
+    } else {
+        MARK.to_string()
+    }
+}
+
+/// `●→ deps-watch <version>` plus the tagline.
+fn print_banner() {
+    println!("{} deps-watch {}", mark(), env!("CARGO_PKG_VERSION"));
+    println!("   {TAGLINE}");
+}
+
 const HELP: &str = "\
 deps-watch — find dependency updates and security advisories for a project.
 
@@ -73,6 +99,8 @@ EXAMPLES
 ";
 
 fn print_help() {
+    print_banner();
+    println!();
     print!("{HELP}");
 }
 
@@ -235,7 +263,7 @@ fn main() {
         return;
     }
     if zone.iter().any(|a| a == "--version" || a == "-V") {
-        println!("deps-watch {}", env!("CARGO_PKG_VERSION"));
+        print_banner();
         return;
     }
     if zone.iter().any(|a| a == "--schema") || args[0] == "schema" {

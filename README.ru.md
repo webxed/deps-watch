@@ -454,6 +454,18 @@ DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` �
 | `assets/favicon.svg` | упрощение 16×16 (точка → стрелка) |
 | `assets/social-preview.png` | GitHub *Settings → Social preview* (1280×640) |
 
+Знак живёт и внутри бинарника: `deps-watch --version` и `--help` начинаются с
+
+```console
+$ deps-watch --version
+●→ deps-watch 0.27.0
+   9 ecosystems · no git · one binary · CLI + MCP server
+```
+
+Акцентным цветом знак окрашивается только когда stdout — настоящий терминал;
+в пайпе вывод остаётся простым, поэтому логи, grep и snapshot-тесты не видят
+ANSI-коды (`NO_COLOR` тоже отключает цвет).
+
 Смысл знака — «9 экосистем → один выход»: три точки-источника сходятся в
 акцентный `>` (отчёт). Чернила `#2b2b2b`, акцент `#e8890c`.
 

@@ -36,7 +36,13 @@ fn help_and_version() {
 
     let out = run(&["--version"]);
     assert!(out.status.success());
-    assert!(String::from_utf8_lossy(&out.stdout).contains("deps-watch"));
+    let version = String::from_utf8_lossy(&out.stdout);
+    assert!(version.contains("deps-watch"));
+    // Brand mark + tagline, and no escape codes when the output is piped.
+    assert!(version.starts_with("●→ deps-watch "), "{version}");
+    assert!(version.contains("9 ecosystems"), "{version}");
+    assert!(!version.contains('\x1b'), "no ANSI codes outside a TTY: {version}");
+    assert!(stdout.contains("●→"), "help carries the mark: {stdout}");
 }
 
 #[test]

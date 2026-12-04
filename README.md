@@ -451,6 +451,19 @@ never serves stale versions.
 | `assets/favicon.svg` | 16×16 simplification (dot → arrow) |
 | `assets/social-preview.png` | GitHub *Settings → Social preview* (1280×640) |
 
+The mark also ships inside the binary: `deps-watch --version` and `--help` open
+with
+
+```console
+$ deps-watch --version
+●→ deps-watch 0.27.0
+   9 ecosystems · no git · one binary · CLI + MCP server
+```
+
+The mark is tinted with the accent colour only when stdout is a real terminal;
+piped output stays plain so logs, greps and snapshot tests never see ANSI codes
+(`NO_COLOR` also disables it).
+
 The mark reads "9 ecosystems → one output": three source dots converge into the
 accent `>` (the report). Ink `#2b2b2b`, accent `#e8890c`.
 
