@@ -417,6 +417,121 @@ fn norm(v: &str) -> String {
     }
 }
 
+/// Rebuild a [`Report`] from its JSON form (used by the incremental state file).
+///
+/// Returns `None` when the document does not have the expected shape, so a
+/// stale or hand-edited state file degrades to a full scan instead of a crash.
+pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
+    let eco = |s: &serde_json::Value| -> Option<&'static str> {
+        Some(match s.as_str()? {
+            "cargo" => "cargo",
+            "pypi" => "pypi",
+            "pub" => "pub",
+            "npm" => "npm",
+            "go" => "go",
+            "composer" => "composer",
+            "nuget" => "nuget",
+            "ruby" => "ruby",
+            "maven" => "maven",
+            _ => return None,
+        })
+    };
+    let outdated = v
+        .get("outdated")?
+        .as_array()?
+        .iter()
+        .map(|o| {
+            let bump = match o.get("bump").and_then(|b| b.as_str()) {
+                Some("major") => Some(Bump::Major),
+                Some("minor") => Some(Bump::Minor),
+                Some("patch") => Some(Bump::Patch),
+                _ => None,
+            };
+            let usage = o.get("usage").filter(|u| !u.is_null()).map(|u| {
+                crate::usage::Usage {
+                    references: u.get("references").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                    files: u
+                        .get("files")
+                        .and_then(|f| f.as_array())
+                        .map(|a| {
+                            a.iter()
+                                .filter_map(|x| x.as_str().map(String::from))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                }
+            });
+            Some(Outdated {
+                ecosystem: eco(o.get("ecosystem")?)?,
+                name: o.get("name")?.as_str()?.to_string(),
+                current: o.get("current")?.as_str()?.to_string(),
+                latest: o.get("latest")?.as_str()?.to_string(),
+                repo: o.get("repo").and_then(|r| r.as_str()).map(String::from),
+                bump,
+                changelog: o.get("changelog").and_then(|c| c.as_str()).map(String::from),
+                usage,
+            })
+        })
+        .collect::<Option<Vec<_>>>()?;
+    let security = v
+        .get("security")?
+        .as_array()?
+        .iter()
+        .map(|f| {
+            let vulns = f
+                .get("vulns")?
+                .as_array()?
+                .iter()
+                .map(|x| {
+                    Some(crate::model::Vuln {
+                        id: x.get("id")?.as_str()?.to_string(),
+                        summary: x.get("summary")?.as_str()?.to_string(),
+                        aliases: x
+                            .get("aliases")
+                            .and_then(|a| a.as_array())
+                            .map(|a| {
+                                a.iter()
+                                    .filter_map(|y| y.as_str().map(String::from))
+                                    .collect()
+                            })
+                            .unwrap_or_default(),
+                        severity: x.get("severity").and_then(|s| s.as_str()).map(String::from),
+                    })
+                })
+                .collect::<Option<Vec<_>>>()?;
+            Some(SecurityFinding {
+                ecosystem: eco(f.get("ecosystem")?)?,
+                name: f.get("name")?.as_str()?.to_string(),
+                current: f.get("current")?.as_str()?.to_string(),
+                indirect: f.get("indirect").and_then(|i| i.as_bool()).unwrap_or(false),
+                vulns,
+            })
+        })
+        .collect::<Option<Vec<_>>>()?;
+    let unused = v
+        .get("unused")?
+        .as_array()?
+        .iter()
+        .map(|u| {
+            Some(crate::model::UnusedDep {
+                ecosystem: eco(u.get("ecosystem")?)?,
+                name: u.get("name")?.as_str()?.to_string(),
+                current: u.get("current")?.as_str()?.to_string(),
+            })
+        })
+        .collect::<Option<Vec<_>>>()?;
+    Some(Report {
+        project: v.get("project")?.as_str()?.to_string(),
+        total: v.get("total")?.as_u64()? as usize,
+        outdated,
+        security,
+        errors: v.get("errors")?.as_u64()? as usize,
+        security_errors: v.get("security_errors")?.as_u64()? as usize,
+        timed_out: v.get("timed_out").and_then(|t| t.as_bool()).unwrap_or(false),
+        unused,
+    })
+}
+
 /// Machine-readable report (the shape agents consume).
 pub fn to_json(report: &Report) -> serde_json::Value {
     serde_json::json!({

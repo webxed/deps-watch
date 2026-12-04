@@ -265,6 +265,43 @@ fn portfolio_mode_aggregates_projects() {
 }
 
 #[test]
+fn incremental_state_reuses_and_invalidates() {
+    let dir = tmp_project();
+    let state = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("target/cli-test/inc-state.json");
+    let _ = std::fs::remove_file(&state);
+    let state_s = state.to_str().unwrap();
+    let proj = dir.to_str().unwrap();
+
+    // Cold run: nothing stored yet.
+    let out = run(&[proj, "--state", state_s, "--no-cache"]);
+    assert!(out.status.success());
+    assert!(!String::from_utf8_lossy(&out.stderr).contains("reusing"));
+    assert!(state.is_file(), "state file must be written");
+
+    // Warm run: inputs unchanged, the stored report is reused.
+    let out = run(&[proj, "--state", state_s, "--no-cache"]);
+    assert!(out.status.success());
+    assert!(
+        String::from_utf8_lossy(&out.stderr).contains("reusing the stored report"),
+        "second run should reuse: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+
+    // Changing the manifest invalidates the entry.
+    let manifest = dir.join("Cargo.toml");
+    let original = std::fs::read_to_string(&manifest).unwrap();
+    std::fs::write(&manifest, format!("{original}\n# touched\n")).unwrap();
+    let out = run(&[proj, "--state", state_s, "--no-cache"]);
+    assert!(out.status.success());
+    assert!(
+        !String::from_utf8_lossy(&out.stderr).contains("reusing the stored report"),
+        "manifest change must force a rescan"
+    );
+    std::fs::write(&manifest, original).unwrap();
+}
+
+#[test]
 fn exit_code_1_on_registry_errors() {
     // Fully offline: a dead proxy makes every registry lookup fail fast.
     let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/dep-proj");

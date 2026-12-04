@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.25.0 - 2026-12-04
+Feature (roadmap #3): **incremental scan**.
+
+- `--state FILE` stores the last report per project keyed by a fingerprint of
+  its manifests/lockfiles (plus the source tree — paths, sizes, mtimes — when
+  `--usage` is on) and the scan options; unchanged projects reuse the report.
+  `--incremental` is the same with the state in the default cache directory.
+- Measured on this repo: cold run 2.83 s, warm run 0.01 s.
+- `--security`/`--transitive`/`--usage`/`--changelogs` are part of the key, so
+  toggling a flag never reuses a report missing those sections; editing one
+  manifest invalidates only that project.
+- `scan::report_from_json()` rebuilds a `Report`; a missing or corrupt state
+  file is ignored (full scan) and the file is replaced atomically.
+- Fix: the Dart ecosystem is `pub`, not `pubdev` — the usage map silently never
+  matched `pubspec.yaml` projects. Now covered by
+  `usage::tests::ecosystem_ids_match_manifests`.
+- Docs: `--help`, README (en/ru) sections; roadmap #3 marked done.
+- tests: 88 (75 unit + 13 CLI).
+
 ## 0.24.0 - 2026-12-04
 Feature (roadmap #4): **impact analysis** on top of the usage map.
 

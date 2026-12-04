@@ -149,6 +149,8 @@ deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 | `--transitive` | Also check the whole lockfile graph (slower) |
 | `--usage` | Map where each dependency is imported/used; zero-reference deps are flagged `unused` |
 | `--portfolio DIR` | Scan every project under DIR and aggregate (shared deps, outdated union) |
+| `--state FILE` | Incremental mode: skip projects whose hash is unchanged since the last run |
+| `--incremental` | Same, with the state file in the default cache directory |
 | `--timeout SECS` | Per-request timeout, connect+read+write (default 20) |
 | `--max-time SECS` | Soft overall deadline, checked between work items; remaining work is truncated (exit 3) |
 | `--proxy URL` | Egress proxy: `socks5://`, `socks4a://`, `http://`, `https://`; credentials inline |
@@ -346,6 +348,29 @@ shared dependencies (same dep in 2+ projects):
 dependency versions with the projects using them, and the outdated union with a
 per-project breakdown. Exit codes match the single-project mode (`1` if any
 project had errors, `3` on deadline).
+
+## Incremental runs
+
+`--state FILE` remembers the last report per project together with a
+fingerprint of its manifests and lockfiles (plus the source tree when `--usage`
+is on) and the scan options. Unchanged projects reuse the stored report, so a
+repeat run over a large portfolio is nearly instant:
+
+```console
+$ deps-watch --portfolio ~/work --state ~/.cache/deps-watch/state.json
+$ deps-watch --portfolio ~/work --state ~/.cache/deps-watch/state.json
+incremental: 12 reused, 0 scanned
+```
+
+- Cold run took 2.83 s, the warm one 0.01 s on the same project.
+- Any manifest edit (or any source edit with `--usage`) invalidates only that
+  project; `--security`/`--transitive`/`--usage`/`--changelogs` are part of the
+  key, so toggling a flag never reuses a report that lacks those sections.
+- The registry cache still applies on top: the state skips *work*, the cache
+  skips *requests*. Use `--no-cache` if you want both bypassed.
+- A missing or corrupt state file is ignored (a full scan just runs); the file
+  is replaced atomically.
+- `--incremental` is the same thing with the state in the default cache dir.
 
 ## Proxies and registry mirrors
 

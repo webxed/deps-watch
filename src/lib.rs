@@ -17,4 +17,5 @@ pub mod portfolio;
 pub mod registry;
 pub mod scan;
 pub mod security;
+pub mod state;
 pub mod usage;

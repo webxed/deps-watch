@@ -21,6 +21,9 @@ OPTIONS
                        (Rust/Python/Node/Dart/Go/PHP/C#/Ruby; Java is skipped)
   --portfolio DIR      scan every project under DIR and aggregate: shared deps,
                        union of outdated versions, per-project summary
+  --state FILE         incremental state: skip projects whose manifests (and
+                       sources, with --usage) are unchanged since the last run
+  --incremental        same, with the state file in the default cache directory
   --timeout SECS       per-request timeout, connect+read+write (default 20)
   --max-time SECS      soft overall deadline, checked between work items;
                        remaining work is truncated (exit 3)
@@ -267,6 +270,7 @@ fn main() {
         "--nexus",
         "--ca-cert",
         "--portfolio",
+        "--state",
     ];
     let mut expanded: Vec<String> = Vec::with_capacity(args.len());
     for a in &args {
@@ -297,6 +301,8 @@ fn main() {
     let mut nexus: Option<String> = None;
     let mut ca_cert: Option<String> = None;
     let mut portfolio: Option<String> = None;
+    let mut state_file: Option<String> = None;
+    let mut incremental = false;
     let mut no_cache = false;
     let mut cache_ttl_secs = 3600u64;
     let mut cache_dir: Option<std::path::PathBuf> = None;
@@ -352,6 +358,11 @@ fn main() {
             "--portfolio" => match next_value(&args, &mut i) {
                 Some(v) => portfolio = Some(v.to_string()),
                 None => eprintln!("hint: --portfolio expects a directory; ignoring"),
+            },
+            "--incremental" => incremental = true,
+            "--state" => match next_value(&args, &mut i) {
+                Some(v) => state_file = Some(v.to_string()),
+                None => eprintln!("hint: --state expects a file; ignoring"),
             },
             "--" => only_positional = true,
             other if !only_positional && other.starts_with('-') && other != "-" => {
@@ -429,10 +440,35 @@ fn main() {
         timeout_secs: Some(timeout_secs),
         usage,
     };
+    // Incremental state: `--state FILE`, or `--incremental` (default location).
+    let state_path = state_file.map(std::path::PathBuf::from).or_else(|| {
+        if !incremental {
+            return None;
+        }
+        deps_watch::cache::default_dir()
+            .map(|d| d.join("incremental-state.json"))
+            .or_else(|| Some(std::path::PathBuf::from(".deps-watch-state.json")))
+    });
+    let mut state = state_path.as_deref().map(deps_watch::state::State::load);
+
     // Portfolio mode: scan every project under the root and aggregate.
     if let Some(dir) = portfolio {
-        let entries = deps_watch::portfolio::run(std::path::Path::new(&dir), &opts);
+        let entries = deps_watch::portfolio::run(
+            std::path::Path::new(&dir),
+            &opts,
+            state.as_mut(),
+        );
         deps_watch::cache::save();
+        if let Some(st) = state.as_mut() {
+            st.save();
+            if !quiet {
+                eprintln!(
+                    "incremental: {} reused, {} scanned",
+                    st.hits(),
+                    st.misses()
+                );
+            }
+        }
         if json_mode {
             println!(
                 "{}",
@@ -456,7 +492,31 @@ fn main() {
         });
     }
 
-    let report = deps_watch::scan::run(std::path::Path::new(&project), &opts);
+    let project_path = std::path::Path::new(&project);
+    let report = match state.as_mut() {
+        Some(st) => {
+            let key = format!(
+                "{}:{}",
+                deps_watch::state::options_signature(&opts),
+                deps_watch::state::fingerprint(project_path, opts.usage)
+            );
+            match st.get(project_path, &key) {
+                Some(cached) => {
+                    if !quiet {
+                        eprintln!("incremental: reusing the stored report (inputs unchanged)");
+                    }
+                    cached
+                }
+                None => {
+                    let fresh = deps_watch::scan::run(project_path, &opts);
+                    st.put(project_path, key, &fresh);
+                    st.save();
+                    fresh
+                }
+            }
+        }
+        None => deps_watch::scan::run(project_path, &opts),
+    };
     deps_watch::cache::save();
 
     if json_mode {

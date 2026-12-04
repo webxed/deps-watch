@@ -65,7 +65,7 @@ impl Usage {
 pub fn supported(ecosystem: &str) -> bool {
     matches!(
         ecosystem,
-        "cargo" | "pypi" | "npm" | "pubdev" | "go" | "composer" | "nuget" | "ruby"
+        "cargo" | "pypi" | "npm" | "pub" | "go" | "composer" | "nuget" | "ruby"
     )
 }
 
@@ -74,7 +74,7 @@ fn extensions(ecosystem: &str) -> &'static [&'static str] {
         "cargo" => &["rs"],
         "pypi" => &["py", "pyi"],
         "npm" => &["js", "jsx", "ts", "tsx", "mjs", "cjs", "vue", "svelte"],
-        "pubdev" => &["dart"],
+        "pub" => &["dart"],
         "go" => &["go"],
         "composer" => &["php"],
         "nuget" => &["cs", "fs", "vb"],
@@ -197,7 +197,7 @@ fn line_hits(line: &str, dep: &Dep) -> bool {
                 && (ident_at(&lower, &ident) || lower.contains(&format!("import {ident},")))
         }
         "npm" => quoted_at(line, &dep.name),
-        "pubdev" => line.contains(&format!("package:{}/", dep.name)),
+        "pub" => line.contains(&format!("package:{}/", dep.name)),
         "go" => quoted_at(line, &dep.name),
         "composer" => {
             // `vendor/pkg` → `use Vendor\Pkg` / `new Vendor\Pkg\...`.
@@ -386,7 +386,7 @@ mod tests {
         assert!(line_hits("from requests.auth import Basic", &dep("pypi", "requests")));
         assert!(line_hits("import numpy as np", &dep("pypi", "numpy")));
         assert!(!line_hits("x = 1", &dep("pypi", "numpy")));
-        assert!(line_hits("import 'package:flutter/material.dart';", &dep("pubdev", "flutter")));
+        assert!(line_hits("import 'package:flutter/material.dart';", &dep("pub", "flutter")));
         assert!(line_hits("using Newtonsoft.Json;", &dep("nuget", "Newtonsoft.Json")));
         assert!(!line_hits(
             "use Symfony\\Component\\HttpFoundation\\Request;",
@@ -471,5 +471,15 @@ mod tests {
         assert!(!supported("maven"));
         assert!(supported("cargo"));
         assert!(supported("nuget"));
+    }
+
+    /// Guard: the ecosystem ids here must match the ones `manifest.rs` emits,
+    /// otherwise a whole ecosystem silently drops out of the usage map.
+    #[test]
+    fn ecosystem_ids_match_manifests() {
+        for eco in ["cargo", "pypi", "npm", "pub", "go", "composer", "nuget", "ruby"] {
+            assert!(supported(eco), "manifest ecosystem `{eco}` must be supported");
+            assert!(!extensions(eco).is_empty(), "no extensions for `{eco}`");
+        }
     }
 }

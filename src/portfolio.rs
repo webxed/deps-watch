@@ -92,11 +92,29 @@ pub fn discover(root: &Path) -> Vec<PathBuf> {
 }
 
 /// Scan every project under `root`.
-pub fn run(root: &Path, opts: &Options) -> Vec<Entry> {
+///
+/// When `state` is given, unchanged projects reuse their stored report instead
+/// of being scanned again (incremental mode).
+pub fn run(root: &Path, opts: &Options, mut state: Option<&mut crate::state::State>) -> Vec<Entry> {
+    let sig = crate::state::options_signature(opts);
     discover(root)
         .into_iter()
-        .map(|p| Entry {
-            report: scan::run(&p, opts),
+        .map(|p| {
+            let cached = state.as_deref_mut().and_then(|st| {
+                let key = format!("{sig}:{}", crate::state::fingerprint(&p, opts.usage));
+                st.get(&p, &key).map(|r| (key, r))
+            });
+            match cached {
+                Some((_, report)) => Entry { report },
+                None => {
+                    let report = scan::run(&p, opts);
+                    if let Some(st) = state.as_deref_mut() {
+                        let key = format!("{sig}:{}", crate::state::fingerprint(&p, opts.usage));
+                        st.put(&p, key, &report);
+                    }
+                    Entry { report }
+                }
+            }
         })
         .collect()
 }
