@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/webxed/deps-watch/schema/report.schema.json",
+  "title": "deps-watch report",
+  "description": "Report printed by `deps-watch <project> --json`. Progress goes to stderr; this document is on stdout.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security", "unused", "usage_complete"],
+  "properties": {
+    "project": { "type": "string", "description": "Absolute project path" },
+    "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
+    "errors": { "type": "integer", "minimum": 0, "description": "Registry lookups that failed" },
+    "security_errors": { "type": "integer", "minimum": 0, "description": "OSV advisory lookups that failed (an OSV outage is never 'zero vulns')" },
+    "timed_out": { "type": "boolean", "description": "True when the overall --max-time deadline truncated the scan" },
+    "outdated": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage", "impact"],
+        "properties": {
+          "ecosystem": {
+            "type": "string",
+            "enum": ["cargo", "pypi", "pub", "npm", "go", "composer", "nuget", "ruby", "maven"]
+          },
+          "name": { "type": "string" },
+          "current": { "type": "string", "description": "Version in use (from a lockfile when present)" },
+          "latest": { "type": "string" },
+          "bump": {
+            "type": ["string", "null"],
+            "enum": ["major", "minor", "patch", null],
+            "description": "SemVer bump class; pre-1.0 minor bumps count as major"
+          },
+          "repo": { "type": ["string", "null"], "description": "Source repository URL, if known" },
+          "changelog": { "type": ["string", "null"], "description": "Changelog snippet when --changelogs is used" },
+          "impact": {
+            "type": ["object", "null"],
+            "description": "Ripple estimate of the upgrade (--usage only, null when unused or unchecked)",
+            "additionalProperties": false,
+            "required": ["files", "modules", "risk"],
+            "properties": {
+              "files": { "type": "integer", "minimum": 0 },
+              "modules": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Top-level directories that reference the dependency"
+              },
+              "risk": {
+                "type": "string",
+                "enum": ["low", "medium", "high"],
+                "description": "Ranking aid: breaking bump × fan-in"
+              }
+            }
+          },
+          "usage": {
+            "type": ["object", "null"],
+            "description": "Source-reference map when --usage is used; null when not requested or not checkable (Java)",
+            "additionalProperties": false,
+            "required": ["references", "files", "unused"],
+            "properties": {
+              "references": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Matching source lines (imports / use / require)"
+              },
+              "files": {
+                "type": "array",
+                 "items": { "type": "string" },
+                "description": "Project-relative files that reference the dependency"
+              },
+              "unused": {
+                "type": "boolean",
+                "description": "True when zero references were found — a removal candidate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "current", "indirect", "vulns"],
+        "properties": {
+          "ecosystem": { "type": "string" },
+          "name": { "type": "string" },
+          "current": { "type": "string" },
+          "indirect": { "type": "boolean", "description": "Lockfile transitive dep (--transitive)" },
+          "vulns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "summary", "aliases", "severity"],
+              "properties": {
+                "id": { "type": "string", "description": "Advisory id (GHSA/RUSTSEC/PYSEC/CVE…)" },
+                "summary": { "type": "string" },
+                "aliases": { "type": "array", "items": { "type": "string" } },
+                "severity": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "usage_complete": {
+      "type": "boolean",
+      "description": "False when the usage scan could not read the whole tree: `unused` is then a hint, never proof. Always true without --usage."
+    },
+     "unused": {
+      "type": "array",
+      "description": "Declared deps with zero source references (--usage). Always empty without --usage; Java is not checked.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "current"],
+        "properties": {
+          "ecosystem": { "type": "string" },
+          "name": { "type": "string" },
+          "current": { "type": "string" }
+        }
+      }
+    }
+  }
+}

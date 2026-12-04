@@ -1,0 +1,3 @@
+[mcp_servers.deps-watch]
+command = "deps-watch"
+args = ["mcp"]

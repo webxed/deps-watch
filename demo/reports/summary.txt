@@ -1,0 +1,6 @@
+deps-watch demo - 2026-12-04T07:31:11Z
+●→ deps-watch 0.31.0
+   9 ecosystems · no git · one binary · CLI + MCP server
+
+project                ecosystem       commit  deps  outdated   vulns  unused  errors truncated     secs
+rust-codex             Rust          5a118783   264       197      10      65       0       no    354,2

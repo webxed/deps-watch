@@ -1,0 +1,2 @@
+●→ deps-watch 0.31.0
+   9 ecosystems · no git · one binary · CLI + MCP server

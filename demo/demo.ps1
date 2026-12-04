@@ -1,0 +1,386 @@
+<#
+.SYNOPSIS
+    deps-watch demo: shallow-clone a handful of top-starred projects and run
+    every mode against them, writing sanitized reports into demo/reports/.
+
+.DESCRIPTION
+    Companion to demo.sh; both produce the same report layout.
+
+    Two deliberate design points:
+
+    * Modes run as separate invocations. `--usage` walks the whole source tree
+      and, on a large repository, would spend the entire --max-time budget and
+      starve the registry/OSV stages. (The first dry run did exactly that and
+      produced reports claiming "0 outdated" with no lookups.)
+
+    * Reports are sanitized. deps-watch records the project by the path you hand
+      it, so a raw report leaks the clone directory. Every report is rewritten so
+      that directory becomes `owner/repo@<commit>`: the reader sees *which* project
+      at *which* commit was measured, not where this demo unpacked it. Per-step
+      timings land in each project's timings.txt.
+
+.PARAMETER NoClone
+    Reuse clones already in the work dir instead of re-cloning.
+
+.PARAMETER Only
+    Run only these slugs (e.g. -Only rust-codex). When exactly one slug is
+    given, the portfolio pass targets that clone alone.
+
+.ENVIRONMENT
+    DEPS_WATCH_BIN  explicit binary (default: newest of target\release, target\debug)
+    DEMO_WORK       clone directory (default: <repo>\.demo-work)
+    DEMO_TIMEOUT    per-run --max-time seconds (default: 90)
+
+.EXAMPLE
+    pwsh -File demo\demo.ps1
+    pwsh -File demo\demo.ps1 -NoClone
+    pwsh -File demo\demo.ps1 -Only rust-codex -NoClone
+#>
+[CmdletBinding()]
+param(
+    [switch]$NoClone,
+    [string[]]$Only
+)
+
+$ErrorActionPreference = 'Continue'
+
+$demoDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
+$repoRoot  = Split-Path -Parent $demoDir
+$reports   = Join-Path $demoDir 'reports'
+$work      = if ($env:DEMO_WORK)    { $env:DEMO_WORK }    else { Join-Path $repoRoot '.demo-work' }
+$maxTime   = if ($env:DEMO_TIMEOUT) { $env:DEMO_TIMEOUT } else { '90' }
+
+function Find-DepsWatch {
+    if ($env:DEPS_WATCH_BIN -and (Test-Path $env:DEPS_WATCH_BIN)) { return $env:DEPS_WATCH_BIN }
+    # Newest build wins: a stale release binary would silently demo an older tool
+    # (that is how the first attempt reported a version that didn't exist yet).
+    $found = @(
+        (Join-Path $repoRoot 'target\release\deps-watch.exe'),
+        (Join-Path $repoRoot 'target\debug\deps-watch.exe')
+    ) | Where-Object { Test-Path $_ } |
+        Sort-Object { (Get-Item $_).LastWriteTime } -Descending
+    if ($found.Count -gt 0) { return $found[0] }
+    $cmd = Get-Command deps-watch -ErrorAction SilentlyContinue
+    if ($cmd) { return $cmd.Source }
+    return $null
+}
+
+$Bin = Find-DepsWatch
+if (-not $Bin) {
+    Write-Error 'deps-watch binary not found. Build it first: cargo build --release'
+    exit 1
+}
+
+if (Test-Path $reports) { Remove-Item -Recurse -Force $reports }
+New-Item -ItemType Directory -Force -Path $reports | Out-Null
+New-Item -ItemType Directory -Force -Path $work    | Out-Null
+
+$versionLine  = ((& $Bin --version 2>&1) | Out-String).Trim()
+$versionShort = ($versionLine -split '\s+')[1]
+Write-Host "binary: $Bin"
+Write-Host $versionLine
+
+# One project per ecosystem, taken from the Top-100-by-stars ranking.
+$projects = @(
+    [pscustomobject]@{ Slug='rust-codex';            Name='openai/codex';          Ecosystem='Rust';       Url='https://github.com/openai/codex' }
+    [pscustomobject]@{ Slug='python-yt-dlp';         Name='yt-dlp/yt-dlp';         Ecosystem='Python';     Url='https://github.com/yt-dlp/yt-dlp' }
+    [pscustomobject]@{ Slug='javascript-react';      Name='react/react';           Ecosystem='JavaScript'; Url='https://github.com/react/react' }
+    [pscustomobject]@{ Slug='typescript-excalidraw'; Name='excalidraw/excalidraw'; Ecosystem='TypeScript'; Url='https://github.com/excalidraw/excalidraw' }
+    [pscustomobject]@{ Slug='go-ollama';             Name='ollama/ollama';         Ecosystem='Go';         Url='https://github.com/ollama/ollama' }
+    [pscustomobject]@{ Slug='dart-flutter';          Name='flutter/flutter';       Ecosystem='Dart';       Url='https://github.com/flutter/flutter' }
+    [pscustomobject]@{ Slug='csharp-powertoys';      Name='microsoft/PowerToys';   Ecosystem='C#';         Url='https://github.com/microsoft/PowerToys' }
+    [pscustomobject]@{ Slug='java-hello-algo';       Name='krahets/hello-algo';    Ecosystem='Java';       Url='https://github.com/krahets/hello-algo' }
+)
+
+if ($Only) {
+    $selected = @($projects | Where-Object { $Only -contains $_.Slug })
+    if ($selected.Count -eq 0) {
+        Write-Error "no demo project matches: $($Only -join ', ') (slugs: $($projects.Slug -join ', '))"
+        exit 1
+    }
+    $projects = $selected
+    Write-Host "running only: $($projects.Slug -join ', ')"
+}
+
+# ---- helpers --------------------------------------------------------------
+
+# Strip the clone directory from a report, replacing it with `owner/repo@commit`.
+# Path segments stay literal, but any run of separators matches any run: JSON
+# escapes backslashes (`C:\\Users`), text reports use one backslash, POSIX paths
+# use `/`. Matching stops right after the slug so a relative tail survives
+# (`.../<slug>/Cargo.lock` -> `owner/repo@commit/Cargo.lock`). Case-insensitive:
+# case-insensitive filesystems mean the same path can be spelled any way.
+function Clear-PathLeak {
+    param([string]$Path, [string]$Work, [string]$Slug, [string]$Label)
+    if (-not (Test-Path $Path)) { return }
+    $text = Get-Content -Path $Path -Raw -ErrorAction SilentlyContinue
+    if ([string]::IsNullOrEmpty($text)) { return }
+    $wkRx = (([regex]::Split($Work, '[\\/]+') | Where-Object { $_ }) |
+        ForEach-Object { [regex]::Escape($_) }) -join '[\\/]+'
+    $slRx = [regex]::Escape($Slug)
+    $rx = '(?i)[^\n"]*?' + $wkRx + '[\\/]+' + $slRx
+    $new = [regex]::Replace($text, $rx, $Label)
+    if ($new -ne $text) { Set-Content -Path $Path -Value $new -NoNewline -Encoding utf8 }
+}
+
+function Get-Num {
+    param([string]$Path, [string]$Key)
+    $text = Get-Content -Path $Path -Raw -ErrorAction SilentlyContinue
+    if (-not $text) { return '-' }
+    $m = [regex]::Match($text, ('"{0}":\s*(\d+)' -f [regex]::Escape($Key)))
+    if ($m.Success) { return $m.Groups[1].Value }
+    return '0'
+}
+
+# Count array elements of a top-level JSON key ("outdated": [ {...}, ... ]) with
+# a regex over the sanitized text: track string/escape state so braces inside
+# string values (URLs like `https://github.com/...`) never affect depth. Depth 1
+# openings belong to this array only until the key changes at depth 0.
+function Get-ArrLen {
+    param([string]$Path, [string]$Key)
+    $text = Get-Content -Path $Path -Raw -ErrorAction SilentlyContinue
+    if (-not $text) { return '-' }
+    $km = [regex]::Match($text, ('"{0}"\s*:\s*\[' -f [regex]::Escape($Key)))
+    if (-not $km.Success) {
+        # scalar form (portfolio.json stores counts, not arrays)
+        $sm = [regex]::Match($text, ('"{0}":\s*(\d+)' -f [regex]::Escape($Key)))
+        if ($sm.Success) { return $sm.Groups[1].Value }
+        return '0'
+    }
+    $i = $km.Index + $km.Length
+    $depth = 0; $count = 0; $inStr = $false; $esc = $false
+    while ($i -lt $text.Length) {
+        $c = $text[$i]
+        if ($inStr) {
+            if ($esc)     { $esc = $false }
+            elseif ($c -eq '\') { $esc = $true }
+            elseif ($c -eq '"') { $inStr = $false }
+        }
+        elseif ($c -eq '"') { $inStr = $true }
+        elseif ($c -eq '{') { if ($depth -eq 0) { $count++ }; $depth++ }
+        elseif ($c -eq '}') { $depth-- }
+        elseif ($c -eq '[') { $depth++ }
+        elseif ($c -eq ']') { $depth--; if ($depth -lt 0) { break } }
+        elseif ($c -eq ':' -and $depth -le 0) { break }  # key changed; not ours
+        $i++
+    }
+    return $count
+}
+
+function Get-Count {
+    param([string]$Path, [string]$Pattern)
+    $text = Get-Content -Path $Path -Raw -ErrorAction SilentlyContinue
+    if (-not $text) { return '0' }
+    return ([regex]::Matches($text, [regex]::Escape($Pattern))).Count
+}
+
+function Get-Truncated {
+    param([string]$Path)
+    $text = Get-Content -Path $Path -Raw -ErrorAction SilentlyContinue
+    if ($text -match '"timed_out":\s*true') { return 'yes' }
+    return 'no'
+}
+
+# Run one deps-watch step: time it, capture stdout to a file, append stderr to a
+# per-project log, record the timing; returns elapsed seconds. Never throws.
+function Invoke-Step {
+    param(
+        [string]$Label,
+        [string[]]$Arguments,
+        [string]$Stdout,
+        [string]$StderrLog,
+        [System.Collections.Generic.List[string]]$Timings
+    )
+    Add-Content -Path $StderrLog -Value "### $Label" -Encoding utf8
+    $watch = [System.Diagnostics.Stopwatch]::StartNew()
+    & $Bin @Arguments 1> $Stdout 2>> $StderrLog
+    $code = $LASTEXITCODE
+    $watch.Stop()
+    $secs = [math]::Round($watch.Elapsed.TotalSeconds, 2)
+    $Timings.Add(('{0,-20} {1,8:N2} s   exit {2}' -f $Label, $secs, $code))
+    Write-Host ('  {0,-20} {1,7:N2} s' -f $Label, $secs)
+    return $secs
+}
+
+# ---- main loop ------------------------------------------------------------
+
+$summary = New-Object System.Collections.Generic.List[string]
+$summary.Add("deps-watch demo - $((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))")
+$summary.Add($versionLine)
+$summary.Add('')
+$summary.Add(('{0,-22} {1,-11} {2,10} {3,5} {4,9} {5,7} {6,7} {7,7} {8,8} {9,8}' -f
+    'project', 'ecosystem', 'commit', 'deps', 'outdated', 'vulns', 'unused', 'errors', 'truncated', 'secs'))
+
+foreach ($p in $projects) {
+    $slug = $p.Slug
+    $name = $p.Name
+    $eco  = $p.Ecosystem
+    $url  = $p.Url
+    $dest = Join-Path $work $slug
+    $out  = Join-Path $reports $slug
+    New-Item -ItemType Directory -Force -Path $out | Out-Null
+    $stderrLog = Join-Path $out 'stderr.log'
+    $timings   = New-Object System.Collections.Generic.List[string]
+    Set-Content -Path $stderrLog -Value "project: $name" -Encoding utf8
+
+    Write-Host "== $slug ($eco) [$name]"
+    $totalSecs = 0.0
+
+    # ---- clone (shallow, no history) ----
+    if (-not $NoClone -and -not (Test-Path (Join-Path $dest '.git'))) {
+        if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
+        $watch = [System.Diagnostics.Stopwatch]::StartNew()
+        # http.sslBackend=openssl: Git for Windows otherwise wants a credential
+        # store, unavailable in locked-down CI/sandboxes. Ignored on Linux/macOS.
+        & git -c http.sslBackend=openssl clone --depth 1 --single-branch --quiet $url $dest `
+            2> (Join-Path $out 'clone.log')
+        $watch.Stop()
+        $secs = [math]::Round($watch.Elapsed.TotalSeconds, 2)
+        $totalSecs += $secs
+        $timings.Add(('{0,-20} {1,8:N2} s   exit {2}' -f 'clone (depth 1)', $secs, $LASTEXITCODE))
+        Write-Host ('  {0,-20} {1,7:N2} s' -f 'clone (depth 1)', $secs)
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host '  clone failed (see clone.log)'
+            $summary.Add(('{0,-22} {1,-11} {2,10}' -f $slug, $eco, 'clone-failed'))
+            Set-Content -Path (Join-Path $out 'timings.txt') -Value $timings -Encoding utf8
+            continue
+        }
+    }
+    if (-not (Test-Path $dest)) {
+        Write-Host '  not present; skipping'
+        $summary.Add(('{0,-22} {1,-11} {2,10}' -f $slug, $eco, 'missing'))
+        Set-Content -Path (Join-Path $out 'timings.txt') -Value $timings -Encoding utf8
+        continue
+    }
+
+    # ---- identify the exact snapshot ----
+    $commit     = ((git -C $dest rev-parse HEAD 2>$null) | Out-String).Trim()
+    $short      = if ($commit.Length -ge 8) { $commit.Substring(0, 8) } else { $commit }
+    $commitDate = ((git -C $dest log -1 --format=%cs 2>$null) | Out-String).Trim()
+    $label      = "$name@$short"
+
+    # ---- the modes (each its own budget) ----
+    $totalSecs += Invoke-Step 'report-json' @($dest, '--json', '--security', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'report.json') $stderrLog $timings
+    $totalSecs += Invoke-Step 'report-text' @($dest, '--security', '--max-time', $maxTime, '--timeout', '15')              (Join-Path $out 'report.txt')  $stderrLog $timings
+    $totalSecs += Invoke-Step 'usage-json'  @($dest, '--json', '--usage', '--max-time', $maxTime, '--timeout', '15')      (Join-Path $out 'usage.json')  $stderrLog $timings
+
+    # transitive graph, only when a lockfile is under the demo's 300 KB cap
+    $lockBytes = 0
+    foreach ($lf in 'Cargo.lock','package-lock.json','yarn.lock','pnpm-lock.yaml','go.sum','composer.lock','Gemfile.lock','pubspec.lock') {
+        $lp = Join-Path $dest $lf
+        if (Test-Path $lp) { $lockBytes += (Get-Item $lp).Length }
+    }
+    if ($lockBytes -gt 0 -and $lockBytes -lt 300000) {
+        $totalSecs += Invoke-Step 'transitive' @($dest, '--security', '--transitive', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'transitive.txt') $stderrLog $timings
+    }
+    elseif ($lockBytes -ge 300000) {
+        Set-Content -Path (Join-Path $out 'transitive.skipped.txt') `
+            -Value "skipped: lockfile is $lockBytes bytes (over the 300 KB demo limit)" -Encoding utf8
+        $timings.Add(('{0,-20} {1,8}      skipped (lockfile {2} B)' -f 'transitive', '-', $lockBytes))
+        Write-Host '  transitive            skipped'
+    }
+
+    # incremental: cold run stores state, warm run must reuse it
+    $stateFile = Join-Path $out 'incremental-state.json'
+    $totalSecs += Invoke-Step 'incremental-cold' @($dest, '--state', $stateFile, '--security', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'incremental-cold.txt') $stderrLog $timings
+    $totalSecs += Invoke-Step 'incremental-warm' @($dest, '--state', $stateFile, '--security', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'incremental-warm.txt') $stderrLog $timings
+    Remove-Item $stateFile -ErrorAction SilentlyContinue
+
+    # ---- sanitize: strip the clone directory from every report ----
+    foreach ($file in 'report.json','report.txt','usage.json','transitive.txt',
+                      'incremental-cold.txt','incremental-warm.txt','stderr.log') {
+        Clear-PathLeak -Path (Join-Path $out $file) -Work $work -Slug $slug -Label $label
+    }
+
+    # ---- metadata + timings ----
+    $meta = [ordered]@{
+        project     = $label
+        repository  = $url
+        ecosystem   = $eco
+        commit      = $commit
+        commit_date = $commitDate
+        deps_watch  = $versionShort
+    }
+    $meta | ConvertTo-Json | Set-Content -Path (Join-Path $out 'meta.json') -Encoding utf8
+
+    $timings.Add(('{0,-20} {1,8:N2} s   total' -f 'total', $totalSecs))
+    Set-Content -Path (Join-Path $out 'timings.txt') -Value $timings -Encoding utf8
+
+    $summary.Add(('{0,-22} {1,-11} {2,10} {3,5} {4,9} {5,7} {6,7} {7,7} {8,8} {9,8:N1}' -f
+        $slug, $eco, $short,
+        (Get-Num (Join-Path $out 'report.json') 'total'),
+        (Get-ArrLen (Join-Path $out 'report.json') 'outdated'),
+        (Get-ArrLen (Join-Path $out 'report.json') 'security'),
+        (Get-ArrLen (Join-Path $out 'usage.json') 'unused'),
+        (Get-Num (Join-Path $out 'report.json') 'errors'),
+        (Get-Truncated (Join-Path $out 'report.json')),
+        $totalSecs))
+}
+
+# ---- portfolio --------------------------------------------------------------
+# With a single -Only slug, scope the portfolio to that clone; otherwise it
+# scans every clone in the work dir.
+Write-Host '== portfolio'
+$portfolioRoot = if ($Only -and $projects.Count -eq 1) { (Join-Path $work $projects[0].Slug) } else { $work }
+$portfolioTimings = New-Object System.Collections.Generic.List[string]
+$portfolioStderr  = Join-Path $reports 'portfolio.stderr.log'
+Set-Content -Path $portfolioStderr -Value '## portfolio + extras' -Encoding utf8
+$totalSecs = 0.0
+
+$totalSecs += Invoke-Step 'portfolio-json' @('--portfolio', $portfolioRoot, '--json', '--security', '--max-time', $maxTime, '--timeout', '15') (Join-Path $reports 'portfolio.json') $portfolioStderr $portfolioTimings
+$totalSecs += Invoke-Step 'portfolio-text' @('--portfolio', $portfolioRoot, '--security', '--max-time', $maxTime, '--timeout', '15')           (Join-Path $reports 'portfolio.txt')  $portfolioStderr $portfolioTimings
+
+# Portfolio rows reference each clone dir; relabel to owner/repo@commit.
+foreach ($p in $projects) {
+    $dest = Join-Path $work $p.Slug
+    if (-not (Test-Path $dest)) { continue }
+    $commit = ((git -C $dest rev-parse --short=8 HEAD 2>$null) | Out-String).Trim()
+    $label  = "$($p.Name)@$commit"
+    foreach ($file in 'portfolio.json', 'portfolio.txt') {
+        Clear-PathLeak -Path (Join-Path $reports $file) -Work $work -Slug $p.Slug -Label $label
+    }
+}
+# Any leftover clone-dir path becomes a neutral placeholder.
+foreach ($file in 'portfolio.json', 'portfolio.txt', 'portfolio.stderr.log') {
+    $fp = Join-Path $reports $file
+    if (Test-Path $fp) {
+        $text = Get-Content -Path $fp -Raw
+        $clean = $text.Replace($work, '<workspace>').Replace($work.Replace('\', '\\'), '<workspace>')
+        if ($clean -ne $text) { Set-Content -Path $fp -Value $clean -NoNewline -Encoding utf8 }
+    }
+}
+
+# ---- extras: integration config, schema, help ----------------------------
+$extras = @(
+    [pscustomobject]@{ Label='mcp-config-zed';   Args=@('mcp-config','--target','zed');   File='mcp-config-zed.json' }
+    [pscustomobject]@{ Label='mcp-config-codex'; Args=@('mcp-config','--target','codex'); File='mcp-config-codex.toml' }
+    [pscustomobject]@{ Label='schema';           Args=@('schema');                        File='report.schema.json' }
+    [pscustomobject]@{ Label='help';             Args=@('--help');                        File='help.txt' }
+    [pscustomobject]@{ Label='version';          Args=@('--version');                     File='version.txt' }
+)
+foreach ($e in $extras) {
+    $totalSecs += Invoke-Step $e.Label $e.Args (Join-Path $reports $e.File) $portfolioStderr $portfolioTimings
+}
+
+# mcp-config echoes this binary's absolute path — machine-specific noise in a
+# shared report, so replace any path ending in the binary name with the bare
+# command. The optional drive prefix and separator run handle `C:\...`,
+# JSON/TOML-doubled `C:\\...`, and POSIX `/usr/local/bin/...` alike; the
+# negative lookahead stops at a real end of path so `deps-watch-rs` mid-path
+# is not mistaken for the leaf.
+foreach ($file in 'mcp-config-zed.json', 'mcp-config-codex.toml', 'portfolio.stderr.log') {
+    $fp = Join-Path $reports $file
+    if (-not (Test-Path $fp)) { continue }
+    $text = Get-Content -Path $fp -Raw
+    $rx = '(?:[A-Za-z]:)?[\\/]+[^\n"]*?deps-watch(?:\.exe)?(?![A-Za-z0-9._/-])'
+    $clean = [regex]::Replace($text, $rx, 'deps-watch')
+    if ($clean -ne $text) { Set-Content -Path $fp -Value $clean -NoNewline -Encoding utf8 }
+}
+
+$portfolioTimings.Add(('{0,-20} {1,8:N2} s   total' -f 'total', $totalSecs))
+Set-Content -Path (Join-Path $reports 'timings.txt') -Value $portfolioTimings -Encoding utf8
+
+$summary | Set-Content -Path (Join-Path $reports 'summary.txt') -Encoding utf8
+Write-Host ''
+Write-Host "done - reports in $reports"
+$summary | ForEach-Object { Write-Host $_ }

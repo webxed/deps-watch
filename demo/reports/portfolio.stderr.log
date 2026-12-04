@@ -1,0 +1,577 @@
+## portfolio + extras
+### portfolio-json
+deps-watch 0.31.0
+project: <workspace>\rust-codex
+[1/4] scanning manifests...
+      found 264 direct deps in 0.06s
+[2/4] querying registries (264 deps, 8 workers)...
+  [6/264] [cargo] dylint_linting: ERROR http error: 429
+  [3/264] [cargo] dylint_testing: ERROR http error: 429
+  [4/264] [npm] @modelcontextprotocol/conformance: 49103de6ed70804e940637bf3e9e29e4a3f54e64 -> 0.1.16
+  [2/264] [npm] @modelcontextprotocol/sdk: 1.24.0 -> 1.32.2
+  [10/264] [npm] eslint-plugin-node-import: 1.0.5 -> 1.2.0
+  [5/264] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [1/264] [npm] prettier: 3.5.3 -> 3.10.2
+  [14/264] [npm] ts-jest-mock-import-meta: 1.3.1 -> 1.3.2
+  [11/264] [npm] jest: 29.7.0 -> 30.5.2
+  [12/264] [npm] ts-jest: 29.3.4 -> 29.4.15
+  [15/264] [npm] eslint-config-prettier: 9.1.2 -> 10.1.9
+  [17/264] [npm] zod-to-json-schema: 3.24.6 -> 3.25.2
+  [8/264] [npm] eslint: 9.36.0 -> 10.16.0
+  [20/264] [cargo] assert_cmd: 2.1.2 -> 2.2.2
+  [22/264] [cargo] aws-sigv4: ERROR http error: 429
+  [23/264] [cargo] bm25: ERROR http error: 429
+  [24/264] [cargo] color-eyre: ERROR http error: 429
+  [21/264] [npm] tsup: 8.5.0 -> 9.0.0
+  [9/264] [npm] eslint-plugin-jest: 29.0.1 -> 29.17.2
+  [18/264] [pypi] openai-codex-cli-bin: 0.153.4 -> 0.174.0
+  [25/264] [cargo] diffy: ERROR http error: 429
+  [26/264] [cargo] ansi-to-tui: ERROR http error: 429
+  [29/264] [cargo] eventsource-stream: ERROR http error: 429
+  [30/264] [cargo] async-stream: 0.3.6 (up to date)
+  [32/264] [cargo] axum: ERROR http error: 429
+  [28/264] [cargo] assert_matches: ERROR http error: 429
+  [31/264] [cargo] globset: 0.4.18 -> 0.4.22
+  [33/264] [cargo] chrono: ERROR http error: 429
+  [35/264] [cargo] icu_decimal: ERROR http error: 429
+  [37/264] [cargo] insta: ERROR http error: 429
+  [36/264] [cargo] crypto_box: ERROR http error: 429
+  [38/264] [cargo] libc: ERROR http error: 429
+  [39/264] [cargo] dotenvy: ERROR http error: 429
+  [40/264] [cargo] multimap: ERROR http error: 429
+  [34/264] [cargo] aws-smithy-runtime-api: 1.12.0 -> 1.22.1
+  [42/264] [cargo] os_info: ERROR http error: 429
+  [13/264] [npm] zod: 3.24.2 -> 4.6.7
+  [41/264] [cargo] gethostname: 1.1.0 (up to date)
+  [43/264] [cargo] bytes: ERROR http error: 429
+  [46/264] [cargo] httpdate: ERROR http error: 429
+  [47/264] [cargo] constant_time_eq: ERROR http error: 429
+  [49/264] [cargo] dirs: ERROR http error: 429
+  [48/264] [cargo] ignore: ERROR http error: 429
+  [50/264] [cargo] file-id: ERROR http error: 429
+  [51/264] [cargo] jsonwebtoken: ERROR http error: 429
+  [45/264] [cargo] arc-swap: ERROR http error: 429
+  [52/264] [cargo] hex: ERROR http error: 429
+  [53/264] [cargo] lru: ERROR http error: 429
+  [44/264] [cargo] rand: 0.10.1 -> 0.10.4
+  [55/264] [cargo] icu_locale_core: ERROR http error: 429
+  [56/264] [cargo] opentelemetry-appender-tracing: ERROR http error: 429
+  [57/264] [cargo] regex-syntax: ERROR http error: 429
+  [58/264] [cargo] inventory: ERROR http error: 429
+  [59/264] [cargo] predicates: ERROR http error: 429
+  [60/264] [cargo] seccompiler: ERROR http error: 429
+  [61/264] [cargo] libsqlite3-sys: ERROR http error: 429
+  [62/264] [cargo] rcgen: ERROR http error: 429
+  [63/264] [cargo] serial_test: ERROR http error: 429
+  [64/264] [cargo] notify: ERROR http error: 429
+  [65/264] [cargo] rustls-native-certs: ERROR http error: 429
+  [54/264] [cargo] aws-lc-rs: 1.18.1 -> 1.19.0
+  [66/264] [cargo] sqlx-macros: ERROR http error: 429
+  [67/264] [cargo] owo-colors: ERROR http error: 429
+  [68/264] [cargo] serde_json: ERROR http error: 429
+  [27/264] [npm] typescript-eslint: 8.45.0 -> 8.74.0
+  [69/264] [cargo] blake3: ERROR http error: 429
+  [70/264] [cargo] sys-locale: ERROR http error: 429
+  [71/264] [cargo] rand_regex: ERROR http error: 429
+  [72/264] [cargo] signal-hook: ERROR http error: 429
+  [75/264] [cargo] time: ERROR http error: 429
+  [74/264] [cargo] clatter: ERROR http error: 429
+  [76/264] [cargo] reqwest: ERROR http error: 429
+  [77/264] [cargo] strum: ERROR http error: 429
+  [78/264] [cargo] toml: ERROR http error: 429
+  [80/264] [cargo] semver: ERROR http error: 429
+  [79/264] [cargo] derive_more: ERROR http error: 429
+  [81/264] [cargo] test-log: ERROR http error: 429
+  [82/264] [cargo] tracing-test: ERROR http error: 429
+  [83/264] [cargo] sha1: ERROR http error: 429
+  [84/264] [cargo] encoding_rs: ERROR http error: 429
+  [73/264] [cargo] arboard: ERROR http error: 429
+  [85/264] [cargo] tokio-stream: ERROR http error: 429
+  [86/264] [cargo] unicode-general-category: ERROR http error: 429
+  [87/264] [cargo] sqlx-sqlite: ERROR http error: 429
+  [88/264] [cargo] glob: ERROR http error: 429
+  [89/264] [cargo] aws-credential-types: ERROR http error: 429
+  [90/264] [cargo] tracing: ERROR http error: 429
+  [91/264] [cargo] v8: ERROR http error: 429
+  [92/264] [cargo] system-configuration: ERROR http error: 429
+  [93/264] [cargo] iana-time-zone: ERROR http error: 429
+  [95/264] [cargo] ts-rs: ERROR http error: 429
+  [94/264] [cargo] bitflags: ERROR http error: 429
+  [96/264] [cargo] winapi-util: ERROR http error: 429
+  [97/264] [cargo] tiny_http: ERROR http error: 429
+  [98/264] [cargo] indexmap: ERROR http error: 429
+  [100/264] [cargo] clap_complete: ERROR http error: 429
+  [99/264] [cargo] unicode-width: ERROR http error: 429
+  [101/264] [cargo] prost: ERROR http error: 429
+  [102/264] [cargo] toml_edit: ERROR http error: 429
+  [103/264] [cargo] lazy_static: ERROR http error: 429
+  [104/264] [cargo] deno_core_icudata: ERROR http error: 429
+  [105/264] [cargo] webbrowser: ERROR http error: 429
+  [106/264] [cargo] p256: ERROR http error: 429
+  [107/264] [cargo] tree-sitter: ERROR http error: 429
+  [108/264] [cargo] mime_guess: ERROR http error: 429
+  [109/264] [cargo] ed25519-dalek: ERROR http error: 429
+  [110/264] [cargo] wl-clipboard-rs: ERROR http error: 429
+  [111/264] [cargo] tower-service: ERROR http error: 429
+  [112/264] [cargo] unicode-linebreak: ERROR http error: 429
+  [113/264] [cargo] opentelemetry_sdk: ERROR http error: 429
+  [114/264] [cargo] gix-url: ERROR http error: 429
+  [115/264] [cargo] rtc: ERROR http error: 429
+  [116/264] [cargo] rama-net: ERROR http error: 429
+  [117/264] [cargo] vt100: ERROR http error: 429
+  [119/264] [cargo] hyper-util: ERROR http error: 429
+  [118/264] [cargo] quick-xml: ERROR http error: 429
+  [120/264] [cargo] two-face: ERROR http error: 429
+  [121/264] [cargo] sentry: ERROR http error: 429
+  [122/264] [cargo] windows-sys: ERROR http error: 429
+  [123/264] [cargo] include_dir: ERROR http error: 429
+  [124/264] [cargo] regex-lite: ERROR http error: 429
+  [125/264] [cargo] opentelemetry-http: ERROR http error: 429
+  [126/264] [cargo] protoc-bin-vendored: ERROR http error: 429
+  [127/264] [cargo] dirs-next: ERROR http error: 429
+  [128/264] [cargo] landlock: ERROR http error: 429
+  [130/264] [cargo] http-body: ERROR http error: 429
+  [129/264] [cargo] scopeguard: ERROR http error: 429
+  [131/264] [cargo] cap-fs-ext: ERROR http error: 429
+  [132/264] [cargo] memchr: ERROR http error: 429
+  [133/264] [cargo] tonic-prost-build: ERROR http error: 429
+  [134/264] [cargo] serde_yaml: ERROR http error: 429
+  [135/264] [cargo] oai-statsig-rust-client: ERROR http error: 429
+  [136/264] [cargo] opentelemetry-semantic-conventions: ERROR http error: 429
+  [138/264] [cargo] sqlx: ERROR http error: 429
+  [139/264] [cargo] rama-socks5: ERROR http error: 429
+  [140/264] [cargo] pulldown-cmark: ERROR http error: 429
+  [141/264] [cargo] symphonia: ERROR http error: 429
+  [142/264] [cargo] test-case: ERROR http error: 429
+  [143/264] [cargo] regex-automata: ERROR http error: 429
+  [144/264] [cargo] tikv-jemallocator: ERROR http error: 429
+  [145/264] [cargo] filedescriptor: ERROR http error: 429
+  [146/264] [cargo] schemars: ERROR http error: 429
+  [147/264] [cargo] tokio-util: ERROR http error: 429
+  [148/264] [cargo] serde_with: ERROR http error: 429
+  [149/264] [cargo] tracing-subscriber: ERROR http error: 429
+  [150/264] [cargo] spiffe: ERROR http error: 429
+  [151/264] [cargo] unicode-bidi: ERROR http error: 429
+  [152/264] [cargo] supports-color: ERROR http error: 429
+  [153/264] [cargo] uuid: ERROR http error: 429
+  [154/264] [cargo] thiserror: ERROR http error: 429
+  [155/264] [cargo] wildmatch: ERROR http error: 429
+  [156/264] [cargo] tokio-tungstenite: ERROR http error: 429
+  [137/264] [pypi] blake3: 1.0.8 -> 1.0.11
+  [158/264] [cargo] tracing-opentelemetry: ERROR http error: 429
+  [157/264] [cargo] zstd: ERROR http error: 429
+  [7/264] [npm] @types/node: 20.19.18 -> 26.6.11
+  [159/264] [cargo] uds_windows: ERROR http error: 429
+  [160/264] [cargo] png: ERROR http error: 429
+  [162/264] [cargo] urlencoding: ERROR http error: 429
+  [163/264] [cargo] quinn: ERROR http error: 429
+  [164/264] [cargo] whoami: ERROR http error: 429
+  [165/264] [cargo] rama-http-backend: ERROR http error: 429
+  [166/264] [cargo] zip: ERROR http error: 429
+  [167/264] [cargo] serde_urlencoded: ERROR http error: 429
+  [161/264] [npm] ts-node: 10.9.2 (up to date)
+  [168/264] [cargo] moxcms: ERROR http error: 429
+  [169/264] [cargo] syn: ERROR http error: 429
+  [170/264] [cargo] age: ERROR http error: 429
+  [171/264] [cargo] hyper-rustls: ERROR http error: 429
+  [172/264] [cargo] async-io: ERROR http error: 429
+  [173/264] [cargo] rama-http: ERROR http error: 429
+  [174/264] [cargo] aws-types: ERROR http error: 429
+  [175/264] [cargo] ref-cast: ERROR http error: 429
+  [176/264] [cargo] chardetng: ERROR http error: 429
+  [177/264] [cargo] quote: ERROR http error: 429
+  [178/264] [cargo] crossterm: ERROR http error: 429
+  [179/264] [cargo] dns-lookup: ERROR http error: 429
+  [180/264] [cargo] futures: ERROR http error: 429
+  [181/264] [cargo] http: ERROR http error: 429
+  [182/264] [cargo] icu_provider: ERROR http error: 429
+  [183/264] [cargo] jsonptr: ERROR http error: 429
+  [16/264] [pypi] uv: 0.13.5 -> 0.13.12
+  [185/264] [cargo] async-channel: ERROR http error: 429
+  [184/264] [cargo] log: ERROR http error: 429
+  [186/264] [cargo] aws-smithy-types: ERROR http error: 429
+  [187/264] [cargo] opentelemetry: ERROR http error: 429
+  [188/264] [cargo] caseless: ERROR http error: 429
+  [189/264] [cargo] portable-pty: ERROR http error: 429
+  [190/264] [cargo] crossbeam-channel: ERROR http error: 429
+  [191/264] [cargo] ratatui-macros: ERROR http error: 429
+  [19/264] [npm] typescript: 5.9.2 -> 7.0.2
+  [192/264] [cargo] divan: ERROR http error: 429
+  [193/264] [cargo] rustls: ERROR http error: 429
+  [194/264] [cargo] anyhow: ERROR http error: 429
+  [195/264] [cargo] flate2: ERROR http error: 429
+  [196/264] [cargo] serde_ignored: ERROR http error: 429
+  [197/264] [cargo] aws-config: ERROR http error: 429
+  [198/264] [cargo] hmac: ERROR http error: 429
+  [199/264] [cargo] shlex: ERROR http error: 429
+  [200/264] [cargo] base64: ERROR http error: 429
+  [201/264] [cargo] icu_properties: ERROR http error: 429
+  [202/264] [cargo] string_cache: ERROR http error: 429
+  [203/264] [cargo] clap: ERROR http error: 429
+  [204/264] [cargo] itertools: ERROR http error: 429
+  [205/264] [cargo] tempfile: ERROR http error: 429
+  [206/264] [cargo] ctor: ERROR http error: 429
+  [207/264] [cargo] linkify: ERROR http error: 429
+  [208/264] [cargo] tokio-rustls: ERROR http error: 429
+  [209/264] [cargo] dunce: ERROR http error: 429
+  [210/264] [cargo] once_cell: ERROR http error: 429
+  [211/264] [cargo] tonic-prost: ERROR http error: 429
+  [212/264] [cargo] gix: ERROR http error: 429
+  [213/264] [cargo] pathdiff: ERROR http error: 429
+  [214/264] [cargo] tree-sitter-powershell: ERROR http error: 429
+  [215/264] [cargo] hyper: ERROR http error: 429
+  [216/264] [cargo] ratatui: ERROR http error: 429
+  [217/264] [cargo] unicode-segmentation: ERROR http error: 429
+  [218/264] [cargo] image: ERROR http error: 429
+  [219/264] [cargo] rustix: ERROR http error: 429
+  [220/264] [cargo] walkdir: ERROR http error: 429
+  [221/264] [cargo] keyring: ERROR http error: 429
+  [222/264] [cargo] serde: ERROR http error: 429
+  [223/264] [cargo] wiremock: ERROR http error: 429
+  [224/264] [cargo] maplit: ERROR http error: 429
+  [225/264] [cargo] sha2: ERROR http error: 429
+  [226/264] [cargo] libloading: ERROR http error: 429
+  [228/264] [cargo] starlark: ERROR http error: 429
+  [227/264] [cargo] opentelemetry-otlp: ERROR http error: 429
+  [229/264] [cargo] syntect: ERROR http error: 429
+  [230/264] [cargo] tar: ERROR http error: 429
+  [231/264] [cargo] pretty_assertions: ERROR http error: 429
+  [232/264] [cargo] sse-stream: ERROR http error: 429
+  [233/264] [cargo] tokio: ERROR http error: 429
+  [234/264] [cargo] regex: ERROR http error: 429
+  [235/264] [cargo] rama-tls-rustls: ERROR http error: 429
+  [236/264] [cargo] tonic: ERROR http error: 429
+  [237/264] [cargo] rustls-pki-types: ERROR http error: 429
+  [238/264] [cargo] tower: ERROR http error: 429
+  [239/264] [cargo] tree-sitter-bash: ERROR http error: 429
+  [240/264] [cargo] serde_path_to_error: ERROR http error: 429
+  [241/264] [cargo] pkg-config: ERROR http error: 429
+  [242/264] [cargo] unicode-normalization: ERROR http error: 429
+  [243/264] [cargo] similar: ERROR http error: 429
+  [244/264] [cargo] vtparse: ERROR http error: 429
+  [245/264] [cargo] strum_macros: ERROR http error: 429
+  [246/264] [cargo] winreg: ERROR http error: 429
+  [247/264] [cargo] textwrap: ERROR http error: 429
+  [248/264] [cargo] windows: ERROR http error: 429
+  [249/264] [cargo] tokio-test: ERROR http error: 429
+  [250/264] [cargo] cap-std: ERROR http error: 429
+  [251/264] [cargo] tracing-appender: ERROR http error: 429
+  [252/264] [cargo] oauth2: ERROR http error: 429
+  [253/264] [cargo] tungstenite: ERROR http error: 429
+  [254/264] [cargo] rama-tcp: ERROR http error: 429
+  [255/264] [cargo] url: ERROR http error: 429
+  [256/264] [cargo] http-body-util: ERROR http error: 429
+  [258/264] [cargo] cc: ERROR http error: 429
+  [257/264] [cargo] which: ERROR http error: 429
+  [259/264] [cargo] zeroize: ERROR http error: 429
+  [260/264] [cargo] webrtc: ERROR http error: 429
+  [261/264] [cargo] h2: ERROR http error: 429
+  [262/264] [cargo] rama-core: ERROR http error: 429
+  [263/264] [cargo] native-tls: ERROR http error: 429
+  [264/264] [cargo] proc-macro2: ERROR http error: 429
+      done: 25 outdated, 236 errors in 14.30s
+[3/4] checking security advisories (OSV.dev)...
+  [2/264] [npm] @modelcontextprotocol/sdk 1.24.0: 8 advisories
+  [18/264] [npm] zod 3.24.2: 1 advisories
+  [44/264] [cargo] chrono 0.4.43: 1 advisories
+  [75/264] [cargo] gix 0.89.0: 1 advisories
+  [94/264] [cargo] jsonwebtoken 9.3.1: 1 advisories
+  [112/264] [cargo] opentelemetry_sdk 0.31.0: 1 advisories
+  [129/264] [cargo] rustix 1.1.4: 1 advisories
+  [147/264] [cargo] serde_with 3.17.0: 1 advisories
+  [161/264] [cargo] tar 0.4.45: 1 advisories
+  [171/264] [cargo] tokio 1.52.3: 1 advisories
+      done: 10 findings, 0 errors in 16.80s
+== done in 31.16s | deps 264 | outdated 25 | security 10 | errors 236 ==
+### portfolio-text
+deps-watch 0.31.0
+project: <workspace>\rust-codex
+[1/4] scanning manifests...
+      found 264 direct deps in 0.06s
+[2/4] querying registries (264 deps, 8 workers)...
+  [4/264] [npm] @modelcontextprotocol/conformance: 49103de6ed70804e940637bf3e9e29e4a3f54e64 -> 0.1.16
+  [2/264] [cargo] dylint_linting: ERROR http error: 429
+  [3/264] [cargo] dylint_testing: ERROR http error: 429
+  [5/264] [npm] @modelcontextprotocol/sdk: 1.24.0 -> 1.32.2
+  [6/264] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [1/264] [npm] prettier: 3.5.3 -> 3.10.2
+  [13/264] [npm] ts-jest-mock-import-meta: 1.3.1 -> 1.3.2
+  [11/264] [npm] eslint-plugin-node-import: 1.0.5 -> 1.2.0
+  [9/264] [npm] jest: 29.7.0 -> 30.5.2
+  [14/264] [npm] eslint-config-prettier: 9.1.2 -> 10.1.9
+  [12/264] [npm] ts-jest: 29.3.4 -> 29.4.15
+  [17/264] [npm] zod-to-json-schema: 3.24.6 -> 3.25.2
+  [20/264] [cargo] assert_cmd: ERROR http error: 429
+  [21/264] [cargo] aws-sigv4: ERROR http error: 429
+  [22/264] [cargo] bm25: ERROR http error: 429
+  [8/264] [npm] eslint: 9.36.0 -> 10.16.0
+  [23/264] [cargo] color-eyre: ERROR http error: 429
+  [25/264] [cargo] diffy: ERROR http error: 429
+  [26/264] [cargo] eventsource-stream: ERROR http error: 429
+  [19/264] [pypi] openai-codex-cli-bin: 0.153.4 -> 0.174.0
+  [10/264] [npm] eslint-plugin-jest: 29.0.1 -> 29.17.2
+  [27/264] [cargo] globset: ERROR http error: 429
+  [24/264] [npm] tsup: 8.5.0 -> 9.0.0
+  [28/264] [cargo] assert_matches: ERROR http error: 429
+  [30/264] [cargo] icu_decimal: ERROR http error: 429
+  [32/264] [cargo] aws-smithy-runtime-api: ERROR http error: 429
+  [33/264] [cargo] insta: ERROR http error: 429
+  [34/264] [cargo] bytes: ERROR http error: 429
+  [35/264] [cargo] libc: ERROR http error: 429
+  [36/264] [cargo] constant_time_eq: ERROR http error: 429
+  [37/264] [cargo] multimap: ERROR http error: 429
+  [38/264] [cargo] dirs: ERROR http error: 429
+  [31/264] [cargo] ansi-to-tui: ERROR http error: 429
+  [40/264] [cargo] file-id: ERROR http error: 429
+  [39/264] [cargo] os_info: ERROR http error: 429
+  [41/264] [cargo] async-stream: ERROR http error: 429
+  [42/264] [cargo] hex: ERROR http error: 429
+  [43/264] [cargo] rand: ERROR http error: 429
+  [44/264] [cargo] axum: ERROR http error: 429
+  [45/264] [cargo] icu_locale_core: ERROR http error: 429
+  [46/264] [cargo] regex-syntax: ERROR http error: 429
+  [47/264] [cargo] chrono: ERROR http error: 429
+  [49/264] [cargo] seccompiler: ERROR http error: 429
+  [48/264] [cargo] inventory: ERROR http error: 429
+  [50/264] [cargo] crypto_box: ERROR http error: 429
+  [16/264] [npm] zod: 3.24.2 -> 4.6.7
+  [51/264] [cargo] serial_test: ERROR http error: 429
+  [52/264] [cargo] libsqlite3-sys: ERROR http error: 429
+  [53/264] [cargo] dotenvy: ERROR http error: 429
+  [55/264] [cargo] sqlx-macros: ERROR http error: 429
+  [56/264] [cargo] notify: ERROR http error: 429
+  [57/264] [cargo] gethostname: ERROR http error: 429
+  [58/264] [cargo] sys-locale: ERROR http error: 429
+  [59/264] [cargo] owo-colors: ERROR http error: 429
+  [60/264] [cargo] httpdate: ERROR http error: 429
+  [61/264] [cargo] time: ERROR http error: 429
+  [62/264] [cargo] rand_regex: ERROR http error: 429
+  [63/264] [cargo] ignore: ERROR http error: 429
+  [54/264] [cargo] arc-swap: ERROR http error: 429
+  [64/264] [cargo] toml: ERROR http error: 429
+  [65/264] [cargo] reqwest: ERROR http error: 429
+  [66/264] [cargo] jsonwebtoken: ERROR http error: 429
+  [67/264] [cargo] aws-lc-rs: ERROR http error: 429
+  [68/264] [cargo] tracing-test: ERROR http error: 429
+  [69/264] [cargo] semver: ERROR http error: 429
+  [70/264] [cargo] lru: ERROR http error: 429
+  [71/264] [cargo] blake3: ERROR http error: 429
+  [72/264] [cargo] unicode-general-category: ERROR http error: 429
+  [73/264] [cargo] sha1: ERROR http error: 429
+  [74/264] [cargo] opentelemetry-appender-tracing: ERROR http error: 429
+  [75/264] [cargo] clatter: ERROR http error: 429
+  [76/264] [cargo] v8: ERROR http error: 429
+  [77/264] [cargo] sqlx-sqlite: ERROR http error: 429
+  [78/264] [cargo] predicates: ERROR http error: 429
+  [79/264] [cargo] derive_more: ERROR http error: 429
+  [80/264] [cargo] winapi-util: ERROR http error: 429
+  [81/264] [cargo] system-configuration: ERROR http error: 429
+  [82/264] [cargo] rcgen: ERROR http error: 429
+  [29/264] [npm] typescript-eslint: 8.45.0 -> 8.74.0
+  [83/264] [cargo] encoding_rs: ERROR http error: 429
+  [84/264] [cargo] prost: ERROR http error: 429
+  [85/264] [cargo] tiny_http: ERROR http error: 429
+  [86/264] [cargo] rustls-native-certs: ERROR http error: 429
+  [89/264] [cargo] p256: ERROR http error: 429
+  [90/264] [cargo] toml_edit: ERROR http error: 429
+  [88/264] [cargo] glob: ERROR http error: 429
+  [91/264] [cargo] serde_json: ERROR http error: 429
+  [92/264] [cargo] tower-service: ERROR http error: 429
+  [93/264] [cargo] tree-sitter: ERROR http error: 429
+  [94/264] [cargo] iana-time-zone: ERROR http error: 429
+  [95/264] [cargo] signal-hook: ERROR http error: 429
+  [96/264] [cargo] rama-net: ERROR http error: 429
+  [97/264] [cargo] unicode-linebreak: ERROR http error: 429
+  [98/264] [cargo] indexmap: ERROR http error: 429
+  [99/264] [cargo] strum: ERROR http error: 429
+  [87/264] [cargo] arboard: ERROR http error: 429
+  [100/264] [cargo] sentry: ERROR http error: 429
+  [101/264] [cargo] vt100: ERROR http error: 429
+  [102/264] [cargo] lazy_static: ERROR http error: 429
+  [103/264] [cargo] test-log: ERROR http error: 429
+  [104/264] [cargo] aws-credential-types: ERROR http error: 429
+  [105/264] [cargo] protoc-bin-vendored: ERROR http error: 429
+  [106/264] [cargo] windows-sys: ERROR http error: 429
+  [107/264] [cargo] mime_guess: ERROR http error: 429
+  [108/264] [cargo] tokio-stream: ERROR http error: 429
+  [109/264] [cargo] bitflags: ERROR http error: 429
+  [110/264] [cargo] dirs-next: ERROR http error: 429
+  [113/264] [cargo] clap_complete: ERROR http error: 429
+  [111/264] [cargo] opentelemetry_sdk: ERROR http error: 429
+  [112/264] [cargo] tracing: ERROR http error: 429
+  [114/264] [cargo] cap-fs-ext: ERROR http error: 429
+  [115/264] [cargo] deno_core_icudata: ERROR http error: 429
+  [116/264] [cargo] quick-xml: ERROR http error: 429
+  [117/264] [cargo] ts-rs: ERROR http error: 429
+  [7/264] [npm] @types/node: 20.19.18 -> 26.6.11
+  [119/264] [cargo] ed25519-dalek: ERROR http error: 429
+  [118/264] [cargo] oai-statsig-rust-client: ERROR http error: 429
+  [120/264] [cargo] regex-lite: ERROR http error: 429
+  [121/264] [cargo] unicode-width: ERROR http error: 429
+  [124/264] [cargo] rama-socks5: ERROR http error: 429
+  [123/264] [cargo] gix-url: ERROR http error: 429
+  [125/264] [cargo] scopeguard: ERROR http error: 429
+  [126/264] [cargo] webbrowser: ERROR http error: 429
+  [122/264] [npm] ts-node: 10.9.2 (up to date)
+  [127/264] [cargo] test-case: ERROR http error: 429
+  [128/264] [cargo] hyper-util: ERROR http error: 429
+  [129/264] [cargo] serde_yaml: ERROR http error: 429
+  [130/264] [cargo] wl-clipboard-rs: ERROR http error: 429
+  [131/264] [cargo] age: ERROR http error: 429
+  [132/264] [cargo] filedescriptor: ERROR http error: 429
+  [133/264] [cargo] include_dir: ERROR http error: 429
+  [134/264] [cargo] sqlx: ERROR http error: 429
+  [135/264] [cargo] rtc: ERROR http error: 429
+  [136/264] [cargo] async-io: ERROR http error: 429
+  [137/264] [cargo] landlock: ERROR http error: 429
+  [138/264] [cargo] symphonia: ERROR http error: 429
+  [139/264] [cargo] two-face: ERROR http error: 429
+  [140/264] [cargo] aws-types: ERROR http error: 429
+  [141/264] [cargo] memchr: ERROR http error: 429
+  [142/264] [cargo] tikv-jemallocator: ERROR http error: 429
+  [143/264] [cargo] opentelemetry-http: ERROR http error: 429
+  [144/264] [cargo] chardetng: ERROR http error: 429
+  [145/264] [cargo] opentelemetry-semantic-conventions: ERROR http error: 429
+  [146/264] [cargo] tokio-util: ERROR http error: 429
+  [148/264] [cargo] crossterm: ERROR http error: 429
+  [147/264] [cargo] http-body: ERROR http error: 429
+  [149/264] [cargo] pulldown-cmark: ERROR http error: 429
+  [150/264] [cargo] tracing-subscriber: ERROR http error: 429
+  [151/264] [cargo] dns-lookup: ERROR http error: 429
+  [152/264] [cargo] tonic-prost-build: ERROR http error: 429
+  [153/264] [cargo] regex-automata: ERROR http error: 429
+  [154/264] [cargo] unicode-bidi: ERROR http error: 429
+  [155/264] [cargo] futures: ERROR http error: 429
+  [157/264] [cargo] schemars: ERROR http error: 429
+  [158/264] [cargo] uuid: ERROR http error: 429
+  [159/264] [cargo] http: ERROR http error: 429
+  [160/264] [cargo] serde_with: ERROR http error: 429
+  [161/264] [cargo] wildmatch: ERROR http error: 429
+  [162/264] [cargo] icu_provider: ERROR http error: 429
+  [163/264] [cargo] spiffe: ERROR http error: 429
+  [164/264] [cargo] zstd: ERROR http error: 429
+  [165/264] [cargo] jsonptr: ERROR http error: 429
+  [166/264] [cargo] supports-color: ERROR http error: 429
+  [167/264] [cargo] png: ERROR http error: 429
+  [168/264] [cargo] log: ERROR http error: 429
+  [169/264] [cargo] thiserror: ERROR http error: 429
+  [170/264] [cargo] quinn: ERROR http error: 429
+  [171/264] [cargo] opentelemetry: ERROR http error: 429
+  [172/264] [cargo] tokio-tungstenite: ERROR http error: 429
+  [173/264] [cargo] rama-http-backend: ERROR http error: 429
+  [174/264] [cargo] portable-pty: ERROR http error: 429
+  [175/264] [cargo] tracing-opentelemetry: ERROR http error: 429
+  [176/264] [cargo] serde_urlencoded: ERROR http error: 429
+  [177/264] [cargo] ratatui-macros: ERROR http error: 429
+  [178/264] [cargo] uds_windows: ERROR http error: 429
+  [179/264] [cargo] syn: ERROR http error: 429
+  [180/264] [cargo] rustls: ERROR http error: 429
+  [18/264] [npm] typescript: 5.9.2 -> 7.0.2
+  [181/264] [cargo] urlencoding: ERROR http error: 429
+  [182/264] [cargo] serde_ignored: ERROR http error: 429
+  [183/264] [cargo] anyhow: ERROR http error: 429
+  [156/264] [pypi] blake3: 1.0.8 -> 1.0.11
+  [184/264] [cargo] whoami: ERROR http error: 429
+  [186/264] [cargo] aws-config: ERROR http error: 429
+  [185/264] [cargo] shlex: ERROR http error: 429
+  [187/264] [cargo] zip: ERROR http error: 429
+  [188/264] [cargo] base64: ERROR http error: 429
+  [189/264] [cargo] string_cache: ERROR http error: 429
+  [15/264] [pypi] uv: 0.13.5 -> 0.13.12
+  [190/264] [cargo] moxcms: ERROR http error: 429
+  [191/264] [cargo] clap: ERROR http error: 429
+  [192/264] [cargo] tempfile: ERROR http error: 429
+  [193/264] [cargo] async-channel: ERROR http error: 429
+  [194/264] [cargo] hyper-rustls: ERROR http error: 429
+  [195/264] [cargo] ctor: ERROR http error: 429
+  [196/264] [cargo] tokio-rustls: ERROR http error: 429
+  [197/264] [cargo] aws-smithy-types: ERROR http error: 429
+  [199/264] [cargo] dunce: ERROR http error: 429
+  [198/264] [cargo] rama-http: ERROR http error: 429
+  [200/264] [cargo] tonic-prost: ERROR http error: 429
+  [201/264] [cargo] caseless: ERROR http error: 429
+  [202/264] [cargo] gix: ERROR http error: 429
+  [203/264] [cargo] ref-cast: ERROR http error: 429
+  [204/264] [cargo] tree-sitter-powershell: ERROR http error: 429
+  [207/264] [cargo] quote: ERROR http error: 429
+  [206/264] [cargo] hyper: ERROR http error: 429
+  [208/264] [cargo] unicode-segmentation: ERROR http error: 429
+  [205/264] [cargo] crossbeam-channel: ERROR http error: 429
+  [209/264] [cargo] image: ERROR http error: 429
+  [210/264] [cargo] walkdir: ERROR http error: 429
+  [211/264] [cargo] divan: ERROR http error: 429
+  [213/264] [cargo] wiremock: ERROR http error: 429
+  [212/264] [cargo] keyring: ERROR http error: 429
+  [214/264] [cargo] flate2: ERROR http error: 429
+  [216/264] [cargo] maplit: ERROR http error: 429
+  [215/264] [cargo] libloading: ERROR http error: 429
+  [217/264] [cargo] hmac: ERROR http error: 429
+  [218/264] [cargo] opentelemetry-otlp: ERROR http error: 429
+  [219/264] [cargo] syntect: ERROR http error: 429
+  [220/264] [cargo] icu_properties: ERROR http error: 429
+  [221/264] [cargo] pretty_assertions: ERROR http error: 429
+  [222/264] [cargo] sse-stream: ERROR http error: 429
+  [223/264] [cargo] itertools: ERROR http error: 429
+  [224/264] [cargo] regex: ERROR http error: 429
+  [225/264] [cargo] rama-tls-rustls: ERROR http error: 429
+  [226/264] [cargo] linkify: ERROR http error: 429
+  [227/264] [cargo] rustls-pki-types: ERROR http error: 429
+  [228/264] [cargo] tower: ERROR http error: 429
+  [229/264] [cargo] once_cell: ERROR http error: 429
+  [230/264] [cargo] serde_path_to_error: ERROR http error: 429
+  [231/264] [cargo] pkg-config: ERROR http error: 429
+  [232/264] [cargo] pathdiff: ERROR http error: 429
+  [233/264] [cargo] similar: ERROR http error: 429
+  [234/264] [cargo] ratatui: ERROR http error: 429
+  [235/264] [cargo] strum_macros: ERROR http error: 429
+  [236/264] [cargo] rustix: ERROR http error: 429
+  [237/264] [cargo] textwrap: ERROR http error: 429
+  [238/264] [cargo] serde: ERROR http error: 429
+  [239/264] [cargo] tokio-test: ERROR http error: 429
+  [240/264] [cargo] sha2: ERROR http error: 429
+  [241/264] [cargo] tracing-appender: ERROR http error: 429
+  [242/264] [cargo] starlark: ERROR http error: 429
+  [243/264] [cargo] tungstenite: ERROR http error: 429
+  [244/264] [cargo] tar: ERROR http error: 429
+  [245/264] [cargo] url: ERROR http error: 429
+  [246/264] [cargo] tokio: ERROR http error: 429
+  [247/264] [cargo] which: ERROR http error: 429
+  [248/264] [cargo] tonic: ERROR http error: 429
+  [249/264] [cargo] zeroize: ERROR http error: 429
+  [250/264] [cargo] tree-sitter-bash: ERROR http error: 429
+  [251/264] [cargo] webrtc: ERROR http error: 429
+  [252/264] [cargo] unicode-normalization: ERROR http error: 429
+  [253/264] [cargo] h2: ERROR http error: 429
+  [254/264] [cargo] vtparse: ERROR http error: 429
+  [255/264] [cargo] rama-core: ERROR http error: 429
+  [256/264] [cargo] winreg: ERROR http error: 429
+  [257/264] [cargo] native-tls: ERROR http error: 429
+  [258/264] [cargo] windows: ERROR http error: 429
+  [259/264] [cargo] proc-macro2: ERROR http error: 429
+  [260/264] [cargo] cap-std: ERROR http error: 429
+  [261/264] [cargo] oauth2: ERROR http error: 429
+  [262/264] [cargo] rama-tcp: ERROR http error: 429
+  [263/264] [cargo] http-body-util: ERROR http error: 429
+  [264/264] [cargo] cc: ERROR http error: 429
+      done: 20 outdated, 243 errors in 12.00s
+[3/4] checking security advisories (OSV.dev)...
+  [2/264] [npm] @modelcontextprotocol/sdk 1.24.0: 8 advisories
+  [18/264] [npm] zod 3.24.2: 1 advisories
+  [42/264] [cargo] chrono 0.4.43: 1 advisories
+  [81/264] [cargo] gix 0.89.0: 1 advisories
+  [88/264] [cargo] jsonwebtoken 9.3.1: 1 advisories
+  [118/264] [cargo] opentelemetry_sdk 0.31.0: 1 advisories
+  [128/264] [cargo] rustix 1.1.4: 1 advisories
+  [147/264] [cargo] serde_with 3.17.0: 1 advisories
+  [163/264] [cargo] tar 0.4.45: 1 advisories
+  [173/264] [cargo] tokio 1.52.3: 1 advisories
+      done: 10 findings, 0 errors in 15.39s
+== done in 27.45s | deps 264 | outdated 20 | security 10 | errors 243 ==
+### mcp-config-zed
+hint: config docs for zed: https://zed.dev/docs/ai/mcp
+### mcp-config-codex
+hint: merge into ~deps-watch -- deps-watch mcp
+hint: config docs for codex: https://developers.openai.com/codex/mcp
+### schema
+### help
+### version

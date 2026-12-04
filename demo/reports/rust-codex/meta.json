@@ -1,0 +1,8 @@
+{
+  "project": "openai/codex@5a118783",
+  "repository": "https://github.com/openai/codex",
+  "ecosystem": "Rust",
+  "commit": "5a11878364b2e6bf9abcf7be520b71e4da88fd38",
+  "commit_date": "2026-12-04",
+  "deps_watch": "deps-watch"
+}

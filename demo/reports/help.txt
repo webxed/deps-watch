@@ -1,0 +1,74 @@
+●→ deps-watch 0.31.0
+   9 ecosystems · no git · one binary · CLI + MCP server
+
+deps-watch — find dependency updates and security advisories for a project.
+
+USAGE
+  deps-watch [scan] <project> [options]
+  deps-watch mcp                                start the MCP server on stdin/stdout
+  deps-watch mcp-config [--target T]            print a ready-to-paste client config
+  deps-watch schema                             print the report JSON Schema
+  deps-watch --help | -h
+  deps-watch --version | -V
+
+OPTIONS
+  --json               machine-readable report on stdout (progress stays on stderr)
+  --changelogs         fetch changelogs for outdated dependencies
+  --security           check OSV.dev advisories for the current versions
+  --transitive         also check the whole lockfile graph (slower)
+  --usage              map where each dependency is imported/used in the code;
+                       deps with zero references are flagged `unused`
+                       (Rust/Python/Node/Dart/Go/PHP/C#/Ruby; Java is skipped)
+  --portfolio DIR      scan every project under DIR and aggregate: shared deps,
+                       union of outdated versions, per-project summary
+  --state FILE         incremental state: skip projects whose manifests (and
+                       sources, with --usage) are unchanged since the last run
+  --incremental        same, with the state file in the default cache directory
+  --state-ttl SECS     reuse window for stored reports (default 3600; 0 = never
+                       reuse), because registry versions and OSV advisories move
+  --timeout SECS       per-request timeout, connect+read+write (default 20)
+  --max-time SECS      soft overall deadline, checked between work items;
+                       remaining work is truncated (exit 3)
+  --proxy URL          egress proxy: socks5://, socks4a://, http://, https://
+                       credentials inline: socks5://user:pass@host:1080
+  --ca-cert PEM        extra CA bundle for TLS (corporate CA)
+  --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
+  --nexus URL          discover mirrors from a Sonatype Nexus instance
+  --no-cache           disable the on-disk registry cache
+  --cache-ttl SECS     cache TTL in seconds, 0 disables (default 3600)
+  --cache-dir DIR      cache directory (default: OS cache dir)
+  --quiet, -q          suppress progress output
+  --help, -h           show this help
+  --version, -V        show the version
+  --schema             alias for the `schema` subcommand
+  --                   treat all following tokens as positional (project path)
+
+ENVIRONMENT
+  HTTPS_PROXY / ALL_PROXY / HTTP_PROXY   proxy used when --proxy is absent
+
+EXIT CODES
+  0  success
+  1  some lookups failed (registry or OSV)
+  2  invalid usage / bad arguments
+  3  --max-time deadline truncated the scan
+
+MCP
+  deps-watch mcp                         serve MCP over stdio (tool: scan_dependencies)
+  deps-watch mcp-config [--target T]     print a ready-to-paste client config
+    T = zed (default) | claude | opencode | vscode | codex | dsh (YAML patch)
+
+  Config docs:
+    zed       https://zed.dev/docs/ai/mcp
+    claude    https://modelcontextprotocol.io/quickstart/user
+    opencode  https://opencode.ai/docs/mcp-servers
+    vscode    https://code.visualstudio.com/docs/agent-customization/mcp-servers
+    codex     https://developers.openai.com/codex/mcp
+    dsh       https://github.com/deepseek-ai/deepseek-harness
+
+EXAMPLES
+  deps-watch .
+  deps-watch . --json --security
+  deps-watch . --security --transitive --changelogs
+  deps-watch . --nexus https://nexus.corp --ca-cert /etc/ssl/corp.pem
+  deps-watch . --proxy socks5://user:pass@proxy:1080
+  deps-watch mcp-config --target zed

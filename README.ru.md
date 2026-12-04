@@ -157,6 +157,31 @@ deps-watch --help              # все флаги, коды выхода и ц�
 `deps-watch mcp-config --target zed` (или `claude`, `vscode`, `codex`,
 `opencode`, `dsh`).
 
+## Демо
+
+[`demo/`](demo/) прогоняет инструмент по восьми популярным open-source проектам —
+по одному на экосистему, склонированным мелко (`--depth 1`, без истории) из
+списка
+[Top-100 по звёздам](https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md),
+и складывает вывод всех режимов в [`demo/reports/`](demo/reports/):
+
+```bash
+./demo/demo.sh              # Linux / macOS
+./demo/demo.sh --no-clone   # переиспользовать клоны
+pwsh -File demo\demo.ps1       # Windows
+pwsh -File demo\demo.ps1 -NoClone
+pwsh -File demo\demo.ps1 -Only rust-codex   # один проект
+```
+
+По каждому проекту запускаются `--json` + `--security`, такой же отчёт текстом,
+отдельный проход `--usage`, `--transitive` там, где есть lock-файл, и пара
+холодный/тёплый прогоны `--state`; сверху — агрегат по портфелю, `schema`,
+`--help`, `--version` и примеры `mcp-config`. Отчёты обезличены: вместо
+локального пути проект указан как `owner/repo@<commit>`, а рядом лежит
+`timings.txt` с секундами на каждый шаг. `summary.txt` — строка на проект
+(коммит, зависимости, устаревшие, уязвимости, неиспользуемые, ошибки,
+усечение, всего секунд). Подробности — в [`demo/README.md`](demo/README.md).
+
 ## Использование
 
 ```bash

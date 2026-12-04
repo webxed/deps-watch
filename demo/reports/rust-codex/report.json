@@ -1,0 +1,2384 @@
+{
+  "errors": 0,
+  "outdated": [
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "49103de6ed70804e940637bf3e9e29e4a3f54e64",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.1.16",
+      "name": "@modelcontextprotocol/conformance",
+      "repo": "git+https://github.com/modelcontextprotocol/conformance.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.24.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.32.2",
+      "name": "@modelcontextprotocol/sdk",
+      "repo": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "29.5.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.0.0",
+      "name": "@types/jest",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "20.19.18",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "26.6.11",
+      "name": "@types/node",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.12.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.13.0",
+      "name": "age",
+      "repo": "https://github.com/str4d/rage",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.0.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "ansi-to-tui",
+      "repo": "https://github.com/ratatui/ansi-to-tui",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.103",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.105",
+      "name": "anyhow",
+      "repo": "https://github.com/dtolnay/anyhow",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.6.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.7.0",
+      "name": "arboard",
+      "repo": "https://github.com/1Password/arboard",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.9.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.9.5",
+      "name": "arc-swap",
+      "repo": "https://github.com/vorner/arc-swap",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.1.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.2.2",
+      "name": "assert_cmd",
+      "repo": "https://github.com/assert-rs/assert_cmd.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.8.12",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.13.4",
+      "name": "aws-config",
+      "repo": "https://github.com/smithy-lang/smithy-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.2.11",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.3.1",
+      "name": "aws-credential-types",
+      "repo": "https://github.com/smithy-lang/smithy-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.18.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.19.0",
+      "name": "aws-lc-rs",
+      "repo": "https://github.com/aws/aws-lc-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.3.7",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.6.6",
+      "name": "aws-sigv4",
+      "repo": "https://github.com/smithy-lang/smithy-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.12.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.22.1",
+      "name": "aws-smithy-runtime-api",
+      "repo": "https://github.com/smithy-lang/smithy-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.4.7",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.9.5",
+      "name": "aws-smithy-types",
+      "repo": "https://github.com/smithy-lang/smithy-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.3.11",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.7.0",
+      "name": "aws-types",
+      "repo": "https://github.com/smithy-lang/smithy-rs",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.8.8",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.8.9",
+      "name": "axum",
+      "repo": "https://github.com/tokio-rs/axum",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.23.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.23.1",
+      "name": "base64",
+      "repo": "https://github.com/marshallpierce/rust-base64",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.13.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.13.2",
+      "name": "bitflags",
+      "repo": "https://github.com/bitflags/bitflags",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.8.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.8.9",
+      "name": "blake3",
+      "repo": "https://github.com/BLAKE3-team/BLAKE3",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.8",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "1.0.11",
+      "name": "blake3",
+      "repo": "https://github.com/oconnor663/blake3-py",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.12.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.12.2",
+      "name": "bytes",
+      "repo": "https://github.com/tokio-rs/bytes",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.4.6",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "4.0.3",
+      "name": "cap-fs-ext",
+      "repo": "https://github.com/bytecodealliance/cap-std",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.4.6",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "4.0.3",
+      "name": "cap-std",
+      "repo": "https://github.com/bytecodealliance/cap-std",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.2.55",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.12.0",
+      "name": "cc",
+      "repo": "https://github.com/rust-lang/cc-rs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.1.17",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.0",
+      "name": "chardetng",
+      "repo": "https://github.com/hsivonen/chardetng",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.43",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.45",
+      "name": "chrono",
+      "repo": "https://github.com/chronotope/chrono",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.5.58",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "4.6.10",
+      "name": "clap",
+      "repo": "https://github.com/clap-rs/clap",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.5.65",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "4.6.12",
+      "name": "clap_complete",
+      "repo": "https://github.com/clap-rs/clap",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.3.0",
+      "name": "clatter",
+      "repo": "https://github.com/jmlepisto/clatter",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.6.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.6.2",
+      "name": "constant_time_eq",
+      "repo": "https://codeberg.org/cesarb/constant_time_eq",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.5.15",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.5.17",
+      "name": "crossbeam-channel",
+      "repo": "https://github.com/crossbeam-rs/crossbeam",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.6",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.14",
+      "name": "ctor",
+      "repo": "https://github.com/mmastrac/linktime",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.4.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.5.2",
+      "name": "diffy",
+      "repo": "https://github.com/bmwill/diffy",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.0.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "7.0.0",
+      "name": "dirs",
+      "repo": "https://codeberg.org/dirs/dirs-rs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.0.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "4.0.2",
+      "name": "dns-lookup",
+      "repo": "https://github.com/keeperofdakeys/dns-lookup/",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.3.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "6.4.0",
+      "name": "dylint_linting",
+      "repo": "https://github.com/trailofbits/dylint",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.3.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "6.4.0",
+      "name": "dylint_testing",
+      "repo": "https://github.com/trailofbits/dylint",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.0.0",
+      "name": "ed25519-dalek",
+      "repo": "https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.8.35",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.8.44",
+      "name": "encoding_rs",
+      "repo": "https://github.com/hsivonen/encoding_rs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.36.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.16.0",
+      "name": "eslint",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.1.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.9",
+      "name": "eslint-config-prettier",
+      "repo": "git+https://github.com/prettier/eslint-config-prettier.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "29.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "29.17.2",
+      "name": "eslint-plugin-jest",
+      "repo": "git+https://github.com/jest-community/eslint-plugin-jest.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.0.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.2.0",
+      "name": "eslint-plugin-node-import",
+      "repo": "git+https://github.com/kytta/eslint-plugin-node-import.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.1.8",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.1.11",
+      "name": "flate2",
+      "repo": "https://github.com/rust-lang/flate2-rs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.89.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.91.0",
+      "name": "gix",
+      "repo": "https://github.com/GitoxideLabs/gitoxide",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.40.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.41.0",
+      "name": "gix-url",
+      "repo": "https://github.com/GitoxideLabs/gitoxide",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.3.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.3.4",
+      "name": "glob",
+      "repo": "https://github.com/rust-lang/glob",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.18",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.22",
+      "name": "globset",
+      "repo": "https://github.com/BurntSushi/ripgrep/tree/master/crates/globset",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.19",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.21",
+      "name": "h2",
+      "repo": "https://github.com/hyperium/h2",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.4.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.6.0",
+      "name": "http",
+      "repo": "https://github.com/hyperium/http",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.0.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.1.0",
+      "name": "http-body",
+      "repo": "https://github.com/hyperium/http-body",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.1.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.1.5",
+      "name": "http-body-util",
+      "repo": "https://github.com/hyperium/http-body",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.11.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.13.0",
+      "name": "hyper",
+      "repo": "https://github.com/hyperium/hyper",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.27.7",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.27.10",
+      "name": "hyper-rustls",
+      "repo": "https://github.com/rustls/hyper-rustls",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.1.20",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.1.21",
+      "name": "hyper-util",
+      "repo": "https://github.com/hyperium/hyper-util",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "icu_decimal",
+      "repo": "https://github.com/unicode-org/icu4x",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "icu_locale_core",
+      "repo": "https://github.com/unicode-org/icu4x",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "icu_properties",
+      "repo": "https://github.com/unicode-org/icu4x",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "icu_provider",
+      "repo": "https://github.com/unicode-org/icu4x",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.30",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.35",
+      "name": "ignore",
+      "repo": "https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.25.9",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.25.10",
+      "name": "image",
+      "repo": "https://github.com/image-rs/image",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.14.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.14.2",
+      "name": "indexmap",
+      "repo": "https://github.com/indexmap-rs/indexmap",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.46.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.49.0",
+      "name": "insta",
+      "repo": "https://github.com/mitsuhiko/insta",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.3.24",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.3.25",
+      "name": "inventory",
+      "repo": "https://github.com/dtolnay/inventory",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "29.7.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.2",
+      "name": "jest",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.7.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.8.2",
+      "name": "jsonptr",
+      "repo": "https://github.com/chanced/jsonptr",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.3.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "12.0.0",
+      "name": "jsonwebtoken",
+      "repo": "https://github.com/Keats/jsonwebtoken",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.6.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "4.2.0",
+      "name": "keyring",
+      "repo": "https://github.com/open-source-cooperative/keyring-rs",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.8",
+      "name": "landlock",
+      "repo": "https://github.com/landlock-lsm/rust-landlock",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.5.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.5.1",
+      "name": "lazy_static",
+      "repo": "https://github.com/rust-lang-nursery/lazy-static.rs",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.2.186",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.2.191",
+      "name": "libc",
+      "repo": "https://github.com/rust-lang/libc",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.8.9",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.9.1",
+      "name": "libloading",
+      "repo": "https://github.com/nagisa/rust_libloading/",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.39.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.40.0",
+      "name": "libsqlite3-sys",
+      "repo": "https://github.com/rusqlite/rusqlite",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.11.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.12.0",
+      "name": "linkify",
+      "repo": "https://github.com/robinst/linkify",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.34",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.35",
+      "name": "log",
+      "repo": "https://github.com/rust-lang/log",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.18.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.19.2",
+      "name": "lru",
+      "repo": "https://github.com/jeromefroe/lru-rs.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.8.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.8.3",
+      "name": "memchr",
+      "repo": "https://github.com/BurntSushi/memchr",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.7.11",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.9.2",
+      "name": "moxcms",
+      "repo": "https://github.com/awxkee/moxcms.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.2.14",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.2.18",
+      "name": "native-tls",
+      "repo": "https://github.com/rust-native-tls/rust-native-tls",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "notify",
+      "repo": "https://github.com/notify-rs/notify.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.153.4",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.174.0",
+      "name": "openai-codex-cli-bin",
+      "repo": "https://github.com/openai/codex",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.31.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.33.1",
+      "name": "opentelemetry",
+      "repo": "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.31.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.33.1",
+      "name": "opentelemetry-appender-tracing",
+      "repo": "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-appender-tracing",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.31.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.33.1",
+      "name": "opentelemetry-http",
+      "repo": "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-http",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.31.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.33.1",
+      "name": "opentelemetry-otlp",
+      "repo": "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-otlp",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.31.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.33.1",
+      "name": "opentelemetry-semantic-conventions",
+      "repo": "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-semantic-conventions",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.31.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.33.1",
+      "name": "opentelemetry_sdk",
+      "repo": "https://github.com/open-telemetry/opentelemetry-rust/tree/main/opentelemetry-sdk",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.14.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.15.0",
+      "name": "os_info",
+      "repo": "https://github.com/stanislav-tkach/os_info",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.3.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "4.4.2",
+      "name": "owo-colors",
+      "repo": "https://github.com/owo-colors/owo-colors",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.13.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.14.0",
+      "name": "p256",
+      "repo": "https://github.com/RustCrypto/elliptic-curves",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.3.32",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.3.34",
+      "name": "pkg-config",
+      "repo": "https://github.com/rust-lang/pkg-config-rs",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.1.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.1.4",
+      "name": "predicates",
+      "repo": "https://github.com/assert-rs/predicates-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.5.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.10.2",
+      "name": "prettier",
+      "repo": "git+https://github.com/prettier/prettier.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.106",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.107",
+      "name": "proc-macro2",
+      "repo": "https://github.com/dtolnay/proc-macro2",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.14.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.14.6",
+      "name": "prost",
+      "repo": "https://github.com/tokio-rs/prost",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.3.0",
+      "name": "protoc-bin-vendored",
+      "repo": "https://github.com/stepancheg/rust-protoc-bin-vendored/",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.10.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.13.6",
+      "name": "pulldown-cmark",
+      "repo": "https://github.com/raphlinus/pulldown-cmark",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.41.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.42.0",
+      "name": "quick-xml",
+      "repo": "https://github.com/tafia/quick-xml",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.11.9",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.11.12",
+      "name": "quinn",
+      "repo": "https://github.com/quinn-rs/quinn",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.45",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.47",
+      "name": "quote",
+      "repo": "https://github.com/dtolnay/quote",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.0-alpha.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.0",
+      "name": "rama-core",
+      "repo": "https://github.com/plabayo/rama",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.0-alpha.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.0",
+      "name": "rama-http",
+      "repo": "https://github.com/plabayo/rama",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.0-alpha.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.0",
+      "name": "rama-http-backend",
+      "repo": "https://github.com/plabayo/rama",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.0-alpha.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.0",
+      "name": "rama-net",
+      "repo": "https://github.com/plabayo/rama",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.0-alpha.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.0",
+      "name": "rama-socks5",
+      "repo": "https://github.com/plabayo/rama",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.0-alpha.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.0",
+      "name": "rama-tcp",
+      "repo": "https://github.com/plabayo/rama",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.0-alpha.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.0",
+      "name": "rama-tls-rustls",
+      "repo": "https://github.com/plabayo/rama",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.10.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.10.4",
+      "name": "rand",
+      "repo": "https://github.com/rust-random/rand",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.18.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.19.0",
+      "name": "rand_regex",
+      "repo": "https://github.com/kennytm/rand_regex",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.14.9",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.14.10",
+      "name": "rcgen",
+      "repo": "https://github.com/rustls/rcgen",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.25",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.27",
+      "name": "ref-cast",
+      "repo": "https://github.com/dtolnay/ref-cast",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.12.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.13.2",
+      "name": "regex",
+      "repo": "https://github.com/rust-lang/regex",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.13",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.19",
+      "name": "regex-automata",
+      "repo": "https://github.com/rust-lang/regex",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.1.8",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.1.9",
+      "name": "regex-lite",
+      "repo": "https://github.com/rust-lang/regex",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.8.8",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.8.12",
+      "name": "regex-syntax",
+      "repo": "https://github.com/rust-lang/regex",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.13.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.13.5",
+      "name": "reqwest",
+      "repo": "https://github.com/seanmonstar/reqwest",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.20.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.21.2",
+      "name": "rtc",
+      "repo": "https://github.com/webrtc-rs/rtc",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.1.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.1.6",
+      "name": "rustix",
+      "repo": "https://github.com/bytecodealliance/rustix",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.23.46",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.23.48",
+      "name": "rustls",
+      "repo": "https://github.com/rustls/rustls",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.8.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.8.5",
+      "name": "rustls-native-certs",
+      "repo": "https://github.com/rustls/rustls-native-certs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.14.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.16.0",
+      "name": "rustls-pki-types",
+      "repo": "https://github.com/rustls/pki-types",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.2.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.2.3",
+      "name": "schemars",
+      "repo": "https://github.com/GREsau/schemars",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.27",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.28",
+      "name": "semver",
+      "repo": "https://github.com/dtolnay/semver",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.46.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.49.6",
+      "name": "sentry",
+      "repo": "https://github.com/getsentry/sentry-rust",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.228",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.229",
+      "name": "serde",
+      "repo": "https://github.com/serde-rs/serde",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.149",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.154",
+      "name": "serde_json",
+      "repo": "https://github.com/serde-rs/json",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.17.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.25.0",
+      "name": "serde_with",
+      "repo": "https://github.com/jonasbb/serde_with/",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.3.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "4.0.1",
+      "name": "serial_test",
+      "repo": "https://github.com/palfrey/serial_test/",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.11.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.11.3",
+      "name": "sha2",
+      "repo": "https://github.com/RustCrypto/hashes",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.3.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.0.1",
+      "name": "shlex",
+      "repo": "https://github.com/comex/rust-shlex",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.3.18",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.6",
+      "name": "signal-hook",
+      "repo": "https://github.com/vorner/signal-hook",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.7.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.2.1",
+      "name": "similar",
+      "repo": "https://github.com/mitsuhiko/similar",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.18.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.19.0",
+      "name": "spiffe",
+      "repo": "https://github.com/maxlambrecht/rust-spiffe",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.9.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.9.1",
+      "name": "sqlx",
+      "repo": "https://github.com/launchbadge/sqlx",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.9.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.9.1",
+      "name": "sqlx-macros",
+      "repo": "https://github.com/launchbadge/sqlx",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.9.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.9.1",
+      "name": "sqlx-sqlite",
+      "repo": "https://github.com/launchbadge/sqlx",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.2.5",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.3.0",
+      "name": "sse-stream",
+      "repo": "https://github.com/4t145/sse-stream/",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.14.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.14.3",
+      "name": "starlark",
+      "repo": "https://github.com/facebook/starlark-rust",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.6.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.6.1",
+      "name": "symphonia",
+      "repo": "https://github.com/pdeljanov/Symphonia",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.0.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.0.10",
+      "name": "syn",
+      "repo": "https://github.com/dtolnay/syn",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.7.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.8.0",
+      "name": "system-configuration",
+      "repo": "https://github.com/mullvad/system-configuration-rs",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.45",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.46",
+      "name": "tar",
+      "repo": "https://github.com/composefs/tar-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.3.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.4.1",
+      "name": "test-case",
+      "repo": "https://github.com/frondeus/test-case",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.2.19",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.2.21",
+      "name": "test-log",
+      "repo": "https://github.com/d-e-s-o/test-log.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.16.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.16.4",
+      "name": "textwrap",
+      "repo": "https://github.com/mgeisler/textwrap",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.0.18",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.0.21",
+      "name": "thiserror",
+      "repo": "https://github.com/dtolnay/thiserror",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.52.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.54.1",
+      "name": "tokio",
+      "repo": "https://github.com/tokio-rs/tokio",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.26.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.26.6",
+      "name": "tokio-rustls",
+      "repo": "https://github.com/rustls/tokio-rustls",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.1.18",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.1.19",
+      "name": "tokio-stream",
+      "repo": "https://github.com/tokio-rs/tokio",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.4.5",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.4.6",
+      "name": "tokio-test",
+      "repo": "https://github.com/tokio-rs/tokio",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.28.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.30.0",
+      "name": "tokio-tungstenite",
+      "repo": "https://github.com/snapview/tokio-tungstenite",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.7.18",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.7.20",
+      "name": "tokio-util",
+      "repo": "https://github.com/tokio-rs/tokio",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.0.6+spec-1.1.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.2.3+spec-1.1.0",
+      "name": "toml",
+      "repo": "https://github.com/toml-rs/toml",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.24.0+spec-1.1.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.25.21+spec-1.1.0",
+      "name": "toml_edit",
+      "repo": "https://github.com/toml-rs/toml",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.14.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.14.9",
+      "name": "tonic",
+      "repo": "https://github.com/grpc/grpc-rust",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.14.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.14.9",
+      "name": "tonic-prost",
+      "repo": "https://github.com/grpc/grpc-rust",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.14.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.14.9",
+      "name": "tonic-prost-build",
+      "repo": "https://github.com/grpc/grpc-rust",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.2.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.2.5",
+      "name": "tracing-appender",
+      "repo": "https://github.com/tokio-rs/tracing",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.32.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.34.0",
+      "name": "tracing-opentelemetry",
+      "repo": "https://github.com/tokio-rs/tracing-opentelemetry",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.3.22",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.3.23",
+      "name": "tracing-subscriber",
+      "repo": "https://github.com/tokio-rs/tracing",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.2.5",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.2.6",
+      "name": "tracing-test",
+      "repo": "https://github.com/dbrgn/tracing-test",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.25.10",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.27.2",
+      "name": "tree-sitter",
+      "repo": "https://github.com/tree-sitter/tree-sitter",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.26.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.26.6",
+      "name": "tree-sitter-powershell",
+      "repo": "https://github.com/airbus-cert/tree-sitter-powershell",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "29.3.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "29.4.15",
+      "name": "ts-jest",
+      "repo": "git+https://github.com/kulshekhar/ts-jest.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.3.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.3.2",
+      "name": "ts-jest-mock-import-meta",
+      "repo": "git+https://github.com/ThomZz/ts-jest-mock-import-meta.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "11.1.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "12.0.1",
+      "name": "ts-rs",
+      "repo": "https://github.com/Aleph-Alpha/ts-rs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "tsup",
+      "repo": "git+https://github.com/egoist/tsup.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.27.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.30.0",
+      "name": "tungstenite",
+      "repo": "https://github.com/snapview/tungstenite-rs",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.5.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.5.3+bat-0.27.0",
+      "name": "two-face",
+      "repo": "https://codeberg.org/CosmicHarper/two-face",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.9.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.2",
+      "name": "typescript",
+      "repo": "git+https://github.com/microsoft/TypeScript.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.45.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.74.0",
+      "name": "typescript-eslint",
+      "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.1.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.2.1",
+      "name": "uds_windows",
+      "repo": "https://github.com/haraldh/rust_uds_windows",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.1.25",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.1.26",
+      "name": "unicode-normalization",
+      "repo": "https://github.com/unicode-rs/unicode-normalization",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.12.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.13.3",
+      "name": "unicode-segmentation",
+      "repo": "https://github.com/unicode-rs/unicode-segmentation",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.2.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.2.3",
+      "name": "unicode-width",
+      "repo": "https://github.com/unicode-rs/unicode-width",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.20.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.29.3",
+      "name": "uuid",
+      "repo": "https://github.com/uuid-rs/uuid",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.13.5",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.13.12",
+      "name": "uv",
+      "repo": "https://github.com/astral-sh/uv",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "152.2.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "158.0.0",
+      "name": "v8",
+      "repo": "https://github.com/denoland/rusty_v8",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.16.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.18.1",
+      "name": "vt100",
+      "repo": "https://github.com/doy/vt100-rust",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.6.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.7.0",
+      "name": "vtparse",
+      "repo": "https://github.com/wezterm/wezterm",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.5.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.5.1",
+      "name": "walkdir",
+      "repo": "https://github.com/BurntSushi/walkdir",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.2.4",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.2.8",
+      "name": "webbrowser",
+      "repo": "https://github.com/amodm/webbrowser-rs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.20.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.21.2",
+      "name": "webrtc",
+      "repo": "https://github.com/webrtc-rs/webrtc",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "8.0.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "8.0.6",
+      "name": "which",
+      "repo": "https://github.com/harryfei/which-rs.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.1.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.1.3",
+      "name": "whoami",
+      "repo": "https://github.com/ardaku/whoami",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.6.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.7.0",
+      "name": "wildmatch",
+      "repo": "https://github.com/becheran/wildmatch",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.62.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.101.0",
+      "name": "windows",
+      "repo": "https://github.com/microsoft/windows-rs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.61.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.101.0",
+      "name": "windows-sys",
+      "repo": "https://github.com/microsoft/windows-rs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.55.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.56.0",
+      "name": "winreg",
+      "repo": "https://github.com/gentoo90/winreg-rs",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.9.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.9.5",
+      "name": "wl-clipboard-rs",
+      "repo": "https://github.com/YaLTeR/wl-clipboard-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.8.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.9.2",
+      "name": "zeroize",
+      "repo": "https://github.com/RustCrypto/utils",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "9.0.5",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "9.9.0",
+      "name": "zip",
+      "repo": "https://github.com/zip-rs/zip2",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.24.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.6.7",
+      "name": "zod",
+      "repo": "git+https://github.com/colinhacks/zod.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.24.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.25.2",
+      "name": "zod-to-json-schema",
+      "repo": "git+https://github.com/StefanTerdell/zod-to-json-schema.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.14.3",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.14.5",
+      "name": "zstd",
+      "repo": "https://github.com/gyscos/zstd-rs",
+      "usage": null
+    }
+  ],
+  "project": "openai/codex@5a118783",
+  "security": [
+    {
+      "current": "1.24.0",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "@modelcontextprotocol/sdk",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-111767"
+          ],
+          "id": "GHSA-22jm-h49p-29qw",
+          "severity": "HIGH",
+          "summary": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them"
+        },
+        {
+          "aliases": [
+            "CVE-2026-25536"
+          ],
+          "id": "GHSA-345p-7cg4-v4c7",
+          "severity": "HIGH",
+          "summary": "@modelcontextprotocol/sdk has cross-client data leak via shared server/transport instance reuse"
+        },
+        {
+          "aliases": [
+            "CVE-2026-111768"
+          ],
+          "id": "GHSA-46jr-4wx8-v453",
+          "severity": "HIGH",
+          "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation"
+        },
+        {
+          "aliases": [
+            "CVE-2026-111769"
+          ],
+          "id": "GHSA-6prh-2h8m-c8cw",
+          "severity": "MODERATE",
+          "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies"
+        },
+        {
+          "aliases": [
+            "CVE-2026-104850"
+          ],
+          "id": "GHSA-6qxp-vccf-f47h",
+          "severity": "HIGH",
+          "summary": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server"
+        },
+        {
+          "aliases": [
+            "CVE-2026-0621"
+          ],
+          "id": "GHSA-8r9q-7v3j-jr4g",
+          "severity": "HIGH",
+          "summary": "Anthropic's MCP TypeScript SDK has a ReDoS vulnerability"
+        },
+        {
+          "aliases": [],
+          "id": "GHSA-f897-62hf-6gxq",
+          "severity": "HIGH",
+          "summary": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length"
+        },
+        {
+          "aliases": [
+            "CVE-2026-111771"
+          ],
+          "id": "GHSA-rvq5-wwqv-78pq",
+          "severity": "MODERATE",
+          "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service"
+        }
+      ]
+    },
+    {
+      "current": "0.4.43",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "chrono",
+      "vulns": [
+        {
+          "aliases": [],
+          "id": "RUSTSEC-2026-0543",
+          "severity": null,
+          "summary": "chrono is unmaintained"
+        }
+      ]
+    },
+    {
+      "current": "0.89.0",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "gix",
+      "vulns": [
+        {
+          "aliases": [],
+          "id": "GHSA-q54r-jf2p-rfr2",
+          "severity": "HIGH",
+          "summary": "gitoxide gix: untrusted .git/config disables filesystem .git-protection path checks via unfiltered protect_options()"
+        }
+      ]
+    },
+    {
+      "current": "9.3.1",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "jsonwebtoken",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-25537"
+          ],
+          "id": "GHSA-h395-gr6q-cpjc",
+          "severity": "MODERATE",
+          "summary": "jsonwebtoken has Type Confusion that leads to potential authorization bypass"
+        }
+      ]
+    },
+    {
+      "current": "0.31.0",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "opentelemetry_sdk",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-48504"
+          ],
+          "id": "GHSA-w9wp-h8wv-79jx",
+          "severity": "MODERATE",
+          "summary": "opentelemetry_sdk has unbounded memory allocation in W3C Baggage propagation"
+        }
+      ]
+    },
+    {
+      "current": "1.1.4",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "rustix",
+      "vulns": [
+        {
+          "aliases": [
+            "GHSA-jh2m-fhpj-3vr7"
+          ],
+          "id": "RUSTSEC-2026-0486",
+          "severity": null,
+          "summary": "xattr functions mark unwritten bytes as initialized when given a zero-length buffer"
+        }
+      ]
+    },
+    {
+      "current": "3.17.0",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "serde_with",
+      "vulns": [
+        {
+          "aliases": [],
+          "id": "GHSA-7gcf-g7xr-8hxj",
+          "severity": "MODERATE",
+          "summary": "serde_with: KeyValueMap serialization panics on empty sequence or map entries"
+        }
+      ]
+    },
+    {
+      "current": "0.4.45",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "tar",
+      "vulns": [
+        {
+          "aliases": [],
+          "id": "GHSA-3pv8-6f4r-ffg2",
+          "severity": "MODERATE",
+          "summary": "tar has a PAX header desynchronization issue"
+        }
+      ]
+    },
+    {
+      "current": "1.52.3",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "tokio",
+      "vulns": [
+        {
+          "aliases": [],
+          "id": "RUSTSEC-2026-0386",
+          "severity": null,
+          "summary": "`AsyncFd::new` and related constructors violate I/O safety"
+        }
+      ]
+    },
+    {
+      "current": "3.24.2",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "zod",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2023-54404"
+          ],
+          "id": "GHSA-mrhx-c7xc-m3w5",
+          "severity": "HIGH",
+          "summary": "Zod can exhaust memory while validating oversized constrained collections"
+        }
+      ]
+    }
+  ],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 264,
+  "unused": [],
+  "usage_complete": true
+}

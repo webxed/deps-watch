@@ -157,6 +157,31 @@ Then wire it into your agent, for example
 `deps-watch mcp-config --target zed` (or `claude`, `vscode`, `codex`, `opencode`,
 `dsh`).
 
+## Demo
+
+[`demo/`](demo/) runs the tool against eight popular open-source projects — one
+per ecosystem, shallow-cloned (`--depth 1`, no history) from the
+[Top-100 by stars](https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md)
+list — and stores the output of every mode in [`demo/reports/`](demo/reports/):
+
+```bash
+./demo/demo.sh              # Linux / macOS
+./demo/demo.sh --no-clone   # reuse the clones
+pwsh -File demo\demo.ps1       # Windows
+pwsh -File demo\demo.ps1 -NoClone
+pwsh -File demo\demo.ps1 -Only rust-codex   # one project
+```
+
+Per project it runs `--json` + `--security`, the same report as text, a separate
+`--usage` run, `--transitive` where a lockfile exists, and a cold/warm pair for
+`--state` — plus a portfolio pass over all clones, `schema`, `--help`,
+`--version` and `mcp-config` samples. Reports are sanitized: each one names the
+project as `owner/repo@<commit>` instead of a local path, and `timings.txt` next
+to it gives per-step seconds. `summary.txt` collects one row per project
+(commit, deps, outdated, vulnerabilities, unused, errors, truncated, total
+seconds). See [`demo/README.md`](demo/README.md) for what each mode costs and
+why the runs are split.
+
 ## Usage
 
 ```bash

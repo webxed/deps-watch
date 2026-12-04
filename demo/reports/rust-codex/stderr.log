@@ -1,0 +1,1172 @@
+project: openai/codex
+### report-json
+deps-watch 0.31.0
+openai/codex@5a118783
+[1/4] scanning manifests...
+      found 264 direct deps in 0.07s
+[2/4] querying registries (264 deps, 8 workers)...
+  [5/264] [npm] @modelcontextprotocol/sdk: 1.24.0 -> 1.32.2
+  [2/264] [cargo] dylint_linting: 6.3.0 -> 6.4.0
+  [4/264] [npm] @modelcontextprotocol/conformance: 49103de6ed70804e940637bf3e9e29e4a3f54e64 -> 0.1.16
+  [6/264] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [3/264] [cargo] dylint_testing: 6.3.0 -> 6.4.0
+  [1/264] [npm] prettier: 3.5.3 -> 3.10.2
+  [12/264] [npm] ts-jest-mock-import-meta: 1.3.1 -> 1.3.2
+  [14/264] [npm] eslint-config-prettier: 9.1.2 -> 10.1.9
+  [9/264] [npm] ts-jest: 29.3.4 -> 29.4.15
+  [13/264] [npm] eslint-plugin-node-import: 1.0.5 -> 1.2.0
+  [11/264] [npm] jest: 29.7.0 -> 30.5.2
+  [8/264] [npm] eslint: 9.36.0 -> 10.16.0
+  [19/264] [npm] zod-to-json-schema: 3.24.6 -> 3.25.2
+  [17/264] [pypi] openai-codex-cli-bin: 0.153.4 -> 0.174.0
+  [20/264] [npm] tsup: 8.5.0 -> 9.0.0
+  [10/264] [npm] eslint-plugin-jest: 29.0.1 -> 29.17.2
+  [21/264] [cargo] assert_cmd: 2.1.2 -> 2.2.2
+  [22/264] [cargo] assert_matches: 1.5.0 (up to date)
+  [25/264] [cargo] aws-sigv4: 1.3.7 -> 1.6.6
+  [23/264] [cargo] ansi-to-tui: 8.0.1 -> 9.0.0
+  [26/264] [cargo] aws-smithy-runtime-api: 1.12.0 -> 1.22.1
+  [28/264] [cargo] async-stream: 0.3.6 (up to date)
+  [27/264] [cargo] bm25: 2.3.2 (up to date)
+  [29/264] [cargo] bytes: 1.12.1 -> 1.12.2
+  [18/264] [npm] zod: 3.24.2 -> 4.6.7
+  [31/264] [cargo] color-eyre: 0.6.5 (up to date)
+  [30/264] [cargo] axum: 0.8.8 -> 0.8.9
+  [32/264] [cargo] constant_time_eq: 0.6.1 -> 0.6.2
+  [34/264] [cargo] diffy: 0.4.2 -> 0.5.2
+  [37/264] [cargo] eventsource-stream: 0.2.3 (up to date)
+  [33/264] [cargo] arc-swap: 1.9.0 -> 1.9.5
+  [24/264] [npm] typescript-eslint: 8.45.0 -> 8.74.0
+  [36/264] [cargo] dirs: 6.0.0 -> 7.0.0
+  [35/264] [cargo] chrono: 0.4.43 -> 0.4.45
+  [38/264] [cargo] globset: 0.4.18 -> 0.4.22
+  [42/264] [cargo] crypto_box: 0.9.1 (up to date)
+  [41/264] [cargo] file-id: 0.2.3 (up to date)
+  [39/264] [cargo] aws-lc-rs: 1.18.1 -> 1.19.0
+  [40/264] [cargo] arboard: 3.6.1 -> 3.7.0
+  [43/264] [cargo] icu_decimal: 2.2.0 -> 2.4.0
+  [44/264] [cargo] dotenvy: 0.15.7 (up to date)
+  [45/264] [cargo] hex: 0.4.3 (up to date)
+  [46/264] [cargo] blake3: 1.8.2 -> 1.8.9
+  [7/264] [npm] @types/node: 20.19.18 -> 26.6.11
+  [49/264] [cargo] gethostname: 1.1.0 (up to date)
+  [50/264] [cargo] icu_locale_core: 2.2.0 -> 2.4.0
+  [16/264] [npm] typescript: 5.9.2 -> 7.0.2
+  [47/264] [cargo] aws-credential-types: 1.2.11 -> 1.3.1
+  [53/264] [cargo] httpdate: 1.0.3 (up to date)
+  [52/264] [npm] ts-node: 10.9.2 (up to date)
+  [51/264] [cargo] clatter: 2.2.0 -> 2.3.0
+  [48/264] [cargo] insta: 1.46.3 -> 1.49.0
+  [57/264] [cargo] ignore: 0.4.30 -> 0.4.35
+  [54/264] [cargo] inventory: 0.3.24 -> 0.3.25
+  [59/264] [cargo] derive_more: 2.1.1 (up to date)
+  [56/264] [cargo] bitflags: 2.13.1 -> 2.13.2
+  [61/264] [cargo] jsonwebtoken: 9.3.1 -> 12.0.0
+  [60/264] [cargo] libc: 0.2.186 -> 0.2.191
+  [55/264] [cargo] anyhow: 1.0.103 -> 1.0.105
+  [58/264] [cargo] age: 0.12.1 -> 0.13.0
+  [62/264] [cargo] libsqlite3-sys: 0.39.1 -> 0.40.0
+  [66/264] [cargo] multimap: 0.10.1 (up to date)
+  [63/264] [cargo] encoding_rs: 0.8.35 -> 0.8.44
+  [64/264] [cargo] clap_complete: 4.5.65 -> 4.6.12
+  [70/264] [cargo] os_info: 3.14.0 -> 3.15.0
+  [69/264] [cargo] notify: 8.2.0 -> 9.0.0
+  [65/264] [cargo] lru: 0.18.2 -> 0.19.2
+  [72/264] [cargo] deno_core_icudata: 0.78.0 (up to date)
+  [68/264] [cargo] async-io: 2.6.0 (up to date)
+  [15/264] [pypi] uv: 0.13.5 -> 0.13.12
+  [71/264] [cargo] glob: 0.3.3 -> 0.3.4
+  [67/264] [cargo] aws-config: 1.8.12 -> 1.13.4
+  [73/264] [cargo] rand: 0.10.1 -> 0.10.4
+  [76/264] [cargo] ed25519-dalek: 2.2.0 -> 3.0.0
+  [75/264] [cargo] opentelemetry-appender-tracing: 0.31.1 -> 0.33.1
+  [77/264] [cargo] aws-types: 1.3.11 -> 1.7.0
+  [80/264] [cargo] base64: 0.23.0 -> 0.23.1
+  [74/264] [cargo] owo-colors: 4.3.0 -> 4.4.2
+  [79/264] [cargo] iana-time-zone: 0.1.65 (up to date)
+  [78/264] [cargo] async-channel: 2.5.0 (up to date)
+  [82/264] [cargo] gix-url: 0.40.0 -> 0.41.0
+  [86/264] [cargo] rand_regex: 0.18.1 -> 0.19.0
+  [83/264] [cargo] predicates: 3.1.3 -> 3.1.4
+  [81/264] [cargo] regex-syntax: 0.8.8 -> 0.8.12
+  [84/264] [cargo] chardetng: 0.1.17 -> 1.0.0
+  [85/264] [cargo] clap: 4.5.58 -> 4.6.10
+  [89/264] [cargo] hyper-util: 0.1.20 -> 0.1.21
+  [88/264] [cargo] aws-smithy-types: 1.4.7 -> 1.9.5
+  [91/264] [cargo] rcgen: 0.14.9 -> 0.14.10
+  [87/264] [cargo] indexmap: 2.14.0 -> 2.14.2
+  [90/264] [cargo] reqwest: 0.13.4 -> 0.13.5
+  [96/264] [cargo] caseless: 0.2.2 (up to date)
+  [95/264] [cargo] include_dir: 0.7.4 (up to date)
+  [92/264] [cargo] seccompiler: 0.5.0 (up to date)
+  [97/264] [cargo] rustls-native-certs: 0.8.3 -> 0.8.5
+  [98/264] [cargo] lazy_static: 1.5.0 -> 1.5.1
+  [99/264] [cargo] semver: 1.0.27 -> 1.0.28
+  [93/264] [cargo] crossterm: 0.29.0 (up to date)
+  [94/264] [cargo] ctor: 1.0.6 -> 1.0.14
+  [101/264] [cargo] landlock: 0.4.4 -> 0.4.8
+  [100/264] [cargo] crossbeam-channel: 0.5.15 -> 0.5.17
+  [107/264] [cargo] dunce: 1.0.5 (up to date)
+  [105/264] [cargo] sha1: 0.11.0 (up to date)
+  [102/264] [cargo] serial_test: 3.3.1 -> 4.0.1
+  [103/264] [cargo] serde_json: 1.0.149 -> 1.0.154
+  [104/264] [cargo] mime_guess: 2.0.5 (up to date)
+  [111/264] [cargo] sqlx-sqlite: 0.9.0 -> 0.9.1
+  [106/264] [cargo] dns-lookup: 3.0.1 -> 4.0.2
+  [114/264] [cargo] opentelemetry_sdk: 0.31.0 -> 0.33.1
+  [109/264] [cargo] divan: 0.1.21 (up to date)
+  [108/264] [cargo] memchr: 2.8.1 -> 2.8.3
+  [113/264] [cargo] signal-hook: 0.3.18 -> 0.4.6
+  [116/264] [cargo] futures: 0.3.34 (up to date)
+  [112/264] [cargo] sqlx-macros: 0.9.0 -> 0.9.1
+  [110/264] [cargo] gix: 0.89.0 -> 0.91.0
+  [115/264] [cargo] system-configuration: 0.7.0 -> 0.8.0
+  [119/264] [cargo] opentelemetry-semantic-conventions: 0.31.0 -> 0.33.1
+  [117/264] [cargo] quick-xml: 0.41.0 -> 0.42.0
+  [120/264] [cargo] strum: 0.28.0 (up to date)
+  [122/264] [cargo] sys-locale: 0.3.2 (up to date)
+  [121/264] [cargo] http: 1.4.0 -> 1.6.0
+  [118/264] [cargo] flate2: 1.1.8 -> 1.1.11
+  [127/264] [cargo] test-log: 0.2.19 -> 0.2.21
+  [124/264] [cargo] tiny_http: 0.12.0 (up to date)
+  [126/264] [cargo] regex-lite: 0.1.8 -> 0.1.9
+  [129/264] [cargo] icu_provider: 2.2.0 -> 2.4.0
+  [130/264] [cargo] hmac: 0.13.0 (up to date)
+  [125/264] [cargo] pulldown-cmark: 0.10.3 -> 0.13.6
+  [131/264] [cargo] tokio-stream: 0.1.18 -> 0.1.19
+  [123/264] [cargo] hyper: 1.11.1 -> 1.13.0
+  [133/264] [cargo] scopeguard: 1.2.0 (up to date)
+  [128/264] [cargo] time: 0.3.55 (up to date)
+  [132/264] [cargo] toml_edit: 0.24.0+spec-1.1.0 -> 0.25.21+spec-1.1.0
+  [137/264] [cargo] tracing: 0.1.44 (up to date)
+  [136/264] [cargo] regex-automata: 0.4.13 -> 0.4.19
+  [138/264] [cargo] image: 0.25.9 -> 0.25.10
+  [134/264] [cargo] jsonptr: 0.7.1 -> 0.8.2
+  [135/264] [cargo] icu_properties: 2.2.0 -> 2.4.0
+  [139/264] [cargo] serde_yaml: 0.9.34+deprecated (up to date)
+  [140/264] [cargo] toml: 1.0.6+spec-1.1.0 -> 1.2.3+spec-1.1.0
+  [144/264] [cargo] keyring: 3.6.3 -> 4.2.0
+  [142/264] [cargo] ts-rs: 11.1.0 -> 12.0.1
+  [146/264] [cargo] itertools: 0.15.0 (up to date)
+  [141/264] [cargo] tree-sitter: 0.25.10 -> 0.27.2
+  [148/264] [cargo] tracing-test: 0.2.5 -> 0.2.6
+  [147/264] [cargo] sqlx: 0.9.0 -> 0.9.1
+  [149/264] [cargo] maplit: 1.0.2 (up to date)
+  [143/264] [cargo] schemars: 1.2.1 -> 1.2.3
+  [145/264] [cargo] log: 0.4.34 -> 0.4.35
+  [150/264] [cargo] unicode-width: 0.2.1 -> 0.2.3
+  [151/264] [cargo] linkify: 0.11.0 -> 0.12.0
+  [153/264] [cargo] unicode-general-category: 1.1.0 (up to date)
+  [154/264] [cargo] symphonia: 0.6.0 -> 0.6.1
+  [155/264] [cargo] opentelemetry-otlp: 0.31.0 -> 0.33.1
+  [152/264] [cargo] unicode-linebreak: 0.1.5 (up to date)
+  [158/264] [cargo] webbrowser: 1.2.4 -> 1.2.8
+  [159/264] [cargo] once_cell: 1.21.4 (up to date)
+  [156/264] [cargo] serde_with: 3.17.0 -> 3.25.0
+  [165/264] [cargo] pathdiff: 0.2.3 (up to date)
+  [163/264] [cargo] vt100: 0.16.2 -> 0.18.1
+  [157/264] [cargo] opentelemetry: 0.31.0 -> 0.33.1
+  [161/264] [cargo] tikv-jemallocator: 0.7.0 (up to date)
+  [162/264] [cargo] pretty_assertions: 1.4.1 (up to date)
+  [166/264] [cargo] spiffe: 0.18.0 -> 0.19.0
+  [164/264] [cargo] wl-clipboard-rs: 0.9.3 -> 0.9.5
+  [170/264] [cargo] tokio-util: 0.7.18 -> 0.7.20
+  [160/264] [cargo] v8: 152.2.0 -> 158.0.0
+  [172/264] [cargo] supports-color: 3.0.2 (up to date)
+  [169/264] [cargo] portable-pty: 0.9.0 (up to date)
+  [168/264] [cargo] windows-sys: 0.61.2 -> 0.101.0
+  [173/264] [cargo] rtc: 0.20.3 -> 0.21.2
+  [167/264] [cargo] ratatui: 0.30.2 (up to date)
+  [174/264] [cargo] tracing-subscriber: 0.3.22 -> 0.3.23
+  [178/264] [cargo] dirs-next: 2.0.0 (up to date)
+  [177/264] [cargo] ratatui-macros: 0.7.2 (up to date)
+  [171/264] [cargo] regex: 1.12.3 -> 1.13.2
+  [175/264] [cargo] winapi-util: 0.1.11 (up to date)
+  [176/264] [cargo] thiserror: 2.0.18 -> 2.0.21
+  [179/264] [cargo] two-face: 0.5.1 -> 0.5.3+bat-0.27.0
+  [181/264] [cargo] unicode-bidi: 0.3.18 (up to date)
+  [184/264] [cargo] rustls-pki-types: 1.14.0 -> 1.16.0
+  [185/264] [cargo] prost: 0.14.3 -> 0.14.6
+  [187/264] [cargo] opentelemetry-http: 0.31.0 -> 0.33.1
+  [182/264] [cargo] cap-fs-ext: 3.4.6 -> 4.0.3
+  [183/264] [cargo] rustls: 0.23.46 -> 0.23.48
+  [192/264] [cargo] oai-statsig-rust-client: 0.1.1 (up to date)
+  [189/264] [cargo] serde_path_to_error: 0.1.20 (up to date)
+  [191/264] [cargo] http-body: 1.0.1 -> 1.1.0
+  [193/264] [cargo] serde_ignored: 0.1.14 (up to date)
+  [186/264] [cargo] tokio-tungstenite: 0.28.0 -> 0.30.0
+  [188/264] [cargo] uuid: 1.20.0 -> 1.29.3
+  [196/264] [cargo] tonic-prost-build: 0.14.3 -> 0.14.9
+  [180/264] [cargo] rustix: 1.1.4 -> 1.1.6
+  [197/264] [cargo] shlex: 1.3.0 -> 2.0.1
+  [194/264] [cargo] rama-socks5: 0.3.0-alpha.4 -> 0.4.0
+  [190/264] [cargo] p256: 0.13.2 -> 0.14.0
+  [198/264] [cargo] tracing-opentelemetry: 0.32.1 -> 0.34.0
+  [199/264] [cargo] wildmatch: 2.6.1 -> 2.7.0
+  [195/264] [cargo] similar: 2.7.0 -> 3.2.1
+  [204/264] [cargo] tower-service: 0.3.3 (up to date)
+  [202/264] [cargo] string_cache: 0.11.0 (up to date)
+  [203/264] [cargo] test-case: 3.3.1 -> 3.4.1
+  [206/264] [cargo] zstd: 0.14.3 -> 0.14.5
+  [210/264] [cargo] filedescriptor: 0.8.3 (up to date)
+  [205/264] [cargo] uds_windows: 1.1.0 -> 1.2.1
+  [209/264] [cargo] tempfile: 3.27.0 (up to date)
+  [207/264] [cargo] strum_macros: 0.28.0 (up to date)
+  [201/264] [cargo] serde: 1.0.228 -> 1.0.229
+  [208/264] [cargo] rama-net: 0.3.0-alpha.4 -> 0.4.0
+  [212/264] [cargo] urlencoding: 2.1.3 (up to date)
+  [211/264] [cargo] png: 0.18.1 (up to date)
+  [214/264] [cargo] textwrap: 0.16.2 -> 0.16.4
+  [215/264] [cargo] sha2: 0.11.0 -> 0.11.3
+  [218/264] [cargo] quinn: 0.11.9 -> 0.11.12
+  [200/264] [pypi] blake3: 1.0.8 -> 1.0.11
+  [217/264] [cargo] whoami: 2.1.2 -> 2.1.3
+  [213/264] [cargo] tokio-rustls: 0.26.4 -> 0.26.6
+  [219/264] [cargo] tokio-test: 0.4.5 -> 0.4.6
+  [216/264] [cargo] sentry: 0.46.1 -> 0.49.6
+  [221/264] [cargo] rama-http-backend: 0.3.0-alpha.4 -> 0.4.0
+  [224/264] [cargo] tracing-appender: 0.2.4 -> 0.2.5
+  [220/264] [cargo] starlark: 0.14.2 -> 0.14.3
+  [226/264] [cargo] serde_urlencoded: 0.7.1 (up to date)
+  [225/264] [cargo] protoc-bin-vendored: 3.2.0 -> 3.3.0
+  [223/264] [cargo] tonic-prost: 0.14.3 -> 0.14.9
+  [227/264] [cargo] tungstenite: 0.27.0 -> 0.30.0
+  [228/264] [cargo] tar: 0.4.45 -> 0.4.46
+  [230/264] [cargo] tree-sitter-powershell: 0.26.4 -> 0.26.6
+  [222/264] [cargo] zip: 9.0.5 -> 9.9.0
+  [231/264] [cargo] url: 2.5.9 (up to date)
+  [229/264] [cargo] syn: 3.0.3 -> 3.0.10
+  [233/264] [cargo] unicode-segmentation: 1.12.0 -> 1.13.3
+  [234/264] [cargo] moxcms: 0.7.11 -> 0.9.2
+  [235/264] [cargo] which: 8.0.0 -> 8.0.6
+  [232/264] [cargo] tokio: 1.52.3 -> 1.54.1
+  [236/264] [cargo] walkdir: 2.5.0 -> 2.5.1
+  [237/264] [cargo] hyper-rustls: 0.27.7 -> 0.27.10
+  [240/264] [cargo] wiremock: 0.6.5 (up to date)
+  [239/264] [cargo] tonic: 0.14.3 -> 0.14.9
+  [241/264] [cargo] rama-http: 0.3.0-alpha.4 -> 0.4.0
+  [238/264] [cargo] zeroize: 1.8.2 -> 1.9.2
+  [243/264] [cargo] tree-sitter-bash: 0.25.1 (up to date)
+  [242/264] [cargo] libloading: 0.8.9 -> 0.9.1
+  [244/264] [cargo] ref-cast: 1.0.25 -> 1.0.27
+  [245/264] [cargo] webrtc: 0.20.3 -> 0.21.2
+  [246/264] [cargo] unicode-normalization: 0.1.25 -> 0.1.26
+  [247/264] [cargo] syntect: 5.3.0 (up to date)
+  [250/264] [cargo] vtparse: 0.6.2 -> 0.7.0
+  [248/264] [cargo] quote: 1.0.45 -> 1.0.47
+  [251/264] [cargo] sse-stream: 0.2.5 -> 0.3.0
+  [249/264] [cargo] h2: 0.4.19 -> 0.4.21
+  [253/264] [cargo] rama-tls-rustls: 0.3.0-alpha.4 -> 0.4.0
+  [254/264] [cargo] rama-core: 0.3.0-alpha.4 -> 0.4.0
+  [252/264] [cargo] winreg: 0.55.0 -> 0.56.0
+  [255/264] [cargo] tower: 0.5.3 (up to date)
+  [256/264] [cargo] native-tls: 0.2.14 -> 0.2.18
+  [258/264] [cargo] pkg-config: 0.3.32 -> 0.3.34
+  [259/264] [cargo] proc-macro2: 1.0.106 -> 1.0.107
+  [257/264] [cargo] windows: 0.62.2 -> 0.101.0
+  [260/264] [cargo] cap-std: 3.4.6 -> 4.0.3
+  [261/264] [cargo] oauth2: 5.0.0 (up to date)
+  [262/264] [cargo] rama-tcp: 0.3.0-alpha.4 -> 0.4.0
+  [263/264] [cargo] http-body-util: 0.1.3 -> 0.1.5
+  [264/264] [cargo] cc: 1.2.55 -> 1.12.0
+      done: 197 outdated, 0 errors in 30.55s
+[3/4] checking security advisories (OSV.dev)...
+  [5/264] [npm] @modelcontextprotocol/sdk 1.24.0: 8 advisories
+  [20/264] [npm] zod 3.24.2: 1 advisories
+  [43/264] [cargo] chrono 0.4.43: 1 advisories
+  [78/264] [cargo] gix 0.89.0: 1 advisories
+  [91/264] [cargo] jsonwebtoken 9.3.1: 1 advisories
+  [117/264] [cargo] opentelemetry_sdk 0.31.0: 1 advisories
+  [137/264] [cargo] rustix 1.1.4: 1 advisories
+  [143/264] [cargo] serde_with 3.17.0: 1 advisories
+  [165/264] [cargo] tar 0.4.45: 1 advisories
+  [171/264] [cargo] tokio 1.52.3: 1 advisories
+      done: 10 findings, 0 errors in 14.85s
+== done in 45.47s | deps 264 | outdated 197 | security 10 | errors 0 ==
+### report-text
+deps-watch 0.31.0
+openai/codex@5a118783
+[1/4] scanning manifests...
+      found 264 direct deps in 0.06s
+[2/4] querying registries (264 deps, 8 workers)...
+  [4/264] [npm] @modelcontextprotocol/conformance: 49103de6ed70804e940637bf3e9e29e4a3f54e64 -> 0.1.16
+  [5/264] [npm] @modelcontextprotocol/sdk: 1.24.0 -> 1.32.2
+  [3/264] [cargo] dylint_testing: 6.3.0 -> 6.4.0
+  [1/264] [npm] prettier: 3.5.3 -> 3.10.2
+  [7/264] [cargo] dylint_linting: 6.3.0 -> 6.4.0
+  [6/264] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [11/264] [npm] eslint-plugin-node-import: 1.0.5 -> 1.2.0
+  [12/264] [npm] eslint-config-prettier: 9.1.2 -> 10.1.9
+  [14/264] [npm] ts-jest-mock-import-meta: 1.3.1 -> 1.3.2
+  [9/264] [npm] jest: 29.7.0 -> 30.5.2
+  [10/264] [npm] ts-jest: 29.3.4 -> 29.4.15
+  [18/264] [npm] zod-to-json-schema: 3.24.6 -> 3.25.2
+  [20/264] [cargo] assert_cmd: 2.1.2 -> 2.2.2
+  [8/264] [npm] eslint: 9.36.0 -> 10.16.0
+  [19/264] [pypi] openai-codex-cli-bin: 0.153.4 -> 0.174.0
+  [23/264] [cargo] assert_matches: 1.5.0 (up to date)
+  [21/264] [cargo] aws-sigv4: 1.3.7 -> 1.6.6
+  [22/264] [npm] tsup: 8.5.0 -> 9.0.0
+  [13/264] [npm] eslint-plugin-jest: 29.0.1 -> 29.17.2
+  [25/264] [cargo] bm25: 2.3.2 (up to date)
+  [24/264] [cargo] aws-smithy-runtime-api: 1.12.0 -> 1.22.1
+  [28/264] [cargo] color-eyre: 0.6.5 (up to date)
+  [29/264] [cargo] bytes: 1.12.1 -> 1.12.2
+  [26/264] [cargo] ansi-to-tui: 8.0.1 -> 9.0.0
+  [30/264] [cargo] diffy: 0.4.2 -> 0.5.2
+  [32/264] [cargo] async-stream: 0.3.6 (up to date)
+  [31/264] [cargo] constant_time_eq: 0.6.1 -> 0.6.2
+  [33/264] [cargo] eventsource-stream: 0.2.3 (up to date)
+  [36/264] [cargo] globset: 0.4.18 -> 0.4.22
+  [35/264] [cargo] dirs: 6.0.0 -> 7.0.0
+  [34/264] [cargo] axum: 0.8.8 -> 0.8.9
+  [15/264] [npm] zod: 3.24.2 -> 4.6.7
+  [38/264] [cargo] file-id: 0.2.3 (up to date)
+  [37/264] [cargo] icu_decimal: 2.2.0 -> 2.4.0
+  [39/264] [cargo] chrono: 0.4.43 -> 0.4.45
+  [43/264] [cargo] crypto_box: 0.9.1 (up to date)
+  [41/264] [cargo] hex: 0.4.3 (up to date)
+  [40/264] [cargo] arc-swap: 1.9.0 -> 1.9.5
+  [45/264] [cargo] icu_locale_core: 2.2.0 -> 2.4.0
+  [44/264] [cargo] dotenvy: 0.15.7 (up to date)
+  [42/264] [cargo] insta: 1.46.3 -> 1.49.0
+  [48/264] [cargo] gethostname: 1.1.0 (up to date)
+  [46/264] [cargo] aws-lc-rs: 1.18.1 -> 1.19.0
+  [47/264] [cargo] inventory: 0.3.24 -> 0.3.25
+  [50/264] [cargo] httpdate: 1.0.3 (up to date)
+  [52/264] [cargo] libsqlite3-sys: 0.39.1 -> 0.40.0
+  [51/264] [cargo] blake3: 1.8.2 -> 1.8.9
+  [49/264] [cargo] libc: 0.2.186 -> 0.2.191
+  [53/264] [cargo] ignore: 0.4.30 -> 0.4.35
+  [54/264] [cargo] notify: 8.2.0 -> 9.0.0
+  [56/264] [cargo] multimap: 0.10.1 (up to date)
+  [55/264] [cargo] clatter: 2.2.0 -> 2.3.0
+  [57/264] [cargo] jsonwebtoken: 9.3.1 -> 12.0.0
+  [27/264] [npm] typescript-eslint: 8.45.0 -> 8.74.0
+  [58/264] [cargo] owo-colors: 4.3.0 -> 4.4.2
+  [59/264] [cargo] os_info: 3.14.0 -> 3.15.0
+  [60/264] [cargo] derive_more: 2.1.1 (up to date)
+  [61/264] [cargo] lru: 0.18.2 -> 0.19.2
+  [63/264] [cargo] rand_regex: 0.18.1 -> 0.19.0
+  [62/264] [cargo] arboard: 3.6.1 -> 3.7.0
+  [65/264] [cargo] encoding_rs: 0.8.35 -> 0.8.44
+  [66/264] [cargo] opentelemetry-appender-tracing: 0.31.1 -> 0.33.1
+  [64/264] [cargo] rand: 0.10.1 -> 0.10.4
+  [68/264] [cargo] aws-credential-types: 1.2.11 -> 1.3.1
+  [69/264] [cargo] glob: 0.3.3 -> 0.3.4
+  [70/264] [cargo] predicates: 3.1.3 -> 3.1.4
+  [67/264] [cargo] reqwest: 0.13.4 -> 0.13.5
+  [72/264] [cargo] bitflags: 2.13.1 -> 2.13.2
+  [71/264] [cargo] regex-syntax: 0.8.8 -> 0.8.12
+  [75/264] [cargo] semver: 1.0.27 -> 1.0.28
+  [73/264] [cargo] iana-time-zone: 0.1.65 (up to date)
+  [77/264] [cargo] seccompiler: 0.5.0 (up to date)
+  [74/264] [cargo] rcgen: 0.14.9 -> 0.14.10
+  [76/264] [cargo] clap_complete: 4.5.65 -> 4.6.12
+  [78/264] [cargo] sha1: 0.11.0 (up to date)
+  [82/264] [cargo] deno_core_icudata: 0.78.0 (up to date)
+  [79/264] [cargo] indexmap: 2.14.0 -> 2.14.2
+  [80/264] [cargo] serial_test: 3.3.1 -> 4.0.1
+  [81/264] [cargo] rustls-native-certs: 0.8.3 -> 0.8.5
+  [83/264] [cargo] sqlx-sqlite: 0.9.0 -> 0.9.1
+  [2/264] [npm] @types/node: 20.19.18 -> 26.6.11
+  [85/264] [cargo] lazy_static: 1.5.0 -> 1.5.1
+  [84/264] [cargo] ed25519-dalek: 2.2.0 -> 3.0.0
+  [88/264] [cargo] system-configuration: 0.7.0 -> 0.8.0
+  [90/264] [cargo] mime_guess: 2.0.5 (up to date)
+  [86/264] [cargo] sqlx-macros: 0.9.0 -> 0.9.1
+  [91/264] [cargo] gix-url: 0.40.0 -> 0.41.0
+  [92/264] [cargo] tiny_http: 0.12.0 (up to date)
+  [89/264] [npm] ts-node: 10.9.2 (up to date)
+  [93/264] [cargo] opentelemetry_sdk: 0.31.0 -> 0.33.1
+  [87/264] [cargo] serde_json: 1.0.149 -> 1.0.154
+  [94/264] [cargo] sys-locale: 0.3.2 (up to date)
+  [95/264] [cargo] hyper-util: 0.1.20 -> 0.1.21
+  [98/264] [cargo] quick-xml: 0.41.0 -> 0.42.0
+  [99/264] [cargo] signal-hook: 0.3.18 -> 0.4.6
+  [96/264] [cargo] toml_edit: 0.24.0+spec-1.1.0 -> 0.25.21+spec-1.1.0
+  [100/264] [cargo] time: 0.3.55 (up to date)
+  [101/264] [cargo] include_dir: 0.7.4 (up to date)
+  [97/264] [cargo] age: 0.12.1 -> 0.13.0
+  [102/264] [cargo] regex-lite: 0.1.8 -> 0.1.9
+  [16/264] [npm] typescript: 5.9.2 -> 7.0.2
+  [106/264] [cargo] landlock: 0.4.4 -> 0.4.8
+  [108/264] [cargo] scopeguard: 1.2.0 (up to date)
+  [103/264] [cargo] strum: 0.28.0 (up to date)
+  [105/264] [cargo] toml: 1.0.6+spec-1.1.0 -> 1.2.3+spec-1.1.0
+  [110/264] [cargo] memchr: 2.8.1 -> 2.8.3
+  [107/264] [cargo] async-io: 2.6.0 (up to date)
+  [104/264] [cargo] tree-sitter: 0.25.10 -> 0.27.2
+  [111/264] [cargo] serde_yaml: 0.9.34+deprecated (up to date)
+  [112/264] [cargo] test-log: 0.2.19 -> 0.2.21
+  [113/264] [cargo] tracing-test: 0.2.5 -> 0.2.6
+  [114/264] [cargo] opentelemetry-semantic-conventions: 0.31.0 -> 0.33.1
+  [119/264] [cargo] unicode-general-category: 1.1.0 (up to date)
+  [118/264] [cargo] tokio-stream: 0.1.18 -> 0.1.19
+  [109/264] [cargo] anyhow: 1.0.103 -> 1.0.105
+  [115/264] [cargo] aws-types: 1.3.11 -> 1.7.0
+  [116/264] [cargo] unicode-linebreak: 0.1.5 (up to date)
+  [117/264] [cargo] sqlx: 0.9.0 -> 0.9.1
+  [124/264] [cargo] chardetng: 0.1.17 -> 1.0.0
+  [120/264] [cargo] pulldown-cmark: 0.10.3 -> 0.13.6
+  [125/264] [cargo] vt100: 0.16.2 -> 0.18.1
+  [122/264] [cargo] tracing: 0.1.44 (up to date)
+  [126/264] [cargo] symphonia: 0.6.0 -> 0.6.1
+  [123/264] [cargo] aws-config: 1.8.12 -> 1.13.4
+  [130/264] [cargo] ts-rs: 11.1.0 -> 12.0.1
+  [127/264] [cargo] crossterm: 0.29.0 (up to date)
+  [128/264] [cargo] regex-automata: 0.4.13 -> 0.4.19
+  [17/264] [pypi] uv: 0.13.5 -> 0.13.12
+  [132/264] [cargo] base64: 0.23.0 -> 0.23.1
+  [131/264] [cargo] tikv-jemallocator: 0.7.0 (up to date)
+  [133/264] [cargo] unicode-width: 0.2.1 -> 0.2.3
+  [129/264] [cargo] windows-sys: 0.61.2 -> 0.101.0
+  [121/264] [cargo] v8: 152.2.0 -> 158.0.0
+  [135/264] [cargo] schemars: 1.2.1 -> 1.2.3
+  [134/264] [cargo] dns-lookup: 3.0.1 -> 4.0.2
+  [140/264] [cargo] dirs-next: 2.0.0 (up to date)
+  [136/264] [cargo] async-channel: 2.5.0 (up to date)
+  [138/264] [cargo] tokio-util: 0.7.18 -> 0.7.20
+  [141/264] [cargo] winapi-util: 0.1.11 (up to date)
+  [139/264] [cargo] webbrowser: 1.2.4 -> 1.2.8
+  [142/264] [cargo] serde_with: 3.17.0 -> 3.25.0
+  [146/264] [cargo] tracing-subscriber: 0.3.22 -> 0.3.23
+  [144/264] [cargo] cap-fs-ext: 3.4.6 -> 4.0.3
+  [145/264] [cargo] aws-smithy-types: 1.4.7 -> 1.9.5
+  [137/264] [cargo] clap: 4.5.58 -> 4.6.10
+  [148/264] [cargo] wl-clipboard-rs: 0.9.3 -> 0.9.5
+  [151/264] [cargo] oai-statsig-rust-client: 0.1.1 (up to date)
+  [143/264] [cargo] futures: 0.3.34 (up to date)
+  [152/264] [cargo] caseless: 0.2.2 (up to date)
+  [149/264] [cargo] spiffe: 0.18.0 -> 0.19.0
+  [150/264] [cargo] unicode-bidi: 0.3.18 (up to date)
+  [147/264] [cargo] prost: 0.14.3 -> 0.14.6
+  [158/264] [cargo] supports-color: 3.0.2 (up to date)
+  [156/264] [cargo] http: 1.4.0 -> 1.6.0
+  [153/264] [cargo] ctor: 1.0.6 -> 1.0.14
+  [157/264] [cargo] crossbeam-channel: 0.5.15 -> 0.5.17
+  [155/264] [cargo] rama-socks5: 0.3.0-alpha.4 -> 0.4.0
+  [154/264] [cargo] rtc: 0.20.3 -> 0.21.2
+  [163/264] [cargo] dunce: 1.0.5 (up to date)
+  [164/264] [cargo] divan: 0.1.21 (up to date)
+  [160/264] [cargo] p256: 0.13.2 -> 0.14.0
+  [162/264] [cargo] icu_provider: 2.2.0 -> 2.4.0
+  [165/264] [cargo] test-case: 3.3.1 -> 3.4.1
+  [166/264] [cargo] two-face: 0.5.1 -> 0.5.3+bat-0.27.0
+  [159/264] [cargo] uuid: 1.20.0 -> 1.29.3
+  [169/264] [cargo] tower-service: 0.3.3 (up to date)
+  [161/264] [cargo] thiserror: 2.0.18 -> 2.0.21
+  [171/264] [cargo] filedescriptor: 0.8.3 (up to date)
+  [168/264] [cargo] flate2: 1.1.8 -> 1.1.11
+  [172/264] [cargo] opentelemetry-http: 0.31.0 -> 0.33.1
+  [173/264] [cargo] wildmatch: 2.6.1 -> 2.7.0
+  [174/264] [cargo] rama-net: 0.3.0-alpha.4 -> 0.4.0
+  [170/264] [cargo] jsonptr: 0.7.1 -> 0.8.2
+  [175/264] [cargo] tokio-tungstenite: 0.28.0 -> 0.30.0
+  [177/264] [cargo] http-body: 1.0.1 -> 1.1.0
+  [167/264] [cargo] gix: 0.89.0 -> 0.91.0
+  [182/264] [cargo] tonic-prost-build: 0.14.3 -> 0.14.9
+  [176/264] [cargo] hmac: 0.13.0 (up to date)
+  [180/264] [cargo] log: 0.4.34 -> 0.4.35
+  [181/264] [cargo] tracing-opentelemetry: 0.32.1 -> 0.34.0
+  [178/264] [cargo] zstd: 0.14.3 -> 0.14.5
+  [187/264] [cargo] uds_windows: 1.1.0 -> 1.2.1
+  [179/264] [cargo] sentry: 0.46.1 -> 0.49.6
+  [183/264] [cargo] hyper: 1.11.1 -> 1.13.0
+  [189/264] [cargo] urlencoding: 2.1.3 (up to date)
+  [185/264] [cargo] icu_properties: 2.2.0 -> 2.4.0
+  [188/264] [cargo] png: 0.18.1 (up to date)
+  [186/264] [cargo] opentelemetry: 0.31.0 -> 0.33.1
+  [195/264] [cargo] portable-pty: 0.9.0 (up to date)
+  [192/264] [cargo] whoami: 2.1.2 -> 2.1.3
+  [194/264] [cargo] quinn: 0.11.9 -> 0.11.12
+  [190/264] [cargo] protoc-bin-vendored: 3.2.0 -> 3.3.0
+  [193/264] [cargo] itertools: 0.15.0 (up to date)
+  [191/264] [cargo] image: 0.25.9 -> 0.25.10
+  [196/264] [cargo] ratatui-macros: 0.7.2 (up to date)
+  [199/264] [cargo] linkify: 0.11.0 -> 0.12.0
+  [200/264] [cargo] keyring: 3.6.3 -> 4.2.0
+  [198/264] [cargo] rama-http-backend: 0.3.0-alpha.4 -> 0.4.0
+  [197/264] [cargo] zip: 9.0.5 -> 9.9.0
+  [203/264] [cargo] maplit: 1.0.2 (up to date)
+  [202/264] [cargo] once_cell: 1.21.4 (up to date)
+  [184/264] [pypi] blake3: 1.0.8 -> 1.0.11
+  [207/264] [cargo] pathdiff: 0.2.3 (up to date)
+  [201/264] [cargo] rustls: 0.23.46 -> 0.23.48
+  [205/264] [cargo] moxcms: 0.7.11 -> 0.9.2
+  [204/264] [cargo] serde_urlencoded: 0.7.1 (up to date)
+  [209/264] [cargo] serde_ignored: 0.1.14 (up to date)
+  [206/264] [cargo] opentelemetry-otlp: 0.31.0 -> 0.33.1
+  [210/264] [cargo] hyper-rustls: 0.27.7 -> 0.27.10
+  [208/264] [cargo] ratatui: 0.30.2 (up to date)
+  [212/264] [cargo] shlex: 1.3.0 -> 2.0.1
+  [213/264] [cargo] pretty_assertions: 1.4.1 (up to date)
+  [214/264] [cargo] rama-http: 0.3.0-alpha.4 -> 0.4.0
+  [216/264] [cargo] string_cache: 0.11.0 (up to date)
+  [218/264] [cargo] ref-cast: 1.0.25 -> 1.0.27
+  [215/264] [cargo] rustix: 1.1.4 -> 1.1.6
+  [211/264] [cargo] syn: 3.0.3 -> 3.0.10
+  [219/264] [cargo] tempfile: 3.27.0 (up to date)
+  [220/264] [cargo] quote: 1.0.45 -> 1.0.47
+  [217/264] [cargo] regex: 1.12.3 -> 1.13.2
+  [223/264] [cargo] rustls-pki-types: 1.14.0 -> 1.16.0
+  [221/264] [cargo] serde: 1.0.228 -> 1.0.229
+  [222/264] [cargo] tokio-rustls: 0.26.4 -> 0.26.6
+  [224/264] [cargo] serde_path_to_error: 0.1.20 (up to date)
+  [226/264] [cargo] tonic-prost: 0.14.3 -> 0.14.9
+  [225/264] [cargo] sha2: 0.11.0 -> 0.11.3
+  [227/264] [cargo] similar: 2.7.0 -> 3.2.1
+  [228/264] [cargo] tree-sitter-powershell: 0.26.4 -> 0.26.6
+  [229/264] [cargo] starlark: 0.14.2 -> 0.14.3
+  [230/264] [cargo] strum_macros: 0.28.0 (up to date)
+  [231/264] [cargo] unicode-segmentation: 1.12.0 -> 1.13.3
+  [233/264] [cargo] textwrap: 0.16.2 -> 0.16.4
+  [234/264] [cargo] walkdir: 2.5.0 -> 2.5.1
+  [232/264] [cargo] tar: 0.4.45 -> 0.4.46
+  [235/264] [cargo] tokio-test: 0.4.5 -> 0.4.6
+  [236/264] [cargo] wiremock: 0.6.5 (up to date)
+  [238/264] [cargo] tracing-appender: 0.2.4 -> 0.2.5
+  [239/264] [cargo] libloading: 0.8.9 -> 0.9.1
+  [237/264] [cargo] tokio: 1.52.3 -> 1.54.1
+  [240/264] [cargo] tungstenite: 0.27.0 -> 0.30.0
+  [241/264] [cargo] syntect: 5.3.0 (up to date)
+  [242/264] [cargo] tonic: 0.14.3 -> 0.14.9
+  [245/264] [cargo] tree-sitter-bash: 0.25.1 (up to date)
+  [243/264] [cargo] url: 2.5.9 (up to date)
+  [244/264] [cargo] sse-stream: 0.2.5 -> 0.3.0
+  [246/264] [cargo] unicode-normalization: 0.1.25 -> 0.1.26
+  [248/264] [cargo] rama-tls-rustls: 0.3.0-alpha.4 -> 0.4.0
+  [247/264] [cargo] which: 8.0.0 -> 8.0.6
+  [250/264] [cargo] tower: 0.5.3 (up to date)
+  [251/264] [cargo] zeroize: 1.8.2 -> 1.9.2
+  [249/264] [cargo] vtparse: 0.6.2 -> 0.7.0
+  [252/264] [cargo] pkg-config: 0.3.32 -> 0.3.34
+  [253/264] [cargo] webrtc: 0.20.3 -> 0.21.2
+  [254/264] [cargo] winreg: 0.55.0 -> 0.56.0
+  [255/264] [cargo] h2: 0.4.19 -> 0.4.21
+  [257/264] [cargo] rama-core: 0.3.0-alpha.4 -> 0.4.0
+  [258/264] [cargo] native-tls: 0.2.14 -> 0.2.18
+  [259/264] [cargo] proc-macro2: 1.0.106 -> 1.0.107
+  [256/264] [cargo] windows: 0.62.2 -> 0.101.0
+  [260/264] [cargo] cap-std: 3.4.6 -> 4.0.3
+  [261/264] [cargo] oauth2: 5.0.0 (up to date)
+  [262/264] [cargo] rama-tcp: 0.3.0-alpha.4 -> 0.4.0
+  [263/264] [cargo] http-body-util: 0.1.3 -> 0.1.5
+  [264/264] [cargo] cc: 1.2.55 -> 1.12.0
+      done: 197 outdated, 0 errors in 41.25s
+[3/4] checking security advisories (OSV.dev)...
+  [5/264] [npm] @modelcontextprotocol/sdk 1.24.0: 8 advisories
+  [18/264] [npm] zod 3.24.2: 1 advisories
+  [49/264] [cargo] chrono 0.4.43: 1 advisories
+  [74/264] [cargo] gix 0.89.0: 1 advisories
+  [97/264] [cargo] jsonwebtoken 9.3.1: 1 advisories
+  [114/264] [cargo] opentelemetry_sdk 0.31.0: 1 advisories
+  [136/264] [cargo] rustix 1.1.4: 1 advisories
+  [143/264] [cargo] serde_with 3.17.0: 1 advisories
+  [166/264] [cargo] tar 0.4.45: 1 advisories
+  [178/264] [cargo] tokio 1.52.3: 1 advisories
+      done: 10 findings, 0 errors in 12.50s
+== done in 53.82s | deps 264 | outdated 197 | security 10 | errors 0 ==
+### usage-json
+deps-watch 0.31.0
+openai/codex@5a118783
+[1/4] scanning manifests...
+      found 264 direct deps in 0.06s
+      usage: 199 referenced, 65 not referenced (110.98s)
+      WARNING: usage scan incomplete (0 file(s) unreadable, budget exhausted);                             `unused` is NOT authoritative
+[2/4] querying registries (264 deps, 8 workers)...
+      done: 0 outdated, 0 errors in 0.00s
+== done in 111.04s | deps 264 | outdated 0 | security 0 | errors 0 ==
+### transitive
+deps-watch 0.31.0
+openai/codex@5a118783
+[1/4] scanning manifests...
+      found 264 direct deps in 0.06s
+[2/4] querying registries (264 deps, 8 workers)...
+  [3/264] [npm] @modelcontextprotocol/conformance: 49103de6ed70804e940637bf3e9e29e4a3f54e64 -> 0.1.16
+  [5/264] [npm] @modelcontextprotocol/sdk: 1.24.0 -> 1.32.2
+  [1/264] [npm] prettier: 3.5.3 -> 3.10.2
+  [6/264] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [11/264] [npm] eslint-config-prettier: 9.1.2 -> 10.1.9
+  [4/264] [cargo] dylint_testing: 6.3.0 -> 6.4.0
+  [12/264] [npm] ts-jest-mock-import-meta: 1.3.1 -> 1.3.2
+  [2/264] [cargo] dylint_linting: 6.3.0 -> 6.4.0
+  [8/264] [npm] eslint: 9.36.0 -> 10.16.0
+  [14/264] [npm] eslint-plugin-node-import: 1.0.5 -> 1.2.0
+  [9/264] [npm] jest: 29.7.0 -> 30.5.2
+  [10/264] [npm] ts-jest: 29.3.4 -> 29.4.15
+  [17/264] [npm] tsup: 8.5.0 -> 9.0.0
+  [19/264] [npm] zod-to-json-schema: 3.24.6 -> 3.25.2
+  [16/264] [npm] eslint-plugin-jest: 29.0.1 -> 29.17.2
+  [20/264] [pypi] openai-codex-cli-bin: 0.153.4 -> 0.174.0
+  [21/264] [cargo] ansi-to-tui: 8.0.1 -> 9.0.0
+  [22/264] [cargo] assert_cmd: 2.1.2 -> 2.2.2
+  [25/264] [cargo] async-stream: 0.3.6 (up to date)
+  [24/264] [cargo] assert_matches: 1.5.0 (up to date)
+  [26/264] [cargo] aws-sigv4: 1.3.7 -> 1.6.6
+  [28/264] [cargo] aws-smithy-runtime-api: 1.12.0 -> 1.22.1
+  [18/264] [npm] zod: 3.24.2 -> 4.6.7
+  [29/264] [cargo] bm25: 2.3.2 (up to date)
+  [30/264] [cargo] bytes: 1.12.1 -> 1.12.2
+  [27/264] [cargo] axum: 0.8.8 -> 0.8.9
+  [23/264] [npm] typescript-eslint: 8.45.0 -> 8.74.0
+  [33/264] [cargo] constant_time_eq: 0.6.1 -> 0.6.2
+  [32/264] [cargo] color-eyre: 0.6.5 (up to date)
+  [31/264] [cargo] arc-swap: 1.9.0 -> 1.9.5
+  [36/264] [cargo] dirs: 6.0.0 -> 7.0.0
+  [39/264] [cargo] file-id: 0.2.3 (up to date)
+  [34/264] [cargo] chrono: 0.4.43 -> 0.4.45
+  [37/264] [cargo] diffy: 0.4.2 -> 0.5.2
+  [7/264] [npm] @types/node: 20.19.18 -> 26.6.11
+  [35/264] [cargo] arboard: 3.6.1 -> 3.7.0
+  [38/264] [cargo] aws-lc-rs: 1.18.1 -> 1.19.0
+  [42/264] [cargo] eventsource-stream: 0.2.3 (up to date)
+  [41/264] [cargo] crypto_box: 0.9.1 (up to date)
+  [40/264] [cargo] hex: 0.4.3 (up to date)
+  [43/264] [npm] ts-node: 10.9.2 (up to date)
+  [46/264] [cargo] globset: 0.4.18 -> 0.4.22
+  [48/264] [cargo] icu_locale_core: 2.2.0 -> 2.4.0
+  [47/264] [cargo] dotenvy: 0.15.7 (up to date)
+  [44/264] [cargo] aws-credential-types: 1.2.11 -> 1.3.1
+  [45/264] [cargo] blake3: 1.8.2 -> 1.8.9
+  [54/264] [cargo] clatter: 2.2.0 -> 2.3.0
+  [49/264] [cargo] age: 0.12.1 -> 0.13.0
+  [53/264] [cargo] bitflags: 2.13.1 -> 2.13.2
+  [15/264] [pypi] uv: 0.13.5 -> 0.13.12
+  [50/264] [cargo] icu_decimal: 2.2.0 -> 2.4.0
+  [51/264] [cargo] inventory: 0.3.24 -> 0.3.25
+  [52/264] [cargo] gethostname: 1.1.0 (up to date)
+  [56/264] [cargo] async-io: 2.6.0 (up to date)
+  [55/264] [cargo] derive_more: 2.1.1 (up to date)
+  [61/264] [cargo] httpdate: 1.0.3 (up to date)
+  [62/264] [cargo] aws-types: 1.3.11 -> 1.7.0
+  [63/264] [cargo] encoding_rs: 0.8.35 -> 0.8.44
+  [57/264] [cargo] clap_complete: 4.5.65 -> 4.6.12
+  [60/264] [cargo] libsqlite3-sys: 0.39.1 -> 0.40.0
+  [58/264] [cargo] async-channel: 2.5.0 (up to date)
+  [67/264] [cargo] deno_core_icudata: 0.78.0 (up to date)
+  [59/264] [cargo] insta: 1.46.3 -> 1.49.0
+  [65/264] [cargo] chardetng: 0.1.17 -> 1.0.0
+  [66/264] [cargo] glob: 0.3.3 -> 0.3.4
+  [13/264] [npm] typescript: 5.9.2 -> 7.0.2
+  [64/264] [cargo] ignore: 0.4.30 -> 0.4.35
+  [68/264] [cargo] notify: 8.2.0 -> 9.0.0
+  [70/264] [cargo] ed25519-dalek: 2.2.0 -> 3.0.0
+  [72/264] [cargo] crossterm: 0.29.0 (up to date)
+  [77/264] [cargo] gix-url: 0.40.0 -> 0.41.0
+  [69/264] [cargo] aws-smithy-types: 1.4.7 -> 1.9.5
+  [71/264] [cargo] libc: 0.2.186 -> 0.2.191
+  [76/264] [cargo] owo-colors: 4.3.0 -> 4.4.2
+  [73/264] [cargo] iana-time-zone: 0.1.65 (up to date)
+  [81/264] [cargo] multimap: 0.10.1 (up to date)
+  [78/264] [cargo] dns-lookup: 3.0.1 -> 4.0.2
+  [75/264] [cargo] jsonwebtoken: 9.3.1 -> 12.0.0
+  [80/264] [cargo] caseless: 0.2.2 (up to date)
+  [74/264] [cargo] anyhow: 1.0.103 -> 1.0.105
+  [79/264] [cargo] hyper-util: 0.1.20 -> 0.1.21
+  [83/264] [cargo] indexmap: 2.14.0 -> 2.14.2
+  [82/264] [cargo] rand_regex: 0.18.1 -> 0.19.0
+  [84/264] [cargo] os_info: 3.14.0 -> 3.15.0
+  [89/264] [cargo] include_dir: 0.7.4 (up to date)
+  [85/264] [cargo] futures: 0.3.34 (up to date)
+  [87/264] [cargo] crossbeam-channel: 0.5.15 -> 0.5.17
+  [90/264] [cargo] lazy_static: 1.5.0 -> 1.5.1
+  [86/264] [cargo] lru: 0.18.2 -> 0.19.2
+  [88/264] [cargo] aws-config: 1.8.12 -> 1.13.4
+  [92/264] [cargo] rand: 0.10.1 -> 0.10.4
+  [93/264] [cargo] landlock: 0.4.4 -> 0.4.8
+  [95/264] [cargo] divan: 0.1.21 (up to date)
+  [94/264] [cargo] http: 1.4.0 -> 1.6.0
+  [97/264] [cargo] opentelemetry-appender-tracing: 0.31.1 -> 0.33.1
+  [96/264] [cargo] mime_guess: 2.0.5 (up to date)
+  [98/264] [cargo] base64: 0.23.0 -> 0.23.1
+  [91/264] [cargo] reqwest: 0.13.4 -> 0.13.5
+  [100/264] [cargo] memchr: 2.8.1 -> 2.8.3
+  [101/264] [cargo] flate2: 1.1.8 -> 1.1.11
+  [99/264] [cargo] regex-syntax: 0.8.8 -> 0.8.12
+  [103/264] [cargo] predicates: 3.1.3 -> 3.1.4
+  [109/264] [cargo] seccompiler: 0.5.0 (up to date)
+  [102/264] [cargo] icu_provider: 2.2.0 -> 2.4.0
+  [106/264] [cargo] semver: 1.0.27 -> 1.0.28
+  [104/264] [cargo] opentelemetry_sdk: 0.31.0 -> 0.33.1
+  [110/264] [cargo] rcgen: 0.14.9 -> 0.14.10
+  [111/264] [cargo] serial_test: 3.3.1 -> 4.0.1
+  [107/264] [cargo] opentelemetry-semantic-conventions: 0.31.0 -> 0.33.1
+  [105/264] [cargo] clap: 4.5.58 -> 4.6.10
+  [108/264] [cargo] hmac: 0.13.0 (up to date)
+  [113/264] [cargo] sha1: 0.11.0 (up to date)
+  [114/264] [cargo] quick-xml: 0.41.0 -> 0.42.0
+  [115/264] [cargo] rustls-native-certs: 0.8.3 -> 0.8.5
+  [112/264] [cargo] jsonptr: 0.7.1 -> 0.8.2
+  [117/264] [cargo] pulldown-cmark: 0.10.3 -> 0.13.6
+  [118/264] [cargo] ctor: 1.0.6 -> 1.0.14
+  [116/264] [cargo] sqlx-macros: 0.9.0 -> 0.9.1
+  [121/264] [cargo] regex-lite: 0.1.8 -> 0.1.9
+  [120/264] [cargo] sqlx-sqlite: 0.9.0 -> 0.9.1
+  [119/264] [cargo] icu_properties: 2.2.0 -> 2.4.0
+  [126/264] [cargo] sys-locale: 0.3.2 (up to date)
+  [124/264] [cargo] regex-automata: 0.4.13 -> 0.4.19
+  [128/264] [cargo] system-configuration: 0.7.0 -> 0.8.0
+  [125/264] [cargo] dunce: 1.0.5 (up to date)
+  [127/264] [cargo] scopeguard: 1.2.0 (up to date)
+  [122/264] [cargo] serde_json: 1.0.149 -> 1.0.154
+  [123/264] [cargo] log: 0.4.34 -> 0.4.35
+  [129/264] [cargo] itertools: 0.15.0 (up to date)
+  [132/264] [cargo] tiny_http: 0.12.0 (up to date)
+  [137/264] [cargo] linkify: 0.11.0 -> 0.12.0
+  [135/264] [cargo] signal-hook: 0.3.18 -> 0.4.6
+  [131/264] [cargo] schemars: 1.2.1 -> 1.2.3
+  [133/264] [cargo] gix: 0.89.0 -> 0.91.0
+  [134/264] [cargo] serde_yaml: 0.9.34+deprecated (up to date)
+  [130/264] [cargo] time: 0.3.55 (up to date)
+  [136/264] [cargo] opentelemetry: 0.31.0 -> 0.33.1
+  [138/264] [cargo] toml_edit: 0.24.0+spec-1.1.0 -> 0.25.21+spec-1.1.0
+  [139/264] [cargo] once_cell: 1.21.4 (up to date)
+  [143/264] [cargo] sqlx: 0.9.0 -> 0.9.1
+  [141/264] [cargo] serde_with: 3.17.0 -> 3.25.0
+  [147/264] [cargo] pathdiff: 0.2.3 (up to date)
+  [142/264] [cargo] hyper: 1.11.1 -> 1.13.0
+  [140/264] [cargo] strum: 0.28.0 (up to date)
+  [144/264] [cargo] toml: 1.0.6+spec-1.1.0 -> 1.2.3+spec-1.1.0
+  [148/264] [cargo] symphonia: 0.6.0 -> 0.6.1
+  [149/264] [cargo] spiffe: 0.18.0 -> 0.19.0
+  [151/264] [cargo] image: 0.25.9 -> 0.25.10
+  [146/264] [cargo] tree-sitter: 0.25.10 -> 0.27.2
+  [145/264] [cargo] portable-pty: 0.9.0 (up to date)
+  [152/264] [cargo] test-log: 0.2.19 -> 0.2.21
+  [153/264] [cargo] tracing-test: 0.2.5 -> 0.2.6
+  [157/264] [cargo] unicode-linebreak: 0.1.5 (up to date)
+  [155/264] [cargo] supports-color: 3.0.2 (up to date)
+  [154/264] [cargo] tikv-jemallocator: 0.7.0 (up to date)
+  [150/264] [cargo] ratatui: 0.30.2 (up to date)
+  [160/264] [cargo] unicode-general-category: 1.1.0 (up to date)
+  [156/264] [cargo] keyring: 3.6.3 -> 4.2.0
+  [161/264] [cargo] vt100: 0.16.2 -> 0.18.1
+  [159/264] [cargo] tokio-stream: 0.1.18 -> 0.1.19
+  [166/264] [cargo] maplit: 1.0.2 (up to date)
+  [158/264] [cargo] ratatui-macros: 0.7.2 (up to date)
+  [162/264] [cargo] thiserror: 2.0.18 -> 2.0.21
+  [163/264] [cargo] tokio-util: 0.7.18 -> 0.7.20
+  [164/264] [cargo] rustix: 1.1.4 -> 1.1.6
+  [168/264] [cargo] tracing: 0.1.44 (up to date)
+  [169/264] [cargo] opentelemetry-otlp: 0.31.0 -> 0.33.1
+  [165/264] [cargo] v8: 152.2.0 -> 158.0.0
+  [171/264] [cargo] tokio-tungstenite: 0.28.0 -> 0.30.0
+  [172/264] [cargo] tracing-subscriber: 0.3.22 -> 0.3.23
+  [174/264] [cargo] ts-rs: 11.1.0 -> 12.0.1
+  [176/264] [cargo] winapi-util: 0.1.11 (up to date)
+  [170/264] [cargo] rustls: 0.23.46 -> 0.23.48
+  [173/264] [cargo] serde: 1.0.228 -> 1.0.229
+  [175/264] [cargo] pretty_assertions: 1.4.1 (up to date)
+  [179/264] [cargo] unicode-width: 0.2.1 -> 0.2.3
+  [167/264] [cargo] windows-sys: 0.61.2 -> 0.101.0
+  [181/264] [cargo] serde_ignored: 0.1.14 (up to date)
+  [180/264] [cargo] prost: 0.14.3 -> 0.14.6
+  [177/264] [cargo] tracing-opentelemetry: 0.32.1 -> 0.34.0
+  [178/264] [cargo] unicode-bidi: 0.3.18 (up to date)
+  [182/264] [cargo] sha2: 0.11.0 -> 0.11.3
+  [185/264] [cargo] dirs-next: 2.0.0 (up to date)
+  [188/264] [cargo] uds_windows: 1.1.0 -> 1.2.1
+  [186/264] [cargo] shlex: 1.3.0 -> 2.0.1
+  [184/264] [cargo] webbrowser: 1.2.4 -> 1.2.8
+  [183/264] [cargo] regex: 1.12.3 -> 1.13.2
+  [190/264] [cargo] starlark: 0.14.2 -> 0.14.3
+  [193/264] [cargo] string_cache: 0.11.0 (up to date)
+  [187/264] [cargo] p256: 0.13.2 -> 0.14.0
+  [192/264] [cargo] urlencoding: 2.1.3 (up to date)
+  [194/264] [cargo] wl-clipboard-rs: 0.9.3 -> 0.9.5
+  [189/264] [cargo] uuid: 1.20.0 -> 1.29.3
+  [191/264] [cargo] cap-fs-ext: 3.4.6 -> 4.0.3
+  [197/264] [cargo] tempfile: 3.27.0 (up to date)
+  [195/264] [cargo] rustls-pki-types: 1.14.0 -> 1.16.0
+  [198/264] [cargo] tower-service: 0.3.3 (up to date)
+  [201/264] [cargo] wildmatch: 2.6.1 -> 2.7.0
+  [200/264] [cargo] rtc: 0.20.3 -> 0.21.2
+  [202/264] [cargo] oai-statsig-rust-client: 0.1.1 (up to date)
+  [196/264] [cargo] tar: 0.4.45 -> 0.4.46
+  [204/264] [cargo] serde_path_to_error: 0.1.20 (up to date)
+  [199/264] [cargo] whoami: 2.1.2 -> 2.1.3
+  [205/264] [cargo] rama-net: 0.3.0-alpha.4 -> 0.4.0
+  [207/264] [cargo] two-face: 0.5.1 -> 0.5.3+bat-0.27.0
+  [208/264] [cargo] rama-socks5: 0.3.0-alpha.4 -> 0.4.0
+  [203/264] [cargo] tokio-rustls: 0.26.4 -> 0.26.6
+  [210/264] [cargo] similar: 2.7.0 -> 3.2.1
+  [206/264] [cargo] zstd: 0.14.3 -> 0.14.5
+  [215/264] [cargo] tonic-prost: 0.14.3 -> 0.14.9
+  [209/264] [cargo] tokio: 1.52.3 -> 1.54.1
+  [214/264] [cargo] test-case: 3.3.1 -> 3.4.1
+  [212/264] [cargo] sentry: 0.46.1 -> 0.49.6
+  [216/264] [cargo] strum_macros: 0.28.0 (up to date)
+  [211/264] [cargo] zip: 9.0.5 -> 9.9.0
+  [218/264] [cargo] tree-sitter-powershell: 0.26.4 -> 0.26.6
+  [220/264] [cargo] filedescriptor: 0.8.3 (up to date)
+  [213/264] [cargo] opentelemetry-http: 0.31.0 -> 0.33.1
+  [219/264] [cargo] tonic: 0.14.3 -> 0.14.9
+  [217/264] [cargo] png: 0.18.1 (up to date)
+  [221/264] [cargo] protoc-bin-vendored: 3.2.0 -> 3.3.0
+  [224/264] [cargo] unicode-segmentation: 1.12.0 -> 1.13.3
+  [222/264] [cargo] textwrap: 0.16.2 -> 0.16.4
+  [225/264] [cargo] http-body: 1.0.1 -> 1.1.0
+  [223/264] [cargo] moxcms: 0.7.11 -> 0.9.2
+  [228/264] [cargo] walkdir: 2.5.0 -> 2.5.1
+  [230/264] [cargo] tonic-prost-build: 0.14.3 -> 0.14.9
+  [226/264] [cargo] tree-sitter-bash: 0.25.1 (up to date)
+  [229/264] [cargo] tokio-test: 0.4.5 -> 0.4.6
+  [227/264] [cargo] quinn: 0.11.9 -> 0.11.12
+  [235/264] [cargo] tracing-appender: 0.2.4 -> 0.2.5
+  [232/264] [cargo] wiremock: 0.6.5 (up to date)
+  [234/264] [cargo] unicode-normalization: 0.1.25 -> 0.1.26
+  [236/264] [cargo] rama-http-backend: 0.3.0-alpha.4 -> 0.4.0
+  [231/264] [cargo] hyper-rustls: 0.27.7 -> 0.27.10
+  [237/264] [cargo] tungstenite: 0.27.0 -> 0.30.0
+  [239/264] [cargo] vtparse: 0.6.2 -> 0.7.0
+  [240/264] [cargo] serde_urlencoded: 0.7.1 (up to date)
+  [238/264] [cargo] libloading: 0.8.9 -> 0.9.1
+  [241/264] [cargo] rama-http: 0.3.0-alpha.4 -> 0.4.0
+  [242/264] [cargo] url: 2.5.9 (up to date)
+  [246/264] [cargo] ref-cast: 1.0.25 -> 1.0.27
+  [247/264] [cargo] which: 8.0.0 -> 8.0.6
+  [245/264] [cargo] syntect: 5.3.0 (up to date)
+  [243/264] [cargo] winreg: 0.55.0 -> 0.56.0
+  [233/264] [pypi] blake3: 1.0.8 -> 1.0.11
+  [250/264] [cargo] sse-stream: 0.2.5 -> 0.3.0
+  [249/264] [cargo] zeroize: 1.8.2 -> 1.9.2
+  [248/264] [cargo] quote: 1.0.45 -> 1.0.47
+  [244/264] [cargo] syn: 3.0.3 -> 3.0.10
+  [252/264] [cargo] rama-tls-rustls: 0.3.0-alpha.4 -> 0.4.0
+  [253/264] [cargo] webrtc: 0.20.3 -> 0.21.2
+  [254/264] [cargo] tower: 0.5.3 (up to date)
+  [255/264] [cargo] h2: 0.4.19 -> 0.4.21
+  [256/264] [cargo] pkg-config: 0.3.32 -> 0.3.34
+  [257/264] [cargo] rama-core: 0.3.0-alpha.4 -> 0.4.0
+  [251/264] [cargo] windows: 0.62.2 -> 0.101.0
+  [258/264] [cargo] native-tls: 0.2.14 -> 0.2.18
+  [260/264] [cargo] proc-macro2: 1.0.106 -> 1.0.107
+  [259/264] [cargo] cap-std: 3.4.6 -> 4.0.3
+  [261/264] [cargo] oauth2: 5.0.0 (up to date)
+  [262/264] [cargo] rama-tcp: 0.3.0-alpha.4 -> 0.4.0
+  [263/264] [cargo] http-body-util: 0.1.3 -> 0.1.5
+  [264/264] [cargo] cc: 1.2.55 -> 1.12.0
+      done: 197 outdated, 0 errors in 29.74s
+[3/4] checking security advisories (OSV.dev)...
+  [5/1265] [npm] @modelcontextprotocol/sdk 1.24.0: 8 advisories
+  [20/1265] [npm] zod 3.24.2: 1 advisories
+  [47/1265] [cargo] chrono 0.4.43: 1 advisories
+  [74/1265] [cargo] gix 0.89.0: 1 advisories
+  [91/1265] [cargo] jsonwebtoken 9.3.1: 1 advisories
+  [117/1265] [cargo] opentelemetry_sdk 0.31.0: 1 advisories
+  [124/1265] [cargo] rustix 1.1.4: 1 advisories
+  [151/1265] [cargo] serde_with 3.17.0: 1 advisories
+  [157/1265] [cargo] tar 0.4.45: 1 advisories
+  [165/1265] [cargo] tokio 1.52.3: 1 advisories
+  [391/1265] [cargo] heapless 0.9.3: 9 advisories (transitive)
+  [457/1265] [cargo] cmov 0.5.3: 1 advisories (transitive)
+  [475/1265] [cargo] bincode 1.3.3: 1 advisories (transitive)
+  [514/1265] [cargo] zvariant_derive 4.2.0: 1 advisories (transitive)
+  [554/1265] [cargo] zvariant 4.2.0: 1 advisories (transitive)
+  [571/1265] [cargo] pin-utils 0.1.0: 1 advisories (transitive)
+  [614/1265] [cargo] paste 1.0.15: 1 advisories (transitive)
+  [677/1265] [cargo] hickory-resolver 0.25.2: 2 advisories (transitive)
+  [723/1265] [cargo] scc 2.4.0: 1 advisories (transitive)
+  [786/1265] [cargo] basic-toml 0.1.10: 1 advisories (transitive)
+  [889/1265] [cargo] fxhash 0.2.1: 1 advisories (transitive)
+  [899/1265] [cargo] crypto-bigint 0.5.5: 1 advisories (transitive)
+  [1006/1265] [cargo] curve25519-dalek 4.1.3: 1 advisories (transitive)
+  [1063/1265] [cargo] zbus_names 3.0.0: 1 advisories (transitive)
+  [1086/1265] [cargo] derivative 2.2.0: 1 advisories (transitive)
+  [1133/1265] [cargo] block-buffer 0.12.0: 1 advisories (transitive)
+  [1150/1265] [cargo] event-listener 5.4.1: 1 advisories (transitive)
+  [1152/1265] [cargo] atomic-polyfill 1.0.3: 1 advisories (transitive)
+  [1174/1265] [cargo] libz-sys 1.1.25: 2 advisories (transitive)
+  [1196/1265] [cargo] tar 0.4.44: 3 advisories (transitive)
+  [1221/1265] [cargo] aws-smithy-json 0.61.9: 1 advisories (transitive)
+  [1231/1265] [cargo] unsafe-libyaml 0.2.11: 1 advisories (transitive)
+  [1249/1265] [cargo] anyhow 1.0.102: 1 advisories (transitive)
+      done: 33 findings, 0 errors in 61.07s
+== done in 90.87s | deps 264 | outdated 197 | security 33 | errors 0 ==
+### incremental-cold
+deps-watch 0.31.0
+openai/codex@5a118783
+[1/4] scanning manifests...
+      found 264 direct deps in 0.06s
+[2/4] querying registries (264 deps, 8 workers)...
+  [5/264] [npm] @modelcontextprotocol/sdk: 1.24.0 -> 1.32.2
+  [4/264] [npm] @modelcontextprotocol/conformance: 49103de6ed70804e940637bf3e9e29e4a3f54e64 -> 0.1.16
+  [7/264] [cargo] dylint_linting: 6.3.0 -> 6.4.0
+  [1/264] [npm] prettier: 3.5.3 -> 3.10.2
+  [6/264] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [3/264] [cargo] dylint_testing: 6.3.0 -> 6.4.0
+  [13/264] [npm] ts-jest-mock-import-meta: 1.3.1 -> 1.3.2
+  [12/264] [npm] eslint-config-prettier: 9.1.2 -> 10.1.9
+  [8/264] [npm] eslint: 9.36.0 -> 10.16.0
+  [10/264] [npm] jest: 29.7.0 -> 30.5.2
+  [14/264] [npm] eslint-plugin-node-import: 1.0.5 -> 1.2.0
+  [9/264] [npm] ts-jest: 29.3.4 -> 29.4.15
+  [18/264] [npm] zod-to-json-schema: 3.24.6 -> 3.25.2
+  [17/264] [npm] tsup: 8.5.0 -> 9.0.0
+  [22/264] [cargo] ansi-to-tui: 8.0.1 -> 9.0.0
+  [20/264] [pypi] openai-codex-cli-bin: 0.153.4 -> 0.174.0
+  [11/264] [npm] eslint-plugin-jest: 29.0.1 -> 29.17.2
+  [21/264] [cargo] assert_cmd: 2.1.2 -> 2.2.2
+  [23/264] [cargo] async-stream: 0.3.6 (up to date)
+  [24/264] [cargo] assert_matches: 1.5.0 (up to date)
+  [26/264] [cargo] aws-sigv4: 1.3.7 -> 1.6.6
+  [28/264] [cargo] aws-smithy-runtime-api: 1.12.0 -> 1.22.1
+  [29/264] [cargo] bm25: 2.3.2 (up to date)
+  [30/264] [cargo] bytes: 1.12.1 -> 1.12.2
+  [31/264] [cargo] color-eyre: 0.6.5 (up to date)
+  [27/264] [cargo] axum: 0.8.8 -> 0.8.9
+  [32/264] [cargo] constant_time_eq: 0.6.1 -> 0.6.2
+  [19/264] [npm] zod: 3.24.2 -> 4.6.7
+  [33/264] [cargo] diffy: 0.4.2 -> 0.5.2
+  [35/264] [cargo] dirs: 6.0.0 -> 7.0.0
+  [38/264] [cargo] file-id: 0.2.3 (up to date)
+  [34/264] [cargo] chrono: 0.4.43 -> 0.4.45
+  [37/264] [cargo] eventsource-stream: 0.2.3 (up to date)
+  [36/264] [cargo] arc-swap: 1.9.0 -> 1.9.5
+  [39/264] [cargo] hex: 0.4.3 (up to date)
+  [40/264] [cargo] crypto_box: 0.9.1 (up to date)
+  [41/264] [cargo] globset: 0.4.18 -> 0.4.22
+  [43/264] [cargo] icu_locale_core: 2.2.0 -> 2.4.0
+  [42/264] [cargo] aws-lc-rs: 1.18.1 -> 1.19.0
+  [44/264] [cargo] dotenvy: 0.15.7 (up to date)
+  [45/264] [cargo] icu_decimal: 2.2.0 -> 2.4.0
+  [46/264] [cargo] inventory: 0.3.24 -> 0.3.25
+  [25/264] [npm] typescript-eslint: 8.45.0 -> 8.74.0
+  [48/264] [cargo] gethostname: 1.1.0 (up to date)
+  [47/264] [cargo] blake3: 1.8.2 -> 1.8.9
+  [52/264] [cargo] httpdate: 1.0.3 (up to date)
+  [49/264] [cargo] insta: 1.46.3 -> 1.49.0
+  [51/264] [cargo] arboard: 3.6.1 -> 3.7.0
+  [53/264] [cargo] clatter: 2.2.0 -> 2.3.0
+  [50/264] [cargo] libsqlite3-sys: 0.39.1 -> 0.40.0
+  [54/264] [cargo] ignore: 0.4.30 -> 0.4.35
+  [16/264] [npm] typescript: 5.9.2 -> 7.0.2
+  [2/264] [npm] @types/node: 20.19.18 -> 26.6.11
+  [57/264] [cargo] derive_more: 2.1.1 (up to date)
+  [56/264] [cargo] aws-credential-types: 1.2.11 -> 1.3.1
+  [55/264] [cargo] libc: 0.2.186 -> 0.2.191
+  [59/264] [cargo] jsonwebtoken: 9.3.1 -> 12.0.0
+  [61/264] [npm] ts-node: 10.9.2 (up to date)
+  [58/264] [cargo] notify: 8.2.0 -> 9.0.0
+  [64/264] [cargo] multimap: 0.10.1 (up to date)
+  [62/264] [cargo] encoding_rs: 0.8.35 -> 0.8.44
+  [60/264] [cargo] anyhow: 1.0.103 -> 1.0.105
+  [67/264] [cargo] owo-colors: 4.3.0 -> 4.4.2
+  [69/264] [cargo] glob: 0.3.3 -> 0.3.4
+  [65/264] [cargo] lru: 0.18.2 -> 0.19.2
+  [63/264] [cargo] bitflags: 2.13.1 -> 2.13.2
+  [68/264] [cargo] os_info: 3.14.0 -> 3.15.0
+  [66/264] [cargo] age: 0.12.1 -> 0.13.0
+  [71/264] [cargo] rand_regex: 0.18.1 -> 0.19.0
+  [70/264] [cargo] aws-config: 1.8.12 -> 1.13.4
+  [73/264] [cargo] opentelemetry-appender-tracing: 0.31.1 -> 0.33.1
+  [76/264] [cargo] async-io: 2.6.0 (up to date)
+  [74/264] [cargo] clap_complete: 4.5.65 -> 4.6.12
+  [75/264] [cargo] rand: 0.10.1 -> 0.10.4
+  [78/264] [cargo] base64: 0.23.0 -> 0.23.1
+  [72/264] [cargo] iana-time-zone: 0.1.65 (up to date)
+  [81/264] [cargo] deno_core_icudata: 0.78.0 (up to date)
+  [79/264] [cargo] predicates: 3.1.3 -> 3.1.4
+  [77/264] [cargo] reqwest: 0.13.4 -> 0.13.5
+  [15/264] [pypi] uv: 0.13.5 -> 0.13.12
+  [80/264] [cargo] aws-types: 1.3.11 -> 1.7.0
+  [85/264] [cargo] ed25519-dalek: 2.2.0 -> 3.0.0
+  [82/264] [cargo] regex-syntax: 0.8.8 -> 0.8.12
+  [86/264] [cargo] rcgen: 0.14.9 -> 0.14.10
+  [91/264] [cargo] seccompiler: 0.5.0 (up to date)
+  [84/264] [cargo] indexmap: 2.14.0 -> 2.14.2
+  [90/264] [cargo] gix-url: 0.40.0 -> 0.41.0
+  [83/264] [cargo] clap: 4.5.58 -> 4.6.10
+  [92/264] [cargo] rustls-native-certs: 0.8.3 -> 0.8.5
+  [88/264] [cargo] async-channel: 2.5.0 (up to date)
+  [89/264] [cargo] chardetng: 0.1.17 -> 1.0.0
+  [87/264] [cargo] semver: 1.0.27 -> 1.0.28
+  [93/264] [cargo] serial_test: 3.3.1 -> 4.0.1
+  [94/264] [cargo] lazy_static: 1.5.0 -> 1.5.1
+  [95/264] [cargo] hyper-util: 0.1.20 -> 0.1.21
+  [98/264] [cargo] aws-smithy-types: 1.4.7 -> 1.9.5
+  [99/264] [cargo] crossterm: 0.29.0 (up to date)
+  [102/264] [cargo] mime_guess: 2.0.5 (up to date)
+  [103/264] [cargo] include_dir: 0.7.4 (up to date)
+  [96/264] [cargo] ctor: 1.0.6 -> 1.0.14
+  [100/264] [cargo] sha1: 0.11.0 (up to date)
+  [104/264] [cargo] caseless: 0.2.2 (up to date)
+  [101/264] [cargo] sqlx-macros: 0.9.0 -> 0.9.1
+  [107/264] [cargo] landlock: 0.4.4 -> 0.4.8
+  [97/264] [cargo] serde_json: 1.0.149 -> 1.0.154
+  [105/264] [cargo] dns-lookup: 3.0.1 -> 4.0.2
+  [106/264] [cargo] opentelemetry_sdk: 0.31.0 -> 0.33.1
+  [108/264] [cargo] dunce: 1.0.5 (up to date)
+  [110/264] [cargo] crossbeam-channel: 0.5.15 -> 0.5.17
+  [109/264] [cargo] sqlx-sqlite: 0.9.0 -> 0.9.1
+  [111/264] [cargo] sys-locale: 0.3.2 (up to date)
+  [117/264] [cargo] divan: 0.1.21 (up to date)
+  [113/264] [cargo] signal-hook: 0.3.18 -> 0.4.6
+  [115/264] [cargo] quick-xml: 0.41.0 -> 0.42.0
+  [114/264] [cargo] futures: 0.3.34 (up to date)
+  [118/264] [cargo] system-configuration: 0.7.0 -> 0.8.0
+  [112/264] [cargo] memchr: 2.8.1 -> 2.8.3
+  [122/264] [cargo] regex-lite: 0.1.8 -> 0.1.9
+  [121/264] [cargo] strum: 0.28.0 (up to date)
+  [124/264] [cargo] tiny_http: 0.12.0 (up to date)
+  [120/264] [cargo] flate2: 1.1.8 -> 1.1.11
+  [125/264] [cargo] opentelemetry-semantic-conventions: 0.31.0 -> 0.33.1
+  [116/264] [cargo] gix: 0.89.0 -> 0.91.0
+  [127/264] [cargo] test-log: 0.2.19 -> 0.2.21
+  [126/264] [cargo] scopeguard: 1.2.0 (up to date)
+  [123/264] [cargo] http: 1.4.0 -> 1.6.0
+  [119/264] [cargo] time: 0.3.55 (up to date)
+  [128/264] [cargo] toml_edit: 0.24.0+spec-1.1.0 -> 0.25.21+spec-1.1.0
+  [129/264] [cargo] hmac: 0.13.0 (up to date)
+  [133/264] [cargo] serde_yaml: 0.9.34+deprecated (up to date)
+  [134/264] [cargo] icu_provider: 2.2.0 -> 2.4.0
+  [131/264] [cargo] hyper: 1.11.1 -> 1.13.0
+  [132/264] [cargo] tokio-stream: 0.1.18 -> 0.1.19
+  [130/264] [cargo] pulldown-cmark: 0.10.3 -> 0.13.6
+  [137/264] [cargo] icu_properties: 2.2.0 -> 2.4.0
+  [138/264] [cargo] sqlx: 0.9.0 -> 0.9.1
+  [140/264] [cargo] image: 0.25.9 -> 0.25.10
+  [141/264] [cargo] tracing: 0.1.44 (up to date)
+  [139/264] [cargo] jsonptr: 0.7.1 -> 0.8.2
+  [136/264] [cargo] tree-sitter: 0.25.10 -> 0.27.2
+  [135/264] [cargo] toml: 1.0.6+spec-1.1.0 -> 1.2.3+spec-1.1.0
+  [142/264] [cargo] regex-automata: 0.4.13 -> 0.4.19
+  [148/264] [cargo] unicode-linebreak: 0.1.5 (up to date)
+  [145/264] [cargo] keyring: 3.6.3 -> 4.2.0
+  [149/264] [cargo] tracing-test: 0.2.5 -> 0.2.6
+  [144/264] [cargo] symphonia: 0.6.0 -> 0.6.1
+  [143/264] [cargo] itertools: 0.15.0 (up to date)
+  [147/264] [cargo] log: 0.4.34 -> 0.4.35
+  [146/264] [cargo] ts-rs: 11.1.0 -> 12.0.1
+  [151/264] [cargo] vt100: 0.16.2 -> 0.18.1
+  [150/264] [cargo] schemars: 1.2.1 -> 1.2.3
+  [154/264] [cargo] tikv-jemallocator: 0.7.0 (up to date)
+  [155/264] [cargo] linkify: 0.11.0 -> 0.12.0
+  [152/264] [cargo] maplit: 1.0.2 (up to date)
+  [157/264] [cargo] unicode-width: 0.2.1 -> 0.2.3
+  [156/264] [cargo] opentelemetry: 0.31.0 -> 0.33.1
+  [153/264] [cargo] unicode-general-category: 1.1.0 (up to date)
+  [159/264] [cargo] serde_with: 3.17.0 -> 3.25.0
+  [161/264] [cargo] once_cell: 1.21.4 (up to date)
+  [162/264] [cargo] opentelemetry-otlp: 0.31.0 -> 0.33.1
+  [163/264] [cargo] webbrowser: 1.2.4 -> 1.2.8
+  [160/264] [cargo] tokio-util: 0.7.18 -> 0.7.20
+  [167/264] [cargo] pathdiff: 0.2.3 (up to date)
+  [164/264] [cargo] portable-pty: 0.9.0 (up to date)
+  [168/264] [cargo] pretty_assertions: 1.4.1 (up to date)
+  [169/264] [cargo] wl-clipboard-rs: 0.9.3 -> 0.9.5
+  [158/264] [cargo] windows-sys: 0.61.2 -> 0.101.0
+  [166/264] [cargo] spiffe: 0.18.0 -> 0.19.0
+  [170/264] [cargo] tracing-subscriber: 0.3.22 -> 0.3.23
+  [172/264] [cargo] ratatui-macros: 0.7.2 (up to date)
+  [171/264] [cargo] ratatui: 0.30.2 (up to date)
+  [175/264] [cargo] dirs-next: 2.0.0 (up to date)
+  [165/264] [cargo] v8: 152.2.0 -> 158.0.0
+  [176/264] [cargo] supports-color: 3.0.2 (up to date)
+  [174/264] [cargo] rtc: 0.20.3 -> 0.21.2
+  [173/264] [cargo] regex: 1.12.3 -> 1.13.2
+  [177/264] [cargo] unicode-bidi: 0.3.18 (up to date)
+  [181/264] [cargo] winapi-util: 0.1.11 (up to date)
+  [183/264] [cargo] two-face: 0.5.1 -> 0.5.3+bat-0.27.0
+  [180/264] [cargo] cap-fs-ext: 3.4.6 -> 4.0.3
+  [178/264] [cargo] rustls: 0.23.46 -> 0.23.48
+  [184/264] [cargo] rustls-pki-types: 1.14.0 -> 1.16.0
+  [182/264] [cargo] thiserror: 2.0.18 -> 2.0.21
+  [188/264] [cargo] oai-statsig-rust-client: 0.1.1 (up to date)
+  [179/264] [cargo] rustix: 1.1.4 -> 1.1.6
+  [185/264] [cargo] uuid: 1.20.0 -> 1.29.3
+  [187/264] [cargo] opentelemetry-http: 0.31.0 -> 0.33.1
+  [190/264] [cargo] serde_path_to_error: 0.1.20 (up to date)
+  [192/264] [cargo] rama-socks5: 0.3.0-alpha.4 -> 0.4.0
+  [186/264] [cargo] prost: 0.14.3 -> 0.14.6
+  [191/264] [cargo] tokio-tungstenite: 0.28.0 -> 0.30.0
+  [189/264] [cargo] serde_ignored: 0.1.14 (up to date)
+  [195/264] [cargo] http-body: 1.0.1 -> 1.1.0
+  [193/264] [cargo] serde: 1.0.228 -> 1.0.229
+  [194/264] [cargo] wildmatch: 2.6.1 -> 2.7.0
+  [196/264] [cargo] similar: 2.7.0 -> 3.2.1
+  [197/264] [cargo] test-case: 3.3.1 -> 3.4.1
+  [201/264] [cargo] tonic-prost-build: 0.14.3 -> 0.14.9
+  [199/264] [cargo] tracing-opentelemetry: 0.32.1 -> 0.34.0
+  [198/264] [cargo] p256: 0.13.2 -> 0.14.0
+  [204/264] [cargo] strum_macros: 0.28.0 (up to date)
+  [200/264] [cargo] shlex: 1.3.0 -> 2.0.1
+  [205/264] [cargo] filedescriptor: 0.8.3 (up to date)
+  [203/264] [cargo] zstd: 0.14.3 -> 0.14.5
+  [207/264] [cargo] uds_windows: 1.1.0 -> 1.2.1
+  [208/264] [cargo] tower-service: 0.3.3 (up to date)
+  [202/264] [cargo] sha2: 0.11.0 -> 0.11.3
+  [212/264] [cargo] urlencoding: 2.1.3 (up to date)
+  [211/264] [cargo] png: 0.18.1 (up to date)
+  [214/264] [cargo] starlark: 0.14.2 -> 0.14.3
+  [210/264] [cargo] string_cache: 0.11.0 (up to date)
+  [213/264] [cargo] rama-net: 0.3.0-alpha.4 -> 0.4.0
+  [209/264] [cargo] textwrap: 0.16.2 -> 0.16.4
+  [206/264] [pypi] blake3: 1.0.8 -> 1.0.11
+  [215/264] [cargo] whoami: 2.1.2 -> 2.1.3
+  [217/264] [cargo] tar: 0.4.45 -> 0.4.46
+  [216/264] [cargo] quinn: 0.11.9 -> 0.11.12
+  [218/264] [cargo] tempfile: 3.27.0 (up to date)
+  [220/264] [cargo] tokio-test: 0.4.5 -> 0.4.6
+  [223/264] [cargo] rama-http-backend: 0.3.0-alpha.4 -> 0.4.0
+  [219/264] [cargo] sentry: 0.46.1 -> 0.49.6
+  [225/264] [cargo] tracing-appender: 0.2.4 -> 0.2.5
+  [224/264] [cargo] tokio-rustls: 0.26.4 -> 0.26.6
+  [222/264] [cargo] tokio: 1.52.3 -> 1.54.1
+  [226/264] [cargo] serde_urlencoded: 0.7.1 (up to date)
+  [227/264] [cargo] protoc-bin-vendored: 3.2.0 -> 3.3.0
+  [228/264] [cargo] tungstenite: 0.27.0 -> 0.30.0
+  [221/264] [cargo] zip: 9.0.5 -> 9.9.0
+  [229/264] [cargo] tonic-prost: 0.14.3 -> 0.14.9
+  [230/264] [cargo] tonic: 0.14.3 -> 0.14.9
+  [234/264] [cargo] tree-sitter-powershell: 0.26.4 -> 0.26.6
+  [235/264] [cargo] tree-sitter-bash: 0.25.1 (up to date)
+  [236/264] [cargo] unicode-segmentation: 1.12.0 -> 1.13.3
+  [233/264] [cargo] moxcms: 0.7.11 -> 0.9.2
+  [232/264] [cargo] url: 2.5.9 (up to date)
+  [231/264] [cargo] syn: 3.0.3 -> 3.0.10
+  [238/264] [cargo] walkdir: 2.5.0 -> 2.5.1
+  [239/264] [cargo] hyper-rustls: 0.27.7 -> 0.27.10
+  [240/264] [cargo] which: 8.0.0 -> 8.0.6
+  [237/264] [cargo] unicode-normalization: 0.1.25 -> 0.1.26
+  [242/264] [cargo] rama-http: 0.3.0-alpha.4 -> 0.4.0
+  [243/264] [cargo] zeroize: 1.8.2 -> 1.9.2
+  [241/264] [cargo] wiremock: 0.6.5 (up to date)
+  [244/264] [cargo] vtparse: 0.6.2 -> 0.7.0
+  [245/264] [cargo] ref-cast: 1.0.25 -> 1.0.27
+  [247/264] [cargo] libloading: 0.8.9 -> 0.9.1
+  [248/264] [cargo] winreg: 0.55.0 -> 0.56.0
+  [246/264] [cargo] webrtc: 0.20.3 -> 0.21.2
+  [249/264] [cargo] quote: 1.0.45 -> 1.0.47
+  [250/264] [cargo] syntect: 5.3.0 (up to date)
+  [252/264] [cargo] h2: 0.4.19 -> 0.4.21
+  [253/264] [cargo] sse-stream: 0.2.5 -> 0.3.0
+  [255/264] [cargo] rama-tls-rustls: 0.3.0-alpha.4 -> 0.4.0
+  [251/264] [cargo] windows: 0.62.2 -> 0.101.0
+  [254/264] [cargo] rama-core: 0.3.0-alpha.4 -> 0.4.0
+  [258/264] [cargo] native-tls: 0.2.14 -> 0.2.18
+  [256/264] [cargo] tower: 0.5.3 (up to date)
+  [257/264] [cargo] cap-std: 3.4.6 -> 4.0.3
+  [259/264] [cargo] proc-macro2: 1.0.106 -> 1.0.107
+  [261/264] [cargo] oauth2: 5.0.0 (up to date)
+  [260/264] [cargo] pkg-config: 0.3.32 -> 0.3.34
+  [262/264] [cargo] rama-tcp: 0.3.0-alpha.4 -> 0.4.0
+  [263/264] [cargo] http-body-util: 0.1.3 -> 0.1.5
+  [264/264] [cargo] cc: 1.2.55 -> 1.12.0
+      done: 197 outdated, 0 errors in 32.11s
+[3/4] checking security advisories (OSV.dev)...
+  [5/264] [npm] @modelcontextprotocol/sdk 1.24.0: 8 advisories
+  [21/264] [npm] zod 3.24.2: 1 advisories
+  [40/264] [cargo] chrono 0.4.43: 1 advisories
+  [77/264] [cargo] gix 0.89.0: 1 advisories
+  [109/264] [cargo] opentelemetry_sdk 0.31.0: 1 advisories
+  [126/264] [cargo] rustix 1.1.4: 1 advisories
+  [136/264] [cargo] serde_with 3.17.0: 1 advisories
+  [152/264] [cargo] tar 0.4.45: 1 advisories
+  [159/264] [cargo] tokio 1.52.3: 1 advisories
+  [231/264] [cargo] jsonwebtoken 9.3.1: 1 advisories
+      done: 10 findings, 0 errors in 19.55s
+== done in 51.72s | deps 264 | outdated 197 | security 10 | errors 0 ==
+### incremental-warm
+incremental: reusing the stored report (inputs unchanged)

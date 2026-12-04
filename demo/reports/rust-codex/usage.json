@@ -1,0 +1,337 @@
+{
+  "errors": 0,
+  "outdated": [],
+  "project": "openai/codex@5a118783",
+  "security": [],
+  "security_errors": 0,
+  "timed_out": true,
+  "total": 264,
+  "unused": [
+    {
+      "current": "3.5.3",
+      "ecosystem": "npm",
+      "name": "prettier"
+    },
+    {
+      "current": "6.3.0",
+      "ecosystem": "cargo",
+      "name": "dylint_linting"
+    },
+    {
+      "current": "6.3.0",
+      "ecosystem": "cargo",
+      "name": "dylint_testing"
+    },
+    {
+      "current": "49103de6ed70804e940637bf3e9e29e4a3f54e64",
+      "ecosystem": "npm",
+      "name": "@modelcontextprotocol/conformance"
+    },
+    {
+      "current": "1.24.0",
+      "ecosystem": "npm",
+      "name": "@modelcontextprotocol/sdk"
+    },
+    {
+      "current": "29.5.14",
+      "ecosystem": "npm",
+      "name": "@types/jest"
+    },
+    {
+      "current": "20.19.18",
+      "ecosystem": "npm",
+      "name": "@types/node"
+    },
+    {
+      "current": "9.36.0",
+      "ecosystem": "npm",
+      "name": "eslint"
+    },
+    {
+      "current": "9.1.2",
+      "ecosystem": "npm",
+      "name": "eslint-config-prettier"
+    },
+    {
+      "current": "29.0.1",
+      "ecosystem": "npm",
+      "name": "eslint-plugin-jest"
+    },
+    {
+      "current": "1.0.5",
+      "ecosystem": "npm",
+      "name": "eslint-plugin-node-import"
+    },
+    {
+      "current": "29.7.0",
+      "ecosystem": "npm",
+      "name": "jest"
+    },
+    {
+      "current": "29.3.4",
+      "ecosystem": "npm",
+      "name": "ts-jest"
+    },
+    {
+      "current": "1.3.1",
+      "ecosystem": "npm",
+      "name": "ts-jest-mock-import-meta"
+    },
+    {
+      "current": "10.9.2",
+      "ecosystem": "npm",
+      "name": "ts-node"
+    },
+    {
+      "current": "8.5.0",
+      "ecosystem": "npm",
+      "name": "tsup"
+    },
+    {
+      "current": "5.9.2",
+      "ecosystem": "npm",
+      "name": "typescript"
+    },
+    {
+      "current": "8.45.0",
+      "ecosystem": "npm",
+      "name": "typescript-eslint"
+    },
+    {
+      "current": "3.24.2",
+      "ecosystem": "npm",
+      "name": "zod"
+    },
+    {
+      "current": "3.24.6",
+      "ecosystem": "npm",
+      "name": "zod-to-json-schema"
+    },
+    {
+      "current": "0.153.4",
+      "ecosystem": "pypi",
+      "name": "openai-codex-cli-bin"
+    },
+    {
+      "current": "0.13.5",
+      "ecosystem": "pypi",
+      "name": "uv"
+    },
+    {
+      "current": "3.6.1",
+      "ecosystem": "cargo",
+      "name": "arboard"
+    },
+    {
+      "current": "2.6.0",
+      "ecosystem": "cargo",
+      "name": "async-io"
+    },
+    {
+      "current": "2.13.1",
+      "ecosystem": "cargo",
+      "name": "bitflags"
+    },
+    {
+      "current": "0.6.1",
+      "ecosystem": "cargo",
+      "name": "constant_time_eq"
+    },
+    {
+      "current": "0.4.2",
+      "ecosystem": "cargo",
+      "name": "diffy"
+    },
+    {
+      "current": "0.2.3",
+      "ecosystem": "cargo",
+      "name": "file-id"
+    },
+    {
+      "current": "2.2.0",
+      "ecosystem": "cargo",
+      "name": "icu_properties"
+    },
+    {
+      "current": "2.2.0",
+      "ecosystem": "cargo",
+      "name": "icu_provider"
+    },
+    {
+      "current": "0.15.0",
+      "ecosystem": "cargo",
+      "name": "itertools"
+    },
+    {
+      "current": "0.7.1",
+      "ecosystem": "cargo",
+      "name": "jsonptr"
+    },
+    {
+      "current": "1.5.0",
+      "ecosystem": "cargo",
+      "name": "lazy_static"
+    },
+    {
+      "current": "0.39.1",
+      "ecosystem": "cargo",
+      "name": "libsqlite3-sys"
+    },
+    {
+      "current": "0.9.0",
+      "ecosystem": "cargo",
+      "name": "portable-pty"
+    },
+    {
+      "current": "0.10.3",
+      "ecosystem": "cargo",
+      "name": "pulldown-cmark"
+    },
+    {
+      "current": "0.7.2",
+      "ecosystem": "cargo",
+      "name": "ratatui-macros"
+    },
+    {
+      "current": "1.2.0",
+      "ecosystem": "cargo",
+      "name": "scopeguard"
+    },
+    {
+      "current": "0.18.0",
+      "ecosystem": "cargo",
+      "name": "spiffe"
+    },
+    {
+      "current": "0.9.0",
+      "ecosystem": "cargo",
+      "name": "sqlx-macros"
+    },
+    {
+      "current": "0.9.0",
+      "ecosystem": "cargo",
+      "name": "sqlx-sqlite"
+    },
+    {
+      "current": "0.11.0",
+      "ecosystem": "cargo",
+      "name": "string_cache"
+    },
+    {
+      "current": "0.28.0",
+      "ecosystem": "cargo",
+      "name": "strum"
+    },
+    {
+      "current": "0.6.0",
+      "ecosystem": "cargo",
+      "name": "symphonia"
+    },
+    {
+      "current": "0.16.2",
+      "ecosystem": "cargo",
+      "name": "textwrap"
+    },
+    {
+      "current": "1.1.0",
+      "ecosystem": "cargo",
+      "name": "uds_windows"
+    },
+    {
+      "current": "0.3.18",
+      "ecosystem": "cargo",
+      "name": "unicode-bidi"
+    },
+    {
+      "current": "0.1.5",
+      "ecosystem": "cargo",
+      "name": "unicode-linebreak"
+    },
+    {
+      "current": "0.6.2",
+      "ecosystem": "cargo",
+      "name": "vtparse"
+    },
+    {
+      "current": "0.9.3",
+      "ecosystem": "cargo",
+      "name": "wl-clipboard-rs"
+    },
+    {
+      "current": "2.0.0",
+      "ecosystem": "cargo",
+      "name": "dirs-next"
+    },
+    {
+      "current": "0.8.9",
+      "ecosystem": "cargo",
+      "name": "libloading"
+    },
+    {
+      "current": "0.20.3",
+      "ecosystem": "cargo",
+      "name": "rtc"
+    },
+    {
+      "current": "0.20.3",
+      "ecosystem": "cargo",
+      "name": "webrtc"
+    },
+    {
+      "current": "0.7.11",
+      "ecosystem": "cargo",
+      "name": "moxcms"
+    },
+    {
+      "current": "0.13.2",
+      "ecosystem": "cargo",
+      "name": "p256"
+    },
+    {
+      "current": "3.4.6",
+      "ecosystem": "cargo",
+      "name": "cap-fs-ext"
+    },
+    {
+      "current": "3.4.6",
+      "ecosystem": "cargo",
+      "name": "cap-std"
+    },
+    {
+      "current": "5.3.0",
+      "ecosystem": "cargo",
+      "name": "syntect"
+    },
+    {
+      "current": "0.5.1",
+      "ecosystem": "cargo",
+      "name": "two-face"
+    },
+    {
+      "current": "0.27.7",
+      "ecosystem": "cargo",
+      "name": "hyper-rustls"
+    },
+    {
+      "current": "0.11.9",
+      "ecosystem": "cargo",
+      "name": "quinn"
+    },
+    {
+      "current": "0.3.3",
+      "ecosystem": "cargo",
+      "name": "tower-service"
+    },
+    {
+      "current": "0.1.1",
+      "ecosystem": "cargo",
+      "name": "oai-statsig-rust-client"
+    },
+    {
+      "current": "1.0.8",
+      "ecosystem": "pypi",
+      "name": "blake3"
+    }
+  ],
+  "usage_complete": false
+}

@@ -1,0 +1,10 @@
+{
+  "context_servers": {
+    "deps-watch": {
+      "args": [
+        "mcp"
+      ],
+      "command": "deps-watch"
+    }
+  }
+}
