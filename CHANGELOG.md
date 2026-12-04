@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.0.0 - 2026-12-05
+Major release: security findings get a stable identity and a baseline diff, and
+the network layer sends far fewer requests. The jump 0.31.0 → 1.0.0 marks the
+finding-management model as a substantial change to the report.
+
+- Security findings carry a stable, version-independent `fingerprint`
+  (`ecosystem:package:canonical-advisory`, e.g. `npm:lodash:CVE-2020-28500`) in
+  the `--json` output — an identity that survives runs, machines and upgrades.
+- `--baseline FILE`: diff the current findings against a previous `--json`
+  report into `new` / `fixed` / `still_open`, printed as a text summary and a
+  `delta` block in JSON, so CI can tell new advisories from pre-existing ones.
+- OSV security checks use `/v1/querybatch` (one request per up-to-500 targets),
+  then fetch each unique advisory once from `/v1/vulns/{id}` and share it across
+  packages, instead of one request per package. Large and `--transitive` scans
+  hit OSV far less and finish faster; per-target errors and deadline skips are
+  preserved.
+- Changelog lookups are cached on disk (positive *and* negative results, TTL),
+  wired to `--cache-dir` / `--cache-ttl` / `--no-cache` in both the CLI and the
+  MCP server, so repeated scans and portfolio runs stop re-probing GitHub for
+  the same repository.
+
 ## 0.31.0 - 2026-12-04
 Manual installation instructions in both READMEs (previously only a three-line
 "Build" note).
