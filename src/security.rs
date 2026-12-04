@@ -199,7 +199,7 @@ fn absorb_batch(
 /// `querybatch` (ids only), then fetch each unique advisory once from
 /// `/v1/vulns/{id}` and share it across targets.
 ///
-/// Cost is one request per [`BATCH_SIZE`] targets plus one per unique advisory
+/// Cost is one request per `BATCH_SIZE` targets plus one per unique advisory
 /// instead of one request per target, so large (especially `--transitive`) scans
 /// are much cheaper and load OSV far less. Runs on the calling thread so it
 /// reuses the caller's per-thread timeout.
