@@ -442,6 +442,10 @@ fn main() {
             eprintln!("hint: ca-cert ignored ({e})");
         }
     }
+    if cargo_registry.is_none() {
+        cargo_registry =
+            deps_watch::cargo_config::from_project(std::path::Path::new(&project));
+    }
     deps_watch::registry::set_cargo_registry(cargo_registry);
     if let Some(url) = nexus {
         match deps_watch::nexus::discover(&url) {

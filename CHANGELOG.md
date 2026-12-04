@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 - 2026-12-05
+Auto-discover a Cargo sparse mirror.
+
+- When `--cargo-registry` is not given, deps-watch reads the nearest
+  `.cargo/config.toml` and, if it redirects crates.io to a `sparse+…` registry,
+  uses that mirror for crates.io lookups. Git-index mirrors are ignored (the
+  scanner speaks the sparse protocol).
+
 ## 1.3.0 - 2026-12-05
 Human-friendly summary in the text report.
 
