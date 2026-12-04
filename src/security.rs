@@ -4,9 +4,11 @@
 //! CVEs and the native advisory feeds of the other ecosystems, so a single REST
 //! endpoint covers all nine registries this tool knows about.
 
-use crate::http::https_post;
+use crate::http::{https_get, https_post};
 use crate::model::Vuln;
 use serde_json::Value;
+use std::collections::{HashMap, HashSet};
+use std::time::Instant;
 
 fn osv_ecosystem(ecosystem: &str) -> Option<&'static str> {
     match ecosystem {
@@ -95,6 +97,213 @@ fn parse_vuln(v: &Value) -> Option<Vuln> {
     })
 }
 
+/// Per-target result of a batched OSV lookup.
+pub enum Outcome {
+    /// Looked up successfully (possibly with zero advisories).
+    Vulns(Vec<Vuln>),
+    /// The lookup failed.
+    Error(String),
+    /// Skipped because the scan deadline passed.
+    Skipped,
+}
+
+/// OSV `querybatch` accepts a bounded number of queries per request; stay well
+/// under the documented limit so a large `--transitive` graph is chunked.
+const BATCH_SIZE: usize = 500;
+
+fn past(deadline: Option<Instant>) -> bool {
+    deadline.map(|d| Instant::now() >= d).unwrap_or(false)
+}
+
+fn canonical_key_of(v: &Vuln) -> String {
+    for a in &v.aliases {
+        if a.starts_with("RUSTSEC-") || a.starts_with("CVE-") {
+            return a.clone();
+        }
+    }
+    v.id.clone()
+}
+
+fn dedupe(vulns: Vec<Vuln>) -> Vec<Vuln> {
+    let mut seen: HashSet<String> = HashSet::new();
+    let mut out: Vec<Vuln> = Vec::new();
+    for v in vulns {
+        if seen.insert(canonical_key_of(&v)) {
+            out.push(v);
+        }
+    }
+    out.sort_by(|a, b| a.id.cmp(&b.id));
+    out
+}
+
+fn mark_chunk(
+    outcomes: &mut [Outcome],
+    index: &[usize],
+    base: usize,
+    len: usize,
+    msg: Option<String>,
+) {
+    for j in 0..len {
+        outcomes[index[base + j]] = match &msg {
+            Some(e) => Outcome::Error(e.clone()),
+            None => Outcome::Skipped,
+        };
+    }
+}
+
+/// Look up advisories for many `(ecosystem, name, version)` targets with OSV
+/// `querybatch` (ids only), then fetch each unique advisory once from
+/// `/v1/vulns/{id}` and share it across targets.
+///
+/// Cost is one request per [`BATCH_SIZE`] targets plus one per unique advisory
+/// instead of one request per target, so large (especially `--transitive`) scans
+/// are much cheaper and load OSV far less. Runs on the calling thread so it
+/// reuses the caller's per-thread timeout.
+pub fn query_many(
+    targets: &[(&'static str, String, String)],
+    timeout_secs: Option<u64>,
+    deadline: Option<Instant>,
+) -> Vec<Outcome> {
+    crate::http::set_thread_timeout(timeout_secs);
+    let n = targets.len();
+    let mut outcomes: Vec<Outcome> = (0..n).map(|_| Outcome::Vulns(Vec::new())).collect();
+    if n == 0 {
+        return outcomes;
+    }
+
+    // Only ecosystems OSV knows are sent; the rest stay "no advisories".
+    let mut index: Vec<usize> = Vec::new();
+    let mut queries: Vec<Value> = Vec::new();
+    for (i, (eco, name, ver)) in targets.iter().enumerate() {
+        if let Some(osv) = osv_ecosystem(eco) {
+            index.push(i);
+            queries.push(serde_json::json!({
+                "package": { "name": name, "ecosystem": osv },
+                "version": norm_version(ver),
+            }));
+        }
+    }
+    if queries.is_empty() {
+        return outcomes;
+    }
+
+    // Phase 1: batched id lookups (results align with the queries).
+    let mut ids: Vec<Vec<String>> = vec![Vec::new(); n];
+    for (chunk_no, chunk) in queries.chunks(BATCH_SIZE).enumerate() {
+        let base = chunk_no * BATCH_SIZE;
+        if past(deadline) {
+            mark_chunk(&mut outcomes, &index, base, chunk.len(), None);
+            continue;
+        }
+        let body = serde_json::json!({ "queries": chunk }).to_string();
+        let resp = match https_post("api.osv.dev", "/v1/querybatch", "application/json", &body) {
+            Ok(r) => r,
+            Err(e) => {
+                mark_chunk(
+                    &mut outcomes,
+                    &index,
+                    base,
+                    chunk.len(),
+                    Some(format!("osv batch: {e}")),
+                );
+                continue;
+            }
+        };
+        let parsed: Value = match serde_json::from_str(&resp) {
+            Ok(v) => v,
+            Err(e) => {
+                mark_chunk(
+                    &mut outcomes,
+                    &index,
+                    base,
+                    chunk.len(),
+                    Some(format!("osv json: {e}")),
+                );
+                continue;
+            }
+        };
+        let Some(results) = parsed.get("results").and_then(|x| x.as_array()) else {
+            mark_chunk(
+                &mut outcomes,
+                &index,
+                base,
+                chunk.len(),
+                Some("osv batch: no results".to_string()),
+            );
+            continue;
+        };
+        for (j, res) in results.iter().take(chunk.len()).enumerate() {
+            let ti = index[base + j];
+            if let Some(vulns) = res.get("vulns").and_then(|x| x.as_array()) {
+                for vv in vulns {
+                    if let Some(id) = vv.get("id").and_then(|x| x.as_str()) {
+                        ids[ti].push(id.to_string());
+                    }
+                }
+            }
+        }
+    }
+
+    // Phase 2: fetch each unique advisory once.
+    let mut unique: Vec<String> = Vec::new();
+    let mut seen: HashSet<String> = HashSet::new();
+    for list in &ids {
+        for id in list {
+            if seen.insert(id.clone()) {
+                unique.push(id.clone());
+            }
+        }
+    }
+    let mut details: HashMap<String, Result<Vuln, String>> = HashMap::new();
+    let mut deadline_hit = false;
+    for id in &unique {
+        if past(deadline) {
+            deadline_hit = true;
+            break;
+        }
+        let res = match https_get("api.osv.dev", &format!("/v1/vulns/{id}")) {
+            Ok(body) => serde_json::from_str::<Value>(&body)
+                .map_err(|e| format!("osv vuln {id}: json: {e}"))
+                .and_then(|v| parse_vuln(&v).ok_or_else(|| format!("osv vuln {id}: bad shape"))),
+            Err(e) => Err(format!("osv vuln {id}: {e}")),
+        };
+        details.insert(id.clone(), res);
+    }
+
+    // Phase 3: assemble per-target advisories, collapsing duplicate ids.
+    for i in 0..n {
+        if !matches!(&outcomes[i], Outcome::Vulns(_)) {
+            continue;
+        }
+        let mut vulns: Vec<Vuln> = Vec::new();
+        let mut error: Option<String> = None;
+        for id in &ids[i] {
+            match details.get(id) {
+                Some(Ok(v)) => vulns.push(v.clone()),
+                Some(Err(e)) => {
+                    error = Some(e.clone());
+                    break;
+                }
+                None => {
+                    if deadline_hit {
+                        outcomes[i] = Outcome::Skipped;
+                    } else {
+                        error = Some(format!("osv vuln {id}: not fetched"));
+                    }
+                    break;
+                }
+            }
+        }
+        if let Some(e) = error {
+            outcomes[i] = Outcome::Error(e);
+        } else if matches!(&outcomes[i], Outcome::Vulns(_)) {
+            outcomes[i] = Outcome::Vulns(dedupe(vulns));
+        }
+    }
+
+    outcomes
+}
+
 fn norm_version(v: &str) -> String {
     let v = v.trim().trim_start_matches('v');
     let parts: Vec<&str> = v.split('.').collect();
@@ -162,5 +371,42 @@ mod tests {
         assert_eq!(parsed.aliases, vec!["CVE-1".to_string()]);
         assert_eq!(parsed.severity.as_deref(), Some("HIGH"));
         assert!(parse_vuln(&serde_json::json!({})).is_none());
+    }
+
+    #[test]
+    fn canonical_key_of_prefers_cve_alias() {
+        let v = Vuln {
+            id: "GHSA-1".into(),
+            summary: String::new(),
+            aliases: vec!["CVE-2020-1".into()],
+            severity: None,
+        };
+        assert_eq!(canonical_key_of(&v), "CVE-2020-1");
+    }
+
+    #[test]
+    fn dedupe_collapses_shared_alias_and_sorts() {
+        let a = Vuln {
+            id: "GHSA-b".into(),
+            summary: String::new(),
+            aliases: vec!["CVE-1".into()],
+            severity: None,
+        };
+        let b = Vuln {
+            id: "GHSA-a".into(),
+            summary: String::new(),
+            aliases: vec!["CVE-1".into()],
+            severity: None,
+        };
+        let c = Vuln {
+            id: "GHSA-c".into(),
+            summary: String::new(),
+            aliases: vec![],
+            severity: None,
+        };
+        let out = dedupe(vec![a, b, c]);
+        let ids: Vec<&str> = out.iter().map(|v| v.id.as_str()).collect();
+        // a and b share CVE-1 -> collapsed; the surviving list is sorted by id.
+        assert_eq!(ids, vec!["GHSA-b", "GHSA-c"]);
     }
 }

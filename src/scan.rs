@@ -263,73 +263,60 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     let t = Instant::now();
     let sec_errors = AtomicUsize::new(0);
     let security_findings = if opts.security {
-        log("[3/4] checking security advisories (OSV.dev)...".into());
+        log("[3/4] checking security advisories (OSV.dev, batched)...".into());
         let targets = security_targets(&deps, project, opts.transitive);
         let total_sec = targets.len();
-        let targets_ref = &targets;
-        let done = AtomicUsize::new(0);
-        let done_ref = &done;
-        let sec_errors_ref = &sec_errors;
-        let slots: Vec<Mutex<Vec<SecurityFinding>>> =
-            (0..n).map(|_| Mutex::new(Vec::new())).collect();
-        std::thread::scope(|s| {
-            for (ti, slot) in slots.iter().enumerate() {
-                s.spawn(move || {
-                    crate::http::set_thread_timeout(opts.timeout_secs);
-                    for (i, t) in targets_ref.iter().enumerate() {
-                        if i % n != ti {
-                            continue;
-                        }
-                        if past_deadline(opts.deadline) {
-                            truncated_ref.store(true, Ordering::Relaxed);
-                            continue;
-                        }
-                        let (eco, name, ver, indirect) = t;
-                        let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
-                        let vulns = match security::query(eco, name, ver) {
-                            Ok(v) => v,
-                            Err(e) => {
-                                sec_errors_ref.fetch_add(1, Ordering::Relaxed);
-                                if !quiet {
-                                    eprintln!(
-                                        "  [{k}/{total_sec}] [{eco}] {name} {ver}: ERROR {e}"
-                                    );
-                                }
-                                continue;
-                            }
-                        };
-                        if !vulns.is_empty() {
-                            if !quiet {
-                                let tag = if *indirect { " (transitive)" } else { "" };
-                                eprintln!(
-                                    "  [{k}/{total_sec}] [{eco}] {name} {ver}: {} advisories{tag}",
-                                    vulns.len()
-                                );
-                            }
-                            slot.lock().unwrap().push(SecurityFinding {
-                                ecosystem: eco,
-                                name: name.clone(),
-                                current: ver.clone(),
-                                indirect: *indirect,
-                                vulns,
-                            });
-                        }
-                    }
-                });
-            }
-        });
-        let mut v: Vec<SecurityFinding> = slots
-            .into_iter()
-            .flat_map(|m| m.into_inner().unwrap())
+        // The batched layer wants OSV-style (ecosystem, name, version); the
+        // `indirect` flag is kept aside for the finding we build below.
+        let query: Vec<(&'static str, String, String)> = targets
+            .iter()
+            .map(|t| (t.0, t.1.clone(), t.2.clone()))
             .collect();
-        v.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
+        let mut findings: Vec<SecurityFinding> = Vec::new();
+        for (i, (outcome, (eco, name, ver, indirect))) in
+            security::query_many(&query, opts.timeout_secs, opts.deadline)
+                .into_iter()
+                .zip(targets)
+                .enumerate()
+        {
+            let k = i + 1;
+            match outcome {
+                security::Outcome::Vulns(vulns) if !vulns.is_empty() => {
+                    if !quiet {
+                        let tag = if indirect { " (transitive)" } else { "" };
+                        eprintln!(
+                            "  [{k}/{total_sec}] [{eco}] {name} {ver}: {} advisories{tag}",
+                            vulns.len()
+                        );
+                    }
+                    findings.push(SecurityFinding {
+                        ecosystem: eco,
+                        name,
+                        current: ver,
+                        indirect,
+                        vulns,
+                    });
+                }
+                security::Outcome::Vulns(_) => {}
+                security::Outcome::Error(e) => {
+                    sec_errors.fetch_add(1, Ordering::Relaxed);
+                    if !quiet {
+                        eprintln!("  [{k}/{total_sec}] [{eco}] {name} {ver}: ERROR {e}");
+                    }
+                }
+                security::Outcome::Skipped => {
+                    truncated.store(true, Ordering::Relaxed);
+                }
+            }
+        }
+        findings.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
         log(format!(
             "      done: {} findings, {} errors in {:.2}s",
-            v.len(),
+            findings.len(),
             sec_errors.load(Ordering::Relaxed),
             t.elapsed().as_secs_f64()
         ));
-        v
+        findings
     } else {
         vec![]
     };
