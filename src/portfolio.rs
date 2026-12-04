@@ -173,7 +173,11 @@ fn shared(entries: &[Entry]) -> BTreeMap<(String, String), Shared> {
     for e in entries {
         let mut seen: Vec<(String, String, String)> = Vec::new();
         for dep in &e.deps {
-             let row = (dep.ecosystem.to_string(), dep.name.clone(), dep.current.clone());
+            let row = (
+                dep.ecosystem.to_string(),
+                dep.name.clone(),
+                dep.current.clone(),
+            );
             if !seen.contains(&row) {
                 seen.push(row);
             }
@@ -343,7 +347,11 @@ pub fn to_text(entries: &[Entry]) -> String {
         let r = &e.report;
         let flags = [
             if r.timed_out { " TIMED OUT" } else { "" },
-            if !r.unused.is_empty() { " HAS-UNUSED" } else { "" },
+            if !r.unused.is_empty() {
+                " HAS-UNUSED"
+            } else {
+                ""
+            },
         ]
         .concat();
         out.push_str(&format!(
@@ -412,7 +420,10 @@ pub fn to_text(entries: &[Entry]) -> String {
 /// Collect outdated entries from every project (used by the CLI `--json` mode
 /// when the caller wants per-project detail as well).
 pub fn all_outdated(entries: &[Entry]) -> Vec<&Outdated> {
-    entries.iter().flat_map(|e| e.report.outdated.iter()).collect()
+    entries
+        .iter()
+        .flat_map(|e| e.report.outdated.iter())
+        .collect()
 }
 
 #[cfg(test)]
@@ -505,7 +516,12 @@ mod tests {
         // whole budget and every sibling vanishes from the report.
         let root = std::env::temp_dir().join(format!("dw-portfolio-git-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        for d in ["big/.git", "big/nested/deeper", "plain/.git", "plain/src/app"] {
+        for d in [
+            "big/.git",
+            "big/nested/deeper",
+            "plain/.git",
+            "plain/src/app",
+        ] {
             std::fs::create_dir_all(root.join(d)).unwrap();
         }
         std::fs::write(root.join("big/Cargo.toml"), "[package]\n").unwrap();
@@ -530,7 +546,8 @@ mod tests {
     fn git_file_worktree_is_a_boundary() {
         // `git worktree add` and submodule checkouts keep `.git` as a *file*
         // ("gitdir: ...") instead of a directory; it is a boundary all the same.
-        let root = std::env::temp_dir().join(format!("dw-portfolio-gitfile-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("dw-portfolio-gitfile-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         for d in ["sub/src/deep", "wt/src/deep"] {
             std::fs::create_dir_all(root.join(d)).unwrap();
@@ -559,7 +576,10 @@ mod tests {
         let entries = vec![
             entry(
                 "/p1",
-                vec![("cargo", "serde", "1.0.0", "1.1.0"), ("cargo", "anyhow", "1.0.0", "1.0.1")],
+                vec![
+                    ("cargo", "serde", "1.0.0", "1.1.0"),
+                    ("cargo", "anyhow", "1.0.0", "1.0.1"),
+                ],
             ),
             entry("/p2", vec![("cargo", "serde", "1.0.0", "1.1.0")]),
             entry("/p3", vec![("cargo", "serde", "0.9.0", "1.1.0")]),

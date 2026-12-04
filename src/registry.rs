@@ -275,7 +275,10 @@ fn cargo(name: &str) -> Result<Hit, String> {
         .or_else(|| c.get("max_version").and_then(|x| x.as_str()))
         .ok_or("crates.io: no version")?
         .to_string();
-    let repo = c.get("repository").and_then(|x| x.as_str()).map(String::from);
+    let repo = c
+        .get("repository")
+        .and_then(|x| x.as_str())
+        .map(String::from);
     Ok((ver, repo, "crates.io".to_string()))
 }
 
@@ -430,11 +433,7 @@ fn goproxy(module: &str) -> Result<Hit, String> {
             Ok(body) => {
                 if let Ok(v) = serde_json::from_str::<Value>(&body) {
                     if let Some(ver) = v.get("Version").and_then(|x| x.as_str()) {
-                        return Ok((
-                            ver.to_string(),
-                            go_repo(module),
-                            format!("mirror:{base}"),
-                        ));
+                        return Ok((ver.to_string(), go_repo(module), format!("mirror:{base}")));
                     }
                 }
             }
@@ -518,7 +517,11 @@ fn maven(name: &str) -> Result<Hit, String> {
     let Some((group, artifact)) = name.split_once(':') else {
         return Err(format!("maven: bad coordinate {name}"));
     };
-    let path = format!("/{}/{}/maven-metadata.xml", group.replace('.', "/"), artifact);
+    let path = format!(
+        "/{}/{}/maven-metadata.xml",
+        group.replace('.', "/"),
+        artifact
+    );
     if let Some(base) = live_mirror("maven") {
         let url = format!("{}{path}", base.trim_end_matches('/'));
         match get_url(&url) {
@@ -554,7 +557,11 @@ fn composer(name: &str) -> Result<Hit, String> {
                     .and_then(|s| s.get("url"))
                     .and_then(|x| x.as_str())
                     .map(String::from);
-                return Ok((ver.trim_start_matches('v').to_string(), repo, "public".to_string()));
+                return Ok((
+                    ver.trim_start_matches('v').to_string(),
+                    repo,
+                    "public".to_string(),
+                ));
             }
         }
     }
@@ -707,7 +714,11 @@ mod tests {
 
     #[test]
     fn max_version_picks_highest() {
-        let v = ["1.2.0".to_string(), "1.10.0".to_string(), "1.3.5".to_string()];
+        let v = [
+            "1.2.0".to_string(),
+            "1.10.0".to_string(),
+            "1.3.5".to_string(),
+        ];
         assert_eq!(max_version(v.iter()).as_deref(), Some("1.10.0"));
         let empty: Vec<String> = vec![];
         assert_eq!(max_version(empty.iter()), None);
@@ -774,7 +785,9 @@ mod tests {
         // for 5xx or for a package it does not host.
         assert!(!breaks_mirror("http  error: HTTP/1.1 404 Not Found"));
         assert!(!breaks_mirror("http error: HTTP/1.1 401 Unauthorized"));
-        assert!(!breaks_mirror("http error: HTTP/1.1 503 Service Unavailable"));
+        assert!(!breaks_mirror(
+            "http error: HTTP/1.1 503 Service Unavailable"
+        ));
         assert!(!breaks_mirror("npm: no latest"));
     }
 }

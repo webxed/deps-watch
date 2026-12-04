@@ -206,12 +206,9 @@ fn line_hits(line: &str, dep: &Dep) -> bool {
             let dashed = dep.name.strip_prefix("r#").unwrap_or(&dep.name);
             let underscored = dashed.replace('-', "_");
             let ident = ident_at(line, dashed) || ident_at(line, &underscored);
-            let path = line.contains(&format!("{underscored}::"))
-                || line.contains(&format!("{dashed}::"));
-            ident
-                && (path
-                    || line.contains("use ")
-                    || line.contains("extern crate"))
+            let path =
+                line.contains(&format!("{underscored}::")) || line.contains(&format!("{dashed}::"));
+            ident && (path || line.contains("use ") || line.contains("extern crate"))
         }
         "pypi" => {
             let ident = dep.name.replace('-', "_").to_lowercase();
@@ -318,7 +315,9 @@ pub fn scan(project: &Path, deps: &[Dep]) -> Scan {
         if here.is_empty() {
             continue;
         }
-        let size = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(u64::MAX);
+        let size = std::fs::metadata(&path)
+            .map(|m| m.len())
+            .unwrap_or(u64::MAX);
         if size > MAX_FILE_BYTES {
             skipped += 1;
             continue;
@@ -422,7 +421,10 @@ mod tests {
     fn directory_entry_error_makes_walk_incomplete() {
         let entries = vec![
             Ok(PathBuf::from("a.rs")),
-            Err(std::io::Error::new(std::io::ErrorKind::PermissionDenied, "entry")),
+            Err(std::io::Error::new(
+                std::io::ErrorKind::PermissionDenied,
+                "entry",
+            )),
             Ok(PathBuf::from("b.rs")),
         ];
         let (paths, complete) = collect_paths(entries.into_iter());
@@ -464,19 +466,37 @@ mod tests {
             "roots.extend(webpki_roots::TLS_SERVER_ROOTS);",
             &dep("cargo", "webpki-roots")
         ));
-        assert!(line_hits("use serde_yaml::Value;", &dep("cargo", "serde_yaml")));
-        assert!(line_hits("from requests.auth import Basic", &dep("pypi", "requests")));
+        assert!(line_hits(
+            "use serde_yaml::Value;",
+            &dep("cargo", "serde_yaml")
+        ));
+        assert!(line_hits(
+            "from requests.auth import Basic",
+            &dep("pypi", "requests")
+        ));
         assert!(line_hits("import numpy as np", &dep("pypi", "numpy")));
         assert!(!line_hits("x = 1", &dep("pypi", "numpy")));
-        assert!(line_hits("import 'package:flutter/material.dart';", &dep("pub", "flutter")));
-        assert!(line_hits("using Newtonsoft.Json;", &dep("nuget", "Newtonsoft.Json")));
+        assert!(line_hits(
+            "import 'package:flutter/material.dart';",
+            &dep("pub", "flutter")
+        ));
+        assert!(line_hits(
+            "using Newtonsoft.Json;",
+            &dep("nuget", "Newtonsoft.Json")
+        ));
         assert!(!line_hits(
             "use Symfony\\Component\\HttpFoundation\\Request;",
             &dep("composer", "symfony/http-foundation")
         ));
-        assert!(line_hits("use Symfony\\HttpFoundation\\Request;", &dep("composer", "symfony/http-foundation")));
+        assert!(line_hits(
+            "use Symfony\\HttpFoundation\\Request;",
+            &dep("composer", "symfony/http-foundation")
+        ));
         assert!(line_hits("require 'rails'", &dep("ruby", "rails")));
-        assert!(line_hits("import \"github.com/pkg/errors\"", &dep("go", "github.com/pkg/errors")));
+        assert!(line_hits(
+            "import \"github.com/pkg/errors\"",
+            &dep("go", "github.com/pkg/errors")
+        ));
     }
 
     #[test]
@@ -491,7 +511,11 @@ mod tests {
         )
         .unwrap();
         std::fs::write(root.join("target/generated.rs"), "use anyhow::Result;\n").unwrap();
-        std::fs::write(root.join("src/app.py"), "import requests\nprint(requests)\n").unwrap();
+        std::fs::write(
+            root.join("src/app.py"),
+            "import requests\nprint(requests)\n",
+        )
+        .unwrap();
 
         let deps = vec![
             dep("cargo", "anyhow"),
@@ -560,8 +584,13 @@ mod tests {
     /// otherwise a whole ecosystem silently drops out of the usage map.
     #[test]
     fn ecosystem_ids_match_manifests() {
-        for eco in ["cargo", "pypi", "npm", "pub", "go", "composer", "nuget", "ruby"] {
-            assert!(supported(eco), "manifest ecosystem `{eco}` must be supported");
+        for eco in [
+            "cargo", "pypi", "npm", "pub", "go", "composer", "nuget", "ruby",
+        ] {
+            assert!(
+                supported(eco),
+                "manifest ecosystem `{eco}` must be supported"
+            );
             assert!(!extensions(eco).is_empty(), "no extensions for `{eco}`");
         }
     }

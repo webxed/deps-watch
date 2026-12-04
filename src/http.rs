@@ -182,9 +182,7 @@ pub fn parse_proxy(url: &str) -> Result<Proxy, String> {
         }
         None => (None, rest),
     };
-    let (host, port) = hostport
-        .rsplit_once(':')
-        .ok_or("proxy URL needs a port")?;
+    let (host, port) = hostport.rsplit_once(':').ok_or("proxy URL needs a port")?;
     let port: u16 = port.parse().map_err(|e| format!("proxy port: {e}"))?;
     let host = host.trim_matches(['[', ']']).to_string();
     match scheme.to_lowercase().as_str() {
@@ -201,7 +199,11 @@ fn base64(input: &str) -> String {
     let bytes = input.as_bytes();
     let mut out = String::new();
     for chunk in bytes.chunks(3) {
-        let b = [chunk[0], *chunk.get(1).unwrap_or(&0), *chunk.get(2).unwrap_or(&0)];
+        let b = [
+            chunk[0],
+            *chunk.get(1).unwrap_or(&0),
+            *chunk.get(2).unwrap_or(&0),
+        ];
         let n = ((b[0] as u32) << 16) | ((b[1] as u32) << 8) | b[2] as u32;
         out.push(T[(n >> 18) as usize & 63] as char);
         out.push(T[(n >> 12) as usize & 63] as char);
@@ -309,7 +311,11 @@ impl Connection {
     }
 }
 
-fn connect_via_proxy(proxy: &Proxy, target_host: &str, target_port: u16) -> Result<Underlying, String> {
+fn connect_via_proxy(
+    proxy: &Proxy,
+    target_host: &str,
+    target_port: u16,
+) -> Result<Underlying, String> {
     match proxy {
         Proxy::Http { host, port, auth } => {
             let mut sock = tcp_connect(host, *port)?;
@@ -399,12 +405,17 @@ fn socks5(
     port: u16,
 ) -> Result<(), String> {
     // Greeting: no-auth, and username/password if credentials are configured.
-    let methods: &[u8] = if auth.is_some() { &[0x00, 0x02] } else { &[0x00] };
+    let methods: &[u8] = if auth.is_some() {
+        &[0x00, 0x02]
+    } else {
+        &[0x00]
+    };
     let mut greet = vec![0x05, methods.len() as u8];
     greet.extend_from_slice(methods);
     sock.write_all(&greet).map_err(|e| format!("socks5: {e}"))?;
     let mut ver = [0u8; 2];
-    sock.read_exact(&mut ver).map_err(|e| format!("socks5: {e}"))?;
+    sock.read_exact(&mut ver)
+        .map_err(|e| format!("socks5: {e}"))?;
     if ver[0] != 0x05 {
         return Err("socks5: bad greeting version".into());
     }
@@ -421,7 +432,8 @@ fn socks5(
             req.extend_from_slice(pass.as_bytes());
             sock.write_all(&req).map_err(|e| format!("socks5: {e}"))?;
             let mut st = [0u8; 2];
-            sock.read_exact(&mut st).map_err(|e| format!("socks5: {e}"))?;
+            sock.read_exact(&mut st)
+                .map_err(|e| format!("socks5: {e}"))?;
             if st[1] != 0x00 {
                 return Err("socks5: authentication failed".into());
             }
@@ -437,24 +449,29 @@ fn socks5(
     req.extend_from_slice(&port.to_be_bytes());
     sock.write_all(&req).map_err(|e| format!("socks5: {e}"))?;
     let mut head = [0u8; 4];
-    sock.read_exact(&mut head).map_err(|e| format!("socks5: {e}"))?;
+    sock.read_exact(&mut head)
+        .map_err(|e| format!("socks5: {e}"))?;
     if head[0] != 0x05 || head[1] != 0x00 {
         return Err(format!("socks5: connect failed (code {})", head[1]));
     }
     match head[3] {
         0x01 => {
             let mut b = [0u8; 6];
-            sock.read_exact(&mut b).map_err(|e| format!("socks5: {e}"))?;
+            sock.read_exact(&mut b)
+                .map_err(|e| format!("socks5: {e}"))?;
         }
         0x03 => {
             let mut l = [0u8; 1];
-            sock.read_exact(&mut l).map_err(|e| format!("socks5: {e}"))?;
+            sock.read_exact(&mut l)
+                .map_err(|e| format!("socks5: {e}"))?;
             let mut b = vec![0u8; l[0] as usize + 2];
-            sock.read_exact(&mut b).map_err(|e| format!("socks5: {e}"))?;
+            sock.read_exact(&mut b)
+                .map_err(|e| format!("socks5: {e}"))?;
         }
         0x04 => {
             let mut b = [0u8; 18];
-            sock.read_exact(&mut b).map_err(|e| format!("socks5: {e}"))?;
+            sock.read_exact(&mut b)
+                .map_err(|e| format!("socks5: {e}"))?;
         }
         _ => return Err("socks5: bad address type".into()),
     }
@@ -470,7 +487,8 @@ fn socks4a(sock: &mut TcpStream, host: &str, port: u16) -> Result<(), String> {
     req.push(0);
     sock.write_all(&req).map_err(|e| format!("socks4: {e}"))?;
     let mut resp = [0u8; 8];
-    sock.read_exact(&mut resp).map_err(|e| format!("socks4: {e}"))?;
+    sock.read_exact(&mut resp)
+        .map_err(|e| format!("socks4: {e}"))?;
     if resp[0] != 0x00 || resp[1] != 0x5a {
         return Err(format!("socks4: connect failed (code {})", resp[1]));
     }
@@ -577,7 +595,9 @@ fn redirect_target(
             None => (rest, "/".to_string()),
         };
         if host.contains(':') {
-            return Err(format!("redirect with explicit port is not supported: {loc}"));
+            return Err(format!(
+                "redirect with explicit port is not supported: {loc}"
+            ));
         }
         return Ok((host.to_string(), path));
     }
@@ -657,7 +677,12 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
 }
 
 /// Perform one HTTPS POST and return the response body as text.
-pub fn https_post(host: &str, path: &str, content_type: &str, body: &str) -> Result<String, String> {
+pub fn https_post(
+    host: &str,
+    path: &str,
+    content_type: &str,
+    body: &str,
+) -> Result<String, String> {
     let req = format!(
         "POST {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n{body}",
         body.len()
@@ -881,7 +906,8 @@ mod tests {
     #[test]
     fn read_response_captures_retry_after() {
         let mut r = Cursor::new(
-            b"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 5\r\nContent-Length: 0\r\n\r\n".to_vec(),
+            b"HTTP/1.1 429 Too Many Requests\r\nRetry-After: 5\r\nContent-Length: 0\r\n\r\n"
+                .to_vec(),
         );
         let resp = read_response(&mut r).unwrap();
         assert_eq!(resp.status, 429);
@@ -945,7 +971,8 @@ mod tests {
     #[test]
     fn read_response_captures_location() {
         let mut r = Cursor::new(
-            b"HTTP/1.1 301 Moved Permanently\r\nLocation: /next\r\nContent-Length: 0\r\n\r\n".to_vec(),
+            b"HTTP/1.1 301 Moved Permanently\r\nLocation: /next\r\nContent-Length: 0\r\n\r\n"
+                .to_vec(),
         );
         let resp = read_response(&mut r).unwrap();
         assert_eq!(resp.status, 301);
@@ -979,7 +1006,10 @@ mod tests {
         assert_eq!(status_code("HTTP/1.0 404 Not Found"), Some(404));
         assert_eq!(status_code("garbage"), None);
         let head = "HTTP/1.1 301 Moved\r\nLocation: https://x/y\r\nContent-Length: 0";
-        assert_eq!(header_value(head, "location").as_deref(), Some("https://x/y"));
+        assert_eq!(
+            header_value(head, "location").as_deref(),
+            Some("https://x/y")
+        );
         assert_eq!(header_value(head, "missing"), None);
     }
 
@@ -994,7 +1024,9 @@ mod tests {
         assert!(is_transport_error("socks5: bad  reply"));
         // The server answered: not a transport failure.
         assert!(!is_transport_error("http error: HTTP/1.1 404 Not Found"));
-        assert!(!is_transport_error("http error: HTTP/1.1 503 Service Unavailable"));
+        assert!(!is_transport_error(
+            "http error: HTTP/1.1 503 Service Unavailable"
+        ));
         assert!(!is_transport_error("npm: no latest"));
         assert!(!is_transport_error("body too large (10595791 bytes)"));
     }

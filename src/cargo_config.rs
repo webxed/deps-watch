@@ -23,10 +23,7 @@ pub fn from_project(start: &Path) -> Option<String> {
     let value = toml::from_str::<toml::Value>(&text).ok()?;
     let source = value.get("source")?.as_table()?;
     let replace_with = source.get("crates-io")?.get("replace-with")?.as_str()?;
-    let url = source
-        .get(replace_with)?
-        .get("registry")?
-        .as_str()?;
+    let url = source.get(replace_with)?.get("registry")?.as_str()?;
     if url.starts_with("sparse+") {
         Some(url.to_string())
     } else {

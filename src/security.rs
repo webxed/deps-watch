@@ -49,7 +49,9 @@ pub fn query(ecosystem: &str, name: &str, version: &str) -> Result<Vec<Vuln>, St
     let mut seen = std::collections::HashSet::new();
     let mut out = Vec::new();
     for vuln in vulns {
-        let Some(key) = canonical_key(vuln) else { continue };
+        let Some(key) = canonical_key(vuln) else {
+            continue;
+        };
         if !seen.insert(key) {
             continue;
         }
@@ -82,7 +84,11 @@ fn parse_vuln(v: &Value) -> Option<Vuln> {
     let aliases = v
         .get("aliases")
         .and_then(|x| x.as_array())
-        .map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect())
+        .map(|a| {
+            a.iter()
+                .filter_map(|x| x.as_str().map(String::from))
+                .collect()
+        })
         .unwrap_or_default();
     let severity = v
         .get("database_specific")
@@ -270,14 +276,7 @@ pub fn query_many(
             );
             continue;
         };
-        absorb_batch(
-            &mut outcomes,
-            &index,
-            base,
-            chunk.len(),
-            &mut ids,
-            results,
-        );
+        absorb_batch(&mut outcomes, &index, base, chunk.len(), &mut ids, results);
     }
 
     // Phase 2: fetch each unique advisory once.
@@ -376,10 +375,7 @@ mod tests {
             "id": "GHSA-x",
             "aliases": ["CVE-2020-1", "RUSTSEC-2020-0001"]
         });
-        assert_eq!(
-            canonical_key(&cve_first).as_deref(),
-            Some("CVE-2020-1")
-        );
+        assert_eq!(canonical_key(&cve_first).as_deref(), Some("CVE-2020-1"));
         let rustsec_only = serde_json::json!({
             "id": "GHSA-y",
             "aliases": ["RUSTSEC-2020-0001"]

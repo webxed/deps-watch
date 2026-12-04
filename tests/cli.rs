@@ -41,7 +41,10 @@ fn help_and_version() {
     // Brand mark + tagline, and no escape codes when the output is piped.
     assert!(version.starts_with("●→ deps-watch "), "{version}");
     assert!(version.contains("9 ecosystems"), "{version}");
-    assert!(!version.contains('\x1b'), "no ANSI codes outside a TTY: {version}");
+    assert!(
+        !version.contains('\x1b'),
+        "no ANSI codes outside a TTY: {version}"
+    );
     assert!(stdout.contains("●→"), "help carries the mark: {stdout}");
 }
 
@@ -54,7 +57,13 @@ fn usage_flag_is_documented_and_accepted() {
     // A project with a dependency-free manifest: the scan stays offline, and
     // --usage must be accepted (exit 2 would mean "unknown option").
     let dir = tmp_project();
-    let out = run(&[dir.to_str().unwrap(), "--usage", "--no-cache", "--quiet", "--json"]);
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--usage",
+        "--no-cache",
+        "--quiet",
+        "--json",
+    ]);
     assert_eq!(out.status.code(), Some(0), "{:?}", out.status);
     let report: serde_json::Value =
         serde_json::from_str(&String::from_utf8_lossy(&out.stdout)).expect("valid JSON report");
@@ -233,8 +242,8 @@ fn dashdash_shields_positional_from_global_flags() {
 #[test]
 fn portfolio_mode_aggregates_projects() {
     // A workspace with two dependency-free projects: stays fully offline.
-    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("target/cli-test/portfolio");
+    let root =
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/portfolio");
     let _ = std::fs::remove_dir_all(&root);
     for name in ["one", "two"] {
         std::fs::create_dir_all(root.join(name)).unwrap();
@@ -248,10 +257,18 @@ fn portfolio_mode_aggregates_projects() {
     std::fs::create_dir_all(root.join("target/fake")).unwrap();
     std::fs::write(root.join("target/fake/Cargo.toml"), "[package]\n").unwrap();
 
-    let out = run(&["--portfolio", root.to_str().unwrap(), "--no-cache", "--quiet"]);
+    let out = run(&[
+        "--portfolio",
+        root.to_str().unwrap(),
+        "--no-cache",
+        "--quiet",
+    ]);
     assert_eq!(out.status.code(), Some(0), "status: {:?}", out.status);
     let stdout = String::from_utf8_lossy(&out.stdout);
-    assert!(stdout.contains("portfolio: 2 project(s)"), "stdout: {stdout}");
+    assert!(
+        stdout.contains("portfolio: 2 project(s)"),
+        "stdout: {stdout}"
+    );
     assert!(stdout.contains("one"), "stdout: {stdout}");
     assert!(stdout.contains("two"), "stdout: {stdout}");
 
@@ -273,8 +290,8 @@ fn portfolio_mode_aggregates_projects() {
 #[test]
 fn incremental_state_reuses_and_invalidates() {
     let dir = tmp_project();
-    let state = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("target/cli-test/inc-state.json");
+    let state =
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/inc-state.json");
     let _ = std::fs::remove_file(&state);
     let state_s = state.to_str().unwrap();
     let proj = dir.to_str().unwrap();
@@ -311,8 +328,8 @@ fn incremental_state_reuses_and_invalidates() {
 fn no_cache_bypasses_state_and_ttl_zero_disables_reuse() {
     // A dedicated project: other tests mutate `target/cli-test/proj`, and a
     // shared directory would race on the fingerprint.
-    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("target/cli-test/proj-nocache");
+    let dir =
+        std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/proj-nocache");
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(
         dir.join("Cargo.toml"),

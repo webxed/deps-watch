@@ -5,7 +5,7 @@
 //! threads, so a long scan never blocks `ping` or other in-flight calls.
 
 use crate::scan;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::io::{BufRead, Write};
 use std::path::Path;
 use std::sync::mpsc;
@@ -45,16 +45,20 @@ pub fn serve() {
     for _ in 0..workers {
         let rx = Arc::clone(&rx);
         let out = Arc::clone(&stdout);
-        handles.push(std::thread::spawn(move || loop {
-            let item = {
-                let Ok(guard) = rx.lock() else { break };
-                guard.recv()
-            };
-            let Ok((method, id, params)) = item else { break };
-            let resp = handle_request(&method, id, params.as_ref());
-            if let Ok(mut out) = out.lock() {
-                let _ = writeln!(out, "{resp}");
-                let _ = out.flush();
+        handles.push(std::thread::spawn(move || {
+            loop {
+                let item = {
+                    let Ok(guard) = rx.lock() else { break };
+                    guard.recv()
+                };
+                let Ok((method, id, params)) = item else {
+                    break;
+                };
+                let resp = handle_request(&method, id, params.as_ref());
+                if let Ok(mut out) = out.lock() {
+                    let _ = writeln!(out, "{resp}");
+                    let _ = out.flush();
+                }
             }
         }));
     }
@@ -66,14 +70,14 @@ pub fn serve() {
         if line.is_empty() {
             continue;
         }
-        let Ok(req) = serde_json::from_str::<Value>(line) else { continue };
+        let Ok(req) = serde_json::from_str::<Value>(line) else {
+            continue;
+        };
         // Notifications (no id) get no response.
-        let Some(id) = req.get("id").cloned() else { continue };
-        let Some(method) = req
-            .get("method")
-            .and_then(|m| m.as_str())
-            .map(String::from)
-        else {
+        let Some(id) = req.get("id").cloned() else {
+            continue;
+        };
+        let Some(method) = req.get("method").and_then(|m| m.as_str()).map(String::from) else {
             continue;
         };
         let params = req.get("params").cloned();
@@ -185,7 +189,10 @@ fn call_tool(params: Option<&Value>) -> Value {
     let Some(name) = params.get("name").and_then(|n| n.as_str()) else {
         return json!({ "content": [{ "type": "text", "text": "missing tool name" }], "isError": true });
     };
-    let args = params.get("arguments").cloned().unwrap_or_else(|| json!({}));
+    let args = params
+        .get("arguments")
+        .cloned()
+        .unwrap_or_else(|| json!({}));
     match name {
         "scan_dependencies" => {
             let Some(project) = args.get("project").and_then(|p| p.as_str()) else {
@@ -231,6 +238,8 @@ fn call_tool(params: Option<&Value>) -> Value {
             let text = serde_json::to_string_pretty(&scan::to_json(&report)).unwrap_or_default();
             json!({ "content": [{ "type": "text", "text": text }] })
         }
-        _ => json!({ "content": [{ "type": "text", "text": format!("unknown tool: {name}") }], "isError": true }),
+        _ => {
+            json!({ "content": [{ "type": "text", "text": format!("unknown tool: {name}") }], "isError": true })
+        }
     }
 }

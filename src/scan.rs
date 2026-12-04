@@ -8,8 +8,8 @@ use crate::registry;
 use crate::security;
 use std::collections::BTreeMap;
 use std::path::Path;
-use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
 /// Per-worker changelog results: `(outdated index, changelog)`.
@@ -164,9 +164,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     let unused_deps: Vec<crate::model::UnusedDep> = deps
         .iter()
         .filter(|d| crate::usage::supported(d.ecosystem))
-        .filter(|d| {
-            !usage_map.contains_key(&(d.ecosystem.to_string(), d.name.clone()))
-        })
+        .filter(|d| !usage_map.contains_key(&(d.ecosystem.to_string(), d.name.clone())))
         .map(|d| crate::model::UnusedDep {
             ecosystem: d.ecosystem,
             name: d.name.clone(),
@@ -179,7 +177,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
 
     // Stage 2: registry lookups.
     let t = Instant::now();
-    log(format!("[2/4] querying registries ({total} deps, {n} workers)..."));
+    log(format!(
+        "[2/4] querying registries ({total} deps, {n} workers)..."
+    ));
     let done = AtomicUsize::new(0);
     let errors = AtomicUsize::new(0);
     let truncated = std::sync::atomic::AtomicBool::new(false);
@@ -326,7 +326,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     let t = Instant::now();
     if opts.changelogs && !outdated.is_empty() {
         let total_od = outdated.len();
-        log(format!("[4/4] fetching changelogs for {total_od} outdated deps..."));
+        log(format!(
+            "[4/4] fetching changelogs for {total_od} outdated deps..."
+        ));
         let done = AtomicUsize::new(0);
         let done_ref = &done;
         let od_ref = &outdated;
@@ -453,8 +455,10 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                 Some("patch") => Some(Bump::Patch),
                 _ => None,
             };
-            let usage = o.get("usage").filter(|u| !u.is_null()).map(|u| {
-                crate::usage::Usage {
+            let usage = o
+                .get("usage")
+                .filter(|u| !u.is_null())
+                .map(|u| crate::usage::Usage {
                     references: u.get("references").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
                     files: u
                         .get("files")
@@ -465,8 +469,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                                 .collect()
                         })
                         .unwrap_or_default(),
-                }
-            });
+                });
             Some(Outdated {
                 ecosystem: eco(o.get("ecosystem")?)?,
                 name: o.get("name")?.as_str()?.to_string(),
@@ -474,7 +477,10 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                 latest: o.get("latest")?.as_str()?.to_string(),
                 repo: o.get("repo").and_then(|r| r.as_str()).map(String::from),
                 bump,
-                changelog: o.get("changelog").and_then(|c| c.as_str()).map(String::from),
+                changelog: o
+                    .get("changelog")
+                    .and_then(|c| c.as_str())
+                    .map(String::from),
                 usage,
             })
         })
@@ -533,7 +539,10 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
         security,
         errors: v.get("errors")?.as_u64()? as usize,
         security_errors: v.get("security_errors")?.as_u64()? as usize,
-        timed_out: v.get("timed_out").and_then(|t| t.as_bool()).unwrap_or(false),
+        timed_out: v
+            .get("timed_out")
+            .and_then(|t| t.as_bool())
+            .unwrap_or(false),
         unused,
         usage_complete: v
             .get("usage_complete")
@@ -596,8 +605,8 @@ pub fn to_json(report: &Report) -> serde_json::Value {
 
 /// Human-readable summary.
 pub fn to_text(report: &Report) -> String {
-    let checked_usage = report.outdated.iter().any(|o| o.usage.is_some())
-        || !report.unused.is_empty();
+    let checked_usage =
+        report.outdated.iter().any(|o| o.usage.is_some()) || !report.unused.is_empty();
     let unused = report.unused.len();
     let partial = !report.usage_complete;
     let mut out = format!(
@@ -641,7 +650,10 @@ pub fn to_text(report: &Report) -> String {
             }
         }
         let parts: Vec<String> = by_sev.iter().map(|(k, v)| format!("{k} {v}")).collect();
-        out.push_str(&format!("  advisories by severity: {}\n", parts.join(" · ")));
+        out.push_str(&format!(
+            "  advisories by severity: {}\n",
+            parts.join(" · ")
+        ));
     }
     for o in &report.outdated {
         let bump = o
@@ -656,7 +668,7 @@ pub fn to_text(report: &Report) -> String {
                 if impact.risk == "high" {
                     format!(
                         " (used in {} file(s), risk: high — {} module(s))",
-                         u.files.len(),
+                        u.files.len(),
                         impact.modules.len()
                     )
                 } else {
@@ -734,7 +746,7 @@ mod tests {
                 latest: "2.0.0".to_string(),
                 repo: None,
                 bump: Some(Bump::Major),
-                 changelog: None,
+                changelog: None,
                 usage: Some(crate::usage::Usage {
                     references: 3,
                     files: vec!["src/a.rs".to_string()],

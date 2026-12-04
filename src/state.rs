@@ -17,8 +17,8 @@
 //! completely, the fingerprint is unavailable and the entry can never be reused.
 
 use crate::scan::{self, Report};
-use std::collections::hash_map::DefaultHasher;
 use std::collections::BTreeMap;
+use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -63,14 +63,25 @@ const FINGERPRINT_FILES: &[&str] = &[
 
 /// Source files the usage map reads: hashed by content.
 const SOURCE_EXTS: &[&str] = &[
-    "rs", "py", "pyi", "js", "jsx", "ts", "tsx", "mjs", "cjs", "vue", "svelte", "dart", "go", "php",
-    "cs", "fs", "vb", "rb",
+    "rs", "py", "pyi", "js", "jsx", "ts", "tsx", "mjs", "cjs", "vue", "svelte", "dart", "go",
+    "php", "cs", "fs", "vb", "rb",
 ];
 
 /// Directories that never contain first-party inputs (mirrors `manifest.rs`).
 const SKIP_DIRS: &[&str] = &[
-    "target", ".delta", "node_modules", ".git", ".venv", "__pycache__", "vendor",
-    ".agents", ".codegraph", ".pytest_cache", ".ruff_cache", "dist", ".tmptest",
+    "target",
+    ".delta",
+    "node_modules",
+    ".git",
+    ".venv",
+    "__pycache__",
+    "vendor",
+    ".agents",
+    ".codegraph",
+    ".pytest_cache",
+    ".ruff_cache",
+    "dist",
+    ".tmptest",
 ];
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -145,9 +156,14 @@ impl TreeHasher {
         if self.files > MAX_FILES {
             return None;
         }
-        rel.to_string_lossy().replace('\\', "/").hash(&mut self.hasher);
+        rel.to_string_lossy()
+            .replace('\\', "/")
+            .hash(&mut self.hasher);
         meta.len().hash(&mut self.hasher);
-        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+        let name = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or_default();
         if is_manifest(name) || is_source(name) {
             // Content hash: this is exactly what the scanner reads.
             let bytes = std::fs::read(path).ok()?;
@@ -169,10 +185,17 @@ impl TreeHasher {
 
     fn walk(&mut self, dir: &Path, rel: &Path) -> Option<()> {
         let entries = std::fs::read_dir(dir).ok()?;
-        let mut paths: Vec<PathBuf> = entries.map(|e| e.map(|e| e.path())).collect::<std::io::Result<_>>().ok()?;
+        let mut paths: Vec<PathBuf> = entries
+            .map(|e| e.map(|e| e.path()))
+            .collect::<std::io::Result<_>>()
+            .ok()?;
         paths.sort();
         for path in paths {
-            let name = path.file_name().and_then(|n| n.to_str()).unwrap_or_default().to_string();
+            let name = path
+                .file_name()
+                .and_then(|n| n.to_str())
+                .unwrap_or_default()
+                .to_string();
             let child_rel = rel.join(&name);
             let meta = std::fs::symlink_metadata(&path).ok()?;
             if meta.is_dir() {
@@ -254,7 +277,11 @@ impl State {
             None => {
                 self.misses += 1;
                 // Drop an entry we can never use again, so the file stays small.
-                if self.entries.get(&path_key).map(|e| e.key == key).unwrap_or(false)
+                if self
+                    .entries
+                    .get(&path_key)
+                    .map(|e| e.key == key)
+                    .unwrap_or(false)
                     && self.ttl > 0
                     && self
                         .entries
@@ -293,17 +320,34 @@ impl State {
     /// Write the state back (only when something changed).
     pub fn save(&mut self) -> std::io::Result<()> {
         use std::io::Write;
-        if !self.dirty { return Ok(()); }
-        let file = File { format: FORMAT, entries: self.entries.clone() };
+        if !self.dirty {
+            return Ok(());
+        }
+        let file = File {
+            format: FORMAT,
+            entries: self.entries.clone(),
+        };
         let data = serde_json::to_vec_pretty(&file).map_err(std::io::Error::other)?;
-        let parent = self.path.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
+        let parent = self
+            .path
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .unwrap_or(Path::new("."));
         std::fs::create_dir_all(parent)?;
         let mut attempt = 0u64;
         let (tmp, mut output) = loop {
-            let tmp = self.path.with_extension(format!("tmp-{}-{attempt}", std::process::id()));
-            match std::fs::OpenOptions::new().write(true).create_new(true).open(&tmp) {
+            let tmp = self
+                .path
+                .with_extension(format!("tmp-{}-{attempt}", std::process::id()));
+            match std::fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&tmp)
+            {
                 Ok(output) => break (tmp, output),
-                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && attempt < 1000 => attempt += 1,
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists && attempt < 1000 => {
+                    attempt += 1
+                }
                 Err(e) => return Err(e),
             }
         };
@@ -314,8 +358,11 @@ impl State {
             std::fs::rename(&tmp, &self.path)?;
             Ok(())
         })();
-        if result.is_err() { let _ = std::fs::remove_file(&tmp); }
-        else { self.dirty = false; }
+        if result.is_err() {
+            let _ = std::fs::remove_file(&tmp);
+        } else {
+            self.dirty = false;
+        }
         result
     }
 }
@@ -380,8 +427,11 @@ mod tests {
         assert_eq!(baseline, fingerprint(&proj));
 
         // Editing a *nested* manifest must change it (the scanner reads it).
-        std::fs::write(proj.join("nested/package.json"), "{\"name\":\"n\",\"dependencies\":{}}")
-            .unwrap();
+        std::fs::write(
+            proj.join("nested/package.json"),
+            "{\"name\":\"n\",\"dependencies\":{}}",
+        )
+        .unwrap();
         let after_nested = fingerprint(&proj);
         assert_ne!(baseline, after_nested);
 
@@ -464,15 +514,24 @@ mod tests {
         let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
         let mut report = clean_report(&proj);
         report.errors = 1;
-        assert!(!state.put(&proj, key.clone(), &report), "errors must not be cached");
+        assert!(
+            !state.put(&proj, key.clone(), &report),
+            "errors must not be cached"
+        );
 
         let mut report = clean_report(&proj);
         report.security_errors = 1;
-        assert!(!state.put(&proj, key.clone(), &report), "OSV errors must not be cached");
+        assert!(
+            !state.put(&proj, key.clone(), &report),
+            "OSV errors must not be cached"
+        );
 
         let mut report = clean_report(&proj);
         report.timed_out = true;
-        assert!(!state.put(&proj, key.clone(), &report), "truncated scans must not be cached");
+        assert!(
+            !state.put(&proj, key.clone(), &report),
+            "truncated scans must not be cached"
+        );
 
         // A clean report is accepted.
         assert!(state.put(&proj, key.clone(), &clean_report(&proj)));
@@ -498,7 +557,10 @@ mod tests {
 
         let mut again = State::load(&state_file, DEFAULT_TTL_SECS);
         let hit = again.get(&proj, &key).expect("hit");
-        assert!(!hit.usage_complete, "the honesty flag must survive the roundtrip");
+        assert!(
+            !hit.usage_complete,
+            "the honesty flag must survive the roundtrip"
+        );
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -512,7 +574,10 @@ mod tests {
 
         std::fs::write(&state_file, r#"{"format":1,"entries":{}}"#).unwrap();
         let mut old = State::load(&state_file, DEFAULT_TTL_SECS);
-        assert!(old.get(&root, "abc").is_none(), "old format must be dropped");
+        assert!(
+            old.get(&root, "abc").is_none(),
+            "old format must be dropped"
+        );
         let _ = std::fs::remove_dir_all(&root);
     }
 }

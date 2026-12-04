@@ -87,8 +87,14 @@ fn hostile_mixed_manifests_do_not_panic() {
                 "requirements.txt",
                 "requests>=2.0\nflask==2.0.1\nweird===x\n===\n😀==1.0\n",
             ),
-            ("pubspec.yaml", "dependencies:\n  http: ^0.13.0\n  weïrd: 1.0\n"),
-            ("go.mod", "module x\nrequire (\n\ty.io/z v1.2.3 // indirect\n\tbad\n)\n"),
+            (
+                "pubspec.yaml",
+                "dependencies:\n  http: ^0.13.0\n  weïrd: 1.0\n",
+            ),
+            (
+                "go.mod",
+                "module x\nrequire (\n\ty.io/z v1.2.3 // indirect\n\tbad\n)\n",
+            ),
             (
                 "composer.json",
                 r#"{"require": {"a/b": "^1.0", "x": {"version": "1"}}}"#,
@@ -136,8 +142,7 @@ fn report_from_json_survives_hostile_shapes() {
         r#"{"outdated":[]}"#,
         r#"{"outdated":[],"security":"x"}"#,
     ] {
-        let value: serde_json::Value =
-            serde_json::from_str(raw).unwrap_or(serde_json::Value::Null);
+        let value: serde_json::Value = serde_json::from_str(raw).unwrap_or(serde_json::Value::Null);
         let _ = deps_watch::scan::report_from_json(&value);
     }
 }

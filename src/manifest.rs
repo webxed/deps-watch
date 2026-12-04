@@ -5,8 +5,19 @@ use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
 
 const SKIP_DIRS: &[&str] = &[
-    "target", ".delta", "node_modules", ".git", ".venv", "__pycache__", "vendor",
-    ".agents", ".codegraph", ".pytest_cache", ".ruff_cache", "dist", ".tmptest",
+    "target",
+    ".delta",
+    "node_modules",
+    ".git",
+    ".venv",
+    "__pycache__",
+    "vendor",
+    ".agents",
+    ".codegraph",
+    ".pytest_cache",
+    ".ruff_cache",
+    "dist",
+    ".tmptest",
 ];
 
 /// Skip manifests/lockfiles larger than this; a hostile or generated file must
@@ -29,7 +40,9 @@ fn discover(root: &Path) -> Vec<PathBuf> {
     let mut out = Vec::new();
     let mut stack = vec![root.to_path_buf()];
     while let Some(dir) = stack.pop() {
-        let Ok(entries) = std::fs::read_dir(&dir) else { continue };
+        let Ok(entries) = std::fs::read_dir(&dir) else {
+            continue;
+        };
         for e in entries.flatten() {
             let path = e.path();
             let Ok(ft) = e.file_type() else { continue };
@@ -86,8 +99,12 @@ fn collect_cargo_locks(files: &[PathBuf]) -> LockMap {
         if f.file_name().map(|n| n != "Cargo.lock").unwrap_or(true) {
             continue;
         }
-        let Ok(text) = std::fs::read_to_string(f) else { continue };
-        let Ok(v) = toml::from_str::<toml::Value>(&text) else { continue };
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = toml::from_str::<toml::Value>(&text) else {
+            continue;
+        };
         let mut resolved = HashMap::new();
         if let Some(pkgs) = v.get("package").and_then(|p| p.as_array()) {
             for p in pkgs {
@@ -111,15 +128,24 @@ fn collect_cargo_locks(files: &[PathBuf]) -> LockMap {
 fn collect_npm_locks(files: &[PathBuf]) -> LockMap {
     let mut map = LockMap::new();
     for f in files {
-        if f.file_name().map(|n| n != "package-lock.json").unwrap_or(true) {
+        if f.file_name()
+            .map(|n| n != "package-lock.json")
+            .unwrap_or(true)
+        {
             continue;
         }
-        let Ok(text) = std::fs::read_to_string(f) else { continue };
-        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { continue };
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+            continue;
+        };
         let mut resolved = HashMap::new();
         if let Some(pkgs) = v.get("packages").and_then(|p| p.as_object()) {
             for (key, meta) in pkgs {
-                let Some(rest) = key.strip_prefix("node_modules/") else { continue };
+                let Some(rest) = key.strip_prefix("node_modules/") else {
+                    continue;
+                };
                 if rest.contains("/node_modules/") {
                     continue;
                 }
@@ -131,7 +157,9 @@ fn collect_npm_locks(files: &[PathBuf]) -> LockMap {
         if let Some(deps) = v.get("dependencies").and_then(|d| d.as_object()) {
             for (name, meta) in deps {
                 if let Some(ver) = meta.get("version").and_then(|x| x.as_str()) {
-                    resolved.entry(name.clone()).or_insert_with(|| ver.to_string());
+                    resolved
+                        .entry(name.clone())
+                        .or_insert_with(|| ver.to_string());
                 }
             }
         }
@@ -146,8 +174,12 @@ fn collect_composer_locks(files: &[PathBuf]) -> LockMap {
         if f.file_name().map(|n| n != "composer.lock").unwrap_or(true) {
             continue;
         }
-        let Ok(text) = std::fs::read_to_string(f) else { continue };
-        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { continue };
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+            continue;
+        };
         let mut resolved = HashMap::new();
         for key in ["packages", "packages-dev"] {
             if let Some(arr) = v.get(key).and_then(|a| a.as_array()) {
@@ -169,11 +201,18 @@ fn collect_composer_locks(files: &[PathBuf]) -> LockMap {
 fn collect_nuget_locks(files: &[PathBuf]) -> LockMap {
     let mut map = LockMap::new();
     for f in files {
-        if f.file_name().map(|n| n != "packages.lock.json").unwrap_or(true) {
+        if f.file_name()
+            .map(|n| n != "packages.lock.json")
+            .unwrap_or(true)
+        {
             continue;
         }
-        let Ok(text) = std::fs::read_to_string(f) else { continue };
-        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { continue };
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+            continue;
+        };
         let mut resolved = HashMap::new();
         if let Some(deps) = v.get("dependencies").and_then(|d| d.as_object()) {
             for pkgs in deps.values() {
@@ -197,7 +236,9 @@ fn collect_gem_locks(files: &[PathBuf]) -> LockMap {
         if f.file_name().map(|n| n != "Gemfile.lock").unwrap_or(true) {
             continue;
         }
-        let Ok(text) = std::fs::read_to_string(f) else { continue };
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
         let mut resolved = HashMap::new();
         let mut in_specs = false;
         for raw in text.lines() {
@@ -234,11 +275,16 @@ fn collect_props(files: &[PathBuf]) -> LockMap {
         {
             continue;
         }
-        let Ok(text) = std::fs::read_to_string(f) else { continue };
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
         let mut versions = HashMap::new();
         for line in text.lines() {
-            let Some(rest) = line.trim().strip_prefix("<PackageVersion") else { continue };
-            if let (Some(n), Some(v)) = (extract_attr(rest, "Include"), extract_attr(rest, "Version"))
+            let Some(rest) = line.trim().strip_prefix("<PackageVersion") else {
+                continue;
+            };
+            if let (Some(n), Some(v)) =
+                (extract_attr(rest, "Include"), extract_attr(rest, "Version"))
             {
                 versions.insert(n.to_string(), v.to_string());
             }
@@ -277,8 +323,12 @@ fn collect_go_sums(files: &[PathBuf]) -> LockMap {
 // ---- manifest parsers -----------------------------------------------------
 
 fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
-    let Ok(v) = toml::from_str::<toml::Value>(&text) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
+    let Ok(v) = toml::from_str::<toml::Value>(&text) else {
+        return vec![];
+    };
     let lock = owner_lock(f, "Cargo.lock", locks);
     let mut deps = Vec::new();
     let mut sections = Vec::new();
@@ -305,11 +355,16 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                     {
                         continue;
                     }
-                    t.get("version").and_then(|x| x.as_str()).unwrap_or("").to_string()
+                    t.get("version")
+                        .and_then(|x| x.as_str())
+                        .unwrap_or("")
+                        .to_string()
                 }
                 _ => continue,
             };
-            let Some(vm) = parse_version(&ver) else { continue };
+            let Some(vm) = parse_version(&ver) else {
+                continue;
+            };
             let mut d = Dep {
                 ecosystem: "cargo",
                 name: name.clone(),
@@ -329,7 +384,9 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
 }
 
 fn requirements_deps(f: &Path) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
     let mut deps = Vec::new();
     for line in text.lines() {
         let s = line.trim();
@@ -361,8 +418,12 @@ fn requirements_deps(f: &Path) -> Vec<Dep> {
 }
 
 fn pyproject_deps(f: &Path) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
-    let Ok(v) = toml::from_str::<toml::Value>(&text) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
+    let Ok(v) = toml::from_str::<toml::Value>(&text) else {
+        return vec![];
+    };
     let Some(list) = v
         .get("project")
         .and_then(|p| p.get("dependencies"))
@@ -406,8 +467,12 @@ fn parse_req(s: &str) -> Option<(String, String)> {
 }
 
 fn pubspec_deps(f: &Path) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
-    let Ok(v) = serde_yaml::from_str::<serde_yaml::Value>(&text) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
+    let Ok(v) = serde_yaml::from_str::<serde_yaml::Value>(&text) else {
+        return vec![];
+    };
     let mut deps = Vec::new();
     if let Some(map) = v.get("dependencies").and_then(|d| d.as_mapping()) {
         for (k, val) in map {
@@ -431,15 +496,21 @@ fn pubspec_deps(f: &Path) -> Vec<Dep> {
 }
 
 fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
-    let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
+    let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+        return vec![];
+    };
     let lock = owner_lock(f, "package-lock.json", locks);
     let mut deps = Vec::new();
     for sec in ["dependencies", "devDependencies"] {
         if let Some(map) = v.get(sec).and_then(|m| m.as_object()) {
             for (name, spec) in map {
                 let Some(spec) = spec.as_str() else { continue };
-                let Some(ver) = parse_version(spec) else { continue };
+                let Some(ver) = parse_version(spec) else {
+                    continue;
+                };
                 let mut d = Dep {
                     ecosystem: "npm",
                     name: name.clone(),
@@ -460,7 +531,9 @@ fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
 }
 
 fn go_mod_deps(f: &Path) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
     let mut deps = Vec::new();
     let mut in_req = false;
     for raw in text.lines() {
@@ -503,8 +576,12 @@ fn go_mod_deps(f: &Path) -> Vec<Dep> {
 }
 
 fn composer_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
-    let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
+    let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+        return vec![];
+    };
     let lock = owner_lock(f, "composer.lock", locks);
     let mut deps = Vec::new();
     for sec in ["require", "require-dev"] {
@@ -514,7 +591,9 @@ fn composer_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                 if name == "php" || name.starts_with("ext-") {
                     continue;
                 }
-                let Some(ver) = parse_version(spec) else { continue };
+                let Some(ver) = parse_version(spec) else {
+                    continue;
+                };
                 let mut d = Dep {
                     ecosystem: "composer",
                     name: name.clone(),
@@ -542,14 +621,18 @@ fn extract_attr<'a>(tag: &'a str, attr: &str) -> Option<&'a str> {
 }
 
 fn csproj_deps(f: &Path, locks: &LockMap, props: &LockMap) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
     let lock = owner_lock(f, "packages.lock.json", locks);
     let own_props = owner_lock(f, "Directory.Packages.props", props);
     let mut deps = Vec::new();
     let mut idx = 0;
     while let Some(start) = text[idx..].find("<PackageReference") {
         let abs = idx + start;
-        let Some(end) = text[abs..].find('>') else { break };
+        let Some(end) = text[abs..].find('>') else {
+            break;
+        };
         let tag = &text[abs..abs + end + 1];
         if let Some(name) = extract_attr(tag, "Include") {
             let ver = extract_attr(tag, "Version")
@@ -594,16 +677,24 @@ fn take_quoted(s: &str) -> Option<(&str, &str)> {
 }
 
 fn gemfile_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else { return vec![] };
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
     let lock = owner_lock(f, "Gemfile.lock", locks);
     let mut deps = Vec::new();
     for line in text.lines() {
         let s = line.trim();
-        let Some(rest) = s.strip_prefix("gem ") else { continue };
-        let Some((name, after)) = take_quoted(rest) else { continue };
+        let Some(rest) = s.strip_prefix("gem ") else {
+            continue;
+        };
+        let Some((name, after)) = take_quoted(rest) else {
+            continue;
+        };
         let after = after.trim_start();
         let ver = if let Some(after) = after.strip_prefix(',') {
-            let Some((spec, _)) = take_quoted(after.trim_start()) else { continue };
+            let Some((spec, _)) = take_quoted(after.trim_start()) else {
+                continue;
+            };
             parse_version(spec)
         } else {
             None
@@ -686,7 +777,9 @@ fn maven_deps(pom: &Path) -> Vec<Dep> {
             }
             let after_open = &b[lt + gt + 1..];
             let close = format!("</{tag}>");
-            let Some(ce) = after_open.find(&close) else { break };
+            let Some(ce) = after_open.find(&close) else {
+                break;
+            };
             props.insert(tag.to_string(), after_open[..ce].trim().to_string());
             b = &after_open[ce + close.len()..];
         }
@@ -716,11 +809,9 @@ fn maven_deps(pom: &Path) -> Vec<Dep> {
                 xml_tag(db, "artifactId"),
                 xml_tag(db, "version"),
             ) {
-                if let (Some(g), Some(a), Some(v)) = (
-                    resolve(&props, g),
-                    resolve(&props, a),
-                    resolve(&props, v),
-                ) {
+                if let (Some(g), Some(a), Some(v)) =
+                    (resolve(&props, g), resolve(&props, a), resolve(&props, v))
+                {
                     managed.insert(format!("{g}:{a}"), v);
                 }
             }
@@ -833,12 +924,9 @@ pub fn is_project_root(dir: &Path) -> bool {
     let Ok(entries) = std::fs::read_dir(dir) else {
         return false;
     };
-    entries.flatten().any(|e| {
-        e.path()
-            .extension()
-            .map(|x| x == "csproj")
-            .unwrap_or(false)
-    })
+    entries
+        .flatten()
+        .any(|e| e.path().extension().map(|x| x == "csproj").unwrap_or(false))
 }
 
 /// Scan `root` recursively and return every direct dependency found.
@@ -853,7 +941,10 @@ pub fn scan(root: &Path) -> Vec<Dep> {
 
     let mut deps = Vec::new();
     for f in &files {
-        let name = f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        let name = f
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_default();
         if name == "Cargo.toml" {
             deps.extend(cargo_deps(f, &cargo_locks));
         } else if name == "pyproject.toml" {
@@ -1117,10 +1208,7 @@ mod tests {
 
     #[test]
     fn strip_block_comments_removes_blocks() {
-        assert_eq!(
-            strip_block_comments("a /* x */ b /* y */ c"),
-            "a  b  c"
-        );
+        assert_eq!(strip_block_comments("a /* x */ b /* y */ c"), "a  b  c");
     }
 
     #[test]
@@ -1143,7 +1231,11 @@ mod tests {
     fn parse_ga_v_filters_dynamic_versions() {
         assert_eq!(
             parse_ga_v("com.google.guava:guava:33.0.0-jre"),
-            Some(("com.google.guava".to_string(), "guava".to_string(), "33.0.0-jre".to_string()))
+            Some((
+                "com.google.guava".to_string(),
+                "guava".to_string(),
+                "33.0.0-jre".to_string()
+            ))
         );
         assert_eq!(parse_ga_v("g:a:${v}"), None);
         assert_eq!(parse_ga_v("g:a:1.0+"), None);

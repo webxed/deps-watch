@@ -197,7 +197,7 @@ mod tests {
             finding("cargo", "old", vec![v("GHSA-3", "CVE-3")]),
         ]);
         let cur = report(vec![
-             finding("cargo", "serde", vec![v("GHSA-1", "CVE-1")]),
+            finding("cargo", "serde", vec![v("GHSA-1", "CVE-1")]),
             finding("cargo", "new", vec![v("GHSA-2", "CVE-2")]),
         ]);
         let d = diff(&base, &cur);

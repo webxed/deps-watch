@@ -399,12 +399,10 @@ fn main() {
                 None => eprintln!("hint: --baseline expects a file; ignoring"),
             },
             "--incremental" => incremental = true,
-            "--state-ttl" => {
-                match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
-                    Some(v) => state_ttl_secs = v,
-                    None => eprintln!("hint: --state-ttl expects seconds; using 3600"),
-                }
-            }
+            "--state-ttl" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
+                Some(v) => state_ttl_secs = v,
+                None => eprintln!("hint: --state-ttl expects seconds; using 3600"),
+            },
             "--state" => match next_value(&args, &mut i) {
                 Some(v) => state_file = Some(v.to_string()),
                 None => eprintln!("hint: --state expects a file; ignoring"),
@@ -443,8 +441,7 @@ fn main() {
         }
     }
     if cargo_registry.is_none() {
-        cargo_registry =
-            deps_watch::cargo_config::from_project(std::path::Path::new(&project));
+        cargo_registry = deps_watch::cargo_config::from_project(std::path::Path::new(&project));
     }
     deps_watch::registry::set_cargo_registry(cargo_registry);
     if let Some(url) = nexus {
@@ -515,21 +512,15 @@ fn main() {
             eprintln!("hint: bad --portfolio ({e}). Run `deps-watch --help`.");
             std::process::exit(2);
         }
-        let entries = deps_watch::portfolio::run(
-            std::path::Path::new(&dir),
-            &opts,
-            state.as_mut(),
-        );
+        let entries = deps_watch::portfolio::run(std::path::Path::new(&dir), &opts, state.as_mut());
         deps_watch::cache::save();
         deps_watch::changelog::save();
         if let Some(st) = state.as_mut() {
-            if let Err(e) = st.save() { eprintln!("incremental: cannot save state: {e}"); }
+            if let Err(e) = st.save() {
+                eprintln!("incremental: cannot save state: {e}");
+            }
             if !quiet {
-                eprintln!(
-                    "incremental: {} reused, {} scanned",
-                    st.hits(),
-                    st.misses()
-                );
+                eprintln!("incremental: {} reused, {} scanned", st.hits(), st.misses());
             }
         }
         if json_mode {
@@ -574,7 +565,9 @@ fn main() {
                             "incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)"
                         );
                     }
-                    if let Err(e) = st.save() { eprintln!("incremental: cannot save state: {e}"); }
+                    if let Err(e) = st.save() {
+                        eprintln!("incremental: cannot save state: {e}");
+                    }
                     fresh
                 }
             }
@@ -619,7 +612,10 @@ fn main() {
                 obj.insert("delta".to_string(), delta.to_json());
             }
         }
-        println!("{}", serde_json::to_string_pretty(&value).unwrap_or_default());
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&value).unwrap_or_default()
+        );
     } else {
         print!("{}", deps_watch::scan::to_text(&report));
         if let Some(delta) = &delta {
