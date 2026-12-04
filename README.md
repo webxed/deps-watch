@@ -340,6 +340,19 @@ never serves stale versions.
   reqwest/hyper/tokio.
 - **`#![forbid(unsafe_code)]`**.
 
+## Authors
+
+- markovskiy.pavel <[EMAIL_REDACTED]>
+- DeepSeek Harness & Brothers
+
+## Acknowledgements
+
+- **[CodeGraph](https://github.com/colbymchenry/codegraph)** — thanks for the
+  dependency-graph idea: the transitive lockfile walk (`--transitive`) and the
+  planned usage map (`--usage`) grew out of its "references" approach. Thanks
+  also for keeping the code open and readable — there was a lot to learn from,
+  without copying a single line.
+
 ## License
 
 MIT.

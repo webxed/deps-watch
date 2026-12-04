@@ -343,7 +343,15 @@ DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` �
 ## Авторы
 
 - markovskiy.pavel <webxed@gmail.com>
-- DeepSeek 4.1 (соавтор)
+- DeepSeek Harness & Brothers
+
+## Благодарности
+
+- **[CodeGraph](https://github.com/colbymchenry/codegraph)** — спасибо за идею
+  графа зависимостей: транзитивный обход lockfile (`--transitive`) и карта
+  использования (`--usage`) выросли из его подхода «references». Отдельное
+  спасибо за открытый код и понятную архитектуру — было чему поучиться, не
+  копируя ни строки.
 
 ## Лицензия
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0 - 2026-12-04
+- Authors: `DeepSeek 4.1 (co-author)` → **DeepSeek Harness & Brothers**
+  (`Cargo.toml` authors and both READMEs).
+- README (en/ru): new *Authors* and *Acknowledgements* sections; thanks
+  [CodeGraph](https://github.com/colbymchenry/codegraph) for the dependency-graph
+  inspiration behind `--transitive` and the usage map.
+
 ## 0.20.0 - 2026-12-04
 Audit #4 fixes (journal: `docs/AUDIT-2026-12-04-4.md`).
 
