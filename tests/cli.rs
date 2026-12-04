@@ -279,14 +279,14 @@ fn incremental_state_reuses_and_invalidates() {
     let state_s = state.to_str().unwrap();
     let proj = dir.to_str().unwrap();
 
-    // Cold run: nothing stored yet.
-    let out = run(&[proj, "--state", state_s, "--no-cache"]);
+    // Cold run: nothing stored yet (the project has no deps, so this is offline).
+    let out = run(&[proj, "--state", state_s]);
     assert!(out.status.success());
     assert!(!String::from_utf8_lossy(&out.stderr).contains("reusing"));
     assert!(state.is_file(), "state file must be written");
 
     // Warm run: inputs unchanged, the stored report is reused.
-    let out = run(&[proj, "--state", state_s, "--no-cache"]);
+    let out = run(&[proj, "--state", state_s]);
     assert!(out.status.success());
     assert!(
         String::from_utf8_lossy(&out.stderr).contains("reusing the stored report"),
@@ -298,13 +298,50 @@ fn incremental_state_reuses_and_invalidates() {
     let manifest = dir.join("Cargo.toml");
     let original = std::fs::read_to_string(&manifest).unwrap();
     std::fs::write(&manifest, format!("{original}\n# touched\n")).unwrap();
-    let out = run(&[proj, "--state", state_s, "--no-cache"]);
+    let out = run(&[proj, "--state", state_s]);
     assert!(out.status.success());
     assert!(
         !String::from_utf8_lossy(&out.stderr).contains("reusing the stored report"),
         "manifest change must force a rescan"
     );
     std::fs::write(&manifest, original).unwrap();
+}
+
+#[test]
+fn no_cache_bypasses_state_and_ttl_zero_disables_reuse() {
+    // A dedicated project: other tests mutate `target/cli-test/proj`, and a
+    // shared directory would race on the fingerprint.
+    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("target/cli-test/proj-nocache");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(
+        dir.join("Cargo.toml"),
+        "[package]\nname = \"nocache\"\nversion = \"0.1.0\"\n",
+    )
+    .unwrap();
+    let state = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("target/cli-test/inc-nocache.json");
+    let _ = std::fs::remove_file(&state);
+    let state_s = state.to_str().unwrap();
+    let proj = dir.to_str().unwrap();
+
+    // Populate the state, then prove reuse works.
+    assert!(run(&[proj, "--state", state_s]).status.success());
+    let warm = run(&[proj, "--state", state_s]);
+    assert!(String::from_utf8_lossy(&warm.stderr).contains("reusing the stored report"));
+
+    // `--no-cache` means "ask the network": reuse is bypassed with a hint.
+    let fresh = run(&[proj, "--state", state_s, "--no-cache"]);
+    let err = String::from_utf8_lossy(&fresh.stderr);
+    assert!(err.contains("--no-cache disables"), "hint expected: {err}");
+    assert!(!err.contains("reusing the stored report"), "{err}");
+
+    // `--state-ttl 0` disables reuse even for an unchanged fingerprint.
+    let no_ttl = run(&[proj, "--state", state_s, "--state-ttl", "0"]);
+    assert!(
+        !String::from_utf8_lossy(&no_ttl.stderr).contains("reusing the stored report"),
+        "--state-ttl 0 must not reuse"
+    );
 }
 
 #[test]

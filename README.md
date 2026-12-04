@@ -156,8 +156,9 @@ deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 | `--transitive` | Also check the whole lockfile graph (slower) |
 | `--usage` | Map where each dependency is imported/used; zero-reference deps are flagged `unused` |
 | `--portfolio DIR` | Scan every project under DIR and aggregate (shared deps, outdated union) |
-| `--state FILE` | Incremental mode: skip projects whose hash is unchanged since the last run |
+| `--state FILE` | Incremental mode: skip projects whose inputs are unchanged (bounded by `--state-ttl`) |
 | `--incremental` | Same, with the state file in the default cache directory |
+| `--state-ttl SECS` | Reuse window for stored reports (default 3600; `0` = never reuse) |
 | `--timeout SECS` | Per-request timeout, connect+read+write (default 20) |
 | `--max-time SECS` | Soft overall deadline, checked between work items; remaining work is truncated (exit 3) |
 | `--proxy URL` | Egress proxy: `socks5://`, `socks4a://`, `http://`, `https://`; credentials inline |
@@ -188,8 +189,11 @@ hint instead of failing hard.
 `deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes one tool,
 `scan_dependencies` with arguments `project`, `include_changelogs`,
 `include_security`, `include_transitive`, `include_usage`, `timeout_secs` and `max_time_secs`.
-Requests are served on worker threads, so a long scan never blocks `ping` or
-other calls; unknown methods get a proper `-32601` error.
+Requests are served on a bounded worker pool; `ping`, `initialize` and
+`tools/list` are answered on the reader thread, so they stay responsive even
+while every worker is busy scanning. The queue holds 64 pending requests, after
+which the server answers `-32000` ("server busy") instead of growing memory.
+Unknown methods get a proper `-32601` error.
 
 The MCP server uses the same on-disk registry cache as the CLI — **on by
 default, 1-hour TTL**. Since `deps-watch mcp` takes no scan flags, the cache is
@@ -315,12 +319,17 @@ $ deps-watch . --usage
       usage: 6 referenced, 1 not referenced (0.01s)
   [cargo] rand: 0.9 -> 0.10.4 [major] (unused)
   [cargo] serde: 1 -> 1.0.229 [patch] (used in 1 file(s))
-  UNUSED [cargo] rand 0.9
+  NOT REFERENCED [cargo] rand 0.9
 ```
 
 - JSON: each `outdated` entry gets `usage: {references, files, unused}`, plus a
-  top-level `unused[]` list of declared-but-never-referenced deps — the removal
-  candidates. Both are `null`/empty without `--usage`.
+  top-level `unused[]` list of deps with no references found. Both are
+  `null`/empty without `--usage`.
+- **`unused` is a hint, not a verdict.** Matching is lexical: an alias, a
+  re-export, or a package whose import name differs from the package name will
+  not be found. When the scan could not read the whole tree (file budget,
+  unreadable or oversized file) the report says so — `usage_complete: false` in
+  JSON and a `WARNING` line in the text — and `unused` must not be trusted.
 - `impact: {files, modules, risk}` ranks the ripple of an upgrade: `risk` is
   `high` for a breaking bump touching 3+ files, `medium` for a breaking bump (or
   5+ files), `low` otherwise. Text report marks only `high` inline.
@@ -354,14 +363,17 @@ shared dependencies (same dep in 2+ projects):
 `--json` returns `{projects[], shared[], outdated[]}`: per-project counts,
 dependency versions with the projects using them, and the outdated union with a
 per-project breakdown. Exit codes match the single-project mode (`1` if any
-project had errors, `3` on deadline).
+project had errors, `3` on deadline, `2` when the root is not a readable
+directory). A discovered project is a boundary — `manifest::scan` already
+recurses into it, so its nested projects are never counted twice. `shared`
+covers **all** direct dependencies, up-to-date ones included.
 
 ## Incremental runs
 
 `--state FILE` remembers the last report per project together with a
-fingerprint of its manifests and lockfiles (plus the source tree when `--usage`
-is on) and the scan options. Unchanged projects reuse the stored report, so a
-repeat run over a large portfolio is nearly instant:
+fingerprint of the inputs the scanner actually read and the scan options.
+Unchanged projects reuse the stored report, so a repeat run over a large
+portfolio is nearly instant:
 
 ```console
 $ deps-watch --portfolio ~/work --state ~/.cache/deps-watch/state.json
@@ -370,11 +382,19 @@ incremental: 12 reused, 0 scanned
 ```
 
 - Cold run took 2.83 s, the warm one 0.01 s on the same project.
-- Any manifest edit (or any source edit with `--usage`) invalidates only that
-  project; `--security`/`--transitive`/`--usage`/`--changelogs` are part of the
-  key, so toggling a flag never reuses a report that lacks those sections.
-- The registry cache still applies on top: the state skips *work*, the cache
-  skips *requests*. Use `--no-cache` if you want both bypassed.
+- The fingerprint covers every manifest, lockfile and props file
+  (`Directory.Packages.props`, `requirements*.txt`, …) anywhere in the tree, and
+  every source file — all hashed by content, so an edit anywhere invalidates the
+  entry. `--security`/`--transitive`/`--usage`/`--changelogs` are part of the key
+  too, so toggling a flag never reuses a report that lacks those sections.
+- **Staleness is bounded.** Registry "latest" versions and OSV advisories move on
+  their own, so an entry expires after `--state-ttl` seconds (default 1 hour).
+  `--state-ttl 0` disables reuse entirely.
+- **Only clean reports are stored.** A report with registry errors, OSV errors or
+  a truncated (`timed_out`) scan is never cached: one flaky moment must not
+  become a permanent answer.
+- `--no-cache` bypasses the state as well as the registry cache (a hint says so):
+  "ask the network" and "reuse a stored answer" are contradictory.
 - A missing or corrupt state file is ignored (a full scan just runs); the file
   is replaced atomically.
 - `--incremental` is the same thing with the state in the default cache dir.
@@ -392,6 +412,9 @@ incremental: 12 reused, 0 scanned
   (`GET /service/rest/v1/repositories`) and adopts proxy repositories as
   per-format mirrors (npm, PyPI, NuGet, RubyGems, Cargo, Go); PyPI uses the
   simple index, Cargo the sparse index, the rest their native API paths.
+- A mirror is switched off for 5 minutes only on a *transport* failure
+  (connect/DNS/TLS/read/write). An HTTP answer — 404 for a package it does not
+  host, 401, 503 — means the mirror is alive, so it stays in use.
 
 ## JSON schema and cache
 

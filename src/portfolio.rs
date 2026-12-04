@@ -43,6 +43,9 @@ const SKIP_DIRS: &[&str] = &[
 /// One project in the portfolio.
 pub struct Entry {
     pub report: Report,
+    /// Every direct dependency of the project (not only the outdated ones), so
+    /// the aggregate can answer "who shares this package?".
+    pub deps: Vec<crate::model::Dep>,
 }
 
 fn walk(root: &Path, depth: usize, out: &mut Vec<PathBuf>) {
@@ -68,10 +71,13 @@ fn walk(root: &Path, depth: usize, out: &mut Vec<PathBuf>) {
             continue;
         }
         if crate::manifest::is_project_root(&dir) {
-            out.push(dir.clone());
+            // A project boundary: `manifest::scan` already recurses into it, so
+            // descending further would count its dependencies twice.
+            out.push(dir);
             if out.len() >= MAX_PROJECTS {
                 return;
             }
+            continue;
         }
         walk(&dir, depth + 1, out);
     }
@@ -95,24 +101,41 @@ pub fn discover(root: &Path) -> Vec<PathBuf> {
 ///
 /// When `state` is given, unchanged projects reuse their stored report instead
 /// of being scanned again (incremental mode).
+/// Check the portfolio root before scanning: a missing or unreadable path must
+/// never look like a successful empty scan.
+pub fn validate(root: &Path) -> Result<(), String> {
+    if !root.exists() {
+        return Err(format!("{}: no such directory", root.display()));
+    }
+    if !root.is_dir() {
+        return Err(format!("{}: not a directory", root.display()));
+    }
+    std::fs::read_dir(root)
+        .map(|_| ())
+        .map_err(|e| format!("{}: {e}", root.display()))
+}
+
 pub fn run(root: &Path, opts: &Options, mut state: Option<&mut crate::state::State>) -> Vec<Entry> {
     let sig = crate::state::options_signature(opts);
     discover(root)
         .into_iter()
         .map(|p| {
             let cached = state.as_deref_mut().and_then(|st| {
-                let key = format!("{sig}:{}", crate::state::fingerprint(&p, opts.usage));
+                let key = format!("{sig}:{}", crate::state::fingerprint(&p));
                 st.get(&p, &key).map(|r| (key, r))
             });
+            // Local manifest parse: cheap, and independent of the report cache.
+            let deps = crate::manifest::scan(&p);
             match cached {
-                Some((_, report)) => Entry { report },
+                Some((_, report)) => Entry { report, deps },
                 None => {
                     let report = scan::run(&p, opts);
                     if let Some(st) = state.as_deref_mut() {
-                        let key = format!("{sig}:{}", crate::state::fingerprint(&p, opts.usage));
+                        let key = format!("{sig}:{}", crate::state::fingerprint(&p));
+                        // Dirty or truncated reports are rejected by `put`.
                         st.put(&p, key, &report);
                     }
-                    Entry { report }
+                    Entry { report, deps }
                 }
             }
         })
@@ -125,20 +148,36 @@ struct Shared {
     versions: BTreeMap<String, Vec<String>>,
 }
 
-/// `(ecosystem, name)` → versions per project.
+/// `(ecosystem, name)` → versions per project, over **all** direct deps.
+///
+/// Up-to-date dependencies count too: "which projects share serde?" is a
+/// different question from "which projects are behind", and answering it from
+/// `outdated` alone silently dropped every healthy package.
 fn shared(entries: &[Entry]) -> BTreeMap<(String, String), Shared> {
     let mut map: BTreeMap<(String, String), Shared> = BTreeMap::new();
     for e in entries {
-        for o in &e.report.outdated {
-            let key = (o.ecosystem.to_string(), o.name.clone());
-            let slot = map.entry(key).or_default();
+        let mut seen: Vec<(String, String, String)> = Vec::new();
+        for dep in &e.deps {
+             let row = (dep.ecosystem.to_string(), dep.name.clone(), dep.current.clone());
+            if !seen.contains(&row) {
+                seen.push(row);
+            }
+        }
+        for (ecosystem, name, current) in seen {
+            let slot = map.entry((ecosystem, name)).or_default();
             slot.versions
-                .entry(o.current.clone())
+                .entry(current)
                 .or_default()
                 .push(e.report.project.clone());
         }
     }
-    map.retain(|_, s| s.versions.values().map(|v| v.len()).sum::<usize>() >= 2);
+    // Keep only deps that really appear in 2+ distinct projects.
+    map.retain(|_, s| {
+        let mut projects: Vec<&String> = s.versions.values().flatten().collect();
+        projects.sort();
+        projects.dedup();
+        projects.len() >= 2
+    });
     map
 }
 
@@ -291,8 +330,23 @@ pub fn all_outdated(entries: &[Entry]) -> Vec<&Outdated> {
 mod tests {
     use super::*;
 
-    fn entry(project: &str, outdated: Vec<(&'static str, &str, &str, &str)>) -> Entry {
+    fn dep(ecosystem: &'static str, name: &str, current: &str) -> crate::model::Dep {
+        crate::model::Dep {
+            ecosystem,
+            name: name.to_string(),
+            current: current.to_string(),
+            file: "manifest".to_string(),
+            indirect: false,
+        }
+    }
+
+    fn entry_with(
+        project: &str,
+        outdated: Vec<(&'static str, &str, &str, &str)>,
+        deps: Vec<crate::model::Dep>,
+    ) -> Entry {
         Entry {
+            deps,
             report: crate::scan::Report {
                 project: project.to_string(),
                 total: outdated.len(),
@@ -314,8 +368,18 @@ mod tests {
                 security_errors: 0,
                 timed_out: false,
                 unused: Vec::new(),
+                usage_complete: true,
             },
         }
+    }
+
+    /// Entry whose deps mirror its outdated list (the common case).
+    fn entry(project: &str, outdated: Vec<(&'static str, &str, &str, &str)>) -> Entry {
+        let deps = outdated
+            .iter()
+            .map(|(eco, name, current, _)| dep(eco, name, current))
+            .collect();
+        entry_with(project, outdated, deps)
     }
 
     #[test]
@@ -340,7 +404,10 @@ mod tests {
                     .replace('\\', "/")
             })
             .collect();
-        assert_eq!(found, vec!["".to_string(), "a".to_string(), "a/sub".to_string()]);
+        // The root is a project and `a` is a project: `a` is a boundary, so its
+        // own nested project is not counted separately (its deps are already in
+        // `a`'s report). Build/VCS dirs stay out.
+        assert_eq!(found, vec!["".to_string(), "a".to_string()]);
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -362,6 +429,18 @@ mod tests {
         assert_eq!(sh.len(), 1);
         assert_eq!(sh[0]["name"], "serde");
         assert_eq!(sh[0]["versions"].as_array().unwrap().len(), 2);
+
+        // Up-to-date dependencies count as shared too — this is the case that
+        // the old "outdated only" aggregate silently dropped.
+        let healthy = vec![
+            entry_with("/q1", vec![], vec![dep("cargo", "log", "0.4.20")]),
+            entry_with("/q2", vec![], vec![dep("cargo", "log", "0.4.20")]),
+        ];
+        let j2 = to_json(&healthy);
+        let sh2 = j2["shared"].as_array().unwrap();
+        assert_eq!(sh2.len(), 1, "an up-to-date shared dep must be reported");
+        assert_eq!(sh2[0]["name"], "log");
+        assert!(j2["outdated"].as_array().unwrap().is_empty());
 
         // Outdated union covers everything with a per-project breakdown.
         let un = j["outdated"].as_array().unwrap();

@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.28.0 - 2026-12-04
+Audit #5 fixes (journal: `docs/AUDIT-2026-12-04-5.md`). The incremental and
+usage modes had correctness holes; these changes make them honest.
+
+- **state: bounded staleness.** Entries carry a timestamp and expire after
+  `--state-ttl SECS` (default 3600, `0` = never reuse), because registry
+  "latest" and OSV advisories move on their own. `--no-cache` now bypasses the
+  state as well (with a hint): "ask the network" and "reuse a stored answer"
+  are contradictory.
+- **state: only clean reports are stored.** A report with lookup errors, OSV
+  errors or a truncated scan is rejected, so a flaky moment cannot become a
+  permanent answer.
+- **state: the fingerprint covers the real inputs.** It walks the whole tree and
+  hashes manifests, lockfiles and props files (`Directory.Packages.props`,
+  `requirements*.txt`, …) plus every source file by content; the old version
+  looked only at the project root and used second-resolution timestamps. An
+  unreadable tree yields an empty fingerprint, which never matches.
+- **usage: completeness is reported, not hidden.** Extensions are filtered
+  before the file budget is spent, and the scan returns `complete`/`skipped`.
+  The report gains `usage_complete` (JSON) and a `WARNING` line (text); the
+  `UNUSED` section is renamed `NOT REFERENCED`, since lexical matching cannot
+  prove a dependency is unused.
+- **portfolio: no double counting.** A discovered project is a boundary, so its
+  nested projects are not reported twice.
+- **portfolio: `shared` covers all direct deps**, including up-to-date ones; it
+  used to be built from `outdated` only and silently dropped healthy packages.
+- **portfolio: bad root is an error.** A missing or unreadable `--portfolio`
+  directory exits 2 with a hint instead of printing an empty successful report.
+- **mcp: bounded, responsive.** `ping`/`initialize`/`tools/list` are answered on
+  the reader thread; the worker queue is capped at 64 pending requests and
+  answers `-32000` ("server busy") beyond it.
+- **registry: the breaker reacts to transport failures only.** `http::is_transport_error` replaces substring matching on "404": an HTTP answer
+  (404/401/503) means the mirror is alive and stays in use.
+- tests: 94 (80 unit + 14 CLI), including state TTL/dirty-report/fingerprint
+  coverage, portfolio boundary and shared-dep cases, and CLI checks for
+  `--no-cache` and `--state-ttl 0`.
+
 ## 0.27.0 - 2026-12-04
 The brand mark is now part of the application itself.
 

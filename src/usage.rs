@@ -83,20 +83,20 @@ fn extensions(ecosystem: &str) -> &'static [&'static str] {
     }
 }
 
-fn walk(dir: &Path, out: &mut Vec<PathBuf>, budget: &mut usize) {
-    if *budget == 0 {
-        return;
-    }
+/// Collect candidate files, filtered by extension *before* the budget is spent,
+/// so unrelated files (assets, logs) can never starve the scan of source files.
+///
+/// Returns `false` when the walk could not be completed (unreadable directory or
+/// budget exhausted) — callers must then treat the map as partial.
+fn walk(dir: &Path, exts: &[&str], out: &mut Vec<PathBuf>, budget: &mut usize) -> bool {
     let Ok(entries) = std::fs::read_dir(dir) else {
-        return;
+        return false;
     };
     let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
     // Deterministic order keeps reports stable across runs and machines.
     paths.sort();
+    let mut complete = true;
     for path in paths {
-        if *budget == 0 {
-            return;
-        }
         if path.is_dir() {
             let name = path
                 .file_name()
@@ -106,12 +106,24 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>, budget: &mut usize) {
             if name.starts_with('.') || SKIP_DIRS.contains(&name.as_str()) {
                 continue;
             }
-            walk(&path, out, budget);
+            complete &= walk(&path, exts, out, budget);
         } else if path.is_file() {
+            let ext = path
+                .extension()
+                .and_then(|e| e.to_str())
+                .unwrap_or_default()
+                .to_lowercase();
+            if !exts.contains(&ext.as_str()) {
+                continue;
+            }
+            if *budget == 0 {
+                return false;
+            }
             out.push(path);
             *budget -= 1;
         }
     }
+    complete
 }
 
 fn is_ident(ch: char) -> bool {
@@ -231,18 +243,55 @@ fn line_hits(line: &str, dep: &Dep) -> bool {
     }
 }
 
+/// Result of a usage scan.
+///
+/// `complete` is the honesty flag: when it is false the tree was only partially
+/// read (budget exhausted, unreadable directory, oversized or non-UTF-8 file), so
+/// "zero references" must not be read as "the dependency is unused".
+pub struct Scan {
+    pub map: HashMap<(String, String), Usage>,
+    pub complete: bool,
+    /// Files in scope that could not be read, so the caller can report why.
+    pub skipped: usize,
+}
+
+impl Scan {
+    /// An empty, explicitly incomplete result: nothing was readable, so the map
+    /// must never drive a verdict.
+    pub fn empty() -> Self {
+        Scan {
+            map: HashMap::new(),
+            complete: false,
+            skipped: 0,
+        }
+    }
+}
+
 /// Count references to every supported dependency, keyed by `(ecosystem, name)`.
 /// Dependencies with zero references are absent from the map.
-pub fn scan(project: &Path, deps: &[Dep]) -> HashMap<(String, String), Usage> {
+pub fn scan(project: &Path, deps: &[Dep]) -> Scan {
     let mut result: HashMap<(String, String), Usage> = HashMap::new();
     let wanted: Vec<&Dep> = deps.iter().filter(|d| supported(d.ecosystem)).collect();
     if wanted.is_empty() {
-        return result;
+        return Scan {
+            map: result,
+            complete: true,
+            skipped: 0,
+        };
     }
+
+    // Only extensions that some wanted ecosystem can appear in.
+    let mut exts: Vec<&str> = wanted
+        .iter()
+        .flat_map(|d| extensions(d.ecosystem).iter().copied())
+        .collect();
+    exts.sort_unstable();
+    exts.dedup();
 
     let mut files = Vec::new();
     let mut budget = MAX_FILES;
-    walk(project, &mut files, &mut budget);
+    let mut complete = walk(project, &exts, &mut files, &mut budget);
+    let mut skipped = 0usize;
 
     let mut total_bytes = 0usize;
     for path in files {
@@ -260,13 +309,19 @@ pub fn scan(project: &Path, deps: &[Dep]) -> HashMap<(String, String), Usage> {
         }
         let size = std::fs::metadata(&path).map(|m| m.len()).unwrap_or(u64::MAX);
         if size > MAX_FILE_BYTES {
+            skipped += 1;
             continue;
         }
-        let Ok(text) = std::fs::read_to_string(&path) else {
-            continue;
+        let text = match std::fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(_) => {
+                skipped += 1;
+                continue;
+            }
         };
         total_bytes += text.len();
         if total_bytes > MAX_TOTAL_BYTES {
+            complete = false;
             break;
         }
         let rel = path
@@ -298,7 +353,11 @@ pub fn scan(project: &Path, deps: &[Dep]) -> HashMap<(String, String), Usage> {
         usage.files.sort();
         usage.files.dedup();
     }
-    result
+    Scan {
+        map: result,
+        complete: complete && skipped == 0,
+        skipped,
+    }
 }
 
 /// How an upgrade ripples through the code: which top-level modules reference
@@ -417,7 +476,8 @@ mod tests {
             dep("pypi", "requests"),
             dep("java", "guava"),
         ];
-        let map = scan(&root, &deps);
+        let scan_result = scan(&root, &deps);
+        let map = &scan_result.map;
 
         let anyhow = &map[&("cargo".to_string(), "anyhow".to_string())];
         assert_eq!(anyhow.references, 2);

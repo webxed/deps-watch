@@ -38,6 +38,33 @@ pub enum Proxy {
 }
 
 static PROXY: Mutex<Option<Proxy>> = Mutex::new(None);
+/// Did this error come from the network layer rather than from the server's
+/// answer about a specific package?
+///
+/// Only transport failures mean "the mirror is down". An HTTP status (404, 401,
+/// 403, 500) or a malformed document is the mirror answering — it is alive, and
+/// the problem belongs to that one package, so it must not trip the circuit
+/// breaker for the whole ecosystem.
+pub fn is_transport_error(err: &str) -> bool {
+    if err.starts_with("http error:") {
+        return false;
+    }
+    const LAYER: &[&str] = &[
+        "dns ",
+        "connect ",
+        "tls:",
+        "write:",
+        "read:",
+        "proxy write:",
+        "proxy read:",
+        "socks5:",
+        "socks4:",
+        "bad host",
+        "proxy port:",
+    ];
+    LAYER.iter().any(|p| err.starts_with(p))
+}
+
 static TIMEOUT_SECS: AtomicU64 = AtomicU64::new(20);
 
 thread_local! {
@@ -844,6 +871,20 @@ mod tests {
         let head = "HTTP/1.1 301 Moved\r\nLocation: https://x/y\r\nContent-Length: 0";
         assert_eq!(header_value(head, "location").as_deref(), Some("https://x/y"));
         assert_eq!(header_value(head, "missing"), None);
+    }
+
+    #[test]
+    fn transport_errors_are_classified() {
+        assert!(is_transport_error("connect proxy:1: connection refused"));
+        assert!(is_transport_error("dns example.com: no address"));
+        assert!(is_transport_error("read: timed out"));
+        assert!(is_transport_error("tls: invalid peer certificate"));
+        assert!(is_transport_error("socks5: bad  reply"));
+        // The server answered: not a transport failure.
+        assert!(!is_transport_error("http error: HTTP/1.1 404 Not Found"));
+        assert!(!is_transport_error("http error: HTTP/1.1 503 Service Unavailable"));
+        assert!(!is_transport_error("npm: no latest"));
+        assert!(!is_transport_error("body too large (10595791 bytes)"));
     }
 
     #[test]

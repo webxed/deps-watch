@@ -50,6 +50,8 @@ OPTIONS
   --state FILE         incremental state: skip projects whose manifests (and
                        sources, with --usage) are unchanged since the last run
   --incremental        same, with the state file in the default cache directory
+  --state-ttl SECS     reuse window for stored reports (default 3600; 0 = never
+                       reuse), because registry versions and OSV advisories move
   --timeout SECS       per-request timeout, connect+read+write (default 20)
   --max-time SECS      soft overall deadline, checked between work items;
                        remaining work is truncated (exit 3)
@@ -299,6 +301,7 @@ fn main() {
         "--ca-cert",
         "--portfolio",
         "--state",
+        "--state-ttl",
     ];
     let mut expanded: Vec<String> = Vec::with_capacity(args.len());
     for a in &args {
@@ -331,6 +334,7 @@ fn main() {
     let mut portfolio: Option<String> = None;
     let mut state_file: Option<String> = None;
     let mut incremental = false;
+    let mut state_ttl_secs = deps_watch::state::DEFAULT_TTL_SECS;
     let mut no_cache = false;
     let mut cache_ttl_secs = 3600u64;
     let mut cache_dir: Option<std::path::PathBuf> = None;
@@ -388,6 +392,12 @@ fn main() {
                 None => eprintln!("hint: --portfolio expects a directory; ignoring"),
             },
             "--incremental" => incremental = true,
+            "--state-ttl" => {
+                match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
+                    Some(v) => state_ttl_secs = v,
+                    None => eprintln!("hint: --state-ttl expects seconds; using 3600"),
+                }
+            }
             "--state" => match next_value(&args, &mut i) {
                 Some(v) => state_file = Some(v.to_string()),
                 None => eprintln!("hint: --state expects a file; ignoring"),
@@ -469,7 +479,7 @@ fn main() {
         usage,
     };
     // Incremental state: `--state FILE`, or `--incremental` (default location).
-    let state_path = state_file.map(std::path::PathBuf::from).or_else(|| {
+    let mut state_path = state_file.map(std::path::PathBuf::from).or_else(|| {
         if !incremental {
             return None;
         }
@@ -477,10 +487,22 @@ fn main() {
             .map(|d| d.join("incremental-state.json"))
             .or_else(|| Some(std::path::PathBuf::from(".deps-watch-state.json")))
     });
-    let mut state = state_path.as_deref().map(deps_watch::state::State::load);
+    // `--no-cache` means "ask the network": reusing a stored report would skip
+    // the very lookups the user asked for, so the state is bypassed entirely.
+    if no_cache && state_path.is_some() {
+        eprintln!("hint: --no-cache disables --state/--incremental reuse for this run");
+        state_path = None;
+    }
+    let mut state = state_path
+        .as_deref()
+        .map(|p| deps_watch::state::State::load(p, state_ttl_secs));
 
     // Portfolio mode: scan every project under the root and aggregate.
     if let Some(dir) = portfolio {
+        if let Err(e) = deps_watch::portfolio::validate(std::path::Path::new(&dir)) {
+            eprintln!("hint: bad --portfolio ({e}). Run `deps-watch --help`.");
+            std::process::exit(2);
+        }
         let entries = deps_watch::portfolio::run(
             std::path::Path::new(&dir),
             &opts,
@@ -526,7 +548,7 @@ fn main() {
             let key = format!(
                 "{}:{}",
                 deps_watch::state::options_signature(&opts),
-                deps_watch::state::fingerprint(project_path, opts.usage)
+                deps_watch::state::fingerprint(project_path)
             );
             match st.get(project_path, &key) {
                 Some(cached) => {
@@ -537,7 +559,11 @@ fn main() {
                 }
                 None => {
                     let fresh = deps_watch::scan::run(project_path, &opts);
-                    st.put(project_path, key, &fresh);
+                    if !st.put(project_path, key, &fresh) && !quiet {
+                        eprintln!(
+                            "incremental: report not stored (lookup errors or truncated scan)"
+                        );
+                    }
                     st.save();
                     fresh
                 }

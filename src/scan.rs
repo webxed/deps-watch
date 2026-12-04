@@ -40,6 +40,9 @@ pub struct Report {
     pub timed_out: bool,
     /// Declared deps with zero source references (`--usage` only).
     pub unused: Vec<crate::model::UnusedDep>,
+    /// False when the usage scan could not read the whole tree, so `unused` is
+    /// a hint rather than a verdict. Always true when `--usage` is off.
+    pub usage_complete: bool,
 }
 
 fn workers() -> usize {
@@ -125,24 +128,36 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     ));
 
     // Usage map (no network): which deps are actually referenced in the code.
-    let usage_map = if opts.usage {
+    let usage_scan = if opts.usage {
         let t = Instant::now();
-        let map = crate::usage::scan(project, &deps);
+        let scan = crate::usage::scan(project, &deps);
         let checkable = deps
             .iter()
             .filter(|d| crate::usage::supported(d.ecosystem))
             .count();
-        let referenced = map.len();
+        let referenced = scan.map.len();
         let unused = checkable.saturating_sub(referenced);
         log(format!(
             "      usage: {referenced} referenced, {unused} not referenced ({:.2}s)",
             t.elapsed().as_secs_f64()
         ));
-        map
+        if !scan.complete {
+            log(format!(
+                "      WARNING: usage scan incomplete ({} file(s) unreadable, budget exhausted);                             `unused` is NOT authoritative",
+                scan.skipped
+            ));
+        }
+        scan
     } else {
-        std::collections::HashMap::new()
+        crate::usage::Scan {
+            map: std::collections::HashMap::new(),
+            complete: true,
+            skipped: 0,
+        }
     };
-    let usage_ref = &usage_map;
+    let usage_map = &usage_scan.map;
+    let usage_complete = usage_scan.complete;
+    let usage_ref = usage_map;
     let want_usage = opts.usage;
     // Declared deps that no source file references: removal candidates.
     let unused_deps: Vec<crate::model::UnusedDep> = deps
@@ -377,6 +392,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         security_errors: sec_errors.load(Ordering::Relaxed),
         timed_out,
         unused: if opts.usage { unused_deps } else { Vec::new() },
+        usage_complete: !opts.usage || usage_complete,
     }
 }
 
@@ -529,6 +545,10 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
         security_errors: v.get("security_errors")?.as_u64()? as usize,
         timed_out: v.get("timed_out").and_then(|t| t.as_bool()).unwrap_or(false),
         unused,
+        usage_complete: v
+            .get("usage_complete")
+            .and_then(|t| t.as_bool())
+            .unwrap_or(true),
     })
 }
 
@@ -562,6 +582,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 })
             }),
         })).collect::<Vec<_>>(),
+        "usage_complete": report.usage_complete,
         "unused": report.unused.iter().map(|u| serde_json::json!({
             "ecosystem": u.ecosystem,
             "name": u.name,
@@ -587,6 +608,7 @@ pub fn to_text(report: &Report) -> String {
     let checked_usage = report.outdated.iter().any(|o| o.usage.is_some())
         || !report.unused.is_empty();
     let unused = report.unused.len();
+    let partial = checked_usage && !report.usage_complete;
     let mut out = format!(
         "project: {}\nscanned: {} | outdated: {} | security findings: {} | errors: {} | security errors: {}{}{}\n",
         report.project,
@@ -631,9 +653,14 @@ pub fn to_text(report: &Report) -> String {
     }
     for u in &report.unused {
         out.push_str(&format!(
-            "  UNUSED [{}] {} {}\n",
+            "  NOT REFERENCED [{}] {} {}\n",
             u.ecosystem, u.name, u.current
         ));
+    }
+    if partial {
+        out.push_str(
+            "  WARNING: usage scan was incomplete, so \"not referenced\" is not proof of \"unused\"\n",
+        );
     }
     for f in &report.security {
         let tag = if f.indirect { " (transitive)" } else { "" };
@@ -714,6 +741,7 @@ mod tests {
                 name: "gone".to_string(),
                 current: "0.1.0".to_string(),
             }],
+            usage_complete: true,
         };
         let j = to_json(&report);
         assert_eq!(j["total"], 2);
@@ -733,7 +761,7 @@ mod tests {
         assert!(t.contains("[cargo] x: 1.0.0 -> 2.0.0 [major]"));
         assert!(t.contains("(used in 1 file(s))"));
         assert!(t.contains("| unused: 1"));
-        assert!(t.contains("UNUSED [cargo] gone 0.1.0"));
+        assert!(t.contains("NOT REFERENCED [cargo] gone 0.1.0"));
         assert_eq!(j["unused"][0]["name"], "gone");
     }
 }

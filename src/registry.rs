@@ -25,9 +25,11 @@ static MIRROR_DEAD: LazyLock<Mutex<HashMap<String, Instant>>> =
 /// How long a transport failure keeps the mirror switched off.
 const MIRROR_RETRY_SECS: u64 = 300;
 
-/// A "package does not exist" answer from the mirror is not a mirror outage.
-fn is_not_found(err: &str) -> bool {
-    err.contains(" 404") || err.contains(" 410")
+/// Only a network-layer failure counts as a mirror outage; an HTTP answer
+/// (404, 401, 403, 503) means the mirror is alive but has nothing for this
+/// package, so it must not disable the mirror for the whole ecosystem.
+fn breaks_mirror(err: &str) -> bool {
+    crate::http::is_transport_error(err)
 }
 
 /// Use a cargo sparse registry (e.g. a Nexus Cargo proxy) instead of crates.io.
@@ -233,7 +235,7 @@ fn cargo(name: &str) -> Result<Hit, String> {
         match cargo_sparse(&base, name) {
             Ok((ver, repo)) => return Ok((ver, repo, format!("mirror:{base}"))),
             Err(e) => {
-                if !is_not_found(&e) && !e.starts_with("cargo mirror: no versions") {
+                if breaks_mirror(&e) {
                     mark_mirror_dead("cargo");
                 }
             }
@@ -319,7 +321,7 @@ fn pypi(name: &str) -> Result<Hit, String> {
                 }
             }
             Err(e) => {
-                if !is_not_found(&e) {
+                if breaks_mirror(&e) {
                     mark_mirror_dead("pypi");
                 }
             }
@@ -367,7 +369,7 @@ fn npm(name: &str) -> Result<Hit, String> {
                 return Ok((ver, repo, format!("mirror:{base}")));
             }
             Err(e) => {
-                if !is_not_found(&e) {
+                if breaks_mirror(&e) {
                     mark_mirror_dead("npm");
                 }
             }
@@ -411,7 +413,7 @@ fn goproxy(module: &str) -> Result<Hit, String> {
                 }
             }
             Err(e) => {
-                if !is_not_found(&e) {
+                if breaks_mirror(&e) {
                     mark_mirror_dead("go");
                 }
             }
@@ -559,7 +561,7 @@ fn nuget(name: &str) -> Result<Hit, String> {
                 return Ok((ver, repo, format!("mirror:{base}")));
             }
             Err(e) => {
-                if !is_not_found(&e) {
+                if breaks_mirror(&e) {
                     mark_mirror_dead("nuget");
                 }
             }
@@ -598,7 +600,7 @@ fn rubygems(name: &str) -> Result<Hit, String> {
                 return Ok((ver, repo, format!("mirror:{base}")));
             }
             Err(e) => {
-                if !is_not_found(&e) {
+                if breaks_mirror(&e) {
                     mark_mirror_dead("ruby");
                 }
             }
@@ -716,10 +718,15 @@ mod tests {
     }
 
     #[test]
-    fn not_found_is_recognized() {
-        assert!(is_not_found("http error: HTTP/1.1 404 Not Found"));
-        assert!(is_not_found("http error: HTTP/1.0 410 Gone"));
-        assert!(!is_not_found("connect proxy:1: connection refused"));
-        assert!(!is_not_found("read: timed out"));
+    fn only_transport_failures_break_the_mirror() {
+        // Network layer: the mirror is unreachable.
+        assert!(breaks_mirror("connect nexus.corp:443: connection refused"));
+        assert!(breaks_mirror("read: timed out"));
+        // The mirror answered: it is alive, so the breaker stays closed even
+        // for 5xx or for a package it does not host.
+        assert!(!breaks_mirror("http  error: HTTP/1.1 404 Not Found"));
+        assert!(!breaks_mirror("http error: HTTP/1.1 401 Unauthorized"));
+        assert!(!breaks_mirror("http error: HTTP/1.1 503 Service Unavailable"));
+        assert!(!breaks_mirror("npm: no latest"));
     }
 }

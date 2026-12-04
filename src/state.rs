@@ -1,23 +1,39 @@
 //! Incremental scan state: reuse a project's report when nothing that affects
 //! it has changed.
 //!
-//! A fingerprint covers the manifests/lockfiles in the project root (and, with
-//! `--usage`, the source tree: paths, sizes and mtimes). The scan options are
-//! part of the key too, so `--security` off→on never reuses a security-less
-//! report. Registry "latest" answers can move on their own, so the state is a
-//! speed optimisation, not a source of truth: pass `--cache-ttl`/`--no-cache`
-//! semantics through to the registry cache for freshness.
+//! Two rules keep this honest:
+//!
+//! 1. **Nothing stale survives.** Even with an unchanged fingerprint, an entry
+//!    expires after `--state-ttl` seconds (default 1 hour) because registry
+//!    "latest" versions and OSV advisories move on their own. `--no-cache`
+//!    disables reuse entirely.
+//! 2. **Only clean reports are stored.** A report with lookup errors, OSV
+//!    errors or a truncated (`timed_out`) scan is never cached — one flaky
+//!    network moment must not become a permanent answer.
+//!
+//! The fingerprint covers every input the scanner actually reads: the whole
+//! project tree (manifests, lockfiles, props files and source files by content;
+//! other files by path, size and modification time). If the tree cannot be read
+//! completely, the fingerprint is empty and the entry can never be reused.
 
 use crate::scan::{self, Report};
 use std::collections::hash_map::DefaultHasher;
 use std::collections::BTreeMap;
 use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Bumped when the stored shape changes.
-const FORMAT: u32 = 1;
+const FORMAT: u32 = 2;
 
-/// Manifest and lockfile names that participate in a fingerprint.
+/// Default reuse window.
+pub const DEFAULT_TTL_SECS: u64 = 3600;
+
+/// Wall-clock guard rails for the fingerprint walk.
+const MAX_FILES: usize = 50_000;
+const MAX_HASHED_BYTES: u64 = 128 * 1024 * 1024;
+
+/// Manifest, lockfile and props files: hashed by content.
 const FINGERPRINT_FILES: &[&str] = &[
     "Cargo.toml",
     "Cargo.lock",
@@ -25,7 +41,6 @@ const FINGERPRINT_FILES: &[&str] = &[
     "poetry.lock",
     "Pipfile",
     "Pipfile.lock",
-    "requirements.txt",
     "pubspec.yaml",
     "pubspec.lock",
     "package.json",
@@ -42,6 +57,39 @@ const FINGERPRINT_FILES: &[&str] = &[
     "build.gradle",
     "build.gradle.kts",
     "packages.lock.json",
+    "Directory.Packages.props",
+    "Directory.Build.props",
+];
+
+/// Source files the usage map reads: hashed by content.
+const SOURCE_EXTS: &[&str] = &[
+    "rs", "py", "pyi", "js", "jsx", "ts", "tsx", "mjs", "cjs", "vue", "svelte", "dart", "go", "php",
+    "cs", "fs", "vb", "rb",
+];
+
+/// Directories that never contain first-party inputs (mirrors `manifest.rs`).
+const SKIP_DIRS: &[&str] = &[
+    "target",
+    ".delta",
+    "node_modules",
+    ".git",
+    ".hg",
+    ".svn",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "vendor",
+    ".agents",
+    ".codegraph",
+    ".pytest_cache",
+    ".ruff_cache",
+    "dist",
+    ".tmptest",
+    "build",
+    "out",
+    ".dart_tool",
+    ".gradle",
+    "obj",
 ];
 
 #[derive(serde::Serialize, serde::Deserialize)]
@@ -54,17 +102,17 @@ struct File {
 struct Entry {
     /// Fingerprint + options signature.
     key: String,
+    /// Unix seconds when the entry was written.
+    created: u64,
     /// The report as produced by `scan::to_json`.
     report: serde_json::Value,
 }
 
-/// On-disk incremental state.
-pub struct State {
-    path: PathBuf,
-    entries: BTreeMap<String, Entry>,
-    dirty: bool,
-    hits: usize,
-    misses: usize,
+fn now_secs() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
 }
 
 /// Options that change what a report contains (and so invalidate a cached one).
@@ -79,89 +127,107 @@ pub fn options_signature(opts: &scan::Options) -> String {
     )
 }
 
-fn hash_dir(dir: &Path, hasher: &mut DefaultHasher, include_sources: bool) -> bool {
-    let Ok(entries) = std::fs::read_dir(dir) else {
-        return false;
-    };
-    let mut files: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
-    files.sort();
-    let mut any = false;
-    for path in files {
-        let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
-            continue;
-        };
-        let known = FINGERPRINT_FILES.contains(&name)
-            || name.ends_with(".csproj")
-            || name.ends_with(".fsproj")
-            || name.ends_with(".vbproj");
-        if known {
-            name.hash(hasher);
-            if let Ok(bytes) = std::fs::read(&path) {
-                bytes.hash(hasher);
-                any = true;
-            }
-        }
-    }
-    if include_sources {
-        any |= hash_sources(dir, hasher, 0);
-    }
-    any
+/// A report may be reused only when it is complete and error-free.
+pub fn is_cacheable(report: &Report) -> bool {
+    report.errors == 0 && report.security_errors == 0 && !report.timed_out
 }
 
-/// Cheap source-tree signature: path, size and mtime — enough to notice edits
-/// without reading every file.
-fn hash_sources(dir: &Path, hasher: &mut DefaultHasher, depth: usize) -> bool {
-    if depth > 8 {
-        return false;
-    }
-    let Ok(entries) = std::fs::read_dir(dir) else {
-        return false;
-    };
-    let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
-    paths.sort();
-    let mut any = false;
-    for path in paths {
-        let name = path
-            .file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or_default();
-        if name.starts_with('.') || matches!(name, "target" | "node_modules" | "vendor" | "dist" | "build") {
-            continue;
+fn is_manifest(name: &str) -> bool {
+    FINGERPRINT_FILES.contains(&name)
+        || name.ends_with(".csproj")
+        || name.ends_with(".fsproj")
+        || name.ends_with(".vbproj")
+        || (name.starts_with("requirements") && name.ends_with(".txt"))
+}
+
+fn is_source(name: &str) -> bool {
+    Path::new(name)
+        .extension()
+        .and_then(|e| e.to_str())
+        .map(|e| SOURCE_EXTS.contains(&e.to_lowercase().as_str()))
+        .unwrap_or(false)
+}
+
+/// Walk the tree hashing every input; `None` means "cannot prove completeness".
+struct TreeHasher {
+    hasher: DefaultHasher,
+    files: usize,
+    bytes: u64,
+}
+
+impl TreeHasher {
+    fn add_file(&mut self, path: &Path, rel: &Path) -> Option<()> {
+        let meta = std::fs::metadata(path).ok()?;
+        self.files += 1;
+        if self.files > MAX_FILES {
+            return None;
         }
-        let Ok(meta) = std::fs::metadata(&path) else {
-            continue;
-        };
-        if meta.is_dir() {
-            any |= hash_sources(&path, hasher, depth + 1);
-        } else if meta.is_file() {
-            name.hash(hasher);
-            meta.len().hash(hasher);
+        rel.to_string_lossy().replace('\\', "/").hash(&mut self.hasher);
+        meta.len().hash(&mut self.hasher);
+        let name = path.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+        if is_manifest(name) || is_source(name) {
+            // Content hash: this is exactly what the scanner reads.
+            let bytes = std::fs::read(path).ok()?;
+            self.bytes += bytes.len() as u64;
+            if self.bytes > MAX_HASHED_BYTES {
+                return None;
+            }
+            bytes.hash(&mut self.hasher);
+        } else {
+            // Cheap signature for everything else.
             if let Ok(modified) = meta.modified() {
-                if let Ok(since) = modified.duration_since(std::time::UNIX_EPOCH) {
-                    since.as_secs().hash(hasher);
+                if let Ok(since) = modified.duration_since(UNIX_EPOCH) {
+                    since.as_nanos().hash(&mut self.hasher);
                 }
             }
-            any = true;
         }
+        Some(())
     }
-    any
+
+    fn walk(&mut self, dir: &Path, rel: &Path) -> Option<()> {
+        let entries = std::fs::read_dir(dir).ok()?;
+        let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+        paths.sort();
+        for path in paths {
+            let name = path.file_name().and_then(|n| n.to_str()).unwrap_or_default().to_string();
+            let child_rel = rel.join(&name);
+            let meta = std::fs::symlink_metadata(&path).ok()?;
+            if meta.is_dir() {
+                if name.starts_with('.') || SKIP_DIRS.contains(&name.as_str()) {
+                    continue;
+                }
+                self.walk(&path, &child_rel)?;
+            } else if meta.is_file() {
+                self.add_file(&path, &child_rel)?;
+            }
+        }
+        Some(())
+    }
 }
 
 /// Fingerprint of everything that determines a project's report inputs.
-pub fn fingerprint(project: &Path, include_sources: bool) -> String {
-    let mut hasher = DefaultHasher::new();
-    let any = hash_dir(project, &mut hasher, include_sources);
-    if !any {
-        // Nothing to key on: never claim a hit for an unknown layout.
+///
+/// An empty string means "unknown": the tree could not be read completely, so
+/// no entry may ever match it.
+pub fn fingerprint(project: &Path) -> String {
+    let mut h = TreeHasher {
+        hasher: DefaultHasher::new(),
+        files: 0,
+        bytes: 0,
+    };
+    if h.walk(project, Path::new("")).is_none() {
         return String::new();
     }
-    format!("{:016x}", hasher.finish())
+    if h.files == 0 {
+        return String::new();
+    }
+    format!("{:016x}", h.hasher.finish())
 }
 
 impl State {
     /// Load state from `path`; a missing or corrupt file starts empty (a stale
     /// or broken state must never abort a scan).
-    pub fn load(path: &Path) -> State {
+    pub fn load(path: &Path, ttl_secs: u64) -> State {
         let entries = std::fs::read_to_string(path)
             .ok()
             .and_then(|s| serde_json::from_str::<File>(&s).ok())
@@ -170,6 +236,7 @@ impl State {
             .unwrap_or_default();
         State {
             path: path.to_path_buf(),
+            ttl: ttl_secs,
             entries,
             dirty: false,
             hits: 0,
@@ -185,18 +252,19 @@ impl State {
         self.misses
     }
 
-    /// Report for `project` when the stored key matches, else `None`.
+    /// Report for `project` when the stored key matches and the entry is still
+    /// inside the TTL window, else `None`.
     pub fn get(&mut self, project: &Path, key: &str) -> Option<Report> {
         if key.is_empty() {
             self.misses += 1;
             return None;
         }
         let path_key = project.display().to_string();
-        let hit = self
-            .entries
-            .get(&path_key)
-            .filter(|e| e.key == key)
-            .and_then(|e| crate::scan::report_from_json(&e.report));
+        // ttl = 0 means "never reuse": the user asked for fresh data.
+        let fresh = self.entries.get(&path_key).filter(|e| {
+            e.key == key && self.ttl > 0 && now_secs().saturating_sub(e.created) <= self.ttl
+        });
+        let hit = fresh.and_then(|e| crate::scan::report_from_json(&e.report));
         match hit {
             Some(report) => {
                 self.hits += 1;
@@ -204,21 +272,41 @@ impl State {
             }
             None => {
                 self.misses += 1;
+                // Drop an entry we can never use again, so the file stays small.
+                if self.entries.get(&path_key).map(|e| e.key == key).unwrap_or(false)
+                    && self.ttl > 0
+                    && self
+                        .entries
+                        .get(&path_key)
+                        .map(|e| now_secs().saturating_sub(e.created) > self.ttl)
+                        .unwrap_or(false)
+                {
+                    self.entries.remove(&path_key);
+                    self.dirty = true;
+                }
                 None
             }
         }
     }
 
-    /// Remember a freshly produced report.
-    pub fn put(&mut self, project: &Path, key: String, report: &Report) {
+    /// Remember a freshly produced report, but only when it is worth reusing.
+    ///
+    /// Returns `false` when the report was rejected (errors, OSV errors or a
+    /// truncated scan), so the caller can say so.
+    pub fn put(&mut self, project: &Path, key: String, report: &Report) -> bool {
+        if key.is_empty() || !is_cacheable(report) {
+            return false;
+        }
         self.entries.insert(
             project.display().to_string(),
             Entry {
                 key,
+                created: now_secs(),
                 report: scan::to_json(report),
             },
         );
         self.dirty = true;
+        true
     }
 
     /// Write the state back (only when something changed).
@@ -245,6 +333,16 @@ impl State {
     }
 }
 
+/// On-disk incremental state.
+pub struct State {
+    path: PathBuf,
+    ttl: u64,
+    entries: BTreeMap<String, Entry>,
+    dirty: bool,
+    hits: usize,
+    misses: usize,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -267,28 +365,65 @@ mod tests {
         dir
     }
 
+    fn clean_report(project: &Path) -> Report {
+        Report {
+            project: project.display().to_string(),
+            total: 3,
+            outdated: Vec::new(),
+            security: Vec::new(),
+            errors: 0,
+            security_errors: 0,
+            timed_out: false,
+            unused: Vec::new(),
+            usage_complete: true,
+        }
+    }
+
     #[test]
-    fn fingerprint_changes_with_manifest_and_sources() {
+    fn fingerprint_tracks_root_and_nested_inputs() {
         let root = tmp("fp");
         let proj = root.join("p");
         project(&proj);
+        std::fs::create_dir_all(proj.join("nested")).unwrap();
+        std::fs::write(proj.join("nested/package.json"), "{\"name\":\"n\"}").unwrap();
+        std::fs::write(proj.join("src/a.rs"), "fn a() {}\n").unwrap();
 
-        let a = fingerprint(&proj, false);
-        assert!(!a.is_empty());
-        // Stable across calls.
-        assert_eq!(a, fingerprint(&proj, false));
+        let baseline = fingerprint(&proj);
+        assert!(!baseline.is_empty());
+        assert_eq!(baseline, fingerprint(&proj));
 
-        // Editing the manifest changes it.
-        std::fs::write(proj.join("Cargo.toml"), "[package]\nname = \"y\"\n").unwrap();
-        let b = fingerprint(&proj, false);
-        assert_ne!(a, b);
+        // Editing a *nested* manifest must change it (the scanner reads it).
+        std::fs::write(proj.join("nested/package.json"), "{\"name\":\"n\",\"dependencies\":{}}")
+            .unwrap();
+        let after_nested = fingerprint(&proj);
+        assert_ne!(baseline, after_nested);
 
-        // Source edits are only visible with include_sources.
-        let manifests_only = fingerprint(&proj, false);
-        let with_sources_before = fingerprint(&proj, true);
-        std::fs::write(proj.join("src/main.rs"), "fn main() { let _ = 1; }\n").unwrap();
-        assert_eq!(manifests_only, fingerprint(&proj, false));
-        assert_ne!(with_sources_before, fingerprint(&proj, true));
+        // So must editing source content, with no source-tree opt-in needed.
+        std::fs::write(proj.join("src/a.rs"), "fn a() { let x = 1; }\n").unwrap();
+        assert_ne!(after_nested, fingerprint(&proj));
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn fingerprint_covers_central_props_and_requirements() {
+        let root = tmp("props");
+        let proj = root.join("p");
+        project(&proj);
+        let base = fingerprint(&proj);
+        std::fs::write(proj.join("Directory.Packages.props"), "<Project/>").unwrap();
+        let with_props = fingerprint(&proj);
+        assert_ne!(base, with_props);
+        std::fs::write(proj.join("requirements-dev.txt"), "requests==2.0\n").unwrap();
+        assert_ne!(with_props, fingerprint(&proj));
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn empty_or_unreadable_tree_never_matches() {
+        let root = tmp("empty");
+        // A directory with no inputs at all.
+        assert!(fingerprint(&root).is_empty());
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -309,64 +444,88 @@ mod tests {
     }
 
     #[test]
-    fn roundtrip_hit_miss_and_save() {
-        let root = tmp("rt");
+    fn expired_entries_are_not_reused() {
+        let root = tmp("ttl");
         let proj = root.join("p");
         project(&proj);
         let state_file = root.join("state.json");
+        let key = fingerprint(&proj);
 
-        let report = Report {
-            project: proj.display().to_string(),
-            total: 3,
-            outdated: Vec::new(),
-            security: Vec::new(),
-            errors: 0,
-            security_errors: 0,
-            timed_out: false,
-            unused: Vec::new(),
-        };
-
-        let key = fingerprint(&proj, false);
-        let mut state = State::load(&state_file);
-        assert!(state.get(&proj, &key).is_none(), "empty state must miss");
-        state.put(&proj, key.clone(), &report);
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert!(state.put(&proj, key.clone(), &clean_report(&proj)));
         state.save();
 
-        // A fresh load sees the entry.
-        let mut state2 = State::load(&state_file);
-        let hit = state2.get(&proj, &key).expect("hit after save");
-        assert_eq!(hit.total, 3);
-        assert_eq!(hit.project, report.project);
+        // Fresh entry: reuse works.
+        let mut warm = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert!(warm.get(&proj, &key).is_some());
 
-        // A different key misses.
-        assert!(state2.get(&proj, "deadbeef").is_none());
-        // An unknown project misses.
-        assert!(state2.get(&root.join("other"), &key).is_none());
+        // ttl = 0 disables reuse even for an unchanged fingerprint.
+        let mut no_ttl = State::load(&state_file, 0);
+        assert!(no_ttl.get(&proj, &key).is_none());
 
         let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
-    fn corrupt_state_is_ignored() {
+    fn dirty_reports_are_not_stored() {
+        let root = tmp("dirty");
+        let proj = root.join("p");
+        project(&proj);
+        let state_file = root.join("state.json");
+        let key = fingerprint(&proj);
+
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        let mut report = clean_report(&proj);
+        report.errors = 1;
+        assert!(!state.put(&proj, key.clone(), &report), "errors must not be cached");
+
+        let mut report = clean_report(&proj);
+        report.security_errors = 1;
+        assert!(!state.put(&proj, key.clone(), &report), "OSV errors must not be cached");
+
+        let mut report = clean_report(&proj);
+        report.timed_out = true;
+        assert!(!state.put(&proj, key.clone(), &report), "truncated scans must not be cached");
+
+        // A clean report is accepted.
+        assert!(state.put(&proj, key.clone(), &clean_report(&proj)));
+        state.save();
+        let mut again = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert!(again.get(&proj, &key).is_some());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn roundtrip_keeps_usage_completeness_flag() {
+        let root = tmp("roundtrip");
+        let proj = root.join("p");
+        project(&proj);
+        let state_file = root.join("state.json");
+        let key = fingerprint(&proj);
+
+        let mut report = clean_report(&proj);
+        report.usage_complete = false;
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert!(state.put(&proj, key.clone(), &report));
+        state.save();
+
+        let mut again = State::load(&state_file, DEFAULT_TTL_SECS);
+        let hit = again.get(&proj, &key).expect("hit");
+        assert!(!hit.usage_complete, "the honesty flag must survive the roundtrip");
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn corrupt_or_foreign_state_is_ignored() {
         let root = tmp("corrupt");
         let state_file = root.join("state.json");
         std::fs::write(&state_file, "{not json").unwrap();
-        let mut state = State::load(&state_file);
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
         assert!(state.get(&root, "abc").is_none());
-        // Saving over it works.
-        state.put(&root, "abc".to_string(),  &Report {
-            project: "x".to_string(),
-            total: 0,
-            outdated: Vec::new(),
-            security: Vec::new(),
-            errors: 0,
-            security_errors: 0,
-            timed_out: false,
-            unused: Vec::new(),
-        });
-        state.save();
-        let mut again = State::load(&state_file);
-        assert!(again.get(&root, "abc").is_some());
+
+        std::fs::write(&state_file, r#"{"format":1,"entries":{}}"#).unwrap();
+        let mut old = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert!(old.get(&root, "abc").is_none(), "old format must be dropped");
         let _ = std::fs::remove_dir_all(&root);
     }
 }

@@ -5,7 +5,7 @@
   "description": "Report printed by `deps-watch <project> --json`. Progress goes to stderr; this document is on stdout.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security", "unused"],
+  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security", "unused", "usage_complete"],
   "properties": {
     "project": { "type": "string", "description": "Absolute project path" },
     "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
@@ -105,7 +105,11 @@
         }
       }
     },
-    "unused": {
+    "usage_complete": {
+      "type": "boolean",
+      "description": "False when the usage scan could not read the whole tree: `unused` is then a hint, never proof. Always true without --usage."
+    },
+     "unused": {
       "type": "array",
       "description": "Declared deps with zero source references (--usage). Always empty without --usage; Java is not checked.",
       "items": {

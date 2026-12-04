@@ -15,6 +15,13 @@ use std::time::{Duration, Instant};
 /// One parsed JSON-RPC request handed to a worker.
 type Request = (String, Value, Option<Value>);
 
+/// How many worker requests may wait before the server reports itself busy.
+const QUEUE_CAPACITY: usize = 64;
+
+/// Methods that are answered on the reader thread: they touch no network and no
+/// shared scan state, so a busy pool must not delay them.
+const FAST_METHODS: &[&str] = &["ping", "initialize", "tools/list"];
+
 /// Run the MCP server on stdin/stdout until EOF, then wait for in-flight work.
 ///
 /// Requests are dispatched to a fixed worker pool, so a long scan never blocks
@@ -27,7 +34,10 @@ pub fn serve() {
         .map(|x| x.get())
         .unwrap_or(4)
         .clamp(2, 8);
-    let (tx, rx) = mpsc::channel::<Request>();
+    // Bounded queue: a flood of requests must not grow memory without limit.
+    // Cheap, side-effect-free methods are answered on the reader thread so
+    // `ping` stays responsive even while every worker is busy scanning.
+    let (tx, rx) = mpsc::sync_channel::<Request>(QUEUE_CAPACITY);
     let rx = Arc::new(Mutex::new(rx));
     let stdout = Arc::new(Mutex::new(std::io::stdout()));
 
@@ -67,8 +77,31 @@ pub fn serve() {
             continue;
         };
         let params = req.get("params").cloned();
-        if tx.send((method, id, params)).is_err() {
-            break;
+        if FAST_METHODS.contains(&method.as_str()) {
+            let resp = handle_request(&method, id, params.as_ref());
+            if let Ok(mut out) = stdout.lock() {
+                let _ = writeln!(out, "{resp}");
+                let _ = out.flush();
+            }
+            continue;
+        }
+        match tx.try_send((method, id, params)) {
+            Ok(()) => {}
+            Err(mpsc::TrySendError::Full(_)) => {
+                let resp = json!({
+                    "jsonrpc": "2.0",
+                    "id": req.get("id").cloned().unwrap_or(Value::Null),
+                    "error": {
+                        "code": -32000,
+                        "message": format!("server busy: queue of {QUEUE_CAPACITY} pending requests is full; retry")
+                    }
+                });
+                if let Ok(mut out) = stdout.lock() {
+                    let _ = writeln!(out, "{resp}");
+                    let _ = out.flush();
+                }
+            }
+            Err(mpsc::TrySendError::Disconnected(_)) => break,
         }
     }
 
