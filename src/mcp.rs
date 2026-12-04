@@ -135,6 +135,7 @@ fn init_cache_from_env() {
         let dir = std::env::var_os("DEPS_WATCH_CACHE_DIR")
             .map(std::path::PathBuf::from)
             .or_else(crate::cache::default_dir);
+        crate::changelog::init(dir.clone(), ttl);
         crate::cache::init(dir, ttl);
     }
 }
@@ -225,6 +226,8 @@ fn call_tool(params: Option<&Value>) -> Value {
             };
             let report = scan::run(Path::new(project), &opts);
             crate::cache::save();
+            crate::changelog::save();
+            crate::changelog::save();
             let text = serde_json::to_string_pretty(&scan::to_json(&report)).unwrap_or_default();
             json!({ "content": [{ "type": "text", "text": text }] })
         }

@@ -460,7 +460,8 @@ fn main() {
     deps_watch::http::set_timeout_secs(timeout_secs);
     if !no_cache && cache_ttl_secs > 0 {
         let path = cache_dir.or_else(deps_watch::cache::default_dir);
-        deps_watch::cache::init(path, cache_ttl_secs);
+        deps_watch::cache::init(path.clone(), cache_ttl_secs);
+        deps_watch::changelog::init(path, cache_ttl_secs);
     }
 
     let deadline = if max_time_secs > 0 {
@@ -509,6 +510,7 @@ fn main() {
             state.as_mut(),
         );
         deps_watch::cache::save();
+        deps_watch::changelog::save();
         if let Some(st) = state.as_mut() {
             if let Err(e) = st.save() { eprintln!("incremental: cannot save state: {e}"); }
             if !quiet {
@@ -569,6 +571,7 @@ fn main() {
         None => deps_watch::scan::run(project_path, &opts),
     };
     deps_watch::cache::save();
+    deps_watch::changelog::save();
 
     if json_mode {
         println!(
