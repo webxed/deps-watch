@@ -438,6 +438,14 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "files": u.files,
                 "unused": u.is_unused(),
             })),
+            "impact": o.usage.as_ref().filter(|u| !u.is_unused()).map(|u| {
+                let i = crate::usage::Impact::new(u, o.bump == Some(Bump::Major));
+                serde_json::json!({
+                    "files": i.files,
+                    "modules": i.modules,
+                    "risk": i.risk,
+                })
+            }),
         })).collect::<Vec<_>>(),
         "unused": report.unused.iter().map(|u| serde_json::json!({
             "ecosystem": u.ecosystem,
@@ -486,7 +494,19 @@ pub fn to_text(report: &Report) -> String {
             .unwrap_or_default();
         let usage = match &o.usage {
             Some(u) if u.is_unused() => " (unused)".to_string(),
-            Some(u) => format!(" (used in {} file(s))", u.files.len()),
+            Some(u) => {
+                // Impact: how far a bump ripples (files, modules, risk).
+                let impact = crate::usage::Impact::new(u, o.bump == Some(Bump::Major));
+                if impact.risk == "high" {
+                    format!(
+                        " (used in {} file(s), risk: high — {} module(s))",
+                         u.files.len(),
+                        impact.modules.len()
+                    )
+                } else {
+                    format!(" (used in {} file(s))", u.files.len())
+                }
+            }
             None => String::new(),
         };
         out.push_str(&format!(
@@ -586,6 +606,9 @@ mod tests {
         assert_eq!(j["outdated"][0]["bump"], "major");
         assert_eq!(j["outdated"][0]["usage"]["references"], 3);
         assert_eq!(j["outdated"][0]["usage"]["unused"], false);
+        assert_eq!(j["outdated"][0]["impact"]["files"], 1);
+        // Breaking bump but a single file: medium, not high.
+        assert_eq!(j["outdated"][0]["impact"]["risk"], "medium");
         assert_eq!(j["security"][0]["indirect"], true);
         assert_eq!(j["security"][0]["vulns"][0]["id"], "RUSTSEC-1");
 

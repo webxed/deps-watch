@@ -17,7 +17,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage"],
+        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage", "impact"],
         "properties": {
           "ecosystem": {
             "type": "string",
@@ -33,6 +33,25 @@
           },
           "repo": { "type": ["string", "null"], "description": "Source repository URL, if known" },
           "changelog": { "type": ["string", "null"], "description": "Changelog snippet when --changelogs is used" },
+          "impact": {
+            "type": ["object", "null"],
+            "description": "Ripple estimate of the upgrade (--usage only, null when unused or unchecked)",
+            "additionalProperties": false,
+            "required": ["files", "modules", "risk"],
+            "properties": {
+              "files": { "type": "integer", "minimum": 0 },
+              "modules": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Top-level directories that reference the dependency"
+              },
+              "risk": {
+                "type": "string",
+                "enum": ["low", "medium", "high"],
+                "description": "Ranking aid: breaking bump × fan-in"
+              }
+            }
+          },
           "usage": {
             "type": ["object", "null"],
             "description": "Source-reference map when --usage is used; null when not requested or not checkable (Java)",

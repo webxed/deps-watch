@@ -312,6 +312,9 @@ $ deps-watch . --usage
 - JSON: each `outdated` entry gets `usage: {references, files, unused}`, plus a
   top-level `unused[]` list of declared-but-never-referenced deps — the removal
   candidates. Both are `null`/empty without `--usage`.
+- `impact: {files, modules, risk}` ranks the ripple of an upgrade: `risk` is
+  `high` for a breaking bump touching 3+ files, `medium` for a breaking bump (or
+  5+ files), `low` otherwise. Text report marks only `high` inline.
 - Crate names are matched in both forms (`webpki-roots` → `webpki_roots`), and
   generated trees (`target/`, `node_modules/`, `vendor/`, …) are skipped, so
   build output never counts as usage.

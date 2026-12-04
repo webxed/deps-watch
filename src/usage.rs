@@ -301,6 +301,49 @@ pub fn scan(project: &Path, deps: &[Dep]) -> HashMap<(String, String), Usage> {
     result
 }
 
+/// How an upgrade ripples through the code: which top-level modules reference
+/// the dependency and a coarse risk estimate (bump × fan-in).
+///
+/// This is the "impact" view of the usage map: `files` answers "how much code",
+/// `modules` answers "where", `risk` answers "should I look at this first".
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Impact {
+    pub files: usize,
+    pub modules: Vec<String>,
+    /// `low` | `medium` | `high`
+    pub risk: &'static str,
+}
+
+impl Impact {
+    /// Compute the impact of bumping a dependency.
+    ///
+    /// `breaking` is true for a major bump (or a 0.x minor, which the report
+    /// already classifies as major). Risk is a ranking aid, not a prediction:
+    /// a breaking change touching many modules is worth a review first.
+    pub fn new(usage: &Usage, breaking: bool) -> Self {
+        let mut modules: Vec<String> = Vec::new();
+        for f in &usage.files {
+            let top = f.split('/').next().unwrap_or(f).to_string();
+            if !modules.contains(&top) {
+                modules.push(top);
+            }
+        }
+        modules.sort();
+        let risk = if breaking && usage.files.len() >= 3 {
+            "high"
+        } else if breaking || usage.files.len() >= 5 {
+            "medium"
+        } else {
+            "low"
+        };
+        Impact {
+            files: usage.files.len(),
+            modules,
+            risk,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -385,6 +428,41 @@ mod tests {
         assert!(!map.contains_key(&("java".to_string(), "guava".to_string())));
 
         let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn impact_ranks_by_bump_and_fan_in() {
+        let one = Usage {
+            references: 1,
+            files: vec!["src/a.rs".to_string()],
+        };
+        let i = Impact::new(&one, false);
+        assert_eq!(i.risk, "low");
+        assert_eq!(i.files, 1);
+        assert_eq!(i.modules, vec!["src".to_string()]);
+
+        // Breaking change across several modules ranks highest.
+        let many = Usage {
+            references: 9,
+            files: vec![
+                "src/a.rs".to_string(),
+                "src/b.rs".to_string(),
+                "tests/c.rs".to_string(),
+            ],
+        };
+        let i = Impact::new(&many, true);
+        assert_eq!(i.risk, "high");
+        assert_eq!(i.modules, vec!["src".to_string(), "tests".to_string()]);
+
+        // 3 files without a breaking bump stays low.
+        assert_eq!(Impact::new(&many, false).risk, "low");
+
+        // 5+ files without a breaking bump ranks medium.
+        let wide = Usage {
+            references: 5,
+            files: (0..5).map(|n| format!("src/f{n}.rs")).collect(),
+        };
+        assert_eq!(Impact::new(&wide, false).risk, "medium");
     }
 
     #[test]

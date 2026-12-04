@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.24.0 - 2026-12-04
+Feature (roadmap #4): **impact analysis** on top of the usage map.
+
+- `usage::Impact::new(usage, breaking)` → `{files, modules, risk}`, where
+  `modules` are the top-level directories that reference the dependency and
+  `risk` ranks the ripple: `high` (breaking bump + 3 files), `medium` (breaking
+  bump, or 5+ files), `low` otherwise.
+- JSON: each `outdated` entry gains `impact` (null without `--usage` and for
+  unused deps); schema updated.
+- Text: `high` risk is called out inline with the module count.
+- Docs: README (en/ru); roadmap #4 marked done.
+- tests: 82 (70 unit + 12 CLI).
+
 ## 0.23.0 - 2026-12-04
 Feature (roadmap #2, inspired by CodeGraph's "graph"): **portfolio mode**.
 
