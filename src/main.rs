@@ -42,6 +42,13 @@ OPTIONS
   --changelogs         fetch changelogs for outdated dependencies
   --security           check OSV.dev advisories for the current versions
   --baseline FILE      diff security findings against a previous --json report
+  --waivers FILE       suppress waived fingerprints from the baseline delta
+                       (TOML: fingerprint, reason, owner, expires)
+  --format FMT         output format: text (default), json, sarif, cyclonedx
+  --max-age-days N     flag findings older than N days (needs --state)
+  --config FILE        read defaults from .deps-watch.toml
+  --host-gap-ms N      minimum gap between requests to one host (default 20)
+  --no-discover-mirrors  ignore .cargo/config.toml registry redirects
   --transitive         also check the whole lockfile graph (slower)
   --usage              map where each dependency is imported/used in the code;
                        deps with zero references are flagged `unused`
@@ -302,6 +309,11 @@ fn main() {
         "--ca-cert",
         "--portfolio",
         "--baseline",
+        "--waivers",
+        "--format",
+        "--max-age-days",
+        "--config",
+        "--host-gap-ms",
         "--state",
         "--state-ttl",
     ];
@@ -342,6 +354,13 @@ fn main() {
     let mut cache_dir: Option<std::path::PathBuf> = None;
     let mut project: Option<String> = None;
     let mut baseline_file: Option<String> = None;
+    let mut waivers_file: Option<String> = None;
+    let mut config_file: Option<String> = None;
+    let mut output_format: Option<String> = None;
+    let mut max_age_days: Option<u64> = None;
+    let mut host_gap_ms: Option<u64> = None;
+    let mut no_discover_mirrors = false;
+    let mut no_mirrors_set = false;
 
     let mut i = 0;
     while i < args.len() {
@@ -407,6 +426,33 @@ fn main() {
                 Some(v) => state_file = Some(v.to_string()),
                 None => eprintln!("hint: --state expects a file; ignoring"),
             },
+            "--waivers" => match next_value(&args, &mut i) {
+                Some(v) => waivers_file = Some(v.to_string()),
+                None => eprintln!("hint: --waivers expects a file; ignoring"),
+            },
+            "--format" => match next_value(&args, &mut i) {
+                Some(v) => output_format = Some(v.to_string()),
+                None => eprintln!("hint: --format expects text|json|sarif|cyclonedx; ignoring"),
+            },
+            "--max-age-days" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok())
+            {
+                Some(v) => max_age_days = Some(v),
+                None => eprintln!("hint: --max-age-days expects days; ignoring"),
+            },
+            "--config" => match next_value(&args, &mut i) {
+                Some(v) => config_file = Some(v.to_string()),
+                None => eprintln!("hint: --config expects a file; ignoring"),
+            },
+            "--host-gap-ms" => {
+                match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
+                    Some(v) => host_gap_ms = Some(v),
+                    None => eprintln!("hint: --host-gap-ms expects milliseconds; ignoring"),
+                }
+            }
+            "--no-discover-mirrors" => {
+                no_discover_mirrors = true;
+                no_mirrors_set = true;
+            }
             "--" => only_positional = true,
             other if !only_positional && other.starts_with('-') && other != "-" => {
                 eprintln!("hint: unknown option `{other}`. Run `deps-watch --help`.");
@@ -431,6 +477,63 @@ fn main() {
         }
     };
 
+    // Project config fills anything the CLI did not set; CLI always wins.
+    let cfg = config_file
+        .as_deref()
+        .map(std::path::PathBuf::from)
+        .or_else(|| deps_watch::config::discover(std::path::Path::new(&project)))
+        .and_then(|path| match deps_watch::config::Config::load(&path) {
+            Ok(c) => Some(c),
+            Err(e) => {
+                eprintln!("hint: config ignored ({e})");
+                None
+            }
+        })
+        .unwrap_or_default();
+    if waivers_file.is_none() {
+        if let Some(w) = cfg.waivers.clone() {
+            let p = std::path::Path::new(&w);
+            waivers_file = Some(if p.is_relative() {
+                std::path::Path::new(&project).join(p).display().to_string()
+            } else {
+                w
+            });
+        }
+    }
+    if output_format.is_none() {
+        output_format = cfg.format.clone();
+    }
+    if max_age_days.is_none() {
+        max_age_days = cfg.max_age_days;
+    }
+    if host_gap_ms.is_none() {
+        host_gap_ms = cfg.host_gap_ms;
+    }
+    if !no_mirrors_set {
+        no_discover_mirrors = cfg.no_discover_mirrors.unwrap_or(false);
+    }
+    if let Some(ms) = host_gap_ms {
+        deps_watch::http::set_host_gap_ms(ms);
+    }
+    let output = output_format
+        .as_deref()
+        .map(|s| s.to_ascii_lowercase())
+        .unwrap_or_else(|| {
+            if json_mode {
+                "json".to_string()
+            } else {
+                "text".to_string()
+            }
+        });
+    if !matches!(output.as_str(), "text" | "json" | "sarif" | "cyclonedx") {
+        eprintln!("hint: unknown --format `{output}`; use text, json, sarif or cyclonedx");
+        std::process::exit(2);
+    }
+    if portfolio.is_some() && !matches!(output.as_str(), "text" | "json") {
+        eprintln!("hint: --format {output} is not supported with --portfolio");
+        std::process::exit(2);
+    }
+
     if proxy.is_none() {
         proxy = proxy_from_env();
     }
@@ -440,7 +543,7 @@ fn main() {
             eprintln!("hint: ca-cert ignored ({e})");
         }
     }
-    if cargo_registry.is_none() {
+    if cargo_registry.is_none() && !no_discover_mirrors {
         cargo_registry = deps_watch::cargo_config::from_project(std::path::Path::new(&project));
     }
     deps_watch::registry::set_cargo_registry(cargo_registry);
@@ -523,7 +626,7 @@ fn main() {
                 eprintln!("incremental: {} reused, {} scanned", st.hits(), st.misses());
             }
         }
-        if json_mode {
+        if output == "json" {
             println!(
                 "{}",
                 serde_json::to_string_pretty(&deps_watch::portfolio::to_json(&entries))
@@ -577,6 +680,39 @@ fn main() {
     deps_watch::cache::save();
     deps_watch::changelog::save();
 
+    // Waivers suppress findings from the baseline delta until they expire.
+    let active_waivers = match waivers_file.as_deref() {
+        Some(path) => match deps_watch::waivers::Waivers::load(std::path::Path::new(path)) {
+            Ok(w) => {
+                if !security {
+                    eprintln!("hint: --waivers has no effect without --security");
+                }
+                let (active, expired) = w.active(&deps_watch::waivers::Waivers::today());
+                for waiver in &expired {
+                    eprintln!(
+                        "warning: waiver expired: {} (expires {})",
+                        waiver.fingerprint,
+                        waiver.expires.as_deref().unwrap_or("never")
+                    );
+                }
+                if !active.is_empty() && !quiet {
+                    eprintln!("waivers: {} active", active.len());
+                }
+                active
+            }
+            Err(e) => {
+                eprintln!("hint: cannot read --waivers {path}: {e}; ignoring");
+                Default::default()
+            }
+        },
+        None => Default::default(),
+    };
+    let delta_report = if active_waivers.is_empty() {
+        report.clone()
+    } else {
+        deps_watch::waivers::filter_report(&report, &active_waivers)
+    };
+
     // Baseline delta: compare current findings with a previous `--json` report so
     // CI can tell new advisories from pre-existing ones.
     let delta = baseline_file.as_deref().and_then(|path| {
@@ -598,18 +734,68 @@ fn main() {
             }
         };
         match deps_watch::scan::report_from_json(&value) {
-            Some(base) => Some(deps_watch::delta::diff(&base, &report)),
+            Some(base) => Some(deps_watch::delta::diff(&base, &delta_report)),
             None => {
                 eprintln!("hint: --baseline report has an unexpected shape; ignoring");
                 None
             }
         }
     });
-    if json_mode {
+    // Aging: how long each still-present finding has been open (needs state).
+    let mut aging: Option<serde_json::Value> = None;
+    if let Some(days) = max_age_days {
+        match state.as_mut() {
+            Some(st) => {
+                let findings = deps_watch::delta::findings(&report);
+                let fingerprints: Vec<String> =
+                    findings.iter().map(|f| f.fingerprint.clone()).collect();
+                let now = deps_watch::state::now_secs();
+                let seen = st.touch_findings(&fingerprints, now);
+                if let Err(e) = st.save() {
+                    eprintln!("hint: aging state not saved: {e}");
+                }
+                let mut aged = Vec::new();
+                for finding in &findings {
+                    let first = seen.get(&finding.fingerprint).copied().unwrap_or(now);
+                    let age_days = now.saturating_sub(first) / 86_400;
+                    if age_days >= days {
+                        aged.push(serde_json::json!({
+                            "fingerprint": finding.fingerprint,
+                            "package": finding.package,
+                            "advisory": finding.advisory,
+                            "age_days": age_days,
+                        }));
+                    }
+                }
+                aging = Some(serde_json::json!({
+                    "max_age_days": days,
+                    "aged": aged,
+                }));
+            }
+            None => eprintln!("hint: --max-age-days needs --state or --incremental; ignoring"),
+        }
+    }
+
+    if output == "sarif" {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&deps_watch::export::sarif(&report, &project))
+                .unwrap_or_default()
+        );
+    } else if output == "cyclonedx" {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&deps_watch::export::cyclonedx(&report))
+                .unwrap_or_default()
+        );
+    } else if output == "json" {
         let mut value = deps_watch::scan::to_json(&report);
-        if let Some(delta) = &delta {
-            if let Some(obj) = value.as_object_mut() {
+        if let Some(obj) = value.as_object_mut() {
+            if let Some(delta) = &delta {
                 obj.insert("delta".to_string(), delta.to_json());
+            }
+            if let Some(aging) = &aging {
+                obj.insert("aging".to_string(), aging.clone());
             }
         }
         println!(
@@ -620,6 +806,20 @@ fn main() {
         print!("{}", deps_watch::scan::to_text(&report));
         if let Some(delta) = &delta {
             print!("{}", delta.to_text());
+        }
+        if let Some(aging) = &aging {
+            let aged = aging["aged"].as_array().cloned().unwrap_or_default();
+            println!(
+                "aging: {} finding(s) older than {} day(s)",
+                aged.len(),
+                aging["max_age_days"]
+            );
+            for finding in &aged {
+                println!(
+                    "  ~ {} {} ({} days)",
+                    finding["package"], finding["advisory"], finding["age_days"]
+                );
+            }
         }
     }
 

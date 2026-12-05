@@ -1,0 +1,84 @@
+//! Project config: `.deps-watch.toml`.
+//!
+//! ```toml
+//! waivers = "security-waivers.toml"
+//! format = "sarif"
+//! max_age_days = 30
+//! host_gap_ms = 50
+//! no_discover_mirrors = false
+//! ```
+//!
+//! CLI flags always win over config values.
+
+use std::path::{Path, PathBuf};
+
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Config {
+    pub waivers: Option<String>,
+    pub format: Option<String>,
+    pub max_age_days: Option<u64>,
+    pub host_gap_ms: Option<u64>,
+    pub no_discover_mirrors: Option<bool>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Raw {
+    waivers: Option<String>,
+    format: Option<String>,
+    max_age_days: Option<u64>,
+    host_gap_ms: Option<u64>,
+    no_discover_mirrors: Option<bool>,
+}
+
+impl Config {
+    pub fn load(path: &Path) -> Result<Self, String> {
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        Self::parse(&text)
+    }
+
+    pub fn parse(text: &str) -> Result<Self, String> {
+        let raw: Raw = toml::from_str(text).map_err(|e| format!("config toml: {e}"))?;
+        Ok(Config {
+            waivers: raw.waivers,
+            format: raw.format,
+            max_age_days: raw.max_age_days,
+            host_gap_ms: raw.host_gap_ms,
+            no_discover_mirrors: raw.no_discover_mirrors,
+        })
+    }
+}
+
+/// `<project>/.deps-watch.toml`, when present.
+pub fn discover(project: &Path) -> Option<PathBuf> {
+    let path = project.join(".deps-watch.toml");
+    path.is_file().then_some(path)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_known_fields() {
+        let cfg = Config::parse(
+            "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nhost_gap_ms = 50\nno_discover_mirrors = true\n",
+        )
+        .unwrap();
+        assert_eq!(cfg.waivers.as_deref(), Some("w.toml"));
+        assert_eq!(cfg.format.as_deref(), Some("sarif"));
+        assert_eq!(cfg.max_age_days, Some(30));
+        assert_eq!(cfg.host_gap_ms, Some(50));
+        assert_eq!(cfg.no_discover_mirrors, Some(true));
+    }
+
+    #[test]
+    fn empty_config_is_valid() {
+        assert_eq!(Config::parse("").unwrap(), Config::default());
+    }
+
+    #[test]
+    fn unknown_keys_are_rejected() {
+        assert!(Config::parse("nope = 1\n").is_err());
+    }
+}

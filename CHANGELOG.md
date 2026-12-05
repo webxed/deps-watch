@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.6.0 - 2026-12-05
+Policy, exports, aging and polite networking.
+
+- Waivers: `--waivers FILE` (TOML `[[waiver]]` with `fingerprint`, `reason`,
+  `owner`, `expires`) suppresses active waivers from `--baseline` deltas and
+  reports expired ones; expiry is an ISO date (UTC).
+- SARIF 2.1.0: `--format sarif` emits code-scanning results with stable
+  `partialFingerprints` derived from the finding fingerprint.
+- CycloneDX 1.5: `--format cyclonedx` emits an SBOM for the declared
+  dependencies with package URLs.
+- Aging: `--max-age-days N` records first-seen timestamps in the incremental
+  state and reports findings older than N days (JSON `aging` block).
+- Config: `.deps-watch.toml` (auto-discovered at the project root, or
+  `--config FILE`) supplies defaults for waivers, format, max_age_days,
+  host_gap_ms and no_discover_mirrors; CLI flags win.
+- Politeness: per-host pacing (default 20 ms between request starts,
+  `--host-gap-ms N`, 0 disables) on top of the keep-alive pool and existing
+  `Retry-After` handling.
+- `--no-discover-mirrors` ignores `.cargo/config.toml` registry redirects.
+- CI: weekly/manual `testbed` workflow runs the pinned corpus in strict mode.
+
 ## 1.5.0 - 2026-12-05
 Broader PyPI requirement coverage.
 

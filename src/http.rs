@@ -14,6 +14,48 @@ use std::time::Duration;
 
 const UA: &str = "deps-watch/0.1";
 
+/// Minimum gap between request starts to the same host (0 disables pacing).
+static HOST_GAP_MS: AtomicU64 = AtomicU64::new(20);
+static HOST_NEXT: std::sync::LazyLock<Mutex<HashMap<String, std::time::Instant>>> =
+    std::sync::LazyLock::new(|| Mutex::new(HashMap::new()));
+
+/// Set the per-host pacing gap in milliseconds.
+pub fn set_host_gap_ms(ms: u64) {
+    HOST_GAP_MS.store(ms, Ordering::Relaxed);
+}
+
+pub fn host_gap_ms() -> u64 {
+    HOST_GAP_MS.load(Ordering::Relaxed)
+}
+
+/// Reserve the next request slot for `host` and sleep until it is due.
+fn pace(host: &str) {
+    let gap = host_gap_ms();
+    if gap == 0 {
+        return;
+    }
+    let wait = {
+        let mut next = HOST_NEXT.lock().unwrap();
+        let now = std::time::Instant::now();
+        let (slot, wait) = plan_slot(next.get(host).copied(), now, Duration::from_millis(gap));
+        next.insert(host.to_string(), slot);
+        wait
+    };
+    if !wait.is_zero() {
+        thread::sleep(wait);
+    }
+}
+
+/// Pure planner: when the next slot opens and how long to wait for it.
+fn plan_slot(
+    previous: Option<std::time::Instant>,
+    now: std::time::Instant,
+    gap: Duration,
+) -> (std::time::Instant, Duration) {
+    let start = previous.unwrap_or(now).max(now);
+    (start + gap, start - now)
+}
+
 /// Egress proxy configuration.
 #[derive(Clone, Debug)]
 pub enum Proxy {
@@ -641,6 +683,7 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
     let mut host = host.to_string();
     let mut path = path.to_string();
     for _ in 0..5 {
+        pace(&host);
         let req = format!(
             "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
         );
@@ -687,6 +730,7 @@ pub fn https_post(
         "POST {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n{body}",
         body.len()
     );
+    pace(host);
     let resp = pool().request(host, &req)?;
     if resp.status == 200 {
         Ok(resp.body)
@@ -719,6 +763,7 @@ pub fn get_url(url: &str) -> Result<String, String> {
     }
     let mut path = path;
     for _ in 0..5 {
+        pace(&host);
         let mut sock = tcp_connect(&host, port)?;
         // HTTP/1.1 requires the port in Host when it is not the scheme default.
         let host_header = if port == 80 {
@@ -1088,5 +1133,17 @@ mod tests {
         assert_eq!(ders.len(), 1);
         assert_eq!(ders[0], vec![0x30, 0x03, 0x02, 0x01, 0x01]);
         assert!(pem_to_der("not a pem").is_err());
+    }
+
+    #[test]
+    fn pacing_planner_respects_gap() {
+        let now = std::time::Instant::now();
+        let gap = Duration::from_millis(50);
+        let (next, wait) = plan_slot(None, now, gap);
+        assert!(wait.is_zero());
+        assert_eq!(next, now + gap);
+        let (next2, wait2) = plan_slot(Some(next), now, gap);
+        assert_eq!(wait2, Duration::from_millis(50));
+        assert_eq!(next2, next + gap);
     }
 }

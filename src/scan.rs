@@ -31,6 +31,7 @@ pub struct Options {
 }
 
 /// Result of scanning one project.
+#[derive(Clone)]
 pub struct Report {
     pub project: String,
     pub total: usize,

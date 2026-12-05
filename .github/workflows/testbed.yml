@@ -1,0 +1,34 @@
+name: testbed
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testbed-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  corpus:
+    name: pinned corpus coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Fetch pinned corpus
+        run: bash testbed/fetch.sh
+
+      - name: Offline coverage (strict)
+        env:
+          TESTBED_STRICT: "1"
+        run: cargo test --test testbed --locked -- --ignored --nocapture

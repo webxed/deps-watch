@@ -24,7 +24,7 @@ use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Bumped when the stored shape changes.
-const FORMAT: u32 = 3;
+const FORMAT: u32 = 4;
 
 /// Default reuse window.
 pub const DEFAULT_TTL_SECS: u64 = 3600;
@@ -88,6 +88,8 @@ const SKIP_DIRS: &[&str] = &[
 struct File {
     format: u32,
     entries: BTreeMap<String, Entry>,
+    #[serde(default)]
+    first_seen: BTreeMap<String, u64>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone)]
@@ -100,7 +102,7 @@ struct Entry {
     report: serde_json::Value,
 }
 
-fn now_secs() -> u64 {
+pub fn now_secs() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_secs())
@@ -232,20 +234,34 @@ impl State {
     /// Load state from `path`; a missing or corrupt file starts empty (a stale
     /// or broken state must never abort a scan).
     pub fn load(path: &Path, ttl_secs: u64) -> State {
-        let entries = std::fs::read_to_string(path)
+        let file = std::fs::read_to_string(path)
             .ok()
             .and_then(|s| serde_json::from_str::<File>(&s).ok())
-            .filter(|f| f.format == FORMAT)
-            .map(|f| f.entries)
-            .unwrap_or_default();
+            .filter(|f| f.format == FORMAT);
+        let (entries, first_seen) = file.map(|f| (f.entries, f.first_seen)).unwrap_or_default();
         State {
             path: path.to_path_buf(),
             ttl: ttl_secs,
             entries,
+            first_seen,
             dirty: false,
             hits: 0,
             misses: 0,
         }
+    }
+
+    /// Record the first time each fingerprint was seen and return the stored
+    /// first-seen timestamps for these fingerprints (`now` for new ones).
+    pub fn touch_findings(&mut self, fingerprints: &[String], now: u64) -> BTreeMap<String, u64> {
+        let mut out = BTreeMap::new();
+        for fingerprint in fingerprints {
+            let first = *self.first_seen.entry(fingerprint.clone()).or_insert(now);
+            out.insert(fingerprint.clone(), first);
+        }
+        if !out.is_empty() {
+            self.dirty = true;
+        }
+        out
     }
 
     pub fn hits(&self) -> usize {
@@ -326,6 +342,7 @@ impl State {
         let file = File {
             format: FORMAT,
             entries: self.entries.clone(),
+            first_seen: self.first_seen.clone(),
         };
         let data = serde_json::to_vec_pretty(&file).map_err(std::io::Error::other)?;
         let parent = self
@@ -372,6 +389,7 @@ pub struct State {
     path: PathBuf,
     ttl: u64,
     entries: BTreeMap<String, Entry>,
+    first_seen: BTreeMap<String, u64>,
     dirty: bool,
     hits: usize,
     misses: usize,
@@ -560,6 +578,31 @@ mod tests {
         assert!(
             !hit.usage_complete,
             "the honesty flag must survive the roundtrip"
+        );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn first_seen_is_sticky_and_persisted() {
+        let root = tmp("firstseen");
+        let state_file = root.join("state.json");
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        let fp = "cargo:demo:GHSA-a".to_string();
+        assert_eq!(
+            state.touch_findings(std::slice::from_ref(&fp), 1_000)[&fp],
+            1_000
+        );
+        assert_eq!(
+            state.touch_findings(std::slice::from_ref(&fp), 2_000)[&fp],
+            1_000
+        );
+        state.save().unwrap();
+
+        let mut reloaded = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert_eq!(
+            reloaded.touch_findings(std::slice::from_ref(&fp), 3_000)[&fp],
+            1_000,
+            "first_seen must survive save/load"
         );
         let _ = std::fs::remove_dir_all(&root);
     }

@@ -9,7 +9,9 @@
 pub mod cache;
 pub mod cargo_config;
 pub mod changelog;
+pub mod config;
 pub mod delta;
+pub mod export;
 pub mod http;
 pub mod manifest;
 pub mod mcp;
@@ -21,3 +23,4 @@ pub mod scan;
 pub mod security;
 pub mod state;
 pub mod usage;
+pub mod waivers;

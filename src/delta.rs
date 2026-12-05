@@ -127,6 +127,11 @@ pub fn diff(baseline: &Report, current: &Report) -> Delta {
     }
 }
 
+/// Every flattened finding in `report`, one per stable fingerprint.
+pub fn findings(report: &Report) -> Vec<Finding> {
+    index(report).into_values().collect()
+}
+
 /// Fingerprint → finding, first one wins (duplicates are the same finding).
 fn index(report: &Report) -> BTreeMap<String, Finding> {
     let mut map = BTreeMap::new();
