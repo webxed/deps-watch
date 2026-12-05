@@ -238,6 +238,20 @@ deps-watch /path/to/project --nexus https://nexus.example.com
 deps-watch /path/to/project --cache-ttl 600 --cache-dir /tmp/dw
 deps-watch /path/to/project --no-cache
 
+# waivers with expiry (suppressed from the --baseline delta)
+deps-watch /path/to/project --security --baseline last.json --waivers waivers.toml
+
+# exports: SARIF for code scanning, CycloneDX SBOM, static HTML
+deps-watch /path/to/project --format sarif > deps-watch.sarif
+deps-watch /path/to/project --format cyclonedx > sbom.json
+deps-watch /path/to/project --format html > report.html
+
+# aging: needs --state; lists findings open longer than 30 days
+deps-watch /path/to/project --security --state state.json --max-age-days 30
+
+# polite networking and mirror control
+deps-watch /path/to/project --host-gap-ms 50 --no-discover-mirrors
+
 # print the report JSON Schema
 deps-watch schema
 
@@ -255,12 +269,40 @@ deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 
 ## Options
 
+`--waivers` reads:
+
+```toml
+[[waiver]]
+fingerprint = "cargo:lodash:GHSA-xxxx"
+reason = "not reachable in our build"
+owner = "platform"
+expires = "2026-12-31"  # ISO date, UTC; omit for no expiry
+```
+
+`.deps-watch.toml` (in the project root or the working directory, or
+`--config FILE`) supplies defaults; CLI flags always win:
+
+```toml
+waivers = "security-waivers.toml"
+format = "sarif"
+max_age_days = 30
+host_gap_ms = 50
+no_discover_mirrors = true
+```
+
 | Option | Description |
 |---|---|
 | `<project>` | Project root to scan (required) |
 | `--json` | Machine-readable report on stdout; progress stays on stderr |
 | `--changelogs` | Fetch changelogs for outdated dependencies |
 | `--security` | Check OSV.dev advisories for the current versions |
+| `--baseline FILE` | Diff findings against a previous `--json` report |
+| `--waivers FILE` | Suppress waived fingerprints from the delta; reports expired entries |
+| `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html` |
+| `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
+| `--config FILE` | Read defaults from `.deps-watch.toml` |
+| `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
+| `--no-discover-mirrors` | Ignore `.cargo/config.toml` registry redirects |
 | `--transitive` | Also check the whole lockfile graph (slower) |
 | `--usage` | Map where each dependency is imported/used; zero-reference deps are flagged `unused` |
 | `--portfolio DIR` | Scan every project under DIR and aggregate (shared deps, outdated union) |
