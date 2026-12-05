@@ -51,8 +51,12 @@ impl Config {
 
 /// `<project>/.deps-watch.toml`, when present.
 pub fn discover(project: &Path) -> Option<PathBuf> {
-    let path = project.join(".deps-watch.toml");
-    path.is_file().then_some(path)
+    let in_project = project.join(".deps-watch.toml");
+    if in_project.is_file() {
+        return Some(in_project);
+    }
+    let in_cwd = std::env::current_dir().ok()?.join(".deps-watch.toml");
+    in_cwd.is_file().then_some(in_cwd)
 }
 
 #[cfg(test)]

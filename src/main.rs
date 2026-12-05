@@ -744,6 +744,9 @@ fn main() {
     // Aging: how long each still-present finding has been open (needs state).
     let mut aging: Option<serde_json::Value> = None;
     if let Some(days) = max_age_days {
+        if !security {
+            eprintln!("hint: --max-age-days has no effect without --security");
+        }
         match state.as_mut() {
             Some(st) => {
                 let findings = deps_watch::delta::findings(&report);
