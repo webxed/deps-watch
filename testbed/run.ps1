@@ -76,7 +76,7 @@ if (-not $Bin -or -not (Test-Path -LiteralPath $Bin)) {
 
 $version = (& $Bin --version 2>$null | Select-Object -First 1)
 if (-not $Label) {
-    $Label = ($version -split '\s+')[1]
+    $Label = ($version -split '\s+')[-1]
     if (-not $Label) { $Label = 'local' }
 }
 

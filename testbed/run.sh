@@ -55,7 +55,7 @@ while [ "$#" -gt 0 ]; do
             shift
             ;;
         -h | --help)
-            sed -n '2,16p' "$0"
+            sed -n '2,13p' "$0"
             exit 0
             ;;
         *)
@@ -109,7 +109,7 @@ fi
 
 version="$("$bin" --version 2>/dev/null | head -1 || true)"
 if [ -z "$label" ]; then
-    label="$(printf '%s' "$version" | awk '{print $2}')"
+    label="$(printf '%s' "$version" | awk '{print $NF}')"
     [ -n "$label" ] || label="local"
 fi
 

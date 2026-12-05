@@ -52,7 +52,9 @@ fn projects() -> Vec<Project> {
                 ecosystem: fields[3].to_string(),
                 subdir: fields[4].to_string(),
                 source: fields[5].to_string(),
-                min_deps: fields[6].parse().unwrap_or(1),
+                min_deps: fields[6].parse().unwrap_or_else(|_| {
+                    panic!("malformed min_deps in projects.tsv for {}", fields[0])
+                }),
             })
         })
         .collect()

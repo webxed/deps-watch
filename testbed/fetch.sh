@@ -34,7 +34,7 @@ while [ "$#" -gt 0 ]; do
             shift
             ;;
         -h | --help)
-            sed -n '2,12p' "$0"
+            sed -n '2,11p' "$0"
             exit 0
             ;;
         *)
