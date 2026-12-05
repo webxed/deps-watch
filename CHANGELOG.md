@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0 - 2026-12-05
+MCP parity for policy and exports.
+
+- `scan_dependencies` accepts `waivers`, `baseline`, `max_age_days` and `state`;
+  the JSON response gains the same `waivers`/`delta`/`aging` blocks as the CLI.
+
 ## 1.8.0 - 2026-12-05
 HTML report.
 

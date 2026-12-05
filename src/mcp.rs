@@ -164,7 +164,11 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "include_transitive": { "type": "boolean", "description": "Also check the whole lockfile dependency graph for advisories" },
                         "include_usage": { "type": "boolean", "description": "Report source references per dependency (where it is imported/used); deps with zero references are flagged unused" },
                         "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds for this call only (default 20)" },
-                        "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items, an in-flight request is not interrupted; truncated scans report timed_out" }
+                        "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items, an in-flight request is not interrupted; truncated scans report timed_out" },
+                        "waivers": { "type": "string", "description": "Path to a waivers TOML file; active waivers are suppressed from the delta and reported" },
+                        "baseline": { "type": "string", "description": "Path to a previous --json report; adds a delta block" },
+                        "max_age_days": { "type": "integer", "description": "With state: report findings older than this many days" },
+                        "state": { "type": "string", "description": "Path to an incremental state file used for aging" }
                     },
                     "required": ["project"]
                 }
@@ -234,12 +238,139 @@ fn call_tool(params: Option<&Value>) -> Value {
             let report = scan::run(Path::new(project), &opts);
             crate::cache::save();
             crate::changelog::save();
-            crate::changelog::save();
-            let text = serde_json::to_string_pretty(&scan::to_json(&report)).unwrap_or_default();
+            let mut value = scan::to_json(&report);
+
+            // Waivers: suppress from the delta and expose the summary.
+            let active_waivers = args
+                .get("waivers")
+                .and_then(|x| x.as_str())
+                .and_then(|path| crate::waivers::Waivers::load(Path::new(path)).ok())
+                .map(|waivers| {
+                    let (active, expired) = waivers.active(&crate::waivers::Waivers::today());
+                    let findings = crate::delta::findings(&report);
+                    let block = waivers.report_json(&active, &expired, &findings);
+                    if let Some(obj) = value.as_object_mut() {
+                        obj.insert("waivers".to_string(), block);
+                    }
+                    active
+                })
+                .unwrap_or_default();
+            let delta_report = if active_waivers.is_empty() {
+                report.clone()
+            } else {
+                crate::waivers::filter_report(&report, &active_waivers)
+            };
+
+            // Baseline delta.
+            if let Some(path) = args.get("baseline").and_then(|x| x.as_str()) {
+                if let Ok(text) = std::fs::read_to_string(path) {
+                    if let Ok(raw) = serde_json::from_str::<Value>(&text) {
+                        if let Some(base) = scan::report_from_json(&raw) {
+                            let delta = crate::delta::diff(&base, &delta_report);
+                            if let Some(obj) = value.as_object_mut() {
+                                obj.insert("delta".to_string(), delta.to_json());
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Aging, persisted in the caller-provided state file.
+            if let (Some(days), Some(path)) = (
+                args.get("max_age_days").and_then(|x| x.as_u64()),
+                args.get("state").and_then(|x| x.as_str()),
+            ) {
+                let mut state =
+                    crate::state::State::load(Path::new(path), crate::state::DEFAULT_TTL_SECS);
+                let findings = crate::delta::findings(&report);
+                let fingerprints: Vec<String> =
+                    findings.iter().map(|f| f.fingerprint.clone()).collect();
+                let now = crate::state::now_secs();
+                let seen = state.touch_findings(&fingerprints, now);
+                let _ = state.save();
+                let mut aged = Vec::new();
+                for finding in &findings {
+                    let first = seen.get(&finding.fingerprint).copied().unwrap_or(now);
+                    let age_days = now.saturating_sub(first) / 86_400;
+                    if age_days >= days {
+                        aged.push(json!({
+                            "fingerprint": finding.fingerprint,
+                            "package": finding.package,
+                            "advisory": finding.advisory,
+                            "age_days": age_days,
+                        }));
+                    }
+                }
+                if let Some(obj) = value.as_object_mut() {
+                    obj.insert(
+                        "aging".to_string(),
+                        json!({ "max_age_days": days, "aged": aged }),
+                    );
+                }
+            }
+
+            let text = serde_json::to_string_pretty(&value).unwrap_or_default();
             json!({ "content": [{ "type": "text", "text": text }] })
         }
         _ => {
             json!({ "content": [{ "type": "text", "text": format!("unknown tool: {name}") }], "isError": true })
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn temp_project(name: &str) -> std::path::PathBuf {
+        let dir =
+            std::env::temp_dir().join(format!("deps-watch-mcp-{}-{name}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+        )
+        .unwrap();
+        dir
+    }
+
+    #[test]
+    fn tool_reports_waivers_delta_and_aging() {
+        let dir = temp_project("all");
+        let baseline = scan::to_json(&scan::run(
+            &dir,
+            &scan::Options {
+                quiet: true,
+                ..Default::default()
+            },
+        ));
+        let baseline_path = dir.join("baseline.json");
+        std::fs::write(&baseline_path, serde_json::to_string(&baseline).unwrap()).unwrap();
+        let waivers_path = dir.join("waivers.toml");
+        std::fs::write(
+            &waivers_path,
+            "[[waiver]]\nfingerprint = \"cargo:x:GHSA-a\"\nexpires = \"2030-01-01\"\n",
+        )
+        .unwrap();
+        let state_path = dir.join("state.json");
+
+        let params = json!({
+            "name": "scan_dependencies",
+            "arguments": {
+                "project": dir.to_str().unwrap(),
+                "baseline": baseline_path.to_str().unwrap(),
+                "waivers": waivers_path.to_str().unwrap(),
+                "max_age_days": 0,
+                "state": state_path.to_str().unwrap(),
+            }
+        });
+        let out = call_tool(Some(&params));
+        let text = out["content"][0]["text"].as_str().unwrap();
+        let value: Value = serde_json::from_str(text).unwrap();
+        assert!(value.get("delta").is_some());
+        assert_eq!(value["waivers"]["active"].as_array().unwrap().len(), 1);
+        assert!(value.get("aging").is_some());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
