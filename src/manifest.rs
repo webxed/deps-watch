@@ -470,26 +470,35 @@ fn pubspec_deps(f: &Path) -> Vec<Dep> {
     let Ok(text) = std::fs::read_to_string(f) else {
         return vec![];
     };
-    let Ok(v) = serde_yaml::from_str::<serde_yaml::Value>(&text) else {
+    let Ok(docs) = yaml_rust2::YamlLoader::load_from_str(&text) else {
+        return vec![];
+    };
+    let Some(doc) = docs.first() else {
+        return vec![];
+    };
+    let key = yaml_rust2::Yaml::String("dependencies".to_string());
+    let Some(map) = doc
+        .as_hash()
+        .and_then(|m| m.get(&key))
+        .and_then(|d| d.as_hash())
+    else {
         return vec![];
     };
     let mut deps = Vec::new();
-    if let Some(map) = v.get("dependencies").and_then(|d| d.as_mapping()) {
-        for (k, val) in map {
-            let Some(name) = k.as_str() else { continue };
-            if name == "flutter" {
-                continue;
-            }
-            let Some(spec) = val.as_str() else { continue };
-            if let Some(ver) = parse_version(spec) {
-                deps.push(Dep {
-                    ecosystem: "pub",
-                    name: name.to_string(),
-                    current: ver,
-                    file: f.display().to_string(),
-                    indirect: false,
-                });
-            }
+    for (k, val) in map {
+        let Some(name) = k.as_str() else { continue };
+        if name == "flutter" {
+            continue;
+        }
+        let Some(spec) = val.as_str() else { continue };
+        if let Some(ver) = parse_version(spec) {
+            deps.push(Dep {
+                ecosystem: "pub",
+                name: name.to_string(),
+                current: ver,
+                file: f.display().to_string(),
+                indirect: false,
+            });
         }
     }
     deps
