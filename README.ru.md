@@ -200,6 +200,20 @@ deps-watch /path/to/project --security
 # + уязвимости по всему графу lockfile (включая транзитивные)
 deps-watch /path/to/project --security --transitive
 
+# waivers со сроком (исключаются из дельты --baseline)
+deps-watch /path/to/project --security --baseline last.json --waivers waivers.toml
+
+# экспорт: SARIF для code scanning, CycloneDX SBOM, статичный HTML
+deps-watch /path/to/project --format sarif > deps-watch.sarif
+deps-watch /path/to/project --format cyclonedx > sbom.json
+deps-watch /path/to/project --format html > report.html
+
+# aging: нужен --state; находки старше 30 дней
+deps-watch /path/to/project --security --state state.json --max-age-days 30
+
+# вежливая сеть и управление мирорами
+deps-watch /path/to/project --host-gap-ms 50 --no-discover-mirrors
+
 # исходящий прокси (SOCKS5/SOCKS4a/HTTP/HTTPS) — или HTTPS_PROXY / ALL_PROXY
 deps-watch /path/to/project --proxy socks5://user:pass@host:1080
 
@@ -243,6 +257,13 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 | `--json` | Машиночитаемый отчёт в stdout; прогресс — в stderr |
 | `--changelogs` | Подтянуть ченджлоги для устаревших зависимостей |
 | `--security` | Проверить уязвимости OSV.dev для текущих версий |
+| `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
+| `--waivers FILE` | Исключить waiver-находки из дельты; показать просроченные |
+| `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html` |
+| `--max-age-days N` | Находки старше N дней (нужен `--state`) |
+| `--config FILE` | Значения по умолчанию из `.deps-watch.toml` |
+| `--host-gap-ms N` | Минимальный интервал между запросами к одному хосту (20; 0 — выкл.) |
+| `--no-discover-mirrors` | Игнорировать редиректы реестров из `.cargo/config.toml` |
 | `--transitive` | Проверить весь граф lockfile (медленнее) |
 | `--usage` | Карта использования: где каждая зависимость импортируется; без ссылок → `unused` |
 | `--portfolio DIR` | Просканировать все проекты под DIR и агрегировать (общие deps, union устаревших) |
