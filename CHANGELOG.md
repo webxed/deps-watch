@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0 - 2026-12-05
+HTML report.
+
+- `--format html` prints a self-contained report with outdated and security
+  tables, delta counts and the aging summary; all interpolated values are
+  HTML-escaped.
+
 ## 1.7.0 - 2026-12-05
 Waiver visibility.
 

@@ -44,7 +44,7 @@ OPTIONS
   --baseline FILE      diff security findings against a previous --json report
   --waivers FILE       suppress waived fingerprints from the baseline delta
                        (TOML: fingerprint, reason, owner, expires)
-  --format FMT         output format: text (default), json, sarif, cyclonedx
+  --format FMT         output format: text (default), json, sarif, cyclonedx, html
   --max-age-days N     flag findings older than N days (needs --state)
   --config FILE        read defaults from .deps-watch.toml
   --host-gap-ms N      minimum gap between requests to one host (default 20)
@@ -525,8 +525,11 @@ fn main() {
                 "text".to_string()
             }
         });
-    if !matches!(output.as_str(), "text" | "json" | "sarif" | "cyclonedx") {
-        eprintln!("hint: unknown --format `{output}`; use text, json, sarif or cyclonedx");
+    if !matches!(
+        output.as_str(),
+        "text" | "json" | "sarif" | "cyclonedx" | "html"
+    ) {
+        eprintln!("hint: unknown --format `{output}`; use text, json, sarif, cyclonedx or html");
         std::process::exit(2);
     }
     if portfolio.is_some() && !matches!(output.as_str(), "text" | "json") {
@@ -801,6 +804,11 @@ fn main() {
             "{}",
             serde_json::to_string_pretty(&deps_watch::export::cyclonedx(&report))
                 .unwrap_or_default()
+        );
+    } else if output == "html" {
+        print!(
+            "{}",
+            deps_watch::export::html(&report, &project, delta.as_ref(), aging.as_ref())
         );
     } else if output == "json" {
         let mut value = deps_watch::scan::to_json(&report);

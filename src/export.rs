@@ -120,6 +120,114 @@ fn purl(ecosystem: &str, name: &str, version: &str) -> String {
     format!("pkg:{kind}/{name}@{version}")
 }
 
+/// Self-contained HTML report (no external assets).
+pub fn html(
+    report: &Report,
+    project: &str,
+    delta: Option<&crate::delta::Delta>,
+    aging: Option<&Value>,
+) -> String {
+    let mut out = String::new();
+    out.push_str("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">");
+    out.push_str(&format!(
+        "<title>deps-watch report — {}</title>",
+        esc(project)
+    ));
+    out.push_str("<style>body{font:14px/1.4 system-ui,sans-serif;margin:2rem;color:#1b1f23}");
+    out.push_str("table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d0d7de;padding:.35rem .6rem;text-align:left}");
+    out.push_str("th{background:#f6f8fa}h2{margin-top:2rem}code{background:#f6f8fa;padding:.1rem .25rem}</style></head><body>");
+    out.push_str(&format!(
+        "<h1>deps-watch report</h1><p><code>{}</code></p>",
+        esc(project)
+    ));
+    out.push_str(&format!(
+        "<p>{} dependencies · {} outdated · {} security finding(s) · {} error(s)</p>",
+        report.total,
+        report.outdated.len(),
+        report.security.len(),
+        report.errors + report.security_errors
+    ));
+
+    if let Some(delta) = delta {
+        out.push_str(&format!(
+            "<p>delta: <b>{}</b> new, {} fixed, {} still open</p>",
+            delta.new.len(),
+            delta.fixed.len(),
+            delta.still_open.len()
+        ));
+    }
+
+    out.push_str("<h2>Outdated</h2>");
+    if report.outdated.is_empty() {
+        out.push_str("<p>None.</p>");
+    } else {
+        out.push_str("<table><tr><th>Ecosystem</th><th>Package</th><th>Current</th><th>Latest</th><th>Bump</th></tr>");
+        for dep in &report.outdated {
+            let bump = dep.bump.map(|b| b.as_str()).unwrap_or("");
+            out.push_str(&format!(
+                "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
+                esc(dep.ecosystem),
+                esc(&dep.name),
+                esc(&dep.current),
+                esc(&dep.latest),
+                esc(bump)
+            ));
+        }
+        out.push_str("</table>");
+    }
+
+    out.push_str("<h2>Security</h2>");
+    if report.security.is_empty() {
+        out.push_str("<p>None.</p>");
+    } else {
+        out.push_str("<table><tr><th>Ecosystem</th><th>Package</th><th>Advisory</th><th>Severity</th><th>Summary</th></tr>");
+        for finding in &report.security {
+            for vuln in &finding.vulns {
+                out.push_str(&format!(
+                    "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
+                    esc(finding.ecosystem),
+                    esc(&finding.name),
+                    esc(&vuln.id),
+                    esc(vuln.severity.as_deref().unwrap_or("")),
+                    esc(&vuln.summary)
+                ));
+            }
+        }
+        out.push_str("</table>");
+    }
+
+    if let Some(aging) = aging {
+        out.push_str("<h2>Aging</h2>");
+        let aged = aging["aged"].as_array().cloned().unwrap_or_default();
+        out.push_str(&format!(
+            "<p>{} finding(s) older than {} day(s).</p>",
+            aged.len(),
+            aging["max_age_days"]
+        ));
+    }
+
+    out.push_str(&format!(
+        "<p><small>deps-watch {}</small></p></body></html>",
+        env!("CARGO_PKG_VERSION")
+    ));
+    out
+}
+
+fn esc(value: &str) -> String {
+    let mut out = String::with_capacity(value.len());
+    for ch in value.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#39;"),
+            other => out.push(other),
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -160,6 +268,15 @@ mod tests {
             doc["runs"][0]["results"][0]["partialFingerprints"]["depsWatchFingerprint/v1"]
                 .is_string()
         );
+    }
+
+    #[test]
+    fn html_is_escaped_and_has_sections() {
+        let doc = html(&report(), "a<b", None, None);
+        assert!(doc.starts_with("<!doctype html>"));
+        assert!(doc.contains("a&lt;b"));
+        assert!(doc.contains("<h2>Security</h2>"));
+        assert!(doc.contains("GHSA-a"));
     }
 
     #[test]
