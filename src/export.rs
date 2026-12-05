@@ -4,6 +4,7 @@ use crate::delta::{self, Finding};
 use crate::model::Dep;
 use crate::scan::Report;
 use serde_json::{Value, json};
+use std::collections::BTreeSet;
 
 /// SARIF 2.1.0 document for the security findings in `report`.
 pub fn sarif(report: &Report, project: &str) -> Value {
@@ -237,6 +238,44 @@ fn esc(value: &str) -> String {
     out
 }
 
+/// Compare a previous CycloneDX document with the current dependency set.
+pub fn sbom_diff(old: &Value, report: &Report) -> Value {
+    let deps = crate::manifest::scan(std::path::Path::new(&report.project));
+    sbom_diff_components(old, &deps)
+}
+
+/// Component-level diff between an old CycloneDX document and `deps`.
+pub fn sbom_diff_components(old: &Value, deps: &[Dep]) -> Value {
+    let old_set = component_set(old);
+    let new_set: BTreeSet<(String, String)> = deps
+        .iter()
+        .filter(|dep| !dep.current.is_empty())
+        .map(|dep| (dep.name.clone(), dep.current.clone()))
+        .collect();
+    let entry = |(name, version): &(String, String)| json!({ "name": name, "version": version });
+    let added: Vec<_> = new_set.difference(&old_set).map(entry).collect();
+    let removed: Vec<_> = old_set.difference(&new_set).map(entry).collect();
+    let unchanged = new_set.intersection(&old_set).count();
+    json!({ "added": added, "removed": removed, "unchanged": unchanged })
+}
+
+fn component_set(document: &Value) -> BTreeSet<(String, String)> {
+    document["components"]
+        .as_array()
+        .map(|components| {
+            components
+                .iter()
+                .filter_map(|component| {
+                    Some((
+                        component["name"].as_str()?.to_string(),
+                        component["version"].as_str()?.to_string(),
+                    ))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -292,6 +331,23 @@ mod tests {
         assert!(doc.contains("a&lt;b"));
         assert!(doc.contains("<h2>Security</h2>"));
         assert!(doc.contains("GHSA-a"));
+    }
+
+    #[test]
+    fn sbom_diff_reports_added_and_removed() {
+        let dep = |name: &str, version: &str| Dep {
+            ecosystem: "cargo",
+            name: name.to_string(),
+            current: version.to_string(),
+            file: "Cargo.toml".to_string(),
+            indirect: false,
+        };
+        let old = cyclonedx_from(&[dep("a", "1.0.0"), dep("b", "2.0.0")]);
+        let now = [dep("a", "1.0.0"), dep("c", "3.0.0")];
+        let diff = sbom_diff_components(&old, &now);
+        assert_eq!(diff["added"][0]["name"], "c");
+        assert_eq!(diff["removed"][0]["name"], "b");
+        assert_eq!(diff["unchanged"], 1);
     }
 
     #[test]

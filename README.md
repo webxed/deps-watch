@@ -300,6 +300,7 @@ no_discover_mirrors = true
 | `--waivers FILE` | Suppress waived fingerprints from the delta; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
+| `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
 | `--no-discover-mirrors` | Ignore `.cargo/config.toml` registry redirects |

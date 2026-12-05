@@ -125,6 +125,17 @@
         }
       }
     },
+    "sbom_diff": {
+      "type": "object",
+      "description": "Present with --sbom-diff: components added/removed since a previous CycloneDX document.",
+      "additionalProperties": false,
+      "required": ["added", "removed", "unchanged"],
+      "properties": {
+        "added": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+        "removed": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+        "unchanged": { "type": "integer", "minimum": 0 }
+      }
+    },
     "delta": {
       "type": "object",
       "description": "Present only with --baseline: findings compared by stable fingerprint.",
@@ -194,6 +205,15 @@
         "reason": { "type": "string" },
         "owner": { "type": ["string", "null"] },
         "expires": { "type": ["string", "null"] }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
       }
     }
   }

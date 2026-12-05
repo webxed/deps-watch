@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0 - 2026-12-05
+SBOM diffing.
+
+- `--sbom-diff FILE` compares the current dependency set with a previous
+  CycloneDX document and reports added/removed components (text and JSON).
+
 ## 1.10.0 - 2026-12-05
 Waived findings are visible.
 

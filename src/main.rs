@@ -46,6 +46,7 @@ OPTIONS
                        (TOML: fingerprint, reason, owner, expires)
   --format FMT         output format: text (default), json, sarif, cyclonedx, html
   --max-age-days N     flag findings older than N days (needs --state)
+  --sbom-diff FILE     compare current deps with a previous CycloneDX file
   --config FILE        read defaults from .deps-watch.toml
   --host-gap-ms N      minimum gap between requests to one host (default 20)
   --no-discover-mirrors  ignore .cargo/config.toml registry redirects
@@ -310,6 +311,7 @@ fn main() {
         "--portfolio",
         "--baseline",
         "--waivers",
+        "--sbom-diff",
         "--format",
         "--max-age-days",
         "--config",
@@ -355,6 +357,7 @@ fn main() {
     let mut project: Option<String> = None;
     let mut baseline_file: Option<String> = None;
     let mut waivers_file: Option<String> = None;
+    let mut sbom_diff_file: Option<String> = None;
     let mut config_file: Option<String> = None;
     let mut output_format: Option<String> = None;
     let mut max_age_days: Option<u64> = None;
@@ -425,6 +428,10 @@ fn main() {
             "--state" => match next_value(&args, &mut i) {
                 Some(v) => state_file = Some(v.to_string()),
                 None => eprintln!("hint: --state expects a file; ignoring"),
+            },
+            "--sbom-diff" => match next_value(&args, &mut i) {
+                Some(v) => sbom_diff_file = Some(v.to_string()),
+                None => eprintln!("hint: --sbom-diff expects a CycloneDX file; ignoring"),
             },
             "--waivers" => match next_value(&args, &mut i) {
                 Some(v) => waivers_file = Some(v.to_string()),
@@ -803,6 +810,12 @@ fn main() {
         })
         .unwrap_or_default();
 
+    let sbom_diff = sbom_diff_file.as_deref().and_then(|path| {
+        let text = std::fs::read_to_string(path).ok()?;
+        let old: serde_json::Value = serde_json::from_str(&text).ok()?;
+        Some(deps_watch::export::sbom_diff(&old, &report))
+    });
+
     if output == "sarif" {
         println!(
             "{}",
@@ -869,6 +882,9 @@ fn main() {
             if let Some(waivers) = &waivers_report {
                 obj.insert("waivers".to_string(), waivers.clone());
             }
+            if let Some(diff) = &sbom_diff {
+                obj.insert("sbom_diff".to_string(), diff.clone());
+            }
         }
         println!(
             "{}",
@@ -885,6 +901,14 @@ fn main() {
                 waivers["active"].as_array().map_or(0, |a| a.len()),
                 waivers["suppressed"],
                 waivers["expired"].as_array().map_or(0, |a| a.len()),
+            );
+        }
+        if let Some(diff) = &sbom_diff {
+            println!(
+                "sbom diff: {} added, {} removed, {} unchanged",
+                diff["added"].as_array().map_or(0, |a| a.len()),
+                diff["removed"].as_array().map_or(0, |a| a.len()),
+                diff["unchanged"],
             );
         }
         if let Some(aging) = &aging {

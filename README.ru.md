@@ -261,6 +261,7 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 | `--waivers FILE` | Исключить waiver-находки из дельты; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html` |
 | `--max-age-days N` | Находки старше N дней (нужен `--state`) |
+| `--sbom-diff FILE` | Сравнить зависимости с прошлым CycloneDX |
 | `--config FILE` | Значения по умолчанию из `.deps-watch.toml` |
 | `--host-gap-ms N` | Минимальный интервал между запросами к одному хосту (20; 0 — выкл.) |
 | `--no-discover-mirrors` | Игнорировать редиректы реестров из `.cargo/config.toml` |
