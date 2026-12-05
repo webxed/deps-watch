@@ -681,32 +681,38 @@ fn main() {
     deps_watch::changelog::save();
 
     // Waivers suppress findings from the baseline delta until they expire.
-    let active_waivers = match waivers_file.as_deref() {
+    let waivers_loaded = match waivers_file.as_deref() {
         Some(path) => match deps_watch::waivers::Waivers::load(std::path::Path::new(path)) {
             Ok(w) => {
                 if !security {
                     eprintln!("hint: --waivers has no effect without --security");
                 }
-                let (active, expired) = w.active(&deps_watch::waivers::Waivers::today());
-                for waiver in &expired {
-                    eprintln!(
-                        "warning: waiver expired: {} (expires {})",
-                        waiver.fingerprint,
-                        waiver.expires.as_deref().unwrap_or("never")
-                    );
-                }
-                if !active.is_empty() && !quiet {
-                    eprintln!("waivers: {} active", active.len());
-                }
-                active
+                Some(w)
             }
             Err(e) => {
                 eprintln!("hint: cannot read --waivers {path}: {e}; ignoring");
-                Default::default()
+                None
             }
         },
+        None => None,
+    };
+    let (active_waivers, expired_waivers) = match &waivers_loaded {
+        Some(w) => {
+            let (active, expired) = w.active(&deps_watch::waivers::Waivers::today());
+            for waiver in &expired {
+                eprintln!(
+                    "warning: waiver expired: {} (expires {})",
+                    waiver.fingerprint,
+                    waiver.expires.as_deref().unwrap_or("never")
+                );
+            }
+            (active, expired)
+        }
         None => Default::default(),
     };
+    if !active_waivers.is_empty() && !quiet {
+        eprintln!("waivers: {} active", active_waivers.len());
+    }
     let delta_report = if active_waivers.is_empty() {
         report.clone()
     } else {
@@ -779,6 +785,11 @@ fn main() {
         }
     }
 
+    let waivers_report = waivers_loaded.as_ref().map(|w| {
+        let findings = deps_watch::delta::findings(&report);
+        w.report_json(&active_waivers, &expired_waivers, &findings)
+    });
+
     if output == "sarif" {
         println!(
             "{}",
@@ -800,6 +811,9 @@ fn main() {
             if let Some(aging) = &aging {
                 obj.insert("aging".to_string(), aging.clone());
             }
+            if let Some(waivers) = &waivers_report {
+                obj.insert("waivers".to_string(), waivers.clone());
+            }
         }
         println!(
             "{}",
@@ -809,6 +823,14 @@ fn main() {
         print!("{}", deps_watch::scan::to_text(&report));
         if let Some(delta) = &delta {
             print!("{}", delta.to_text());
+        }
+        if let Some(waivers) = &waivers_report {
+            println!(
+                "waivers: {} active, {} suppressed, {} expired",
+                waivers["active"].as_array().map_or(0, |a| a.len()),
+                waivers["suppressed"],
+                waivers["expired"].as_array().map_or(0, |a| a.len()),
+            );
         }
         if let Some(aging) = &aging {
             let aged = aging["aged"].as_array().cloned().unwrap_or_default();

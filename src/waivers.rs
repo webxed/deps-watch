@@ -97,6 +97,40 @@ impl Waivers {
         }
         (active, expired)
     }
+
+    /// JSON summary: active and expired entries plus how many current findings
+    /// the active set suppressed.
+    pub fn report_json(
+        &self,
+        active: &BTreeSet<String>,
+        expired: &[&Waiver],
+        findings: &[crate::delta::Finding],
+    ) -> serde_json::Value {
+        fn entry(waiver: &Waiver) -> serde_json::Value {
+            serde_json::json!({
+                "fingerprint": waiver.fingerprint,
+                "reason": waiver.reason,
+                "owner": waiver.owner,
+                "expires": waiver.expires,
+            })
+        }
+        let active_entries: Vec<_> = self
+            .items
+            .iter()
+            .filter(|waiver| active.contains(&waiver.fingerprint))
+            .map(entry)
+            .collect();
+        let expired_entries: Vec<_> = expired.iter().map(|waiver| entry(waiver)).collect();
+        let suppressed = findings
+            .iter()
+            .filter(|finding| active.contains(&finding.fingerprint))
+            .count();
+        serde_json::json!({
+            "active": active_entries,
+            "expired": expired_entries,
+            "suppressed": suppressed,
+        })
+    }
 }
 
 /// Copy of `report` with actively waived findings removed from `security`.
@@ -226,5 +260,19 @@ mod tests {
         let out = filter_report(&report(), &active);
         assert!(out.security.is_empty());
         assert_eq!(report().security.len(), 1, "original must be untouched");
+    }
+
+    #[test]
+    fn report_json_counts_active_expired_and_suppressed() {
+        let w = Waivers::parse(
+            "[[waiver]]\nfingerprint = \"cargo:demo:GHSA-a\"\nreason = \"r\"\nexpires = \"2030-01-01\"\n[[waiver]]\nfingerprint = \"old\"\nexpires = \"2020-01-01\"\n",
+        )
+        .unwrap();
+        let (active, expired) = w.active("2026-06-01");
+        let findings = crate::delta::findings(&report());
+        let doc = w.report_json(&active, &expired, &findings);
+        assert_eq!(doc["active"].as_array().unwrap().len(), 1);
+        assert_eq!(doc["expired"].as_array().unwrap().len(), 1);
+        assert_eq!(doc["suppressed"], 1);
     }
 }

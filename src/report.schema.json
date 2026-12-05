@@ -156,6 +156,17 @@
           }
         }
       }
+    },
+    "waivers": {
+      "type": "object",
+      "description": "Present with --waivers: active and expired entries plus how many findings were suppressed from the delta.",
+      "additionalProperties": false,
+      "required": ["active", "expired", "suppressed"],
+      "properties": {
+        "active": { "type": "array", "items": { "$ref": "#/$defs/waiver" } },
+        "expired": { "type": "array", "items": { "$ref": "#/$defs/waiver" } },
+        "suppressed": { "type": "integer", "minimum": 0 }
+      }
     }
   },
   "$defs": {
@@ -170,6 +181,17 @@
         "advisory": { "type": "string" },
         "severity": { "type": ["string", "null"] },
         "summary": { "type": "string" }
+      }
+    },
+    "waiver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fingerprint", "reason", "owner", "expires"],
+      "properties": {
+        "fingerprint": { "type": "string" },
+        "reason": { "type": "string" },
+        "owner": { "type": ["string", "null"] },
+        "expires": { "type": ["string", "null"] }
       }
     }
   }

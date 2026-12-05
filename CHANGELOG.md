@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0 - 2026-12-05
+Waiver visibility.
+
+- JSON reports include a `waivers` block (`active`, `expired`, `suppressed`)
+  when `--waivers` is used; the text report prints the same counts. The report
+  schema documents the block.
+
 ## 1.6.0 - 2026-12-05
 Policy, exports, aging and polite networking.
 
