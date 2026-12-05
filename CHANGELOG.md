@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5.0 - 2026-12-05
+Broader PyPI requirement coverage.
+
+- `pyproject.toml` now also reads `[project.optional-dependencies].default`,
+  so packages that publish their runtime set as the `default` extra (for
+  example yt-dlp) are no longer invisible.
+- PEP 440 specifiers are parsed instead of only `==`/`~=`: exact pins
+  (`==`, `===`, `~=`) win, wildcards (`==1.2.*`) are normalized, and a range
+  (`>=`, `>`) falls back to its lower bound — the version a resolver installs
+  at minimum. Extras (`pkg[extra]`) and environment markers (`; ...`) are
+  handled; upper-bound-only and bare names are still skipped because a bump
+  cannot be computed.
+- `requirements.txt` lines go through the same parser, so `>=` entries are no
+  longer dropped.
+- The pinned testbed moves `yt-dlp` and `markitdown` back to `min_deps = 1`;
+  all 15 projects and 9 ecosystems pass.
+
 ## 1.4.0 - 2026-12-05
 Auto-discover a Cargo sparse mirror.
 

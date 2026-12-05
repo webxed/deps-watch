@@ -21,8 +21,8 @@ Top-100 but keep the corpus small while still covering the ecosystem. The
 | `react` | npm | top100 | `package.json` for a library monorepo |
 | `vue` | npm | top100 | legacy Vue 2 manifest |
 | `axios` | npm | extended | plain `package.json` library |
-| `markitdown` | pypi | top100 | PEP 440 ranges and bare names (known gap) |
-| `yt-dlp` | pypi | top100 | declares deps only in `optional-dependencies` (known gap) |
+| `markitdown` | pypi | top100 | `pyproject.toml` with PEP 440 ranges |
+| `yt-dlp` | pypi | top100 | runtime deps in `optional-dependencies.default` |
 | `home-assistant` | pypi | extended | `requirements_all.txt` with a large pin set |
 | `ollama` | go | top100 | `go.mod` and `go.sum` |
 | `codex` | cargo | top100 | Cargo workspace (`codex-rs/`) |
@@ -80,19 +80,6 @@ exercised against different dependency versions, not only the latest trees.
   `scan::run` (network; prints counts, still offline-safe assertions).
 
 Both are off by default so a partial fetch is usable.
-
-## Known gaps
-
-- `yt-dlp` declares its runtime dependencies only in
-  `[project.optional-dependencies].default`; the parser reads only
-  `[project].dependencies`, so it parses zero dependencies.
-- `markitdown` declares `[project].dependencies` as bare names and PEP 440
-  ranges (`>=`, `<`); `parse_req` currently understands only `==` and `~=`, so
-  it parses zero dependencies too.
-
-Both entries are kept with `min_deps = 0` so the testbed documents the gaps
-instead of hiding them; `home-assistant` still proves positive PyPI coverage
-(`requirements_all.txt` uses `==` pins).
 
 ## Updating pins
 

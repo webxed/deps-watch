@@ -11,8 +11,8 @@
 # Notes must not contain a pipe character.
 react|react/react|1b7f0e2940856d3bf7aaf4be97b5f236691feec3|npm|.|top100|1|package.json
 vue|vuejs/vue|9e88707940088cb1f4cd7dd210c9168a50dc347c|npm|.|top100|1|legacy Vue 2 manifest
-markitdown|microsoft/markitdown|06dd724d5ea980f03a25de87a02f5d25c68addd3|pypi|packages/markitdown|top100|0|deps use PEP 440 ranges and bare names that parse_req does not read (known gap)
-yt-dlp|yt-dlp/yt-dlp|6f132dc1cedc22e6349cfb42442b727f3f9a3148|pypi|.|top100|0|deps live in optional-dependencies, which the parser ignores
+markitdown|microsoft/markitdown|06dd724d5ea980f03a25de87a02f5d25c68addd3|pypi|packages/markitdown|top100|1|pyproject with PEP 440 ranges
+yt-dlp|yt-dlp/yt-dlp|6f132dc1cedc22e6349cfb42442b727f3f9a3148|pypi|.|top100|1|runtime deps via optional-dependencies default
 ollama|ollama/ollama|0171099db251312e8f9c169d8acee51194338439|go|.|top100|1|go.mod and go.sum
 codex|openai/codex|573bd1e1bd57ac977742f6c11159b02a48a01602|cargo|codex-rs|top100|1|Cargo workspace in codex-rs
 axios|axios/axios|1ac7a189c416c7ce37a3d876e3c04c20dcc79627|npm|.|extended|1|plain npm library

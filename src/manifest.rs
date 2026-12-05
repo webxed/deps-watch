@@ -393,47 +393,6 @@ fn requirements_deps(f: &Path) -> Vec<Dep> {
         if s.is_empty() || s.starts_with('#') || s.starts_with('-') {
             continue;
         }
-        let (name, ver) = match s.split_once("==").or_else(|| s.split_once("~=")) {
-            Some((n, v)) => (n.trim(), v.trim()),
-            None => continue,
-        };
-        let name = name.split('[').next().unwrap_or(name).trim();
-        let ver = ver
-            .split(|c: char| c.is_whitespace() || c == ';' || c == '#' || c == ',')
-            .next()
-            .unwrap_or("")
-            .trim();
-        if name.is_empty() || ver.is_empty() {
-            continue;
-        }
-        deps.push(Dep {
-            ecosystem: "pypi",
-            name: name.to_string(),
-            current: ver.to_string(),
-            file: f.display().to_string(),
-            indirect: false,
-        });
-    }
-    deps
-}
-
-fn pyproject_deps(f: &Path) -> Vec<Dep> {
-    let Ok(text) = std::fs::read_to_string(f) else {
-        return vec![];
-    };
-    let Ok(v) = toml::from_str::<toml::Value>(&text) else {
-        return vec![];
-    };
-    let Some(list) = v
-        .get("project")
-        .and_then(|p| p.get("dependencies"))
-        .and_then(|d| d.as_array())
-    else {
-        return vec![];
-    };
-    let mut deps = Vec::new();
-    for dep in list {
-        let Some(s) = dep.as_str() else { continue };
         if let Some((name, ver)) = parse_req(s) {
             deps.push(Dep {
                 ecosystem: "pypi",
@@ -447,19 +406,122 @@ fn pyproject_deps(f: &Path) -> Vec<Dep> {
     deps
 }
 
+fn pyproject_deps(f: &Path) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(f) else {
+        return vec![];
+    };
+    let Ok(v) = toml::from_str::<toml::Value>(&text) else {
+        return vec![];
+    };
+    let Some(project) = v.get("project") else {
+        return vec![];
+    };
+    let mut deps = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    let sections = [
+        project.get("dependencies"),
+        project
+            .get("optional-dependencies")
+            .and_then(|o| o.get("default")),
+    ];
+    for section in sections.into_iter().flatten() {
+        let Some(list) = section.as_array() else {
+            continue;
+        };
+        for dep in list {
+            let Some(s) = dep.as_str() else { continue };
+            if let Some((name, ver)) = parse_req(s) {
+                if seen.insert(name.to_ascii_lowercase()) {
+                    deps.push(Dep {
+                        ecosystem: "pypi",
+                        name,
+                        current: ver,
+                        file: f.display().to_string(),
+                        indirect: false,
+                    });
+                }
+            }
+        }
+    }
+    deps
+}
+
+/// Parse a PEP 508 requirement into `(name, version)`.
+///
+/// Supports extras (`pkg[extra]`), environment markers (`; python_version...`)
+/// and PEP 440 specifiers. An exact pin (`==`, `===`, `~=`) wins; otherwise the
+/// first lower bound (`>=`, `>`) is used — the version a resolver installs at
+/// minimum. Requirements with no version at all (bare names, URL dependencies,
+/// upper bounds only) are skipped because a bump cannot be computed.
 fn parse_req(s: &str) -> Option<(String, String)> {
-    for op in ["==", "~="] {
-        if let Some(idx) = s.find(op) {
-            let name = s[..idx].trim().to_string();
-            let ver = s[idx + op.len()..]
-                .trim()
-                .split(|c: char| c.is_whitespace() || c == ';' || c == ',')
-                .next()
-                .unwrap_or("")
-                .trim()
-                .to_string();
-            if !name.is_empty() && !ver.is_empty() {
-                return Some((name, ver));
+    let s = s.split(';').next().unwrap_or(s);
+    let s = s.split(" #").next().unwrap_or(s).trim();
+    if s.is_empty() {
+        return None;
+    }
+    let name_end = s
+        .find(|c: char| {
+            c == '['
+                || c == '('
+                || c.is_whitespace()
+                || matches!(c, '<' | '>' | '=' | '!' | '~' | '@')
+        })
+        .unwrap_or(s.len());
+    let name = s[..name_end].trim();
+    if name.is_empty() {
+        return None;
+    }
+    let rest = &s[name_end..];
+    let ver = pinned_version(rest).or_else(|| lower_bound(rest))?;
+    Some((name.to_string(), ver))
+}
+
+/// Split a requirement tail into individual specifier clauses.
+fn specifier_parts(rest: &str) -> Vec<&str> {
+    let rest = rest.trim_start();
+    let rest = match rest.strip_prefix('[') {
+        Some(tail) => tail.find(']').map(|i| &tail[i + 1..]).unwrap_or(rest),
+        None => rest,
+    };
+    rest.trim_start_matches(|c: char| c == '(' || c.is_whitespace())
+        .split(',')
+        .map(str::trim)
+        .collect()
+}
+
+fn clean_version(v: &str) -> Option<String> {
+    let v = v.trim().trim_matches(['(', ')']);
+    let v = v.strip_suffix(".*").unwrap_or(v);
+    let v = v
+        .split(|c: char| c.is_whitespace() || c == ';' || c == '#')
+        .next()
+        .unwrap_or("");
+    match v.chars().next() {
+        Some(c) if c.is_ascii_digit() => Some(v.to_string()),
+        _ => None,
+    }
+}
+
+fn pinned_version(rest: &str) -> Option<String> {
+    for part in specifier_parts(rest) {
+        for op in ["===", "==", "~="] {
+            if let Some(v) = part.strip_prefix(op) {
+                if let Some(v) = clean_version(v) {
+                    return Some(v);
+                }
+            }
+        }
+    }
+    None
+}
+
+fn lower_bound(rest: &str) -> Option<String> {
+    for part in specifier_parts(rest) {
+        for op in [">=", ">"] {
+            if let Some(v) = part.strip_prefix(op) {
+                if let Some(v) = clean_version(v) {
+                    return Some(v);
+                }
             }
         }
     }
@@ -1101,10 +1163,12 @@ mod tests {
             "requests==2.31.0\nflask~=3.0.0\nrich>=14.0\n# comment\n-e .\n",
         );
         let deps = requirements_deps(&p);
-        assert_eq!(deps.len(), 2, "deps: {deps:?}");
+        assert_eq!(deps.len(), 3, "deps: {deps:?}");
         assert_eq!(deps[0].name, "requests");
         assert_eq!(deps[0].current, "2.31.0");
         assert_eq!(deps[1].name, "flask");
+        assert_eq!(deps[2].name, "rich");
+        assert_eq!(deps[2].current, "14.0");
     }
 
     #[test]
@@ -1117,6 +1181,42 @@ mod tests {
         assert_eq!(deps.len(), 2, "deps: {deps:?}");
         assert_eq!(deps[0].name, "rich");
         assert_eq!(deps[0].current, "14.3.0");
+    }
+
+    #[test]
+    fn pyproject_parses_ranges_extras_and_default_extra() {
+        let p = wf(
+            "pyproject-ranges.toml",
+            "[project]\ndependencies = [\n  \"requests[socks]>=2.31,<3\",\n  \"certifi==2024.2.*\",\n  \"bare-name\",\n  \"pkg ; python_version < '3.9'\",\n]\n[project.optional-dependencies]\ndefault = [\"websockets>=13.0\", \"requests>=2.31\"]\n",
+        );
+        let deps = pyproject_deps(&p);
+        let got: Vec<(&str, &str)> = deps
+            .iter()
+            .map(|d| (d.name.as_str(), d.current.as_str()))
+            .collect();
+        assert_eq!(
+            got,
+            vec![
+                ("requests", "2.31"),
+                ("certifi", "2024.2"),
+                ("websockets", "13.0"),
+            ],
+            "deps: {deps:?}"
+        );
+    }
+
+    #[test]
+    fn pinned_specifier_wins_over_lower_bound() {
+        assert_eq!(
+            parse_req("pkg>=1.0,==2.0"),
+            Some(("pkg".to_string(), "2.0".to_string()))
+        );
+        assert_eq!(
+            parse_req("pkg~=1.4.2"),
+            Some(("pkg".to_string(), "1.4.2".to_string()))
+        );
+        assert_eq!(parse_req("pkg"), None);
+        assert_eq!(parse_req("pkg<2.0"), None);
     }
 
     #[test]
