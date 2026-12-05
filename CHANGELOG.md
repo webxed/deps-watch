@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0 - 2026-12-05
+Waived findings are visible.
+
+- JSON `security[]` items carry `waived: true` and `waiver_reason` when every
+  advisory on the package is under an active waiver; the HTML report gains a
+  Waived column.
+
 ## 1.9.0 - 2026-12-05
 MCP parity for policy and exports.
 

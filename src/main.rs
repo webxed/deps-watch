@@ -792,6 +792,16 @@ fn main() {
         let findings = deps_watch::delta::findings(&report);
         w.report_json(&active_waivers, &expired_waivers, &findings)
     });
+    let waiver_reasons: std::collections::HashMap<String, String> = waivers_loaded
+        .as_ref()
+        .map(|w| {
+            w.items
+                .iter()
+                .filter(|waiver| active_waivers.contains(&waiver.fingerprint))
+                .map(|waiver| (waiver.fingerprint.clone(), waiver.reason.clone()))
+                .collect()
+        })
+        .unwrap_or_default();
 
     if output == "sarif" {
         println!(
@@ -808,10 +818,47 @@ fn main() {
     } else if output == "html" {
         print!(
             "{}",
-            deps_watch::export::html(&report, &project, delta.as_ref(), aging.as_ref())
+            deps_watch::export::html(
+                &report,
+                &project,
+                delta.as_ref(),
+                aging.as_ref(),
+                &active_waivers,
+            )
         );
     } else if output == "json" {
         let mut value = deps_watch::scan::to_json(&report);
+        if !active_waivers.is_empty() {
+            if let Some(security) = value.get_mut("security").and_then(|v| v.as_array_mut()) {
+                for (entry, finding) in security.iter_mut().zip(report.security.iter()) {
+                    if finding.vulns.is_empty() {
+                        continue;
+                    }
+                    let mut all_waived = true;
+                    let mut reason: Option<String> = None;
+                    for vuln in &finding.vulns {
+                        let fingerprint = deps_watch::delta::vuln_fingerprint(
+                            finding.ecosystem,
+                            &finding.name,
+                            vuln,
+                        );
+                        if active_waivers.contains(&fingerprint) {
+                            if reason.is_none() {
+                                reason = waiver_reasons.get(&fingerprint).cloned();
+                            }
+                        } else {
+                            all_waived = false;
+                        }
+                    }
+                    if all_waived {
+                        if let Some(obj) = entry.as_object_mut() {
+                            obj.insert("waived".to_string(), serde_json::json!(true));
+                            obj.insert("waiver_reason".to_string(), serde_json::json!(reason));
+                        }
+                    }
+                }
+            }
+        }
         if let Some(obj) = value.as_object_mut() {
             if let Some(delta) = &delta {
                 obj.insert("delta".to_string(), delta.to_json());

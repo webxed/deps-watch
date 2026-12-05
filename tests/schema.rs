@@ -101,6 +101,15 @@ fn emitted_report_matches_schema() {
     .unwrap();
     let (active, expired) = waivers.active("2026-01-01");
     value["waivers"] = waivers.report_json(&active, &expired, &[]);
+    value["security"] = json!([{
+        "ecosystem": "cargo",
+        "name": "demo",
+        "current": "1.0.0",
+        "indirect": false,
+        "waived": true,
+        "waiver_reason": "test",
+        "vulns": [{ "id": "GHSA-a", "summary": "s", "aliases": [], "severity": null }]
+    }]);
 
     let root = schema();
     validate(&value, &root, &root, "$");

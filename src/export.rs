@@ -126,6 +126,7 @@ pub fn html(
     project: &str,
     delta: Option<&crate::delta::Delta>,
     aging: Option<&Value>,
+    waived: &std::collections::BTreeSet<String>,
 ) -> String {
     let mut out = String::new();
     out.push_str("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">");
@@ -180,15 +181,23 @@ pub fn html(
     if report.security.is_empty() {
         out.push_str("<p>None.</p>");
     } else {
-        out.push_str("<table><tr><th>Ecosystem</th><th>Package</th><th>Advisory</th><th>Severity</th><th>Summary</th></tr>");
+        out.push_str("<table><tr><th>Ecosystem</th><th>Package</th><th>Advisory</th><th>Severity</th><th>Waived</th><th>Summary</th></tr>");
         for finding in &report.security {
             for vuln in &finding.vulns {
+                let fingerprint =
+                    crate::delta::vuln_fingerprint(finding.ecosystem, &finding.name, vuln);
+                let waived_cell = if waived.contains(&fingerprint) {
+                    "yes"
+                } else {
+                    ""
+                };
                 out.push_str(&format!(
-                    "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
+                    "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
                     esc(finding.ecosystem),
                     esc(&finding.name),
                     esc(&vuln.id),
                     esc(vuln.severity.as_deref().unwrap_or("")),
+                    waived_cell,
                     esc(&vuln.summary)
                 ));
             }
@@ -272,7 +281,13 @@ mod tests {
 
     #[test]
     fn html_is_escaped_and_has_sections() {
-        let doc = html(&report(), "a<b", None, None);
+        let doc = html(
+            &report(),
+            "a<b",
+            None,
+            None,
+            &std::collections::BTreeSet::new(),
+        );
         assert!(doc.starts_with("<!doctype html>"));
         assert!(doc.contains("a&lt;b"));
         assert!(doc.contains("<h2>Security</h2>"));

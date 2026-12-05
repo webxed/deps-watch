@@ -88,6 +88,8 @@
           "name": { "type": "string" },
           "current": { "type": "string" },
           "indirect": { "type": "boolean", "description": "Lockfile transitive dep (--transitive)" },
+          "waived": { "type": "boolean", "description": "Present and true when every advisory on this package is under an active waiver" },
+          "waiver_reason": { "type": ["string", "null"], "description": "Reason from the first active waiver" },
           "vulns": {
             "type": "array",
             "items": {
