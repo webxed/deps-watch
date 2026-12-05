@@ -122,6 +122,55 @@
           "current": { "type": "string" }
         }
       }
+    },
+    "delta": {
+      "type": "object",
+      "description": "Present only with --baseline: findings compared by stable fingerprint.",
+      "additionalProperties": false,
+      "required": ["new", "fixed", "still_open"],
+      "properties": {
+        "new": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "fixed": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "still_open": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+      }
+    },
+    "aging": {
+      "type": "object",
+      "description": "Present only with --max-age-days and state: how long current findings have been open.",
+      "additionalProperties": false,
+      "required": ["max_age_days", "aged"],
+      "properties": {
+        "max_age_days": { "type": "integer", "minimum": 0 },
+        "aged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fingerprint", "package", "advisory", "age_days"],
+            "properties": {
+              "fingerprint": { "type": "string" },
+              "package": { "type": "string" },
+              "advisory": { "type": "string" },
+              "age_days": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fingerprint", "ecosystem", "package", "advisory", "severity", "summary"],
+      "properties": {
+        "fingerprint": { "type": "string" },
+        "ecosystem": { "type": "string" },
+        "package": { "type": "string" },
+        "advisory": { "type": "string" },
+        "severity": { "type": ["string", "null"] },
+        "summary": { "type": "string" }
+      }
     }
   }
 }
