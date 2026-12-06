@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.17.0 - 2026-12-06
+Adaptive per-host pacing.
+
+- The HTTP layer  now learns from replies: a host that answers `429`/`503` gets
+  an extra delay on top of `--host-gap-ms` (doubling, capped at 1 s), which
+  halves again on every `2xx`. Slow-hosts sync pacing stops penalising the
+  other registries in the same scan.
+- No new flag: adaptive pacing rides on the existing `--host-gap-ms`. Setting
+  it to `0` still disables pacing (and learning) entirely.
+
 ## 1.16.0 - 2026-12-05
 CI policy gates.
 

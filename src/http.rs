@@ -19,6 +19,16 @@ static HOST_GAP_MS: AtomicU64 = AtomicU64::new(20);
 static HOST_NEXT: std::sync::LazyLock<Mutex<HashMap<String, std::time::Instant>>> =
     std::sync::LazyLock::new(|| Mutex::new(HashMap::new()));
 
+/// Learned per-host penalty (ms) added on top of `HOST_GAP_MS` after a host
+/// answers `429`/`503`. It halves again on every `2xx`, so a burst of rate
+/// limits slows that one host down without penalising the others.
+static HOST_EXTRA_MS: std::sync::LazyLock<Mutex<HashMap<String, u64>>> =
+    std::sync::LazyLock::new(|| Mutex::new(HashMap::new()));
+
+/// Upper bound on the learned penalty, so a rate-limited host cannot stall a
+/// whole scan.
+const ADAPTIVE_EXTRA_CAP_MS: u64 = 1000;
+
 /// Set the per-host pacing gap in milliseconds.
 pub fn set_host_gap_ms(ms: u64) {
     HOST_GAP_MS.store(ms, Ordering::Relaxed);
@@ -28,12 +38,59 @@ pub fn host_gap_ms() -> u64 {
     HOST_GAP_MS.load(Ordering::Relaxed)
 }
 
-/// Reserve the next request slot for `host` and sleep until it is due.
-fn pace(host: &str) {
-    let gap = host_gap_ms();
-    if gap == 0 {
+/// Learned extra delay for `host` in milliseconds (0 = none).
+fn host_extra_ms(host: &str) -> u64 {
+    HOST_EXTRA_MS
+        .lock()
+        .unwrap()
+        .get(host)
+        .copied()
+        .unwrap_or(0)
+}
+
+/// Next learned penalty given the current one, the base gap and the reply.
+///
+/// `429`/`503` double it (starting from twice the base gap); a `2xx` halves it;
+/// any other status leaves it unchanged. The result is capped at
+/// `ADAPTIVE_EXTRA_CAP_MS`.
+fn next_extra_ms(current: u64, base: u64, status: u16) -> u64 {
+    match status {
+        429 | 503 => {
+            let grown = if current == 0 {
+                base.max(1).saturating_mul(2)
+            } else {
+                current.saturating_mul(2)
+            };
+            grown.min(ADAPTIVE_EXTRA_CAP_MS)
+        }
+        200..=299 => current / 2,
+        _ => current,
+    }
+}
+
+/// Feed one reply into the per-host learning table.
+fn note_status(host: &str, status: u16) {
+    let base = host_gap_ms();
+    if base == 0 {
         return;
     }
+    let mut table = HOST_EXTRA_MS.lock().unwrap();
+    let current = table.get(host).copied().unwrap_or(0);
+    let next = next_extra_ms(current, base, status);
+    if next == 0 {
+        table.remove(host);
+    } else {
+        table.insert(host.to_string(), next);
+    }
+}
+
+/// Reserve the next request slot for `host` and sleep until it is due.
+fn pace(host: &str) {
+    let base = host_gap_ms();
+    if base == 0 {
+        return;
+    }
+    let gap = base.saturating_add(host_extra_ms(host));
     let wait = {
         let mut next = HOST_NEXT.lock().unwrap();
         let now = std::time::Instant::now();
@@ -688,6 +745,7 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
             "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
         );
         let mut resp = pool().request(&host, &req)?;
+        note_status(&host, resp.status);
         // crates.io answers 429 when the worker pool bursts at it; waiting
         // turns rate limits into slow successes. `Retry-After` is honoured when
         // the server sends delta-seconds; a hint above `RETRY_AFTER_CAP_SECS`
@@ -697,6 +755,7 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
             for delay in retry_delays(resp.retry_after.as_deref()) {
                 thread::sleep(delay);
                 resp = pool().request(&host, &req)?;
+                note_status(&host, resp.status);
                 if resp.status != 429 {
                     break;
                 }
@@ -732,6 +791,7 @@ pub fn https_post(
     );
     pace(host);
     let resp = pool().request(host, &req)?;
+    note_status(host, resp.status);
     if resp.status == 200 {
         Ok(resp.body)
     } else {
@@ -777,6 +837,7 @@ pub fn get_url(url: &str) -> Result<String, String> {
         sock.write_all(req.as_bytes())
             .map_err(|e| format!("write: {e}"))?;
         let resp = read_response(&mut sock)?;
+        note_status(&host, resp.status);
         if resp.status == 200 {
             return Ok(resp.body);
         }
@@ -1145,5 +1206,26 @@ mod tests {
         let (next2, wait2) = plan_slot(Some(next), now, gap);
         assert_eq!(wait2, Duration::from_millis(50));
         assert_eq!(next2, next + gap);
+    }
+
+    #[test]
+    fn adaptive_penalty_tracks_rate_limits() {
+        // A first rate limit starts at twice the base gap, then doubles.
+        assert_eq!(next_extra_ms(0, 20, 429), 40);
+        assert_eq!(next_extra_ms(40, 20, 429), 80);
+        assert_eq!(next_extra_ms(80, 20, 503), 160);
+        // A success halves the penalty, all the way back to zero.
+        assert_eq!(next_extra_ms(160, 20, 200), 80);
+        assert_eq!(next_extra_ms(3, 20, 200), 1);
+        assert_eq!(next_extra_ms(1, 20, 200), 0);
+        // Other statuses leave it alone, and rate limits cannot exceed the cap.
+        assert_eq!(next_extra_ms(160, 20, 404), 160);
+        assert_eq!(
+            next_extra_ms(ADAPTIVE_EXTRA_CAP_MS, 20, 429),
+            ADAPTIVE_EXTRA_CAP_MS
+        );
+        // A zero base still yields a small penalty; `note_status` is what skips
+        // learning entirely when pacing is disabled.
+        assert_eq!(next_extra_ms(0, 0, 429), 2);
     }
 }
