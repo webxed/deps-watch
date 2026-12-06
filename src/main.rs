@@ -766,7 +766,13 @@ fn main() {
         match state.as_ref() {
             Some(st) => {
                 let path = st.path().to_path_buf();
-                let _lock = deps_watch::state::Lock::acquire(&path);
+                let _lock = match deps_watch::state::Lock::acquire(&path) {
+                    Ok(lock) => Some(lock),
+                    Err(e) => {
+                        eprintln!("warning: {e}; continuing without a lock");
+                        None
+                    }
+                };
                 let mut st =
                     deps_watch::state::State::load(&path, deps_watch::state::DEFAULT_TTL_SECS);
                 let findings = deps_watch::delta::findings(&report);
