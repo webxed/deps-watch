@@ -28,3 +28,6 @@ path = "src/lib.rs"
 [[bin]]
 name = "deps-watch"
 path = "src/main.rs"
+
+[dev-dependencies]
+regex = "1"

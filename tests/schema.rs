@@ -73,6 +73,15 @@ fn validate(value: &Value, spec: &Value, root: &Value, path: &str) -> Result<(),
             }
         }
     }
+    if let Some(pattern) = spec.get("pattern").and_then(|x| x.as_str()) {
+        if let Some(text) = value.as_str() {
+            let re = regex::Regex::new(pattern)
+                .map_err(|e| format!("{path}: bad schema pattern: {e}"))?;
+            if !re.is_match(text) {
+                return Err(format!("{path}: `{text}` does not match {pattern}"));
+            }
+        }
+    }
     if let Some(values) = spec.get("enum").and_then(|x| x.as_array()) {
         if !value.is_null() && !values.contains(value) {
             return Err(format!("{path}: {value} is not one of {values:?}"));
@@ -216,6 +225,13 @@ fn wrong_type_is_rejected() {
         validate(&value, &root, &root, "$").is_err(),
         "type mismatches must fail the contract"
     );
+}
+
+#[test]
+fn pattern_is_enforced() {
+    let spec = json!({ "type": "string", "pattern": "^[a-z]+$" });
+    assert!(validate(&json!("abc"), &spec, &spec, "$").is_ok());
+    assert!(validate(&json!("ABC"), &spec, &spec, "$").is_err());
 }
 
 #[test]
