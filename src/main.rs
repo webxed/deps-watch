@@ -49,6 +49,7 @@ OPTIONS
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
   --audit              consolidated audit: advisories, yanked/deprecated versions,
                        licenses (implies --security; metadata: cargo, npm, pypi)
+                       network-bound: one metadata lookup per dependency
                        with --transitive: check the whole lockfile graph too
   --deny-license LIST  with --audit: flag licenses matching LIST (comma-separated)
   --fail-on-audit      exit 4 when --audit reports any finding

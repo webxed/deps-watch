@@ -387,14 +387,18 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // sets it), so the advisories are already in `security_findings`.
     let audit = if opts.audit {
         let t = Instant::now();
-        log("[audit] checking yanked/deprecated versions and licenses...".into());
+        let transitive = if opts.transitive {
+            crate::manifest::transitive(project)
+        } else {
+            Vec::new()
+        };
+        let planned = crate::audit::metadata_targets(&deps, &transitive).len();
+        log(format!(
+            "[audit] {planned} metadata lookup(s) for yanked/deprecated/license..."
+        ));
         let audit = crate::audit::run(
             &deps,
-            &if opts.transitive {
-                crate::manifest::transitive(project)
-            } else {
-                Vec::new()
-            },
+            &transitive,
             &security_findings,
             &opts.deny_license,
             opts.timeout_secs,
@@ -771,8 +775,11 @@ pub fn to_text(report: &Report) -> String {
             if audit.truncated { ", truncated" } else { "" }
         ));
         for finding in &audit.findings {
-            // Advisories already have a SECURITY line above.
-            if finding.kind == crate::audit::Kind::Advisory {
+            // Advisories and maintenance notices already have a SECURITY line.
+            if matches!(
+                finding.kind,
+                crate::audit::Kind::Advisory | crate::audit::Kind::Unmaintained
+            ) {
                 continue;
             }
             let tag = if finding.indirect {
@@ -816,6 +823,56 @@ mod tests {
             }
             .security_enabled(),
             "a library caller asking for the audit must still get OSV advisories"
+        );
+    }
+
+    #[test]
+    fn audit_text_does_not_repeat_maintenance_advisories() {
+        let mut report = Report {
+            project: ".".to_string(),
+            total: 0,
+            outdated: Vec::new(),
+            security: Vec::new(),
+            errors: 0,
+            security_errors: 0,
+            timed_out: false,
+            unused: Vec::new(),
+            usage_complete: true,
+            audit: None,
+        };
+        report.audit = Some(crate::audit::Report {
+            findings: vec![
+                crate::audit::Finding {
+                    ecosystem: "cargo",
+                    name: "demo".to_string(),
+                    version: "1.0.0".to_string(),
+                    kind: crate::audit::Kind::Unmaintained,
+                    id: Some("RUSTSEC-1".to_string()),
+                    detail: "`demo` is unmaintained".to_string(),
+                    severity: None,
+                    indirect: false,
+                },
+                crate::audit::Finding {
+                    ecosystem: "cargo",
+                    name: "demo".to_string(),
+                    version: "1.0.0".to_string(),
+                    kind: crate::audit::Kind::Yanked,
+                    id: None,
+                    detail: "version is yanked from the registry".to_string(),
+                    severity: None,
+                    indirect: false,
+                },
+            ],
+            licenses: Vec::new(),
+            errors: 0,
+            truncated: false,
+        });
+        let text = to_text(&report);
+        assert!(text.contains("1 unmaintained"), "count is kept: {text}");
+        assert!(text.contains("yanked"), "registry detail is listed: {text}");
+        assert!(
+            !text.contains("`demo` is unmaintained"),
+            "the maintenance advisory belongs to SECURITY: {text}"
         );
     }
 

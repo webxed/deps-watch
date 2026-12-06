@@ -134,14 +134,18 @@ fn license_denied(license: &str, denied: &str) -> bool {
         })
 }
 
-/// Accept only concrete versions: a requirement like `^1.2` is not a version,
-/// and asking a registry about it would produce a misleading license.
+/// Accept only concrete versions. A requirement (`^1.2`, `~> 7.1`) or a range
+/// (`1.x`, `*`) is not a version, and asking a registry about it would produce
+/// a misleading license. Semver-ish shapes like `1.0rc1` and `2024.1` pass.
 fn looks_like_version(value: &str) -> bool {
     let value = value.trim().trim_start_matches('v');
-    value.chars().next().is_some_and(|c| c.is_ascii_digit())
-        && value
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '+' | '_'))
+    let core = value.split(['-', '+']).next().unwrap_or(value);
+    !core.is_empty()
+        && core.split('.').all(|part| {
+            !part.is_empty()
+                && part.chars().all(|c| c.is_ascii_alphanumeric())
+                && part.chars().any(|c| c.is_ascii_digit())
+        })
 }
 
 fn worker_count(n: usize) -> usize {
@@ -279,7 +283,7 @@ fn advisory_findings(security: &[SecurityFinding]) -> Vec<Finding> {
 
 /// Metadata targets: direct deps first (so they win), then the lockfile graph.
 /// One entry per distinct `(ecosystem, name, version)`, with the indirect flag.
-fn metadata_targets(
+pub(crate) fn metadata_targets(
     deps: &[Dep],
     transitive: &[crate::manifest::TransDep],
 ) -> Vec<(&'static str, String, String, bool)> {
@@ -614,8 +618,12 @@ mod tests {
     fn requirements_are_not_versions() {
         assert!(looks_like_version("1.2.3"));
         assert!(looks_like_version("v2.0.0-beta.1"));
+        assert!(looks_like_version("2024.1"));
+        assert!(looks_like_version("1.0rc1"));
         assert!(!looks_like_version("^1.2.3"));
         assert!(!looks_like_version("~> 7.1"));
+        assert!(!looks_like_version("1.x"));
+        assert!(!looks_like_version("1.2.*"));
         assert!(!looks_like_version(""));
     }
 

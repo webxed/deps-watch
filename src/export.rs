@@ -277,7 +277,7 @@ pub fn html(
         let flagged: Vec<&crate::audit::Finding> = audit
             .findings
             .iter()
-            .filter(|finding| finding.kind != Kind::Advisory)
+            .filter(|finding| !matches!(finding.kind, Kind::Advisory | Kind::Unmaintained))
             .collect();
         if flagged.is_empty() {
             out.push_str("<p>None.</p>");

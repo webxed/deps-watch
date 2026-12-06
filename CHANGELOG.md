@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.21.2 - 2026-12-06
+Audit polish from audit #19.
+
+- `--audit` treats only concrete versions as versions: ranges such as `1.x` or
+  `1.2.*` no longer cause pointless registry 404s and can no longer attach a
+  misleading license. Semver-ish shapes like `2024.1` and `1.0rc1` still pass.
+- The text and HTML reports no longer repeat a maintenance advisory: it is
+  counted in the AUDIT summary but listed once, under SECURITY.
+- The audit stage logs how many metadata lookups it will make, so a
+  `--transitive` run on a large lockfile is predictable; the help and README
+  note that metadata checks are network-bound (one lookup per dependency).
+
 ## 1.21.1 - 2026-12-06
 Audit implies security in the scan layer.
 

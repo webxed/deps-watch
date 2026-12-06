@@ -223,6 +223,7 @@ deps-watch /path/to/project --security
 deps-watch /path/to/project --security --transitive
 
 # consolidated audit: advisories, yanked/deprecated, licenses (implies --security)
+# metadata checks are network-bound: one lookup per dependency (--transitive is heavier)
 deps-watch /path/to/project --audit
 deps-watch /path/to/project --audit --transitive
 deps-watch /path/to/project --audit --deny-license GPL-3.0,AGPL-3.0 --fail-on-audit
