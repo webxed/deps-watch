@@ -22,6 +22,9 @@ const QUEUE_CAPACITY: usize = 64;
 /// shared scan state, so a busy pool must not delay them.
 const FAST_METHODS: &[&str] = &["ping", "initialize", "tools/list"];
 
+/// Serialize aging-state load/touch/save across worker threads.
+static STATE_LOCK: Mutex<()> = Mutex::new(());
+
 /// Run the MCP server on stdin/stdout until EOF, then wait for in-flight work.
 ///
 /// Requests are dispatched to a fixed worker pool, so a long scan never blocks
@@ -168,7 +171,8 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "waivers": { "type": "string", "description": "Path to a waivers TOML file; active waivers are suppressed from the delta and reported" },
                         "baseline": { "type": "string", "description": "Path to a previous --json report; adds a delta block" },
                         "max_age_days": { "type": "integer", "description": "With state: report findings older than this many days" },
-                        "state": { "type": "string", "description": "Path to an incremental state file used for aging" }
+                        "state": { "type": "string", "description": "Path to an incremental state file used for aging" },
+                        "format": { "type": "string", "enum": ["json", "sarif", "cyclonedx", "html"], "description": "Response format (default json)" }
                     },
                     "required": ["project"]
                 }
@@ -262,6 +266,7 @@ fn call_tool(params: Option<&Value>) -> Value {
             };
 
             // Baseline delta.
+            let mut delta_typed: Option<crate::delta::Delta> = None;
             if let Some(path) = args.get("baseline").and_then(|x| x.as_str()) {
                 if let Ok(text) = std::fs::read_to_string(path) {
                     if let Ok(raw) = serde_json::from_str::<Value>(&text) {
@@ -270,16 +275,19 @@ fn call_tool(params: Option<&Value>) -> Value {
                             if let Some(obj) = value.as_object_mut() {
                                 obj.insert("delta".to_string(), delta.to_json());
                             }
+                            delta_typed = Some(delta);
                         }
                     }
                 }
             }
 
             // Aging, persisted in the caller-provided state file.
+            let mut aging_typed: Option<Value> = None;
             if let (Some(days), Some(path)) = (
                 args.get("max_age_days").and_then(|x| x.as_u64()),
                 args.get("state").and_then(|x| x.as_str()),
             ) {
+                let _guard = STATE_LOCK.lock().unwrap();
                 let mut state =
                     crate::state::State::load(Path::new(path), crate::state::DEFAULT_TTL_SECS);
                 let findings = crate::delta::findings(&report);
@@ -301,15 +309,32 @@ fn call_tool(params: Option<&Value>) -> Value {
                         }));
                     }
                 }
+                let doc = json!({ "max_age_days": days, "aged": aged });
                 if let Some(obj) = value.as_object_mut() {
-                    obj.insert(
-                        "aging".to_string(),
-                        json!({ "max_age_days": days, "aged": aged }),
-                    );
+                    obj.insert("aging".to_string(), doc.clone());
                 }
+                aging_typed = Some(doc);
             }
 
-            let text = serde_json::to_string_pretty(&value).unwrap_or_default();
+            let format = args
+                .get("format")
+                .and_then(|x| x.as_str())
+                .unwrap_or("json")
+                .to_ascii_lowercase();
+            let text = match format.as_str() {
+                "sarif" => serde_json::to_string_pretty(&crate::export::sarif(&report, project))
+                    .unwrap_or_default(),
+                "cyclonedx" => serde_json::to_string_pretty(&crate::export::cyclonedx(&report))
+                    .unwrap_or_default(),
+                "html" => crate::export::html(
+                    &report,
+                    project,
+                    delta_typed.as_ref(),
+                    aging_typed.as_ref(),
+                    &active_waivers,
+                ),
+                _ => serde_json::to_string_pretty(&value).unwrap_or_default(),
+            };
             json!({ "content": [{ "type": "text", "text": text }] })
         }
         _ => {
@@ -371,6 +396,26 @@ mod tests {
         assert!(value.get("delta").is_some());
         assert_eq!(value["waivers"]["active"].as_array().unwrap().len(), 1);
         assert!(value.get("aging").is_some());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn tool_supports_export_formats() {
+        let dir = temp_project("formats");
+        let cases = [
+            ("html", "<!doctype html>"),
+            ("cyclonedx", "\"bomFormat\""),
+            ("sarif", "\"version\": \"2.1.0\""),
+        ];
+        for (format, needle) in cases {
+            let params = json!({
+                "name": "scan_dependencies",
+                "arguments": { "project": dir.to_str().unwrap(), "format": format }
+            });
+            let out = call_tool(Some(&params));
+            let text = out["content"][0]["text"].as_str().unwrap();
+            assert!(text.contains(needle), "{format}: {text}");
+        }
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.12.0 - 2026-12-05
+MCP exports and safer state.
+
+- `scan_dependencies` accepts `format` (`json`, `sarif`, `cyclonedx`, `html`),
+  so MCP clients get the same exporters as the CLI.
+- Aging state load/touch/save is serialized across MCP worker threads, so
+  concurrent calls cannot lose `first_seen` timestamps to last-writer-wins.
+
 ## 1.11.0 - 2026-12-05
 SBOM diffing.
 
