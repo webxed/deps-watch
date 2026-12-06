@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.13.0 - 2026-12-05
+Version-aware SBOM diff.
+
+- `--sbom-diff` now distinguishes `updated` components (`name`, `from`, `to`)
+  from `added`/`removed`, so a version bump is no longer reported as remove +
+  add.
+
+## 1.12.0 - 2026-12-05
+Version-aware SBOM diff.
+
+- `--sbom-diff` now reports `updated` components (`from`/`to`) separately from
+  `added`/`removed`, so a version bump is no longer a remove+add pair.
+
 ## 1.12.0 - 2026-12-05
 MCP exports and safer state.
 

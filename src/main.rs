@@ -905,9 +905,10 @@ fn main() {
         }
         if let Some(diff) = &sbom_diff {
             println!(
-                "sbom diff: {} added, {} removed, {} unchanged",
+                "sbom diff: {} added, {} removed, {} updated, {} unchanged",
                 diff["added"].as_array().map_or(0, |a| a.len()),
                 diff["removed"].as_array().map_or(0, |a| a.len()),
+                diff["updated"].as_array().map_or(0, |a| a.len()),
                 diff["unchanged"],
             );
         }

@@ -4,7 +4,7 @@ use crate::delta::{self, Finding};
 use crate::model::Dep;
 use crate::scan::Report;
 use serde_json::{Value, json};
-use std::collections::BTreeSet;
+use std::collections::BTreeMap;
 
 /// SARIF 2.1.0 document for the security findings in `report`.
 pub fn sarif(report: &Report, project: &str) -> Value {
@@ -246,20 +246,39 @@ pub fn sbom_diff(old: &Value, report: &Report) -> Value {
 
 /// Component-level diff between an old CycloneDX document and `deps`.
 pub fn sbom_diff_components(old: &Value, deps: &[Dep]) -> Value {
-    let old_set = component_set(old);
-    let new_set: BTreeSet<(String, String)> = deps
+    let old_map = component_map(old);
+    let new_map: BTreeMap<String, String> = deps
         .iter()
         .filter(|dep| !dep.current.is_empty())
         .map(|dep| (dep.name.clone(), dep.current.clone()))
         .collect();
-    let entry = |(name, version): &(String, String)| json!({ "name": name, "version": version });
-    let added: Vec<_> = new_set.difference(&old_set).map(entry).collect();
-    let removed: Vec<_> = old_set.difference(&new_set).map(entry).collect();
-    let unchanged = new_set.intersection(&old_set).count();
-    json!({ "added": added, "removed": removed, "unchanged": unchanged })
+    let mut added = Vec::new();
+    let mut removed = Vec::new();
+    let mut updated = Vec::new();
+    let mut unchanged = 0usize;
+    for (name, version) in &new_map {
+        match old_map.get(name) {
+            None => added.push(json!({ "name": name, "version": version })),
+            Some(old_version) if old_version == version => unchanged += 1,
+            Some(old_version) => {
+                updated.push(json!({ "name": name, "from": old_version, "to": version }))
+            }
+        }
+    }
+    for (name, version) in &old_map {
+        if !new_map.contains_key(name) {
+            removed.push(json!({ "name": name, "version": version }));
+        }
+    }
+    json!({
+        "added": added,
+        "removed": removed,
+        "updated": updated,
+        "unchanged": unchanged,
+    })
 }
 
-fn component_set(document: &Value) -> BTreeSet<(String, String)> {
+fn component_map(document: &Value) -> BTreeMap<String, String> {
     document["components"]
         .as_array()
         .map(|components| {
@@ -347,7 +366,28 @@ mod tests {
         let diff = sbom_diff_components(&old, &now);
         assert_eq!(diff["added"][0]["name"], "c");
         assert_eq!(diff["removed"][0]["name"], "b");
+        assert_eq!(diff["updated"].as_array().unwrap().len(), 0);
         assert_eq!(diff["unchanged"], 1);
+    }
+
+    #[test]
+    fn sbom_diff_reports_version_updates() {
+        let dep = |name: &str, version: &str| Dep {
+            ecosystem: "cargo",
+            name: name.to_string(),
+            current: version.to_string(),
+            file: "Cargo.toml".to_string(),
+            indirect: false,
+        };
+        let old = cyclonedx_from(&[dep("a", "1.0.0")]);
+        let now = [dep("a", "2.0.0")];
+        let diff = sbom_diff_components(&old, &now);
+        assert_eq!(diff["updated"][0]["name"], "a");
+        assert_eq!(diff["updated"][0]["from"], "1.0.0");
+        assert_eq!(diff["updated"][0]["to"], "2.0.0");
+        assert_eq!(diff["added"].as_array().unwrap().len(), 0);
+        assert_eq!(diff["removed"].as_array().unwrap().len(), 0);
+        assert_eq!(diff["unchanged"], 0);
     }
 
     #[test]

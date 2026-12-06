@@ -129,10 +129,11 @@
       "type": "object",
       "description": "Present with --sbom-diff: components added/removed since a previous CycloneDX document.",
       "additionalProperties": false,
-      "required": ["added", "removed", "unchanged"],
+      "required": ["added", "removed", "updated", "unchanged"],
       "properties": {
         "added": { "type": "array", "items": { "$ref": "#/$defs/component" } },
         "removed": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+        "updated": { "type": "array", "items": { "$ref": "#/$defs/component_update" } },
         "unchanged": { "type": "integer", "minimum": 0 }
       }
     },
@@ -214,6 +215,16 @@
       "properties": {
         "name": { "type": "string" },
         "version": { "type": "string" }
+      }
+    },
+    "component_update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "from", "to"],
+      "properties": {
+        "name": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" }
       }
     }
   }
