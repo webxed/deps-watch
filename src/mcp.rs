@@ -213,7 +213,7 @@ fn call_tool(params: Option<&Value>) -> Value {
                 .get("include_changelogs")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
-            let mut with_security = args
+            let with_security = args
                 .get("include_security")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
@@ -221,9 +221,6 @@ fn call_tool(params: Option<&Value>) -> Value {
                 .get("include_audit")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
-            if with_audit {
-                with_security = true;
-            }
             let deny_license: Vec<String> = args
                 .get("deny_license")
                 .and_then(|x| x.as_str())
@@ -262,6 +259,8 @@ fn call_tool(params: Option<&Value>) -> Value {
                 audit: with_audit,
                 deny_license,
             };
+            // Same invariant as the CLI: `--audit` implies OSV advisories.
+            let with_security = opts.security_enabled();
             let report = scan::run(Path::new(project), &opts);
             crate::cache::save();
             crate::changelog::save();

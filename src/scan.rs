@@ -774,13 +774,29 @@ pub fn to_text(report: &Report) -> String {
             audit.errors,
             if audit.truncated { ", truncated" } else { "" }
         ));
+        // Advisory-derived findings mirror `report.security`; the unmaintained
+        // detail is shown only when security did not surface that advisory
+        // (for example a hand-edited state or an old baseline).
+        let security_ids: std::collections::HashSet<(&str, &str, &str)> = report
+            .security
+            .iter()
+            .flat_map(|f| {
+                f.vulns
+                    .iter()
+                    .map(move |v| (f.ecosystem, f.name.as_str(), v.id.as_str()))
+            })
+            .collect();
         for finding in &audit.findings {
-            // Advisories and maintenance notices already have a SECURITY line.
-            if matches!(
-                finding.kind,
-                crate::audit::Kind::Advisory | crate::audit::Kind::Unmaintained
-            ) {
+            if finding.kind == crate::audit::Kind::Advisory {
                 continue;
+            }
+            if finding.kind == crate::audit::Kind::Unmaintained {
+                let already_shown = finding.id.as_deref().is_some_and(|id| {
+                    security_ids.contains(&(finding.ecosystem, finding.name.as_str(), id))
+                });
+                if already_shown {
+                    continue;
+                }
             }
             let tag = if finding.indirect {
                 " (transitive)"
@@ -871,8 +887,28 @@ mod tests {
         assert!(text.contains("1 unmaintained"), "count is kept: {text}");
         assert!(text.contains("yanked"), "registry detail is listed: {text}");
         assert!(
-            !text.contains("`demo` is unmaintained"),
-            "the maintenance advisory belongs to SECURITY: {text}"
+            text.contains("AUDIT [cargo] demo 1.0.0: unmaintained"),
+            "without a SECURITY line the audit carries the detail: {text}"
+        );
+
+        // With the same advisory in security, the AUDIT detail disappears.
+        report.security = vec![crate::model::SecurityFinding {
+            ecosystem: "cargo",
+            name: "demo".to_string(),
+            current: "1.0.0".to_string(),
+            indirect: false,
+            vulns: vec![Vuln {
+                id: "RUSTSEC-1".to_string(),
+                summary: "`demo` is unmaintained".to_string(),
+                aliases: vec![],
+                severity: None,
+            }],
+        }];
+        let text = to_text(&report);
+        assert!(text.contains("SECURITY [cargo] demo 1.0.0"), "{text}");
+        assert!(
+            !text.contains("AUDIT [cargo] demo 1.0.0: unmaintained"),
+            "the SECURITY line owns the detail: {text}"
         );
     }
 

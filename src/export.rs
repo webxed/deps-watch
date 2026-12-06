@@ -274,10 +274,25 @@ pub fn html(
             audit.errors,
             if audit.truncated { " · TIMED OUT" } else { "" }
         ));
+        let security_ids: BTreeSet<(&str, &str, &str)> = report
+            .security
+            .iter()
+            .flat_map(|f| {
+                f.vulns
+                    .iter()
+                    .map(move |v| (f.ecosystem, f.name.as_str(), v.id.as_str()))
+            })
+            .collect();
         let flagged: Vec<&crate::audit::Finding> = audit
             .findings
             .iter()
-            .filter(|finding| !matches!(finding.kind, Kind::Advisory | Kind::Unmaintained))
+            .filter(|finding| match finding.kind {
+                Kind::Advisory => false,
+                Kind::Unmaintained => finding.id.as_deref().is_none_or(|id| {
+                    !security_ids.contains(&(finding.ecosystem, finding.name.as_str(), id))
+                }),
+                _ => true,
+            })
             .collect();
         if flagged.is_empty() {
             out.push_str("<p>None.</p>");
@@ -568,6 +583,59 @@ mod tests {
         assert!(doc.contains("transitive"), "indirect scope is shown");
         assert!(doc.contains("<h3>Licenses</h3>"));
         assert!(doc.contains("MIT"));
+    }
+
+    #[test]
+    fn html_lists_unmaintained_only_when_security_does_not() {
+        let mut report = audited_report();
+        report
+            .audit
+            .as_mut()
+            .unwrap()
+            .findings
+            .push(crate::audit::Finding {
+                ecosystem: "cargo",
+                name: "u".to_string(),
+                version: "1.0.0".to_string(),
+                kind: Kind::Unmaintained,
+                id: Some("RUSTSEC-1".to_string()),
+                detail: "`u` is unmaintained".to_string(),
+                severity: None,
+                indirect: false,
+            });
+        let row = "<td>cargo</td><td>u</td><td>1.0.0</td><td>unmaintained</td>";
+        let doc = html(
+            &report,
+            "demo",
+            None,
+            None,
+            &std::collections::BTreeSet::new(),
+        );
+        assert!(doc.contains(row), "shown without a SECURITY row: {doc}");
+
+        report.security.push(crate::model::SecurityFinding {
+            ecosystem: "cargo",
+            name: "u".to_string(),
+            current: "1.0.0".to_string(),
+            indirect: false,
+            vulns: vec![crate::model::Vuln {
+                id: "RUSTSEC-1".to_string(),
+                summary: "`u` is unmaintained".to_string(),
+                aliases: vec![],
+                severity: None,
+            }],
+        });
+        let doc = html(
+            &report,
+            "demo",
+            None,
+            None,
+            &std::collections::BTreeSet::new(),
+        );
+        assert!(
+            !doc.contains(row),
+            "the SECURITY table owns the detail: {doc}"
+        );
     }
 
     #[test]

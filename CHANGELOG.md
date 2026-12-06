@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.21.4 - 2026-12-06
+Single source for audit/security and unmaintained visibility.
+
+- The CLI and MCP now derive the "is security on" flag from
+  `Options::security_enabled()`, so `--audit` implies advisories in one place
+  instead of two (the scan layer and each front end).
+- The text and HTML reports show an unmaintained finding once: in SECURITY when
+  the advisory is there, otherwise in the AUDIT table (a hand-edited state or an
+  old baseline can carry an audit block without security findings).
+
 ## 1.21.3 - 2026-12-06
 Audit graph and version parsing.
 

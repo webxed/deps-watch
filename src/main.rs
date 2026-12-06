@@ -569,10 +569,6 @@ fn main() {
                 .collect();
         }
     }
-    if audit {
-        // The audit folds in OSV advisories; make sure they are fetched.
-        security = true;
-    }
     if fail_on_audit && !audit {
         eprintln!("hint: --fail-on-audit has no effect without --audit");
     }
@@ -672,6 +668,9 @@ fn main() {
         audit,
         deny_license: deny_license.clone(),
     };
+    // `--audit` implies OSV lookups in `scan::run`; keep the hints and the
+    // state bookkeeping on that same source of truth.
+    let security = opts.security_enabled();
     // Incremental state: `--state FILE`, or `--incremental` (default location).
     let mut state_path = state_file.map(std::path::PathBuf::from).or_else(|| {
         if !incremental {
