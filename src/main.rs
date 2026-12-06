@@ -47,6 +47,10 @@ OPTIONS
   --format FMT         output format: text (default), json, sarif, cyclonedx, html
   --max-age-days N     flag findings older than N days (needs --state)
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
+  --audit              consolidated audit: advisories, yanked/deprecated versions,
+                       licenses (implies --security; metadata: cargo, npm, pypi)
+  --deny-license LIST  with --audit: flag licenses matching LIST (comma-separated)
+  --fail-on-audit      exit 4 when --audit reports any finding
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
   --fail-on-new        exit 4 when --baseline reports new findings
   --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
@@ -323,6 +327,7 @@ fn main() {
         "--host-gap-ms",
         "--state",
         "--state-ttl",
+        "--deny-license",
     ];
     let mut expanded: Vec<String> = Vec::with_capacity(args.len());
     for a in &args {
@@ -367,10 +372,13 @@ fn main() {
     let mut output_format: Option<String> = None;
     let mut max_age_days: Option<u64> = None;
     let mut adaptive_aging = false;
+    let mut audit = false;
+    let mut deny_license: Vec<String> = Vec::new();
     let mut host_gap_ms: Option<u64> = None;
     let mut no_discover_mirrors = false;
     let mut no_mirrors_set = false;
     let mut fail_on_new = false;
+    let mut fail_on_audit = false;
     let mut fail_on_severity: Option<String> = None;
 
     let mut i = 0;
@@ -380,6 +388,18 @@ fn main() {
             "--changelogs" => changelogs = true,
             "--security" => security = true,
             "--adaptive-aging" => adaptive_aging = true,
+            "--audit" => audit = true,
+            "--deny-license" => match next_value(&args, &mut i) {
+                Some(value) => {
+                    deny_license = value
+                        .split(',')
+                        .map(str::trim)
+                        .filter(|token| !token.is_empty())
+                        .map(String::from)
+                        .collect();
+                }
+                None => eprintln!("hint: --deny-license expects a comma-separated list; ignoring"),
+            },
             "--transitive" => transitive = true,
             "--usage" => usage = true,
             "--quiet" | "-q" => quiet = true,
@@ -470,6 +490,7 @@ fn main() {
                 no_mirrors_set = true;
             }
             "--fail-on-new" => fail_on_new = true,
+            "--fail-on-audit" => fail_on_audit = true,
             "--fail-on-severity" => match next_value(&args, &mut i) {
                 Some(v) => match deps_watch::policy::Severity::parse(v) {
                     Some(_) => fail_on_severity = Some(v.to_string()),
@@ -536,6 +557,26 @@ fn main() {
     if !adaptive_aging {
         adaptive_aging = cfg.adaptive_aging.unwrap_or(false);
     }
+    if deny_license.is_empty() {
+        if let Some(list) = cfg.deny_license.clone() {
+            deny_license = list
+                .split(',')
+                .map(str::trim)
+                .filter(|token| !token.is_empty())
+                .map(String::from)
+                .collect();
+        }
+    }
+    if audit {
+        // The audit folds in OSV advisories; make sure they are fetched.
+        security = true;
+    }
+    if fail_on_audit && !audit {
+        eprintln!("hint: --fail-on-audit has no effect without --audit");
+    }
+    if !deny_license.is_empty() && !audit {
+        eprintln!("hint: --deny-license has no effect without --audit");
+    }
     if host_gap_ms.is_none() {
         host_gap_ms = cfg.host_gap_ms;
     }
@@ -564,6 +605,10 @@ fn main() {
     }
     if portfolio.is_some() && !matches!(output.as_str(), "text" | "json") {
         eprintln!("hint: --format {output} is not supported with --portfolio");
+        std::process::exit(2);
+    }
+    if audit && portfolio.is_some() {
+        eprintln!("hint: --audit is not supported with --portfolio");
         std::process::exit(2);
     }
 
@@ -622,6 +667,8 @@ fn main() {
         deadline,
         timeout_secs: Some(timeout_secs),
         usage,
+        audit,
+        deny_license: deny_license.clone(),
     };
     // Incremental state: `--state FILE`, or `--incremental` (default location).
     let mut state_path = state_file.map(std::path::PathBuf::from).or_else(|| {
@@ -901,6 +948,14 @@ fn main() {
             if deps_watch::policy::severity_violation(&findings, level) {
                 eprintln!("policy: finding at or above severity `{level}`");
                 violated = true;
+            }
+        }
+        if fail_on_audit {
+            if let Some(audit_report) = &report.audit {
+                if !audit_report.findings.is_empty() {
+                    eprintln!("policy: {} audit finding(s)", audit_report.findings.len());
+                    violated = true;
+                }
             }
         }
         violated

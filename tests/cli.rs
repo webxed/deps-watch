@@ -389,3 +389,16 @@ fn exit_code_1_on_registry_errors() {
     assert!(stderr.contains("ERROR"), "stderr: {stderr}");
     assert!(stderr.contains("1 errors"), "stderr: {stderr}");
 }
+
+#[test]
+fn audit_with_portfolio_is_rejected() {
+    let dir = tmp_project();
+    let path = dir.to_str().unwrap();
+    let out = run(&[path, "--audit", "--portfolio", path]);
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        stderr.contains("--audit is not supported with --portfolio"),
+        "stderr: {stderr}"
+    );
+}

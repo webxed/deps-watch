@@ -132,12 +132,14 @@ pub fn now_secs() -> u64 {
 /// Options that change what a report contains (and so invalidate a cached one).
 pub fn options_signature(opts: &scan::Options) -> String {
     format!(
-        "v{}-{}{}{}{}|p:{}|s:{}",
+        "v{}-{}{}{}{}{}|d:{}|p:{}|s:{}",
         env!("CARGO_PKG_VERSION"),
         if opts.security { "s" } else { "-" },
         if opts.transitive { "t" } else { "-" },
         if opts.changelogs { "c" } else { "-" },
         if opts.usage { "u" } else { "-" },
+        if opts.audit { "a" } else { "-" },
+        opts.deny_license.join(","),
         crate::http::proxy_signature(),
         crate::registry::source_signature(),
     )
@@ -145,7 +147,13 @@ pub fn options_signature(opts: &scan::Options) -> String {
 
 /// A report may be reused only when it is complete and error-free.
 pub fn is_cacheable(report: &Report) -> bool {
-    report.errors == 0 && report.security_errors == 0 && !report.timed_out
+    report.errors == 0
+        && report.security_errors == 0
+        && !report.timed_out
+        && report
+            .audit
+            .as_ref()
+            .is_none_or(|audit| audit.errors == 0 && !audit.truncated)
 }
 
 fn is_manifest(name: &str) -> bool {
@@ -575,6 +583,7 @@ mod tests {
             timed_out: false,
             unused: Vec::new(),
             usage_complete: true,
+            audit: None,
         }
     }
 
@@ -643,6 +652,15 @@ mod tests {
         assert_ne!(base, security);
         assert_ne!(base, usage);
         assert_ne!(security, usage);
+
+        let audit = options_signature(&Options {
+            audit: true,
+            deny_license: vec!["MIT".to_string()],
+            ..Options::default()
+        });
+        assert_ne!(base, audit);
+        assert_ne!(security, audit);
+        assert_ne!(usage, audit);
     }
 
     #[test]

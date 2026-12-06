@@ -469,6 +469,7 @@ mod tests {
                 timed_out: false,
                 unused: Vec::new(),
                 usage_complete: true,
+                audit: None,
             },
         }
     }
@@ -648,6 +649,7 @@ mod tests {
                 timed_out: false,
                 unused: Vec::new(),
                 usage_complete: true,
+                audit: None,
             },
         }
     }

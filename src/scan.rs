@@ -25,6 +25,10 @@ pub struct Options {
     pub deadline: Option<Instant>,
     /// Count source references per dependency (`--usage`).
     pub usage: bool,
+    /// Consolidated audit (`--audit`): advisories, yanked/deprecated, licenses.
+    pub audit: bool,
+    /// License identifiers to deny in the audit (`--deny-license`).
+    pub deny_license: Vec<String>,
     /// Per-request network timeout for this scan only (`None` = process default).
     /// Applied per worker thread, so concurrent scans never share it.
     pub timeout_secs: Option<u64>,
@@ -45,6 +49,8 @@ pub struct Report {
     /// False when the usage scan could not read the whole tree, so `unused` is
     /// a hint rather than a verdict. Always true when `--usage` is off.
     pub usage_complete: bool,
+    /// Consolidated audit (`--audit`), `None` when the flag is off.
+    pub audit: Option<crate::audit::Report>,
 }
 
 fn workers() -> usize {
@@ -367,6 +373,31 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         log(format!("      done in {:.2}s", t.elapsed().as_secs_f64()));
     }
 
+    // Stage 5: consolidated audit. `--audit` implies `--security` (the CLI
+    // sets it), so the advisories are already in `security_findings`.
+    let audit = if opts.audit {
+        let t = Instant::now();
+        log("[audit] checking yanked/deprecated versions and licenses...".into());
+        let audit = crate::audit::run(
+            &deps,
+            &security_findings,
+            &opts.deny_license,
+            opts.timeout_secs,
+            opts.deadline,
+        );
+        log(format!(
+            "      done: {} finding(s), {} license(s) checked, {} error(s){} in {:.2}s",
+            audit.findings.len(),
+            audit.licenses.len(),
+            audit.errors,
+            if audit.truncated { ", truncated" } else { "" },
+            t.elapsed().as_secs_f64()
+        ));
+        Some(audit)
+    } else {
+        None
+    };
+
     let timed_out = truncated.load(Ordering::Relaxed);
     log(format!(
         "== done in {:.2}s | deps {total} | outdated {} | security {} | errors {} ==",
@@ -386,6 +417,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         timed_out,
         unused: if opts.usage { unused_deps } else { Vec::new() },
         usage_complete: !opts.usage || usage_complete,
+        audit,
     }
 }
 
@@ -533,6 +565,10 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
             })
         })
         .collect::<Option<Vec<_>>>()?;
+    let audit = v
+        .get("audit")
+        .filter(|a| !a.is_null())
+        .and_then(crate::audit::from_json);
     Some(Report {
         project: v.get("project")?.as_str()?.to_string(),
         total: v.get("total")?.as_u64()? as usize,
@@ -549,6 +585,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
             .get("usage_complete")
             .and_then(|t| t.as_bool())
             .unwrap_or(true),
+        audit,
     })
 }
 
@@ -583,6 +620,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             }),
         })).collect::<Vec<_>>(),
         "usage_complete": report.usage_complete,
+        "audit": report.audit.as_ref().map(crate::audit::to_json),
         "unused": report.unused.iter().map(|u| serde_json::json!({
             "ecosystem": u.ecosystem,
             "name": u.name,
@@ -705,6 +743,39 @@ pub fn to_text(report: &Report) -> String {
             out.push_str(&format!("    - {} {}: {}\n", v.id, sev, v.summary));
         }
     }
+    if let Some(audit) = &report.audit {
+        out.push_str(&format!(
+            "  AUDIT: {} advisories · {} unmaintained · {} yanked · {} deprecated · {} license findings ({} license(s) checked, {} error(s){})\n",
+            audit.count(crate::audit::Kind::Advisory),
+            audit.count(crate::audit::Kind::Unmaintained),
+            audit.count(crate::audit::Kind::Yanked),
+            audit.count(crate::audit::Kind::Deprecated),
+            audit.count(crate::audit::Kind::License),
+            audit.licenses.len(),
+            audit.errors,
+            if audit.truncated { ", truncated" } else { "" }
+        ));
+        for finding in &audit.findings {
+            // Advisories already have a SECURITY line above.
+            if finding.kind == crate::audit::Kind::Advisory {
+                continue;
+            }
+            let tag = if finding.indirect {
+                " (transitive)"
+            } else {
+                ""
+            };
+            out.push_str(&format!(
+                "  AUDIT [{}] {} {}{}: {} — {}\n",
+                finding.ecosystem,
+                finding.name,
+                finding.version,
+                tag,
+                finding.kind.as_str(),
+                finding.detail
+            ));
+        }
+    }
     out
 }
 
@@ -774,6 +845,7 @@ mod tests {
                 current: "0.1.0".to_string(),
             }],
             usage_complete: true,
+            audit: None,
         };
         let j = to_json(&report);
         assert_eq!(j["total"], 2);

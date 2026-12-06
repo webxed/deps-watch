@@ -222,6 +222,10 @@ deps-watch /path/to/project --security
 # + security for the whole lockfile graph (transitive deps too)
 deps-watch /path/to/project --security --transitive
 
+# consolidated audit: advisories, yanked/deprecated, licenses (implies --security)
+deps-watch /path/to/project --audit
+deps-watch /path/to/project --audit --deny-license GPL-3.0,AGPL-3.0 --fail-on-audit
+
 # egress proxy (SOCKS5/SOCKS4a/HTTP/HTTPS) — or set HTTPS_PROXY / ALL_PROXY
 deps-watch /path/to/project --proxy socks5://user:pass@host:1080
 
@@ -286,6 +290,8 @@ expires = "2026-12-31"  # ISO date, UTC; omit for no expiry
 waivers = "security-waivers.toml"
 format = "sarif"
 max_age_days = 30
+adaptive_aging = false
+deny_license = "GPL-3.0, AGPL-3.0"
 host_gap_ms = 50
 no_discover_mirrors = true
 ```
@@ -296,6 +302,9 @@ no_discover_mirrors = true
 | `--json` | Machine-readable report on stdout; progress stays on stderr |
 | `--changelogs` | Fetch changelogs for outdated dependencies |
 | `--security` | Check OSV.dev advisories for the current versions |
+| `--audit` | Consolidated audit: advisories, unmaintained/yanked/deprecated deps, licenses (implies `--security`) |
+| `--deny-license LIST` | With `--audit`: flag licenses matching the comma-separated SPDX ids |
+| `--fail-on-audit` | Exit 4 when `--audit` reports any finding |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
 | `--waivers FILE` | Suppress waived fingerprints from the delta; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html` |
@@ -336,13 +345,14 @@ hint instead of failing hard.
 | 1 | some lookups failed (registry or OSV) |
 | 2 | invalid usage / bad arguments |
 | 3 | `--max-time` deadline truncated the scan |
-| 4 | policy violation (`--fail-on-new` / `--fail-on-severity`) |
+| 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit`) |
 
 ## MCP
 
 `deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes one tool,
 `scan_dependencies` with arguments `project`, `include_changelogs`,
-`include_security`, `include_transitive`, `include_usage`, `timeout_secs` and `max_time_secs`.
+`include_security`, `include_transitive`, `include_usage`, `include_audit`,
+`deny_license`, `timeout_secs` and `max_time_secs`.
 Requests are served on a bounded worker pool; `ping`, `initialize` and
 `tools/list` are answered on the reader thread, so they stay responsive even
 while every worker is busy scanning. The queue holds 64 pending requests, after

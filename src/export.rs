@@ -350,6 +350,7 @@ mod tests {
             timed_out: false,
             unused: vec![],
             usage_complete: true,
+            audit: None,
         }
     }
 

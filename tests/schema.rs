@@ -205,7 +205,7 @@ fn unknown_root_key_is_rejected() {
     let value = json!({
         "project": "p", "total": 0, "errors": 0, "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
-        "usage_complete": true, "surprise": 1
+        "usage_complete": true, "audit": null, "surprise": 1
     });
     assert!(
         validate(&value, &root, &root, "$").is_err(),
@@ -219,11 +219,40 @@ fn wrong_type_is_rejected() {
     let value = json!({
         "project": "p", "total": "many", "errors": 0, "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
-        "usage_complete": true
+        "usage_complete": true, "audit": null
     });
     assert!(
         validate(&value, &root, &root, "$").is_err(),
         "type mismatches must fail the contract"
+    );
+}
+
+#[test]
+fn audit_block_matches_schema() {
+    let root = schema();
+    let mut value = json!({
+        "project": "p", "total": 0, "errors": 0, "security_errors": 0,
+        "timed_out": false, "outdated": [], "security": [], "unused": [],
+        "usage_complete": true,
+        "audit": {
+            "findings": [{
+                "ecosystem": "cargo", "name": "x", "version": "1.0.0",
+                "kind": "yanked", "id": null, "detail": "d",
+                "severity": null, "indirect": false
+            }],
+            "licenses": [{
+                "ecosystem": "cargo", "name": "x", "version": "1.0.0", "license": "MIT"
+            }],
+            "errors": 0, "truncated": false
+        }
+    });
+    validate(&value, &root, &root, "$").expect("audit block must satisfy the schema");
+
+    // An undeclared key inside the audit block must fail the contract.
+    value["audit"]["extra"] = json!(true);
+    assert!(
+        validate(&value, &root, &root, "$").is_err(),
+        "undeclared audit keys must fail the contract"
     );
 }
 

@@ -166,6 +166,8 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "include_security": { "type": "boolean", "description": "Check security advisories (OSV.dev / RustSec) for current versions" },
                         "include_transitive": { "type": "boolean", "description": "Also check the whole lockfile dependency graph for advisories" },
                         "include_usage": { "type": "boolean", "description": "Report source references per dependency (where it is imported/used); deps with zero references are flagged unused" },
+                        "include_audit": { "type": "boolean", "description": "Consolidated audit: advisories, yanked/deprecated versions, licenses (implies include_security; metadata for cargo, npm, pypi)" },
+                        "deny_license": { "type": "string", "description": "With include_audit: comma-separated SPDX identifiers whose use is flagged" },
                         "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds for this call only (default 20)" },
                         "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items, an in-flight request is not interrupted; truncated scans report timed_out" },
                         "waivers": { "type": "string", "description": "Path to a waivers TOML file; active waivers are suppressed from the delta and reported" },
@@ -211,10 +213,28 @@ fn call_tool(params: Option<&Value>) -> Value {
                 .get("include_changelogs")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
-            let with_security = args
+            let mut with_security = args
                 .get("include_security")
                 .and_then(|x| x.as_bool())
                 .unwrap_or(false);
+            let with_audit = args
+                .get("include_audit")
+                .and_then(|x| x.as_bool())
+                .unwrap_or(false);
+            if with_audit {
+                with_security = true;
+            }
+            let deny_license: Vec<String> = args
+                .get("deny_license")
+                .and_then(|x| x.as_str())
+                .map(|list| {
+                    list.split(',')
+                        .map(str::trim)
+                        .filter(|token| !token.is_empty())
+                        .map(String::from)
+                        .collect()
+                })
+                .unwrap_or_default();
             let with_transitive = args
                 .get("include_transitive")
                 .and_then(|x| x.as_bool())
@@ -239,6 +259,8 @@ fn call_tool(params: Option<&Value>) -> Value {
                 deadline,
                 timeout_secs,
                 usage: with_usage,
+                audit: with_audit,
+                deny_license,
             };
             let report = scan::run(Path::new(project), &opts);
             crate::cache::save();

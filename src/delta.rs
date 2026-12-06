@@ -178,6 +178,7 @@ mod tests {
             timed_out: false,
             unused: Vec::new(),
             usage_complete: true,
+            audit: None,
         }
     }
 

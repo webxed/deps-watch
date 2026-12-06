@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.19.0 - 2026-12-06
+Consolidated dependency audit.
+
+- `--audit` (MCP `include_audit`) adds an `audit` block that folds OSV
+  advisories, maintenance advisories ("unmaintained"), yanked/deprecated
+  versions and licenses into one view. It implies `--security`.
+- Registry metadata comes from the per-version API of crates.io, the npm
+  registry and PyPI. The other ecosystems still contribute advisories; their
+  licenses are outside the metadata API and are simply not listed.
+- `--deny-license GPL-3.0,AGPL-3.0` (or `deny_license` in `.deps-watch.toml`)
+  turns a matching license into an audit finding. SPDX expressions are split
+  into identifiers, so `MIT OR Apache-2.0` matches `MIT` and `GPL-3.0` also
+  matches `GPL-3.0-only`.
+- `--fail-on-audit` exits 4 when the audit has any finding.
+- Metadata failures are counted in `audit.errors` and a `--max-time` cutoff
+  sets `audit.truncated`, so an outage never looks like a clean audit.
+- `--audit` with `--portfolio` is rejected (exit 2) instead of silently
+  auditing only some projects.
+
 ## 1.18.0 - 2026-12-06
 Per-project learned cadence.
 

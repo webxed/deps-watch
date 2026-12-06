@@ -5,7 +5,7 @@
   "description": "Report printed by `deps-watch <project> --json`. Progress goes to stderr; this document is on stdout.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security", "unused", "usage_complete"],
+  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security", "unused", "usage_complete", "audit"],
   "properties": {
     "project": { "type": "string", "description": "Absolute project path" },
     "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
@@ -124,6 +124,62 @@
           "current": { "type": "string" }
         }
       }
+    },
+    "audit": {
+      "description": "Present with --audit: consolidated advisories, maintenance/registry findings and licenses. Null otherwise.",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["findings", "licenses", "errors", "truncated"],
+          "properties": {
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ecosystem", "name", "version", "kind", "id", "detail", "severity", "indirect"],
+                "properties": {
+                  "ecosystem": {
+                    "type": "string",
+                    "enum": ["cargo", "pypi", "pub", "npm", "go", "composer", "nuget", "ruby", "maven"]
+                  },
+                  "name": { "type": "string" },
+                  "version": { "type": "string" },
+                  "kind": {
+                    "type": "string",
+                    "enum": ["advisory", "unmaintained", "yanked", "deprecated", "license"]
+                  },
+                  "id": { "type": ["string", "null"], "description": "OSV id for advisories; null for registry findings" },
+                  "detail": { "type": "string" },
+                  "severity": { "type": ["string", "null"] },
+                  "indirect": { "type": "boolean" }
+                }
+              }
+            },
+            "licenses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ecosystem", "name", "version", "license"],
+                "properties": {
+                  "ecosystem": {
+                    "type": "string",
+                    "enum": ["cargo", "pypi", "pub", "npm", "go", "composer", "nuget", "ruby", "maven"]
+                  },
+                  "name": { "type": "string" },
+                  "version": { "type": "string" },
+                  "license": { "type": ["string", "null"] }
+                }
+              }
+            },
+            "errors": { "type": "integer", "minimum": 0 },
+            "truncated": { "type": "boolean" }
+          }
+        },
+        { "type": "null" }
+      ]
     },
     "sbom_diff": {
       "type": "object",
