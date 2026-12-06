@@ -393,7 +393,7 @@ impl State {
 ///
 /// Backed by an exclusively created `<state>.lock` file: no unsafe syscalls, so
 /// it works on every platform the crate supports. A lock older than
-/// [`LOCK_STALE`] is treated as abandoned and replaced.
+/// `LOCK_STALE` is treated as abandoned and replaced.
 pub struct Lock {
     path: PathBuf,
 }
