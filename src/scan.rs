@@ -96,8 +96,7 @@ fn usage_for(
 /// Direct deps plus (optionally) the whole lockfile graph, de-duplicated.
 fn security_targets(
     deps: &[crate::model::Dep],
-    project: &Path,
-    transitive: bool,
+    graph: &[manifest::TransDep],
 ) -> Vec<(&'static str, String, String, bool)> {
     let mut out = Vec::new();
     let mut seen = std::collections::HashSet::new();
@@ -110,12 +109,10 @@ fn security_targets(
             out.push((d.ecosystem, d.name.clone(), d.current.clone(), false));
         }
     }
-    if transitive {
-        for t in manifest::transitive(project) {
-            let key = (t.ecosystem, t.name.to_lowercase(), t.version.clone());
-            if seen.insert(key) {
-                out.push((t.ecosystem, t.name, t.version, true));
-            }
+    for t in graph {
+        let key = (t.ecosystem, t.name.to_lowercase(), t.version.clone());
+        if seen.insert(key) {
+            out.push((t.ecosystem, t.name.clone(), t.version.clone(), true));
         }
     }
     out
@@ -277,12 +274,20 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         t.elapsed().as_secs_f64()
     ));
 
+    // The lockfile graph feeds both the security stage and the audit; parse it
+    // once.
+    let graph = if opts.transitive && opts.security_enabled() {
+        manifest::transitive(project)
+    } else {
+        Vec::new()
+    };
+
     // Stage 3: security advisories (`--audit` implies `--security`).
     let t = Instant::now();
     let sec_errors = AtomicUsize::new(0);
     let security_findings = if opts.security_enabled() {
         log("[3/4] checking security advisories (OSV.dev, batched)...".into());
-        let targets = security_targets(&deps, project, opts.transitive);
+        let targets = security_targets(&deps, &graph);
         let total_sec = targets.len();
         // The batched layer wants OSV-style (ecosystem, name, version); the
         // `indirect` flag is kept aside for the finding we build below.
@@ -387,18 +392,13 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // sets it), so the advisories are already in `security_findings`.
     let audit = if opts.audit {
         let t = Instant::now();
-        let transitive = if opts.transitive {
-            crate::manifest::transitive(project)
-        } else {
-            Vec::new()
-        };
-        let planned = crate::audit::metadata_targets(&deps, &transitive).len();
+        let targets = crate::audit::metadata_targets(&deps, &graph);
         log(format!(
-            "[audit] {planned} metadata lookup(s) for yanked/deprecated/license..."
+            "[audit] {} metadata lookup(s) for yanked/deprecated/license...",
+            targets.len()
         ));
         let audit = crate::audit::run(
-            &deps,
-            &transitive,
+            &targets,
             &security_findings,
             &opts.deny_license,
             opts.timeout_secs,

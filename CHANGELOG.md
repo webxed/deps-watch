@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.21.3 - 2026-12-06
+Audit graph and version parsing.
+
+- `--audit --transitive` parses the lockfile graph once: `scan::run` builds it,
+  feeds the security stage and passes precomputed metadata targets
+  (`audit::Target`) to the audit, so `manifest::transitive` and
+  `metadata_targets` no longer run twice.
+- `looks_like_version` strips a single leading `v`/`V` and requires the first
+  character to be a digit, so `V1.2.3` is normalized while `vv1.2` is rejected.
+
 ## 1.21.2 - 2026-12-06
 Audit polish from audit #19.
 

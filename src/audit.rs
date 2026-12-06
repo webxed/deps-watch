@@ -88,6 +88,15 @@ pub struct License {
     pub indirect: bool,
 }
 
+/// One registry metadata lookup for the audit.
+#[derive(Debug, Clone)]
+pub struct Target {
+    pub ecosystem: &'static str,
+    pub name: String,
+    pub version: String,
+    pub indirect: bool,
+}
+
 /// Result of one audit run.
 #[derive(Debug, Clone, Default)]
 pub struct Report {
@@ -138,14 +147,22 @@ fn license_denied(license: &str, denied: &str) -> bool {
 /// (`1.x`, `*`) is not a version, and asking a registry about it would produce
 /// a misleading license. Semver-ish shapes like `1.0rc1` and `2024.1` pass.
 fn looks_like_version(value: &str) -> bool {
-    let value = value.trim().trim_start_matches('v');
-    let core = value.split(['-', '+']).next().unwrap_or(value);
-    !core.is_empty()
-        && core.split('.').all(|part| {
-            !part.is_empty()
-                && part.chars().all(|c| c.is_ascii_alphanumeric())
-                && part.chars().any(|c| c.is_ascii_digit())
-        })
+    let value = value.trim();
+    let value = value
+        .strip_prefix('v')
+        .or_else(|| value.strip_prefix('V'))
+        .unwrap_or(value);
+    value.chars().next().is_some_and(|c| c.is_ascii_digit())
+        && value
+            .split(['-', '+'])
+            .next()
+            .unwrap_or(value)
+            .split('.')
+            .all(|part| {
+                !part.is_empty()
+                    && part.chars().all(|c| c.is_ascii_alphanumeric())
+                    && part.chars().any(|c| c.is_ascii_digit())
+            })
 }
 
 fn worker_count(n: usize) -> usize {
@@ -286,7 +303,7 @@ fn advisory_findings(security: &[SecurityFinding]) -> Vec<Finding> {
 pub(crate) fn metadata_targets(
     deps: &[Dep],
     transitive: &[crate::manifest::TransDep],
-) -> Vec<(&'static str, String, String, bool)> {
+) -> Vec<Target> {
     let mut seen = std::collections::HashSet::new();
     let mut targets = Vec::new();
     let mut add = |ecosystem: &'static str, name: &str, version: &str, indirect: bool| {
@@ -295,7 +312,12 @@ pub(crate) fn metadata_targets(
         }
         let key = (ecosystem, name.to_ascii_lowercase(), version.to_string());
         if seen.insert(key) {
-            targets.push((ecosystem, name.to_string(), version.to_string(), indirect));
+            targets.push(Target {
+                ecosystem,
+                name: name.to_string(),
+                version: version.to_string(),
+                indirect,
+            });
         }
     };
     for dep in deps {
@@ -307,15 +329,11 @@ pub(crate) fn metadata_targets(
     targets
 }
 
-/// Run the audit: fold in the security findings and check registry metadata for
-/// cargo, npm and pypi dependencies.
-///
-/// `transitive` is the lockfile graph (`--transitive`); its entries are checked
-/// too and marked `indirect`. Direct manifests win when both list the same
-/// `(ecosystem, name, version)`.
+/// Run the audit over precomputed metadata `targets` and fold in the security
+/// findings. `scan::run` builds the targets once (for its progress line) and
+/// passes them here, so the lockfile graph is not walked twice.
 pub fn run(
-    deps: &[Dep],
-    transitive: &[crate::manifest::TransDep],
+    targets: &[Target],
     security: &[SecurityFinding],
     deny_license: &[String],
     timeout_secs: Option<u64>,
@@ -325,8 +343,6 @@ pub fn run(
     let mut licenses = Vec::new();
     let mut errors = 0usize;
     let mut truncated = false;
-
-    let targets = metadata_targets(deps, transitive);
 
     if !targets.is_empty() {
         let workers = worker_count(targets.len());
@@ -342,8 +358,7 @@ pub fn run(
                     let mut found = Vec::new();
                     let mut worker_errors = 0usize;
                     let mut worker_truncated = false;
-                    for (i, (ecosystem, name, version, indirect)) in targets_ref.iter().enumerate()
-                    {
+                    for (i, target) in targets_ref.iter().enumerate() {
                         if i % workers != ti {
                             continue;
                         }
@@ -351,6 +366,10 @@ pub fn run(
                             worker_truncated = true;
                             continue;
                         }
+                        let ecosystem = target.ecosystem;
+                        let name = &target.name;
+                        let version = &target.version;
+                        let indirect = target.indirect;
                         match fetch_meta(ecosystem, name, version) {
                             Ok(Some(meta)) => {
                                 if let Some(text) = &meta.license {
@@ -366,7 +385,7 @@ pub fn run(
                                             id: None,
                                             detail: format!("license `{text}` is denied"),
                                             severity: None,
-                                            indirect: *indirect,
+                                            indirect,
                                         });
                                     }
                                 }
@@ -379,7 +398,7 @@ pub fn run(
                                         id: None,
                                         detail: "version is yanked from the registry".to_string(),
                                         severity: None,
-                                        indirect: *indirect,
+                                        indirect,
                                     });
                                 }
                                 if let Some(reason) = meta.deprecated {
@@ -391,7 +410,7 @@ pub fn run(
                                         id: None,
                                         detail: reason,
                                         severity: None,
-                                        indirect: *indirect,
+                                        indirect,
                                     });
                                 }
                                 licenses.push(License {
@@ -399,7 +418,7 @@ pub fn run(
                                     name: name.clone(),
                                     version: version.clone(),
                                     license: meta.license,
-                                    indirect: *indirect,
+                                    indirect,
                                 });
                             }
                             Ok(None) => licenses.push(License {
@@ -407,7 +426,7 @@ pub fn run(
                                 name: name.clone(),
                                 version: version.clone(),
                                 license: None,
-                                indirect: *indirect,
+                                indirect,
                             }),
                             Err(_) => worker_errors += 1,
                         }
@@ -618,12 +637,15 @@ mod tests {
     fn requirements_are_not_versions() {
         assert!(looks_like_version("1.2.3"));
         assert!(looks_like_version("v2.0.0-beta.1"));
+        assert!(looks_like_version("V1.2.3"));
         assert!(looks_like_version("2024.1"));
         assert!(looks_like_version("1.0rc1"));
+        assert!(looks_like_version("1.0.dev1"));
         assert!(!looks_like_version("^1.2.3"));
         assert!(!looks_like_version("~> 7.1"));
         assert!(!looks_like_version("1.x"));
         assert!(!looks_like_version("1.2.*"));
+        assert!(!looks_like_version("vv1.2"));
         assert!(!looks_like_version(""));
     }
 
@@ -690,9 +712,9 @@ mod tests {
         ];
         let targets = metadata_targets(&deps, &transitive);
         assert_eq!(targets.len(), 2, "maven has no metadata API");
-        assert!(!targets[0].3, "the direct dep is not indirect");
-        assert_eq!(targets[1].1, "serde_core");
-        assert!(targets[1].3, "lockfile-only deps are indirect");
+        assert!(!targets[0].indirect, "the direct dep is not indirect");
+        assert_eq!(targets[1].name, "serde_core");
+        assert!(targets[1].indirect, "lockfile-only deps are indirect");
     }
 
     #[test]
@@ -705,7 +727,7 @@ mod tests {
         }];
         let targets = metadata_targets(&deps, &transitive);
         assert_eq!(targets.len(), 1);
-        assert!(!targets[0].3);
+        assert!(!targets[0].indirect);
     }
 
     #[test]
