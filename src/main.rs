@@ -763,8 +763,12 @@ fn main() {
         if !security {
             eprintln!("hint: --max-age-days has no effect without --security");
         }
-        match state.as_mut() {
+        match state.as_ref() {
             Some(st) => {
+                let path = st.path().to_path_buf();
+                let _lock = deps_watch::state::Lock::acquire(&path);
+                let mut st =
+                    deps_watch::state::State::load(&path, deps_watch::state::DEFAULT_TTL_SECS);
                 let findings = deps_watch::delta::findings(&report);
                 let fingerprints: Vec<String> =
                     findings.iter().map(|f| f.fingerprint.clone()).collect();

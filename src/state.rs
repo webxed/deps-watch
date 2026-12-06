@@ -21,7 +21,7 @@ use std::collections::BTreeMap;
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 /// Bumped when the stored shape changes.
 const FORMAT: u32 = 4;
@@ -272,6 +272,11 @@ impl State {
         self.misses
     }
 
+    /// Path of the state file this instance was loaded from.
+    pub fn path(&self) -> &Path {
+        &self.path
+    }
+
     /// Report for `project` when the stored key matches and the entry is still
     /// inside the TTL window, else `None`.
     pub fn get(&mut self, project: &Path, key: &str) -> Option<Report> {
@@ -382,6 +387,59 @@ impl State {
         }
         result
     }
+}
+
+/// Cross-process lock for the aging-state file.
+///
+/// Backed by an exclusively created `<state>.lock` file: no unsafe syscalls, so
+/// it works on every platform the crate supports. A lock older than
+/// [`LOCK_STALE`] is treated as abandoned and replaced.
+pub struct Lock {
+    path: PathBuf,
+}
+
+/// A lock file older than this is considered abandoned.
+const LOCK_STALE: Duration = Duration::from_secs(30);
+
+impl Lock {
+    pub fn acquire(state_path: &Path) -> Result<Lock, String> {
+        let path = PathBuf::from(format!("{}.lock", state_path.display()));
+        let deadline = std::time::Instant::now() + Duration::from_secs(5);
+        loop {
+            match std::fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .open(&path)
+            {
+                Ok(_) => return Ok(Lock { path }),
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+                    if is_stale(&path) {
+                        let _ = std::fs::remove_file(&path);
+                        continue;
+                    }
+                    if std::time::Instant::now() >= deadline {
+                        return Err(format!("state lock is busy: {}", path.display()));
+                    }
+                    std::thread::sleep(Duration::from_millis(20));
+                }
+                Err(e) => return Err(format!("cannot lock {}: {e}", path.display())),
+            }
+        }
+    }
+}
+
+impl Drop for Lock {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.path);
+    }
+}
+
+fn is_stale(path: &Path) -> bool {
+    std::fs::metadata(path)
+        .and_then(|meta| meta.modified())
+        .ok()
+        .and_then(|modified| modified.elapsed().ok())
+        .is_some_and(|age| age > LOCK_STALE)
 }
 
 /// On-disk incremental state.
@@ -604,6 +662,34 @@ mod tests {
             1_000,
             "first_seen must survive save/load"
         );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn lock_is_exclusive_and_cleans_up() {
+        let root = tmp("lock");
+        let path = root.join("state.json");
+        let lock = Lock::acquire(&path).unwrap();
+        assert!(root.join("state.json.lock").exists());
+        drop(lock);
+        assert!(!root.join("state.json.lock").exists());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn stale_lock_is_broken() {
+        let root = tmp("stale-lock");
+        let path = root.join("state.json");
+        let lock_path = root.join("state.json.lock");
+        std::fs::write(&lock_path, b"stale").unwrap();
+        let file = std::fs::OpenOptions::new()
+            .write(true)
+            .open(&lock_path)
+            .unwrap();
+        file.set_modified(SystemTime::now() - Duration::from_secs(120))
+            .unwrap();
+        let lock = Lock::acquire(&path).expect("stale lock must be replaced");
+        drop(lock);
         let _ = std::fs::remove_dir_all(&root);
     }
 

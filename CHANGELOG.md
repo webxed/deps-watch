@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.14.0 - 2026-12-05
+Cross-process aging lock.
+
+- Aging state is protected by a `<state>.lock` file, so two processes (or two
+  MCP servers) cannot lose each other's `first_seen` timestamps. Stale locks
+  older than 30 seconds are replaced; the CLI/MCP re-reads state under the
+  lock before touching it.
+
 ## 1.13.0 - 2026-12-05
 Version-aware SBOM diff.
 

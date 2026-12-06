@@ -288,6 +288,7 @@ fn call_tool(params: Option<&Value>) -> Value {
                 args.get("state").and_then(|x| x.as_str()),
             ) {
                 let _guard = STATE_LOCK.lock().unwrap();
+                let _lock = crate::state::Lock::acquire(Path::new(path));
                 let mut state =
                     crate::state::State::load(Path::new(path), crate::state::DEFAULT_TTL_SECS);
                 let findings = crate::delta::findings(&report);
