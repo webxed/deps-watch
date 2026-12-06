@@ -21,10 +21,47 @@ fn resolve<'a>(root: &'a Value, reference: &str) -> &'a Value {
     node
 }
 
+fn type_matches(value: &Value, ty: &str) -> bool {
+    match ty {
+        "object" => value.is_object(),
+        "array" => value.is_array(),
+        "string" => value.is_string(),
+        "integer" => value.is_i64() || value.is_u64(),
+        "number" => value.is_number(),
+        "boolean" => value.is_boolean(),
+        "null" => value.is_null(),
+        _ => true,
+    }
+}
+
 fn validate(value: &Value, spec: &Value, root: &Value, path: &str) {
     if let Some(reference) = spec.get("$ref").and_then(|x| x.as_str()) {
         validate(value, resolve(root, reference), root, path);
         return;
+    }
+    if let Some(types) = spec.get("type") {
+        let ok = match types {
+            Value::String(ty) => type_matches(value, ty),
+            Value::Array(types) => types
+                .iter()
+                .filter_map(|x| x.as_str())
+                .any(|ty| type_matches(value, ty)),
+            _ => true,
+        };
+        assert!(ok, "{path}: expected type {types}, got {value}");
+    }
+    if let Some(minimum) = spec.get("minimum").and_then(|x| x.as_i64()) {
+        if let Some(number) = value.as_i64() {
+            assert!(number >= minimum, "{path}: {number} < minimum {minimum}");
+        }
+    }
+    if let Some(values) = spec.get("enum").and_then(|x| x.as_array()) {
+        if !value.is_null() {
+            assert!(
+                values.contains(value),
+                "{path}: {value} is not one of {values:?}"
+            );
+        }
     }
     match spec.get("type").and_then(|x| x.as_str()) {
         Some("object") => {
@@ -120,10 +157,22 @@ fn emitted_report_matches_schema() {
 fn unknown_root_key_is_rejected() {
     let root = schema();
     let value = json!({
-        "project": "p", "total": 0, "errors": 0, "security_errors": 0,
+        "project": "p", "total": "many", "errors": 0, "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
         "usage_complete": true, "surprise": 1
     });
     let result = std::panic::catch_unwind(|| validate(&value, &root, &root, "$"));
     assert!(result.is_err(), "undeclared keys must fail the contract");
+}
+
+#[test]
+fn wrong_type_is_rejected() {
+    let root = schema();
+    let value = json!({
+        "project": "p", "total": "many", "errors": 0, "security_errors": 0,
+        "timed_out": false, "outdated": [], "security": [], "unused": [],
+        "usage_complete": true
+    });
+    let result = std::panic::catch_unwind(|| validate(&value, &root, &root, "$"));
+    assert!(result.is_err(), "type mismatches must fail the contract");
 }
