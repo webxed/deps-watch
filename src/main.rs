@@ -47,6 +47,10 @@ OPTIONS
   --format FMT         output format: text (default), json, sarif, cyclonedx, html
   --max-age-days N     flag findings older than N days (needs --state)
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
+  --fail-on-new        exit 4 when --baseline reports new findings
+  --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
+  --fail-on-new         exit 4 when the --baseline delta has new findings
+  --fail-on-severity L  exit 4 when any finding is at or above L
   --config FILE        read defaults from .deps-watch.toml
   --host-gap-ms N      minimum gap between requests to one host (default 20)
   --no-discover-mirrors  ignore .cargo/config.toml registry redirects
@@ -364,6 +368,8 @@ fn main() {
     let mut host_gap_ms: Option<u64> = None;
     let mut no_discover_mirrors = false;
     let mut no_mirrors_set = false;
+    let mut fail_on_new = false;
+    let mut fail_on_severity: Option<String> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -460,6 +466,17 @@ fn main() {
                 no_discover_mirrors = true;
                 no_mirrors_set = true;
             }
+            "--fail-on-new" => fail_on_new = true,
+            "--fail-on-severity" => match next_value(&args, &mut i) {
+                Some(v) => match deps_watch::policy::Severity::parse(v) {
+                    Some(_) => fail_on_severity = Some(v.to_string()),
+                    None => {
+                        eprintln!("hint: --fail-on-severity expects low|moderate|high|critical");
+                        std::process::exit(2);
+                    }
+                },
+                None => eprintln!("hint: --fail-on-severity expects a level; ignoring"),
+            },
             "--" => only_positional = true,
             other if !only_positional && other.starts_with('-') && other != "-" => {
                 eprintln!("hint: unknown option `{other}`. Run `deps-watch --help`.");
@@ -826,6 +843,28 @@ fn main() {
         Some(deps_watch::export::sbom_diff(&old, &report))
     });
 
+    let policy_violation = {
+        let mut violated = false;
+        if fail_on_new {
+            let count = delta.as_ref().map(|delta| delta.new.len()).unwrap_or(0);
+            if count > 0 {
+                eprintln!("policy: {count} new finding(s) in the baseline delta");
+                violated = true;
+            }
+        }
+        if let Some(level) = &fail_on_severity {
+            if !security {
+                eprintln!("hint: --fail-on-severity has no effect without --security");
+            }
+            let findings = deps_watch::delta::findings(&report);
+            if deps_watch::policy::severity_violation(&findings, level) {
+                eprintln!("policy: finding at or above severity `{level}`");
+                violated = true;
+            }
+        }
+        violated
+    };
+
     if output == "sarif" {
         println!(
             "{}",
@@ -940,7 +979,13 @@ fn main() {
 
     if !report.timed_out {
         let failed = report.errors + report.security_errors;
-        std::process::exit(if failed == 0 { 0 } else { 1 });
+        std::process::exit(if failed > 0 {
+            1
+        } else if policy_violation {
+            4
+        } else {
+            0
+        });
     }
     std::process::exit(3);
 }

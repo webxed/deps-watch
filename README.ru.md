@@ -262,6 +262,8 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html` |
 | `--max-age-days N` | Находки старше N дней (нужен `--state`) |
 | `--sbom-diff FILE` | Сравнить зависимости с прошлым CycloneDX |
+| `--fail-on-new` | Выход 4, если `--baseline` даёт новые находки |
+| `--fail-on-severity L` | Выход 4, если находка не ниже `low`/`moderate`/`high`/`critical` |
 | `--config FILE` | Значения по умолчанию из `.deps-watch.toml` |
 | `--host-gap-ms N` | Минимальный интервал между запросами к одному хосту (20; 0 — выкл.) |
 | `--no-discover-mirrors` | Игнорировать редиректы реестров из `.cargo/config.toml` |
@@ -295,6 +297,7 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 | 1 | часть запросов не удалась (реестр или OSV) |
 | 2 | неверные аргументы |
 | 3 | сработал дедлайн `--max-time` |
+| 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity`) |
 
 ## Экосистемы
 

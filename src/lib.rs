@@ -17,6 +17,7 @@ pub mod manifest;
 pub mod mcp;
 pub mod model;
 pub mod nexus;
+pub mod policy;
 pub mod portfolio;
 pub mod registry;
 pub mod scan;

@@ -301,6 +301,8 @@ no_discover_mirrors = true
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
+| `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
+| `--fail-on-severity L` | Exit 4 when a finding is at/above `low`/`moderate`/`high`/`critical` |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
 | `--no-discover-mirrors` | Ignore `.cargo/config.toml` registry redirects |
@@ -334,6 +336,7 @@ hint instead of failing hard.
 | 1 | some lookups failed (registry or OSV) |
 | 2 | invalid usage / bad arguments |
 | 3 | `--max-time` deadline truncated the scan |
+| 4 | policy violation (`--fail-on-new` / `--fail-on-severity`) |
 
 ## MCP
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.16.0 - 2026-12-05
+CI policy gates.
+
+- `--fail-on-new` exits 4 when the baseline delta contains new findings.
+- `--fail-on-severity low|moderate|high|critical` exits 4 when a current
+  finding is at or above that level (requires `--security`).
+- Exit code 4 is distinct from scan errors (1) and truncation (3).
+
 ## 1.15.0 - 2026-12-05
 Multi-version SBOM diff.
 
