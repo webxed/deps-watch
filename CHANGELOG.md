@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.20.0 - 2026-12-06
+Audit in SARIF and HTML exports.
+
+- `--format sarif` now emits the registry findings from `--audit` (yanked,
+  deprecated, denied license) as `warning`-level results with stable
+  `audit:<kind>:<ecosystem>:<name>:<version>` rule ids. Advisory-derived
+  findings stay in the security results, so nothing is reported twice.
+- `--format html` renders an `Audit` section: per-kind counts, a table of
+  non-advisory findings with their direct/transitive scope, and a license
+  inventory. The section is omitted when `--audit` is off.
+
 ## 1.19.0 - 2026-12-06
 Consolidated dependency audit.
 

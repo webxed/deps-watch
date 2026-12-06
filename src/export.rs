@@ -1,5 +1,6 @@
-//! SARIF 2.1.0 and CycloneDX 1.5 exporters.
+//! SARIF 2.1.0, CycloneDX 1.5 and static HTML exporters.
 
+use crate::audit::Kind;
 use crate::delta::{self, Finding};
 use crate::model::Dep;
 use crate::scan::Report;
@@ -14,6 +15,18 @@ pub fn sarif(report: &Report, project: &str) -> Value {
     for finding in &findings {
         rules.push(rule(finding));
         results.push(result(finding, project));
+    }
+    // Registry audit findings (yanked/deprecated/licensed) are not OSV
+    // advisories, so they do not collide with the security results above.
+    if let Some(audit) = &report.audit {
+        for finding in &audit.findings {
+            if finding.id.is_some() {
+                // Derived from an advisory already listed by `delta::findings`.
+                continue;
+            }
+            rules.push(audit_rule(finding));
+            results.push(audit_result(finding, project));
+        }
     }
     json!({
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
@@ -66,6 +79,48 @@ fn level(severity: Option<&str>) -> &'static str {
         Some("medium" | "moderate") => "warning",
         _ => "note",
     }
+}
+
+fn audit_rule_id(finding: &crate::audit::Finding) -> String {
+    format!(
+        "audit:{}:{}:{}:{}",
+        finding.kind.as_str(),
+        finding.ecosystem,
+        finding.name,
+        finding.version
+    )
+}
+
+fn audit_rule(finding: &crate::audit::Finding) -> Value {
+    json!({
+        "id": audit_rule_id(finding),
+        "name": finding.kind.as_str(),
+        "shortDescription": { "text": format!("{} {} {}", finding.ecosystem, finding.name, finding.version) },
+        "help": { "text": finding.detail }
+    })
+}
+
+fn audit_result(finding: &crate::audit::Finding, project: &str) -> Value {
+    json!({
+        "ruleId": audit_rule_id(finding),
+        "level": "warning",
+        "message": {
+            "text": format!(
+                "[{}] {} {}: {} — {}",
+                finding.ecosystem,
+                finding.name,
+                finding.version,
+                finding.kind.as_str(),
+                finding.detail
+            )
+        },
+        "partialFingerprints": { "depsWatchAudit/v1": audit_rule_id(finding) },
+        "locations": [{
+            "physicalLocation": {
+                "artifactLocation": { "uri": project }
+            }
+        }]
+    })
 }
 
 /// CycloneDX 1.5 SBOM for every declared dependency of `report.project`.
@@ -204,6 +259,60 @@ pub fn html(
             }
         }
         out.push_str("</table>");
+    }
+
+    if let Some(audit) = &report.audit {
+        out.push_str("<h2>Audit</h2>");
+        out.push_str(&format!(
+            "<p>{} advisory · {} unmaintained · {} yanked · {} deprecated · {} license finding(s) · {} license(s) checked · {} error(s){}</p>",
+            audit.count(Kind::Advisory),
+            audit.count(Kind::Unmaintained),
+            audit.count(Kind::Yanked),
+            audit.count(Kind::Deprecated),
+            audit.count(Kind::License),
+            audit.licenses.len(),
+            audit.errors,
+            if audit.truncated { " · TIMED OUT" } else { "" }
+        ));
+        let flagged: Vec<&crate::audit::Finding> = audit
+            .findings
+            .iter()
+            .filter(|finding| finding.kind != Kind::Advisory)
+            .collect();
+        if flagged.is_empty() {
+            out.push_str("<p>None.</p>");
+        } else {
+            out.push_str("<table><tr><th>Ecosystem</th><th>Package</th><th>Version</th><th>Kind</th><th>Scope</th><th>Detail</th></tr>");
+            for finding in flagged {
+                out.push_str(&format!(
+                    "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
+                    esc(finding.ecosystem),
+                    esc(&finding.name),
+                    esc(&finding.version),
+                    esc(finding.kind.as_str()),
+                    if finding.indirect {
+                        "transitive"
+                    } else {
+                        "direct"
+                    },
+                    esc(&finding.detail)
+                ));
+            }
+            out.push_str("</table>");
+        }
+        if !audit.licenses.is_empty() {
+            out.push_str("<h3>Licenses</h3><table><tr><th>Ecosystem</th><th>Package</th><th>Version</th><th>License</th></tr>");
+            for license in &audit.licenses {
+                out.push_str(&format!(
+                    "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>",
+                    esc(license.ecosystem),
+                    esc(&license.name),
+                    esc(&license.version),
+                    esc(license.license.as_deref().unwrap_or("unknown"))
+                ));
+            }
+            out.push_str("</table>");
+        }
     }
 
     if let Some(aging) = aging {
@@ -379,6 +488,97 @@ mod tests {
         assert!(doc.contains("a&lt;b"));
         assert!(doc.contains("<h2>Security</h2>"));
         assert!(doc.contains("GHSA-a"));
+    }
+
+    fn audited_report() -> Report {
+        let mut report = report();
+        report.audit = Some(crate::audit::Report {
+            findings: vec![
+                crate::audit::Finding {
+                    ecosystem: "cargo",
+                    name: "y".to_string(),
+                    version: "1.0.0".to_string(),
+                    kind: Kind::Yanked,
+                    id: None,
+                    detail: "version is yanked from the registry".to_string(),
+                    severity: None,
+                    indirect: false,
+                },
+                crate::audit::Finding {
+                    ecosystem: "cargo",
+                    name: "z".to_string(),
+                    version: "2.0.0".to_string(),
+                    kind: Kind::License,
+                    id: None,
+                    detail: "license `GPL-3.0` is denied".to_string(),
+                    severity: None,
+                    indirect: true,
+                },
+            ],
+            licenses: vec![crate::audit::License {
+                ecosystem: "cargo",
+                name: "y".to_string(),
+                version: "1.0.0".to_string(),
+                license: Some("MIT".to_string()),
+            }],
+            errors: 0,
+            truncated: false,
+        });
+        report
+    }
+
+    #[test]
+    fn sarif_includes_registry_audit_findings() {
+        let doc = sarif(&audited_report(), "demo");
+        let results = doc["runs"][0]["results"].as_array().unwrap();
+        // One security finding plus the two registry findings.
+        assert_eq!(results.len(), 3);
+        let rule_ids: Vec<&str> = results
+            .iter()
+            .filter_map(|r| r["ruleId"].as_str())
+            .collect();
+        assert!(
+            rule_ids
+                .iter()
+                .any(|id| id.contains("audit:yanked:cargo:y:1.0.0"))
+        );
+        assert!(
+            rule_ids
+                .iter()
+                .any(|id| id.contains("audit:license:cargo:z:2.0.0"))
+        );
+        assert!(
+            results.iter().filter(|r| r["level"] == "warning").count() >= 2,
+            "registry findings are warnings"
+        );
+    }
+
+    #[test]
+    fn html_renders_the_audit_section() {
+        let doc = html(
+            &audited_report(),
+            "demo",
+            None,
+            None,
+            &std::collections::BTreeSet::new(),
+        );
+        assert!(doc.contains("<h2>Audit</h2>"));
+        assert!(doc.contains("yanked"), "registry kind is listed");
+        assert!(doc.contains("transitive"), "indirect scope is shown");
+        assert!(doc.contains("<h3>Licenses</h3>"));
+        assert!(doc.contains("MIT"));
+    }
+
+    #[test]
+    fn html_without_audit_has_no_audit_section() {
+        let doc = html(
+            &report(),
+            "demo",
+            None,
+            None,
+            &std::collections::BTreeSet::new(),
+        );
+        assert!(!doc.contains("<h2>Audit</h2>"));
     }
 
     #[test]

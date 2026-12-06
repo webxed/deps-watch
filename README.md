@@ -250,6 +250,9 @@ deps-watch /path/to/project --format sarif > deps-watch.sarif
 deps-watch /path/to/project --format cyclonedx > sbom.json
 deps-watch /path/to/project --format html > report.html
 
+# audit findings also land in the SARIF/HTML exports
+deps-watch /path/to/project --audit --format sarif > audit.sarif
+
 # aging: needs --state; lists findings open longer than 30 days
 deps-watch /path/to/project --security --state state.json --max-age-days 30
 
