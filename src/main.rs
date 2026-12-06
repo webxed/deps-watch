@@ -46,6 +46,7 @@ OPTIONS
                        (TOML: fingerprint, reason, owner, expires)
   --format FMT         output format: text (default), json, sarif, cyclonedx, html
   --max-age-days N     flag findings older than N days (needs --state)
+  --adaptive-aging     learn each project's time-to-fix and flag overdue findings
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
   --fail-on-new        exit 4 when --baseline reports new findings
   --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
@@ -365,6 +366,7 @@ fn main() {
     let mut config_file: Option<String> = None;
     let mut output_format: Option<String> = None;
     let mut max_age_days: Option<u64> = None;
+    let mut adaptive_aging = false;
     let mut host_gap_ms: Option<u64> = None;
     let mut no_discover_mirrors = false;
     let mut no_mirrors_set = false;
@@ -377,6 +379,7 @@ fn main() {
             "--json" => json_mode = true,
             "--changelogs" => changelogs = true,
             "--security" => security = true,
+            "--adaptive-aging" => adaptive_aging = true,
             "--transitive" => transitive = true,
             "--usage" => usage = true,
             "--quiet" | "-q" => quiet = true,
@@ -529,6 +532,9 @@ fn main() {
     }
     if max_age_days.is_none() {
         max_age_days = cfg.max_age_days;
+    }
+    if !adaptive_aging {
+        adaptive_aging = cfg.adaptive_aging.unwrap_or(false);
     }
     if host_gap_ms.is_none() {
         host_gap_ms = cfg.host_gap_ms;
@@ -775,10 +781,12 @@ fn main() {
         }
     });
     // Aging: how long each still-present finding has been open (needs state).
+    // `--adaptive-aging` swaps the fixed threshold for a per-project time-to-fix
+    // learned from findings this project has already resolved.
     let mut aging: Option<serde_json::Value> = None;
-    if let Some(days) = max_age_days {
+    if max_age_days.is_some() || adaptive_aging {
         if !security {
-            eprintln!("hint: --max-age-days has no effect without --security");
+            eprintln!("hint: aging flags have no effect without --security");
         }
         match state.as_ref() {
             Some(st) => {
@@ -796,29 +804,59 @@ fn main() {
                 let fingerprints: Vec<String> =
                     findings.iter().map(|f| f.fingerprint.clone()).collect();
                 let now = deps_watch::state::now_secs();
-                let seen = st.touch_findings(&fingerprints, now);
+                // A missing finding counts as fixed only when the security scan
+                // was complete; otherwise a flaky lookup would fake a fix.
+                let complete = security && report.security_errors == 0 && !report.timed_out;
+                let project_key = report.project.clone();
+                let seen = st.touch_project(&project_key, &fingerprints, now, complete);
+                let learned = st.cadence_days(&project_key);
+                let resolved = st.resolved_samples(&project_key);
                 if let Err(e) = st.save() {
                     eprintln!("hint: aging state not saved: {e}");
                 }
-                let mut aged = Vec::new();
-                for finding in &findings {
-                    let first = seen.get(&finding.fingerprint).copied().unwrap_or(now);
-                    let age_days = now.saturating_sub(first) / 86_400;
-                    if age_days >= days {
-                        aged.push(serde_json::json!({
-                            "fingerprint": finding.fingerprint,
-                            "package": finding.package,
-                            "advisory": finding.advisory,
-                            "age_days": age_days,
-                        }));
+                let effective = if adaptive_aging {
+                    match learned {
+                        Some((days, _)) => Some((days, "adaptive")),
+                        None => max_age_days.map(|days| (days, "fixed")),
                     }
+                } else {
+                    max_age_days.map(|days| (days, "fixed"))
+                };
+                match effective {
+                    Some((days, source)) => {
+                        let mut aged = Vec::new();
+                        for finding in &findings {
+                            let first = seen.get(&finding.fingerprint).copied().unwrap_or(now);
+                            let age_days = now.saturating_sub(first) / 86_400;
+                            if age_days >= days {
+                                aged.push(serde_json::json!({
+                                    "fingerprint": finding.fingerprint,
+                                    "package": finding.package,
+                                    "advisory": finding.advisory,
+                                    "age_days": age_days,
+                                }));
+                            }
+                        }
+                        let mut doc = serde_json::json!({
+                            "max_age_days": days,
+                            "source": source,
+                            "aged": aged,
+                        });
+                        if adaptive_aging && source == "adaptive" {
+                            if let Some((learned_days, samples)) = learned {
+                                doc["learned_days"] = serde_json::json!(learned_days);
+                                doc["samples"] = serde_json::json!(samples);
+                            }
+                        }
+                        aging = Some(doc);
+                    }
+                    None => eprintln!(
+                        "hint: --adaptive-aging needs {} resolved finding(s) to learn a cadence (have {resolved}); pass --max-age-days for a fixed threshold",
+                        deps_watch::state::MIN_CADENCE_SAMPLES
+                    ),
                 }
-                aging = Some(serde_json::json!({
-                    "max_age_days": days,
-                    "aged": aged,
-                }));
             }
-            None => eprintln!("hint: --max-age-days needs --state or --incremental; ignoring"),
+            None => eprintln!("hint: aging needs --state or --incremental; ignoring"),
         }
     }
 
@@ -966,11 +1004,21 @@ fn main() {
         }
         if let Some(aging) = &aging {
             let aged = aging["aged"].as_array().cloned().unwrap_or_default();
-            println!(
-                "aging: {} finding(s) older than {} day(s)",
-                aged.len(),
-                aging["max_age_days"]
-            );
+            let source = aging["source"].as_str().unwrap_or("fixed");
+            if let Some(learned) = aging["learned_days"].as_u64() {
+                let samples = aging["samples"].as_u64().unwrap_or(0);
+                println!(
+                    "aging: {} finding(s) older than {} day(s) (learned from {samples} resolved, median {learned} day(s))",
+                    aged.len(),
+                    aging["max_age_days"],
+                );
+            } else {
+                println!(
+                    "aging: {} finding(s) older than {} day(s) [{source}]",
+                    aged.len(),
+                    aging["max_age_days"]
+                );
+            }
             for finding in &aged {
                 println!(
                     "  ~ {} {} ({} days)",

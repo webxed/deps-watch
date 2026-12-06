@@ -171,6 +171,7 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "waivers": { "type": "string", "description": "Path to a waivers TOML file; active waivers are suppressed from the delta and reported" },
                         "baseline": { "type": "string", "description": "Path to a previous --json report; adds a delta block" },
                         "max_age_days": { "type": "integer", "description": "With state: report findings older than this many days" },
+                        "adaptive_aging": { "type": "boolean", "description": "With state: learn this project's time-to-fix and flag findings older than that instead of max_age_days" },
                         "state": { "type": "string", "description": "Path to an incremental state file used for aging" },
                         "format": { "type": "string", "enum": ["json", "sarif", "cyclonedx", "html"], "description": "Response format (default json)" }
                     },
@@ -283,44 +284,69 @@ fn call_tool(params: Option<&Value>) -> Value {
 
             // Aging, persisted in the caller-provided state file.
             let mut aging_typed: Option<Value> = None;
-            if let (Some(days), Some(path)) = (
-                args.get("max_age_days").and_then(|x| x.as_u64()),
-                args.get("state").and_then(|x| x.as_str()),
-            ) {
-                let _guard = STATE_LOCK.lock().unwrap();
-                let _lock = match crate::state::Lock::acquire(Path::new(path)) {
-                    Ok(lock) => Some(lock),
-                    Err(e) => {
-                        eprintln!("warning: {e}; continuing without a lock");
-                        None
-                    }
-                };
-                let mut state =
-                    crate::state::State::load(Path::new(path), crate::state::DEFAULT_TTL_SECS);
-                let findings = crate::delta::findings(&report);
-                let fingerprints: Vec<String> =
-                    findings.iter().map(|f| f.fingerprint.clone()).collect();
-                let now = crate::state::now_secs();
-                let seen = state.touch_findings(&fingerprints, now);
-                let _ = state.save();
-                let mut aged = Vec::new();
-                for finding in &findings {
-                    let first = seen.get(&finding.fingerprint).copied().unwrap_or(now);
-                    let age_days = now.saturating_sub(first) / 86_400;
-                    if age_days >= days {
-                        aged.push(json!({
-                            "fingerprint": finding.fingerprint,
-                            "package": finding.package,
-                            "advisory": finding.advisory,
-                            "age_days": age_days,
-                        }));
+            let adaptive = args
+                .get("adaptive_aging")
+                .and_then(|x| x.as_bool())
+                .unwrap_or(false);
+            if let Some(path) = args.get("state").and_then(|x| x.as_str()) {
+                let fixed_days = args.get("max_age_days").and_then(|x| x.as_u64());
+                if fixed_days.is_some() || adaptive {
+                    let _guard = STATE_LOCK.lock().unwrap();
+                    let _lock = match crate::state::Lock::acquire(Path::new(path)) {
+                        Ok(lock) => Some(lock),
+                        Err(e) => {
+                            eprintln!("warning: {e}; continuing without a lock");
+                            None
+                        }
+                    };
+                    let mut state =
+                        crate::state::State::load(Path::new(path), crate::state::DEFAULT_TTL_SECS);
+                    let findings = crate::delta::findings(&report);
+                    let fingerprints: Vec<String> =
+                        findings.iter().map(|f| f.fingerprint.clone()).collect();
+                    let now = crate::state::now_secs();
+                    let complete =
+                        with_security && report.security_errors == 0 && !report.timed_out;
+                    let project_key = report.project.clone();
+                    let seen = state.touch_project(&project_key, &fingerprints, now, complete);
+                    let learned = state.cadence_days(&project_key);
+                    let _ = state.save();
+                    let effective = if adaptive {
+                        match learned {
+                            Some((days, _)) => Some((days, "adaptive")),
+                            None => fixed_days.map(|days| (days, "fixed")),
+                        }
+                    } else {
+                        fixed_days.map(|days| (days, "fixed"))
+                    };
+                    if let Some((days, source)) = effective {
+                        let mut aged = Vec::new();
+                        for finding in &findings {
+                            let first = seen.get(&finding.fingerprint).copied().unwrap_or(now);
+                            let age_days = now.saturating_sub(first) / 86_400;
+                            if age_days >= days {
+                                aged.push(json!({
+                                    "fingerprint": finding.fingerprint,
+                                    "package": finding.package,
+                                    "advisory": finding.advisory,
+                                    "age_days": age_days,
+                                }));
+                            }
+                        }
+                        let mut doc =
+                            json!({ "max_age_days": days, "source": source, "aged": aged });
+                        if adaptive && source == "adaptive" {
+                            if let Some((learned_days, samples)) = learned {
+                                doc["learned_days"] = json!(learned_days);
+                                doc["samples"] = json!(samples);
+                            }
+                        }
+                        if let Some(obj) = value.as_object_mut() {
+                            obj.insert("aging".to_string(), doc.clone());
+                        }
+                        aging_typed = Some(doc);
                     }
                 }
-                let doc = json!({ "max_age_days": days, "aged": aged });
-                if let Some(obj) = value.as_object_mut() {
-                    obj.insert("aging".to_string(), doc.clone());
-                }
-                aging_typed = Some(doc);
             }
 
             let format = args

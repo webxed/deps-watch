@@ -4,6 +4,7 @@
 //! waivers = "security-waivers.toml"
 //! format = "sarif"
 //! max_age_days = 30
+//! adaptive_aging = false
 //! host_gap_ms = 50
 //! no_discover_mirrors = false
 //! ```
@@ -17,6 +18,7 @@ pub struct Config {
     pub waivers: Option<String>,
     pub format: Option<String>,
     pub max_age_days: Option<u64>,
+    pub adaptive_aging: Option<bool>,
     pub host_gap_ms: Option<u64>,
     pub no_discover_mirrors: Option<bool>,
 }
@@ -27,6 +29,7 @@ struct Raw {
     waivers: Option<String>,
     format: Option<String>,
     max_age_days: Option<u64>,
+    adaptive_aging: Option<bool>,
     host_gap_ms: Option<u64>,
     no_discover_mirrors: Option<bool>,
 }
@@ -43,6 +46,7 @@ impl Config {
             waivers: raw.waivers,
             format: raw.format,
             max_age_days: raw.max_age_days,
+            adaptive_aging: raw.adaptive_aging,
             host_gap_ms: raw.host_gap_ms,
             no_discover_mirrors: raw.no_discover_mirrors,
         })
@@ -66,12 +70,13 @@ mod tests {
     #[test]
     fn parses_known_fields() {
         let cfg = Config::parse(
-            "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nhost_gap_ms = 50\nno_discover_mirrors = true\n",
+            "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nhost_gap_ms = 50\nno_discover_mirrors = true\n",
         )
         .unwrap();
         assert_eq!(cfg.waivers.as_deref(), Some("w.toml"));
         assert_eq!(cfg.format.as_deref(), Some("sarif"));
         assert_eq!(cfg.max_age_days, Some(30));
+        assert_eq!(cfg.adaptive_aging, Some(true));
         assert_eq!(cfg.host_gap_ms, Some(50));
         assert_eq!(cfg.no_discover_mirrors, Some(true));
     }

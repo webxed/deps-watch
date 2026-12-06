@@ -209,11 +209,23 @@ pub fn html(
     if let Some(aging) = aging {
         out.push_str("<h2>Aging</h2>");
         let aged = aging["aged"].as_array().cloned().unwrap_or_default();
-        out.push_str(&format!(
-            "<p>{} finding(s) older than {} day(s).</p>",
-            aged.len(),
-            aging["max_age_days"]
-        ));
+        match aging["learned_days"].as_u64() {
+            Some(learned) => {
+                let samples = aging["samples"].as_u64().unwrap_or(0);
+                out.push_str(&format!(
+                    "<p>{} finding(s) older than {} day(s), learned from {} resolved finding(s) (median {} day(s)).</p>",
+                    aged.len(),
+                    aging["max_age_days"],
+                    samples,
+                    learned
+                ));
+            }
+            None => out.push_str(&format!(
+                "<p>{} finding(s) older than {} day(s).</p>",
+                aged.len(),
+                aging["max_age_days"]
+            )),
+        }
     }
 
     out.push_str(&format!(

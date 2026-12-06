@@ -150,11 +150,14 @@
     },
     "aging": {
       "type": "object",
-      "description": "Present only with --max-age-days and state: how long current findings have been open.",
+      "description": "Present with --max-age-days or --adaptive-aging and state: how long current findings have been open.",
       "additionalProperties": false,
       "required": ["max_age_days", "aged"],
       "properties": {
         "max_age_days": { "type": "integer", "minimum": 0 },
+        "source": { "type": "string", "enum": ["fixed", "adaptive"], "description": "Whether the threshold was passed in or learned from resolved findings" },
+        "learned_days": { "type": "integer", "minimum": 1, "description": "Median time-to-fix learned for this project (adaptive only)" },
+        "samples": { "type": "integer", "minimum": 0, "description": "Resolved findings the learned threshold is based on (adaptive only)" },
         "aged": {
           "type": "array",
           "items": {

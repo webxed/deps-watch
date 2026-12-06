@@ -29,6 +29,12 @@ const FORMAT: u32 = 4;
 /// Default reuse window.
 pub const DEFAULT_TTL_SECS: u64 = 3600;
 
+/// Findings a project must resolve before a cadence is learned from them.
+pub const MIN_CADENCE_SAMPLES: usize = 3;
+
+/// Cap on stored resolved lifetimes per project (a bounded rolling window).
+const MAX_FIXED_SAMPLES: usize = 256;
+
 /// Wall-clock guard rails for the fingerprint walk.
 const MAX_FILES: usize = 50_000;
 const MAX_HASHED_BYTES: u64 = 128 * 1024 * 1024;
@@ -90,6 +96,20 @@ struct File {
     entries: BTreeMap<String, Entry>,
     #[serde(default)]
     first_seen: BTreeMap<String, u64>,
+    #[serde(default)]
+    projects: BTreeMap<String, ProjectHistory>,
+}
+
+/// Per-project finding history: what is open now and how long past findings
+/// took to close.
+#[derive(Default, Clone, serde::Serialize, serde::Deserialize)]
+struct ProjectHistory {
+    /// Currently open findings: fingerprint -> first-seen unix seconds.
+    #[serde(default)]
+    open: BTreeMap<String, u64>,
+    /// Lifetimes (seconds) of findings this project resolved, bounded.
+    #[serde(default)]
+    fixed: Vec<u64>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone)]
@@ -238,12 +258,15 @@ impl State {
             .ok()
             .and_then(|s| serde_json::from_str::<File>(&s).ok())
             .filter(|f| f.format == FORMAT);
-        let (entries, first_seen) = file.map(|f| (f.entries, f.first_seen)).unwrap_or_default();
+        let (entries, first_seen, projects) = file
+            .map(|f| (f.entries, f.first_seen, f.projects))
+            .unwrap_or_default();
         State {
             path: path.to_path_buf(),
             ttl: ttl_secs,
             entries,
             first_seen,
+            projects,
             dirty: false,
             hits: 0,
             misses: 0,
@@ -262,6 +285,70 @@ impl State {
             self.dirty = true;
         }
         out
+    }
+
+    /// Record this scan's findings for `project` and return their first-seen
+    /// times. When `resolve_absent` is true, findings previously open for this
+    /// project but missing from `fingerprints` are recorded as resolved: their
+    /// lifetime feeds the learned cadence. Callers pass `false` for an
+    /// incomplete security scan, so a network hiccup never looks like a fix.
+    ///
+    /// The history is keyed by project, so one project's scan never resolves
+    /// (or ages) another project's findings in a shared state file.
+    pub fn touch_project(
+        &mut self,
+        project: &str,
+        fingerprints: &[String],
+        now: u64,
+        resolve_absent: bool,
+    ) -> BTreeMap<String, u64> {
+        let history = self.projects.entry(project.to_string()).or_default();
+        let mut out = BTreeMap::new();
+        if resolve_absent {
+            let present: std::collections::BTreeSet<&str> =
+                fingerprints.iter().map(String::as_str).collect();
+            let gone: Vec<String> = history
+                .open
+                .keys()
+                .filter(|fp| !present.contains(fp.as_str()))
+                .cloned()
+                .collect();
+            for fingerprint in gone {
+                if let Some(first) = history.open.remove(&fingerprint) {
+                    history.fixed.push(now.saturating_sub(first));
+                }
+            }
+            if history.fixed.len() > MAX_FIXED_SAMPLES {
+                let excess = history.fixed.len() - MAX_FIXED_SAMPLES;
+                history.fixed.drain(..excess);
+            }
+        }
+        for fingerprint in fingerprints {
+            let first = *history.open.entry(fingerprint.clone()).or_insert(now);
+            out.insert(fingerprint.clone(), first);
+        }
+        self.dirty = true;
+        out
+    }
+
+    /// Median time-to-fix for `project`, learned from resolved findings, as
+    /// `(days, samples)` with days rounded up to at least 1. `None` until at
+    /// least `MIN_CADENCE_SAMPLES` resolutions have been seen.
+    pub fn cadence_days(&self, project: &str) -> Option<(u64, usize)> {
+        let fixed = &self.projects.get(project)?.fixed;
+        if fixed.len() < MIN_CADENCE_SAMPLES {
+            return None;
+        }
+        let mut sorted = fixed.clone();
+        sorted.sort_unstable();
+        let median_secs = sorted[sorted.len() / 2];
+        Some((median_secs.div_ceil(86_400).max(1), fixed.len()))
+    }
+
+    /// How many resolved findings have been recorded for `project` (diagnostic
+    /// for the "not enough history yet" hint).
+    pub fn resolved_samples(&self, project: &str) -> usize {
+        self.projects.get(project).map_or(0, |h| h.fixed.len())
     }
 
     pub fn hits(&self) -> usize {
@@ -348,6 +435,7 @@ impl State {
             format: FORMAT,
             entries: self.entries.clone(),
             first_seen: self.first_seen.clone(),
+            projects: self.projects.clone(),
         };
         let data = serde_json::to_vec_pretty(&file).map_err(std::io::Error::other)?;
         let parent = self
@@ -448,6 +536,7 @@ pub struct State {
     ttl: u64,
     entries: BTreeMap<String, Entry>,
     first_seen: BTreeMap<String, u64>,
+    projects: BTreeMap<String, ProjectHistory>,
     dirty: bool,
     hits: usize,
     misses: usize,
@@ -706,6 +795,70 @@ mod tests {
         assert!(
             old.get(&root, "abc").is_none(),
             "old format must be dropped"
+        );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn per_project_cadence_is_learned_from_resolved_findings() {
+        let root = tmp("cadence");
+        let state_file = root.join("state.json");
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        let day = 86_400u64;
+        let t0 = 1_000_000u64;
+        let fp = |s: &str| format!("cargo:pkg:{s}");
+        state.touch_project("A", &[fp("a"), fp("b"), fp("c")], t0, true);
+        // Close one finding per day; the others keep their original age.
+        state.touch_project("A", &[fp("b"), fp("c")], t0 + day, true);
+        state.touch_project("A", &[fp("c")], t0 + 2 * day, true);
+        state.touch_project("A", &[], t0 + 3 * day, true);
+        assert_eq!(state.resolved_samples("A"), 3);
+        // Lifetimes 1, 2 and 3 days -> median 2 days from 3 samples.
+        assert_eq!(state.cadence_days("A"), Some((2, 3)));
+        // A different project shares the file but not the history.
+        state.touch_project("B", &[fp("z")], t0, true);
+        assert_eq!(state.resolved_samples("B"), 0);
+        assert_eq!(state.cadence_days("B"), None);
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn cadence_needs_minimum_samples() {
+        let root = tmp("cadence-min");
+        let state_file = root.join("state.json");
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        let day = 86_400u64;
+        let t0 = 1_000_000u64;
+        let fp = |s: &str| format!("cargo:pkg:{s}");
+        state.touch_project("A", &[fp("a"), fp("b")], t0, true);
+        state.touch_project("A", &[fp("b")], t0 + day, true);
+        state.touch_project("A", &[], t0 + 2 * day, true);
+        assert_eq!(state.resolved_samples("A"), 2);
+        assert_eq!(
+            state.cadence_days("A"),
+            None,
+            "two samples are below MIN_CADENCE_SAMPLES"
+        );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn incomplete_scan_does_not_resolve_findings() {
+        let root = tmp("noresolve");
+        let state_file = root.join("state.json");
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        let t0 = 1_000_000u64;
+        let day = 86_400u64;
+        let a = vec!["cargo:pkg:a".to_string()];
+        state.touch_project("A", &a, t0, true);
+        // An incomplete security scan passes resolve_absent=false: 'a' stays open.
+        state.touch_project("A", &[], t0 + day, false);
+        assert_eq!(state.resolved_samples("A"), 0);
+        let seen = state.touch_project("A", &a, t0 + 2 * day, true);
+        assert_eq!(
+            seen.get("cargo:pkg:a"),
+            Some(&t0),
+            "the original first-seen time must survive"
         );
         let _ = std::fs::remove_dir_all(&root);
     }

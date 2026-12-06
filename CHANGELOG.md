@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.18.0 - 2026-12-06
+Per-project learned cadence.
+
+- Finding history is now tracked per project, so a shared `--incremental` state
+  file can no longer age (or resolve) one project's findings using another
+  project's scans. Each project keeps its own open findings and a bounded list
+  of resolved lifetimes.
+- `--adaptive-aging` (CLI, MCP `adaptive_aging`, or `adaptive_aging = true` in
+  `.deps-watch.toml`) replaces `--max-age-days` with a time-to-fix learned from
+  what the project has already resolved: the median lifetime over  at least 3
+  resolutions, in days. Findings older than that are flagged as overdue.
+  Without enough history it falls back to `--max-age-days` and prints a hint.
+- A finding only counts as resolved when the security scan completed (no OSV
+  errors, not truncated), so a network hiccup never looks like a fix.
+- The aging block gains `source`, and `learned_days`/`samples` when adaptive.
+
 ## 1.17.0 - 2026-12-06
 Adaptive per-host pacing.
 
