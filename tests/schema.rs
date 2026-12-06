@@ -2,8 +2,9 @@
 //!
 //! This validates the subset of JSON Schema the report uses: object properties,
 //! `required`, `additionalProperties: false` (by rejecting undeclared keys),
-//! arrays, and local `$ref`s into `$defs`. It is enough to catch schema drift
-//! without pulling in a full validator dependency.
+//! arrays, local `$ref`s into `$defs`, types (including unions), `enum`,
+//! `const`, `minimum`, `minLength`, and the `anyOf`/`allOf`/`oneOf`
+//! combinators. It is enough to catch schema drift without a validator crate.
 
 use deps_watch::scan::{self, Options};
 use serde_json::{Value, json};
@@ -34,10 +35,14 @@ fn type_matches(value: &Value, ty: &str) -> bool {
     }
 }
 
-fn validate(value: &Value, spec: &Value, root: &Value, path: &str) {
+fn validate(value: &Value, spec: &Value, root: &Value, path: &str) -> Result<(), String> {
     if let Some(reference) = spec.get("$ref").and_then(|x| x.as_str()) {
-        validate(value, resolve(root, reference), root, path);
-        return;
+        return validate(value, resolve(root, reference), root, path);
+    }
+    if let Some(constant) = spec.get("const") {
+        if value != constant {
+            return Err(format!("{path}: expected const {constant}, got {value}"));
+        }
     }
     if let Some(types) = spec.get("type") {
         let ok = match types {
@@ -48,46 +53,77 @@ fn validate(value: &Value, spec: &Value, root: &Value, path: &str) {
                 .any(|ty| type_matches(value, ty)),
             _ => true,
         };
-        assert!(ok, "{path}: expected type {types}, got {value}");
+        if !ok {
+            return Err(format!("{path}: expected type {types}, got {value}"));
+        }
     }
     if let Some(minimum) = spec.get("minimum").and_then(|x| x.as_i64()) {
         if let Some(number) = value.as_i64() {
-            assert!(number >= minimum, "{path}: {number} < minimum {minimum}");
+            if number < minimum {
+                return Err(format!("{path}: {number} < minimum {minimum}"));
+            }
+        }
+    }
+    if let Some(min_length) = spec.get("minLength").and_then(|x| x.as_u64()) {
+        if let Some(text) = value.as_str() {
+            if (text.chars().count() as u64) < min_length {
+                return Err(format!(
+                    "{path}: string shorter than minLength {min_length}"
+                ));
+            }
         }
     }
     if let Some(values) = spec.get("enum").and_then(|x| x.as_array()) {
-        if !value.is_null() {
-            assert!(
-                values.contains(value),
-                "{path}: {value} is not one of {values:?}"
-            );
+        if !value.is_null() && !values.contains(value) {
+            return Err(format!("{path}: {value} is not one of {values:?}"));
+        }
+    }
+    if let Some(any) = spec.get("anyOf").and_then(|x| x.as_array()) {
+        if !any
+            .iter()
+            .any(|child| validate(value, child, root, path).is_ok())
+        {
+            return Err(format!("{path}: no anyOf branch matched"));
+        }
+    }
+    if let Some(all) = spec.get("allOf").and_then(|x| x.as_array()) {
+        for child in all {
+            validate(value, child, root, path)?;
+        }
+    }
+    if let Some(one) = spec.get("oneOf").and_then(|x| x.as_array()) {
+        let matched = one
+            .iter()
+            .filter(|child| validate(value, child, root, path).is_ok())
+            .count();
+        if matched != 1 {
+            return Err(format!("{path}: {matched} oneOf branches matched"));
         }
     }
     match spec.get("type").and_then(|x| x.as_str()) {
         Some("object") => {
             let object = value
                 .as_object()
-                .unwrap_or_else(|| panic!("{path}: expected an object, got {value}"));
+                .ok_or_else(|| format!("{path}: expected an object, got {value}"))?;
             let properties = spec.get("properties").and_then(|x| x.as_object());
             for key in object.keys() {
-                let declared = properties.is_some_and(|p| p.contains_key(key));
-                assert!(
-                    declared,
-                    "{path}: key `{key}` is not declared in report.schema.json"
-                );
+                if !properties.is_some_and(|p| p.contains_key(key)) {
+                    return Err(format!(
+                        "{path}: key `{key}` is not declared in report.schema.json"
+                    ));
+                }
             }
             if let Some(required) = spec.get("required").and_then(|x| x.as_array()) {
                 for key in required.iter().filter_map(|x| x.as_str()) {
-                    assert!(
-                        object.contains_key(key),
-                        "{path}: required key `{key}` is missing"
-                    );
+                    if !object.contains_key(key) {
+                        return Err(format!("{path}: required key `{key}` is missing"));
+                    }
                 }
             }
             if let Some(properties) = properties {
                 for (key, value) in object {
                     if let Some(child) = properties.get(key) {
-                        validate(value, child, root, &format!("{path}.{key}"));
+                        validate(value, child, root, &format!("{path}.{key}"))?;
                     }
                 }
             }
@@ -95,15 +131,16 @@ fn validate(value: &Value, spec: &Value, root: &Value, path: &str) {
         Some("array") => {
             let array = value
                 .as_array()
-                .unwrap_or_else(|| panic!("{path}: expected an array, got {value}"));
+                .ok_or_else(|| format!("{path}: expected an array, got {value}"))?;
             if let Some(items) = spec.get("items") {
                 for (index, item) in array.iter().enumerate() {
-                    validate(item, items, root, &format!("{path}[{index}]"));
+                    validate(item, items, root, &format!("{path}[{index}]"))?;
                 }
             }
         }
         _ => {}
     }
+    Ok(())
 }
 
 fn temp_project() -> std::path::PathBuf {
@@ -149,7 +186,7 @@ fn emitted_report_matches_schema() {
     }]);
 
     let root = schema();
-    validate(&value, &root, &root, "$");
+    validate(&value, &root, &root, "$").expect("report must satisfy the schema");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -157,12 +194,14 @@ fn emitted_report_matches_schema() {
 fn unknown_root_key_is_rejected() {
     let root = schema();
     let value = json!({
-        "project": "p", "total": "many", "errors": 0, "security_errors": 0,
+        "project": "p", "total": 0, "errors": 0, "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
         "usage_complete": true, "surprise": 1
     });
-    let result = std::panic::catch_unwind(|| validate(&value, &root, &root, "$"));
-    assert!(result.is_err(), "undeclared keys must fail the contract");
+    assert!(
+        validate(&value, &root, &root, "$").is_err(),
+        "undeclared keys must fail the contract"
+    );
 }
 
 #[test]
@@ -173,6 +212,26 @@ fn wrong_type_is_rejected() {
         "timed_out": false, "outdated": [], "security": [], "unused": [],
         "usage_complete": true
     });
-    let result = std::panic::catch_unwind(|| validate(&value, &root, &root, "$"));
-    assert!(result.is_err(), "type mismatches must fail the contract");
+    assert!(
+        validate(&value, &root, &root, "$").is_err(),
+        "type mismatches must fail the contract"
+    );
+}
+
+#[test]
+fn combinators_and_length_are_enforced() {
+    let one_of = json!({ "oneOf": [{ "type": "string" }, { "type": "integer" }] });
+    assert!(validate(&json!("x"), &one_of, &one_of, "$").is_ok());
+    assert!(validate(&json!(true), &one_of, &one_of, "$").is_err());
+
+    let ambiguous = json!({ "oneOf": [{ "type": "string" }, { "type": "string" }] });
+    assert!(validate(&json!("x"), &ambiguous, &ambiguous, "$").is_err());
+
+    let any = json!({ "anyOf": [{ "type": "string" }, { "type": "null" }] });
+    assert!(validate(&Value::Null, &any, &any, "$").is_ok());
+    assert!(validate(&json!(1), &any, &any, "$").is_err());
+
+    let min = json!({ "type": "string", "minLength": 3 });
+    assert!(validate(&json!("ab"), &min, &min, "$").is_err());
+    assert!(validate(&json!("abc"), &min, &min, "$").is_ok());
 }
