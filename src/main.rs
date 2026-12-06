@@ -846,6 +846,9 @@ fn main() {
     let policy_violation = {
         let mut violated = false;
         if fail_on_new {
+            if baseline_file.is_none() {
+                eprintln!("hint: --fail-on-new has no effect without --baseline");
+            }
             let count = delta.as_ref().map(|delta| delta.new.len()).unwrap_or(0);
             if count > 0 {
                 eprintln!("policy: {count} new finding(s) in the baseline delta");
