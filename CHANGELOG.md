@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.21.1 - 2026-12-06
+Audit implies security in the scan layer.
+
+- `scan::run` now enables the OSV stage whenever `Options::audit` is set, so a
+  library caller that asks for the consolidated audit without `security` no
+  longer gets an audit silently missing advisories. CLI and MCP behaviour is
+  unchanged.
+
 ## 1.21.0 - 2026-12-06
 Transitive dependency audit.
 

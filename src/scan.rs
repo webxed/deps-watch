@@ -34,6 +34,16 @@ pub struct Options {
     pub timeout_secs: Option<u64>,
 }
 
+impl Options {
+    /// OSV advisories are needed whenever they are requested directly
+    /// (`--security`) or as part of the consolidated audit (`--audit`).
+    /// Enforcing the implication here keeps library callers honest, not just
+    /// the CLI.
+    pub fn security_enabled(&self) -> bool {
+        self.security || self.audit
+    }
+}
+
 /// Result of scanning one project.
 #[derive(Clone)]
 pub struct Report {
@@ -267,10 +277,10 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         t.elapsed().as_secs_f64()
     ));
 
-    // Stage 3: security advisories.
+    // Stage 3: security advisories (`--audit` implies `--security`).
     let t = Instant::now();
     let sec_errors = AtomicUsize::new(0);
-    let security_findings = if opts.security {
+    let security_findings = if opts.security_enabled() {
         log("[3/4] checking security advisories (OSV.dev, batched)...".into());
         let targets = security_targets(&deps, project, opts.transitive);
         let total_sec = targets.len();
@@ -788,6 +798,26 @@ pub fn to_text(report: &Report) -> String {
 mod tests {
     use super::*;
     use crate::model::Vuln;
+
+    #[test]
+    fn audit_implies_security_for_the_scan() {
+        assert!(!Options::default().security_enabled());
+        assert!(
+            Options {
+                security: true,
+                ..Options::default()
+            }
+            .security_enabled()
+        );
+        assert!(
+            Options {
+                audit: true,
+                ..Options::default()
+            }
+            .security_enabled(),
+            "a library caller asking for the audit must still get OSV advisories"
+        );
+    }
 
     #[test]
     fn classify_bumps() {
