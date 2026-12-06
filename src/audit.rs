@@ -83,6 +83,9 @@ pub struct License {
     pub name: String,
     pub version: String,
     pub license: Option<String>,
+    /// True when the dependency comes from the lockfile graph and is not declared
+    /// directly in a manifest.
+    pub indirect: bool,
 }
 
 /// Result of one audit run.
@@ -274,10 +277,41 @@ fn advisory_findings(security: &[SecurityFinding]) -> Vec<Finding> {
     out
 }
 
+/// Metadata targets: direct deps first (so they win), then the lockfile graph.
+/// One entry per distinct `(ecosystem, name, version)`, with the indirect flag.
+fn metadata_targets(
+    deps: &[Dep],
+    transitive: &[crate::manifest::TransDep],
+) -> Vec<(&'static str, String, String, bool)> {
+    let mut seen = std::collections::HashSet::new();
+    let mut targets = Vec::new();
+    let mut add = |ecosystem: &'static str, name: &str, version: &str, indirect: bool| {
+        if !METADATA_ECOSYSTEMS.contains(&ecosystem) || !looks_like_version(version) {
+            return;
+        }
+        let key = (ecosystem, name.to_ascii_lowercase(), version.to_string());
+        if seen.insert(key) {
+            targets.push((ecosystem, name.to_string(), version.to_string(), indirect));
+        }
+    };
+    for dep in deps {
+        add(dep.ecosystem, &dep.name, &dep.current, false);
+    }
+    for dep in transitive {
+        add(dep.ecosystem, &dep.name, &dep.version, true);
+    }
+    targets
+}
+
 /// Run the audit: fold in the security findings and check registry metadata for
 /// cargo, npm and pypi dependencies.
+///
+/// `transitive` is the lockfile graph (`--transitive`); its entries are checked
+/// too and marked `indirect`. Direct manifests win when both list the same
+/// `(ecosystem, name, version)`.
 pub fn run(
     deps: &[Dep],
+    transitive: &[crate::manifest::TransDep],
     security: &[SecurityFinding],
     deny_license: &[String],
     timeout_secs: Option<u64>,
@@ -288,22 +322,7 @@ pub fn run(
     let mut errors = 0usize;
     let mut truncated = false;
 
-    // One metadata request per distinct (ecosystem, name, version).
-    let mut seen = std::collections::HashSet::new();
-    let mut targets: Vec<(&'static str, String, String)> = Vec::new();
-    for dep in deps {
-        if !METADATA_ECOSYSTEMS.contains(&dep.ecosystem) || !looks_like_version(&dep.current) {
-            continue;
-        }
-        let key = (
-            dep.ecosystem,
-            dep.name.to_ascii_lowercase(),
-            dep.current.clone(),
-        );
-        if seen.insert(key) {
-            targets.push((dep.ecosystem, dep.name.clone(), dep.current.clone()));
-        }
-    }
+    let targets = metadata_targets(deps, transitive);
 
     if !targets.is_empty() {
         let workers = worker_count(targets.len());
@@ -319,7 +338,8 @@ pub fn run(
                     let mut found = Vec::new();
                     let mut worker_errors = 0usize;
                     let mut worker_truncated = false;
-                    for (i, (ecosystem, name, version)) in targets_ref.iter().enumerate() {
+                    for (i, (ecosystem, name, version, indirect)) in targets_ref.iter().enumerate()
+                    {
                         if i % workers != ti {
                             continue;
                         }
@@ -342,7 +362,7 @@ pub fn run(
                                             id: None,
                                             detail: format!("license `{text}` is denied"),
                                             severity: None,
-                                            indirect: false,
+                                            indirect: *indirect,
                                         });
                                     }
                                 }
@@ -355,7 +375,7 @@ pub fn run(
                                         id: None,
                                         detail: "version is yanked from the registry".to_string(),
                                         severity: None,
-                                        indirect: false,
+                                        indirect: *indirect,
                                     });
                                 }
                                 if let Some(reason) = meta.deprecated {
@@ -367,7 +387,7 @@ pub fn run(
                                         id: None,
                                         detail: reason,
                                         severity: None,
-                                        indirect: false,
+                                        indirect: *indirect,
                                     });
                                 }
                                 licenses.push(License {
@@ -375,6 +395,7 @@ pub fn run(
                                     name: name.clone(),
                                     version: version.clone(),
                                     license: meta.license,
+                                    indirect: *indirect,
                                 });
                             }
                             Ok(None) => licenses.push(License {
@@ -382,6 +403,7 @@ pub fn run(
                                 name: name.clone(),
                                 version: version.clone(),
                                 license: None,
+                                indirect: *indirect,
                             }),
                             Err(_) => worker_errors += 1,
                         }
@@ -442,6 +464,7 @@ pub fn to_json(report: &Report) -> Value {
             "name": l.name,
             "version": l.version,
             "license": l.license,
+            "indirect": l.indirect,
         })).collect::<Vec<_>>(),
         "errors": report.errors,
         "truncated": report.truncated,
@@ -508,6 +531,7 @@ pub fn from_json(value: &Value) -> Option<Report> {
                     .unwrap_or_default()
                     .to_string(),
                 license: l.get("license").and_then(Value::as_str).map(String::from),
+                indirect: l.get("indirect").and_then(Value::as_bool).unwrap_or(false),
             })
         })
         .collect::<Option<Vec<_>>>()?;
@@ -533,6 +557,16 @@ mod tests {
             summary: summary.to_string(),
             aliases: vec![],
             severity: None,
+        }
+    }
+
+    fn direct(ecosystem: &'static str, name: &str, current: &str) -> Dep {
+        Dep {
+            ecosystem,
+            name: name.to_string(),
+            current: current.to_string(),
+            file: "Cargo.toml".to_string(),
+            indirect: false,
         }
     }
 
@@ -632,6 +666,47 @@ mod tests {
     }
 
     #[test]
+    fn transitive_targets_are_added_and_marked_indirect() {
+        let deps = vec![direct("cargo", "serde", "1.0.0")];
+        let transitive = vec![
+            crate::manifest::TransDep {
+                ecosystem: "cargo",
+                name: "serde_core".to_string(),
+                version: "1.0.0".to_string(),
+            },
+            crate::manifest::TransDep {
+                ecosystem: "maven",
+                name: "junit".to_string(),
+                version: "4.13".to_string(),
+            },
+        ];
+        let targets = metadata_targets(&deps, &transitive);
+        assert_eq!(targets.len(), 2, "maven has no metadata API");
+        assert!(!targets[0].3, "the direct dep is not indirect");
+        assert_eq!(targets[1].1, "serde_core");
+        assert!(targets[1].3, "lockfile-only deps are indirect");
+    }
+
+    #[test]
+    fn direct_wins_over_a_transitive_duplicate() {
+        let deps = vec![direct("cargo", "serde", "1.0.0")];
+        let transitive = vec![crate::manifest::TransDep {
+            ecosystem: "cargo",
+            name: "Serde".to_string(),
+            version: "1.0.0".to_string(),
+        }];
+        let targets = metadata_targets(&deps, &transitive);
+        assert_eq!(targets.len(), 1);
+        assert!(!targets[0].3);
+    }
+
+    #[test]
+    fn non_version_requirements_are_skipped() {
+        let deps = vec![direct("cargo", "serde", "^1.0")];
+        assert!(metadata_targets(&deps, &[]).is_empty());
+    }
+
+    #[test]
     fn json_roundtrip_preserves_the_audit() {
         let report = Report {
             findings: vec![Finding {
@@ -649,6 +724,7 @@ mod tests {
                 name: "demo".to_string(),
                 version: "1.0.0".to_string(),
                 license: Some("MIT".to_string()),
+                indirect: true,
             }],
             errors: 2,
             truncated: true,
@@ -658,6 +734,7 @@ mod tests {
         assert_eq!(back.findings[0].kind, Kind::Yanked);
         assert!(back.findings[0].indirect);
         assert_eq!(back.licenses.len(), 1);
+        assert!(back.licenses[0].indirect);
         assert_eq!(back.errors, 2);
         assert!(back.truncated);
         assert_eq!(back.count(Kind::Yanked), 1);

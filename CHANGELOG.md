@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.21.0 - 2026-12-06
+Transitive dependency audit.
+
+- `--audit --transitive` also checks the lockfile graph, not just the direct
+  manifests, and marks those entries `indirect` in findings and in the license
+  inventory. Direct manifests win when the same crate appears in both.
+- Only cargo, npm and pypi expose per-version metadata; the other ecosystems
+  still contribute advisories (and `--transitive` already widens those).
+
 ## 1.20.0 - 2026-12-06
 Audit in SARIF and HTML exports.
 

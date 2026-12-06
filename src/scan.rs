@@ -380,6 +380,11 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         log("[audit] checking yanked/deprecated versions and licenses...".into());
         let audit = crate::audit::run(
             &deps,
+            &if opts.transitive {
+                crate::manifest::transitive(project)
+            } else {
+                Vec::new()
+            },
             &security_findings,
             &opts.deny_license,
             opts.timeout_secs,

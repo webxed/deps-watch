@@ -241,7 +241,8 @@ fn audit_block_matches_schema() {
                 "severity": null, "indirect": false
             }],
             "licenses": [{
-                "ecosystem": "cargo", "name": "x", "version": "1.0.0", "license": "MIT"
+                "ecosystem": "cargo", "name": "x", "version": "1.0.0", "license": "MIT",
+                "indirect": false
             }],
             "errors": 0, "truncated": false
         }

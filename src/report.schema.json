@@ -162,7 +162,7 @@
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["ecosystem", "name", "version", "license"],
+                "required": ["ecosystem", "name", "version", "license", "indirect"],
                 "properties": {
                   "ecosystem": {
                     "type": "string",
@@ -170,7 +170,8 @@
                   },
                   "name": { "type": "string" },
                   "version": { "type": "string" },
-                  "license": { "type": ["string", "null"] }
+                  "license": { "type": ["string", "null"] },
+                  "indirect": { "type": "boolean" }
                 }
               }
             },

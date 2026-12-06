@@ -520,6 +520,7 @@ mod tests {
                 name: "y".to_string(),
                 version: "1.0.0".to_string(),
                 license: Some("MIT".to_string()),
+                indirect: false,
             }],
             errors: 0,
             truncated: false,

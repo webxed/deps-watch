@@ -224,6 +224,7 @@ deps-watch /path/to/project --security --transitive
 
 # consolidated audit: advisories, yanked/deprecated, licenses (implies --security)
 deps-watch /path/to/project --audit
+deps-watch /path/to/project --audit --transitive
 deps-watch /path/to/project --audit --deny-license GPL-3.0,AGPL-3.0 --fail-on-audit
 
 # egress proxy (SOCKS5/SOCKS4a/HTTP/HTTPS) — or set HTTPS_PROXY / ALL_PROXY
@@ -305,7 +306,7 @@ no_discover_mirrors = true
 | `--json` | Machine-readable report on stdout; progress stays on stderr |
 | `--changelogs` | Fetch changelogs for outdated dependencies |
 | `--security` | Check OSV.dev advisories for the current versions |
-| `--audit` | Consolidated audit: advisories, unmaintained/yanked/deprecated deps, licenses (implies `--security`) |
+| `--audit` | Consolidated audit: advisories, unmaintained/yanked/deprecated deps, licenses (implies `--security`; add `--transitive` for the lockfile graph) |
 | `--deny-license LIST` | With `--audit`: flag licenses matching the comma-separated SPDX ids |
 | `--fail-on-audit` | Exit 4 when `--audit` reports any finding |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
