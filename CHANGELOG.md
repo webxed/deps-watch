@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.0 - 2026-12-05
+Multi-version SBOM diff.
+
+- `--sbom-diff` keeps several versions of the same package: a name with one
+  version per side becomes `updated`, while multi-version names are compared
+  per component, so no version is lost.
+
 ## 1.14.0 - 2026-12-05
 Cross-process aging lock.
 

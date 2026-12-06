@@ -4,7 +4,7 @@ use crate::delta::{self, Finding};
 use crate::model::Dep;
 use crate::scan::Report;
 use serde_json::{Value, json};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// SARIF 2.1.0 document for the security findings in `report`.
 pub fn sarif(report: &Report, project: &str) -> Value {
@@ -245,30 +245,47 @@ pub fn sbom_diff(old: &Value, report: &Report) -> Value {
 }
 
 /// Component-level diff between an old CycloneDX document and `deps`.
+///
+/// Names with exactly one version on each side become `updated`; names with
+/// several versions (multi-version graphs) fall back to component-level
+/// added/removed entries so no version is lost.
 pub fn sbom_diff_components(old: &Value, deps: &[Dep]) -> Value {
-    let old_map = component_map(old);
-    let new_map: BTreeMap<String, String> = deps
-        .iter()
-        .filter(|dep| !dep.current.is_empty())
-        .map(|dep| (dep.name.clone(), dep.current.clone()))
-        .collect();
+    let old_map = component_sets(old);
+    let mut new_map: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for dep in deps {
+        if !dep.current.is_empty() {
+            new_map
+                .entry(dep.name.clone())
+                .or_default()
+                .insert(dep.current.clone());
+        }
+    }
     let mut added = Vec::new();
     let mut removed = Vec::new();
     let mut updated = Vec::new();
     let mut unchanged = 0usize;
-    for (name, version) in &new_map {
-        match old_map.get(name) {
-            None => added.push(json!({ "name": name, "version": version })),
-            Some(old_version) if old_version == version => unchanged += 1,
-            Some(old_version) => {
-                updated.push(json!({ "name": name, "from": old_version, "to": version }))
-            }
+    let names: BTreeSet<&String> = old_map.keys().chain(new_map.keys()).collect();
+    for name in names {
+        let empty = BTreeSet::new();
+        let old_versions = old_map.get(name).unwrap_or(&empty);
+        let new_versions = new_map.get(name).unwrap_or(&empty);
+        if old_versions == new_versions {
+            unchanged += old_versions.len();
+            continue;
         }
-    }
-    for (name, version) in &old_map {
-        if !new_map.contains_key(name) {
+        if old_versions.len() == 1 && new_versions.len() == 1 {
+            let from = old_versions.iter().next().expect("one version");
+            let to = new_versions.iter().next().expect("one version");
+            updated.push(json!({ "name": name, "from": from, "to": to }));
+            continue;
+        }
+        for version in new_versions.difference(old_versions) {
+            added.push(json!({ "name": name, "version": version }));
+        }
+        for version in old_versions.difference(new_versions) {
             removed.push(json!({ "name": name, "version": version }));
         }
+        unchanged += old_versions.intersection(new_versions).count();
     }
     json!({
         "added": added,
@@ -278,21 +295,20 @@ pub fn sbom_diff_components(old: &Value, deps: &[Dep]) -> Value {
     })
 }
 
-fn component_map(document: &Value) -> BTreeMap<String, String> {
-    document["components"]
-        .as_array()
-        .map(|components| {
-            components
-                .iter()
-                .filter_map(|component| {
-                    Some((
-                        component["name"].as_str()?.to_string(),
-                        component["version"].as_str()?.to_string(),
-                    ))
-                })
-                .collect()
-        })
-        .unwrap_or_default()
+fn component_sets(document: &Value) -> BTreeMap<String, BTreeSet<String>> {
+    let mut map: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    if let Some(components) = document["components"].as_array() {
+        for component in components {
+            if let (Some(name), Some(version)) =
+                (component["name"].as_str(), component["version"].as_str())
+            {
+                map.entry(name.to_string())
+                    .or_default()
+                    .insert(version.to_string());
+            }
+        }
+    }
+    map
 }
 
 #[cfg(test)]
@@ -388,6 +404,24 @@ mod tests {
         assert_eq!(diff["added"].as_array().unwrap().len(), 0);
         assert_eq!(diff["removed"].as_array().unwrap().len(), 0);
         assert_eq!(diff["unchanged"], 0);
+    }
+
+    #[test]
+    fn sbom_diff_keeps_multi_version_names() {
+        let dep = |name: &str, version: &str| Dep {
+            ecosystem: "cargo",
+            name: name.to_string(),
+            current: version.to_string(),
+            file: "Cargo.toml".to_string(),
+            indirect: false,
+        };
+        let old = cyclonedx_from(&[dep("a", "1.0.0"), dep("a", "2.0.0")]);
+        let now = [dep("a", "1.0.0"), dep("a", "3.0.0")];
+        let diff = sbom_diff_components(&old, &now);
+        assert_eq!(diff["added"][0]["version"], "3.0.0");
+        assert_eq!(diff["removed"][0]["version"], "2.0.0");
+        assert_eq!(diff["unchanged"], 1);
+        assert_eq!(diff["updated"].as_array().unwrap().len(), 0);
     }
 
     #[test]
