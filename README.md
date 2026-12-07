@@ -762,6 +762,29 @@ undone, and pre-release lines are never offered. Node's changelog has no
 per-item "since" index, so the availability file stays empty rather than
 inventing one.
 
+### Go adapter
+
+```bash
+# Go minors: 1.22 is the release the project builds with
+deps-watch upgrade go --from 1.22 --to 1.23 --out ./go-upgrade
+
+# or track the current stable minor
+deps-watch upgrade go --from 1.22 --to latest --out ./go-upgrade
+```
+
+Versions are minors (`1.23`). Versions and dates come from
+`go.dev/doc/devel/release`; notes come from `go.dev/doc/go1.NN`:
+
+| Part of the notes | Becomes |
+|---|---|
+| "Changes to the language" paragraphs | per-release highlights |
+| "New … package" sections | the availability index |
+| every other section | the notes (introduction and ports dropped) |
+
+The compatibility list stays empty: Go keeps a compatibility promise and its
+release notes do not mark breaking changes, so a generated list would be
+invented. Code blocks never leak into highlights.
+
 ### Checking a package
 
 ```bash

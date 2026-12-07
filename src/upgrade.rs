@@ -1082,6 +1082,15 @@ pub fn current_stable(
                 ..Default::default()
             },
         )?)),
+        "go" => Ok(Some(crate::upgrade_go::current_stable(
+            &crate::upgrade_go::Options {
+                cache_dir: cache_dir.map(Path::to_path_buf),
+                offline,
+                refresh,
+                quiet,
+                ..Default::default()
+            },
+        )?)),
         _ => Ok(None),
     }
 }

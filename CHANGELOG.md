@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.37.0 - 2026-12-08
+Go adapter: go.dev release history to upgrade package.
+
+- `deps-watch upgrade go --from 1.22 [--to 1.23|latest]` builds the package for
+  Go minor releases. Versions and dates come from `go.dev/doc/devel/release`,
+  notes from `go.dev/doc/go1.NN`.
+- Per minor: notes are every section except the introduction and platform
+  ports, highlights are the prose paragraphs of "Changes to the language" (code
+  blocks and lowercase continuations dropped), and the availability index lists
+  the "New … package" sections of the standard library. The compatibility list
+  stays empty: Go's notes do not mark breaking changes, and claiming any would
+  be guessing.
+- `upgrade check` also resolves drift for Go packages.
+
 ## 1.36.0 - 2026-12-08
 Node adapter: nodejs.org index and changelog to upgrade package.
 

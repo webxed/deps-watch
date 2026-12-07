@@ -756,6 +756,29 @@ deps-watch upgrade node --from 20 --to latest --out ./node-upgrade
 индекса «с какой версии доступно», поэтому availability остаётся пустым — без
 догадок.
 
+### Адаптер Go
+
+```bash
+# минорные версии Go: 1.22 — версия, на которой собирается проект
+deps-watch upgrade go --from 1.22 --to 1.23 --out ./go-upgrade
+
+# или следить за текущим stable-минором
+deps-watch upgrade go --from 1.22 --to latest --out ./go-upgrade
+```
+
+Версии — минорные (`1.23`). Версии и даты берутся из `go.dev/doc/devel/release`,
+заметки — из `go.dev/doc/go1.NN`:
+
+| Часть заметок | Куда попадает |
+|---|---|
+| абзацы «Changes to the language» | highlights релиза |
+| секции «New … package» | индекс availability |
+| остальное | notes (вступление и ports отбрасываются) |
+
+Список compatibility остаётся пустым: Go держит обещание совместимости, а в
+release notes нет пометок о breaking changes — сгенерированный список был бы
+выдумкой. Код-блоки в highlights не попадают.
+
 ### Проверка пакета
 
 ```bash

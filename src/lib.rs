@@ -27,6 +27,7 @@ pub mod scan;
 pub mod security;
 pub mod state;
 pub mod upgrade;
+pub mod upgrade_go;
 pub mod upgrade_node;
 pub mod upgrade_python;
 pub mod upgrade_rust;
