@@ -283,9 +283,9 @@ pub fn parse_notes(page: &str, minor: &str) -> ParsedNotes {
         .map(prose_lines)
         .unwrap_or_default()
         .into_iter()
-        .take(HIGHLIGHTS_PER_RELEASE)
         .map(|text| truncate(plain(text), HIGHLIGHT_CHARS))
         .filter(|text| starts_sentence(text))
+        .take(HIGHLIGHTS_PER_RELEASE)
         .collect();
 
     let availability = sections
