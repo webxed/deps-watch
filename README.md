@@ -244,7 +244,7 @@ deps-watch /path/to/project --nexus https://nexus.example.com
 deps-watch /path/to/project --cache-ttl 600 --cache-dir /tmp/dw
 deps-watch /path/to/project --no-cache
 
-# waivers with expiry (suppressed from the --baseline delta)
+# waivers with expiry (excluded from the delta and fail gates)
 deps-watch /path/to/project --security --baseline last.json --waivers waivers.toml
 
 # exports: SARIF for code scanning, CycloneDX SBOM, static HTML
@@ -319,7 +319,7 @@ no_discover_mirrors = true
 | `--metrics-push URL` | POST the exposition to a Pushgateway / VictoriaMetrics URL |
 | `--metrics-label NAME` | Value of the `project` metric label (default: project basename) |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
-| `--waivers FILE` | Suppress waived fingerprints from the delta; reports expired entries |
+| `--waivers FILE` | Suppress waived fingerprints from the delta and `--fail-on-*` gates; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |

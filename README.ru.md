@@ -225,7 +225,7 @@ deps-watch /path/to/project --audit
 deps-watch /path/to/project --audit --transitive
 deps-watch /path/to/project --audit --deny-license GPL-3.0,AGPL-3.0 --fail-on-audit
 
-# waivers со сроком (исключаются из дельты --baseline)
+# waivers со сроком (исключаются из дельты и fail-гейтов)
 deps-watch /path/to/project --security --baseline last.json --waivers waivers.toml
 
 # экспорт: SARIF для code scanning, CycloneDX SBOM, статичный HTML
@@ -320,7 +320,7 @@ no_discover_mirrors = true
 | `--metrics-push URL` | POST exposition в Pushgateway / VictoriaMetrics |
 | `--metrics-label NAME` | Значение метки `project` (по умолчанию — basename проекта) |
 | `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
-| `--waivers FILE` | Исключить waiver-находки из дельты; показать просроченные |
+| `--waivers FILE` | Исключить waiver-находки из дельты и fail-гейтов; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html` |
 | `--max-age-days N` | Находки старше N дней (нужен `--state`) |
 | `--sbom-diff FILE` | Сравнить зависимости с прошлым CycloneDX |

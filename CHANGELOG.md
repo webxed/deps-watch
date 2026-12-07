@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.25.0 - 2026-12-07
+Policy gates respect waivers.
+
+- `--fail-on-severity` now evaluates the waiver-filtered view, so an active
+  waiver (accepted risk) no longer fails the build; the policy message reports
+  how many findings were waived. `--fail-on-new` already used the filtered
+  delta. Waivers describe security advisories; they do not affect
+  `--fail-on-audit` (registry audit findings).
+
 ## 1.24.0 - 2026-12-07
 MSRV 1.100.1 and let-chains.
 

@@ -67,7 +67,8 @@ OPTIONS
   --changelogs         fetch changelogs for outdated dependencies
   --security           check OSV.dev advisories for the current versions
   --baseline FILE      diff security findings against a previous --json report
-  --waivers FILE       suppress waived fingerprints from the baseline delta
+  --waivers FILE       suppress waived fingerprints from the delta and the
+                       --fail-on-new/--fail-on-severity gates
                        (TOML: fingerprint, reason, owner, expires)
   --format FMT         output format: text (default), json, sarif, cyclonedx, html
   --max-age-days N     flag findings older than N days (needs --state)
@@ -1024,9 +1025,19 @@ fn main() {
             if !security {
                 eprintln!("hint: --fail-on-severity has no effect without --security");
             }
-            let findings = deps_watch::delta::findings(&report);
+            // Waived findings are accepted risk: they must not fail the gate.
+            let findings = deps_watch::delta::findings(&delta_report);
             if deps_watch::policy::severity_violation(&findings, level) {
-                eprintln!("policy: finding at or above severity `{level}`");
+                let waived = deps_watch::delta::findings(&report)
+                    .len()
+                    .saturating_sub(findings.len());
+                if waived > 0 {
+                    eprintln!(
+                        "policy: finding at or above severity `{level}` ({waived} waived excluded)"
+                    );
+                } else {
+                    eprintln!("policy: finding at or above severity `{level}`");
+                }
                 violated = true;
             }
         }

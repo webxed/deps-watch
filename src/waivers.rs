@@ -13,6 +13,10 @@
 //! `expires` is an ISO date (`YYYY-MM-DD`, UTC). A missing `expires` means the
 //! waiver never expires. Expired waivers are kept in the file but reported and
 //! no longer suppress anything.
+//!
+//! Active waivers also keep the matching advisory out of the
+//! `--fail-on-new`/`--fail-on-severity` gates: a waived finding is accepted risk,
+//! so it must neither fail the build nor count as news.
 
 use crate::delta::vuln_fingerprint;
 use crate::scan::Report;
@@ -261,6 +265,23 @@ mod tests {
         let out = filter_report(&report(), &active);
         assert!(out.security.is_empty());
         assert_eq!(report().security.len(), 1, "original must be untouched");
+    }
+
+    #[test]
+    fn waived_finding_does_not_trip_the_severity_gate() {
+        let mut report = report();
+        report.security[0].vulns[0].severity = Some("HIGH".to_string());
+
+        // Without a waiver the high advisory trips the gate.
+        let all = crate::delta::findings(&report);
+        assert!(crate::policy::severity_violation(&all, "high"));
+
+        // Waiving it is accepted risk: the filtered view no longer trips.
+        let mut active = BTreeSet::new();
+        active.insert("cargo:demo:GHSA-a".to_string());
+        let filtered = filter_report(&report, &active);
+        let kept = crate::delta::findings(&filtered);
+        assert!(!crate::policy::severity_violation(&kept, "high"));
     }
 
     #[test]
