@@ -233,16 +233,17 @@ fn audit_live_enabled() -> bool {
     flag("TESTBED_AUDIT")
 }
 
-fn audit_live_corpus() -> Option<(PathBuf, Vec<Project>)> {
+/// The corpus must be present whenever live audit checks are enabled: a missing
+/// corpus is an error, not a silent skip, so an opt-in run cannot pass green
+/// without checking anything.
+fn audit_live_corpus() -> (PathBuf, Vec<Project>) {
     let root = corpus_root();
-    if !root.is_dir() {
-        eprintln!(
-            "testbed corpus not found at {}; run testbed/fetch.sh (or fetch.ps1)",
-            root.display()
-        );
-        return None;
-    }
-    Some((root, projects()))
+    assert!(
+        root.is_dir(),
+        "TESTBED_AUDIT=1 but the testbed corpus is missing at {}; run testbed/fetch.sh (or fetch.ps1)",
+        root.display()
+    );
+    (root, projects())
 }
 
 /// Mirror of `audit::looks_like_version`, kept local so the test does not need a
@@ -429,17 +430,21 @@ fn audit_live_reports_metadata_and_licenses() {
         eprintln!("set TESTBED_AUDIT=1 to run live audit checks");
         return;
     }
-    let Some((root, projects)) = audit_live_corpus() else {
-        return;
-    };
+    let (root, projects) = audit_live_corpus();
 
+    let mut ran = 0usize;
     for ecosystem in AUDIT_METADATA_ECOSYSTEMS {
         let Some((eligible, project, dir)) =
             smallest_by_eligible(&root, &projects, Some(ecosystem))
         else {
+            assert!(
+                !flag("TESTBED_STRICT"),
+                "{ecosystem}: TESTBED_STRICT=1 but no corpus project has metadata-eligible deps"
+            );
             eprintln!("{ecosystem}: no corpus project with metadata-eligible deps; skipped");
             continue;
         };
+        ran += 1;
 
         let options = Options {
             audit: true,
@@ -480,7 +485,20 @@ fn audit_live_reports_metadata_and_licenses() {
             0,
             "{label}: no deny list was given"
         );
+        // A live run must observe at least some successful lookups: a total
+        // metadata outage would otherwise leave the checks above vacuous.
+        if !audit.truncated {
+            assert!(
+                !audit.licenses.is_empty(),
+                "{label}: every metadata lookup failed"
+            );
+        }
     }
+
+    assert!(
+        ran > 0,
+        "TESTBED_AUDIT=1 but no ecosystem had a metadata-eligible corpus project"
+    );
 }
 
 #[test]
@@ -490,9 +508,7 @@ fn audit_live_transitive_covers_lockfile_graph() {
         eprintln!("set TESTBED_AUDIT=1 to run live audit checks");
         return;
     }
-    let Some((root, projects)) = audit_live_corpus() else {
-        return;
-    };
+    let (root, projects) = audit_live_corpus();
 
     // Pick the project where the lockfile graph adds the fewest extra targets.
     let mut best: Option<(usize, &Project, PathBuf, usize)> = None;
@@ -511,8 +527,9 @@ fn audit_live_transitive_covers_lockfile_graph() {
         }
     }
     let Some((total, project, dir, direct)) = best else {
-        eprintln!("no corpus project exposes a lockfile graph with metadata targets; skipped");
-        return;
+        panic!(
+            "TESTBED_AUDIT=1 but no corpus project exposes a lockfile graph with metadata targets"
+        );
     };
 
     let options = Options {
@@ -671,16 +688,15 @@ fn audit_live_deny_license_flags_a_real_license() {
         eprintln!("set TESTBED_AUDIT=1 to run live audit checks");
         return;
     }
-    let Some((root, projects)) = audit_live_corpus() else {
-        return;
-    };
+    let (root, projects) = audit_live_corpus();
     let candidates = candidates_by_eligible(&root, &projects);
     let deny = common_deny_list();
     let Some((report, project, eligible)) =
         audit_with_denied_license(&candidates, &deny, 6, "audit --deny-license")
     else {
-        eprintln!("no corpus project exposed deniable licenses; deny check skipped");
-        return;
+        panic!(
+            "TESTBED_AUDIT=1 but no corpus project exposed deniable licenses; fetch the corpus or widen COMMON_LICENSES"
+        );
     };
     let label = format!("audit --deny-license {}", project.slug);
     assert_audit_invariants(&report, &label);
@@ -718,16 +734,15 @@ fn audit_live_exports_carry_audit_findings() {
         eprintln!("set TESTBED_AUDIT=1 to run live audit checks");
         return;
     }
-    let Some((root, projects)) = audit_live_corpus() else {
-        return;
-    };
+    let (root, projects) = audit_live_corpus();
     let candidates = candidates_by_eligible(&root, &projects);
     let deny = common_deny_list();
     let Some((report, project, _eligible)) =
         audit_with_denied_license(&candidates, &deny, 6, "export")
     else {
-        eprintln!("no corpus project exposed deniable licenses; export check skipped");
-        return;
+        panic!(
+            "TESTBED_AUDIT=1 but no corpus project exposed deniable licenses for the export check"
+        );
     };
     let label = format!("export {}", project.slug);
     assert_audit_invariants(&report, &label);

@@ -10,6 +10,12 @@ Prometheus metrics export.
 - Metrics cover dependencies, outdated deps by bump, advisories by severity,
   audit findings by kind, scan errors, timeouts and duration. Labels never carry
   versions or advisory ids, keeping cardinality bounded.
+- Hardening from audit #22: 204/304 replies without `Content-Length` no longer
+  stall the keep-alive pool, `--metrics-push` to a Pushgateway uses `PUT` so a
+  stale series from an earlier run is replaced (VictoriaMetrics keeps `POST`),
+  explicit HTTPS ports are honoured instead of falling back to 443, the textfile
+  is written atomically, and the live testbed fails closed instead of passing
+  when nothing was checked.
 
 ## 1.22.0 - 2026-12-07
 Charts in the HTML report.

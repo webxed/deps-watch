@@ -168,7 +168,7 @@ PowerShell-specific Windows job, and an MSRV (`1.85`) check.
 ### Check it works
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.21.4
+deps-watch --version           # ●→ deps-watch 1.23.0
 deps-watch --help              # every flag, exit code and integration target
 ```
 
@@ -663,7 +663,7 @@ with
 
 ```console
 $ deps-watch --version
-●→ deps-watch 1.21.4
+●→ deps-watch 1.23.0
    9 ecosystems · no git · one binary · CLI + MCP server
 ```
 

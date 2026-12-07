@@ -20,6 +20,31 @@ fn mark() -> String {
     }
 }
 
+/// Write `contents` to `path` via a sibling temp file and a rename, so a
+/// concurrent reader (the node_exporter textfile collector) never observes a
+/// truncated or half-written file while it is being rewritten.
+fn write_atomic(path: &str, contents: &str) -> std::io::Result<()> {
+    let target = std::path::Path::new(path);
+    let dir = target
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .map(std::path::Path::to_path_buf)
+        .unwrap_or_else(|| std::path::PathBuf::from("."));
+    let file_name = target
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "metrics".to_string());
+    let tmp = dir.join(format!(".{file_name}.{}.tmp", std::process::id()));
+    std::fs::write(&tmp, contents)?;
+    match std::fs::rename(&tmp, target) {
+        Ok(()) => Ok(()),
+        Err(e) => {
+            let _ = std::fs::remove_file(&tmp);
+            Err(e)
+        }
+    }
+}
+
 /// `●→ deps-watch <version>` plus the tagline.
 fn print_banner() {
     println!("{} deps-watch {}", mark(), env!("CARGO_PKG_VERSION"));
@@ -793,7 +818,7 @@ fn main() {
         });
         let body = deps_watch::metrics::exposition(&report, &label, scan_elapsed.as_secs_f64());
         if let Some(path) = metrics_file.as_deref() {
-            match std::fs::write(path, &body) {
+            match write_atomic(path, &body) {
                 Ok(()) => {
                     if !quiet {
                         eprintln!("metrics: wrote {path}");

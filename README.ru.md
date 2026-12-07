@@ -168,7 +168,7 @@ scripts/test.sh --release      # плюс сборка release-бинаря
 ### Проверка
 
 ```bash
-deps-watch --version           # ●→ deps-watch 1.21.4
+deps-watch --version           # ●→ deps-watch 1.23.0
 deps-watch --help              # все флаги, коды выхода и цели интеграции
 ```
 

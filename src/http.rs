@@ -370,10 +370,10 @@ struct Connection {
 }
 
 impl Connection {
-    fn connect(host: &str) -> Result<Self, String> {
+    fn connect(host: &str, port: u16) -> Result<Self, String> {
         let underlying = match proxy() {
-            Some(p) => connect_via_proxy(&p, host, 443)?,
-            None => Underlying::Direct(tcp_connect(host, 443)?),
+            Some(p) => connect_via_proxy(&p, host, port)?,
+            None => Underlying::Direct(tcp_connect(host, port)?),
         };
         Ok(Self {
             target: rustls_conn(host)?,
@@ -605,36 +605,39 @@ impl Pool {
         }
     }
 
-    fn take(&self, host: &str) -> Option<Connection> {
+    fn take(&self, key: &str) -> Option<Connection> {
         self.inner
             .lock()
             .unwrap()
-            .get_mut(host)
+            .get_mut(key)
             .and_then(|v| v.pop())
     }
 
-    fn put(&self, host: &str, conn: Connection) {
+    fn put(&self, key: &str, conn: Connection) {
         self.inner
             .lock()
             .unwrap()
-            .entry(host.to_string())
+            .entry(key.to_string())
             .or_default()
             .push(conn);
     }
 
-    fn request(&self, host: &str, request: &str) -> Result<Response, String> {
-        if let Some(mut conn) = self.take(host) {
+    fn request(&self, host: &str, port: u16, request: &str) -> Result<Response, String> {
+        // The same host on different ports (443 vs a metrics endpoint on :8428)
+        // is a different endpoint, so the pool key carries the port.
+        let key = format!("{host}:{port}");
+        if let Some(mut conn) = self.take(&key) {
             if let Ok(resp) = conn.request(request) {
                 if resp.reusable {
-                    self.put(host, conn);
+                    self.put(&key, conn);
                 }
                 return Ok(resp);
             }
         }
-        let mut conn = Connection::connect(host)?;
+        let mut conn = Connection::connect(host, port)?;
         let resp = conn.request(request)?;
         if resp.reusable {
-            self.put(host, conn);
+            self.put(&key, conn);
         }
         Ok(resp)
     }
@@ -744,7 +747,7 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
         let req = format!(
             "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
         );
-        let mut resp = pool().request(&host, &req)?;
+        let mut resp = pool().request(&host, 443, &req)?;
         note_status(&host, resp.status);
         // crates.io answers 429 when the worker pool bursts at it; waiting
         // turns rate limits into slow successes. `Retry-After` is honoured when
@@ -754,7 +757,7 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
         if resp.status == 429 {
             for delay in retry_delays(resp.retry_after.as_deref()) {
                 thread::sleep(delay);
-                resp = pool().request(&host, &req)?;
+                resp = pool().request(&host, 443, &req)?;
                 note_status(&host, resp.status);
                 if resp.status != 429 {
                     break;
@@ -778,24 +781,65 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
     Err("too many redirects".into())
 }
 
-/// Perform one HTTPS POST and return the response body as text.
+/// Perform one HTTPS POST on the default port and return the response body.
 pub fn https_post(
     host: &str,
     path: &str,
     content_type: &str,
     body: &str,
 ) -> Result<String, String> {
+    https_request("POST", host, 443, path, content_type, body)
+}
+
+/// Perform one HTTPS request with an explicit method and port.
+fn https_request(
+    method: &str,
+    host: &str,
+    port: u16,
+    path: &str,
+    content_type: &str,
+    body: &str,
+) -> Result<String, String> {
+    // The `Host` header carries the port when it is not the scheme default.
+    let host_header = if port == 443 {
+        host.to_string()
+    } else {
+        format!("{host}:{port}")
+    };
     let req = format!(
-        "POST {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n{body}",
+        "{method} {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n{body}",
         body.len()
     );
     pace(host);
-    let resp = pool().request(host, &req)?;
+    let resp = pool().request(host, port, &req)?;
     note_status(host, resp.status);
     if (200..300).contains(&resp.status) {
         Ok(resp.body)
     } else {
         Err(format!("http error: {}", resp.status))
+    }
+}
+
+/// Pushgateway replaces a whole job/instance group on PUT, which is what our
+/// full-snapshot exposition wants (a stale series from an earlier push must not
+/// linger). Everything else (VictoriaMetrics' `/api/v1/import/prometheus`) uses
+/// POST.
+fn push_method(path: &str) -> &'static str {
+    if path.starts_with("/metrics/") {
+        "PUT"
+    } else {
+        "POST"
+    }
+}
+
+/// Split `host[:port]` into its parts, defaulting the port when absent.
+fn split_host_port(authority: &str, default_port: u16) -> Result<(String, u16), String> {
+    match authority.rsplit_once(':') {
+        Some((host, port)) => match port.parse::<u16>() {
+            Ok(port) => Ok((host.to_string(), port)),
+            Err(_) => Err(format!("bad port in {authority:?}")),
+        },
+        None => Ok((authority.to_string(), default_port)),
     }
 }
 
@@ -809,20 +853,15 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
         Some((h, p)) => (h, format!("/{p}")),
         None => (rest, "/".to_string()),
     };
+    let method = push_method(&path);
     if scheme.eq_ignore_ascii_case("https") {
-        let host = authority
-            .rsplit_once(':')
-            .map(|(h, _)| h)
-            .unwrap_or(authority);
-        return https_post(host, &path, content_type, body);
+        let (host, port) = split_host_port(authority, 443)?;
+        return https_request(method, &host, port, &path, content_type, body);
     }
     if !scheme.eq_ignore_ascii_case("http") {
         return Err(format!("bad url scheme: {scheme}"));
     }
-    let (host, port) = match authority.rsplit_once(':') {
-        Some((h, p)) => (h.to_string(), p.parse().unwrap_or(80)),
-        None => (authority.to_string(), 80),
-    };
+    let (host, port) = split_host_port(authority, 80)?;
     let host_header = if port == 80 {
         host.clone()
     } else {
@@ -831,7 +870,7 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
     pace(&host);
     let mut sock = tcp_connect(&host, port)?;
     let req = format!(
-        "POST {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: close\r\n\r\n{body}",
+        "{method} {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: close\r\n\r\n{body}",
         body.len()
     );
     sock.write_all(req.as_bytes())
@@ -931,7 +970,14 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
     let headers = head.to_lowercase();
     let mut body = buf[header_end + 4..].to_vec();
 
-    let (body, reusable) = if headers.contains("transfer-encoding: chunked") {
+    // Statuses that never carry a body (1xx, 204 No Content, 304 Not Modified)
+    // end at the header block, so a keep-alive reply is complete even without
+    // `Content-Length` (VictoriaMetrics answers 204 on a successful import).
+    // Stray body bytes mean the connection is out of sync, so it is not reused.
+    let (body, reusable) = if matches!(status, 204 | 304) || (100..200).contains(&status) {
+        let clean = body.is_empty();
+        (Vec::new(), clean)
+    } else if headers.contains("transfer-encoding: chunked") {
         loop {
             if let Some(done) = try_dechunk(&body)? {
                 break (done, true);
@@ -1111,6 +1157,73 @@ mod tests {
         let resp = read_response(&mut r).unwrap();
         assert_eq!(resp.body, "raw-body");
         assert!(!resp.reusable);
+    }
+
+    /// Yields the header bytes, then reports a timeout instead of EOF — the
+    /// shape of a keep-alive reply whose body never arrives.
+    struct StalledSocket {
+        head: Vec<u8>,
+        pos: usize,
+    }
+
+    impl Read for StalledSocket {
+        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+            if self.pos < self.head.len() {
+                let n = (self.head.len() - self.pos).min(buf.len());
+                buf[..n].copy_from_slice(&self.head[self.pos..self.pos + n]);
+                self.pos += n;
+                Ok(n)
+            } else {
+                Err(std::io::Error::new(
+                    std::io::ErrorKind::TimedOut,
+                    "simulated read timeout",
+                ))
+            }
+        }
+    }
+
+    #[test]
+    fn read_response_bodyless_204_is_complete_without_eof() {
+        // A 204 with no Content-Length must not wait for the socket to close.
+        let mut r = StalledSocket {
+            head: b"HTTP/1.1 204 No Content\r\nConnection: keep-alive\r\n\r\n".to_vec(),
+            pos: 0,
+        };
+        let resp = read_response(&mut r).unwrap();
+        assert_eq!(resp.status, 204);
+        assert!(resp.body.is_empty());
+        assert!(resp.reusable);
+    }
+
+    #[test]
+    fn read_response_bodyless_304_is_complete_without_eof() {
+        let mut r = StalledSocket {
+            head: b"HTTP/1.1 304 Not Modified\r\nContent-Length: 99\r\n\r\n".to_vec(),
+            pos: 0,
+        };
+        let resp = read_response(&mut r).unwrap();
+        assert_eq!(resp.status, 304);
+        assert!(resp.body.is_empty());
+        assert!(resp.reusable);
+    }
+
+    #[test]
+    fn push_method_targets_pushgateway_with_put() {
+        assert_eq!(push_method("/metrics/job/deps-watch/instance/host"), "PUT");
+        assert_eq!(push_method("/api/v1/import/prometheus"), "POST");
+    }
+
+    #[test]
+    fn split_host_port_keeps_explicit_port() {
+        assert_eq!(
+            split_host_port("host:8428", 80).unwrap(),
+            ("host".to_string(), 8428)
+        );
+        assert_eq!(
+            split_host_port("host", 443).unwrap(),
+            ("host".to_string(), 443)
+        );
+        assert!(split_host_port("host:notaport", 80).is_err());
     }
 
     #[test]
