@@ -1,0 +1,32 @@
+[
+  {
+    "version": "v22.1.0",
+    "date": "2024-05-03",
+    "lts": false,
+    "security": false
+  },
+  {
+    "version": "v22.0.0",
+    "date": "2024-04-24",
+    "lts": false,
+    "security": false
+  },
+  {
+    "version": "v20.11.1",
+    "date": "2024-02-14",
+    "lts": "Iron",
+    "security": true
+  },
+  {
+    "version": "v20.0.0",
+    "date": "2023-04-18",
+    "lts": false,
+    "security": false
+  },
+  {
+    "version": "v27.0.0-alpha.1.0",
+    "date": "2026-11-25",
+    "lts": false,
+    "security": false
+  }
+]

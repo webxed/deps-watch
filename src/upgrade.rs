@@ -1073,6 +1073,15 @@ pub fn current_stable(
                 ..Default::default()
             },
         )?)),
+        "node" => Ok(Some(crate::upgrade_node::current_stable(
+            &crate::upgrade_node::Options {
+                cache_dir: cache_dir.map(Path::to_path_buf),
+                offline,
+                refresh,
+                quiet,
+                ..Default::default()
+            },
+        )?)),
         _ => Ok(None),
     }
 }

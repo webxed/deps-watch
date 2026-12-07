@@ -162,6 +162,12 @@ UPGRADE KNOWLEDGE
       Build the CPython package from python.org release data and the
       What's New pages. Versions are minors (3.12 -> 3.13); --to defaults
       to the current stable minor.
+  deps-watch upgrade node [--from V] [--to V|latest] [--out DIR]
+                          [--spec-out FILE] [--offline] [--refresh]
+                          [--cache-dir DIR] [--json] [--quiet]
+      Build the Node.js package from the nodejs.org index and the Markdown
+      changelog. Versions are majors (20 -> 22); --to defaults to the current
+      stable major.
   deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
       Verify a rendered package: re-hash every document against manifest.json
       and compare its newest release with the current stable (unless --local).
@@ -335,6 +341,9 @@ fn run_upgrade(args: &[String]) -> i32 {
     if args.first().map(String::as_str) == Some("python") {
         return run_upgrade_python(&args[1..]);
     }
+    if args.first().map(String::as_str) == Some("node") {
+        return run_upgrade_node(&args[1..]);
+    }
     if args.first().map(String::as_str) == Some("check") {
         return run_upgrade_check(&args[1..]);
     }
@@ -499,6 +508,39 @@ fn parse_adapter_cli(args: &[String]) -> Result<AdapterCli, String> {
         i += 1;
     }
     Ok(cli)
+}
+
+fn run_upgrade_node(args: &[String]) -> i32 {
+    let cli = match parse_adapter_cli(args) {
+        Ok(cli) => cli,
+        Err(e) => {
+            eprintln!("error: {}", e.replace("`upgrade rust`", "`upgrade node`"));
+            return 2;
+        }
+    };
+    if cli.cargo_toml.is_some() {
+        eprintln!("error: --cargo-toml is not supported for Node; pass --from 20");
+        return 2;
+    }
+    let opts = deps_watch::upgrade_node::Options {
+        from: cli.from,
+        to: cli.to,
+        cache_dir: cli.cache_dir,
+        offline: cli.offline,
+        refresh: cli.refresh,
+        quiet: cli.quiet,
+    };
+    let spec = match deps_watch::upgrade_node::build(&opts) {
+        Ok(spec) => spec,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
+    if let Err(code) = write_spec_out(&spec, cli.spec_out.as_deref()) {
+        return code;
+    }
+    render_and_report(&spec, cli.out, cli.json)
 }
 
 fn run_upgrade_python(args: &[String]) -> i32 {

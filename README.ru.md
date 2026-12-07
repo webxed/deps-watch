@@ -731,6 +731,31 @@ deps-watch upgrade python --from 3.12 --to latest --out ./py-upgrade
 
 Флаги `--offline`, `--refresh`, `--cache-dir` и `--spec-out` работают так же.
 
+### Адаптер Node.js
+
+```bash
+# мажорные версии Node.js: 20 — текущая линия проекта
+deps-watch upgrade node --from 20 --to 22 --out ./node-upgrade
+
+# или следить за текущим stable-мажором
+deps-watch upgrade node --from 20 --to latest --out ./node-upgrade
+```
+
+Версии — мажорные (`22`). Список версий, даты и имена LTS берутся из
+`nodejs.org/dist/index.json`; заметки — из Markdown-changelog
+`CHANGELOG_V<major>.md`:
+
+| Часть changelog | Куда попадает |
+|---|---|
+| релизы с «Notable Changes» | notes |
+| notable changes релиза `x.0.0` | highlights |
+| «Semver-Major Commits» релиза `x.0.0` | compatibility |
+
+Ссылки на коммиты и маркеры `(SEMVER-MAJOR)` снимаются, markdown-эскейпы
+разворачиваются, pre-release линии не предлагаются. В changelog Node нет
+индекса «с какой версии доступно», поэтому availability остаётся пустым — без
+догадок.
+
 ### Проверка пакета
 
 ```bash

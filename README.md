@@ -737,6 +737,31 @@ release list and dates come from the python.org release API; notes come from
 
 The same `--offline`, `--refresh`, `--cache-dir` and `--spec-out` flags apply.
 
+### Node.js adapter
+
+```bash
+# Node.js majors: 20 is the line the project leaves
+deps-watch upgrade node --from 20 --to 22 --out ./node-upgrade
+
+# or track the current stable major
+deps-watch upgrade node --from 20 --to latest --out ./node-upgrade
+```
+
+Versions are majors (`22`). The version list, dates and LTS names come from
+`nodejs.org/dist/index.json`; notes come from the Markdown changelog
+`CHANGELOG_V<major>.md`:
+
+| Part of the changelog | Becomes |
+|---|---|
+| releases with "Notable Changes" | the notes |
+| `x.0.0` notable changes | per-release highlights |
+| `x.0.0` "Semver-Major Commits" | the compatibility list |
+
+Commit links and `(SEMVER-MAJOR)` markers are stripped, Markdown escapes are
+undone, and pre-release lines are never offered. Node's changelog has no
+per-item "since" index, so the availability file stays empty rather than
+inventing one.
+
 ### Checking a package
 
 ```bash

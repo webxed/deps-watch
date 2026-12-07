@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.36.0 - 2026-12-08
+Node adapter: nodejs.org index and changelog to upgrade package.
+
+- `deps-watch upgrade node --from 20 [--to 22|latest]` builds the package for
+  Node.js major lines. The version list, dates and LTS names come from
+  `nodejs.org/dist/index.json`; notes come from the Markdown changelog
+  `CHANGELOG_V<major>.md`. Pre-release lines are never offered.
+- Per major: notes are the releases with a "Notable Changes" section, highlights
+  come from `x.0.0`, and the compatibility list is the `x.0.0`
+  "Semver-Major Commits" with commit links and `(SEMVER-MAJOR)` markers stripped
+  and Markdown escapes undone. Node's changelog has no per-item "since" index,
+  so the availability index stays empty rather than guessing.
+- `upgrade check` also resolves drift for Node packages.
+
 ## 1.35.0 - 2026-12-08
 Python adapter: python.org to upgrade package.
 
