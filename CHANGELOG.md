@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.34.0 - 2026-12-08
+MCP access to upgrade packages.
+
+- A second MCP tool, `upgrade_package`, serves a rendered package without shell
+  access: it returns the manifest, optionally one document's text (`SKILL.md`,
+  `references/availability.md`, a per-release file) and a local integrity check;
+  `drift` additionally compares the covered range with the current stable
+  release (respecting `offline`).
+- Document reads are limited to paths listed in the manifest, so the tool cannot
+  be used to read arbitrary files; responses are capped at 1 MiB per document.
+
 ## 1.33.0 - 2026-12-08
 Package check: integrity and drift.
 

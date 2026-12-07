@@ -371,10 +371,16 @@ hint instead of failing hard.
 
 ## MCP
 
-`deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes one tool,
-`scan_dependencies` with arguments `project`, `include_changelogs`,
-`include_security`, `include_transitive`, `include_usage`, `include_audit`,
-`deny_license`, `timeout_secs` and `max_time_secs`.
+`deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes two tools:
+
+- `scan_dependencies` with arguments `project`, `include_changelogs`,
+  `include_security`, `include_transitive`, `include_usage`, `include_audit`,
+  `deny_license`, `timeout_secs`, `max_time_secs`, `waivers`, `baseline`,
+  `max_age_days`, `adaptive_aging`, `state` and `format`.
+- `upgrade_package` with arguments `dir`, `document`, `verify`, `drift` and
+  `offline`: returns the manifest of a rendered upgrade package, optionally one
+  document's text (`SKILL.md`, `references/availability.md`, …) and a local
+  integrity check, so an agent can follow the notes without shell access.
 Requests are served on a bounded worker pool; `ping`, `initialize` and
 `tools/list` are answered on the reader thread, so they stay responsive even
 while every worker is busy scanning. The queue holds 64 pending requests, after

@@ -179,6 +179,19 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                     },
                     "required": ["project"]
                 }
+            }, {
+                "name": "upgrade_package",
+                "description": "Read a rendered upgrade-knowledge package: its manifest, optionally one document's text, and a local integrity (and drift) check. Packages are built with `deps-watch upgrade`.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "dir": { "type": "string", "description": "Package directory (default ./upgrade-skill)" },
+                        "document": { "type": "string", "description": "Return this document's text, e.g. SKILL.md or references/availability.md" },
+                        "verify": { "type": "boolean", "description": "Re-hash every document against manifest.json" },
+                         "drift": { "type": "boolean", "description": "Also compare the covered range with the current stable release (network unless offline)" },
+                        "offline": { "type": "boolean", "description": "With drift: use only cached release pages" }
+                    }
+                }
             }]
         })),
         "tools/call" => Ok(call_tool(params)),
@@ -422,10 +435,98 @@ fn call_tool(params: Option<&Value>) -> Value {
             };
             json!({ "content": [{ "type": "text", "text": text }] })
         }
+        "upgrade_package" => upgrade_package_tool(&args),
         _ => {
             json!({ "content": [{ "type": "text", "text": format!("unknown tool: {name}") }], "isError": true })
         }
     }
+}
+
+/// Longest document `upgrade_package` will return in one response.
+const MAX_DOCUMENT_BYTES: usize = 1 << 20;
+
+fn tool_error(message: String) -> Value {
+    json!({ "content": [{ "type": "text", "text": message }], "isError": true })
+}
+
+/// `upgrade_package`: read a rendered package, one document, and optionally
+/// re-hash its files / compare its coverage with the current stable release.
+fn upgrade_package_tool(args: &Value) -> Value {
+    let dir = args
+        .get("dir")
+        .and_then(|value| value.as_str())
+        .unwrap_or(crate::upgrade::DEFAULT_DIR);
+    let path = Path::new(dir);
+    let flag = |name: &str| {
+        args.get(name)
+            .and_then(|value| value.as_bool())
+            .unwrap_or(false)
+    };
+
+    let manifest = match crate::upgrade::read_manifest(path) {
+        Ok(manifest) => manifest,
+        Err(e) => return tool_error(format!("upgrade_package: {e}")),
+    };
+
+    let mut out = json!({ "manifest": &manifest });
+
+    if let Some(wanted) = args.get("document").and_then(|value| value.as_str()) {
+        let Some(document) = manifest
+            .documents
+            .iter()
+            .find(|document| document.path == wanted)
+        else {
+            return tool_error(format!(
+                "upgrade_package: no document `{wanted}` in the manifest"
+            ));
+        };
+        let relative = Path::new(&document.path);
+        if relative.is_absolute()
+            || relative
+                .components()
+                .any(|part| matches!(part, std::path::Component::ParentDir))
+        {
+            return tool_error(format!(
+                "upgrade_package: unsafe document path `{}`",
+                document.path
+            ));
+        }
+        let file = path.join(relative);
+        let text = match std::fs::read_to_string(&file) {
+            Ok(text) => text,
+            Err(e) => return tool_error(format!("{}: {e}", file.display())),
+        };
+        if text.len() > MAX_DOCUMENT_BYTES {
+            return tool_error(format!(
+                "upgrade_package: `{}` is larger than {MAX_DOCUMENT_BYTES} bytes",
+                document.path
+            ));
+        }
+        out["document"] = json!({ "path": document.path, "text": text });
+    }
+
+    if flag("verify") || flag("drift") {
+        let current = if flag("drift") {
+            let opts = crate::upgrade_rust::Options {
+                offline: flag("offline"),
+                quiet: true,
+                ..Default::default()
+            };
+            match crate::upgrade_rust::current_stable(&opts) {
+                Ok(stable) => Some(stable),
+                Err(e) => return tool_error(format!("upgrade_package: {e}")),
+            }
+        } else {
+            None
+        };
+        let report = match crate::upgrade::check(path, current.as_deref()) {
+            Ok(report) => report,
+            Err(e) => return tool_error(format!("upgrade_package: {e}")),
+        };
+        out["check"] = json!(report);
+    }
+
+    json!({ "content": [{ "type": "text", "text": serde_json::to_string_pretty(&out).unwrap_or_default() }] })
 }
 
 #[cfg(test)]
@@ -502,5 +603,93 @@ mod tests {
             assert!(text.contains(needle), "{format}: {text}");
         }
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A small spec, rendered into a package for the upgrade tool tests.
+    fn rendered_package(name: &str) -> std::path::PathBuf {
+        let dir = temp_project(name).join("pkg");
+        let spec: crate::upgrade::Spec = serde_json::from_value(json!({
+            "schema": 1,
+            "ecosystem": "rust",
+            "name": "demo-toolchain",
+            "kind": "toolchain",
+            "from": "1.99.0",
+            "to": "1.100.0",
+            "releases": [{
+                "version": "1.100.0",
+                "date": "2026-11-12",
+                "notes": "## Language\n\n- Things.\n",
+                "highlights": ["Raise the pin"]
+            }],
+            "availability": [{"item": "demo::api", "since": "1.100.0"}]
+        }))
+        .unwrap();
+        crate::upgrade::write(&spec, &dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn upgrade_tool_lists_and_serves_a_package() {
+        let listed = handle_request("tools/list", json!(1), None);
+        let tools = listed["result"]["tools"].as_array().unwrap();
+        assert!(
+            tools.iter().any(|tool| tool["name"] == "upgrade_package"),
+            "{listed}"
+        );
+
+        let dir = rendered_package("upgrade-serve");
+        let params = json!({
+            "name": "upgrade_package",
+            "arguments": {
+                "dir": dir.to_str().unwrap(),
+                "document": "SKILL.md",
+                "verify": true,
+            }
+        });
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let value: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(value["manifest"]["package"]["name"], "demo-toolchain");
+        assert_eq!(value["document"]["path"], "SKILL.md");
+        assert!(
+            value["document"]["text"]
+                .as_str()
+                .unwrap()
+                .contains("# demo-toolchain: 1.99.0 → 1.100.0"),
+            "{value}"
+        );
+        assert_eq!(value["check"]["drift"], false);
+        assert_eq!(value["check"]["documents"]["checked"], 4);
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn upgrade_tool_rejects_unknown_documents() {
+        let dir = rendered_package("upgrade-unknown");
+        let params = json!({
+            "name": "upgrade_package",
+            "arguments": { "dir": dir.to_str().unwrap(), "document": "../escape.md" }
+        });
+        let out = call_tool(Some(&params));
+        assert_eq!(out["isError"], true, "{out}");
+        assert!(
+            out["content"][0]["text"]
+                .as_str()
+                .unwrap()
+                .contains("no document"),
+            "{out}"
+        );
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn upgrade_tool_reports_a_missing_package() {
+        let params = json!({
+            "name": "upgrade_package",
+            "arguments": { "dir": "target/definitely-not-a-package" }
+        });
+        let out = call_tool(Some(&params));
+        assert_eq!(out["isError"], true, "{out}");
     }
 }

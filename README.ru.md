@@ -372,10 +372,16 @@ npm = 5
 
 ## MCP
 
-`deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструмент
-`scan_dependencies` с аргументами `project`, `include_changelogs`,
-`include_security`, `include_transitive`, `include_usage`, `include_audit`,
-`deny_license`, `timeout_secs`, `max_time_secs`.
+`deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструменты:
+
+- `scan_dependencies` — аргументы `project`, `include_changelogs`,
+  `include_security`, `include_transitive`, `include_usage`, `include_audit`,
+  `deny_license`, `timeout_secs`, `max_time_secs`, `waivers`, `baseline`,
+  `max_age_days`, `adaptive_aging`, `state`, `format`.
+- `upgrade_package` — аргументы `dir`, `document`, `verify`, `drift`, `offline`:
+  манифест готового upgrade-пакета, опционально текст одного документа
+  (`SKILL.md`, `references/availability.md`, …) и локальная проверка целостности,
+  чтобы агент мог читать заметки без доступа к shell.
 Запросы обрабатываются пулом воркеров; `ping`, `initialize` и `tools/list`
 отвечаются прямо в потоке чтения, поэтому отзывчивы даже когда все воркеры
 заняты сканом. Очередь ограничена 64 ожидающими запросами, после чего сервер
