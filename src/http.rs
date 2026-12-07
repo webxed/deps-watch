@@ -1048,7 +1048,12 @@ fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     haystack.windows(needle.len()).position(|w| w == needle)
 }
 
-/// Parse an HTTP chunked body. `None` means "not complete yet, read more".
+/// Parse an HTTP chunked body. `Ok(None)` means "not complete yet, read more".
+///
+/// Chunk sizes are bounded by [`MAX_BODY`] before any offset arithmetic runs, so
+/// a hostile size line cannot overflow or slice out of range. The last-chunk
+/// terminator (optionally a trailer section) is only accepted once it is fully
+/// in the buffer, so a returned body leaves the stream aligned for keep-alive.
 fn try_dechunk(body: &[u8]) -> Result<Option<Vec<u8>>, String> {
     let mut out = Vec::new();
     let mut i = 0;
@@ -1056,14 +1061,27 @@ fn try_dechunk(body: &[u8]) -> Result<Option<Vec<u8>>, String> {
         let Some(line_end) = find(&body[i..], b"\r\n") else {
             return Ok(None);
         };
-        let size_str = String::from_utf8_lossy(&body[i..i + line_end]).to_string();
-        let size = match usize::from_str_radix(size_str.trim(), 16) {
-            Ok(s) => s,
-            Err(_) => return Ok(None),
+        let size_line = String::from_utf8_lossy(&body[i..i + line_end]);
+        // A chunk size may carry extensions after `;` (`1a;name=val`); ignore them.
+        let size_token = size_line.split(';').next().unwrap_or("").trim();
+        let size = match usize::from_str_radix(size_token, 16) {
+            Ok(size) => size,
+            Err(_) => return Err(format!("invalid chunk size: {size_token:?}")),
         };
+        // Reject an oversized chunk before `i + size + 2` can overflow.
+        if size > MAX_BODY {
+            return Err(format!("chunk too large ({size} bytes)"));
+        }
         i += line_end + 2;
         if size == 0 {
-            return Ok(Some(out));
+            // The body ends with the last-chunk CRLF, optionally followed by a
+            // trailer section that ends with a blank line. Accept only when the
+            // terminator has arrived; otherwise the socket would be desynced.
+            let rest = &body[i..];
+            if rest.starts_with(b"\r\n") || find(rest, b"\r\n\r\n").is_some() {
+                return Ok(Some(out));
+            }
+            return Ok(None);
         }
         if body.len() < i + size + 2 {
             return Ok(None);
@@ -1394,5 +1412,34 @@ mod tests {
         // A zero base still yields a small penalty; `note_status` is what skips
         // learning entirely when pacing is disabled.
         assert_eq!(next_extra_ms(0, 0, 429), 2);
+    }
+
+    #[test]
+    fn dechunk_rejects_an_oversized_size_without_panicking() {
+        // `ffffffffffffffff` is usize::MAX; it must be rejected, not overflow a slice.
+        assert!(try_dechunk(b"ffffffffffffffff\r\n").is_err());
+    }
+
+    #[test]
+    fn dechunk_ignores_chunk_extensions() {
+        assert_eq!(
+            try_dechunk(b"4;name=val\r\nWiki\r\n0\r\n\r\n").unwrap(),
+            Some(b"Wiki".to_vec())
+        );
+    }
+
+    #[test]
+    fn dechunk_waits_for_the_terminator() {
+        // The last-chunk CRLF has not arrived yet: keep reading.
+        assert_eq!(try_dechunk(b"0\r\n").unwrap(), None);
+        assert_eq!(try_dechunk(b"0\r\n\r\n").unwrap(), Some(Vec::new()));
+    }
+
+    #[test]
+    fn dechunk_accepts_a_trailer_section() {
+        assert_eq!(
+            try_dechunk(b"0\r\nX-Trailer: 1\r\n\r\n").unwrap(),
+            Some(Vec::new())
+        );
     }
 }
