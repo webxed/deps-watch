@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.32.0 - 2026-12-08
+Rust adapter: releases.rs to upgrade package.
+
+- `deps-watch upgrade rust --from V [--to V|latest]` builds the neutral spec
+  from releases.rs and renders it in one step. `--to` defaults to the current
+  stable; `--cargo-toml FILE` reads `rust-version` as the starting point.
+- Each release page contributes its date, per-section notes, highlights, newly
+  stable API items (the availability index) and compatibility notes. Stabilized
+  APIs, Compiler and Platform Support sections are kept out of the prose; the
+  stable items are represented by the availability index instead.
+- Pagees are cached on disk for 30 days under the cache directory; `--offline`
+  rebuilds from the cache and `--refresh` ignores it. `--spec-out FILE` writes
+  the intermediate spec so the adapter output can be inspected or re-rendered.
+- Adds a small tolerant HTML→Markdown converter (`src/html.rs`) for the release
+  pages: headings, lists, inline code, preformatted blocks, links and entities,
+  with navigation and the date hint dropped.
+
 ## 1.31.0 - 2026-12-08
 Neutral upgrade-knowledge packages.
 

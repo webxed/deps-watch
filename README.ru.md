@@ -674,6 +674,34 @@ Spec — обычный JSON; `kind` — `language`, `runtime`, `toolchain` ил
 }
 ```
 
+### Адаптер Rust
+
+```bash
+# пакет для текущего пина тулчейна проекта
+deps-watch upgrade rust --cargo-toml Cargo.toml --out ./upgrade-skill
+
+# или явный диапазон; --to по умолчанию — текущий stable
+deps-watch upgrade rust --from 1.99 --to 1.100.0 --out ./upgrade-skill
+
+# офлайн: пересборка из уже скачанных страниц
+deps-watch upgrade rust --from 1.99 --offline --out ./upgrade-skill
+```
+
+| Флаг | Значение |
+|---|---|
+| `--from V` | первая версия, которая **не** входит в диапазон (текущий пин) |
+| `--to V\|latest` | последняя включённая версия; `latest` (по умолчанию) — stable |
+| `--cargo-toml FILE` | взять `rust-version`, если `--from` не задан |
+| `--cache-dir DIR` | каталог кэша (по умолчанию: OS cache dir + `upgrade-notes`) |
+| `--offline` | только из кэша; промах — ошибка с именем URL |
+| `--refresh` | игнорировать кэш (30 дней) и скачать заново |
+| `--spec-out FILE` | дополнительно записать промежуточный нейтральный spec |
+
+Адаптер читает `releases.rs`: сохраняет дату релиза, заметки по секциям, до
+четырёх highlights, все новые стабильные API (в индекс availability) и все
+compatibility notes. Секции Stabilized APIs, Compiler и Platform Support не идут
+в текст: стабильные элементы и так ищутся в индексе availability.
+
 ## Устройство
 
 - **Без git.** Инструмент никогда не запускает git — только локальные файлы и

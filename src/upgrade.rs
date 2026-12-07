@@ -674,14 +674,14 @@ fn render_compatibility(spec: &Spec) -> String {
 
 /// Sort key for versions: numeric core, pre-releases before the matching stable.
 #[derive(PartialEq, Eq, PartialOrd, Ord)]
-struct VerKey {
+pub(crate) struct VerKey {
     core: Vec<u64>,
     stable: bool,
     pre: String,
     raw: String,
 }
 
-fn version_key(version: &str) -> VerKey {
+pub(crate) fn version_key(version: &str) -> VerKey {
     let trimmed = version.trim().trim_start_matches(['v', 'V']);
     let (rest, pre) = match trimmed.split_once('-') {
         Some((rest, pre)) => (rest, pre.to_string()),
@@ -762,7 +762,7 @@ fn yaml_str(value: &str) -> String {
     format!("\"{}\"", value.replace('\\', "\\\\").replace('"', "\\\""))
 }
 
-fn sha256_hex(bytes: &[u8]) -> String {
+pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
     let digest = ring::digest::digest(&ring::digest::SHA256, bytes);
     let mut out = String::with_capacity(digest.as_ref().len() * 2);
     for byte in digest.as_ref() {

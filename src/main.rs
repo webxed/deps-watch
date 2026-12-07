@@ -148,6 +148,20 @@ UPGRADE KNOWLEDGE
       SKILL.md, references/versions/<v>.md, availability, compatibility and
       manifest.json with SHA-256 of every file. DIR defaults to ./upgrade-skill.
       --json prints the manifest instead of a one-line summary.
+  deps-watch upgrade rust [--from V] [--to V|latest] [--cargo-toml FILE]
+                          [--offline] [--refresh] [--out DIR]
+      Build the Rust package from releases.rs. --from is the version being
+      left (or read from rust-version with --cargo-toml); --to defaults to
+      the current stable. Pages are cached for 30 days; --offline rebuilds
+      from the cache and --refresh bypasses it.
+
+  deps-watch upgrade rust [--from V] [--to V|latest] [--cargo-toml FILE]
+                          [--out DIR] [--spec-out FILE] [--offline] [--refresh]
+                          [--cache-dir DIR] [--json] [--quiet]
+      Build the Rust package from releases.rs. --from is the version to leave
+      (or read from rust-version with --cargo-toml); --to defaults to the
+      current stable. Pages are cached  for 30 days; --offline rebuilds from
+      the cache and --refresh ignores it.
 
 EXAMPLES
   deps-watch .
@@ -306,9 +320,13 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
     None
 }
 
-/// `deps-watch upgrade <spec.json> [--out DIR] [--json]`.
+/// `deps-watch upgrade <spec.json> [--out DIR] [--json]` or
+/// `deps-watch upgrade rust [--from V] [--to V|latest] [--out DIR] [--json]`.
 /// Returns the process exit code: 0 ok, 1 render failure, 2 bad usage.
 fn run_upgrade(args: &[String]) -> i32 {
+    if args.first().map(String::as_str) == Some("rust") {
+        return run_upgrade_rust(&args[1..]);
+    }
     let mut spec_path: Option<String> = None;
     let mut out_dir: Option<String> = None;
     let mut json = false;
@@ -359,8 +377,13 @@ fn run_upgrade(args: &[String]) -> i32 {
             return 1;
         }
     };
+    render_and_report(&spec, out_dir, json)
+}
+
+/// Render a built spec and print the usual summary or manifest.
+fn render_and_report(spec: &deps_watch::upgrade::Spec, out_dir: Option<String>, json: bool) -> i32 {
     let out = out_dir.unwrap_or_else(|| deps_watch::upgrade::DEFAULT_DIR.to_string());
-    let manifest = match deps_watch::upgrade::write(&spec, std::path::Path::new(&out)) {
+    let manifest = match deps_watch::upgrade::write(spec, std::path::Path::new(&out)) {
         Ok(manifest) => manifest,
         Err(e) => {
             eprintln!("error: {e}");
@@ -388,6 +411,111 @@ fn run_upgrade(args: &[String]) -> i32 {
         println!("wrote to {}", std::path::Path::new(&out).display());
     }
     0
+}
+
+struct RustCli {
+    opts: deps_watch::upgrade_rust::Options,
+    out: Option<String>,
+    spec_out: Option<String>,
+    json: bool,
+}
+
+fn take_value(
+    args: &[String],
+    i: &mut usize,
+    inline: Option<&str>,
+    flag: &str,
+) -> Result<String, String> {
+    if let Some(value) = inline {
+        return Ok(value.to_string());
+    }
+    match args.get(*i + 1) {
+        Some(value) => {
+            *i += 1;
+            Ok(value.clone())
+        }
+        None => Err(format!("{flag} needs a value")),
+    }
+}
+
+fn parse_rust_cli(args: &[String]) -> Result<RustCli, String> {
+    let mut cli = RustCli {
+        opts: deps_watch::upgrade_rust::Options::default(),
+        out: None,
+        spec_out: None,
+        json: false,
+    };
+    let mut i = 0;
+    while i < args.len() {
+        let arg = args[i].as_str();
+        let (flag, inline) = match arg.split_once('=') {
+            Some((flag, value)) if flag.starts_with("--") => (flag, Some(value)),
+            _ => (arg, None),
+        };
+        match flag {
+            "--from" => cli.opts.from = Some(take_value(args, &mut i, inline, flag)?),
+            "--to" => cli.opts.to = Some(take_value(args, &mut i, inline, flag)?),
+            "--cargo-toml" => {
+                cli.opts.cargo_toml = Some(std::path::PathBuf::from(take_value(
+                    args, &mut i, inline, flag,
+                )?));
+            }
+            "--cache-dir" => {
+                cli.opts.cache_dir = Some(std::path::PathBuf::from(take_value(
+                    args, &mut i, inline, flag,
+                )?));
+            }
+            "--out" => cli.out = Some(take_value(args, &mut i, inline, flag)?),
+            "--spec-out" => cli.spec_out = Some(take_value(args, &mut i, inline, flag)?),
+            "--offline" => cli.opts.offline = true,
+            "--refresh" => cli.opts.refresh = true,
+            "--quiet" | "-q" => cli.opts.quiet = true,
+            "--json" => cli.json = true,
+            other => return Err(format!("unknown option for `upgrade rust`: {other}")),
+        }
+        i += 1;
+    }
+    Ok(cli)
+}
+
+fn run_upgrade_rust(args: &[String]) -> i32 {
+    let cli = match parse_rust_cli(args) {
+        Ok(cli) => cli,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
+    let spec = match deps_watch::upgrade_rust::build(&cli.opts) {
+        Ok(spec) => spec,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
+    if let Some(path) = &cli.spec_out {
+        let spec_path = std::path::Path::new(path);
+        if let Some(parent) = spec_path.parent()
+            && !parent.as_os_str().is_empty()
+            && let Err(e) = std::fs::create_dir_all(parent)
+        {
+            eprintln!("error: {}: {e}", parent.display());
+            return 1;
+        }
+        match serde_json::to_string_pretty(&spec) {
+            Ok(text) => {
+                if let Err(e) = std::fs::write(path, format!("{text}\n")) {
+                    eprintln!("error: {path}: {e}");
+                    return 1;
+                }
+            }
+            Err(e) => {
+                eprintln!("error: spec: {e}");
+                return 1;
+            }
+        }
+    }
+    render_and_report(&spec, cli.out, cli.json)
 }
 
 fn main() {

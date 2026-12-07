@@ -679,6 +679,35 @@ keys are rejected, so a typo in an adapter fails loudly. A runnable example is
 }
 ```
 
+### Rust adapter
+
+```bash
+# build the package for the toolchain the project currently pins
+deps-watch upgrade rust --cargo-toml Cargo.toml --out ./upgrade-skill
+
+# or name the range explicitly; --to defaults to the current stable
+deps-watch upgrade rust --from 1.99 --to 1.100.0 --out ./upgrade-skill
+
+# air-gapped: reuse pages captured earlier
+deps-watch upgrade rust --from 1.99 --offline --out ./upgrade-skill
+```
+
+| Flag | Meaning |
+|---|---|
+| `--from V` | first version **not** included (the current pin) |
+| `--to V\|latest` | last included version; `latest` (default) is the stable release |
+| `--cargo-toml FILE` | read `rust-version` when `--from` is absent |
+| `--cache-dir DIR` | where pages are cached (default: OS cache dir + `upgrade-notes`) |
+| `--offline` | render from the cache only; a miss is an error naming the URL |
+| `--refresh` | ignore the 30-day cache and refetch |
+| `--spec-out FILE` | also write the intermediate neutral spec |
+
+The adapter reads `releases.rs` and keeps the release date, per-section notes,
+up to four highlights, every newly stable API item (as the availability index)
+and every compatibility note. Stabilized APIs, Compiler and Platform Support
+sections stay out of the prose: stable items are already searchable in the
+availability index.
+
 ## Design
 
 - **No git.** Never runs git; reads local files and public APIs.
