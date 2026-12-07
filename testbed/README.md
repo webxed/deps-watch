@@ -78,8 +78,13 @@ exercised against different dependency versions, not only the latest trees.
   missing from `testbed/corpus` or if an ecosystem is unrepresented.
 - `TESTBED_ONLINE=1` additionally runs registry lookups through
   `scan::run` (network; prints counts, still offline-safe assertions).
+- `TESTBED_AUDIT=1` runs the live `--audit` checks: consolidated advisories,
+  the lockfile graph (`--transitive`), license denial and the SARIF/HTML
+  exports, all against the real OSV, crates.io, npm and PyPI endpoints. The
+  assertions are deterministic model invariants, not fixed live data.
 
-Both are off by default so a partial fetch is usable.
+All three are off by default so a partial fetch stays usable and a plain run
+stays offline.
 
 ## Updating pins
 
