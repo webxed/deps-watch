@@ -221,6 +221,17 @@ fn parse_jeps(block: &str) -> Vec<Jep> {
         let digits_start = block[..colon]
             .rfind(|character: char| !character.is_ascii_digit())
             .map_or(0, |position| position + 1);
+        // Only accept a number that sits alone at a cell/line boundary in the
+        // HTML (right after a `>` or at the block start), so a caption such as
+        // `JDK 23:` or a version `1.2:` is not misread as a JEP.
+        let boundary_ok = block[..digits_start]
+            .chars()
+            .rev()
+            .find(|character| !character.is_whitespace())
+            .is_none_or(|character| character == '>');
+        if !boundary_ok {
+            continue;
+        }
         let digits = &block[digits_start..colon];
         if digits.is_empty() || digits.len() > 4 {
             continue;
@@ -458,5 +469,16 @@ mod tests {
             vec!["22", "23"]
         );
         assert!(select_majors(&majors, "23", "23").is_err());
+    }
+
+    #[test]
+    fn jep_parser_ignores_non_jep_colons() {
+        // A `JDK 23:` caption and a `1.2:` version must not be read as JEPs; a
+        // number that sits alone in its table celll must be.
+        let block = "<td>JDK 23:</td><td>1.2: note</td><td>470:</td><td><a>PEM</a></td>";
+        let jeps = parse_jeps(block);
+        assert!(jeps.iter().any(|jep| jep.number == 470), "{jeps:?}");
+        assert!(!jeps.iter().any(|jep| jep.number == 23), "{jeps:?}");
+        assert!(!jeps.iter().any(|jep| jep.number == 2), "{jeps:?}");
     }
 }
