@@ -63,6 +63,14 @@ pub struct Options {
     pub quiet: bool,
 }
 
+/// The current stable Rust release, as `releases.rs` reports it.
+pub fn current_stable(opts: &Options) -> Result<String, String> {
+    let index = parse_index(&fetch(INDEX_URL, opts)?);
+    index
+        .stable
+        .ok_or_else(|| "releases.rs index does not name a stable version".to_string())
+}
+
 /// Build the neutral spec for the requested Rust range.
 pub fn build(opts: &Options) -> Result<Spec, String> {
     let index = parse_index(&fetch(INDEX_URL, opts)?);
@@ -76,6 +84,9 @@ pub fn build(opts: &Options) -> Result<Spec, String> {
         Some(version) => normalize(version),
     };
     let versions = select_versions(&index.versions, &from, &to)?;
+    if !opts.quiet && version_key(&stable) > version_key(&to) {
+        eprintln!("note: stable {stable} is newer than --to {to}; the package stops at {to}");
+    }
 
     let mut releases = Vec::with_capacity(versions.len());
     let mut availability = Vec::new();

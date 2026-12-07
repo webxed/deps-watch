@@ -128,6 +128,7 @@ EXIT CODES
   1  some lookups failed (registry or OSV)
   2  invalid usage / bad arguments
   3  --max-time deadline truncated the scan
+  4  a policy gate failed, or `upgrade check` found drift/tampering
 
 MCP
   deps-watch mcp                         serve MCP over stdio (tool: scan_dependencies)
@@ -153,7 +154,15 @@ UPGRADE KNOWLEDGE
       Build the Rust package from releases.rs. --from is the version being
       left (or read from rust-version with --cargo-toml); --to defaults to
       the current stable. Pages are cached for 30 days; --offline rebuilds
-      from the cache and --refresh bypasses it.
+      frrom the cache and --refresh bypasses it.
+  deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
+      Verify a rendered package: re-hash every document against manifest.json
+      and compare its newest release with the current stable (unless --local).
+      Exit 0 ok, 1 error, 4 stale or tampered (CI gate).
+  deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
+      Verify a rendered package: re-hash every document against manifest.json
+      and compare its newest release with the current stable (unless --local).
+      Exit 0 ok, 1 error, 4 stale or tampered (CI gate).
 
   deps-watch upgrade rust [--from V] [--to V|latest] [--cargo-toml FILE]
                           [--out DIR] [--spec-out FILE] [--offline] [--refresh]
@@ -326,6 +335,9 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
 fn run_upgrade(args: &[String]) -> i32 {
     if args.first().map(String::as_str) == Some("rust") {
         return run_upgrade_rust(&args[1..]);
+    }
+    if args.first().map(String::as_str) == Some("check") {
+        return run_upgrade_check(&args[1..]);
     }
     let mut spec_path: Option<String> = None;
     let mut out_dir: Option<String> = None;
@@ -516,6 +528,119 @@ fn run_upgrade_rust(args: &[String]) -> i32 {
         }
     }
     render_and_report(&spec, cli.out, cli.json)
+}
+
+struct CheckCli {
+    dir: Option<String>,
+    opts: deps_watch::upgrade_rust::Options,
+    json: bool,
+    local: bool,
+}
+
+fn parse_check_cli(args: &[String]) -> Result<CheckCli, String> {
+    let mut cli = CheckCli {
+        dir: None,
+        opts: deps_watch::upgrade_rust::Options::default(),
+        json: false,
+        local: false,
+    };
+    let mut i = 0;
+    while i < args.len() {
+        let arg = args[i].as_str();
+        let (flag, inline) = match arg.split_once('=') {
+            Some((flag, value)) if flag.starts_with("--") => (flag, Some(value)),
+            _ => (arg, None),
+        };
+        match flag {
+            "--dir" => cli.dir = Some(take_value(args, &mut i, inline, flag)?),
+            "--cache-dir" => {
+                cli.opts.cache_dir = Some(std::path::PathBuf::from(take_value(
+                    args, &mut i, inline, flag,
+                )?));
+            }
+            "--offline" => cli.opts.offline = true,
+            "--refresh" => cli.opts.refresh = true,
+            "--quiet" | "-q" => cli.opts.quiet = true,
+            "--local" => cli.local = true,
+            "--json" => cli.json = true,
+            other => return Err(format!("unknown option for `upgrade check`: {other}")),
+        }
+        i += 1;
+    }
+    Ok(cli)
+}
+
+fn run_upgrade_check(args: &[String]) -> i32 {
+    let cli = match parse_check_cli(args) {
+        Ok(cli) => cli,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
+    let dir = cli
+        .dir
+        .unwrap_or_else(|| deps_watch::upgrade::DEFAULT_DIR.to_string());
+    let current = if cli.local {
+        None
+    } else {
+        match deps_watch::upgrade_rust::current_stable(&cli.opts) {
+            Ok(stable) => Some(stable),
+            Err(e) => {
+                eprintln!("error: {e}");
+                return 1;
+            }
+        }
+    };
+
+    let report = match deps_watch::upgrade::check(std::path::Path::new(&dir), current.as_deref()) {
+        Ok(report) => report,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
+
+    if cli.json {
+        match serde_json::to_string_pretty(&report) {
+            Ok(text) => println!("{text}"),
+            Err(e) => {
+                eprintln!("error: report: {e}");
+                return 1;
+            }
+        }
+    } else {
+        println!(
+            "upgrade package: {} {} → {} ({})",
+            report.package.name, report.range.from, report.range.to, report.package.ecosystem
+        );
+        println!(
+            "documents: {} checked, {} mismatched, {} missing",
+            report.documents.checked,
+            report.documents.mismatched.len(),
+            report.documents.missing.len()
+        );
+        if let Some(current) = &report.current {
+            println!("known: {} · current stable: {current}", report.known);
+        } else {
+            println!("known: {} · current: not checked (--local)", report.known);
+        }
+        if !report.documents.mismatched.is_empty() {
+            println!("mismatched: {}", report.documents.mismatched.join(", "));
+        }
+        if !report.documents.missing.is_empty() {
+            println!("missing: {}", report.documents.missing.join(", "));
+        }
+        if report.drift {
+            println!(
+                "drift: {} is newer than {} — rebuild the package",
+                report.current.as_deref().unwrap_or("?"),
+                report.known
+            );
+        }
+    }
+
+    if report.is_clean() { 0 } else { 4 }
 }
 
 fn main() {

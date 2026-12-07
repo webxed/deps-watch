@@ -367,7 +367,7 @@ hint instead of failing hard.
 | 1 | some lookups failed (registry or OSV) |
 | 2 | invalid usage / bad arguments |
 | 3 | `--max-time` deadline truncated the scan |
-| 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`) |
+| 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`), or `upgrade check` found drift/tampering |
 
 ## MCP
 
@@ -707,6 +707,24 @@ up to four highlights, every newly stable API item (as the availability index)
 and every compatibility note. Stabilized APIs, Compiler and Platform Support
 sections stay out of the prose: stable items are already searchable in the
 availability index.
+
+### Checking a package
+
+```bash
+# integrity only: re-hash every document against manifest.json
+deps-watch upgrade check --dir ./upgrade-skill --local
+
+# also look for drift against the current stable release
+deps-watch upgrade check --dir ./upgrade-skill
+```
+
+`check` re-hashes `SKILL.md`, every `references/...` file and reports files that
+are missing or no longer match the manifest. Unless `--local` is given, it also
+asks `releases.rs` for the current stable release and compares it with
+`range.to` — the newest release the notes actually cover — so a package built
+for an older target is reported as stale. Exit code 4 marks both drift and
+tampering, which makes it a one-line CI gate; `--json` prints a machine-readable
+report with `known`, `current`, `drift` and per-document results.
 
 ## Design
 

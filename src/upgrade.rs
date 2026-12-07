@@ -212,7 +212,7 @@ impl Spec {
 }
 
 /// Manifest written next to the rendered documents.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Manifest {
     pub schema: u32,
     pub tool: Tool,
@@ -225,14 +225,14 @@ pub struct Manifest {
 }
 
 /// The generator that produced the package.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Tool {
-    pub name: &'static str,
-    pub version: &'static str,
+    pub name: String,
+    pub version: String,
 }
 
 /// Which package this manifest describes.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PackageRef {
     pub ecosystem: String,
     pub name: String,
@@ -240,14 +240,14 @@ pub struct PackageRef {
 }
 
 /// Covered version range.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Range {
     pub from: String,
     pub to: String,
 }
 
 /// One generated file with its integrity hash.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Document {
     pub path: String,
     pub bytes: usize,
@@ -315,8 +315,8 @@ pub fn render(spec: &Spec) -> Result<Rendered, String> {
     let manifest = Manifest {
         schema: SCHEMA_VERSION,
         tool: Tool {
-            name: "deps-watch",
-            version: env!("CARGO_PKG_VERSION"),
+            name: "deps-watch".to_string(),
+            version: env!("CARGO_PKG_VERSION").to_string(),
         },
         package: PackageRef {
             ecosystem: spec.ecosystem.clone(),
@@ -383,6 +383,97 @@ fn prune_stale_versions(out_dir: &Path, files: &[RenderedFile]) -> Result<(), St
         }
     }
     Ok(())
+}
+
+/// What `check` found: the package's own files and, when a registry answer is
+/// available, whether the package is stale.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct CheckReport {
+    pub package: PackageRef,
+    pub range: Range,
+    /// The newest release the package covers (`range.to`).
+    pub known: String,
+    /// What the registry called stable when the package was built.
+    pub built_latest: Option<String>,
+    /// The registry's current stable release, when it was checked.
+    pub current: Option<String>,
+    pub drift: bool,
+    pub documents: Integrity,
+}
+
+impl CheckReport {
+    /// True when the files match and no newer stable release exists.
+    pub fn is_clean(&self) -> bool {
+        !self.drift && self.documents.mismatched.is_empty() && self.documents.missing.is_empty()
+    }
+}
+
+/// Result of re-hashing the rendered documents against the manifest.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Integrity {
+    pub checked: usize,
+    pub mismatched: Vec<String>,
+    pub missing: Vec<String>,
+}
+
+/// Read `manifest.json` from a rendered package.
+pub fn read_manifest(dir: &Path) -> Result<Manifest, String> {
+    let path = dir.join("manifest.json");
+    let text = std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let manifest: Manifest =
+        serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
+    if manifest.schema != SCHEMA_VERSION {
+        return Err(format!(
+            "{}: schema {} is not supported by this build (expected {SCHEMA_VERSION})",
+            path.display(),
+            manifest.schema
+        ));
+    }
+    Ok(manifest)
+}
+
+/// Re-hash every document listed in the manifest.
+pub fn verify_documents(dir: &Path, manifest: &Manifest) -> Integrity {
+    let mut integrity = Integrity {
+        checked: 0,
+        mismatched: Vec::new(),
+        missing: Vec::new(),
+    };
+    for document in &manifest.documents {
+        integrity.checked += 1;
+        let path = dir.join(&document.path);
+        match std::fs::read(&path) {
+            Ok(bytes) => {
+                if sha256_hex(&bytes) != document.sha256 {
+                    integrity.mismatched.push(document.path.clone());
+                }
+            }
+            Err(_) => integrity.missing.push(document.path.clone()),
+        }
+    }
+    integrity
+}
+
+/// Verify a rendered package and compare its coverage with `current` (the
+/// registry's stable release, when the caller could fetch it).
+///
+/// Drift is measured against `range.to` — the newest release the notes actually
+/// cover — not against the registry snapshot stored at build time, so a package
+/// built for an older target is correctly reported as stale.
+pub fn check(dir: &Path, current: Option<&str>) -> Result<CheckReport, String> {
+    let manifest = read_manifest(dir)?;
+    let documents = verify_documents(dir, &manifest);
+    let known = manifest.range.to.clone();
+    let drift = current.is_some_and(|current| version_key(current) > version_key(&known));
+    Ok(CheckReport {
+        package: manifest.package,
+        range: manifest.range,
+        known,
+        built_latest: manifest.latest,
+        current: current.map(str::to_string),
+        drift,
+        documents,
+    })
 }
 
 fn render_skill(spec: &Spec, releases: &[&Release]) -> String {
@@ -951,6 +1042,69 @@ mod tests {
         assert!(notes.contains("## Notes\n\n### Language"), "{notes}");
         assert!(notes.contains("#### Details"), "{notes}");
         assert!(notes.contains("# keep me"), "code fences are untouched");
+    }
+
+    /// A clean scratch directory under `target/`, per test name.
+    fn scratch(name: &str) -> std::path::PathBuf {
+        let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("target/upgrade-check-test")
+            .join(name);
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn check_reports_integrity_and_drift() {
+        let dir = scratch("check");
+        write(&spec(), &dir).unwrap();
+
+        let clean = check(&dir, Some(&spec().to)).unwrap();
+        assert!(clean.is_clean(), "{clean:?}");
+        assert_eq!(clean.documents.checked, 5);
+        assert_eq!(clean.known, "1.100.0");
+
+        let drifted = check(&dir, Some("1.101.0")).unwrap();
+        assert!(drifted.drift);
+        assert!(!drifted.is_clean());
+
+        let older = check(&dir, Some("1.99.0")).unwrap();
+        assert!(!older.drift);
+
+        // A registry snapshot beyond the covered range must not hide drift.
+        let mut spec = spec();
+        spec.latest = Some("1.101.0".to_string());
+        let dir = scratch("check-coverage");
+        write(&spec, &dir).unwrap();
+        let report = check(&dir, Some("1.101.0")).unwrap();
+        assert!(report.drift, "coverage stops at 1.100.0");
+        assert_eq!(report.built_latest.as_deref(), Some("1.101.0"));
+    }
+
+    #[test]
+    fn check_detects_tampering_and_missing_files() {
+        let dir = scratch("tamper");
+        write(&spec(), &dir).unwrap();
+        std::fs::write(dir.join("SKILL.md"), "edited\n").unwrap();
+        std::fs::remove_file(dir.join("references/availability.md")).unwrap();
+
+        let report = check(&dir, None).unwrap();
+        assert_eq!(report.documents.mismatched, vec!["SKILL.md".to_string()]);
+        assert_eq!(
+            report.documents.missing,
+            vec!["references/availability.md".to_string()]
+        );
+        assert!(!report.drift);
+        assert!(!report.is_clean());
+    }
+
+    #[test]
+    fn check_rejects_unknown_manifests() {
+        let dir = scratch("no-manifest");
+        assert!(check(&dir, None).is_err());
+
+        std::fs::write(dir.join("manifest.json"), r#"{"schema": 2}"#).unwrap();
+        assert!(check(&dir, None).is_err());
     }
 
     #[test]

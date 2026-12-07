@@ -368,7 +368,7 @@ npm = 5
 | 1 | часть запросов не удалась (реестр или OSV) |
 | 2 | неверные аргументы |
 | 3 | сработал дедлайн `--max-time` |
-| 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`) |
+| 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`) или `upgrade check` нашёл drift/подмену |
 
 ## MCP
 
@@ -701,6 +701,24 @@ deps-watch upgrade rust --from 1.99 --offline --out ./upgrade-skill
 четырёх highlights, все новые стабильные API (в индекс availability) и все
 compatibility notes. Секции Stabilized APIs, Compiler и Platform Support не идут
 в текст: стабильные элементы и так ищутся в индексе availability.
+
+### Проверка пакета
+
+```bash
+# только целостность: пересчитать хэши против manifest.json
+deps-watch upgrade check --dir ./upgrade-skill --local
+
+# + поиск drift относительно текущего stable
+deps-watch upgrade check --dir ./upgrade-skill
+```
+
+`check` пересчитывает SHA-256 для `SKILL.md` и всех файлов `references/...`,
+сообщает о пропавших и изменённых. Без `--local` дополнительно спрашивает
+`releases.rs` о текущем stable и сравнивает с `range.to` — последним релизом,
+который реально покрыт заметками, — поэтому пакет, собранный под старую цель,
+корректно считается устаревшим. Код выхода 4 означает и drift, и подмену — это
+готовая однострочная CI-проверка; `--json` печатает машиночитаемый отчёт с
+`known`, `current`, `drift` и результатами по файлам.
 
 ## Устройство
 

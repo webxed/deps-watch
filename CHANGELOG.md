@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.33.0 - 2026-12-08
+Package check: integrity and drift.
+
+- `deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]`
+  re-hashes every generated document against `manifest.json` and reports files
+  that are missing or no longer match it.
+- Unless `--local` is given, it also asks releases.rs for the current stable
+  release and reports drift when it is newer than `range.to` — the newest
+  release the notes actually cover — so a package built for an older target is
+  correctly reported as stale. Exit 4 on drift or tampering, for CI.
+- The manifest is now read back (`Deserialize`); `check` rejects a manifest
+  written under an unsupported schema. The adapter also notes when the current
+  stable is newer than `--to`, making a knowingly partial package visible at
+  build time.
+
 ## 1.32.0 - 2026-12-08
 Rust adapter: releases.rs to upgrade package.
 
