@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "ecosystem": "internal",
+  "name": "acme-platform",
+  "kind": "runtime",
+  "from": "2.4.0",
+  "to": "3.1.0",
+  "latest": "3.1.0",
+  "generated_at": "2026-12-08T00:00:00Z",
+  "sources": [
+    {
+      "label": "Acme release notes (example)",
+      "url": "https://example.invalid/acme/releases"
+    }
+  ],
+  "releases": [
+    {
+      "version": "3.0.0",
+      "date": "2026-08-14",
+      "channel": "stable",
+      "notes": "## Breaking\n\n- Removed the legacy `/v1` endpoint.\n- The client now requires TLS 1.2 or newer.\n",
+      "highlights": [
+        "Migrate `/v1` callers to `/v2`",
+        "Regenerate client stubs against the new schema"
+      ]
+    },
+    {
+      "version": "3.1.0",
+      "date": "2026-11-02",
+      "channel": "stable",
+      "notes": "## Configuration\n\n- `ACME_MODE=strict` is the new default.\n",
+      "highlights": ["Set `ACME_MODE` explicitly in production"]
+    }
+  ],
+  "availability": [
+    {
+      "item": "GET /v2/health",
+      "since": "3.0.0",
+      "note": "Replaces the removed `/v1/health`"
+    },
+    {
+      "item": "ACME_MODE=strict",
+      "since": "3.1.0",
+      "note": null
+    }
+  ],
+  "compatibility": [
+    {
+      "version": "3.0.0",
+      "note": "The `/v1` endpoint is gone; requests to it return 404."
+    }
+  ]
+}

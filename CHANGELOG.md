@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.31.0 - 2026-12-08
+Neutral upgrade-knowledge packages.
+
+- `deps-watch upgrade <spec.json> --out DIR` renders a version-range upgrade
+  package from an ecosystem-neutral JSON spec: `SKILL.md`, one file per release
+  under `references/versions/`, `references/availability.md`,
+  `references/compatibility.md`, and a `manifest.json` with provenance, source
+  URLs and the SHA-256 of every generated file.
+- The same renderer serves Rust, Python, Node, Go, the JDK or an internal
+  platform: the spec names the `ecosystem` and whether the `kind` is a
+  `language`, `runtime`, `toolchain` or `library`. Unknown spec keys, unsafe
+  version strings and duplicate releases are rejected.
+- Re-running prunes per-version notes that fell out of range; `--json` prints
+  the manifest. A runnable spec example lives at `tests/fixtures/upgrade-spec.json`.
+
 ## 1.30.0 - 2026-12-07
 Per-ecosystem major budgets.
 

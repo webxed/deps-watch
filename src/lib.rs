@@ -25,5 +25,6 @@ pub mod registry;
 pub mod scan;
 pub mod security;
 pub mod state;
+pub mod upgrade;
 pub mod usage;
 pub mod waivers;

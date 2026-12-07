@@ -59,6 +59,7 @@ USAGE
   deps-watch mcp                                start the MCP server on stdin/stdout
   deps-watch mcp-config [--target T]            print a ready-to-paste client config
   deps-watch schema                             print the report JSON Schema
+  deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
   deps-watch --help | -h
   deps-watch --version | -V
 
@@ -141,6 +142,13 @@ MCP
     codex     https://developers.openai.com/codex/mcp
     dsh       https://github.com/deepseek-ai/deepseek-harness
 
+UPGRADE KNOWLEDGE
+  deps-watch upgrade <spec.json> [--out DIR] [--json]
+      Render a neutral upgrade package from an adapter-produced JSON spec:
+      SKILL.md, references/versions/<v>.md, availability, compatibility and
+      manifest.json with SHA-256 of every file. DIR defaults to ./upgrade-skill.
+      --json prints the manifest instead of a one-line summary.
+
 EXAMPLES
   deps-watch .
   deps-watch . --json --security
@@ -148,6 +156,7 @@ EXAMPLES
   deps-watch . --nexus https://nexus.corp --ca-cert /etc/ssl/corp.pem
   deps-watch . --proxy socks5://user:pass@proxy:1080
   deps-watch mcp-config --target zed
+  deps-watch upgrade rust.json --out ./upgrade-skill
 ";
 
 fn print_help() {
@@ -297,6 +306,90 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
     None
 }
 
+/// `deps-watch upgrade <spec.json> [--out DIR] [--json]`.
+/// Returns the process exit code: 0 ok, 1 render failure, 2 bad usage.
+fn run_upgrade(args: &[String]) -> i32 {
+    let mut spec_path: Option<String> = None;
+    let mut out_dir: Option<String> = None;
+    let mut json = false;
+    let mut i = 0;
+    while i < args.len() {
+        let arg = args[i].as_str();
+        match arg {
+            "--json" => json = true,
+            "--out" => match args.get(i + 1) {
+                Some(value) => {
+                    out_dir = Some(value.clone());
+                    i += 1;
+                }
+                None => {
+                    eprintln!("error: --out needs a directory");
+                    return 2;
+                }
+            },
+            _ if arg.starts_with("--out=") => {
+                out_dir = Some(arg["--out=".len()..].to_string());
+            }
+            _ if arg.starts_with('-') && arg != "-" => {
+                eprintln!("error: unknown option for `upgrade`: {arg}");
+                return 2;
+            }
+            _ => {
+                if spec_path.is_some() {
+                    eprintln!("error: `upgrade` takes exactly one spec file");
+                    return 2;
+                }
+                spec_path = Some(args[i].clone());
+            }
+        }
+        i += 1;
+    }
+
+    let Some(spec_path) = spec_path else {
+        eprintln!(
+            "error: `upgrade` needs a spec file\n\n  deps-watch upgrade <spec.json> [--out DIR] [--json]"
+        );
+        return 2;
+    };
+
+    let spec = match deps_watch::upgrade::load(std::path::Path::new(&spec_path)) {
+        Ok(spec) => spec,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
+    let out = out_dir.unwrap_or_else(|| deps_watch::upgrade::DEFAULT_DIR.to_string());
+    let manifest = match deps_watch::upgrade::write(&spec, std::path::Path::new(&out)) {
+        Ok(manifest) => manifest,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
+
+    if json {
+        match serde_json::to_string_pretty(&manifest) {
+            Ok(text) => println!("{text}"),
+            Err(e) => {
+                eprintln!("error: manifest: {e}");
+                return 1;
+            }
+        }
+    } else {
+        println!(
+            "upgrade package: {} {} → {} ({} release(s), {} document(s))",
+            spec.name,
+            spec.from,
+            spec.to,
+            spec.releases.len(),
+            manifest.documents.len()
+        );
+        println!("wrote to {}", std::path::Path::new(&out).display());
+    }
+    0
+}
+
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
 
@@ -330,6 +423,9 @@ fn main() {
         "mcp-config" => {
             print_mcp_config(&args[1..]);
             return;
+        }
+        "upgrade" => {
+            std::process::exit(run_upgrade(&args[1..]));
         }
         _ => {}
     }

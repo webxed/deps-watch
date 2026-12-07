@@ -1,6 +1,6 @@
 [package]
 name = "deps-watch"
-version = "1.30.0"
+version = "1.31.0"
 edition = "2024"
 rust-version = "1.100.1"
 description = "Find available dependency updates for a project. No git operations. CLI + MCP server."
@@ -20,6 +20,7 @@ yaml-rust2 = "0.13"
 semver = "1"
 rustls = { version = "0.23", default-features = false, features = ["ring", "logging", "std", "tls12"] }
 webpki-roots = "1"
+ring = "0.17"
 
 [lib]
 name = "deps_watch"

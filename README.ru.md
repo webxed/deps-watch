@@ -266,6 +266,9 @@ deps-watch /path/to/project --no-cache
 # вывести JSON Schema отчёта
 deps-watch schema
 
+# собрать upgrade-пакет из нейтрального JSON spec
+deps-watch upgrade upgrade-spec.json --out ./upgrade-skill
+
 # полная справка / версия
 deps-watch --help
 deps-watch --version
@@ -625,14 +628,60 @@ incremental: 12 reused, 0 scanned
 Ключ кэша включает источник (`public` / `mirror:<url>` / `cargo-registry:<url>`),
 так что смена реестра/мирора никогда не выдаёт устаревшие версии.
 
+## Upgrade-знания
+
+`deps-watch upgrade <spec.json>` превращает release notes в офлайн-пакет, по
+которому агент проводит обновление по одному диапазону версий. Spec не зависит
+от экосистемы: адаптер заполняет его для Rust, Python, Node, Go, JDK или
+внутренней платформы, а общий рендерер выдаёт:
+
+| Путь | Содержимое |
+|---|---|
+| `SKILL.md` | точка входа: сводка релизов, действия, чеклист |
+| `references/versions/<version>.md` | полные заметки одного релиза |
+| `references/availability.md` | с какой версии существует каждый элемент |
+| `references/compatibility.md` | изменения, ломающие существующую сборку |
+| `manifest.json` | происхождение, URL источников, SHA-256 каждого файла |
+
+`--out DIR` по умолчанию `./upgrade-skill`; `--json` печатает manifest вместо
+строки итога. Повторный запуск удаляет файлы версий, вышедших из диапазона.
+
+Spec — обычный JSON; `kind` — `language`, `runtime`, `toolchain` или `library`,
+`channel` — `stable` (по умолчанию), `beta` или `nightly`. Неизвестные ключи
+отклоняются, поэтому опечатка в адаптере падает громко. Рабочий пример —
+`tests/fixtures/upgrade-spec.json`.
+
+```json
+{
+  "schema": 1,
+  "ecosystem": "rust",
+  "name": "rust",
+  "kind": "language",
+  "from": "1.99.0",
+  "to": "1.100.0",
+  "sources": [{ "label": "releases.rs", "url": "https://releases.rs/" }],
+  "releases": [
+    {
+      "version": "1.100.0",
+      "date": "2026-11-12",
+      "channel": "stable",
+      "notes": "## Language\n\n- ...\n",
+      "highlights": ["Raise the toolchain pin"]
+    }
+  ],
+  "availability": [{ "item": "std::example", "since": "1.100.0" }],
+  "compatibility": [{ "version": "1.100.0", "note": "..." }]
+}
+```
+
 ## Устройство
 
 - **Без git.** Инструмент никогда не запускает git — только локальные файлы и
   публичные API.
 - **Только прямые зависимости**, версии резолвятся из lock-файлов, когда они есть.
 - **Малый набор крейтов**: `serde`, `serde_json`, `toml`, `serde_yaml`, `semver`,
-  `rustls`, `webpki-roots`. HTTPS — `rustls` + ручной HTTP/1.1, без
-  reqwest/hyper/tokio.
+  `rustls`, `webpki-roots`, `ring` (SHA-256 для upgrade-манифестов). HTTPS —
+  `rustls` + ручной HTTP/1.1, без reqwest/hyper/tokio.
 - **Параллельные запросы** к реестрам.
 - **`#![forbid(unsafe_code)]`**.
 

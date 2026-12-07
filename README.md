@@ -269,6 +269,9 @@ deps-watch /path/to/project --host-gap-ms 50 --no-discover-mirrors
 # print the report JSON Schema
 deps-watch schema
 
+# render an upgrade-knowledge package from a neutral JSON spec
+deps-watch upgrade upgrade-spec.json --out ./upgrade-skill
+
 # full help / version
 deps-watch --help
 deps-watch --version
@@ -629,13 +632,60 @@ immediately even with a warm cache — the cache only affects the freshness of t
 (`public` / `mirror:<url>` / `cargo-registry:<url>`), so switching registries
 never serves stale versions.
 
+## Upgrade knowledge
+
+`deps-watch upgrade <spec.json>` turns release notes into an offline package an
+agent can follow while moving one version range at a time. The spec is
+ecosystem-neutral: an adapter fills it for Rust, Python, Node, Go, the JDK or an
+internal platform, and the same renderer emits:
+
+| Path | Content |
+|---|---|
+| `SKILL.md` | entry point: release summary, upgrade actions, checklist |
+| `references/versions/<version>.md` | full notes for one release |
+| `references/availability.md` | since which version each item exists |
+| `references/compatibility.md` | changes that can break an existing build |
+| `manifest.json` | provenance, source URLs, SHA-256 of every file |
+
+`--out DIR` defaults to `./upgrade-skill`; `--json` prints the manifest instead
+of a one-line summary. A re-run prunes per-version files that are no longer in
+range.
+
+The neutral spec is plain JSON; `kind` is `language`, `runtime`, `toolchain` or
+`library`, and `channel` is `stable` (default), `beta` or `nightly`. Unknown
+keys are rejected, so a typo in an adapter fails loudly. A runnable example is
+`tests/fixtures/upgrade-spec.json`.
+
+```json
+{
+  "schema": 1,
+  "ecosystem": "rust",
+  "name": "rust",
+  "kind": "language",
+  "from": "1.99.0",
+  "to": "1.100.0",
+  "sources": [{ "label": "releases.rs", "url": "https://releases.rs/" }],
+  "releases": [
+    {
+      "version": "1.100.0",
+      "date": "2026-11-12",
+      "channel": "stable",
+      "notes": "## Language\n\n- ...\n",
+      "highlights": ["Raise the toolchain pin"]
+    }
+  ],
+  "availability": [{ "item": "std::example", "since": "1.100.0" }],
+  "compatibility": [{ "version": "1.100.0", "note": "..." }]
+}
+```
+
 ## Design
 
 - **No git.** Never runs git; reads local files and public APIs.
 - **Direct deps only**, resolved from lockfiles when present.
 - **Small dependency set**: `serde`, `serde_json`, `toml`, `serde_yaml`, `rustls`,
-  `webpki-roots`. HTTPS is `rustls` + a hand-written HTTP/1.1 client — no
-  reqwest/hyper/tokio.
+  `webpki-roots`, `ring` (SHA-256 for upgrade manifests). HTTPS is `rustls` + a
+  hand-written HTTP/1.1 client — no reqwest/hyper/tokio.
 - **`#![forbid(unsafe_code)]`**.
 
 ## Authors
