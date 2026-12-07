@@ -785,6 +785,29 @@ The compatibility list stays empty: Go keeps a compatibility promise and its
 release notes do not mark breaking changes, so a generated list would be
 invented. Code blocks never leak into highlights.
 
+### OpenJDK adapter
+
+```bash
+# JDK feature releases: 21 is the JDK the project builds with
+deps-watch upgrade jdk --from 21 --to 25 --out ./jdk-upgrade
+
+# or track the current released JDK
+deps-watch upgrade jdk --from 21 --to latest --out ./jdk-upgrade
+```
+
+Versions are JDK feature releases (`25`). The released majors come from the
+reference-implementation links on `jdk.java.net/archive/`; each major's page at
+`openjdk.org/projects/jdk/<major>/` carries the JEP table and the GA date.
+
+| Part of the page | Becomes |
+|---|---|
+| the JEP list | the notes |
+| the first JEPs | per-release highlights |
+| JEPs that remove or deprecate | the compatibility list |
+
+Availability stays empty: a JEP is not an "API since version" record. JDK 8–10
+are rejected — their project pages predate this layout.
+
 ### Checking a package
 
 ```bash

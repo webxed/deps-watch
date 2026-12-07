@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.38.0 - 2026-12-08
+OpenJDK adapter: jdk.java.net and OpenJDK project pages.
+
+- `deps-watch upgrade jdk --from 21 [--to 25|latest]` builds the package for
+  JDK feature releases. The released majors come from the reference-
+  implementation links on `jdk.java.net/archive/`; each major's page at
+  `openjdk.org/projects/jdk/<major>/` carries the JEP table and the GA date.
+- Both project-page layouts are understood (the `<td>NNN:</td>` table and the
+  older `NNN: <a>title</a><br />` list), and the GA date is read from the
+  schedule row even when its text wraps mid-word.
+- Notes are the JEP list, highlights the first JEPs, and the compatibility list
+  is the JEPs that remove or deprecate something — JDK pages mark those
+  explicitly, so the filter is visible rather than guessed. Availability stays
+  empty: JEPs are not per-API availability records.
+- JDK 8–10 are rejected with a clear message: their project pages predate this
+  layout.
+- `upgrade check` resolves drift for `java` packages as well.
+
 ## 1.37.0 - 2026-12-08
 Go adapter: go.dev release history to upgrade package.
 

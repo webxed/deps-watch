@@ -174,6 +174,12 @@ UPGRADE KNOWLEDGE
       Build the Go package from go.dev release history and release notes.
       Versions are minors (1.22 -> 1.23); --to defaults to the current stable
       minor.
+  deps-watch upgrade jdk [--from V] [--to V|latest] [--out DIR]
+                          [---spec-out FILE] [--offline] [--refresh]
+                          [--cache-dir DIR] [--json] [--quiet]
+      Build the OpenJDK package from jdk.java.net and the OpenJDK project
+      pages (JEPs + GA date). Versions are feature releases (21 -> 25); --to
+      defaults to the current released JDK.
   deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
       Verify a rendered package: re-hash every document against manifest.json
       and compare its newest release with the current stable (unless --local).
@@ -352,6 +358,9 @@ fn run_upgrade(args: &[String]) -> i32 {
     }
     if args.first().map(String::as_str) == Some("go") {
         return run_upgrade_go(&args[1..]);
+    }
+    if args.first().map(String::as_str) == Some("jdk") {
+        return run_upgrade_jdk(&args[1..]);
     }
     if args.first().map(String::as_str) == Some("check") {
         return run_upgrade_check(&args[1..]);
@@ -573,6 +582,39 @@ fn run_upgrade_go(args: &[String]) -> i32 {
         quiet: cli.quiet,
     };
     let spec = match deps_watch::upgrade_go::build(&opts) {
+        Ok(spec) => spec,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
+    if let Err(code) = write_spec_out(&spec, cli.spec_out.as_deref()) {
+        return code;
+    }
+    render_and_report(&spec, cli.out, cli.json)
+}
+
+fn run_upgrade_jdk(args: &[String]) -> i32 {
+    let cli = match parse_adapter_cli(args) {
+        Ok(cli) => cli,
+        Err(e) => {
+            eprintln!("error: {}", e.replace("`upgrade rust`", "`upgrade jdk`"));
+            return 2;
+        }
+    };
+    if cli.cargo_toml.is_some() {
+        eprintln!("error: --cargo-toml is not supported for the JDK; pass --from 21");
+        return 2;
+    }
+    let opts = deps_watch::upgrade_jdk::Options {
+        from: cli.from,
+        to: cli.to,
+        cache_dir: cli.cache_dir,
+        offline: cli.offline,
+        refresh: cli.refresh,
+        quiet: cli.quiet,
+    };
+    let spec = match deps_watch::upgrade_jdk::build(&opts) {
         Ok(spec) => spec,
         Err(e) => {
             eprintln!("error: {e}");

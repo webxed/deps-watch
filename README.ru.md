@@ -779,6 +779,29 @@ deps-watch upgrade go --from 1.22 --to latest --out ./go-upgrade
 release notes нет пометок о breaking changes — сгенерированный список был бы
 выдумкой. Код-блоки в highlights не попадают.
 
+### Адаптер OpenJDK
+
+```bash
+# фича-релизы JDK: 21 — JDK, на котором собирается проект
+deps-watch upgrade jdk --from 21 --to 25 --out ./jdk-upgrade
+
+# или следить за текущим выпущенным JDK
+deps-watch upgrade jdk --from 21 --to latest --out ./jdk-upgrade
+```
+
+Версии — фича-релизы JDK (`25`). Список выпущенных мажоров берётся из ссылок
+reference implementation на `jdk.java.net/archive/`; страница каждого мажора
+`openjdk.org/projects/jdk/<major>/` содержит таблицу JEP и дату GA.
+
+| Часть страницы | Куда попадает |
+|---|---|
+| список JEP | notes |
+| первые JEP | highlights релиза |
+| JEP с remove/deprecate | compatibility |
+
+Availability остаётся пустым: JEP — не запись «API с версии». JDK 8–10
+отклоняются — их страницы старше этой разметки.
+
 ### Проверка пакета
 
 ```bash

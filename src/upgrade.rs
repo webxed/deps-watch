@@ -1091,6 +1091,15 @@ pub fn current_stable(
                 ..Default::default()
             },
         )?)),
+        "java" => Ok(Some(crate::upgrade_jdk::current_stable(
+            &crate::upgrade_jdk::Options {
+                cache_dir: cache_dir.map(Path::to_path_buf),
+                offline,
+                refresh,
+                quiet,
+                ..Default::default()
+            },
+        )?)),
         _ => Ok(None),
     }
 }
