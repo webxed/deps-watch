@@ -175,7 +175,7 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "max_age_days": { "type": "integer", "description": "With state: report findings older than this many days" },
                         "adaptive_aging": { "type": "boolean", "description": "With state: learn this project's time-to-fix and flag findings older than that instead of max_age_days" },
                         "state": { "type": "string", "description": "Path to an incremental state file used for aging" },
-                        "format": { "type": "string", "enum": ["json", "sarif", "cyclonedx", "html"], "description": "Response format (default json)" }
+                        "format": { "type": "string", "enum": ["json", "sarif", "cyclonedx", "html", "markdown"], "description": "Response format (default json)" }
                     },
                     "required": ["project"]
                 }
@@ -425,6 +425,13 @@ fn call_tool(params: Option<&Value>) -> Value {
                 "cyclonedx" => serde_json::to_string_pretty(&crate::export::cyclonedx(&report))
                     .unwrap_or_default(),
                 "html" => crate::export::html(
+                    &report,
+                    project,
+                    delta_typed.as_ref(),
+                    aging_typed.as_ref(),
+                    &active_waivers,
+                ),
+                "markdown" | "md" => crate::export::markdown(
                     &report,
                     project,
                     delta_typed.as_ref(),

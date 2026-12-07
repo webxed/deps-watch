@@ -133,6 +133,30 @@ fn json_report_is_machine_readable() {
 }
 
 #[test]
+fn markdown_report_is_rendered() {
+    let out = work("markdown");
+    let cache = work("markdown-cache");
+    seed_cache(&cache);
+    build_package(&out, &cache);
+
+    let result = check(&[
+        Path::new("--dir"),
+        &out,
+        Path::new("--local"),
+        Path::new("--format"),
+        Path::new("markdown"),
+    ]);
+    assert_eq!(result.status.code(), Some(0));
+    let stdout = String::from_utf8_lossy(&result.stdout);
+    assert!(stdout.starts_with("### upgrade package: rust"), "{stdout}");
+    assert!(
+        stdout.contains("| documents | 5 checked, 0 mismatched, 0 missing |"),
+        "{stdout}"
+    );
+    assert!(stdout.contains("| drift | no |"), "{stdout}");
+}
+
+#[test]
 fn a_missing_manifest_is_an_error() {
     let out = work("missing");
     let result = check(&[Path::new("--dir"), &out, Path::new("--local")]);

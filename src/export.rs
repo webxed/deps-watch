@@ -1,8 +1,8 @@
-//! SARIF 2.1.0, CycloneDX 1.5 and static HTML exporters.
+//! SARIF 2.1.0, CycloneDX 1.5, Markdown and static HTML exporters.
 
 use crate::audit::Kind;
 use crate::delta::{self, Finding};
-use crate::model::Dep;
+use crate::model::{Bump, Dep};
 use crate::scan::Report;
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
@@ -174,6 +174,248 @@ fn purl(ecosystem: &str, name: &str, version: &str) -> String {
         _ => "generic",
     };
     format!("pkg:{kind}/{name}@{version}")
+}
+
+/// Markdown report for a pull-request comment or a CI step summary.
+///
+/// The summary stays short and the details are collapsible, so a PR comment is
+/// scannable. Rows are capped: a huge report links to the rest by count rather
+/// than flooding the comment.
+pub fn markdown(
+    report: &Report,
+    project: &str,
+    delta: Option<&crate::delta::Delta>,
+    aging: Option<&Value>,
+    waived: &std::collections::BTreeSet<String>,
+) -> String {
+    const MAX_ROWS: usize = 50;
+
+    let mut counts = [0usize; 3];
+    for item in &report.outdated {
+        match item.bump {
+            Some(Bump::Major) => counts[0] += 1,
+            Some(Bump::Minor) => counts[1] += 1,
+            Some(Bump::Patch) => counts[2] += 1,
+            None => {}
+        }
+    }
+    let advisories: usize = report.security.iter().map(|f| f.vulns.len()).sum();
+
+    let mut out = String::new();
+    out.push_str(&format!("## deps-watch — `{}`\n\n", md_cell(project)));
+    out.push_str("| Metric | Count |\n|---|---|\n");
+    out.push_str(&format!("| dependencies | {} |\n", report.total));
+    out.push_str(&format!(
+        "| outdated | {} ({} major / {} minor / {} patch) |\n",
+        report.outdated.len(),
+        counts[0],
+        counts[1],
+        counts[2]
+    ));
+    if !report.security.is_empty() {
+        out.push_str(&format!(
+            "| security findings | {} advisory(ies) on {} package(s) |\n",
+            advisories,
+            report.security.len()
+        ));
+    }
+    if let Some(audit) = &report.audit {
+        out.push_str(&format!("| audit findings | {} |\n", audit.findings.len()));
+    }
+    if !waived.is_empty() {
+        out.push_str(&format!("| waived | {} |\n", waived.len()));
+    }
+    if report.errors + report.security_errors > 0 {
+        out.push_str(&format!(
+            "| lookup errors | {} |\n",
+            report.errors + report.security_errors
+        ));
+    }
+    if report.timed_out {
+        out.push_str("| timed out | yes |\n");
+    }
+    out.push('\n');
+
+    if !report.outdated.is_empty() {
+        out.push_str(&format!(
+            "<details><summary>Outdated dependencies ({})</summary>\n\n",
+            report.outdated.len()
+        ));
+        out.push_str("| Ecosystem | Package | Current | Latest | Bump |\n|---|---|---|---|---|\n");
+        for item in report.outdated.iter().take(MAX_ROWS) {
+            out.push_str(&format!(
+                "| {} | {} | {} | {} | {} |\n",
+                md_cell(item.ecosystem),
+                md_cell(&item.name),
+                md_cell(&item.current),
+                md_cell(&item.latest),
+                item.bump.map_or("—", Bump::as_str)
+            ));
+        }
+        if report.outdated.len() > MAX_ROWS {
+            out.push_str(&format!(
+                "\n…and {} more.\n",
+                report.outdated.len() - MAX_ROWS
+            ));
+        }
+        out.push_str("\n</details>\n\n");
+    }
+
+    if !report.security.is_empty() {
+        out.push_str(&format!(
+            "<details><summary>Security ({})</summary>\n\n",
+            advisories
+        ));
+        out.push_str(
+            "| Severity | Advisory | Package | Current | Summary |\n|---|---|---|---|---|\n",
+        );
+        let mut rows = 0;
+        for finding in &report.security {
+            for vuln in &finding.vulns {
+                if rows == MAX_ROWS {
+                    break;
+                }
+                rows += 1;
+                let severity = vuln.severity.as_deref().unwrap_or("unknown");
+                let id = if waived_hint(finding, vuln, waived) {
+                    format!("{} (waived)", vuln.id)
+                } else {
+                    vuln.id.clone()
+                };
+                out.push_str(&format!(
+                    "| {} | {} | {} | {} | {} |\n",
+                    md_cell(severity),
+                    md_cell(&id),
+                    md_cell(&finding.name),
+                    md_cell(&finding.current),
+                    md_cell(&vuln.summary)
+                ));
+            }
+        }
+        if advisories > MAX_ROWS {
+            out.push_str(&format!("\n…and {} more.\n", advisories - MAX_ROWS));
+        }
+        out.push_str("\n</details>\n\n");
+    }
+
+    if let Some(audit) = &report.audit
+        && !audit.findings.is_empty()
+    {
+        out.push_str(&format!(
+            "<details><summary>Audit ({})</summary>\n\n",
+            audit.findings.len()
+        ));
+        out.push_str("| Kind | Package | Version | Detail |\n|---|---|---|---|\n");
+        for finding in audit.findings.iter().take(MAX_ROWS) {
+            out.push_str(&format!(
+                "| {} | {} | {} | {} |\n",
+                finding.kind.as_str(),
+                md_cell(&finding.name),
+                md_cell(&finding.version),
+                md_cell(&finding.detail)
+            ));
+        }
+        if audit.findings.len() > MAX_ROWS {
+            out.push_str(&format!(
+                "\n…and {} more.\n",
+                audit.findings.len() - MAX_ROWS
+            ));
+        }
+        out.push_str("\n</details>\n\n");
+    }
+
+    if let Some(delta) = delta {
+        out.push_str(&format!(
+            "<details><summary>Baseline delta ({} new, {} fixed, {} still open)</summary>\n\n",
+            delta.new.len(),
+            delta.fixed.len(),
+            delta.still_open.len()
+        ));
+        if delta.new.is_empty() && delta.fixed.is_empty() {
+            out.push_str("No changes against the baseline.\n");
+        }
+        if !delta.new.is_empty() {
+            out.push_str("**New since the baseline**\n\n| Severity | Advisory | Package | Summary |\n|---|---|---|---|\n");
+            for finding in delta.new.iter().take(MAX_ROWS) {
+                out.push_str(&format!(
+                    "| {} | {} | {} | {} |\n",
+                    md_cell(finding.severity.as_deref().unwrap_or("unknown")),
+                    md_cell(&finding.advisory),
+                    md_cell(&finding.package),
+                    md_cell(&finding.summary)
+                ));
+            }
+            out.push('\n');
+        }
+        if !delta.fixed.is_empty() {
+            out.push_str("**Fixed since the baseline**\n\n");
+            for finding in delta.fixed.iter().take(MAX_ROWS) {
+                out.push_str(&format!(
+                    "- {} — {} ({})\n",
+                    md_cell(&finding.package),
+                    md_cell(&finding.advisory),
+                    md_cell(finding.severity.as_deref().unwrap_or("unknown"))
+                ));
+            }
+            out.push('\n');
+        }
+        out.push_str("</details>\n\n");
+    }
+
+    if let Some(aging) = aging
+        && let Some(aged) = aging.get("aged").and_then(|value| value.as_array())
+        && !aged.is_empty()
+    {
+        out.push_str(&format!(
+            "<details><summary>Aging ({} overdue)</summary>\n\n",
+            aged.len()
+        ));
+        out.push_str(
+            "| Package | Advisory | Severity | Age (days) | Threshold |\n|---|---|---|---|---|\n",
+        );
+        for item in aged.iter().take(MAX_ROWS) {
+            out.push_str(&format!(
+                "| {} | {} | {} | {} | {} |\n",
+                md_cell(item["package"].as_str().unwrap_or("—")),
+                md_cell(item["advisory"].as_str().unwrap_or("—")),
+                md_cell(item["severity"].as_str().unwrap_or("—")),
+                item["age_days"].as_u64().unwrap_or(0),
+                item["threshold_days"].as_u64().unwrap_or(0)
+            ));
+        }
+        if aged.len() > MAX_ROWS {
+            out.push_str(&format!("\n…and {} more.\n", aged.len() - MAX_ROWS));
+        }
+        out.push_str("\n</details>\n\n");
+    }
+
+    out.push_str(&format!(
+        "<sub>deps-watch {}</sub>\n",
+        env!("CARGO_PKG_VERSION")
+    ));
+    out
+}
+
+/// Whether this advisory belongs to an active waiver (shown, not hidden).
+fn waived_hint(
+    finding: &crate::model::SecurityFinding,
+    vuln: &crate::model::Vuln,
+    waived: &std::collections::BTreeSet<String>,
+) -> bool {
+    waived.contains(&crate::delta::vuln_fingerprint(
+        finding.ecosystem,
+        &finding.name,
+        vuln,
+    ))
+}
+
+/// Escape a value for a Markdown table cell or a single line.
+fn md_cell(value: &str) -> String {
+    value
+        .replace('|', "\\|")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 /// Self-contained HTML report (no external assets).
@@ -646,6 +888,88 @@ mod tests {
             usage_complete: true,
             audit: None,
         }
+    }
+
+    #[test]
+    fn markdown_renders_a_pr_comment() {
+        let mut report = report();
+        report.outdated.push(crate::model::Outdated {
+            ecosystem: "cargo",
+            name: "demo".to_string(),
+            current: "1.0.0".to_string(),
+            latest: "2.0.0".to_string(),
+            repo: None,
+            bump: Some(Bump::Major),
+            changelog: None,
+            usage: None,
+        });
+        let doc = markdown(&report, "demo", None, None, &BTreeSet::new());
+        assert!(doc.starts_with("## deps-watch — `demo`"), "{doc}");
+        assert!(
+            doc.contains("| outdated | 1 (1 major / 0 minor / 0 patch) |"),
+            "{doc}"
+        );
+        assert!(
+            doc.contains("<details><summary>Outdated dependencies (1)</summary>"),
+            "{doc}"
+        );
+        assert!(
+            doc.contains("| cargo | demo | 1.0.0 | 2.0.0 | major |"),
+            "{doc}"
+        );
+        assert!(
+            doc.contains("<details><summary>Security (1)</summary>"),
+            "{doc}"
+        );
+        assert!(
+            doc.contains("| HIGH | GHSA-a | demo | 1.0.0 | bad thing |"),
+            "{doc}"
+        );
+        assert!(doc.contains("deps-watch "));
+    }
+
+    #[test]
+    fn markdown_escapes_pipes_and_flattens_newlines() {
+        let mut report = report();
+        report.security[0].vulns[0].summary = "a | b\nc".to_string();
+        let doc = markdown(&report, "de|mo", None, None, &BTreeSet::new());
+        assert!(doc.contains("`de\\|mo`"), "{doc}");
+        assert!(doc.contains("a \\| b c"), "{doc}");
+    }
+
+    #[test]
+    fn markdown_empty_report_has_no_empty_sections() {
+        let mut report = report();
+        report.security.clear();
+        let doc = markdown(&report, "demo", None, None, &BTreeSet::new());
+        assert!(!doc.contains("<details>"), "{doc}");
+        assert!(
+            doc.contains("| outdated | 0 (0 major / 0 minor / 0 patch) |"),
+            "{doc}"
+        );
+    }
+
+    #[test]
+    fn markdown_shows_delta_new_findings() {
+        let finding = Finding {
+            fingerprint: "cargo:demo:GHSA-a".to_string(),
+            ecosystem: "cargo",
+            package: "demo".to_string(),
+            advisory: "GHSA-a".to_string(),
+            severity: Some("HIGH".to_string()),
+            summary: "bad thing".to_string(),
+        };
+        let delta = crate::delta::Delta {
+            new: vec![finding],
+            fixed: vec![],
+            still_open: vec![],
+        };
+        let doc = markdown(&report(), "demo", Some(&delta), None, &BTreeSet::new());
+        assert!(
+            doc.contains("Baseline delta (1 new, 0 fixed, 0 still open)"),
+            "{doc}"
+        );
+        assert!(doc.contains("**New since the baseline**"), "{doc}");
     }
 
     #[test]

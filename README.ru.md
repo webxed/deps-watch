@@ -370,6 +370,62 @@ npm = 5
 | 3 | сработал дедлайн `--max-time` |
 | 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`) или `upgrade check` нашёл drift/подмену |
 
+## CI и pull request
+
+`--format markdown` печатает компактный отчёт для комментария в PR или CI step
+summary: таблица метрик плюс сворачиваемые секции — устаревшие зависимости,
+security advisories, audit, delta по baseline и aging. `--format md` — то же.
+
+```yaml
+# .github/workflows/deps-watch.yml
+name: deps-watch
+on:
+  pull_request:
+  schedule: [{ cron: "0 6 * * 1" }]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo install deps-watch --locked
+      - name: Scan
+        run: |
+          deps-watch . --security --format markdown \
+            --fail-on-severity high | tee deps-watch.md
+      - name: Step summary
+        if: always()
+        run: cat deps-watch.md >> "$GITHUB_STEP_SUMMARY"
+      - name: PR comment
+        if: always() && github.event_name == 'pull_request'
+        run: gh pr comment "$PR" --body-file deps-watch.md
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+```yaml
+# .gitlab-ci.yml
+deps-watch:
+  image: rust:latest
+  script:
+    - cargo install deps-watch --locked
+    - deps-watch . --security --format markdown > deps-watch.md
+  artifacts:
+    when: always
+    paths: [deps-watch.md]
+```
+
+Скан завершается с кодом 4 при нарушении политики, поэтому job падает, а отчёт
+всё равно создаётся — публикуйте его через `if: always()`. `upgrade check
+--format markdown` даёт такой же блок для upgrade-пакета.
+
+Доставка остаётся вне бинаря: deps-watch не запускает git и не читает токены.
+Публикация комментария (`gh pr comment`, GitLab API) — тонкая обёртка над
+отчётом, токен берётся из секретов CI.
+
 ## MCP
 
 `deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструменты:

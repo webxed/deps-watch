@@ -162,6 +162,33 @@ fn equals_form_flags_are_supported() {
 }
 
 #[test]
+fn markdown_format_is_accepted_and_summarises() {
+    let dir = tmp_project();
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--format",
+        "markdown",
+        "--no-cache",
+        "--quiet",
+    ]);
+    assert!(out.status.success(), "{:?}", out.status);
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.starts_with("## deps-watch — `"), "{stdout}");
+    assert!(stdout.contains("| dependencies | 0 |"), "{stdout}");
+
+    // `md` is accepted as a shorthand.
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--format",
+        "md",
+        "--no-cache",
+        "--quiet",
+    ]);
+    assert!(out.status.success());
+    assert!(String::from_utf8_lossy(&out.stdout).starts_with("## deps-watch"));
+}
+
+#[test]
 fn mcp_protocol_and_default_cache() {
     use std::io::Write;
     use std::process::Stdio;

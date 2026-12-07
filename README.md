@@ -369,6 +369,63 @@ hint instead of failing hard.
 | 3 | `--max-time` deadline truncated the scan |
 | 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`), or `upgrade check` found drift/tampering |
 
+## CI and pull requests
+
+`--format markdown` prints a compact report meant for a PR comment or a CI step
+summary: a metrics table plus collapsible sections for outdated dependencies,
+security advisories, audit findings, the baseline delta and aging. `--format md`
+is the same.
+
+```yaml
+# .github/workflows/deps-watch.yml
+name: deps-watch
+on:
+  pull_request:
+  schedule: [{ cron: "0 6 * * 1" }]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo install deps-watch --locked
+      - name: Scan
+        run: |
+          deps-watch . --security --format markdown \
+            --fail-on-severity high | tee deps-watch.md
+      - name: Step summary
+        if: always()
+        run: cat deps-watch.md >> "$GITHUB_STEP_SUMMARY"
+      - name: PR comment
+        if: always() && github.event_name == 'pull_request'
+        run: gh pr comment "$PR" --body-file deps-watch.md
+        env:
+          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+```yaml
+# .gitlab-ci.yml
+deps-watch:
+  image: rust:latest
+  script:
+    - cargo install deps-watch --locked
+    - deps-watch . --security --format markdown > deps-watch.md
+  artifacts:
+    when: always
+    paths: [deps-watch.md]
+```
+
+The scan exits 4 when a policy gate fails, so the job fails while the report is
+still produced — publish it with `if: always()`. `upgrade check --format
+markdown` produces the same kind of block for upgrade packages.
+
+Delivery itself stays outside the binary: deps-watch never runs git and never
+reads tokens. Posting the comment (`gh pr comment`, the GitLab API) is a thin
+wrapper around the report, and its token comes from the CI secret store.
+
 ## MCP
 
 `deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes two tools:

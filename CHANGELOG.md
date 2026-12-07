@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.39.0 - 2026-12-08
+Markdown report for PR comments and CI summaries.
+
+- `--format markdown` (`md`) prints a compact report to paste into a pull request
+  comment or `$GITHUB_STEP_SUMMARY`: a metrics table (dependencies, outdated by
+  bump, advisories, audit findings, waivers, errors) plus collapsible sections
+  for outdated dependencies, security, audit, the baseline delta and aging.
+  Tables are capped at 50 rows per section, pipes and newlines are escaped, and
+  an empty report renders no empty sections. The MCP `format` enum accepts it
+  too.
+- `upgrade check --format markdown` prints a small check table (documents,
+  covered range, current stable, drift) for the same CI use.
+- README gains GitHub Actions and GitLab CI recipes. Delivery stays outside the
+  binary: deps-watch still never runs git and never reads tokens, so posting the
+  comment is a thin wrapper around the report.
+
 ## 1.38.0 - 2026-12-08
 OpenJDK adapter: jdk.java.net and OpenJDK project pages.
 

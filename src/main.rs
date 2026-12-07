@@ -71,7 +71,8 @@ OPTIONS
   --waivers FILE       suppress waived fingerprints from the delta and the
                        --fail-on-new/--fail-on-severity gates
                        (TOML: fingerprint, reason, owner, expires)
-  --format FMT         output format: text (default), json, sarif, cyclonedx, html
+  --format FMT         output format: text (default), json, sarif, cyclonedx,
+                       html, markdown (PR comment / CI step summary)
   --max-age-days N     flag findings older than N days (needs --state)
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
   --audit              consolidated audit: advisories, yanked/deprecated versions,
@@ -722,6 +723,7 @@ struct CheckCli {
     dir: Option<String>,
     opts: deps_watch::upgrade_rust::Options,
     json: bool,
+    markdown: bool,
     local: bool,
 }
 
@@ -730,6 +732,7 @@ fn parse_check_cli(args: &[String]) -> Result<CheckCli, String> {
         dir: None,
         opts: deps_watch::upgrade_rust::Options::default(),
         json: false,
+        markdown: false,
         local: false,
     };
     let mut i = 0;
@@ -751,11 +754,62 @@ fn parse_check_cli(args: &[String]) -> Result<CheckCli, String> {
             "--quiet" | "-q" => cli.opts.quiet = true,
             "--local" => cli.local = true,
             "--json" => cli.json = true,
+            "--format" => {
+                let value = take_value(args, &mut i, inline, flag)?;
+                match value.as_str() {
+                    "json" => cli.json = true,
+                    "markdown" | "md" => cli.markdown = true,
+                    "text" => {}
+                    other => return Err(format!("unknown --format for `upgrade check`: {other}")),
+                }
+            }
             other => return Err(format!("unknown option for `upgrade check`: {other}")),
         }
         i += 1;
     }
     Ok(cli)
+}
+
+/// One-line-per-check Markdown block, for a CI step summary or PR comment.
+fn check_markdown(report: &deps_watch::upgrade::CheckReport) -> String {
+    let mut out = String::new();
+    out.push_str(&format!(
+        "### upgrade package: {} {} → {} (`{}`)\n\n",
+        report.package.name, report.range.from, report.range.to, report.package.ecosystem
+    ));
+    out.push_str("| Check | Result |\n|---|---|\n");
+    out.push_str(&format!(
+        "| documents | {} checked, {} mismatched, {} missing |\n",
+        report.documents.checked,
+        report.documents.mismatched.len(),
+        report.documents.missing.len()
+    ));
+    out.push_str(&format!("| covered | {} |\n", report.known));
+    match &report.current {
+        Some(current) => out.push_str(&format!("| current stable | {current} |\n")),
+        None => out.push_str("| current stable | not checked |\n"),
+    }
+    out.push_str(&format!(
+        "| drift | {} |\n",
+        if report.drift {
+            "yes — rebuild the package"
+        } else {
+            "no"
+        }
+    ));
+    if !report.documents.mismatched.is_empty() {
+        out.push_str(&format!(
+            "\nmismatched: {}\n",
+            report.documents.mismatched.join(", ")
+        ));
+    }
+    if !report.documents.missing.is_empty() {
+        out.push_str(&format!(
+            "\nmissing: {}\n",
+            report.documents.missing.join(", ")
+        ));
+    }
+    out
 }
 
 fn run_upgrade_check(args: &[String]) -> i32 {
@@ -822,6 +876,8 @@ fn run_upgrade_check(args: &[String]) -> i32 {
                 return 1;
             }
         }
+    } else if cli.markdown {
+        println!("{}", check_markdown(&report));
     } else {
         println!(
             "upgrade package: {} {} → {} ({})",
@@ -1219,11 +1275,18 @@ fn main() {
                 "text".to_string()
             }
         });
+    let output = if output == "md" {
+        "markdown".to_string()
+    } else {
+        output
+    };
     if !matches!(
         output.as_str(),
-        "text" | "json" | "sarif" | "cyclonedx" | "html"
+        "text" | "json" | "sarif" | "cyclonedx" | "html" | "markdown"
     ) {
-        eprintln!("hint: unknown --format `{output}`; use text, json, sarif, cyclonedx or html");
+        eprintln!(
+            "hint: unknown --format `{output}`; use text, json, sarif, cyclonedx, html or markdown"
+        );
         std::process::exit(2);
     }
     if portfolio.is_some() && !matches!(output.as_str(), "text" | "json") {
@@ -1694,6 +1757,17 @@ fn main() {
             "{}",
             serde_json::to_string_pretty(&deps_watch::export::cyclonedx(&report))
                 .unwrap_or_default()
+        );
+    } else if output == "markdown" {
+        print!(
+            "{}",
+            deps_watch::export::markdown(
+                &report,
+                &project,
+                delta.as_ref(),
+                aging.as_ref(),
+                &active_waivers,
+            )
         );
     } else if output == "html" {
         print!(
