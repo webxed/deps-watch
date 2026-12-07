@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.30.0 - 2026-12-07
+Per-ecosystem major budgets.
+
+- `[ecosystem_max_major]` in `.deps-watch.toml` caps pending major updates per
+  ecosystem; the global `--max-major` / `max_major` still applies to the rest.
+  Both the CLI and the config feed `policy::major_budget_breaches`.
+
 ## 1.29.0 - 2026-12-07
 Per-severity adaptive aging.
 

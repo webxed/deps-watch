@@ -305,6 +305,10 @@ max_major = 10
 deny_license = "GPL-3.0, AGPL-3.0"
 host_gap_ms = 50
 no_discover_mirrors = true
+
+[ecosystem_max_major]
+cargo = 2
+npm = 5
 ```
 
 | Option | Description |
@@ -326,7 +330,7 @@ no_discover_mirrors = true
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
 | `--fail-on-severity L` | Exit 4 when a finding is at/above `low`/`moderate`/`high`/`critical` |
-| `--max-major N` | Exit 4 when more than N major updates are pending |
+| `--max-major N` | Exit 4 when more than N major updates are pending (per-ecosystem via `[ecosystem_max_major]`) |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
 | `--no-discover-mirrors` | Ignore `.cargo/config.toml` registry redirects |

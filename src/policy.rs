@@ -53,6 +53,58 @@ pub fn pending_majors(report: &crate::scan::Report) -> usize {
         .count()
 }
 
+/// One budget that a project exceeded.
+#[derive(Debug, PartialEq, Eq)]
+pub struct BudgetBreach {
+    /// Ecosystem name, or `all` for the summed non-overridden ecosystems.
+    pub scope: String,
+    pub pending: usize,
+    pub budget: usize,
+}
+
+/// Pending major updates beyond a budget. Ecosystems listed in `overrides` are
+/// checked individually; the rest are summed and compared with `default_budget`
+/// (when set). An empty override map with a default reproduces the plain
+/// `--max-major` behaviour (one global check).
+pub fn major_budget_breaches(
+    report: &crate::scan::Report,
+    default_budget: Option<usize>,
+    overrides: &std::collections::BTreeMap<String, usize>,
+) -> Vec<BudgetBreach> {
+    let mut counts: std::collections::BTreeMap<&str, usize> = std::collections::BTreeMap::new();
+    for dep in &report.outdated {
+        if dep.bump == Some(crate::model::Bump::Major) {
+            *counts.entry(dep.ecosystem).or_default() += 1;
+        }
+    }
+    let mut out = Vec::new();
+    let mut rest = 0usize;
+    for (ecosystem, count) in &counts {
+        match overrides.get(*ecosystem) {
+            Some(&budget) => {
+                if *count > budget {
+                    out.push(BudgetBreach {
+                        scope: (*ecosystem).to_string(),
+                        pending: *count,
+                        budget,
+                    });
+                }
+            }
+            None => rest += count,
+        }
+    }
+    if let Some(budget) = default_budget
+        && rest > budget
+    {
+        out.push(BudgetBreach {
+            scope: "all".to_string(),
+            pending: rest,
+            budget,
+        });
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -125,5 +177,52 @@ mod tests {
         let report = report_with(&[Bump::Major, Bump::Minor, Bump::Major, Bump::Patch]);
         assert_eq!(pending_majors(&report), 2);
         assert_eq!(pending_majors(&report_with(&[Bump::Minor])), 0);
+    }
+
+    #[test]
+    fn major_budget_breaches_per_ecosystem() {
+        use crate::model::{Bump, Outdated};
+        let dep = |eco: &'static str, bump: Bump| Outdated {
+            ecosystem: eco,
+            name: "d".to_string(),
+            current: "1.0.0".to_string(),
+            latest: "2.0.0".to_string(),
+            repo: None,
+            bump: Some(bump),
+            changelog: None,
+            usage: None,
+        };
+        let report = crate::scan::Report {
+            project: "p".to_string(),
+            total: 5,
+            outdated: vec![
+                dep("cargo", Bump::Major),
+                dep("cargo", Bump::Major),
+                dep("cargo", Bump::Major),
+                dep("npm", Bump::Major),
+                dep("npm", Bump::Minor),
+            ],
+            security: vec![],
+            errors: 0,
+            security_errors: 0,
+            timed_out: false,
+            unused: vec![],
+            usage_complete: true,
+            audit: None,
+        };
+        let mut overrides = std::collections::BTreeMap::new();
+        overrides.insert("cargo".to_string(), 2usize);
+        // cargo has 3 > 2; the rest (npm, 1) is under the default 5.
+        let breaches = major_budget_breaches(&report, Some(5), &overrides);
+        assert_eq!(breaches.len(), 1);
+        assert_eq!(breaches[0].scope, "cargo");
+        assert_eq!(breaches[0].pending, 3);
+        assert_eq!(breaches[0].budget, 2);
+        // No overrides: one global check, 4 majors > 3.
+        let none = std::collections::BTreeMap::new();
+        let all = major_budget_breaches(&report, Some(3), &none);
+        assert_eq!(all.len(), 1);
+        assert_eq!(all[0].scope, "all");
+        assert_eq!(all[0].pending, 4);
     }
 }

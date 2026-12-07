@@ -1091,10 +1091,23 @@ fn main() {
                 violated = true;
             }
         }
-        if let Some(budget) = max_major {
-            let majors = deps_watch::policy::pending_majors(&report);
-            if majors > budget {
-                eprintln!("policy: {majors} major update(s) pending, budget is {budget}");
+        if max_major.is_some() || !cfg.ecosystem_max_major.is_empty() {
+            for breach in deps_watch::policy::major_budget_breaches(
+                &report,
+                max_major,
+                &cfg.ecosystem_max_major,
+            ) {
+                if breach.scope == "all" {
+                    eprintln!(
+                        "policy: {} major update(s) pending, budget is {}",
+                        breach.pending, breach.budget
+                    );
+                } else {
+                    eprintln!(
+                        "policy: {}: {} major update(s) pending, budget is {}",
+                        breach.scope, breach.pending, breach.budget
+                    );
+                }
                 violated = true;
             }
         }
