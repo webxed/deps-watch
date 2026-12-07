@@ -237,6 +237,10 @@ deps-watch /path/to/project --format html > report.html
 # находки аудита также попадают в SARIF/HTML
 deps-watch /path/to/project --audit --format sarif > audit.sarif
 
+# метрики: Prometheus-exposition файл или push в Pushgateway / VictoriaMetrics
+deps-watch /path/to/project --metrics-file /var/lib/node_exporter/deps.prom
+deps-watch /path/to/project --metrics-push http://pushgateway:9091/metrics/job/deps-watch
+
 # aging: нужен --state; находки старше 30 дней
 deps-watch /path/to/project --security --state state.json --max-age-days 30
 
@@ -312,6 +316,9 @@ no_discover_mirrors = true
 | `--audit` | Сводный аудит: advisories, unmaintained/yanked/deprecated, лицензии (включает `--security`; `--transitive` — по всему графу) |
 | `--deny-license LIST` | С `--audit`: помечать лицензии по списку SPDX-идентификаторов через запятую |
 | `--fail-on-audit` | Выход 4, если `--audit` нашёл хоть что-то |
+| `--metrics-file FILE` | Записать Prometheus-exposition файл (textfile collector) |
+| `--metrics-push URL` | POST exposition в Pushgateway / VictoriaMetrics |
+| `--metrics-label NAME` | Значение метки `project` (по умолчанию — basename проекта) |
 | `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
 | `--waivers FILE` | Исключить waiver-находки из дельты; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html` |

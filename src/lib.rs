@@ -16,6 +16,7 @@ pub mod export;
 pub mod http;
 pub mod manifest;
 pub mod mcp;
+pub mod metrics;
 pub mod model;
 pub mod nexus;
 pub mod policy;

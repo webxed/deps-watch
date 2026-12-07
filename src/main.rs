@@ -53,6 +53,9 @@ OPTIONS
                        with --transitive: check the whole lockfile graph too
   --deny-license LIST  with --audit: flag licenses matching LIST (comma-separated)
   --fail-on-audit      exit 4 when --audit reports any finding
+  --metrics-file FILE  write a Prometheus exposition file (node_exporter textfile)
+  --metrics-push URL   POST the exposition to a Pushgateway / VictoriaMetrics URL
+  --metrics-label NAME value of the `project` metric label (default: basename)
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
   --fail-on-new        exit 4 when --baseline reports new findings
   --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
@@ -330,6 +333,9 @@ fn main() {
         "--state",
         "--state-ttl",
         "--deny-license",
+        "--metrics-file",
+        "--metrics-push",
+        "--metrics-label",
     ];
     let mut expanded: Vec<String> = Vec::with_capacity(args.len());
     for a in &args {
@@ -376,6 +382,9 @@ fn main() {
     let mut adaptive_aging = false;
     let mut audit = false;
     let mut deny_license: Vec<String> = Vec::new();
+    let mut metrics_file: Option<String> = None;
+    let mut metrics_push: Option<String> = None;
+    let mut metrics_label: Option<String> = None;
     let mut host_gap_ms: Option<u64> = None;
     let mut no_discover_mirrors = false;
     let mut no_mirrors_set = false;
@@ -493,6 +502,18 @@ fn main() {
             }
             "--fail-on-new" => fail_on_new = true,
             "--fail-on-audit" => fail_on_audit = true,
+            "--metrics-file" => match next_value(&args, &mut i) {
+                Some(v) => metrics_file = Some(v.to_string()),
+                None => eprintln!("hint: --metrics-file expects a path; ignoring"),
+            },
+            "--metrics-push" => match next_value(&args, &mut i) {
+                Some(v) => metrics_push = Some(v.to_string()),
+                None => eprintln!("hint: --metrics-push expects a URL; ignoring"),
+            },
+            "--metrics-label" => match next_value(&args, &mut i) {
+                Some(v) => metrics_label = Some(v.to_string()),
+                None => eprintln!("hint: --metrics-label expects a name; ignoring"),
+            },
             "--fail-on-severity" => match next_value(&args, &mut i) {
                 Some(v) => match deps_watch::policy::Severity::parse(v) {
                     Some(_) => fail_on_severity = Some(v.to_string()),
@@ -731,6 +752,7 @@ fn main() {
     }
 
     let project_path = std::path::Path::new(&project);
+    let scan_started = std::time::Instant::now();
     let report = match state.as_mut() {
         Some(st) => {
             let key = deps_watch::state::fingerprint(project_path)
@@ -758,8 +780,39 @@ fn main() {
         }
         None => deps_watch::scan::run(project_path, &opts),
     };
+    let scan_elapsed = scan_started.elapsed();
     deps_watch::cache::save();
     deps_watch::changelog::save();
+
+    if metrics_file.is_some() || metrics_push.is_some() {
+        let label = metrics_label.clone().unwrap_or_else(|| {
+            std::path::Path::new(&project)
+                .file_name()
+                .map(|name| name.to_string_lossy().into_owned())
+                .unwrap_or_else(|| project.clone())
+        });
+        let body = deps_watch::metrics::exposition(&report, &label, scan_elapsed.as_secs_f64());
+        if let Some(path) = metrics_file.as_deref() {
+            match std::fs::write(path, &body) {
+                Ok(()) => {
+                    if !quiet {
+                        eprintln!("metrics: wrote {path}");
+                    }
+                }
+                Err(e) => eprintln!("metrics: cannot write {path}: {e}"),
+            }
+        }
+        if let Some(url) = metrics_push.as_deref() {
+            match deps_watch::http::post_url(url, "text/plain; version=0.0.4", &body) {
+                Ok(_) => {
+                    if !quiet {
+                        eprintln!("metrics: pushed to {url}");
+                    }
+                }
+                Err(e) => eprintln!("metrics: push to {url} failed: {e}"),
+            }
+        }
+    }
 
     // Waivers suppress findings from the baseline delta until they expire.
     let waivers_loaded = match waivers_file.as_deref() {

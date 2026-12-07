@@ -256,6 +256,10 @@ deps-watch /path/to/project --format html > report.html
 # audit findings also land in the SARIF/HTML exports
 deps-watch /path/to/project --audit --format sarif > audit.sarif
 
+# metrics: Prometheus exposition file, or push to a Pushgateway / VictoriaMetrics
+deps-watch /path/to/project --metrics-file /var/lib/node_exporter/deps.prom
+deps-watch /path/to/project --metrics-push http://pushgateway:9091/metrics/job/deps-watch
+
 # aging: needs --state; lists findings open longer than 30 days
 deps-watch /path/to/project --security --state state.json --max-age-days 30
 
@@ -311,6 +315,9 @@ no_discover_mirrors = true
 | `--audit` | Consolidated audit: advisories, unmaintained/yanked/deprecated deps, licenses (implies `--security`; add `--transitive` for the lockfile graph) |
 | `--deny-license LIST` | With `--audit`: flag licenses matching the comma-separated SPDX ids |
 | `--fail-on-audit` | Exit 4 when `--audit` reports any finding |
+| `--metrics-file FILE` | Write a Prometheus text exposition file (node_exporter textfile collector) |
+| `--metrics-push URL` | POST the exposition to a Pushgateway / VictoriaMetrics URL |
+| `--metrics-label NAME` | Value of the `project` metric label (default: project basename) |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
 | `--waivers FILE` | Suppress waived fingerprints from the delta; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html` |

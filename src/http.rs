@@ -792,7 +792,53 @@ pub fn https_post(
     pace(host);
     let resp = pool().request(host, &req)?;
     note_status(host, resp.status);
-    if resp.status == 200 {
+    if (200..300).contains(&resp.status) {
+        Ok(resp.body)
+    } else {
+        Err(format!("http error: {}", resp.status))
+    }
+}
+
+/// POST a body to an absolute URL. Plain HTTP is direct (LAN Pushgateway or
+/// VictoriaMetrics); HTTPS uses the keep-alive pool on the default port.
+pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, String> {
+    let (scheme, rest) = url
+        .split_once("://")
+        .ok_or_else(|| format!("bad url: {url}"))?;
+    let (authority, path) = match rest.split_once('/') {
+        Some((h, p)) => (h, format!("/{p}")),
+        None => (rest, "/".to_string()),
+    };
+    if scheme.eq_ignore_ascii_case("https") {
+        let host = authority
+            .rsplit_once(':')
+            .map(|(h, _)| h)
+            .unwrap_or(authority);
+        return https_post(host, &path, content_type, body);
+    }
+    if !scheme.eq_ignore_ascii_case("http") {
+        return Err(format!("bad url scheme: {scheme}"));
+    }
+    let (host, port) = match authority.rsplit_once(':') {
+        Some((h, p)) => (h.to_string(), p.parse().unwrap_or(80)),
+        None => (authority.to_string(), 80),
+    };
+    let host_header = if port == 80 {
+        host.clone()
+    } else {
+        format!("{host}:{port}")
+    };
+    pace(&host);
+    let mut sock = tcp_connect(&host, port)?;
+    let req = format!(
+        "POST {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: close\r\n\r\n{body}",
+        body.len()
+    );
+    sock.write_all(req.as_bytes())
+        .map_err(|e| format!("write: {e}"))?;
+    let resp = read_response(&mut sock)?;
+    note_status(&host, resp.status);
+    if (200..300).contains(&resp.status) {
         Ok(resp.body)
     } else {
         Err(format!("http error: {}", resp.status))

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.23.0 - 2026-12-07
+Prometheus metrics export.
+
+- `--metrics-file FILE` writes a Prometheus / OpenMetrics text exposition file
+  (e.g. the node_exporter textfile collector); `--metrics-push URL` POSTs the
+  same snapshot to a Pushgateway or VictoriaMetrics. `--metrics-label NAME`
+  overrides the `project` label (default: the project basename).
+- Metrics cover dependencies, outdated deps by bump, advisories by severity,
+  audit findings by kind, scan errors, timeouts and duration. Labels never carry
+  versions or advisory ids, keeping cardinality bounded.
+
 ## 1.22.0 - 2026-12-07
 Charts in the HTML report.
 
