@@ -97,9 +97,6 @@ pub fn build(opts: &Options) -> Result<Spec, String> {
     )?;
     let available = parse_whatsnew_minors(&index);
     let minors = select_minors(&available, &from, &to)?;
-    if !opts.quiet && version_key(&stable) > version_key(&to) {
-        eprintln!("note: stable {stable} is newer than --to {to}; the package stops at {to}");
-    }
 
     let mut entries = Vec::with_capacity(minors.len());
     let mut availability = Vec::new();
