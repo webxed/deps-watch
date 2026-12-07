@@ -775,7 +775,10 @@ fn check_markdown(report: &deps_watch::upgrade::CheckReport) -> String {
     let mut out = String::new();
     out.push_str(&format!(
         "### upgrade package: {} {} → {} (`{}`)\n\n",
-        report.package.name, report.range.from, report.range.to, report.package.ecosystem
+        deps_watch::export::md_cell(&report.package.name),
+        deps_watch::export::md_cell(&report.range.from),
+        deps_watch::export::md_cell(&report.range.to),
+        deps_watch::export::md_cell(&report.package.ecosystem)
     ));
     out.push_str("| Check | Result |\n|---|---|\n");
     out.push_str(&format!(
@@ -784,9 +787,15 @@ fn check_markdown(report: &deps_watch::upgrade::CheckReport) -> String {
         report.documents.mismatched.len(),
         report.documents.missing.len()
     ));
-    out.push_str(&format!("| covered | {} |\n", report.known));
+    out.push_str(&format!(
+        "| covered | {} |\n",
+        deps_watch::export::md_cell(&report.known)
+    ));
     match &report.current {
-        Some(current) => out.push_str(&format!("| current stable | {current} |\n")),
+        Some(current) => out.push_str(&format!(
+            "| current stable | {} |\n",
+            deps_watch::export::md_cell(current)
+        )),
         None => out.push_str("| current stable | not checked |\n"),
     }
     out.push_str(&format!(
@@ -800,13 +809,13 @@ fn check_markdown(report: &deps_watch::upgrade::CheckReport) -> String {
     if !report.documents.mismatched.is_empty() {
         out.push_str(&format!(
             "\nmismatched: {}\n",
-            report.documents.mismatched.join(", ")
+            deps_watch::export::md_cell(&report.documents.mismatched.join(", "))
         ));
     }
     if !report.documents.missing.is_empty() {
         out.push_str(&format!(
             "\nmissing: {}\n",
-            report.documents.missing.join(", ")
+            deps_watch::export::md_cell(&report.documents.missing.join(", "))
         ));
     }
     out

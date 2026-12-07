@@ -410,12 +410,23 @@ fn waived_hint(
 }
 
 /// Escape a value for a Markdown table cell or a single line.
-fn md_cell(value: &str) -> String {
-    value
-        .replace('|', "\\|")
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ")
+///
+/// Escapes HTML and table metacharacters so external text (package names,
+/// version ranges, advisory summaries) cannot break a table or inject markup,
+/// then collapses runs of whitespace into a single space.
+pub fn md_cell(value: &str) -> String {
+    let mut escaped = String::with_capacity(value.len());
+    for character in value.chars() {
+        match character {
+            '&' => escaped.push_str("&amp;"),
+            '<' => escaped.push_str("&lt;"),
+            '>' => escaped.push_str("&gt;"),
+            '|' => escaped.push_str("\\|"),
+            '`' => escaped.push_str("\\`"),
+            other => escaped.push(other),
+        }
+    }
+    escaped.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 /// Self-contained HTML report (no external assets).
@@ -1275,5 +1286,17 @@ mod tests {
         assert_eq!(components.len(), 2);
         assert_eq!(components[0]["purl"], "pkg:cargo/serde@1.0.0");
         assert_eq!(components[1]["purl"], "pkg:npm/left-pad@1.3.0");
+    }
+
+    #[test]
+    fn md_cell_escapes_markup_and_collapses_whitespace() {
+        let out = md_cell("a <b> & | `c`\n\td");
+        assert!(out.contains("&lt;b&gt;"), "{out}");
+        assert!(out.contains("&amp;"), "{out}");
+        assert!(out.contains("\\|"), "{out}");
+        assert!(out.contains("\\`"), "{out}");
+        assert!(!out.contains('\n'), "{out}");
+        assert!(!out.contains('<'), "{out}");
+        assert!(!out.contains('>'), "{out}");
     }
 }
