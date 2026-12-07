@@ -57,11 +57,22 @@ impl Converter {
         let mut i = 0;
         while i < html.len() {
             if html.as_bytes()[i] == b'<' {
-                let Some(end) = find_tag_end(html, i) else {
-                    break;
-                };
-                self.tag(&html[i + 1..end - 1]);
-                i = end;
+                // Only a `<` that opens a plausible tag (`<`, `</`, `<!`, `<?`, or
+                // `<letter`) is markup; anything else (`x < 5`, `a<b`) is literal
+                // text and must not swallow or drop the surrounding content.
+                let next = html.as_bytes().get(i + 1).copied();
+                let opens_tag = matches!(next, Some(b'/' | b'!' | b'?'))
+                    || next.is_some_and(|byte| byte.is_ascii_alphabetic());
+                match opens_tag.then(|| find_tag_end(html, i)).flatten() {
+                    Some(end) => {
+                        self.tag(&html[i + 1..end - 1]);
+                        i = end;
+                    }
+                    None => {
+                        self.text("<");
+                        i += 1;
+                    }
+                }
             } else {
                 let next = html[i..].find('<').map_or(html.len(), |p| i + p);
                 self.text(&html[i..next]);
@@ -303,17 +314,19 @@ fn find_tag_end(html: &str, start: usize) -> Option<usize> {
         return html[start..].find("-->").map(|p| start + p + 3);
     }
     let mut quote = 0u8;
-    for (offset, byte) in html.as_bytes().iter().enumerate().skip(start + 1) {
+    let bytes = html.as_bytes();
+    for (relative, &byte) in bytes[start + 1..].iter().enumerate() {
+        let offset = start + 1 + relative;
         match quote {
             0 => {
-                if *byte == b'"' || *byte == b'\'' {
-                    quote = *byte;
-                } else if *byte == b'>' {
+                if byte == b'"' || byte == b'\'' {
+                    quote = byte;
+                } else if byte == b'>' {
                     return Some(offset + 1);
                 }
             }
             open => {
-                if *byte == open {
+                if byte == open {
                     quote = 0;
                 }
             }
@@ -551,7 +564,15 @@ mod tests {
 
     #[test]
     fn ignores_stray_lt_in_text() {
+        // A bare `<` must not be treated as a tag or drop the trailing text.
         let md = to_markdown("<p>a < b and c > d</p>");
-        assert!(md.contains("a"), "{md}");
+        assert!(md.contains('<'), "{md}");
+        assert!(md.contains("b and c"), "{md}");
+        assert!(md.contains('d'), "{md}");
+
+        // An unterminated tag keeps its text instead of dropping the rest.
+        let md = to_markdown("<p>keep <b");
+        assert!(md.contains('<'), "{md}");
+        assert!(md.contains('b'), "{md}");
     }
 }
