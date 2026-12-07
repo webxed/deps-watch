@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.41.2 - 2026-12-08
+Audit #26 follow-up: remaining low-severity fixes.
+
+- HTML→Markdown keeps the text around a bare `<` (e.g. `x < 5`) instead of
+  swallowing or dropping it, and tag scanning is linear in the number of bytes
+  rather than quadratic.
+- The generated YAML front matter escapes newlines and control characters in
+  spec-provided fields, so a stray newline can no longer break the header.
+- Pre-release versions sort numerically (`rc2 < rc10`) instead of lexically.
+- The MCP server answers a malformed JSON line with `-32700` and a request that
+  has an `id` but no `method` with `-32600`, instead of silently dropping them.
+- The Python adapter no longer prints the "stable is newer than --to" note twice.
+
 ## 1.41.1 - 2026-12-08
 Audit #26 fixes: harden parsers, paths and report output.
 
