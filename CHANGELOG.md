@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.27.0 - 2026-12-07
+State coexists safely across schema versions.
+
+- A state file written by a newer deps-watch (a higher `format`) is loaded
+  as empty and never overwritten, so an older binary cannot destroy a
+  newer one's learned history. Partial files (missing `projects`/
+  `first_seen`) fall back to serde defaults instead of being dropped.
+
 ## 1.26.0 - 2026-12-07
 Major-update budget.
 

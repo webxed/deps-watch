@@ -262,10 +262,13 @@ impl State {
     /// Load state from `path`; a missing or corrupt file starts empty (a stale
     /// or broken state must never abort a scan).
     pub fn load(path: &Path, ttl_secs: u64) -> State {
-        let file = std::fs::read_to_string(path)
+        let parsed = std::fs::read_to_string(path)
             .ok()
-            .and_then(|s| serde_json::from_str::<File>(&s).ok())
-            .filter(|f| f.format == FORMAT);
+            .and_then(|s| serde_json::from_str::<File>(&s).ok());
+        // A file written by a newer deps-watch (a higher `format`) is left alone:
+        // loading it as empty is safe, and `save` must not clobber it.
+        let readonly = parsed.as_ref().is_some_and(|f| f.format > FORMAT);
+        let file = parsed.filter(|f| f.format == FORMAT);
         let (entries, first_seen, projects) = file
             .map(|f| (f.entries, f.first_seen, f.projects))
             .unwrap_or_default();
@@ -278,6 +281,7 @@ impl State {
             dirty: false,
             hits: 0,
             misses: 0,
+            readonly,
         }
     }
 
@@ -436,7 +440,7 @@ impl State {
     /// Write the state back (only when something changed).
     pub fn save(&mut self) -> std::io::Result<()> {
         use std::io::Write;
-        if !self.dirty {
+        if !self.dirty || self.readonly {
             return Ok(());
         }
         let file = File {
@@ -548,6 +552,8 @@ pub struct State {
     dirty: bool,
     hits: usize,
     misses: usize,
+    /// Set when the on-disk file came from a newer schema; never overwrite it.
+    readonly: bool,
 }
 
 #[cfg(test)]
@@ -814,6 +820,47 @@ mod tests {
             old.get(&root, "abc").is_none(),
             "old format must be dropped"
         );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn newer_state_format_is_not_clobbered() {
+        let root = tmp("future");
+        let state_file = root.join("state.json");
+        let original = format!(
+            "{{\"format\":{},\"entries\":{{}},\"note\":\"keep\"}}",
+            FORMAT + 1
+        );
+        std::fs::write(&state_file, &original).unwrap();
+
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert!(
+            state.get(&root, "abc").is_none(),
+            "a future format loads empty"
+        );
+        // Any mutation must not rewrite a file from a newer binary.
+        state.touch_project("p", &["fp".to_string()], 1, false);
+        state.save().unwrap();
+        assert_eq!(
+            std::fs::read_to_string(&state_file).unwrap(),
+            original,
+            "a newer state file must be left untouched"
+        );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn partial_state_file_fills_defaults() {
+        let root = tmp("partial");
+        let state_file = root.join("state.json");
+        // `projects` and `first_seen` omitted: they default rather than fail.
+        std::fs::write(
+            &state_file,
+            format!("{{\"format\":{FORMAT},\"entries\":{{}}}}"),
+        )
+        .unwrap();
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert!(state.get(&root, "abc").is_none());
         let _ = std::fs::remove_dir_all(&root);
     }
 
