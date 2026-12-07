@@ -146,10 +146,29 @@ cargo build --release          #  -> target/release/deps-watch
 cargo install --path .         # по желанию: в ~/.cargo/bin
 ```
 
+### Запуск проверок
+
+Те же гейты, что и в CI: форматирование, линты с запретом предупреждений,
+тесты, rustdoc с `-D warnings` и опциональная release-сборка.
+
+```bash
+scripts/test.sh                # Linux/macOS (и Git Bash на Windows)
+scripts/test.sh --release      # плюс сборка release-бинаря
+```
+
+```powershell
+./scripts/test.ps1             # Windows PowerShell 5.1+ / PowerShell 7
+./scripts/test.ps1 -Release
+```
+
+На Windows `scripts\test.cmd` берёт `pwsh`, если он есть, иначе откатывается
+на Windows PowerShell. CI гоняет те же проверки на Ubuntu, macOS и Windows,
+отдельную PowerShell-джобу и проверку MSRV (`1.85`).
+
 ### Проверка
 
 ```bash
-deps-watch --version           # ●→ deps-watch 0.30.0
+deps-watch --version           # ●→ deps-watch 1.21.4
 deps-watch --help              # все флаги, коды выхода и цели интеграции
 ```
 
@@ -200,6 +219,12 @@ deps-watch /path/to/project --security
 # + уязвимости по всему графу lockfile (включая транзитивные)
 deps-watch /path/to/project --security --transitive
 
+# сводный аудит: advisories, yanked/deprecated, лицензии (включает --security)
+# метаданные сетевые: один запрос на зависимость (--transitive тяжелее)
+deps-watch /path/to/project --audit
+deps-watch /path/to/project --audit --transitive
+deps-watch /path/to/project --audit --deny-license GPL-3.0,AGPL-3.0 --fail-on-audit
+
 # waivers со сроком (исключаются из дельты --baseline)
 deps-watch /path/to/project --security --baseline last.json --waivers waivers.toml
 
@@ -207,6 +232,9 @@ deps-watch /path/to/project --security --baseline last.json --waivers waivers.to
 deps-watch /path/to/project --format sarif > deps-watch.sarif
 deps-watch /path/to/project --format cyclonedx > sbom.json
 deps-watch /path/to/project --format html > report.html
+
+# находки аудита также попадают в SARIF/HTML
+deps-watch /path/to/project --audit --format sarif > audit.sarif
 
 # aging: нужен --state; находки старше 30 дней
 deps-watch /path/to/project --security --state state.json --max-age-days 30
@@ -251,12 +279,38 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 
 ## Параметры
 
+`--waivers` читает:
+
+```toml
+[[waiver]]
+fingerprint = "cargo:lodash:GHSA-xxxx"
+reason = "not reachable in our build"
+owner = "platform"
+expires = "2026-12-31"  # дата ISO, UTC; опустите, если срок не нужен
+```
+
+`.deps-watch.toml` (в корне проекта, в рабочем каталоге или через
+`--config FILE`) задаёт значения по умолчанию; флаги CLI всегда главнее:
+
+```toml
+waivers = "security-waivers.toml"
+format = "sarif"
+max_age_days = 30
+adaptive_aging = false
+deny_license = "GPL-3.0, AGPL-3.0"
+host_gap_ms = 50
+no_discover_mirrors = true
+```
+
 | Параметр | Описание |
 |---|---|
 | `<project>` | Корень проекта (обязателен) |
 | `--json` | Машиночитаемый отчёт в stdout; прогресс — в stderr |
 | `--changelogs` | Подтянуть ченджлоги для устаревших зависимостей |
 | `--security` | Проверить уязвимости OSV.dev для текущих версий |
+| `--audit` | Сводный аудит: advisories, unmaintained/yanked/deprecated, лицензии (включает `--security`; `--transitive` — по всему графу) |
+| `--deny-license LIST` | С `--audit`: помечать лицензии по списку SPDX-идентификаторов через запятую |
+| `--fail-on-audit` | Выход 4, если `--audit` нашёл хоть что-то |
 | `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
 | `--waivers FILE` | Исключить waiver-находки из дельты; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html` |
@@ -297,7 +351,106 @@ deps-watch mcp-config --target claude # клиенты в стиле Claude (mcp
 | 1 | часть запросов не удалась (реестр или OSV) |
 | 2 | неверные аргументы |
 | 3 | сработал дедлайн `--max-time` |
-| 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity`) |
+| 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit`) |
+
+## MCP
+
+`deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструмент
+`scan_dependencies` с аргументами `project`, `include_changelogs`,
+`include_security`, `include_transitive`, `include_usage`, `include_audit`,
+`deny_license`, `timeout_secs`, `max_time_secs`.
+Запросы обрабатываются пулом воркеров; `ping`, `initialize` и `tools/list`
+отвечаются прямо в потоке чтения, поэтому отзывчивы даже когда все воркеры
+заняты сканом. Очередь ограничена 64 ожидающими запросами, после чего сервер
+отвечает `-32000` («server busy») вместо роста памяти. Неизвестные методы
+получают корректную ошибку `-32601`.
+
+MCP-сервер использует тот же дисковый кэш реестров, что и CLI — **включён по
+умолчанию, TTL 1 час**. Флагов у `deps-watch mcp` нет, поэтому кэш управляется
+переменными окружения: `DEPS_WATCH_CACHE_TTL` (секунды, `0` — выключить),
+`DEPS_WATCH_CACHE_DIR` (по умолчанию — системный каталог кэша),
+`DEPS_WATCH_NO_CACHE=1` (отключить).
+
+Быстрая установка: `deps-watch mcp-config --target T` печатает готовый конфиг с
+абсолютным путём к текущему бинарнику:
+
+| Цель | Документация |
+|---|---|
+| `zed` (по умолчанию) | [zed.dev/docs/ai/mcp](https://zed.dev/docs/ai/mcp) |
+| `claude` | [modelcontextprotocol.io/quickstart/user](https://modelcontextprotocol.io/quickstart/user) |
+| `opencode` | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers) |
+| `vscode` | [code.visualstudio.com/docs/agent-customization/mcp-servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers) |
+| `codex` | [developers.openai.com/codex/mcp](https://developers.openai.com/codex/mcp) |
+| `dsh` | [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
+
+Zed (`settings.json`):
+
+```json
+{
+  "context_servers": {
+    "deps-watch": { "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
+  }
+}
+```
+
+Клиенты в стиле Claude (`mcpServers`):
+
+```json
+{
+  "mcpServers": {
+    "deps-watch": { "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
+  }
+}
+```
+
+OpenCode V2 (`opencode.jsonc`):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "deps-watch": { "type": "local", "command": ["/abs/path/to/deps-watch", "mcp"] }
+    }
+  }
+}
+```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "deps-watch": { "type": "stdio", "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
+  }
+}
+```
+
+Codex (`~/.codex/config.toml`, либо `.codex/config.toml` в доверенном проекте):
+
+```toml
+[mcp_servers.deps-watch]
+command = "/abs/path/to/deps-watch"
+args = ["mcp"]
+```
+
+или одной командой: `codex mcp add deps-watch -- /abs/path/to/deps-watch mcp`
+
+DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` печатает его:
+
+```yaml
+- insert:
+    - id: deps-watch-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: deps-watch
+        transport: stdio
+        command: '/abs/path/to/deps-watch'
+        args: ['mcp']
+        failOnStartupError: true
+```
+
+Применить: `dsh web --patch FILE` или влить в `$DSH_HOME/cordis.patch.yml`.
 
 ## Экосистемы
 
@@ -416,7 +569,8 @@ incremental: 12 reused, 0 scanned
 - `--no-cache` обходит и состояние, и кэш реестров (печатается подсказка):
   «спросить сеть» и «взять сохранённый ответ» противоречат друг другу.
 - Отсутствующий или битый файл состояния игнорируется (просто идёт полный
-  скан); запись атомарная.
+  скан); файл заменяется атомарно, а неудачные сохранения сообщаются, а не
+  теряются молча.
 - `--incremental` — то же самое, файл состояния в каталоге кэша по умолчанию.
 
 ## Прокси и мироры
@@ -468,104 +622,6 @@ incremental: 12 reused, 0 scanned
 - **Параллельные запросы** к реестрам.
 - **`#![forbid(unsafe_code)]`**.
 
-## MCP
-
-`deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструмент
-`scan_dependencies` с аргументами `project`, `include_changelogs`,
-`include_security`, `include_transitive`, `include_usage`, `timeout_secs`, `max_time_secs`.
-Запросы обрабатываются пулом воркеров; `ping`, `initialize` и `tools/list`
-отвечаются прямо в потоке чтения, поэтому отзывчивы даже когда все воркеры
-заняты сканом. Очередь ограничена 64 ожидающими запросами, после чего сервер
-отвечает `-32000` («server busy») вместо роста памяти. Неизвестные методы
-получают корректную ошибку `-32601`.
-
-MCP-сервер использует тот же дисковый кэш реестров, что и CLI — **включён по
-умолчанию, TTL 1 час**. Флагов у `deps-watch mcp` нет, поэтому кэш управляется
-переменными окружения: `DEPS_WATCH_CACHE_TTL` (секунды, `0` — выключить),
-`DEPS_WATCH_CACHE_DIR` (по умолчанию — системный каталог кэша),
-`DEPS_WATCH_NO_CACHE=1` (отключить).
-
-Быстрая установка: `deps-watch mcp-config --target T` печатает готовый конфиг с
-абсолютным путём к текущему бинарнику:
-
-| Цель | Документация |
-|---|---|
-| `zed` (по умолчанию) | [zed.dev/docs/ai/mcp](https://zed.dev/docs/ai/mcp) |
-| `claude` | [modelcontextprotocol.io/quickstart/user](https://modelcontextprotocol.io/quickstart/user) |
-| `opencode` | [opencode.ai/docs/mcp-servers](https://opencode.ai/docs/mcp-servers) |
-| `vscode` | [code.visualstudio.com/docs/agent-customization/mcp-servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers) |
-| `codex` | [developers.openai.com/codex/mcp](https://developers.openai.com/codex/mcp) |
-| `dsh` | [github.com/deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
-
-Zed (`settings.json`):
-
-```json
-{
-  "context_servers": {
-    "deps-watch": { "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
-  }
-}
-```
-
-Клиенты в стиле Claude (`mcpServers`):
-
-```json
-{
-  "mcpServers": {
-    "deps-watch": { "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
-  }
-}
-```
-
-OpenCode V2 (`opencode.jsonc`):
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "servers": {
-      "deps-watch": { "type": "local", "command": ["/abs/path/to/deps-watch", "mcp"] }
-    }
-  }
-}
-```
-
-VS Code (`.vscode/mcp.json`):
-
-```json
-{
-  "servers": {
-    "deps-watch": { "type": "stdio", "command": "/abs/path/to/deps-watch", "args": ["mcp"] }
-  }
-}
-```
-
-Codex (`~/.codex/config.toml`, либо `.codex/config.toml` в доверенном проекте):
-
-```toml
-[mcp_servers.deps-watch]
-command = "/abs/path/to/deps-watch"
-args = ["mcp"]
-```
-
-или одной командой: `codex mcp add deps-watch -- /abs/path/to/deps-watch mcp`
-
-DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` печатает его:
-
-```yaml
-- insert:
-    - id: deps-watch-mcp
-      name: '@deepseek-ai/dsh-mcp-client'
-      config:
-        serverName: deps-watch
-        transport: stdio
-        command: '/abs/path/to/deps-watch'
-        args: ['mcp']
-        failOnStartupError: true
-```
-
-Применить: `dsh web --patch FILE` или влить в `$DSH_HOME/cordis.patch.yml`.
-
 ## Авторы
 
 - markovskiy.pavel <webxed@gmail.com>
@@ -596,7 +652,7 @@ DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` �
 
 ```console
 $ deps-watch --version
-●→ deps-watch 0.27.0
+●→ deps-watch 1.21.4
    9 ecosystems · no git · one binary · CLI + MCP server
 ```
 
