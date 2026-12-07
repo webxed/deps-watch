@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.35.0 - 2026-12-08
+Python adapter: python.org to upgrade package.
+
+- `deps-watch upgrade python --from 3.12 [--to 3.13|latest]` builds the package
+  for CPython minor releases. The release list and dates come from the
+  python.org release API; notes come from `docs.python.org/3/whatsnew/<minor>`.
+  "Summary - Release Highlights" becomes the highlights, "New Modules" the
+  availability index, "Porting to Python 3.X" the compatibility list; every
+  other section is kept as notes.
+- `upgrade check` now picks the drift source from the package's own ecosystem
+  (Rust, Python) instead of always comparing against Rust, and says so when an
+  ecosystem has no drift source yet.
+- Shared page cache/fetch between adapters (`upgrade::fetch`), and the HTTP
+  client now tries every resolved address with IPv4 first: a host whose AAAA
+  record is unreachable no longer burns the whole connect timeout before the A
+  record is tried (this blocked python.org).
+- The HTML converter keeps `<li><p>` on one line and drops Sphinx
+  `headerlink` anchors, which the python.org pages use throughout.
+
 ## 1.34.0 - 2026-12-08
 MCP access to upgrade packages.
 

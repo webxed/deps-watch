@@ -27,6 +27,7 @@ pub mod scan;
 pub mod security;
 pub mod state;
 pub mod upgrade;
+pub mod upgrade_python;
 pub mod upgrade_rust;
 pub mod usage;
 pub mod waivers;

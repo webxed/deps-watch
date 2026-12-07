@@ -150,27 +150,23 @@ UPGRADE KNOWLEDGE
       manifest.json with SHA-256 of every file. DIR defaults to ./upgrade-skill.
       --json prints the manifest instead of a one-line summary.
   deps-watch upgrade rust [--from V] [--to V|latest] [--cargo-toml FILE]
-                          [--offline] [--refresh] [--out DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
       Build the Rust package from releases.rs. --from is the version being
       left (or read from rust-version with --cargo-toml); --to defaults to
       the current stable. Pages are cached for 30 days; --offline rebuilds
-      frrom the cache and --refresh bypasses it.
-  deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
-      Verify a rendered package: re-hash every document against manifest.json
-      and compare its newest release with the current stable (unless --local).
-      Exit 0 ok, 1 error, 4 stale or tampered (CI gate).
-  deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
-      Verify a rendered package: re-hash every document against manifest.json
-      and compare its newest release with the current stable (unless --local).
-      Exit 0 ok, 1 error, 4 stale or tampered (CI gate).
-
-  deps-watch upgrade rust [--from V] [--to V|latest] [--cargo-toml FILE]
-                          [--out DIR] [--spec-out FILE] [--offline] [--refresh]
+      from the cache and --refresh bypasses it.
+  deps-watch upgrade python [--from V] [--to V|latest] [--out DIR]
+                          [--spec-out FILE] [--offline] [--refresh]
                           [--cache-dir DIR] [--json] [--quiet]
-      Build the Rust package from releases.rs. --from is the version to leave
-      (or read from rust-version with --cargo-toml); --to defaults to the
-      current stable. Pages are cached  for 30 days; --offline rebuilds from
-      the cache and --refresh ignores it.
+      Build the CPython package from python.org release data and the
+      What's New pages. Versions are minors (3.12 -> 3.13); --to defaults
+      to the current stable minor.
+  deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
+      Verify a rendered package: re-hash every document against manifest.json
+      and compare its newest release with the current stable (unless --local).
+      Drift uses the package's own ecosystem (rust, python).
+      Exit 0 ok, 1 error, 4 stale or tampered (CI gate).
 
 EXAMPLES
   deps-watch .
@@ -336,6 +332,9 @@ fn run_upgrade(args: &[String]) -> i32 {
     if args.first().map(String::as_str) == Some("rust") {
         return run_upgrade_rust(&args[1..]);
     }
+    if args.first().map(String::as_str) == Some("python") {
+        return run_upgrade_python(&args[1..]);
+    }
     if args.first().map(String::as_str) == Some("check") {
         return run_upgrade_check(&args[1..]);
     }
@@ -425,8 +424,14 @@ fn render_and_report(spec: &deps_watch::upgrade::Spec, out_dir: Option<String>, 
     0
 }
 
-struct RustCli {
-    opts: deps_watch::upgrade_rust::Options,
+struct AdapterCli {
+    from: Option<String>,
+    to: Option<String>,
+    cargo_toml: Option<std::path::PathBuf>,
+    cache_dir: Option<std::path::PathBuf>,
+    offline: bool,
+    refresh: bool,
+    quiet: bool,
     out: Option<String>,
     spec_out: Option<String>,
     json: bool,
@@ -450,9 +455,15 @@ fn take_value(
     }
 }
 
-fn parse_rust_cli(args: &[String]) -> Result<RustCli, String> {
-    let mut cli = RustCli {
-        opts: deps_watch::upgrade_rust::Options::default(),
+fn parse_adapter_cli(args: &[String]) -> Result<AdapterCli, String> {
+    let mut cli = AdapterCli {
+        from: None,
+        to: None,
+        cargo_toml: None,
+        cache_dir: None,
+        offline: false,
+        refresh: false,
+        quiet: false,
         out: None,
         spec_out: None,
         json: false,
@@ -465,23 +476,23 @@ fn parse_rust_cli(args: &[String]) -> Result<RustCli, String> {
             _ => (arg, None),
         };
         match flag {
-            "--from" => cli.opts.from = Some(take_value(args, &mut i, inline, flag)?),
-            "--to" => cli.opts.to = Some(take_value(args, &mut i, inline, flag)?),
+            "--from" => cli.from = Some(take_value(args, &mut i, inline, flag)?),
+            "--to" => cli.to = Some(take_value(args, &mut i, inline, flag)?),
             "--cargo-toml" => {
-                cli.opts.cargo_toml = Some(std::path::PathBuf::from(take_value(
+                cli.cargo_toml = Some(std::path::PathBuf::from(take_value(
                     args, &mut i, inline, flag,
                 )?));
             }
             "--cache-dir" => {
-                cli.opts.cache_dir = Some(std::path::PathBuf::from(take_value(
+                cli.cache_dir = Some(std::path::PathBuf::from(take_value(
                     args, &mut i, inline, flag,
                 )?));
             }
             "--out" => cli.out = Some(take_value(args, &mut i, inline, flag)?),
             "--spec-out" => cli.spec_out = Some(take_value(args, &mut i, inline, flag)?),
-            "--offline" => cli.opts.offline = true,
-            "--refresh" => cli.opts.refresh = true,
-            "--quiet" | "-q" => cli.opts.quiet = true,
+            "--offline" => cli.offline = true,
+            "--refresh" => cli.refresh = true,
+            "--quiet" | "-q" => cli.quiet = true,
             "--json" => cli.json = true,
             other => return Err(format!("unknown option for `upgrade rust`: {other}")),
         }
@@ -490,42 +501,93 @@ fn parse_rust_cli(args: &[String]) -> Result<RustCli, String> {
     Ok(cli)
 }
 
-fn run_upgrade_rust(args: &[String]) -> i32 {
-    let cli = match parse_rust_cli(args) {
+fn run_upgrade_python(args: &[String]) -> i32 {
+    let cli = match parse_adapter_cli(args) {
         Ok(cli) => cli,
         Err(e) => {
-            eprintln!("error: {e}");
+            eprintln!("error: {}", e.replace("`upgrade rust`", "`upgrade python`"));
             return 2;
         }
     };
-    let spec = match deps_watch::upgrade_rust::build(&cli.opts) {
+    if cli.cargo_toml.is_some() {
+        eprintln!("error: --cargo-toml is not supported for Python; pass --from 3.12");
+        return 2;
+    }
+    let opts = deps_watch::upgrade_python::Options {
+        from: cli.from,
+        to: cli.to,
+        cache_dir: cli.cache_dir,
+        offline: cli.offline,
+        refresh: cli.refresh,
+        quiet: cli.quiet,
+    };
+    let spec = match deps_watch::upgrade_python::build(&opts) {
         Ok(spec) => spec,
         Err(e) => {
             eprintln!("error: {e}");
             return 1;
         }
     };
-    if let Some(path) = &cli.spec_out {
-        let spec_path = std::path::Path::new(path);
-        if let Some(parent) = spec_path.parent()
-            && !parent.as_os_str().is_empty()
-            && let Err(e) = std::fs::create_dir_all(parent)
-        {
-            eprintln!("error: {}: {e}", parent.display());
+    if let Err(code) = write_spec_out(&spec, cli.spec_out.as_deref()) {
+        return code;
+    }
+    render_and_report(&spec, cli.out, cli.json)
+}
+
+/// Write the intermediate neutral spec when `--spec-out` was given.
+fn write_spec_out(spec: &deps_watch::upgrade::Spec, path: Option<&str>) -> Result<(), i32> {
+    let Some(path) = path else {
+        return Ok(());
+    };
+    let target = std::path::Path::new(path);
+    if let Some(parent) = target.parent()
+        && !parent.as_os_str().is_empty()
+        && let Err(e) = std::fs::create_dir_all(parent)
+    {
+        eprintln!("error: {}: {e}", parent.display());
+        return Err(1);
+    }
+    match serde_json::to_string_pretty(spec) {
+        Ok(text) => match std::fs::write(target, format!("{text}\n")) {
+            Ok(()) => Ok(()),
+            Err(e) => {
+                eprintln!("error: {path}: {e}");
+                Err(1)
+            }
+        },
+        Err(e) => {
+            eprintln!("error: spec: {e}");
+            Err(1)
+        }
+    }
+}
+
+fn run_upgrade_rust(args: &[String]) -> i32 {
+    let cli = match parse_adapter_cli(args) {
+        Ok(cli) => cli,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
+    let opts = deps_watch::upgrade_rust::Options {
+        from: cli.from,
+        to: cli.to,
+        cargo_toml: cli.cargo_toml,
+        cache_dir: cli.cache_dir,
+        offline: cli.offline,
+        refresh: cli.refresh,
+        quiet: cli.quiet,
+    };
+    let spec = match deps_watch::upgrade_rust::build(&opts) {
+        Ok(spec) => spec,
+        Err(e) => {
+            eprintln!("error: {e}");
             return 1;
         }
-        match serde_json::to_string_pretty(&spec) {
-            Ok(text) => {
-                if let Err(e) = std::fs::write(path, format!("{text}\n")) {
-                    eprintln!("error: {path}: {e}");
-                    return 1;
-                }
-            }
-            Err(e) => {
-                eprintln!("error: spec: {e}");
-                return 1;
-            }
-        }
+    };
+    if let Err(code) = write_spec_out(&spec, cli.spec_out.as_deref()) {
+        return code;
     }
     render_and_report(&spec, cli.out, cli.json)
 }
@@ -581,11 +643,36 @@ fn run_upgrade_check(args: &[String]) -> i32 {
     let dir = cli
         .dir
         .unwrap_or_else(|| deps_watch::upgrade::DEFAULT_DIR.to_string());
+
+    // The drift source depends on the package's ecosystem, so read the manifest
+    // first and let `check` re-read it (it is small and already local).
+    let manifest = match deps_watch::upgrade::read_manifest(std::path::Path::new(&dir)) {
+        Ok(manifest) => manifest,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
     let current = if cli.local {
         None
     } else {
-        match deps_watch::upgrade_rust::current_stable(&cli.opts) {
-            Ok(stable) => Some(stable),
+        match deps_watch::upgrade::current_stable(
+            &manifest.package.ecosystem,
+            cli.opts.cache_dir.as_deref(),
+            cli.opts.offline,
+            cli.opts.refresh,
+            cli.opts.quiet,
+        ) {
+            Ok(Some(stable)) => Some(stable),
+            Ok(None) => {
+                if !cli.opts.quiet {
+                    eprintln!(
+                        "note: drift is not checked for ecosystem `{}`",
+                        manifest.package.ecosystem
+                    );
+                }
+                None
+            }
             Err(e) => {
                 eprintln!("error: {e}");
                 return 1;

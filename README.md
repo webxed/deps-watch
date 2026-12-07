@@ -714,6 +714,29 @@ and every compatibility note. Stabilized APIs, Compiler and Platform Support
 sections stay out of the prose: stable items are already searchable in the
 availability index.
 
+### Python adapter
+
+```bash
+# CPython minors: 3.12 is the pin the project leaves
+deps-watch upgrade python --from 3.12 --to 3.13 --out ./py-upgrade
+
+# or track the current stable minor
+deps-watch upgrade python --from 3.12 --to latest --out ./py-upgrade
+```
+
+Versions are minors (`3.13`), which is the granularity Python documents. The
+release list and dates come from the python.org release API; notes come from
+`docs.python.org/3/whatsnew/<minor>.html`:
+
+| Section | Becomes |
+|---|---|
+| Summary – Release Highlights | per-release highlights |
+| New Modules | the availability index |
+| Porting to Python 3.X | the compatibility list |
+| everything else | the notes |
+
+The same `--offline`, `--refresh`, `--cache-dir` and `--spec-out` flags apply.
+
 ### Checking a package
 
 ```bash
@@ -726,11 +749,12 @@ deps-watch upgrade check --dir ./upgrade-skill
 
 `check` re-hashes `SKILL.md`, every `references/...` file and reports files that
 are missing or no longer match the manifest. Unless `--local` is given, it also
-asks `releases.rs` for the current stable release and compares it with
-`range.to` — the newest release the notes actually cover — so a package built
-for an older target is reported as stale. Exit code 4 marks both drift and
-tampering, which makes it a one-line CI gate; `--json` prints a machine-readable
-report with `known`, `current`, `drift` and per-document results.
+asks the package's own registry (releases.rs for Rust, python.org for Python)
+for the current stable release and compares it with `range.to` — the newest
+release the notes actually cover — so a package built for an older target is
+reported as stale. Exit code 4 marks both drift and tampering, which makes it a
+one-line CI gate; `--json` prints a machine-readable report with `known`,
+`current`, `drift` and per-document results.
 
 ## Design
 

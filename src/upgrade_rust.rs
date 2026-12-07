@@ -13,19 +13,14 @@
 //! `--offline` rebuilds a package without touching the network.
 
 use crate::html;
-use crate::http::https_get;
 use crate::upgrade::{
-    Availability, Channel, Compatibility, Kind, Release, SCHEMA_VERSION, Source, Spec, sha256_hex,
-    version_key,
+    Availability, Channel, Compatibility, Kind, Release, SCHEMA_VERSION, Section, Source, Spec,
+    markdown_bullets, now_iso8601, plain, split_sections, strip_links, truncate, version_key,
 };
-use std::path::{Path, PathBuf};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::path::PathBuf;
 
 /// The release index: it links every version and names stable/beta/nightly.
 pub const INDEX_URL: &str = "https://releases.rs/";
-
-/// Release notes never change, so a month-long cache is safe.
-const TTL_SECS: u64 = 30 * 24 * 60 * 60;
 
 /// Refuse to build a package from an unreasonable range.
 const MAX_VERSIONS: usize = 60;
@@ -125,9 +120,7 @@ pub fn build(opts: &Options) -> Result<Spec, String> {
 }
 
 /// Where one fetched page is cached; also used by tests to seed `--offline`.
-pub fn cache_file(dir: &Path, url: &str) -> PathBuf {
-    dir.join(format!("{}.html", sha256_hex(url.as_bytes())))
-}
+pub use crate::upgrade::cache_file;
 
 /// The parsed release index.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -236,7 +229,7 @@ pub fn parse_release(page: &str, version: &str) -> ParsedRelease {
         else {
             continue;
         };
-        for item in bullets(section) {
+        for item in markdown_bullets(section) {
             if highlights.len() == HIGHLIGHTS_PER_RELEASE {
                 break;
             }
@@ -281,53 +274,11 @@ pub fn parse_release(page: &str, version: &str) -> ParsedRelease {
     }
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-struct Section {
-    title: String,
-    lines: Vec<String>,
-}
-
-fn split_sections(markdown: &str) -> Vec<Section> {
-    let mut sections: Vec<Section> = Vec::new();
-    let mut current: Option<Section> = None;
-    for line in markdown.lines() {
-        if let Some(title) = line.strip_prefix("## ") {
-            if let Some(section) = current.take() {
-                sections.push(section);
-            }
-            current = Some(Section {
-                title: title.trim().to_string(),
-                lines: Vec::new(),
-            });
-        } else if line.trim().is_empty() {
-            continue;
-        } else if let Some(section) = current.as_mut() {
-            section.lines.push(line.to_string());
-        } else {
-            current = Some(Section {
-                title: "(intro)".to_string(),
-                lines: vec![line.to_string()],
-            });
-        }
-    }
-    if let Some(section) = current {
-        sections.push(section);
-    }
-    sections
-}
-
-fn bullets(section: &Section) -> impl Iterator<Item = &str> {
-    section
-        .lines
-        .iter()
-        .filter_map(|line| line.strip_prefix("- "))
-}
-
 fn section_items<'a>(sections: &'a [Section], title: &str) -> Vec<&'a str> {
     sections
         .iter()
         .filter(|section| section.title.eq_ignore_ascii_case(title))
-        .flat_map(bullets)
+        .flat_map(markdown_bullets)
         .collect()
 }
 
@@ -446,131 +397,13 @@ fn month_number(token: &str) -> Option<u32> {
     Some(month)
 }
 
-/// `[text](url)` → `text`, leaving Rust syntax such as `&[T]` alone.
-fn strip_links(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(open) = rest.find('[') {
-        out.push_str(&rest[..open]);
-        let tail = &rest[open..];
-        let Some(close) = tail.find("](") else {
-            out.push('[');
-            rest = &tail[1..];
-            continue;
-        };
-        let Some(end) = tail[close..].find(')') else {
-            out.push('[');
-            rest = &tail[1..];
-            continue;
-        };
-        out.push_str(&tail[1..close]);
-        rest = &tail[close + end + 1..];
-    }
-    out.push_str(rest);
-    out
-}
-
-/// Plain single-line text for tables: no links, no code ticks.
-fn plain(text: &str) -> String {
-    strip_links(text)
-        .replace('`', "")
-        .split_whitespace()
-        .collect::<Vec<_>>()
-        .join(" ")
-}
-
-fn truncate(text: String, limit: usize) -> String {
-    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    if text.chars().count() <= limit {
-        return text;
-    }
-    let mut out: String = text.chars().take(limit.saturating_sub(1)).collect();
-    out.push('…');
-    out
-}
-
 /// Fetch `url`, honouring the cache, `--refresh` and `--offline`.
 fn fetch(url: &str, opts: &Options) -> Result<String, String> {
     let dir = opts
         .cache_dir
         .clone()
         .or_else(|| crate::cache::default_dir().map(|dir| dir.join("upgrade-notes")));
-    let Some(dir) = dir else {
-        if opts.offline {
-            return Err(format!(
-                "offline: {url} cannot be cached without a cache directory"
-            ));
-        }
-        return fetch_http(url, opts);
-    };
-    let path = cache_file(&dir, url);
-    if !opts.refresh
-        && let Ok(metadata) = std::fs::metadata(&path)
-        && is_fresh(&metadata)
-    {
-        return std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()));
-    }
-    if opts.offline {
-        return std::fs::read_to_string(&path)
-            .map_err(|_| format!("offline: {url} is not cached (expected {})", path.display()));
-    }
-    let body = fetch_http(url, opts)?;
-    std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-    std::fs::write(&path, &body).map_err(|e| format!("{}: {e}", path.display()))?;
-    Ok(body)
-}
-
-fn is_fresh(metadata: &std::fs::Metadata) -> bool {
-    metadata
-        .modified()
-        .ok()
-        .and_then(|modified| modified.elapsed().ok())
-        .is_some_and(|age| age.as_secs() < TTL_SECS)
-}
-
-fn fetch_http(url: &str, opts: &Options) -> Result<String, String> {
-    if !opts.quiet {
-        eprintln!("fetching {url}");
-    }
-    let rest = url
-        .strip_prefix("https://")
-        .ok_or_else(|| format!("unsupported URL: {url}"))?;
-    let (host, path) = match rest.split_once('/') {
-        Some((host, path)) => (host, format!("/{path}")),
-        None => (rest, "/".to_string()),
-    };
-    https_get(host, &path)
-}
-
-/// ISO 8601 UTC timestamp, for `Spec::generated_at`.
-fn now_iso8601() -> String {
-    let secs = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|duration| duration.as_secs())
-        .unwrap_or(0);
-    let days = (secs / 86_400) as i64;
-    let rem = secs % 86_400;
-    let (year, month, day) = civil_from_days(days);
-    format!(
-        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}Z",
-        rem / 3600,
-        (rem % 3600) / 60,
-        rem % 60
-    )
-}
-
-/// Days since the Unix epoch → civil date (Howard Hinnant's algorithm).
-fn civil_from_days(days: i64) -> (i64, u32, u32) {
-    let z = days + 719_468;
-    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
-    let doe = z - era * 146_097;
-    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
-    let year = yoe + era * 400;
-    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
-    let mp = (5 * doy + 2) / 153;
-    let day = (doy - (153 * mp + 2) / 5 + 1) as u32;
-    let month = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
-    (if month <= 2 { year + 1 } else { year }, month, day)
+    crate::upgrade::fetch(url, dir.as_deref(), opts.offline, opts.refresh, opts.quiet)
 }
 
 #[cfg(test)]
@@ -657,8 +490,8 @@ mod tests {
 
     #[test]
     fn epoch_maps_to_1970() {
-        assert_eq!(civil_from_days(0), (1970, 1, 1));
-        assert_eq!(civil_from_days(19_000), (2022, 1, 8));
+        assert_eq!(crate::upgrade::civil_from_days(0), (1970, 1, 1));
+        assert_eq!(crate::upgrade::civil_from_days(19_000), (2022, 1, 8));
     }
 
     #[test]

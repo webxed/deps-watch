@@ -507,13 +507,14 @@ fn upgrade_package_tool(args: &Value) -> Value {
 
     if flag("verify") || flag("drift") {
         let current = if flag("drift") {
-            let opts = crate::upgrade_rust::Options {
-                offline: flag("offline"),
-                quiet: true,
-                ..Default::default()
-            };
-            match crate::upgrade_rust::current_stable(&opts) {
-                Ok(stable) => Some(stable),
+            match crate::upgrade::current_stable(
+                &manifest.package.ecosystem,
+                None,
+                flag("offline"),
+                false,
+                true,
+            ) {
+                Ok(stable) => stable,
                 Err(e) => return tool_error(format!("upgrade_package: {e}")),
             }
         } else {

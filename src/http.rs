@@ -320,21 +320,29 @@ fn base64(input: &str) -> String {
     out
 }
 
-fn resolve(host: &str, port: u16) -> Result<SocketAddr, String> {
-    (host, port)
+fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
+    let mut addresses: Vec<SocketAddr> = (host, port)
         .to_socket_addrs()
         .map_err(|e| format!("dns {host}: {e}"))?
-        .next()
-        .ok_or_else(|| format!("no address for {host}"))
-}
-
-fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
-    let addr = resolve(host, port)?;
-    let sock = TcpStream::connect_timeout(&addr, timeout())
-        .map_err(|e| format!("connect {host}:{port}: {e}"))?;
-    let _ = sock.set_read_timeout(Some(timeout()));
-    let _ = sock.set_write_timeout(Some(timeout()));
-    Ok(sock)
+        .collect();
+    if addresses.is_empty() {
+        return Err(format!("no address for {host}"));
+    }
+    // Prefer IPv4: a host whose AAAA entry is unreachable (a broken IPv6 route)
+    // otherwise burns the whole connect timeout before the A record is tried.
+    addresses.sort_by_key(|addr| !addr.is_ipv4());
+    let mut last = format!("no usable address for {host}:{port}");
+    for addr in addresses {
+        match TcpStream::connect_timeout(&addr, timeout()) {
+            Ok(sock) => {
+                let _ = sock.set_read_timeout(Some(timeout()));
+                let _ = sock.set_write_timeout(Some(timeout()));
+                return Ok(sock);
+            }
+            Err(e) => last = format!("connect {addr}: {e}"),
+        }
+    }
+    Err(last)
 }
 
 fn rustls_conn(host: &str) -> Result<rustls::ClientConnection, String> {

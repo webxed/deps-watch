@@ -708,6 +708,29 @@ deps-watch upgrade rust --from 1.99 --offline --out ./upgrade-skill
 compatibility notes. Секции Stabilized APIs, Compiler и Platform Support не идут
 в текст: стабильные элементы и так ищутся в индексе availability.
 
+### Адаптер Python
+
+```bash
+# минорные версии CPython: 3.12 — текущий пин проекта
+deps-watch upgrade python --from 3.12 --to 3.13 --out ./py-upgrade
+
+# или следить за текущим stable-минором
+deps-watch upgrade python --from 3.12 --to latest --out ./py-upgrade
+```
+
+Версии — минорные (`3.13`): именно на таком уровне Python ведёт документацию.
+Список релизов и даты берутся из release API python.org; заметки — из
+`docs.python.org/3/whatsnew/<minor>.html`:
+
+| Раздел | Куда попадает |
+|---|---|
+| Summary – Release Highlights | highlights релиза |
+| New Modules | индекс availability |
+| Porting to Python 3.X | список compatibility |
+| остальное | notes |
+
+Флаги `--offline`, `--refresh`, `--cache-dir` и `--spec-out` работают так же.
+
 ### Проверка пакета
 
 ```bash
@@ -720,11 +743,12 @@ deps-watch upgrade check --dir ./upgrade-skill
 
 `check` пересчитывает SHA-256 для `SKILL.md` и всех файлов `references/...`,
 сообщает о пропавших и изменённых. Без `--local` дополнительно спрашивает
-`releases.rs` о текущем stable и сравнивает с `range.to` — последним релизом,
-который реально покрыт заметками, — поэтому пакет, собранный под старую цель,
-корректно считается устаревшим. Код выхода 4 означает и drift, и подмену — это
-готовая однострочная CI-проверка; `--json` печатает машиночитаемый отчёт с
-`known`, `current`, `drift` и результатами по файлам.
+реестр самой экосистемы пакета (releases.rs для Rust, python.org для Python)
+о текущем stable и сравнивает с `range.to` — последним релизом, который реально
+покрыт заметками, — поэтому пакет, собранный под старую цель, корректно
+считается устаревшим. Код выхода 4 означает и drift, и подмену — это готовая
+однострочная CI-проверка; `--json` печатает машиночитаемый отчёт с `known`,
+`current`, `drift` и результатами по файлам.
 
 ## Устройство
 

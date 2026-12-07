@@ -27,7 +27,7 @@ pub const DEFAULT_DIR: &str = "upgrade-skill";
 /// Bound on releases per package, so a runaway spec cannot produce a giant tree.
 const MAX_RELEASES: usize = 500;
 /// Bound on one release's Markdown, for the same reason.
-const MAX_NOTES_CHARS: usize = 200_000;
+const MAX_NOTES_CHARS: usize = 1_000_000;
 
 /// What kind of thing is being upgraded.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -355,6 +355,65 @@ pub fn write(spec: &Spec, out_dir: &Path) -> Result<Manifest, String> {
         .map_err(|e| format!("{}: {e}", manifest_path.display()))?;
 
     Ok(rendered.manifest)
+}
+
+/// How long a fetched release page stays usable: notes never change.
+pub const CACHE_TTL_SECS: u64 = 30 * 24 * 60 * 60;
+
+/// Where one fetched page is cached; the name is the URL's SHA-256.
+pub fn cache_file(dir: &Path, url: &str) -> std::path::PathBuf {
+    dir.join(format!("{}.html", sha256_hex(url.as_bytes())))
+}
+
+/// Fetch `url`, honouring an optional cache, `refresh` and `offline`.
+pub fn fetch(
+    url: &str,
+    cache_dir: Option<&Path>,
+    offline: bool,
+    refresh: bool,
+    quiet: bool,
+) -> Result<String, String> {
+    let Some(dir) = cache_dir else {
+        if offline {
+            return Err(format!(
+                "offline: {url} cannot be cached without a cache directory"
+            ));
+        }
+        return fetch_http(url, quiet);
+    };
+    let path = cache_file(dir, url);
+    if !refresh
+        && let Ok(metadata) = std::fs::metadata(&path)
+        && metadata
+            .modified()
+            .ok()
+            .and_then(|modified| modified.elapsed().ok())
+            .is_some_and(|age| age.as_secs() < CACHE_TTL_SECS)
+    {
+        return std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()));
+    }
+    if offline {
+        return std::fs::read_to_string(&path)
+            .map_err(|_| format!("offline: {url} is not cached (expected {})", path.display()));
+    }
+    let body = fetch_http(url, quiet)?;
+    std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    std::fs::write(&path, &body).map_err(|e| format!("{}: {e}", path.display()))?;
+    Ok(body)
+}
+
+fn fetch_http(url: &str, quiet: bool) -> Result<String, String> {
+    if !quiet {
+        eprintln!("fetching {url}");
+    }
+    let rest = url
+        .strip_prefix("https://")
+        .ok_or_else(|| format!("unsupported URL: {url}"))?;
+    let (host, path) = match rest.split_once('/') {
+        Some((host, path)) => (host, format!("/{path}")),
+        None => (rest, "/".to_string()),
+    };
+    crate::http::https_get(host, &path)
 }
 
 /// Remove `references/versions/*.md` files that are not part of this render, so
@@ -860,6 +919,162 @@ pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
         let _ = write!(out, "{byte:02x}");
     }
     out
+}
+
+/// One `## title` section of adapter-provided Markdown.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct Section {
+    pub title: String,
+    pub lines: Vec<String>,
+}
+
+/// Split Markdown into `## `-headed sections; text before the first heading
+/// becomes an `(intro)` section.
+pub(crate) fn split_sections(markdown: &str) -> Vec<Section> {
+    let mut sections: Vec<Section> = Vec::new();
+    let mut current: Option<Section> = None;
+    for line in markdown.lines() {
+        if let Some(title) = line.strip_prefix("## ") {
+            if let Some(section) = current.take() {
+                sections.push(section);
+            }
+            current = Some(Section {
+                title: title.trim().to_string(),
+                lines: Vec::new(),
+            });
+        } else if line.trim().is_empty() {
+            continue;
+        } else if let Some(section) = current.as_mut() {
+            section.lines.push(line.to_string());
+        } else {
+            current = Some(Section {
+                title: "(intro)".to_string(),
+                lines: vec![line.to_string()],
+            });
+        }
+    }
+    if let Some(section) = current {
+        sections.push(section);
+    }
+    sections
+}
+
+/// Top-level bullet text of a section.
+pub(crate) fn markdown_bullets(section: &Section) -> impl Iterator<Item = &str> {
+    section
+        .lines
+        .iter()
+        .filter_map(|line| line.strip_prefix("- "))
+}
+
+/// `[text](url)` → `text`, leaving Rust syntax such as `&[T]` alone.
+pub(crate) fn strip_links(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(open) = rest.find('[') {
+        out.push_str(&rest[..open]);
+        let tail = &rest[open..];
+        let Some(close) = tail.find("](") else {
+            out.push('[');
+            rest = &tail[1..];
+            continue;
+        };
+        let Some(end) = tail[close..].find(')') else {
+            out.push('[');
+            rest = &tail[1..];
+            continue;
+        };
+        out.push_str(&tail[1..close]);
+        rest = &tail[close + end + 1..];
+    }
+    out.push_str(rest);
+    out
+}
+
+/// Plain single-line text for tables: no links, no code ticks.
+pub(crate) fn plain(text: &str) -> String {
+    strip_links(text)
+        .replace('`', "")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// Collapse to one line and cut to `limit` characters with an ellipsis.
+pub(crate) fn truncate(text: String, limit: usize) -> String {
+    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    if text.chars().count() <= limit {
+        return text;
+    }
+    let mut out: String = text.chars().take(limit.saturating_sub(1)).collect();
+    out.push('…');
+    out
+}
+
+/// ISO 8601 UTC timestamp, for `Spec::generated_at`.
+pub fn now_iso8601() -> String {
+    use std::time::{SystemTime, UNIX_EPOCH};
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|duration| duration.as_secs())
+        .unwrap_or(0);
+    let days = (secs / 86_400) as i64;
+    let rem = secs % 86_400;
+    let (year, month, day) = civil_from_days(days);
+    format!(
+        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}Z",
+        rem / 3600,
+        (rem % 3600) / 60,
+        rem % 60
+    )
+}
+
+/// Days since the Unix epoch → civil date (Howard Hinnant's algorithm).
+pub(crate) fn civil_from_days(days: i64) -> (i64, u32, u32) {
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doee = z - era * 146_097;
+    let yoe = (doee - doee / 1_460 + doee / 36_524 - doee / 146_096) / 365;
+    let year = yoe + era * 400;
+    let doy = doee - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+    (if month <= 2 { year + 1 } else { year }, month, day)
+}
+
+/// The registry's current stable release for an ecosystem, when it is known.
+///
+/// `Ok(None)` means the ecosystem has no drift source yet; callers should say
+/// so instead of silently reporting "no drift".
+pub fn current_stable(
+    ecosystem: &str,
+    cache_dir: Option<&Path>,
+    offline: bool,
+    refresh: bool,
+    quiet: bool,
+) -> Result<Option<String>, String> {
+    match ecosystem {
+        "rust" => Ok(Some(crate::upgrade_rust::current_stable(
+            &crate::upgrade_rust::Options {
+                cache_dir: cache_dir.map(Path::to_path_buf),
+                offline,
+                refresh,
+                quiet,
+                ..Default::default()
+            },
+        )?)),
+        "python" => Ok(Some(crate::upgrade_python::current_stable(
+            &crate::upgrade_python::Options {
+                cache_dir: cache_dir.map(Path::to_path_buf),
+                offline,
+                refresh,
+                quiet,
+                ..Default::default()
+            },
+        )?)),
+        _ => Ok(None),
+    }
 }
 
 #[cfg(test)]

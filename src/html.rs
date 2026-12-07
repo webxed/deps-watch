@@ -42,6 +42,8 @@ struct Converter {
     pre: usize,
     /// Open list nesting; each level indents bullets by two spaces.
     lists: usize,
+    /// Depth inside `<li>`, so a paragraph inside a bullet stays on its line.
+    items: usize,
     /// `out.len()` and target at `<a href>` open, while the link text is written.
     link: Option<(usize, String)>,
     /// Depth of `<a>` elements whose content must be dropped (anchors).
@@ -128,9 +130,17 @@ impl Converter {
                 self.out.push_str(&"#".repeat(level));
                 self.out.push(' ');
             }
-            "p" => self.blank(),
+            "p" => {
+                if self.items == 0 {
+                    self.blank();
+                }
+            }
             "ul" | "ol" => {
-                self.blank();
+                if self.lists == 0 {
+                    self.blank();
+                } else {
+                    self.newline();
+                }
                 self.lists += 1;
             }
             "li" => {
@@ -138,6 +148,7 @@ impl Converter {
                 let depth = self.lists.max(1);
                 self.out.push_str(&"  ".repeat(depth - 1));
                 self.out.push_str("- ");
+                self.items += 1;
             }
             "pre" => {
                 self.blank();
@@ -165,7 +176,11 @@ impl Converter {
             "a" => {
                 let class = attr(attrs, "class").unwrap_or_default();
                 let href = attr(attrs, "href");
-                if class.split_whitespace().any(|c| c == "anchor") || href.is_none() || self.pre > 0
+                if class
+                    .split_whitespace()
+                    .any(|c| c == "anchor" || c == "headerlink")
+                    || href.is_none()
+                    || self.pre > 0
                 {
                     self.anchor_skip += 1;
                 } else {
@@ -186,12 +201,24 @@ impl Converter {
             return;
         }
         match name {
-            "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" => self.blank(),
+            "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => self.blank(),
+            "p" => {
+                if self.items == 0 {
+                    self.blank();
+                }
+            }
             "ul" | "ol" => {
                 self.lists = self.lists.saturating_sub(1);
-                self.blank();
+                if self.lists == 0 {
+                    self.blank();
+                } else {
+                    self.newline();
+                }
             }
-            "li" => self.newline(),
+            "li" => {
+                self.items = self.items.saturating_sub(1);
+                self.newline();
+            }
             "pre" => {
                 self.pre = self.pre.saturating_sub(1);
                 self.newline();
@@ -477,6 +504,26 @@ mod tests {
         assert!(md.contains("`Infallible` is now an alias"), "{md}");
         let punct = to_markdown("<li><code>a</code>, <code>b</code>.</li>");
         assert!(punct.contains("`a`, `b`."), "{punct}");
+    }
+
+    #[test]
+    fn paragraphs_inside_bullets_stay_on_the_line() {
+        let html = "<ul class=simple><li><p>First <code>a</code> item.</p></li>\
+                    <li><p>Second.</p><ul><li><p>Nested.</p></li></ul></li></ul>";
+        let md = to_markdown(html);
+        assert!(md.contains("- First `a` item."), "{md}");
+        assert!(md.contains("- Second.\n  - Nested."), "{md}");
+        assert!(!md.contains("- \n"), "no blank line after the marker: {md}");
+    }
+
+    #[test]
+    fn sphinx_headerlinks_are_dropped() {
+        let md = to_markdown(
+            "<h2>New Modules<a class=headerlink href=#new-modules>\u{b6}</a></h2><ul><li><p>x</p></li></ul>",
+        );
+        assert!(md.contains("## New Modules"), "{md}");
+        assert!(!md.contains('\u{b6}'), "{md}");
+        assert!(!md.contains("(#new-modules)"), "{md}");
     }
 
     #[test]
