@@ -355,6 +355,25 @@ pub fn html(
                 aging["max_age_days"]
             )),
         }
+        if let Some(by) = aging["by_severity"].as_array()
+            && !by.is_empty()
+        {
+            let parts: Vec<String> = by
+                .iter()
+                .filter_map(|row| {
+                    let severity = esc(row["severity"].as_str()?);
+                    let days = row["days"].as_u64()?;
+                    let samples = row["samples"].as_u64().unwrap_or(0);
+                    Some(format!("{severity} \u{2264} {days} day(s) ({samples})"))
+                })
+                .collect();
+            if !parts.is_empty() {
+                out.push_str(&format!(
+                     "<p>Per severity: {}. Each finding is aged against its severity's learned threshold; others fall back to the project-wide one.</p>",
+                    parts.join(", ")
+                ));
+            }
+        }
     }
 
     out.push_str(&format!(

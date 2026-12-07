@@ -332,6 +332,7 @@ fn call_tool(params: Option<&Value>) -> Value {
                     let seen =
                         state.touch_project_with_severities(&project_key, &items, now, complete);
                     let learned = state.cadence_days(&project_key);
+                    let learned_by_severity = state.severity_cadences(&project_key);
                     let _ = state.save();
                     let effective = if adaptive {
                         match learned {
@@ -341,28 +342,56 @@ fn call_tool(params: Option<&Value>) -> Value {
                     } else {
                         fixed_days.map(|days| (days, "fixed"))
                     };
-                    if let Some((days, source)) = effective {
+                    if let Some((base_days, source)) = effective {
+                        let per_severity: std::collections::BTreeMap<&str, u64> = if adaptive {
+                            learned_by_severity
+                                .iter()
+                                .map(|(severity, days, _)| (severity.as_str(), *days))
+                                .collect()
+                        } else {
+                            std::collections::BTreeMap::new()
+                        };
                         let mut aged = Vec::new();
                         for finding in &findings {
                             let first = seen.get(&finding.fingerprint).copied().unwrap_or(now);
                             let age_days = now.saturating_sub(first) / 86_400;
-                            if age_days >= days {
+                            let threshold = finding
+                                .severity
+                                .as_deref()
+                                .map(|s| crate::state::State::severity_bucket(Some(s)))
+                                .and_then(|bucket| per_severity.get(bucket.as_str()).copied())
+                                .unwrap_or(base_days);
+                            if age_days >= threshold {
                                 aged.push(json!({
                                     "fingerprint": finding.fingerprint,
                                     "package": finding.package,
                                     "advisory": finding.advisory,
                                     "age_days": age_days,
+                                    "severity": finding.severity,
+                                    "threshold_days": threshold,
                                 }));
                             }
                         }
                         let mut doc =
-                            json!({ "max_age_days": days, "source": source, "aged": aged });
+                            json!({ "max_age_days": base_days, "source": source, "aged": aged });
                         if adaptive
                             && source == "adaptive"
                             && let Some((learned_days, samples)) = learned
                         {
                             doc["learned_days"] = json!(learned_days);
                             doc["samples"] = json!(samples);
+                        }
+                        if !learned_by_severity.is_empty() {
+                            doc["by_severity"] = json!(
+                                learned_by_severity
+                                    .iter()
+                                    .map(|(severity, days, samples)| json!({
+                                        "severity": severity,
+                                        "days": days,
+                                        "samples": samples,
+                                    }))
+                                    .collect::<Vec<_>>()
+                            );
                         }
                         if let Some(obj) = value.as_object_mut() {
                             obj.insert("aging".to_string(), doc.clone());

@@ -215,6 +215,20 @@
         "source": { "type": "string", "enum": ["fixed", "adaptive"], "description": "Whether the threshold was passed in or learned from resolved findings" },
         "learned_days": { "type": "integer", "minimum": 1, "description": "Median time-to-fix learned for this project (adaptive only)" },
         "samples": { "type": "integer", "minimum": 0, "description": "Resolved findings the learned threshold is based on (adaptive only)" },
+        "by_severity": {
+          "type": "array",
+          "description": "Per-severity learned thresholds (adaptive only, enough samples per bucket)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["severity", "days", "samples"],
+            "properties": {
+              "severity": { "type": "string" },
+              "days": { "type": "integer", "minimum": 1 },
+              "samples": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
         "aged": {
           "type": "array",
           "items": {
@@ -225,7 +239,9 @@
               "fingerprint": { "type": "string" },
               "package": { "type": "string" },
               "advisory": { "type": "string" },
-              "age_days": { "type": "integer", "minimum": 0 }
+              "age_days": { "type": "integer", "minimum": 0 },
+              "severity": { "type": ["string", "null"] },
+              "threshold_days": { "type": "integer", "minimum": 0 }
             }
           }
         }

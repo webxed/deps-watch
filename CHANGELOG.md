@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.29.0 - 2026-12-07
+Per-severity adaptive aging.
+
+- With `--adaptive-aging`, each finding is now aged against the threshold
+  learned for its own severity (falling back to the project-wide cadence), so a
+  project that resolves critical findings fast gets a tighter critical window.
+  The aging document gains per-finding `severity`/`threshold_days` and a
+  `by_severity` table; the HTML summary explains it.
+
 ## 1.28.0 - 2026-12-07
 Per-severity time-to-fix learning.
 

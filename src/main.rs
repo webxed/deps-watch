@@ -955,6 +955,7 @@ fn main() {
                 let project_key = report.project.clone();
                 let seen = st.touch_project_with_severities(&project_key, &items, now, complete);
                 let learned = st.cadence_days(&project_key);
+                let learned_by_severity = st.severity_cadences(&project_key);
                 let resolved = st.resolved_samples(&project_key);
                 if let Err(e) = st.save() {
                     eprintln!("hint: aging state not saved: {e}");
@@ -968,22 +969,41 @@ fn main() {
                     max_age_days.map(|days| (days, "fixed"))
                 };
                 match effective {
-                    Some((days, source)) => {
+                    Some((base_days, source)) => {
+                        // Per-severity learned thresholds (adaptive only) override
+                        // the project-wide one for findings of that severity.
+                        let per_severity: std::collections::BTreeMap<&str, u64> = if adaptive_aging
+                        {
+                            learned_by_severity
+                                .iter()
+                                .map(|(severity, days, _)| (severity.as_str(), *days))
+                                .collect()
+                        } else {
+                            std::collections::BTreeMap::new()
+                        };
                         let mut aged = Vec::new();
                         for finding in &findings {
                             let first = seen.get(&finding.fingerprint).copied().unwrap_or(now);
                             let age_days = now.saturating_sub(first) / 86_400;
-                            if age_days >= days {
+                            let threshold = finding
+                                .severity
+                                .as_deref()
+                                .map(|s| deps_watch::state::State::severity_bucket(Some(s)))
+                                .and_then(|bucket| per_severity.get(bucket.as_str()).copied())
+                                .unwrap_or(base_days);
+                            if age_days >= threshold {
                                 aged.push(serde_json::json!({
                                     "fingerprint": finding.fingerprint,
                                     "package": finding.package,
                                     "advisory": finding.advisory,
                                     "age_days": age_days,
+                                    "severity": finding.severity,
+                                    "threshold_days": threshold,
                                 }));
                             }
                         }
                         let mut doc = serde_json::json!({
-                            "max_age_days": days,
+                            "max_age_days": base_days,
                             "source": source,
                             "aged": aged,
                         });
@@ -993,6 +1013,18 @@ fn main() {
                         {
                             doc["learned_days"] = serde_json::json!(learned_days);
                             doc["samples"] = serde_json::json!(samples);
+                        }
+                        if !learned_by_severity.is_empty() {
+                            doc["by_severity"] = serde_json::json!(
+                                learned_by_severity
+                                    .iter()
+                                    .map(|(severity, days, samples)| serde_json::json!({
+                                        "severity": severity,
+                                        "days": days,
+                                        "samples": samples,
+                                    }))
+                                    .collect::<Vec<_>>()
+                            );
                         }
                         aging = Some(doc);
                     }

@@ -411,6 +411,28 @@ impl State {
         )
     }
 
+    /// Normalised severity bucket for an advisory severity (public mirror of the
+    /// internal normaliser, so callers can look up per-severity cadence).
+    pub fn severity_bucket(value: Option<&str>) -> String {
+        normalize_severity(value)
+    }
+
+    /// Learned per-severity cadences for `project` that have enough samples,
+    /// sorted by severity name: `(severity, days, samples)`.
+    pub fn severity_cadences(&self, project: &str) -> Vec<(String, u64, usize)> {
+        let Some(history) = self.projects.get(project) else {
+            return Vec::new();
+        };
+        let mut out = Vec::new();
+        for (severity, samples) in &history.fixed_by_severity {
+            if let Some((days, n)) = median_days(samples) {
+                out.push((severity.clone(), days, n));
+            }
+        }
+        out.sort_by(|a, b| a.0.cmp(&b.0));
+        out
+    }
+
     /// How many resolved findings have been recorded for `project` (diagnostic
     /// for the "not enough history yet" hint).
     pub fn resolved_samples(&self, project: &str) -> usize {
