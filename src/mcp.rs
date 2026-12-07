@@ -321,13 +321,16 @@ fn call_tool(params: Option<&Value>) -> Value {
                     let mut state =
                         crate::state::State::load(Path::new(path), crate::state::DEFAULT_TTL_SECS);
                     let findings = crate::delta::findings(&report);
-                    let fingerprints: Vec<String> =
-                        findings.iter().map(|f| f.fingerprint.clone()).collect();
+                    let items: Vec<(String, Option<String>)> = findings
+                        .iter()
+                        .map(|f| (f.fingerprint.clone(), f.severity.clone()))
+                        .collect();
                     let now = crate::state::now_secs();
                     let complete =
                         with_security && report.security_errors == 0 && !report.timed_out;
                     let project_key = report.project.clone();
-                    let seen = state.touch_project(&project_key, &fingerprints, now, complete);
+                    let seen =
+                        state.touch_project_with_severities(&project_key, &items, now, complete);
                     let learned = state.cadence_days(&project_key);
                     let _ = state.save();
                     let effective = if adaptive {

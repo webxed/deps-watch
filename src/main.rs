@@ -944,14 +944,16 @@ fn main() {
                 let mut st =
                     deps_watch::state::State::load(&path, deps_watch::state::DEFAULT_TTL_SECS);
                 let findings = deps_watch::delta::findings(&report);
-                let fingerprints: Vec<String> =
-                    findings.iter().map(|f| f.fingerprint.clone()).collect();
+                let items: Vec<(String, Option<String>)> = findings
+                    .iter()
+                    .map(|f| (f.fingerprint.clone(), f.severity.clone()))
+                    .collect();
                 let now = deps_watch::state::now_secs();
                 // A missing finding counts as fixed only when the security scan
                 // was complete; otherwise a flaky lookup would fake a fix.
                 let complete = security && report.security_errors == 0 && !report.timed_out;
                 let project_key = report.project.clone();
-                let seen = st.touch_project(&project_key, &fingerprints, now, complete);
+                let seen = st.touch_project_with_severities(&project_key, &items, now, complete);
                 let learned = st.cadence_days(&project_key);
                 let resolved = st.resolved_samples(&project_key);
                 if let Err(e) = st.save() {

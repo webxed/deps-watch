@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.28.0 - 2026-12-07
+Per-severity time-to-fix learning.
+
+- The state now records each open finding's severity and learns the
+  time-to-fix per severity bucket as well as overall, ready for adaptive
+  thresholds. `--adaptive-aging` behaviour is unchanged in this step.
+- State format bumped to 5; a format-4 file is migrated in place (serde
+  defaults fill the new fields) and rewritten at the current format on save,
+  so learned history is preserved.
+
 ## 1.27.0 - 2026-12-07
 State coexists safely across schema versions.
 

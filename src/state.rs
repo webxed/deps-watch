@@ -24,7 +24,21 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 /// Bumped when the stored shape changes.
-const FORMAT: u32 = 4;
+const FORMAT: u32 = 5;
+
+/// Severity bucket used when an advisory has no known severity.
+const UNKNOWN_SEVERITY: &str = "unknown";
+
+/// Normalise an advisory severity into a stable bucket for per-severity learning.
+fn normalize_severity(value: Option<&str>) -> String {
+    match value.map(|s| s.trim().to_ascii_lowercase()) {
+        Some(s) if !s.is_empty() => match s.as_str() {
+            "medium" => "moderate".to_string(),
+            other => other.to_string(),
+        },
+        _ => UNKNOWN_SEVERITY.to_string(),
+    }
+}
 
 /// Default reuse window.
 pub const DEFAULT_TTL_SECS: u64 = 3600;
@@ -107,9 +121,15 @@ struct ProjectHistory {
     /// Currently open findings: fingerprint -> first-seen unix seconds.
     #[serde(default)]
     open: BTreeMap<String, u64>,
+    /// Advisory severity per open fingerprint (normalised).
+    #[serde(default)]
+    open_severity: BTreeMap<String, String>,
     /// Lifetimes (seconds) of findings this project resolved, bounded.
     #[serde(default)]
     fixed: Vec<u64>,
+    /// Resolved lifetimes bucketed by severity, bounded per bucket.
+    #[serde(default)]
+    fixed_by_severity: BTreeMap<String, Vec<u64>>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone)]
@@ -268,7 +288,10 @@ impl State {
         // A file written by a newer deps-watch (a higher `format`) is left alone:
         // loading it as empty is safe, and `save` must not clobber it.
         let readonly = parsed.as_ref().is_some_and(|f| f.format > FORMAT);
-        let file = parsed.filter(|f| f.format == FORMAT);
+        // Accept the previous schema too: serde defaults fill the new fields, so
+        // history learned under format N-1 migrates in memory and is rewritten as
+        // the current format on the next save.
+        let file = parsed.filter(|f| f.format == FORMAT || f.format == FORMAT - 1);
         let (entries, first_seen, projects) = file
             .map(|f| (f.entries, f.first_seen, f.projects))
             .unwrap_or_default();
@@ -314,11 +337,25 @@ impl State {
         now: u64,
         resolve_absent: bool,
     ) -> BTreeMap<String, u64> {
+        let items: Vec<(String, Option<String>)> =
+            fingerprints.iter().map(|fp| (fp.clone(), None)).collect();
+        self.touch_project_with_severities(project, &items, now, resolve_absent)
+    }
+
+    /// Like `touch_project`, but also records each open finding's advisory
+    /// severity so the time-to-fix is learned per severity as well as overall.
+    pub fn touch_project_with_severities(
+        &mut self,
+        project: &str,
+        items: &[(String, Option<String>)],
+        now: u64,
+        resolve_absent: bool,
+    ) -> BTreeMap<String, u64> {
         let history = self.projects.entry(project.to_string()).or_default();
         let mut out = BTreeMap::new();
         if resolve_absent {
             let present: std::collections::BTreeSet<&str> =
-                fingerprints.iter().map(String::as_str).collect();
+                items.iter().map(|(fp, _)| fp.as_str()).collect();
             let gone: Vec<String> = history
                 .open
                 .keys()
@@ -327,7 +364,18 @@ impl State {
                 .collect();
             for fingerprint in gone {
                 if let Some(first) = history.open.remove(&fingerprint) {
-                    history.fixed.push(now.saturating_sub(first));
+                    let lifetime = now.saturating_sub(first);
+                    history.fixed.push(lifetime);
+                    let severity = history
+                        .open_severity
+                        .remove(&fingerprint)
+                        .unwrap_or_else(|| UNKNOWN_SEVERITY.to_string());
+                    let bucket = history.fixed_by_severity.entry(severity).or_default();
+                    bucket.push(lifetime);
+                    if bucket.len() > MAX_FIXED_SAMPLES {
+                        let excess = bucket.len() - MAX_FIXED_SAMPLES;
+                        bucket.drain(..excess);
+                    }
                 }
             }
             if history.fixed.len() > MAX_FIXED_SAMPLES {
@@ -335,8 +383,11 @@ impl State {
                 history.fixed.drain(..excess);
             }
         }
-        for fingerprint in fingerprints {
+        for (fingerprint, severity) in items {
             let first = *history.open.entry(fingerprint.clone()).or_insert(now);
+            history
+                .open_severity
+                .insert(fingerprint.clone(), normalize_severity(severity.as_deref()));
             out.insert(fingerprint.clone(), first);
         }
         self.dirty = true;
@@ -347,14 +398,17 @@ impl State {
     /// `(days, samples)` with days rounded up to at least 1. `None` until at
     /// least `MIN_CADENCE_SAMPLES` resolutions have been seen.
     pub fn cadence_days(&self, project: &str) -> Option<(u64, usize)> {
-        let fixed = &self.projects.get(project)?.fixed;
-        if fixed.len() < MIN_CADENCE_SAMPLES {
-            return None;
-        }
-        let mut sorted = fixed.clone();
-        sorted.sort_unstable();
-        let median_secs = sorted[sorted.len() / 2];
-        Some((median_secs.div_ceil(86_400).max(1), fixed.len()))
+        median_days(&self.projects.get(project)?.fixed)
+    }
+
+    /// Median time-to-fix for `project` restricted to one severity bucket.
+    pub fn cadence_days_for(&self, project: &str, severity: &str) -> Option<(u64, usize)> {
+        median_days(
+            self.projects
+                .get(project)?
+                .fixed_by_severity
+                .get(severity)?,
+        )
     }
 
     /// How many resolved findings have been recorded for `project` (diagnostic
@@ -540,6 +594,17 @@ fn is_stale(path: &Path) -> bool {
         .ok()
         .and_then(|modified| modified.elapsed().ok())
         .is_some_and(|age| age > LOCK_STALE)
+}
+
+/// Median time-to-fix in days (rounded up, at least 1) from a lifetime sample.
+fn median_days(values: &[u64]) -> Option<(u64, usize)> {
+    if values.len() < MIN_CADENCE_SAMPLES {
+        return None;
+    }
+    let mut sorted = values.to_vec();
+    sorted.sort_unstable();
+    let median_secs = sorted[sorted.len() / 2];
+    Some((median_secs.div_ceil(86_400).max(1), values.len()))
 }
 
 /// On-disk incremental state.
@@ -861,6 +926,53 @@ mod tests {
         .unwrap();
         let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
         assert!(state.get(&root, "abc").is_none());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn per_severity_cadence_is_learned() {
+        let root = tmp("sev-cadence");
+        let state_file = root.join("state.json");
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        let day = 86_400u64;
+        for round in 0..3u64 {
+            let items = vec![(format!("fp{round}"), Some("HIGH".to_string()))];
+            state.touch_project_with_severities("p", &items, day * (10 + round * 4), false);
+            // The next call resolves the open finding, lifetime 4 days.
+            state.touch_project_with_severities("p", &[], day * (14 + round * 4), true);
+        }
+        let (days, samples) = state.cadence_days_for("p", "high").expect("learned");
+        assert_eq!(days, 4);
+        assert_eq!(samples, 3);
+        assert!(state.cadence_days_for("p", "critical").is_none());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn previous_format_is_migrated() {
+        let root = tmp("migrate");
+        let state_file = root.join("state.json");
+        std::fs::write(
+            &state_file,
+            format!(
+                "{{\"format\":{},\"entries\":{{}},\"projects\":{{\"p\":{{\"open\":{{}},\"fixed\":[86400,86400,86400]}}}}}}",
+                FORMAT - 1
+            ),
+        )
+        .unwrap();
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        assert_eq!(
+            state.cadence_days("p"),
+            Some((1, 3)),
+            "history survives migration"
+        );
+        state.touch_project("p", &[], 10, false);
+        state.save().unwrap();
+        let saved = std::fs::read_to_string(&state_file).unwrap();
+        assert!(
+            saved.contains(&format!("\"format\": {FORMAT}")),
+            "rewritten at the current format: {saved}"
+        );
         let _ = std::fs::remove_dir_all(&root);
     }
 
