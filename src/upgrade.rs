@@ -357,6 +357,186 @@ pub fn write(spec: &Spec, out_dir: &Path) -> Result<Manifest, String> {
     Ok(rendered.manifest)
 }
 
+/// A machine-readable upgrade plan derived from a [`Spec`] or a rendered
+/// package's [`Manifest`].
+///
+/// The plan flattens the package into an ordered list of [`PlanStep`]s an agent
+/// can walk: one step per release (ascending), each carrying the release's
+/// actionable highlights, the compatibility notes that apply to it, the items
+/// that become available in it, and a link to its rendered document.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Plan {
+    /// `spec` for a full plan, `manifest` for a skeleton derived from a package
+    /// (a manifest stores documents, not highlights or compatibility notes).
+    pub detail: String,
+    pub package: PackageRef,
+    pub range: Range,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub latest: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub generated_at: Option<String>,
+    pub steps: Vec<PlanStep>,
+    pub references: PlanReferences,
+    pub sources: Vec<Source>,
+    /// Present only when the plan is degraded; explains what is missing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+}
+
+/// One release in a [`Plan`], with its own actions and references.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct PlanStep {
+    /// 1-based position in the ordered plan.
+    pub order: usize,
+    pub version: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub date: Option<String>,
+    pub channel: Channel,
+    /// Short, actionable items from the release's highlights.
+    pub actions: Vec<String>,
+    /// Compatibility notes (breaking changes) that apply to this release.
+    pub breaking: Vec<String>,
+    /// Items that first exist in this release.
+    pub available: Vec<Availability>,
+    /// Rendered document for this release, relative to the package root.
+    pub notes: String,
+}
+
+/// Where the plan's underlying documents live, relative to the package root.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct PlanReferences {
+    pub skill: String,
+    pub availability: String,
+    pub compatibility: String,
+}
+
+impl PlanReferences {
+    fn defaults() -> Self {
+        PlanReferences {
+            skill: "SKILL.md".to_string(),
+            availability: "references/availability.md".to_string(),
+            compatibility: "references/compatibility.md".to_string(),
+        }
+    }
+}
+
+/// Build a full plan from a validated spec.
+pub fn plan(spec: &Spec) -> Plan {
+    let mut releases: Vec<&Release> = spec.releases.iter().collect();
+    releases.sort_by_key(|release| version_key(&release.version));
+
+    let mut steps: Vec<PlanStep> = releases
+        .iter()
+        .enumerate()
+        .map(|(index, release)| PlanStep {
+            order: index + 1,
+            version: release.version.clone(),
+            date: release.date.clone(),
+            channel: release.channel,
+            actions: release.highlights.clone(),
+            breaking: Vec::new(),
+            available: Vec::new(),
+            notes: format!("references/versions/{}.md", release.version),
+        })
+        .collect();
+
+    // Attach each compatibility note and availability item to the first release
+    // at or after its version, so nothing is dropped even when a spec mentions a
+    // version that is not itself a covered release.
+    if !steps.is_empty() {
+        for change in &spec.compatibility {
+            let slot = slot_for(&steps, &version_key(&change.version));
+            steps[slot].breaking.push(change.note.clone());
+        }
+        for item in &spec.availability {
+            let slot = slot_for(&steps, &version_key(&item.since));
+            steps[slot].available.push(item.clone());
+        }
+    }
+
+    Plan {
+        detail: "spec".to_string(),
+        package: PackageRef {
+            ecosystem: spec.ecosystem.clone(),
+            name: spec.name.clone(),
+            kind: spec.kind,
+        },
+        range: Range {
+            from: spec.from.clone(),
+            to: spec.to.clone(),
+        },
+        latest: spec.latest.clone(),
+        generated_at: spec.generated_at.clone(),
+        steps,
+        references: PlanReferences::defaults(),
+        sources: spec.sources.clone(),
+        note: None,
+    }
+}
+
+/// Build a skeleton plan from a rendered package's manifest.
+///
+/// A manifest records a package's documents but not their highlights or
+/// compatibility notes, so the steps carry version, channel and document links
+/// only; [`Plan::note`] points the caller at the source spec for the detail.
+pub fn plan_from_manifest(manifest: &Manifest) -> Plan {
+    const PREFIX: &str = "references/versions/";
+    const SUFFIX: &str = ".md";
+
+    let mut versions: Vec<String> = manifest
+        .documents
+        .iter()
+        .filter_map(|document| {
+            document
+                .path
+                .strip_prefix(PREFIX)
+                .and_then(|rest| rest.strip_suffix(SUFFIX))
+                .map(str::to_string)
+        })
+        .collect();
+    versions.sort_by_key(|version| version_key(version));
+
+    let steps: Vec<PlanStep> = versions
+        .iter()
+        .enumerate()
+        .map(|(index, version)| PlanStep {
+            order: index + 1,
+            version: version.clone(),
+            date: None,
+            channel: Channel::Stable,
+            actions: Vec::new(),
+            breaking: Vec::new(),
+            available: Vec::new(),
+            notes: format!("{PREFIX}{version}{SUFFIX}"),
+        })
+        .collect();
+
+    Plan {
+        detail: "manifest".to_string(),
+        package: manifest.package.clone(),
+        range: manifest.range.clone(),
+        latest: manifest.latest.clone(),
+        generated_at: manifest.generated_at.clone(),
+        steps,
+        references: PlanReferences::defaults(),
+        sources: manifest.sources.clone(),
+        note: Some(
+            "package manifest stores documents, not highlights; pass the source spec \
+             for per-release actions and breaking changes"
+                .to_string(),
+        ),
+    }
+}
+
+/// First step whose version is at or after `key`, or the last step when every
+/// release is older (the change then applies from the newest release onward).
+fn slot_for(steps: &[PlanStep], key: &VerKey) -> usize {
+    steps
+        .iter()
+        .position(|step| version_key(&step.version).cmp(key) != std::cmp::Ordering::Less)
+        .unwrap_or(steps.len() - 1)
+}
+
 /// How long a fetched release page stays usable: notes never change.
 pub const CACHE_TTL_SECS: u64 = 30 * 24 * 60 * 60;
 
@@ -1375,5 +1555,51 @@ mod tests {
         let spec: Spec = serde_json::from_str(json).unwrap();
         let rendered = render(&spec).unwrap();
         assert!(file(&rendered, "SKILL.md").contains("runtime version"));
+    }
+
+    #[test]
+    fn plan_orders_releases_and_attaches_changes() {
+        let plan = plan(&spec());
+        assert_eq!(plan.detail, "spec");
+        assert_eq!(plan.references.skill, "SKILL.md");
+        let versions: Vec<&str> = plan.steps.iter().map(|s| s.version.as_str()).collect();
+        assert_eq!(versions, vec!["1.99.0", "1.100.0"]);
+        assert_eq!(plan.steps[0].order, 1);
+        assert_eq!(plan.steps[1].order, 2);
+        assert_eq!(plan.steps[1].actions, vec!["Let chains are stable"]);
+        assert_eq!(
+            plan.steps[1].breaking,
+            vec!["New deny-by-default lint | check it"]
+        );
+        assert_eq!(plan.steps[1].available[0].item, "Vec::drain_filter");
+        assert_eq!(plan.steps[1].notes, "references/versions/1.100.0.md");
+        assert!(plan.note.is_none());
+    }
+
+    #[test]
+    fn plan_attaches_changes_before_the_first_release_to_it() {
+        let mut spec = spec();
+        // A note about a version older than every covered release still lands on
+        // step 1 instead of being dropped.
+        spec.compatibility.push(Compatibility {
+            version: "1.50.0".to_string(),
+            note: "Old change".to_string(),
+        });
+        let plan = plan(&spec);
+        assert_eq!(plan.steps[0].version, "1.99.0");
+        assert_eq!(plan.steps[0].breaking, vec!["Old change"]);
+    }
+
+    #[test]
+    fn plan_from_a_manifest_is_a_skeleton() {
+        let rendered = render(&spec()).unwrap();
+        let plan = plan_from_manifest(&rendered.manifest);
+        assert_eq!(plan.detail, "manifest");
+        assert!(plan.note.is_some());
+        let versions: Vec<&str> = plan.steps.iter().map(|s| s.version.as_str()).collect();
+        assert_eq!(versions, vec!["1.99.0", "1.100.0"]);
+        assert!(plan.steps[0].actions.is_empty());
+        assert_eq!(plan.steps[0].notes, "references/versions/1.99.0.md");
+        assert_eq!(plan.package.name, "rust");
     }
 }

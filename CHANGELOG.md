@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.41.0 - 2026-12-08
+Machine-readable upgrade plans for agents.
+
+- New MCP tool `upgrade_plan`: turns an upgrade spec, or a rendered package,
+  into an ordered, machine-readable plan computed locally (no network). Each
+  step is one release, in ascending version order, carrying its highlights as
+  `actions`, the compatibility notes that apply to it as `breaking`, the items
+  that become available in it, and a link to its rendered document. Steps also
+  carry `order`, `channel` and (when known) `date`; the plan points at
+  `SKILL.md` and `references/*` so the client can read the full notes natively.
+- Input is `spec` (a neutral spec JSON, as produced by an adapter `--spec-out`)
+  or `dir` (a package directory): `dir` uses `<dir>/spec.json` when present,
+  otherwise it degrades to a manifest-only skeleton (versions and document links
+  without highlights) and says so in `note`. Compatibility and availability items
+  are attached to the first release at or after their version, so nothing is
+  dropped.
+
 ## 1.40.0 - 2026-12-08
 Upgrade packages as MCP resources.
 

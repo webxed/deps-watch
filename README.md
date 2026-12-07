@@ -428,7 +428,7 @@ wrapper around the report, and its token comes from the CI secret store.
 
 ## MCP
 
-`deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes two tools:
+`deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes three tools:
 
 - `scan_dependencies` with arguments `project`, `include_changelogs`,
   `include_security`, `include_transitive`, `include_usage`, `include_audit`,
@@ -438,6 +438,12 @@ wrapper around the report, and its token comes from the CI secret store.
   `offline`: returns the manifest of a rendered upgrade package, optionally one
   document's text (`SKILL.md`, `references/availability.md`, …) and a local
   integrity check, so an agent can follow the notes without shell access.
+- `upgrade_plan` with arguments `spec` (a neutral spec JSON) or `dir` (a package
+  directory): turns the upgrade into an ordered, machine-readable plan — one
+  step per release with its `actions` (highlights), `breaking` changes, newly
+  `available` items and links to `references/*`. `dir` reads `<dir>/spec.json`
+  when present, otherwise it degrades to a manifest-only skeleton. Local, no
+  network.
 
 Rendered upgrade packages are also served as **MCP resources**: each document
 becomes `deps-watch://upgrade/<package>/<path>` and is read with

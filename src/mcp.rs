@@ -1,9 +1,9 @@
 //! MCP server (JSON-RPC 2.0 over stdio).
 //!
-//! Exposes two tools (`scan_dependencies`, `upgrade_package`) and, for rendered
-//! upgrade packages, their documents as MCP resources, so any MCP client (DSH,
-//! Zed, Claude…) can read `SKILL.md` and `references/*` natively. Requests are
-//! handled on worker threads, so a long scan never blocks `ping`.
+//! Exposes three tools (`scan_dependencies`, `upgrade_package`, `upgrade_plan`)
+//! and, for rendered upgrade packages, their documents as MCP resources, so any
+//! MCP client (DSH, Zed, Claude…) can read `SKILL.md` and `references/*` natively.
+//! Requests are handled on worker threads, so a long scan never blocks `ping`.
 
 use crate::scan;
 use serde_json::{Value, json};
@@ -199,6 +199,16 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "verify": { "type": "boolean", "description": "Re-hash every document against manifest.json" },
                          "drift": { "type": "boolean", "description": "Also compare the covered range with the current stable release (network unless offline)" },
                         "offline": { "type": "boolean", "description": "With drift: use only cached release pages" }
+                    }
+                }
+            }, {
+                "name": "upgrade_plan",
+                "description": "Turn an upgrade spec (or a rendered package) into an ordered, machine-readable plan: one step per release with its upgrade actions, breaking changes, newly available items, and links to the package documents. Local, no network.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "spec": { "type": "string", "description": "Path to a neutral upgrade spec JSON (what `deps-watch upgrade <spec.json>` consumes)" },
+                        "dir": { "type": "string", "description": "Package directory; uses <dir>/spec.json when present, else a manifest-only skeleton" }
                     }
                 }
             }]
@@ -604,6 +614,7 @@ fn call_tool(params: Option<&Value>) -> Value {
             json!({ "content": [{ "type": "text", "text": text }] })
         }
         "upgrade_package" => upgrade_package_tool(&args),
+        "upgrade_plan" => upgrade_plan_tool(&args),
         _ => {
             json!({ "content": [{ "type": "text", "text": format!("unknown tool: {name}") }], "isError": true })
         }
@@ -696,6 +707,41 @@ fn upgrade_package_tool(args: &Value) -> Value {
     }
 
     json!({ "content": [{ "type": "text", "text": serde_json::to_string_pretty(&out).unwrap_or_default() }] })
+}
+
+/// `upgrade_plan`: turn a spec (or a rendered package) into an ordered plan.
+///
+/// `spec` loads a neutral spec JSON and produces the full plan; `dir` reads
+/// `<dir>/spec.json` when present, else falls back to a manifest-only skeleton.
+/// Everything is computed locally; no network access.
+fn upgrade_plan_tool(args: &Value) -> Value {
+    let plan = if let Some(spec) = args.get("spec").and_then(|value| value.as_str()) {
+        match crate::upgrade::load(Path::new(spec)) {
+            Ok(spec) => crate::upgrade::plan(&spec),
+            Err(e) => return tool_error(format!("upgrade_plan: {e}")),
+        }
+    } else if let Some(dir) = args.get("dir").and_then(|value| value.as_str()) {
+        let path = Path::new(dir);
+        let embedded = path.join("spec.json");
+        if embedded.is_file() {
+            match crate::upgrade::load(&embedded) {
+                Ok(spec) => crate::upgrade::plan(&spec),
+                Err(e) => return tool_error(format!("upgrade_plan: {e}")),
+            }
+        } else {
+            match crate::upgrade::read_manifest(path) {
+                Ok(manifest) => crate::upgrade::plan_from_manifest(&manifest),
+                Err(e) => return tool_error(format!("upgrade_plan: {e}")),
+            }
+        }
+    } else {
+        return tool_error(
+            "upgrade_plan: provide `spec` (a spec JSON) or `dir` (a package directory)".to_string(),
+        );
+    };
+
+    let text = serde_json::to_string_pretty(&plan).unwrap_or_default();
+    json!({ "content": [{ "type": "text", "text": text }] })
 }
 
 #[cfg(test)]
@@ -924,5 +970,95 @@ mod tests {
         });
         let out = call_tool(Some(&params));
         assert_eq!(out["isError"], true, "{out}");
+    }
+
+    #[test]
+    fn upgrade_plan_from_a_spec_is_ordered() {
+        let dir = temp_project("plan-spec");
+        let spec_path = dir.join("spec.json");
+        std::fs::write(
+            &spec_path,
+            serde_json::to_string(&json!({
+                "schema": 1,
+                "ecosystem": "rust",
+                "name": "demo-toolchain",
+                "kind": "toolchain",
+                "from": "1.98.0",
+                "to": "1.100.0",
+                "releases": [
+                    { "version": "1.100.0", "highlights": ["Raise the pin"] },
+                    { "version": "1.99.0", "highlights": ["New flag"] }
+                ],
+                "availability": [{ "item": "demo::api", "since": "1.100.0" }],
+                "compatibility": [
+                    { "version": "1.99.0", "note": "Lint X is now deny-by-default" }
+                ]
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+
+        let params = json!({
+            "name": "upgrade_plan",
+            "arguments": { "spec": spec_path.to_str().unwrap() }
+        });
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let plan: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+
+        assert_eq!(plan["detail"], "spec");
+        assert_eq!(plan["references"]["skill"], "SKILL.md");
+        let steps = plan["steps"].as_array().unwrap();
+        assert_eq!(steps.len(), 2);
+        assert_eq!(steps[0]["version"], "1.99.0");
+        assert_eq!(steps[0]["order"], 1);
+        assert_eq!(steps[0]["actions"], json!(["New flag"]));
+        assert_eq!(
+            steps[0]["breaking"],
+            json!(["Lint X is now deny-by-default"])
+        );
+        assert_eq!(steps[0]["notes"], "references/versions/1.99.0.md");
+        assert_eq!(steps[1]["version"], "1.100.0");
+        assert_eq!(steps[1]["order"], 2);
+        assert_eq!(steps[1]["actions"], json!(["Raise the pin"]));
+        assert_eq!(steps[1]["available"][0]["item"], "demo::api");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn upgrade_plan_from_a_package_is_a_skeleton() {
+        let dir = rendered_package("plan-package");
+        let params = json!({
+            "name": "upgrade_plan",
+            "arguments": { "dir": dir.to_str().unwrap() }
+        });
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let plan: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+
+        assert_eq!(plan["detail"], "manifest");
+        assert!(plan["note"].is_string());
+        let steps = plan["steps"].as_array().unwrap();
+        assert_eq!(steps.len(), 1);
+        assert_eq!(steps[0]["version"], "1.100.0");
+        assert_eq!(steps[0]["order"], 1);
+        assert_eq!(steps[0]["notes"], "references/versions/1.100.0.md");
+        assert_eq!(plan["package"]["name"], "demo-toolchain");
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn upgrade_plan_requires_an_input() {
+        let out = call_tool(Some(&json!({ "name": "upgrade_plan", "arguments": {} })));
+        assert_eq!(out["isError"], true, "{out}");
+        assert!(
+            out["content"][0]["text"]
+                .as_str()
+                .unwrap()
+                .contains("provide `spec`"),
+            "{out}"
+        );
     }
 }
