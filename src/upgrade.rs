@@ -1023,12 +1023,57 @@ fn render_compatibility(spec: &Spec) -> String {
 }
 
 /// Sort key for versions: numeric core, pre-releases before the matching stable.
-#[derive(PartialEq, Eq, PartialOrd, Ord)]
+///
+/// Pre-release identifiers are compared numerically where both are digits, so
+/// `rc2 < rc10` rather than the wrong lexical `rc10 < rc2`.
+#[derive(PartialEq, Eq)]
 pub(crate) struct VerKey {
     core: Vec<u64>,
     stable: bool,
     pre: String,
     raw: String,
+}
+
+impl Ord for VerKey {
+    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+        self.core
+            .cmp(&other.core)
+            .then(self.stable.cmp(&other.stable))
+            .then_with(|| cmp_prerelease(&self.pre, &other.pre))
+            .then_with(|| self.raw.cmp(&other.raw))
+    }
+}
+
+impl PartialOrd for VerKey {
+    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+/// Compare pre-release strings identifier by identifier: numeric identifiers
+/// compare as numbers and before alphanumeric ones (SemVer 2.0 rule 11).
+fn cmp_prerelease(left: &str, right: &str) -> std::cmp::Ordering {
+    use std::cmp::Ordering;
+    let mut left = left.split('.');
+    let mut right = right.split('.');
+    loop {
+        match (left.next(), right.next()) {
+            (None, None) => return Ordering::Equal,
+            (None, Some(_)) => return Ordering::Less,
+            (Some(_), None) => return Ordering::Greater,
+            (Some(a), Some(b)) => {
+                let ordering = match (a.parse::<u64>(), b.parse::<u64>()) {
+                    (Ok(x), Ok(y)) => x.cmp(&y),
+                    (Ok(_), Err(_)) => Ordering::Less,
+                    (Err(_), Ok(_)) => Ordering::Greater,
+                    (Err(_), Err(_)) => a.cmp(b),
+                };
+                if ordering != Ordering::Equal {
+                    return ordering;
+                }
+            }
+        }
+    }
 }
 
 pub(crate) fn version_key(version: &str) -> VerKey {
@@ -1109,7 +1154,19 @@ fn one_line(value: &str) -> String {
 
 /// Quote a string for YAML front matter.
 fn yaml_str(value: &str) -> String {
-    format!("\"{}\"", value.replace('\\', "\\\\").replace('"', "\\\""))
+    let mut out = String::with_capacity(value.len());
+    for character in value.chars() {
+        match character {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            control if control.is_control() => out.push(' '),
+            other => out.push(other),
+        }
+    }
+    format!("\"{out}\"")
 }
 
 pub(crate) fn sha256_hex(bytes: &[u8]) -> String {
@@ -1426,6 +1483,16 @@ mod tests {
                 "references/versions/1.100.0-alpha.1.md",
                 "references/versions/1.100.0.md",
             ]
+        );
+    }
+
+    #[test]
+    fn pre_release_identifiers_sort_numerically() {
+        let mut versions = ["1.0.0-beta.10", "1.0.0-beta.2", "1.0.0-alpha", "1.0.0"];
+        versions.sort_by_key(|version| version_key(version));
+        assert_eq!(
+            versions,
+            ["1.0.0-alpha", "1.0.0-beta.2", "1.0.0-beta.10", "1.0.0"]
         );
     }
 
