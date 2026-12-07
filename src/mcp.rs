@@ -7,7 +7,7 @@
 
 use crate::scan;
 use serde_json::{Value, json};
-use std::io::{BufRead, Write};
+use std::io::{BufRead, Read, Write};
 use std::path::Path;
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
@@ -329,15 +329,7 @@ pub(crate) fn read_resource(
         {
             return Err((-32602, format!("unsafe document path `{path}`")));
         }
-        let file = dir.join(relative);
-        let text = std::fs::read_to_string(&file)
-            .map_err(|e| (-32603, format!("{}: {e}", file.display())))?;
-        if text.len() > MAX_RESOURCE_BYTES {
-            return Err((
-                -32603,
-                format!("`{path}` is larger than {MAX_RESOURCE_BYTES} bytes"),
-            ));
-        }
+        let text = read_document(dir, relative, MAX_RESOURCE_BYTES).map_err(|e| (-32603, e))?;
         return Ok(json!({
             "contents": [{ "uri": uri, "mimeType": mime_for(path), "text": text }]
         }));
@@ -347,6 +339,33 @@ pub(crate) fn read_resource(
         -32002,
         format!("no upgrade package `{package}` is configured"),
     ))
+}
+
+/// Read one package document, refusing to leave the package directory (via a
+/// symlink) and refusing to load more than `cap` bytes into memory.
+fn read_document(dir: &Path, relative: &Path, cap: usize) -> Result<String, String> {
+    let file = dir.join(relative);
+    let real_dir = std::fs::canonicalize(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    let real = std::fs::canonicalize(&file).map_err(|e| format!("{}: {e}", file.display()))?;
+    if !real.starts_with(&real_dir) {
+        return Err(format!(
+            "`{}` escapes the package directory",
+            relative.display()
+        ));
+    }
+    let handle = std::fs::File::open(&real).map_err(|e| format!("{}: {e}", file.display()))?;
+    let mut bytes = Vec::new();
+    handle
+        .take(cap as u64 + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|e| format!("{}: {e}", file.display()))?;
+    if bytes.len() > cap {
+        return Err(format!(
+            "`{}` is larger than {cap} bytes",
+            relative.display()
+        ));
+    }
+    String::from_utf8(bytes).map_err(|_| format!("`{}` is not valid UTF-8", relative.display()))
 }
 
 /// A uri-safe form of a package name.
@@ -670,17 +689,10 @@ fn upgrade_package_tool(args: &Value) -> Value {
                 document.path
             ));
         }
-        let file = path.join(relative);
-        let text = match std::fs::read_to_string(&file) {
+        let text = match read_document(path, relative, MAX_DOCUMENT_BYTES) {
             Ok(text) => text,
-            Err(e) => return tool_error(format!("{}: {e}", file.display())),
+            Err(e) => return tool_error(format!("upgrade_package: {e}")),
         };
-        if text.len() > MAX_DOCUMENT_BYTES {
-            return tool_error(format!(
-                "upgrade_package: `{}` is larger than {MAX_DOCUMENT_BYTES} bytes",
-                document.path
-            ));
-        }
         out["document"] = json!({ "path": document.path, "text": text });
     }
 
@@ -1060,5 +1072,24 @@ mod tests {
                 .contains("provide `spec`"),
             "{out}"
         );
+    }
+
+    #[test]
+    fn read_document_caps_size_and_refuses_escapes() {
+        let base =
+            std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/mcp-read-doc-test");
+        let _ = std::fs::remove_dir_all(&base);
+        let dir = base.join("package");
+        std::fs::create_dir_all(&dir).unwrap();
+        let relative = std::path::Path::new("doc.md");
+        std::fs::write(dir.join(relative), b"0123456789").unwrap();
+        // At the cap: reads fine.
+        assert_eq!(read_document(&dir, relative, 10).unwrap(), "0123456789");
+        // Over the cap: rejected without loading the whole file.
+        assert!(read_document(&dir, relative, 4).is_err());
+        // A target just outside the package exists, yet the guard still refuses it.
+        std::fs::write(base.join("escape.txt"), b"x").unwrap();
+        assert!(read_document(&dir, std::path::Path::new("../escape.txt"), 100).is_err());
+        let _ = std::fs::remove_dir_all(&base);
     }
 }
