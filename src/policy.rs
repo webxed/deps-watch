@@ -44,6 +44,15 @@ pub fn severity_violation(findings: &[Finding], level: &str) -> bool {
     })
 }
 
+/// Count outdated dependencies with a pending major update.
+pub fn pending_majors(report: &crate::scan::Report) -> usize {
+    report
+        .outdated
+        .iter()
+        .filter(|dep| dep.bump == Some(crate::model::Bump::Major))
+        .count()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -79,5 +88,42 @@ mod tests {
     fn unknown_severity_does_not_trip_the_gate() {
         let findings = [finding(None), finding(Some("weird"))];
         assert!(!severity_violation(&findings, "low"));
+    }
+
+    fn report_with(bumps: &[crate::model::Bump]) -> crate::scan::Report {
+        use crate::model::Outdated;
+        crate::scan::Report {
+            project: "p".to_string(),
+            total: bumps.len(),
+            outdated: bumps
+                .iter()
+                .enumerate()
+                .map(|(i, bump)| Outdated {
+                    ecosystem: "cargo",
+                    name: format!("d{i}"),
+                    current: "1.0.0".to_string(),
+                    latest: "2.0.0".to_string(),
+                    repo: None,
+                    bump: Some(*bump),
+                    changelog: None,
+                    usage: None,
+                })
+                .collect(),
+            security: vec![],
+            errors: 0,
+            security_errors: 0,
+            timed_out: false,
+            unused: vec![],
+            usage_complete: true,
+            audit: None,
+        }
+    }
+
+    #[test]
+    fn pending_majors_counts_only_major_bumps() {
+        use crate::model::Bump;
+        let report = report_with(&[Bump::Major, Bump::Minor, Bump::Major, Bump::Patch]);
+        assert_eq!(pending_majors(&report), 2);
+        assert_eq!(pending_majors(&report_with(&[Bump::Minor])), 0);
     }
 }

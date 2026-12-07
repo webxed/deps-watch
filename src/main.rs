@@ -88,6 +88,7 @@ OPTIONS
   --fail-on-new         exit 4 when the --baseline delta has new findings
   --fail-on-severity L  exit 4 when any finding is at or above L
   --config FILE        read defaults from .deps-watch.toml
+  --max-major N        exit 4 when more than N major updates are pending
   --host-gap-ms N      minimum gap between requests to one host (default 20)
   --no-discover-mirrors  ignore .cargo/config.toml registry redirects
   --transitive         also check the whole lockfile graph (slower)
@@ -361,6 +362,7 @@ fn main() {
         "--metrics-file",
         "--metrics-push",
         "--metrics-label",
+        "--max-major",
     ];
     let mut expanded: Vec<String> = Vec::with_capacity(args.len());
     for a in &args {
@@ -417,6 +419,7 @@ fn main() {
     let mut fail_on_new = false;
     let mut fail_on_audit = false;
     let mut fail_on_severity: Option<String> = None;
+    let mut max_major: Option<usize> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -550,6 +553,16 @@ fn main() {
                 },
                 None => eprintln!("hint: --fail-on-severity expects a level; ignoring"),
             },
+            "--max-major" => match next_value(&args, &mut i) {
+                Some(v) => match v.parse::<usize>() {
+                    Ok(n) => max_major = Some(n),
+                    Err(_) => {
+                        eprintln!("hint: --max-major expects a non-negative integer");
+                        std::process::exit(2);
+                    }
+                },
+                None => eprintln!("hint: --max-major expects a number; ignoring"),
+            },
             "--" => only_positional = true,
             other if !only_positional && other.starts_with('-') && other != "-" => {
                 eprintln!("hint: unknown option `{other}`. Run `deps-watch --help`.");
@@ -602,6 +615,9 @@ fn main() {
     }
     if max_age_days.is_none() {
         max_age_days = cfg.max_age_days;
+    }
+    if max_major.is_none() {
+        max_major = cfg.max_major;
     }
     if !adaptive_aging {
         adaptive_aging = cfg.adaptive_aging.unwrap_or(false);
@@ -1038,6 +1054,13 @@ fn main() {
                 } else {
                     eprintln!("policy: finding at or above severity `{level}`");
                 }
+                violated = true;
+            }
+        }
+        if let Some(budget) = max_major {
+            let majors = deps_watch::policy::pending_majors(&report);
+            if majors > budget {
+                eprintln!("policy: {majors} major update(s) pending, budget is {budget}");
                 violated = true;
             }
         }

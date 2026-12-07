@@ -301,6 +301,7 @@ waivers = "security-waivers.toml"
 format = "sarif"
 max_age_days = 30
 adaptive_aging = false
+max_major = 10
 deny_license = "GPL-3.0, AGPL-3.0"
 host_gap_ms = 50
 no_discover_mirrors = true
@@ -325,6 +326,7 @@ no_discover_mirrors = true
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
 | `--fail-on-severity L` | Exit 4 when a finding is at/above `low`/`moderate`/`high`/`critical` |
+| `--max-major N` | Exit 4 when more than N major updates are pending |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
 | `--no-discover-mirrors` | Ignore `.cargo/config.toml` registry redirects |
@@ -358,7 +360,7 @@ hint instead of failing hard.
 | 1 | some lookups failed (registry or OSV) |
 | 2 | invalid usage / bad arguments |
 | 3 | `--max-time` deadline truncated the scan |
-| 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit`) |
+| 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`) |
 
 ## MCP
 

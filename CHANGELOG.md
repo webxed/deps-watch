@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.26.0 - 2026-12-07
+Major-update budget.
+
+- `--max-major N` (config `max_major`) fails with exit 4 when more than N
+  dependencies have a pending major update. It is a deterministic CI budget that
+  caps major-update churn, independent of `--security`.
+
 ## 1.25.0 - 2026-12-07
 Policy gates respect waivers.
 

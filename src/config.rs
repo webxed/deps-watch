@@ -5,6 +5,7 @@
 //! format = "sarif"
 //! max_age_days = 30
 //! adaptive_aging = false
+//! max_major = 10
 //! deny_license = "GPL-3.0, AGPL-3.0"
 //! host_gap_ms = 50
 //! no_discover_mirrors = false
@@ -20,6 +21,8 @@ pub struct Config {
     pub format: Option<String>,
     pub max_age_days: Option<u64>,
     pub adaptive_aging: Option<bool>,
+    /// Max pending major updates allowed before the policy gate fires.
+    pub max_major: Option<usize>,
     /// Comma-separated SPDX identifiers to deny in `--audit`.
     pub deny_license: Option<String>,
     pub host_gap_ms: Option<u64>,
@@ -33,6 +36,7 @@ struct Raw {
     format: Option<String>,
     max_age_days: Option<u64>,
     adaptive_aging: Option<bool>,
+    max_major: Option<usize>,
     deny_license: Option<String>,
     host_gap_ms: Option<u64>,
     no_discover_mirrors: Option<bool>,
@@ -51,6 +55,7 @@ impl Config {
             format: raw.format,
             max_age_days: raw.max_age_days,
             adaptive_aging: raw.adaptive_aging,
+            max_major: raw.max_major,
             deny_license: raw.deny_license,
             host_gap_ms: raw.host_gap_ms,
             no_discover_mirrors: raw.no_discover_mirrors,
@@ -75,13 +80,14 @@ mod tests {
     #[test]
     fn parses_known_fields() {
         let cfg = Config::parse(
-            "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\ndeny_license = \"GPL-3.0\"\nhost_gap_ms = 50\nno_discover_mirrors = true\n",
+            "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nhost_gap_ms = 50\nno_discover_mirrors = true\n",
         )
         .unwrap();
         assert_eq!(cfg.waivers.as_deref(), Some("w.toml"));
         assert_eq!(cfg.format.as_deref(), Some("sarif"));
         assert_eq!(cfg.max_age_days, Some(30));
         assert_eq!(cfg.adaptive_aging, Some(true));
+        assert_eq!(cfg.max_major, Some(10));
         assert_eq!(cfg.deny_license.as_deref(), Some("GPL-3.0"));
         assert_eq!(cfg.host_gap_ms, Some(50));
         assert_eq!(cfg.no_discover_mirrors, Some(true));
