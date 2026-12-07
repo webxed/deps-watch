@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.41.1 - 2026-12-08
+Audit #26 fixes: harden parsers, paths and report output.
+
+- `upgrade check` and MCP `upgrade_package` (`verify`/`drift`) no longer read
+  files outside the package: a `manifest.json` document path that is absolute,
+  contains `..`, or resolves through a symlink out of the directory is reported
+  as missing instead of read and hashed.
+- The chunked HTTP parser bounds each chunk size before any offset arithmetic
+  (no panic on a hostile `ffffffffffffffff` size line), accepts chunk
+  extensions, and waits for the last-chunk terminator so a keep-alive socket
+  stays aligned.
+- MCP resource/document reads cap the byte count before loading the file and
+  refuse symlinks that escape the package directory.
+- Markdown reports and the `upgrade check` summary escape `<`, `>`, `&`, `|`
+  and backticks, so package names, ranges and advisory text cannot break a table
+  or inject markup.
+- Go highlights are filtered for real sentences before the per-release budget is
+  taken, so fragments no longer crowd them out.
+- The Node adapter falls back to the earliest changelog entry when the exact
+  `<major>.0.0` heading is absent, instead of silently emitting no highlights.
+- The JDK adapter only reads a JEP number at a cell/line boundary, so a caption
+  like `JDK 23:` is not misread as a JEP.
+
 ## 1.41.0 - 2026-12-08
 Machine-readable upgrade plans for agents.
 
