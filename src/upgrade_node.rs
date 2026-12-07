@@ -108,7 +108,11 @@ pub fn build(opts: &Options) -> Result<Spec, String> {
         let major_entry = parsed
             .releases
             .iter()
-            .find(|entry| entry.version == format!("{major}.0.0"));
+            .find(|entry| entry.version == format!("{major}.0.0"))
+            // A changelog may start at a later patch (or spell its first release
+            // differently); fall back to the earliest entry so the major still
+            // gets highlights and compatibility notes instead of silence.
+            .or_else(|| parsed.releases.first());
 
         let highlights = major_entry
             .into_iter()
