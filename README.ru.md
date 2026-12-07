@@ -232,6 +232,7 @@ deps-watch /path/to/project --security --baseline last.json --waivers waivers.to
 deps-watch /path/to/project --format sarif > deps-watch.sarif
 deps-watch /path/to/project --format cyclonedx > sbom.json
 deps-watch /path/to/project --format html > report.html
+# HTML-отчёт содержит инлайновые SVG-графики (bump, severity, аудит, лицензии)
 
 # находки аудита также попадают в SARIF/HTML
 deps-watch /path/to/project --audit --format sarif > audit.sarif

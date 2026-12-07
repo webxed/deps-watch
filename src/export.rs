@@ -192,7 +192,10 @@ pub fn html(
     ));
     out.push_str("<style>body{font:14px/1.4 system-ui,sans-serif;margin:2rem;color:#1b1f23}");
     out.push_str("table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d0d7de;padding:.35rem .6rem;text-align:left}");
-    out.push_str("th{background:#f6f8fa}h2{margin-top:2rem}code{background:#f6f8fa;padding:.1rem .25rem}</style></head><body>");
+    out.push_str(
+        "th{background:#f6f8fa}h2{margin-top:2rem}code{background:#f6f8fa;padding:.1rem .25rem}",
+    );
+    out.push_str(".charts{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:.5rem}.chart{flex:1 1 320px;margin:0}.chart h3{margin:.2rem 0 .4rem;font-size:1rem}.chart-label{font:12px system-ui,sans-serif;fill:#1b1f23}.chart-value{font:12px system-ui,sans-serif;fill:#57606a}.chart-bar{fill:#2f81f7}</style></head><body>");
     out.push_str(&format!(
         "<h1>deps-watch report</h1><p><code>{}</code></p>",
         esc(project)
@@ -213,6 +216,8 @@ pub fn html(
             delta.still_open.len()
         ));
     }
+
+    out.push_str(&chart_section(report));
 
     out.push_str("<h2>Outdated</h2>");
     if report.outdated.is_empty() {
@@ -374,6 +379,152 @@ fn esc(value: &str) -> String {
     out
 }
 
+/// Bucket an advisory severity into a stable chart label.
+fn severity_bucket(value: Option<&str>) -> &'static str {
+    match value.map(|s| s.to_ascii_lowercase()).as_deref() {
+        Some("critical") => "critical",
+        Some("high") => "high",
+        Some("medium" | "moderate") => "moderate",
+        Some("low") => "low",
+        Some(other) if !other.is_empty() => "other",
+        _ => "unknown",
+    }
+}
+
+/// Inline SVG horizontal bars — one self-contained figure, no JS or CDN.
+fn svg_bars(title: &str, rows: &[(String, usize)]) -> String {
+    let max = rows
+        .iter()
+        .map(|(_, value)| *value)
+        .max()
+        .unwrap_or(0)
+        .max(1);
+    let bar_height = 22usize;
+    let label_width = 150usize;
+    let chart_width = 320usize;
+    let value_width = 50usize;
+    let width = label_width + chart_width + value_width;
+    let height = rows.len() * bar_height + 8;
+    let mut out = String::from("<figure class=\"chart\">");
+    out.push_str(&format!("<h3>{}</h3>", esc(title)));
+    out.push_str(&format!(
+        "<svg role=\"img\" aria-label=\"{}\x22 viewBox=\"0 0 {width} {height}\" width=\"{width}\" height=\"{height}\" style=\"max-width:100%;height:auto\">",
+        esc(title)
+    ));
+    for (index, (label, value)) in rows.iter().enumerate() {
+        let y = index * bar_height + 4;
+        let bar = if *value == 0 {
+            0
+        } else {
+            ((*value as f64 / max as f64) * chart_width as f64).max(2.0) as usize
+        };
+        out.push_str(&format!(
+            "<text x=\"0\" y=\"{}\" class=\"chart-label\">{}</text>",
+            y + 14,
+            esc(label)
+        ));
+        out.push_str(&format!(
+            "<rect x=\"{label_width}\" y=\"{y}\" width=\"{bar}\" height=\"14\" rx=\"2\" class=\"chart-bar\"/>"
+        ));
+        out.push_str(&format!(
+            "<text x=\"{}\" y=\"{}\" class=\"chart-value\">{}</text>",
+            label_width + bar + 6,
+            y + 14,
+            value
+        ));
+    }
+    out.push_str("</svg></figure>");
+    out
+}
+
+/// A `Charts` section built only from the report; empty when there is nothing
+/// to plot, so a bare report stays clean.
+fn chart_section(report: &Report) -> String {
+    let mut blocks: Vec<String> = Vec::new();
+
+    let mut bump = [0usize; 3];
+    for dep in &report.outdated {
+        match dep.bump {
+            Some(crate::model::Bump::Major) => bump[0] += 1,
+            Some(crate::model::Bump::Minor) => bump[1] += 1,
+            Some(crate::model::Bump::Patch) => bump[2] += 1,
+            None => {}
+        }
+    }
+    if bump.iter().any(|value| *value > 0) {
+        blocks.push(svg_bars(
+            "Updates by bump",
+            &[
+                ("major".to_string(), bump[0]),
+                ("minor".to_string(), bump[1]),
+                ("patch".to_string(), bump[2]),
+            ],
+        ));
+    }
+
+    let mut severity: BTreeMap<&'static str, usize> = BTreeMap::new();
+    for finding in &report.security {
+        for vuln in &finding.vulns {
+            *severity
+                .entry(severity_bucket(vuln.severity.as_deref()))
+                .or_default() += 1;
+        }
+    }
+    if !severity.is_empty() {
+        let order = ["critical", "high", "moderate", "low", "other", "unknown"];
+        let rows: Vec<(String, usize)> = order
+            .iter()
+            .filter_map(|key| severity.get(*key).map(|value| ((*key).to_string(), *value)))
+            .collect();
+        blocks.push(svg_bars("Advisories by severity", &rows));
+    }
+
+    if let Some(audit) = &report.audit {
+        let kinds = [
+            ("advisory", audit.count(Kind::Advisory)),
+            ("unmaintained", audit.count(Kind::Unmaintained)),
+            ("yanked", audit.count(Kind::Yanked)),
+            ("deprecated", audit.count(Kind::Deprecated)),
+            ("license", audit.count(Kind::License)),
+        ];
+        if kinds.iter().any(|(_, value)| *value > 0) {
+            let rows: Vec<(String, usize)> = kinds
+                .iter()
+                .map(|(kind, value)| ((*kind).to_string(), *value))
+                .collect();
+            blocks.push(svg_bars("Audit findings", &rows));
+        }
+
+        let mut licenses: BTreeMap<String, usize> = BTreeMap::new();
+        for entry in &audit.licenses {
+            if let Some(text) = &entry.license {
+                *licenses.entry(text.clone()).or_default() += 1;
+            }
+        }
+        if !licenses.is_empty() {
+            let mut pairs: Vec<(String, usize)> = licenses.into_iter().collect();
+            pairs.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+            const TOP: usize = 8;
+            if pairs.len() > TOP {
+                let rest: usize = pairs[TOP..].iter().map(|(_, value)| *value).sum();
+                pairs.truncate(TOP);
+                pairs.push(("other".to_string(), rest));
+            }
+            blocks.push(svg_bars("Licenses", &pairs));
+        }
+    }
+
+    if blocks.is_empty() {
+        return String::new();
+    }
+    let mut out = String::from("<h2>Charts</h2><div class=\"charts\">");
+    for block in blocks {
+        out.push_str(&block);
+    }
+    out.push_str("</div>");
+    out
+}
+
 /// Compare a previous CycloneDX document with the current dependency set.
 pub fn sbom_diff(old: &Value, report: &Report) -> Value {
     let deps = crate::manifest::scan(std::path::Path::new(&report.project));
@@ -503,6 +654,50 @@ mod tests {
         assert!(doc.contains("a&lt;b"));
         assert!(doc.contains("<h2>Security</h2>"));
         assert!(doc.contains("GHSA-a"));
+    }
+
+    #[test]
+    fn html_renders_charts_for_updates_and_audit() {
+        let mut report = audited_report();
+        report.outdated.push(crate::model::Outdated {
+            ecosystem: "cargo",
+            name: "n".to_string(),
+            current: "1.0.0".to_string(),
+            latest: "2.0.0".to_string(),
+            repo: None,
+            bump: Some(crate::model::Bump::Major),
+            changelog: None,
+            usage: None,
+        });
+        let doc = html(
+            &report,
+            "demo",
+            None,
+            None,
+            &std::collections::BTreeSet::new(),
+        );
+        assert!(doc.contains("<h2>Charts</h2>"), "{doc}");
+        assert!(doc.contains("Updates by bump"));
+        assert!(doc.contains("Advisories by severity"));
+        assert!(doc.contains("Audit findings"));
+        assert!(doc.contains("Licenses"));
+        assert!(doc.contains("<svg"));
+        assert!(doc.contains("chart-bar"));
+    }
+
+    #[test]
+    fn html_has_no_charts_without_data() {
+        let mut report = report();
+        report.security.clear();
+        let doc = html(
+            &report,
+            "demo",
+            None,
+            None,
+            &std::collections::BTreeSet::new(),
+        );
+        assert!(!doc.contains("<h2>Charts</h2>"), "{doc}");
+        assert!(!doc.contains("<svg"));
     }
 
     fn audited_report() -> Report {

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.22.0 - 2026-12-07
+Charts in the HTML report.
+
+- `--format html` gains a `Charts` section with inline SVG bar charts: updates
+  by bump, advisories by severity, audit findings by kind, and the license
+  inventory (top 8 plus "other"). Everything is generated from the existing
+  report — no JS runtime, no CDN, no new dependencies — and the section is
+  omitted when there is nothing to plot.
+
 ## 1.21.4 - 2026-12-06
 Single source for audit/security and unmaintained visibility.
 
