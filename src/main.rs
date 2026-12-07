@@ -285,12 +285,11 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
         "HTTP_PROXY",
         "http_proxy",
     ] {
-        if let Ok(v) = std::env::var(var) {
-            if !v.is_empty() {
-                if let Ok(p) = deps_watch::http::parse_proxy(&v) {
-                    return Some(p);
-                }
-            }
+        if let Ok(v) = std::env::var(var)
+            && !v.is_empty()
+            && let Ok(p) = deps_watch::http::parse_proxy(&v)
+        {
+            return Some(p);
         }
     }
     None
@@ -364,12 +363,13 @@ fn main() {
     ];
     let mut expanded: Vec<String> = Vec::with_capacity(args.len());
     for a in &args {
-        if let Some((k, v)) = a.split_once('=') {
-            if VALUE_FLAGS.contains(&k) && !v.is_empty() {
-                expanded.push(k.to_string());
-                expanded.push(v.to_string());
-                continue;
-            }
+        if let Some((k, v)) = a.split_once('=')
+            && VALUE_FLAGS.contains(&k)
+            && !v.is_empty()
+        {
+            expanded.push(k.to_string());
+            expanded.push(v.to_string());
+            continue;
         }
         expanded.push(a.clone());
     }
@@ -586,15 +586,15 @@ fn main() {
             }
         })
         .unwrap_or_default();
-    if waivers_file.is_none() {
-        if let Some(w) = cfg.waivers.clone() {
-            let p = std::path::Path::new(&w);
-            waivers_file = Some(if p.is_relative() {
-                std::path::Path::new(&project).join(p).display().to_string()
-            } else {
-                w
-            });
-        }
+    if waivers_file.is_none()
+        && let Some(w) = cfg.waivers.clone()
+    {
+        let p = std::path::Path::new(&w);
+        waivers_file = Some(if p.is_relative() {
+            std::path::Path::new(&project).join(p).display().to_string()
+        } else {
+            w
+        });
     }
     if output_format.is_none() {
         output_format = cfg.format.clone();
@@ -605,15 +605,15 @@ fn main() {
     if !adaptive_aging {
         adaptive_aging = cfg.adaptive_aging.unwrap_or(false);
     }
-    if deny_license.is_empty() {
-        if let Some(list) = cfg.deny_license.clone() {
-            deny_license = list
-                .split(',')
-                .map(str::trim)
-                .filter(|token| !token.is_empty())
-                .map(String::from)
-                .collect();
-        }
+    if deny_license.is_empty()
+        && let Some(list) = cfg.deny_license.clone()
+    {
+        deny_license = list
+            .split(',')
+            .map(str::trim)
+            .filter(|token| !token.is_empty())
+            .map(String::from)
+            .collect();
     }
     if fail_on_audit && !audit {
         eprintln!("hint: --fail-on-audit has no effect without --audit");
@@ -660,10 +660,10 @@ fn main() {
         proxy = proxy_from_env();
     }
     deps_watch::http::set_proxy(proxy);
-    if let Some(path) = ca_cert {
-        if let Err(e) = deps_watch::http::set_ca_cert(std::path::Path::new(&path)) {
-            eprintln!("hint: ca-cert ignored ({e})");
-        }
+    if let Some(path) = ca_cert
+        && let Err(e) = deps_watch::http::set_ca_cert(std::path::Path::new(&path))
+    {
+        eprintln!("hint: ca-cert ignored ({e})");
     }
     if cargo_registry.is_none() && !no_discover_mirrors {
         cargo_registry = deps_watch::cargo_config::from_project(std::path::Path::new(&project));
@@ -968,11 +968,12 @@ fn main() {
                             "source": source,
                             "aged": aged,
                         });
-                        if adaptive_aging && source == "adaptive" {
-                            if let Some((learned_days, samples)) = learned {
-                                doc["learned_days"] = serde_json::json!(learned_days);
-                                doc["samples"] = serde_json::json!(samples);
-                            }
+                        if adaptive_aging
+                            && source == "adaptive"
+                            && let Some((learned_days, samples)) = learned
+                        {
+                            doc["learned_days"] = serde_json::json!(learned_days);
+                            doc["samples"] = serde_json::json!(samples);
                         }
                         aging = Some(doc);
                     }
@@ -1029,13 +1030,12 @@ fn main() {
                 violated = true;
             }
         }
-        if fail_on_audit {
-            if let Some(audit_report) = &report.audit {
-                if !audit_report.findings.is_empty() {
-                    eprintln!("policy: {} audit finding(s)", audit_report.findings.len());
-                    violated = true;
-                }
-            }
+        if fail_on_audit
+            && let Some(audit_report) = &report.audit
+            && !audit_report.findings.is_empty()
+        {
+            eprintln!("policy: {} audit finding(s)", audit_report.findings.len());
+            violated = true;
         }
         violated
     };
@@ -1065,34 +1065,29 @@ fn main() {
         );
     } else if output == "json" {
         let mut value = deps_watch::scan::to_json(&report);
-        if !active_waivers.is_empty() {
-            if let Some(security) = value.get_mut("security").and_then(|v| v.as_array_mut()) {
-                for (entry, finding) in security.iter_mut().zip(report.security.iter()) {
-                    if finding.vulns.is_empty() {
-                        continue;
-                    }
-                    let mut all_waived = true;
-                    let mut reason: Option<String> = None;
-                    for vuln in &finding.vulns {
-                        let fingerprint = deps_watch::delta::vuln_fingerprint(
-                            finding.ecosystem,
-                            &finding.name,
-                            vuln,
-                        );
-                        if active_waivers.contains(&fingerprint) {
-                            if reason.is_none() {
-                                reason = waiver_reasons.get(&fingerprint).cloned();
-                            }
-                        } else {
-                            all_waived = false;
+        if !active_waivers.is_empty()
+            && let Some(security) = value.get_mut("security").and_then(|v| v.as_array_mut())
+        {
+            for (entry, finding) in security.iter_mut().zip(report.security.iter()) {
+                if finding.vulns.is_empty() {
+                    continue;
+                }
+                let mut all_waived = true;
+                let mut reason: Option<String> = None;
+                for vuln in &finding.vulns {
+                    let fingerprint =
+                        deps_watch::delta::vuln_fingerprint(finding.ecosystem, &finding.name, vuln);
+                    if active_waivers.contains(&fingerprint) {
+                        if reason.is_none() {
+                            reason = waiver_reasons.get(&fingerprint).cloned();
                         }
+                    } else {
+                        all_waived = false;
                     }
-                    if all_waived {
-                        if let Some(obj) = entry.as_object_mut() {
-                            obj.insert("waived".to_string(), serde_json::json!(true));
-                            obj.insert("waiver_reason".to_string(), serde_json::json!(reason));
-                        }
-                    }
+                }
+                if all_waived && let Some(obj) = entry.as_object_mut() {
+                    obj.insert("waived".to_string(), serde_json::json!(true));
+                    obj.insert("waiver_reason".to_string(), serde_json::json!(reason));
                 }
             }
         }

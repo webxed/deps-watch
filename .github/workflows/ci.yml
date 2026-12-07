@@ -68,11 +68,11 @@ jobs:
         run: pwsh -NoProfile -File scripts/test.ps1
 
   msrv:
-    name: msrv 1.85
+    name: msrv 1.100.1
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install Rust
-        uses: dtolnay/rust-toolchain@1.85
+        uses: dtolnay/rust-toolchain@1.100.1
       - name: Check
         run: cargo check --all-targets --locked

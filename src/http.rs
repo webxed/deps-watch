@@ -626,13 +626,13 @@ impl Pool {
         // The same host on different ports (443 vs a metrics endpoint on :8428)
         // is a different endpoint, so the pool key carries the port.
         let key = format!("{host}:{port}");
-        if let Some(mut conn) = self.take(&key) {
-            if let Ok(resp) = conn.request(request) {
-                if resp.reusable {
-                    self.put(&key, conn);
-                }
-                return Ok(resp);
+        if let Some(mut conn) = self.take(&key)
+            && let Ok(resp) = conn.request(request)
+        {
+            if resp.reusable {
+                self.put(&key, conn);
             }
+            return Ok(resp);
         }
         let mut conn = Connection::connect(host, port)?;
         let resp = conn.request(request)?;
@@ -672,10 +672,10 @@ fn status_code(head: &str) -> Option<u16> {
 
 fn header_value(head: &str, name: &str) -> Option<String> {
     for line in head.lines().skip(1) {
-        if let Some((k, v)) = line.split_once(':') {
-            if k.trim().eq_ignore_ascii_case(name) {
-                return Some(v.trim().to_string());
-            }
+        if let Some((k, v)) = line.split_once(':')
+            && k.trim().eq_ignore_ascii_case(name)
+        {
+            return Some(v.trim().to_string());
         }
     }
     None

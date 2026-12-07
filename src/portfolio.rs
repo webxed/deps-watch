@@ -144,10 +144,11 @@ pub fn run(root: &Path, opts: &Options, mut state: Option<&mut crate::state::Sta
                 Some(report) => report,
                 None => {
                     let report = scan::run(&p, opts);
-                    if let (Some(st), Some(key)) = (state.as_deref_mut(), key) {
-                        if !st.put(&p, key, &report) && !opts.quiet {
-                            eprintln!("incremental: report not stored: {}", p.display());
-                        }
+                    if let (Some(st), Some(key)) = (state.as_deref_mut(), key)
+                        && !st.put(&p, key, &report)
+                        && !opts.quiet
+                    {
+                        eprintln!("incremental: report not stored: {}", p.display());
                     }
                     report
                 }

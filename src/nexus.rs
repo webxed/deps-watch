@@ -58,17 +58,17 @@ fn format_to_ecosystem(format: &str) -> Option<&'static str> {
 pub fn mirrors(repos: &[Repo]) -> HashMap<String, String> {
     let mut map = HashMap::new();
     for r in repos {
-        if r.kind == "proxy" {
-            if let Some(eco) = format_to_ecosystem(&r.format) {
-                map.insert(eco.to_string(), r.url.clone());
-            }
+        if r.kind == "proxy"
+            && let Some(eco) = format_to_ecosystem(&r.format)
+        {
+            map.insert(eco.to_string(), r.url.clone());
         }
     }
     for r in repos {
-        if r.kind == "group" {
-            if let Some(eco) = format_to_ecosystem(&r.format) {
-                map.entry(eco.to_string()).or_insert_with(|| r.url.clone());
-            }
+        if r.kind == "group"
+            && let Some(eco) = format_to_ecosystem(&r.format)
+        {
+            map.entry(eco.to_string()).or_insert_with(|| r.url.clone());
         }
     }
     map

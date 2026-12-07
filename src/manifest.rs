@@ -372,10 +372,10 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                 file: f.display().to_string(),
                 indirect: false,
             };
-            if let Some(l) = &lock {
-                if let Some(rv) = locks.get(l).and_then(|m| m.get(&name)) {
-                    d.current = rv.clone();
-                }
+            if let Some(l) = &lock
+                && let Some(rv) = locks.get(l).and_then(|m| m.get(&name))
+            {
+                d.current = rv.clone();
             }
             deps.push(d);
         }
@@ -430,16 +430,16 @@ fn pyproject_deps(f: &Path) -> Vec<Dep> {
         };
         for dep in list {
             let Some(s) = dep.as_str() else { continue };
-            if let Some((name, ver)) = parse_req(s) {
-                if seen.insert(name.to_ascii_lowercase()) {
-                    deps.push(Dep {
-                        ecosystem: "pypi",
-                        name,
-                        current: ver,
-                        file: f.display().to_string(),
-                        indirect: false,
-                    });
-                }
+            if let Some((name, ver)) = parse_req(s)
+                && seen.insert(name.to_ascii_lowercase())
+            {
+                deps.push(Dep {
+                    ecosystem: "pypi",
+                    name,
+                    current: ver,
+                    file: f.display().to_string(),
+                    indirect: false,
+                });
             }
         }
     }
@@ -505,10 +505,10 @@ fn clean_version(v: &str) -> Option<String> {
 fn pinned_version(rest: &str) -> Option<String> {
     for part in specifier_parts(rest) {
         for op in ["===", "==", "~="] {
-            if let Some(v) = part.strip_prefix(op) {
-                if let Some(v) = clean_version(v) {
-                    return Some(v);
-                }
+            if let Some(v) = part.strip_prefix(op)
+                && let Some(v) = clean_version(v)
+            {
+                return Some(v);
             }
         }
     }
@@ -518,10 +518,10 @@ fn pinned_version(rest: &str) -> Option<String> {
 fn lower_bound(rest: &str) -> Option<String> {
     for part in specifier_parts(rest) {
         for op in [">=", ">"] {
-            if let Some(v) = part.strip_prefix(op) {
-                if let Some(v) = clean_version(v) {
-                    return Some(v);
-                }
+            if let Some(v) = part.strip_prefix(op)
+                && let Some(v) = clean_version(v)
+            {
+                return Some(v);
             }
         }
     }
@@ -589,10 +589,10 @@ fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                     file: f.display().to_string(),
                     indirect: false,
                 };
-                if let Some(l) = &lock {
-                    if let Some(rv) = locks.get(l).and_then(|m| m.get(name)) {
-                        d.current = rv.clone();
-                    }
+                if let Some(l) = &lock
+                    && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
+                {
+                    d.current = rv.clone();
                 }
                 deps.push(d);
             }
@@ -672,10 +672,10 @@ fn composer_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                     file: f.display().to_string(),
                     indirect: false,
                 };
-                if let Some(l) = &lock {
-                    if let Some(rv) = locks.get(l).and_then(|m| m.get(name)) {
-                        d.current = rv.clone();
-                    }
+                if let Some(l) = &lock
+                    && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
+                {
+                    d.current = rv.clone();
                 }
                 deps.push(d);
             }
@@ -723,10 +723,10 @@ fn csproj_deps(f: &Path, locks: &LockMap, props: &LockMap) -> Vec<Dep> {
                     file: f.display().to_string(),
                     indirect: false,
                 };
-                if let Some(l) = &lock {
-                    if let Some(rv) = locks.get(l).and_then(|m| m.get(name)) {
-                        d.current = rv.clone();
-                    }
+                if let Some(l) = &lock
+                    && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
+                {
+                    d.current = rv.clone();
                 }
                 deps.push(d);
             }
@@ -778,10 +778,10 @@ fn gemfile_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
             file: f.display().to_string(),
             indirect: false,
         };
-        if let Some(l) = &lock {
-            if let Some(rv) = locks.get(l).and_then(|m| m.get(name)) {
-                d.current = rv.clone();
-            }
+        if let Some(l) = &lock
+            && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
+        {
+            d.current = rv.clone();
         }
         deps.push(d);
     }
@@ -879,12 +879,10 @@ fn maven_deps(pom: &Path) -> Vec<Dep> {
                 xml_tag(db, "groupId"),
                 xml_tag(db, "artifactId"),
                 xml_tag(db, "version"),
-            ) {
-                if let (Some(g), Some(a), Some(v)) =
-                    (resolve(&props, g), resolve(&props, a), resolve(&props, v))
-                {
-                    managed.insert(format!("{g}:{a}"), v);
-                }
+            ) && let (Some(g), Some(a), Some(v)) =
+                (resolve(&props, g), resolve(&props, a), resolve(&props, v))
+            {
+                managed.insert(format!("{g}:{a}"), v);
             }
             r = &r[ds + "<dependency>".len()..];
         }
@@ -900,20 +898,20 @@ fn maven_deps(pom: &Path) -> Vec<Dep> {
             break;
         };
         let block = &after[..end];
-        if let (Some(g), Some(a)) = (xml_tag(block, "groupId"), xml_tag(block, "artifactId")) {
-            if let (Some(g), Some(a)) = (resolve(&props, g), resolve(&props, a)) {
-                let v = xml_tag(block, "version")
-                    .and_then(|v| resolve(&props, v))
-                    .or_else(|| managed.get(&format!("{g}:{a}")).cloned());
-                if let Some(v) = v {
-                    deps.push(Dep {
-                        ecosystem: "maven",
-                        name: format!("{g}:{a}"),
-                        current: v,
-                        file: pom.display().to_string(),
-                        indirect: false,
-                    });
-                }
+        if let (Some(g), Some(a)) = (xml_tag(block, "groupId"), xml_tag(block, "artifactId"))
+            && let (Some(g), Some(a)) = (resolve(&props, g), resolve(&props, a))
+        {
+            let v = xml_tag(block, "version")
+                .and_then(|v| resolve(&props, v))
+                .or_else(|| managed.get(&format!("{g}:{a}")).cloned());
+            if let Some(v) = v {
+                deps.push(Dep {
+                    ecosystem: "maven",
+                    name: format!("{g}:{a}"),
+                    current: v,
+                    file: pom.display().to_string(),
+                    indirect: false,
+                });
             }
         }
         rest = &rest[start + "<dependency>".len()..];

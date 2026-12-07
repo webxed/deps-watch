@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.24.0 - 2026-12-07
+MSRV 1.100.1 and let-chains.
+
+- Raised the minimum supported Rust version from 1.85 to 1.100.1; the CI `msrv`
+  job and the README were updated together.
+- Replaced nested `if let` / `if` blocks with stable let-chains (`&& let`) where
+  it removes a level of nesting. No behaviour change.
+
 ## 1.23.0 - 2026-12-07
 Prometheus metrics export.
 

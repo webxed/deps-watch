@@ -186,10 +186,10 @@ fn cargo_sparse(base: &str, name: &str) -> Result<(String, Option<String>), Stri
         if v.get("yanked").and_then(|x| x.as_bool()).unwrap_or(false) {
             continue;
         }
-        if let Some(vers) = v.get("vers").and_then(|x| x.as_str()) {
-            if best.as_deref().is_none_or(|b| version_gt(vers, b)) {
-                best = Some(vers.to_string());
-            }
+        if let Some(vers) = v.get("vers").and_then(|x| x.as_str())
+            && best.as_deref().is_none_or(|b| version_gt(vers, b))
+        {
+            best = Some(vers.to_string());
         }
     }
     let latest = best.ok_or_else(|| format!("cargo mirror: no versions for {name}"))?;
@@ -431,10 +431,10 @@ fn goproxy(module: &str) -> Result<Hit, String> {
         let url = format!("{}/{}/@latest", base.trim_end_matches('/'), escaped);
         match get_url(&url) {
             Ok(body) => {
-                if let Ok(v) = serde_json::from_str::<Value>(&body) {
-                    if let Some(ver) = v.get("Version").and_then(|x| x.as_str()) {
-                        return Ok((ver.to_string(), go_repo(module), format!("mirror:{base}")));
-                    }
+                if let Ok(v) = serde_json::from_str::<Value>(&body)
+                    && let Some(ver) = v.get("Version").and_then(|x| x.as_str())
+                {
+                    return Ok((ver.to_string(), go_repo(module), format!("mirror:{base}")));
                 }
             }
             Err(e) => {
@@ -550,19 +550,19 @@ fn composer(name: &str) -> Result<Hit, String> {
         .and_then(|x| x.as_array())
         .ok_or("packagist: no package")?;
     for entry in list {
-        if let Some(ver) = entry.get("version").and_then(|x| x.as_str()) {
-            if !ver.to_lowercase().contains("dev") {
-                let repo = entry
-                    .get("source")
-                    .and_then(|s| s.get("url"))
-                    .and_then(|x| x.as_str())
-                    .map(String::from);
-                return Ok((
-                    ver.trim_start_matches('v').to_string(),
-                    repo,
-                    "public".to_string(),
-                ));
-            }
+        if let Some(ver) = entry.get("version").and_then(|x| x.as_str())
+            && !ver.to_lowercase().contains("dev")
+        {
+            let repo = entry
+                .get("source")
+                .and_then(|s| s.get("url"))
+                .and_then(|x| x.as_str())
+                .map(String::from);
+            return Ok((
+                ver.trim_start_matches('v').to_string(),
+                repo,
+                "public".to_string(),
+            ));
         }
     }
     Err("packagist: no stable version".into())

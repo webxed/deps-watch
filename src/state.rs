@@ -204,10 +204,10 @@ impl TreeHasher {
             bytes.hash(&mut self.hasher);
         } else {
             // Cheap signature for everything else.
-            if let Ok(modified) = meta.modified() {
-                if let Ok(since) = modified.duration_since(UNIX_EPOCH) {
-                    since.as_nanos().hash(&mut self.hasher);
-                }
+            if let Ok(modified) = meta.modified()
+                && let Ok(since) = modified.duration_since(UNIX_EPOCH)
+            {
+                since.as_nanos().hash(&mut self.hasher);
             }
         }
         Some(())

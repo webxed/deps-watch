@@ -200,10 +200,10 @@ fn mcp_protocol_and_default_cache() {
     let stdout = String::from_utf8_lossy(&out.stdout);
     let mut by_id = std::collections::HashMap::new();
     for line in stdout.lines() {
-        if let Ok(v) = serde_json::from_str::<serde_json::Value>(line) {
-            if let Some(id) = v.get("id").and_then(|x| x.as_i64()) {
-                by_id.insert(id, v);
-            }
+        if let Ok(v) = serde_json::from_str::<serde_json::Value>(line)
+            && let Some(id) = v.get("id").and_then(|x| x.as_i64())
+        {
+            by_id.insert(id, v);
         }
     }
     assert_eq!(by_id.len(), 4, "responses: {stdout}");

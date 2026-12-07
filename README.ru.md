@@ -137,7 +137,7 @@ deps-watch.exe --version
 
 ### Из исходников
 
-Нужен Rust 1.85+. Код без `unsafe` (`#![forbid(unsafe_code)]`).
+Нужен Rust 1.100.1+. Код без `unsafe` (`#![forbid(unsafe_code)]`).
 
 ```bash
 git clone https://github.com/webxed/deps-watch
@@ -163,7 +163,7 @@ scripts/test.sh --release      # плюс сборка release-бинаря
 
 На Windows `scripts\test.cmd` берёт `pwsh`, если он есть, иначе откатывается
 на Windows PowerShell. CI гоняет те же проверки на Ubuntu, macOS и Windows,
-отдельную PowerShell-джобу и проверку MSRV (`1.85`).
+отдельную PowerShell-джобу и проверку MSRV (`1.100.1`).
 
 ### Проверка
 

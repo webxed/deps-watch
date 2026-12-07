@@ -289,18 +289,16 @@ fn call_tool(params: Option<&Value>) -> Value {
 
             // Baseline delta.
             let mut delta_typed: Option<crate::delta::Delta> = None;
-            if let Some(path) = args.get("baseline").and_then(|x| x.as_str()) {
-                if let Ok(text) = std::fs::read_to_string(path) {
-                    if let Ok(raw) = serde_json::from_str::<Value>(&text) {
-                        if let Some(base) = scan::report_from_json(&raw) {
-                            let delta = crate::delta::diff(&base, &delta_report);
-                            if let Some(obj) = value.as_object_mut() {
-                                obj.insert("delta".to_string(), delta.to_json());
-                            }
-                            delta_typed = Some(delta);
-                        }
-                    }
+            if let Some(path) = args.get("baseline").and_then(|x| x.as_str())
+                && let Ok(text) = std::fs::read_to_string(path)
+                && let Ok(raw) = serde_json::from_str::<Value>(&text)
+                && let Some(base) = scan::report_from_json(&raw)
+            {
+                let delta = crate::delta::diff(&base, &delta_report);
+                if let Some(obj) = value.as_object_mut() {
+                    obj.insert("delta".to_string(), delta.to_json());
                 }
+                delta_typed = Some(delta);
             }
 
             // Aging, persisted in the caller-provided state file.
@@ -356,11 +354,12 @@ fn call_tool(params: Option<&Value>) -> Value {
                         }
                         let mut doc =
                             json!({ "max_age_days": days, "source": source, "aged": aged });
-                        if adaptive && source == "adaptive" {
-                            if let Some((learned_days, samples)) = learned {
-                                doc["learned_days"] = json!(learned_days);
-                                doc["samples"] = json!(samples);
-                            }
+                        if adaptive
+                            && source == "adaptive"
+                            && let Some((learned_days, samples)) = learned
+                        {
+                            doc["learned_days"] = json!(learned_days);
+                            doc["samples"] = json!(samples);
                         }
                         if let Some(obj) = value.as_object_mut() {
                             obj.insert("aging".to_string(), doc.clone());

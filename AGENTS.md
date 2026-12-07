@@ -28,6 +28,11 @@ target основного worktree:
 
     CARGO_TARGET_DIR="C:/Users/exed/Documents/WibeCoding/deps-watch-rs/target" cargo test
 
+Если смена тулчеейна инвалидирует собранный `ring` (сборка падает на `cl.exe` с
+`D8050` / `c1.dll`), поставить LLVM и задать `CC`/`AR` на `clang-cl`/`llvm-lib`
+(полные пути или `LLVM\bin` в `PATH`). C-код `ring` тогда собирает `clang-cl`, а
+линковка остаётся MSVC.
+
 Перед коммитом: `cargo test` и `cargo clippy --all-targets` — зелёные.
 
 Всё сразу (fmt, clippy с `-D warnings`, тесты, rustdoc): `scripts/test.sh`

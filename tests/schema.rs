@@ -39,10 +39,10 @@ fn validate(value: &Value, spec: &Value, root: &Value, path: &str) -> Result<(),
     if let Some(reference) = spec.get("$ref").and_then(|x| x.as_str()) {
         return validate(value, resolve(root, reference), root, path);
     }
-    if let Some(constant) = spec.get("const") {
-        if value != constant {
-            return Err(format!("{path}: expected const {constant}, got {value}"));
-        }
+    if let Some(constant) = spec.get("const")
+        && value != constant
+    {
+        return Err(format!("{path}: expected const {constant}, got {value}"));
     }
     if let Some(types) = spec.get("type") {
         let ok = match types {
@@ -57,43 +57,41 @@ fn validate(value: &Value, spec: &Value, root: &Value, path: &str) -> Result<(),
             return Err(format!("{path}: expected type {types}, got {value}"));
         }
     }
-    if let Some(minimum) = spec.get("minimum").and_then(|x| x.as_i64()) {
-        if let Some(number) = value.as_i64() {
-            if number < minimum {
-                return Err(format!("{path}: {number} < minimum {minimum}"));
-            }
+    if let Some(minimum) = spec.get("minimum").and_then(|x| x.as_i64())
+        && let Some(number) = value.as_i64()
+        && number < minimum
+    {
+        return Err(format!("{path}: {number} < minimum {minimum}"));
+    }
+    if let Some(min_length) = spec.get("minLength").and_then(|x| x.as_u64())
+        && let Some(text) = value.as_str()
+        && (text.chars().count() as u64) < min_length
+    {
+        return Err(format!(
+            "{path}: string shorter than minLength {min_length}"
+        ));
+    }
+    if let Some(pattern) = spec.get("pattern").and_then(|x| x.as_str())
+        && let Some(text) = value.as_str()
+    {
+        let re =
+            regex::Regex::new(pattern).map_err(|e| format!("{path}: bad schema pattern: {e}"))?;
+        if !re.is_match(text) {
+            return Err(format!("{path}: `{text}` does not match {pattern}"));
         }
     }
-    if let Some(min_length) = spec.get("minLength").and_then(|x| x.as_u64()) {
-        if let Some(text) = value.as_str() {
-            if (text.chars().count() as u64) < min_length {
-                return Err(format!(
-                    "{path}: string shorter than minLength {min_length}"
-                ));
-            }
-        }
+    if let Some(values) = spec.get("enum").and_then(|x| x.as_array())
+        && !value.is_null()
+        && !values.contains(value)
+    {
+        return Err(format!("{path}: {value} is not one of {values:?}"));
     }
-    if let Some(pattern) = spec.get("pattern").and_then(|x| x.as_str()) {
-        if let Some(text) = value.as_str() {
-            let re = regex::Regex::new(pattern)
-                .map_err(|e| format!("{path}: bad schema pattern: {e}"))?;
-            if !re.is_match(text) {
-                return Err(format!("{path}: `{text}` does not match {pattern}"));
-            }
-        }
-    }
-    if let Some(values) = spec.get("enum").and_then(|x| x.as_array()) {
-        if !value.is_null() && !values.contains(value) {
-            return Err(format!("{path}: {value} is not one of {values:?}"));
-        }
-    }
-    if let Some(any) = spec.get("anyOf").and_then(|x| x.as_array()) {
-        if !any
+    if let Some(any) = spec.get("anyOf").and_then(|x| x.as_array())
+        && !any
             .iter()
             .any(|child| validate(value, child, root, path).is_ok())
-        {
-            return Err(format!("{path}: no anyOf branch matched"));
-        }
+    {
+        return Err(format!("{path}: no anyOf branch matched"));
     }
     if let Some(all) = spec.get("allOf").and_then(|x| x.as_array()) {
         for child in all {

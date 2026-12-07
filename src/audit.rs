@@ -187,11 +187,14 @@ fn npm_license(value: Option<&Value>) -> Option<String> {
 fn pypi_license(doc: &Value) -> Option<String> {
     let info = doc.get("info");
     for key in ["license_expression", "license"] {
-        if let Some(text) = info.and_then(|i| i.get(key)).and_then(Value::as_str) {
-            let text = text.trim();
-            if !text.is_empty() && !text.eq_ignore_ascii_case("unknown") {
-                return Some(text.to_string());
-            }
+        if let Some(text) = info
+            .and_then(|i| i.get(key))
+            .and_then(Value::as_str)
+            .map(str::trim)
+            && !text.is_empty()
+            && !text.eq_ignore_ascii_case("unknown")
+        {
+            return Some(text.to_string());
         }
     }
     None
@@ -372,22 +375,21 @@ pub fn run(
                         let indirect = target.indirect;
                         match fetch_meta(ecosystem, name, version) {
                             Ok(Some(meta)) => {
-                                if let Some(text) = &meta.license {
-                                    if deny_license
+                                if let Some(text) = &meta.license
+                                    && deny_license
                                         .iter()
                                         .any(|denied| license_denied(text, denied))
-                                    {
-                                        found.push(Finding {
-                                            ecosystem,
-                                            name: name.clone(),
-                                            version: version.clone(),
-                                            kind: Kind::License,
-                                            id: None,
-                                            detail: format!("license `{text}` is denied"),
-                                            severity: None,
-                                            indirect,
-                                        });
-                                    }
+                                {
+                                    found.push(Finding {
+                                        ecosystem,
+                                        name: name.clone(),
+                                        version: version.clone(),
+                                        kind: Kind::License,
+                                        id: None,
+                                        detail: format!("license `{text}` is denied"),
+                                        severity: None,
+                                        indirect,
+                                    });
                                 }
                                 if meta.yanked {
                                     found.push(Finding {

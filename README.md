@@ -137,7 +137,7 @@ no registry or admin rights are touched — it is a single static binary.
 
 ### From source
 
-Requires Rust 1.85+. No unsafe code (`#![forbid(unsafe_code)]`).
+Requires Rust 1.100.1+. No unsafe code (`#![forbid(unsafe_code)]`).
 
 ```bash
 git clone https://github.com/webxed/deps-watch
@@ -163,7 +163,7 @@ scripts/test.sh --release      # additionally build the release binary
 
 On Windows `scripts\test.cmd` picks `pwsh` when present and falls back to
 Windows PowerShell. CI runs the same checks on Ubuntu, macOS and Windows, a
-PowerShell-specific Windows job, and an MSRV (`1.85`) check.
+PowerShell-specific Windows job, and an MSRV (`1.100.1`) check.
 
 ### Check it works
 
