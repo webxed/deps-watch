@@ -82,14 +82,35 @@ pub fn serve() {
         if line.is_empty() {
             continue;
         }
-        let Ok(req) = serde_json::from_str::<Value>(line) else {
-            continue;
+        let req = match serde_json::from_str::<Value>(line) {
+            Ok(req) => req,
+            Err(_) => {
+                let resp = json!({
+                    "jsonrpc": "2.0",
+                    "id": Value::Null,
+                    "error": { "code": -32700, "message": "parse error" }
+                });
+                if let Ok(mut out) = stdout.lock() {
+                    let _ = writeln!(out, "{resp}");
+                    let _ = out.flush();
+                }
+                continue;
+            }
         };
         // Notifications (no id) get no response.
         let Some(id) = req.get("id").cloned() else {
             continue;
         };
         let Some(method) = req.get("method").and_then(|m| m.as_str()).map(String::from) else {
+            let resp = json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "error": { "code": -32600, "message": "invalid request: missing method" }
+            });
+            if let Ok(mut out) = stdout.lock() {
+                let _ = writeln!(out, "{resp}");
+                let _ = out.flush();
+            }
             continue;
         };
         let params = req.get("params").cloned();
