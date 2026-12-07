@@ -680,7 +680,27 @@ pub fn verify_documents(dir: &Path, manifest: &Manifest) -> Integrity {
     };
     for document in &manifest.documents {
         integrity.checked += 1;
-        let path = dir.join(&document.path);
+        // A package directory can come from a caller, so the manifest is
+        // untrusted: never let a document path escape the package via `..`, an
+        // absolute path, or a symlink. Such entries are reported as missing.
+        let relative = Path::new(&document.path);
+        if relative.is_absolute()
+            || relative
+                .components()
+                .any(|part| matches!(part, std::path::Component::ParentDir))
+        {
+            integrity.missing.push(document.path.clone());
+            continue;
+        }
+        let path = dir.join(relative);
+        let inside = match (std::fs::canonicalize(dir), std::fs::canonicalize(&path)) {
+            (Ok(real_dir), Ok(real)) => real.starts_with(&real_dir),
+            _ => false,
+        };
+        if !inside {
+            integrity.missing.push(document.path.clone());
+            continue;
+        }
         match std::fs::read(&path) {
             Ok(bytes) => {
                 if sha256_hex(&bytes) != document.sha256 {
@@ -1601,5 +1621,24 @@ mod tests {
         assert!(plan.steps[0].actions.is_empty());
         assert_eq!(plan.steps[0].notes, "references/versions/1.99.0.md");
         assert_eq!(plan.package.name, "rust");
+    }
+
+    #[test]
+    fn verify_documents_rejects_paths_that_escape_the_package() {
+        let dir = scratch("verify-escape");
+        let mut manifest = render(&spec()).unwrap().manifest;
+        // A document that climbs out of the package must be reported missing and
+        // never read, even if a matching file exists just outside it.
+        manifest.documents[0].path = "../escape.txt".to_string();
+        manifest.documents[0].sha256 = sha256_hex(b"secret");
+        let outside = dir.parent().unwrap().join("escape.txt");
+        std::fs::write(&outside, b"seecret").unwrap();
+
+        let integrity = verify_documents(&dir, &manifest);
+        assert!(integrity.missing.contains(&"../escape.txt".to_string()));
+        assert!(integrity.mismatched.is_empty());
+
+        let _ = std::fs::remove_file(&outside);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
