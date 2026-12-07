@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.40.0 - 2026-12-08
+Upgrade packages as MCP resources.
+
+- `resources/list` and `resources/read` are now served: every document of a
+  rendered upgrade package (`SKILL.md`, `references/…`) becomes a resource with
+  a `deps-watch://upgrade/<package>/<path>` URI, so an MCP client reads the
+  notes natively instead of receiving them inside a tool response.
+- `initialize` advertises the `resources` capability. Package directories come
+  from `DEPS_WATCH_UPGRADE_DIRS` (an OS path list) and, when unset, from
+  `./upgrade-skill` if it exists; an unconfigured server returns an empty list,
+  not an error.
+- Reads are restricted to paths listed in the package manifest (absolute and
+  `..` paths rejected) and capped at 1 MiB. Unknown URIs answer `-32602`, an
+  unconfigured package `-32002`.
+
 ## 1.39.0 - 2026-12-08
 Markdown report for PR comments and CI summaries.
 

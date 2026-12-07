@@ -1,8 +1,9 @@
 //! MCP server (JSON-RPC 2.0 over stdio).
 //!
-//! Exposes one tool, `scan_dependencies`, so any MCP client (DSH, Zed, Claude…)
-//! can ask the binary to analyse a project. Requests are handled on worker
-//! threads, so a long scan never blocks `ping` or other in-flight calls.
+//! Exposes two tools (`scan_dependencies`, `upgrade_package`) and, for rendered
+//! upgrade packages, their documents as MCP resources, so any MCP client (DSH,
+//! Zed, Claude…) can read `SKILL.md` and `references/*` natively. Requests are
+//! handled on worker threads, so a long scan never blocks `ping`.
 
 use crate::scan;
 use serde_json::{Value, json};
@@ -20,7 +21,14 @@ const QUEUE_CAPACITY: usize = 64;
 
 /// Methods that are answered on the reader thread: they touch no network and no
 /// shared scan state, so a busy pool must not delay them.
-const FAST_METHODS: &[&str] = &["ping", "initialize", "tools/list"];
+const FAST_METHODS: &[&str] = &["ping", "initialize", "tools/list", "resources/list"];
+
+/// Package directories whose documents are served as MCP resources. Filled
+/// from `DEPS_WATCH_UPGRADE_DIRS` at startup (see [`init_upgrade_dirs_from_env`]).
+static UPGRADE_DIRS: Mutex<Vec<std::path::PathBuf>> = Mutex::new(Vec::new());
+
+/// Longest document a resource read returns, matching the tool's limit.
+const MAX_RESOURCE_BYTES: usize = 1 << 20;
 
 /// Serialize aging-state load/touch/save across worker threads.
 static STATE_LOCK: Mutex<()> = Mutex::new(());
@@ -32,6 +40,7 @@ static STATE_LOCK: Mutex<()> = Mutex::new(());
 /// requests; finished work leaves no state behind.
 pub fn serve() {
     init_cache_from_env();
+    init_upgrade_dirs_from_env();
 
     let workers = std::thread::available_parallelism()
         .map(|x| x.get())
@@ -148,10 +157,10 @@ fn init_cache_from_env() {
 }
 
 fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
-    let result = match method {
+    let result: Result<Value, (i64, String)> = match method {
         "initialize" => Ok(json!({
             "protocolVersion": "2024-11-05",
-            "capabilities": { "tools": {} },
+             "capabilities": { "tools": {}, "resources": {} },
             "serverInfo": { "name": "deps-watch", "version": env!("CARGO_PKG_VERSION") }
         })),
         "tools/list" => Ok(json!({
@@ -195,16 +204,168 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
             }]
         })),
         "tools/call" => Ok(call_tool(params)),
+        "resources/list" => Ok(json!({ "resources": resources_snapshot(&upgrade_dirs()) })),
+        "resources/read" => {
+            let uri = params
+                .and_then(|params| params.get("uri"))
+                .and_then(|uri| uri.as_str());
+            match uri {
+                Some(uri) => read_resource(&upgrade_dirs(), uri),
+                None => Err((-32602, "resources/read needs a `uri`".to_string())),
+            }
+        }
         "ping" => Ok(json!({})),
-        _ => Err(format!("method not found: {method}")),
+        _ => Err((-32601, format!("method not found: {method}"))),
     };
     match result {
         Ok(result) => json!({ "jsonrpc": "2.0", "id": id, "result": result }),
-        Err(message) => json!({
+        Err((code, message)) => json!({
             "jsonrpc": "2.0",
             "id": id,
-            "error": { "code": -32601, "message": message }
+            "error": { "code": code, "message": message }
         }),
+    }
+}
+
+/// Package directories read from `DEPS_WATCH_UPGRADE_DIRS` at startup, plus
+/// `./upgrade-skill` when it exists and the variable is unset.
+fn init_upgrade_dirs_from_env() {
+    let mut dirs: Vec<std::path::PathBuf> = std::env::var_os("DEPS_WATCH_UPGRADE_DIRS")
+        .map(|value| std::env::split_paths(&value).collect())
+        .unwrap_or_default();
+    if dirs.is_empty() {
+        let local = std::path::PathBuf::from(crate::upgrade::DEFAULT_DIR);
+        if local.is_dir() {
+            dirs.push(local);
+        }
+    }
+    dirs.retain(|dir| dir.is_dir());
+    if let Ok(mut current) = UPGRADE_DIRS.lock() {
+        *current = dirs;
+    }
+}
+
+fn upgrade_dirs() -> Vec<std::path::PathBuf> {
+    UPGRADE_DIRS
+        .lock()
+        .map(|dirs| dirs.clone())
+        .unwrap_or_default()
+}
+
+/// Every document of every package as an MCP resource.
+pub(crate) fn resources_snapshot(dirs: &[std::path::PathBuf]) -> Vec<Value> {
+    let mut out = Vec::new();
+    for dir in dirs {
+        let Ok(manifest) = crate::upgrade::read_manifest(dir) else {
+            continue;
+        };
+        let slug = package_slug(&manifest.package.name);
+        for document in &manifest.documents {
+            out.push(json!({
+                "uri": format!("deps-watch://upgrade/{slug}/{}", document.path),
+                "name": document.path,
+                "title": format!(
+                    "{} {} → {}: {}",
+                    manifest.package.name, manifest.range.from, manifest.range.to, document.path
+                ),
+                "description": format!(
+                    "{} upgrade knowledge ({} → {})",
+                    manifest.package.name, manifest.range.from, manifest.range.to
+                ),
+                "mimeType": mime_for(&document.path),
+            }));
+        }
+    }
+    out
+}
+
+/// Read one resource; only paths listed in the package manifest are served.
+pub(crate) fn read_resource(
+    dirs: &[std::path::PathBuf],
+    uri: &str,
+) -> Result<Value, (i64, String)> {
+    let rest = uri
+        .strip_prefix("deps-watch://upgrade/")
+        .ok_or_else(|| (-32602, format!("unsupported resource uri: {uri}")))?;
+    let (package, path) = rest
+        .split_once('/')
+        .ok_or_else(|| (-32602, format!("resource uri needs a document: {uri}")))?;
+
+    for dir in dirs {
+        let Ok(manifest) = crate::upgrade::read_manifest(dir) else {
+            continue;
+        };
+        if package_slug(&manifest.package.name) != package {
+            continue;
+        }
+        let Some(document) = manifest
+            .documents
+            .iter()
+            .find(|document| document.path == path)
+        else {
+            return Err((
+                -32602,
+                format!(
+                    "`{path}` is not listed in the {} manifest",
+                    manifest.package.name
+                ),
+            ));
+        };
+        let relative = std::path::Path::new(&document.path);
+        if relative.is_absolute()
+            || relative
+                .components()
+                .any(|part| matches!(part, std::path::Component::ParentDir))
+        {
+            return Err((-32602, format!("unsafe document path `{path}`")));
+        }
+        let file = dir.join(relative);
+        let text = std::fs::read_to_string(&file)
+            .map_err(|e| (-32603, format!("{}: {e}", file.display())))?;
+        if text.len() > MAX_RESOURCE_BYTES {
+            return Err((
+                -32603,
+                format!("`{path}` is larger than {MAX_RESOURCE_BYTES} bytes"),
+            ));
+        }
+        return Ok(json!({
+            "contents": [{ "uri": uri, "mimeType": mime_for(path), "text": text }]
+        }));
+    }
+
+    Err((
+        -32002,
+        format!("no upgrade package `{package}` is configured"),
+    ))
+}
+
+/// A uri-safe form of a package name.
+fn package_slug(name: &str) -> String {
+    let mut out = String::with_capacity(name.len());
+    for character in name.chars() {
+        if character.is_ascii_alphanumeric() {
+            out.push(character.to_ascii_lowercase());
+        } else if !out.ends_with('-') && !out.is_empty() {
+            out.push('-');
+        }
+    }
+    while out.ends_with('-') {
+        out.pop();
+    }
+    if out.is_empty() {
+        "upgrade".to_string()
+    } else {
+        out
+    }
+}
+
+fn mime_for(path: &str) -> &'static str {
+    if path.ends_with(".md") {
+        "text/markdown"
+    } else if path.ends_with(".json") {
+        "application/json"
+    } else {
+        "text/plain"
     }
 }
 
@@ -689,6 +850,70 @@ mod tests {
             "{out}"
         );
         let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn resources_list_and_read_a_package() {
+        let dir = rendered_package("upgrade-resources");
+        let dirs = vec![dir.clone()];
+
+        let resources = resources_snapshot(&dirs);
+        assert_eq!(resources.len(), 4, "{}", Value::Array(resources.clone()));
+        let skill = resources
+            .iter()
+            .find(|resource| resource["name"] == "SKILL.md")
+            .expect("SKILL.md is listed");
+        assert_eq!(skill["uri"], "deps-watch://upgrade/demo-toolchain/SKILL.md");
+        assert_eq!(skill["mimeType"], "text/markdown");
+
+        let uri = skill["uri"].as_str().unwrap();
+        let read = read_resource(&dirs, uri).unwrap();
+        assert_eq!(read["contents"][0]["uri"], uri);
+        assert!(
+            read["contents"][0]["text"]
+                .as_str()
+                .unwrap()
+                .contains("# demo-toolchain: 1.99.0 → 1.100.0")
+        );
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn resources_reject_unknown_uris_and_documents() {
+        let dir = rendered_package("upgrade-resources-bad");
+        let dirs = vec![dir.clone()];
+
+        let unknown_scheme = read_resource(&dirs, "https://example.com/x").unwrap_err();
+        assert_eq!(unknown_scheme.0, -32602);
+
+        let unknown_doc =
+            read_resource(&dirs, "deps-watch://upgrade/demo-toolchain/nope.md").unwrap_err();
+        assert_eq!(unknown_doc.0, -32602);
+        assert!(unknown_doc.1.contains("not listed"), "{}", unknown_doc.1);
+
+        // A package that is not configured, and no dirs at all.
+        assert_eq!(
+            read_resource(&dirs, "deps-watch://upgrade/other/SKILL.md")
+                .unwrap_err()
+                .0,
+            -32002
+        );
+        assert!(resources_snapshot(&[]).is_empty());
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn initialize_advertises_tools_and_resources() {
+        let reply = handle_request("initialize", json!(1), None);
+        assert_eq!(reply["result"]["capabilities"]["tools"], json!({}));
+        assert_eq!(reply["result"]["capabilities"]["resources"], json!({}));
+
+        // No packages configured: an empty list, not an error.
+        let listed = handle_request("resources/list", json!(2), None);
+        assert!(listed["result"]["resources"].is_array());
+
+        let missing = handle_request("resources/read", json!(3), None);
+        assert_eq!(missing["error"]["code"], -32602);
     }
 
     #[test]

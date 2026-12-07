@@ -438,6 +438,12 @@ wrapper around the report, and its token comes from the CI secret store.
   `offline`: returns the manifest of a rendered upgrade package, optionally one
   document's text (`SKILL.md`, `references/availability.md`, …) and a local
   integrity check, so an agent can follow the notes without shell access.
+
+Rendered upgrade packages are also served as **MCP resources**: each document
+becomes `deps-watch://upgrade/<package>/<path>` and is read with
+`resources/read`, so a client can list `SKILL.md` and `references/*` natively.
+Package directories are read from `DEPS_WATCH_UPGRADE_DIRS` (an OS path list)
+and, when unset, from `./upgrade-skill` if it exists.
 Requests are served on a bounded worker pool; `ping`, `initialize` and
 `tools/list` are answered on the reader thread, so they stay responsive even
 while every worker is busy scanning. The queue holds 64 pending requests, after
