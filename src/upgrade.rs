@@ -1386,6 +1386,15 @@ pub fn current_stable(
                 ..Default::default()
             },
         )?)),
+        "ruby" => Ok(Some(crate::upgrade_ruby::current_stable(
+            &crate::upgrade_ruby::Options {
+                cache_dir: cache_dir.map(Path::to_path_buf),
+                offline,
+                refresh,
+                quiet,
+                ..Default::default()
+            },
+        )?)),
         _ => Ok(None),
     }
 }

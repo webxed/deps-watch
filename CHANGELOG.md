@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.52.0 - 2026-12-08
+Ruby upgrade adapter.
+
+- `deps-watch upgrade ruby` builds a package from the ruby-lang.org releases
+  table and each minor's `NEWS.md`. One release per minor (`3.3`, `3.4`,
+  `4.0`, …); the "Language changes" bullets become upgrade actions, the
+  "Compatibility issues" bullets become the compatibility list, and the full
+  `NEWS.md` is the notes.
+-  `--from` may come from a project pin: `.ruby-version`, `Gemfile` (`ruby`
+  line) or `.tool-versions`; `--to` defaults to the current stable minor.
+- Sharing the existing cache, `--offline` and `--refresh`, without more than
+  the one releases page and per-minor NEWS files; preview releases are skipped.
+  The adapter is wired into `upgrade check` drift detection as ecosystem
+  `ruby`.
+
 ## 1.51.0 - 2026-12-08
 PHP upgrade adapter.
 

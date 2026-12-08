@@ -751,7 +751,7 @@ never serves stale versions.
 `deps-watch upgrade <spec.json>` turns release notes into an offline package an
 agent can follow while moving one version range at a time. The spec is
 ecosystem-neutral: an adapter fills it for Rust, Python, Node, Go, the JDK, .NET,
-PHP or an internal platform, and the same renderer emits:
+PHP, Ruby or an internal platform, and the same renderer emits:
 
 | Path | Content |
 |---|---|
@@ -981,6 +981,32 @@ patch (version, date, security tag, support status) and link the per-release
 page. `--from` may come from `.php-version` or `composer.json`
 (`config.platform.php`, then `require.php`) with `--project`. The pages are
 cached; `--offline` rebuilds from the cache.
+
+### Ruby adapter
+
+```bash
+# Ruby minors: move from 3.3 to 4.0
+deps-watch upgrade ruby --from 3.3 --to 4.0 --out ./ruby-upgrade
+
+# or start from the minor the project pins
+# (.ruby-version, Gemfile ruby line or .tool-versions)
+deps-watch upgrade ruby --project . --to latest --out ./ruby-upgrade
+```
+
+Ruby is upgraded by *minor* (`3.3` → `4.0`), so each minor in the range becomes
+one release carrying that minor's latest patch date. Two sources drive it:
+
+| Source | Becomes |
+|---|---|
+| `ruby-lang.org/en/downloads/releases/` table | each minor's latest patch and date, and the stable minor |
+| `ruby/ruby` `ruby_<major>_<minor>` branch `NEWS.md` — "Language changes" | per-release highlights |
+| the same `NEWS.md` — "Compatibility issues" | the compatibility list |
+| the whole `NEWS.md` | the notes |
+
+Preview releases (`4.1.0-preview1`) are skipped. `--from` may come from
+`.ruby-version`, a `Gemfile` `ruby` line or `.tool-versions` with `--project`;
+`--to` defaults to the current stable minor. The pages are cached; `--offline`
+rebuilds from the cache.
 
 ### Checking a package
 

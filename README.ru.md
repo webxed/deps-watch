@@ -744,8 +744,8 @@ incremental: 12 reused, 0 scanned
 
 `deps-watch upgrade <spec.json>` превращает release notes в офлайн-пакет, по
 которому агент проводит обновление по одному диапазону версий. Spec не зависит
-от экосистемы: адаптер заполняет его для Rust, Python, Node, Go, JDK, .NET, PHP
-или внутренней платформы, а общий рендерер выдаёт:
+от экосистемы: адаптер заполняет его для Rust, Python, Node, Go, JDK, .NET, PHP,
+Ruby или внутренней платформы, а общий рендерер выдаёт:
 
 | Путь | Содержимое |
 |---|---|
@@ -972,6 +972,33 @@ PHP обновляется по *минорам* (`8.2` → `8.4`), поэтом
 `--from` может браться из `.php-version` или `composer.json`
 (`config.platform.php`, затем `require.php`) с `--project`. Страницы
 кэшируются; `--offline` пересобирает из кэша.
+
+### Адаптер Ruby
+
+```bash
+# миноры Ruby: переход с 3.3 на 4.0
+deps-watch upgrade ruby --from 3.3 --to 4.0 --out ./ruby-upgrade
+
+# или стартовать с минора, закреплённого в проекте
+# (.ruby-version, строка ruby в Gemfile или .tool-versions)
+deps-watch upgrade ruby --project . --to latest --out ./ruby-upgrade
+```
+
+Ruby обновляется по *минорам* (`3.3` → `4.0`), поэтому каждый минор диапазона
+становится отдельным релизом с датой последнего патча этого минора. Всё берётся
+из двух источников:
+
+| Источник | Куда попадает |
+|---|---|
+| таблица `ruby-lang.org/en/downloads/releases/` | последний патч и дата каждого минора, stable-минор |
+| `NEWS.md` ветки `ruby_<major>_<minor>` в `ruby/ruby` — «Language changes» | highlights релиза |
+| тот же `NEWS.md` — «Compatibility issues» | список compatibility |
+| весь `NEWS.md` | notes |
+
+Preview-релизы (`4.1.0-preview1`) пропускаются. `--from` может браться из
+`.ruby-version`, строки `ruby` в `Gemfile` или `.tool-versions` с `--project`;
+`--to` по умолчанию — текущий stable-минор. Страницы кэшируются; `--offline`
+пересобирает из кэша.
 
 ### Проверка пакета
 

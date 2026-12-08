@@ -25,7 +25,8 @@ pub struct Detected {
 /// Find the version `project` pins for `ecosystem`.
 ///
 /// The ecosystem string matches the upgrade-package ecosystems (`rust`, `go`,
-/// `node`, `python`, `java`, `dotnet`, `php`); anything else returns `None`.
+/// `node`, `python`, `java`, `dotnet`, `php`, `ruby`); anything else returns
+/// `None`.
 pub fn detect(project: &Path, ecosystem: &str) -> Option<Detected> {
     match ecosystem {
         "rust" => rust(project),
@@ -35,6 +36,7 @@ pub fn detect(project: &Path, ecosystem: &str) -> Option<Detected> {
         "java" => java(project),
         "dotnet" => dotnet(project),
         "php" => php(project),
+        "ruby" => ruby(project),
         _ => None,
     }
 }
@@ -408,6 +410,73 @@ fn php(project: &Path) -> Option<Detected> {
     None
 }
 
+/// The Ruby minor a project targets, from `.ruby-version`, `Gemfile` or
+/// `.tool-versions`.
+fn ruby(project: &Path) -> Option<Detected> {
+    if let Some(text) = read(&project.join(".ruby-version"))
+        && let Some(version) = first_version(&text)
+        && let Some(minor) = channel_of(&version)
+    {
+        return Some(Detected {
+            version: minor,
+            manifest: ".ruby-version".to_string(),
+        });
+    }
+    if let Some(text) = read(&project.join("Gemfile"))
+        && let Some(minor) = gemfile_ruby(&text)
+    {
+        return Some(Detected {
+            version: minor,
+            manifest: "Gemfile".to_string(),
+        });
+    }
+    if let Some(text) = read(&project.join(".tool-versions"))
+        && let Some(minor) = tool_versions_ruby(&text)
+    {
+        return Some(Detected {
+            version: minor,
+            manifest: ".tool-versions".to_string(),
+        });
+    }
+    None
+}
+
+/// The `ruby "3.4.1"` line of a `Gemfile`.
+fn gemfile_ruby(text: &str) -> Option<String> {
+    for line in text.lines() {
+        let trimmed = line.trim();
+        let Some(rest) = trimmed.strip_prefix("ruby") else {
+            continue;
+        };
+        let separated = rest.is_empty() || rest.starts_with([' ', '\t', '"', '\'']);
+        if !separated {
+            continue;
+        }
+        if let Some(version) = first_version(rest)
+            && let Some(minor) = channel_of(&version)
+        {
+            return Some(minor);
+        }
+    }
+    None
+}
+
+/// The `ruby 3.4.1` line of an asdf `.tool-versions`.
+fn tool_versions_ruby(text: &str) -> Option<String> {
+    for line in text.lines() {
+        let mut parts = line.split_whitespace();
+        if parts.next() != Some("ruby") {
+            continue;
+        }
+        if let Some(version) = parts.next()
+            && let Some(minor) = channel_of(version)
+        {
+            return Some(minor);
+        }
+    }
+    None
+}
+
 /// The text inside the first `<tag>…</tag>` pair, trimmed.
 fn tag_value(xml: &str, tag: &str) -> Option<String> {
     let open = format!("<{tag}>");
@@ -682,6 +751,52 @@ mod tests {
             Some(Detected {
                 version: "8.1".to_string(),
                 manifest: "composer.json".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn ruby_reads_ruby_version_file() {
+        let dir = scratch("ruby-version");
+        std::fs::write(dir.join(".ruby-version"), "3.4.1\n").unwrap();
+        assert_eq!(
+            detect(&dir, "ruby"),
+            Some(Detected {
+                version: "3.4".to_string(),
+                manifest: ".ruby-version".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn ruby_reads_gemfile() {
+        let dir = scratch("ruby-gemfile");
+        std::fs::write(
+            dir.join("Gemfile"),
+            "source 'https://rubygems.org'\nruby \"3.3.9\"\n",
+        )
+        .unwrap();
+        assert_eq!(
+            detect(&dir, "ruby"),
+            Some(Detected {
+                version: "3.3".to_string(),
+                manifest: "Gemfile".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn ruby_reads_tool_versions() {
+        let dir = scratch("ruby-tool-versions");
+        std::fs::write(dir.join(".tool-versions"), "nodejs 20.0.0\nruby 3.4.1\n").unwrap();
+        assert_eq!(
+            detect(&dir, "ruby"),
+            Some(Detected {
+                version: "3.4".to_string(),
+                manifest: ".tool-versions".to_string(),
             })
         );
         let _ = std::fs::remove_dir_all(&dir);

@@ -34,6 +34,7 @@ pub mod upgrade_jdk;
 pub mod upgrade_node;
 pub mod upgrade_php;
 pub mod upgrade_python;
+pub mod upgrade_ruby;
 pub mod upgrade_rust;
 pub mod usage;
 pub mod waivers;
