@@ -92,6 +92,8 @@ $projects = @(
     [pscustomobject]@{ Slug='dart-flutter';          Name='flutter/flutter';       Ecosystem='Dart';       Url='https://github.com/flutter/flutter' }
     [pscustomobject]@{ Slug='csharp-powertoys';      Name='microsoft/PowerToys';   Ecosystem='C#';         Url='https://github.com/microsoft/PowerToys' }
     [pscustomobject]@{ Slug='java-hello-algo';       Name='krahets/hello-algo';    Ecosystem='Java';       Url='https://github.com/krahets/hello-algo' }
+    [pscustomobject]@{ Slug='php-composer';          Name='composer/composer';     Ecosystem='PHP';        Url='https://github.com/composer/composer' }
+    [pscustomobject]@{ Slug='ruby-sinatra';          Name='sinatra/sinatra';       Ecosystem='Ruby';       Url='https://github.com/sinatra/sinatra' }
 )
 
 if ($Only) {

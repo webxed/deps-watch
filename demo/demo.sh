@@ -100,6 +100,8 @@ PROJECTS=(
   "dart-flutter|flutter/flutter|Dart|https://github.com/flutter/flutter"
   "csharp-powertoys|microsoft/PowerToys|C#|https://github.com/microsoft/PowerToys"
   "java-hello-algo|krahets/hello-algo|Java|https://github.com/krahets/hello-algo"
+  "php-composer|composer/composer|PHP|https://github.com/composer/composer"
+  "ruby-sinatra|sinatra/sinatra|Ruby|https://github.com/sinatra/sinatra"
 )
 
 if [ -n "$ONLY" ]; then

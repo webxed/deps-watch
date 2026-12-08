@@ -1,9 +1,11 @@
 # Demo: deps-watch against real projects
 
 A reproducible run of `deps-watch` over popular open-source projects — one per
-ecosystem, all shallow-cloned from the
+ecosystem, shallow-cloned with no history so the demo stays about *the tool*.
+Most come from the
 [Top-100 by stars](https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md)
-list so the demo stays about *the tool*, not about cloning history.
+list; PHP and Ruby use the standard repositories the testbed also relies on,
+since neither appears near the top of that ranking.
 
 Reports live in [`reports/`](reports/): one directory per project plus
 portfolio-level output.
@@ -63,10 +65,12 @@ used, so a later run can be compared against it.
 | Dart | [flutter/flutter](https://github.com/flutter/flutter) | `pubspec.yaml` |
 | C# | [microsoft/PowerToys](https://github.com/microsoft/PowerToys) | many `.csproj` files |
 | Java | [krahets/hello-algo](https://github.com/krahets/hello-algo) | `pom.xml` under `codes/java` |
+| PHP | [composer/composer](https://github.com/composer/composer) | `composer.json` |
+| Ruby | [sinatra/sinatra](https://github.com/sinatra/sinatra) | `Gemfile` + gemspec |
 
-Not every ecosystem appears in the Top-100 (there is no PHP, Ruby or C# project
-near the top), so the list is a compromise: it covers the languages the ranking
-actually offers.
+PHP and Ruby do not appear near the top of the ranking, so they use the same
+standard repositories as the testbed. Together with C# this makes the demo span
+every ecosystem the tool scans.
 
 ## Notes and limits
 
