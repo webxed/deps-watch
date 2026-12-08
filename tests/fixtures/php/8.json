@@ -1,0 +1,8 @@
+{
+  "8.2.0": { "date": "08 Dec 2022", "tags": [] },
+  "8.2.29": { "date": "19 Dec 2024", "tags": ["security"] },
+  "8.3.0": { "date": "23 Nov 2023", "tags": [] },
+  "8.3.14": { "date": "19 Dec 2024", "tags": ["security"] },
+  "8.4.0": { "date": "21 Nov 2024", "tags": [] },
+  "8.4.1": { "date": "19 Dec 2024", "tags": ["security"] }
+}

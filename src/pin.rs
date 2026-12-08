@@ -25,7 +25,7 @@ pub struct Detected {
 /// Find the version `project` pins for `ecosystem`.
 ///
 /// The ecosystem string matches the upgrade-package ecosystems (`rust`, `go`,
-/// `node`, `python`, `java`, `dotnet`); anything else returns `None`.
+/// `node`, `python`, `java`, `dotnet`, `php`); anything else returns `None`.
 pub fn detect(project: &Path, ecosystem: &str) -> Option<Detected> {
     match ecosystem {
         "rust" => rust(project),
@@ -34,6 +34,7 @@ pub fn detect(project: &Path, ecosystem: &str) -> Option<Detected> {
         "python" => python(project),
         "java" => java(project),
         "dotnet" => dotnet(project),
+        "php" => php(project),
         _ => None,
     }
 }
@@ -372,6 +373,41 @@ fn framework_channel(moniker: &str) -> Option<String> {
     channel_of(rest)
 }
 
+/// The PHP minor a project targets, from `.php-version` then `composer.json`.
+fn php(project: &Path) -> Option<Detected> {
+    if let Some(text) = read(&project.join(".php-version")) {
+        let version = clean(text.lines().next().unwrap_or(""));
+        if let Some(minor) = channel_of(&version) {
+            return Some(Detected {
+                version: minor,
+                manifest: ".php-version".to_string(),
+            });
+        }
+    }
+    let text = read(&project.join("composer.json"))?;
+    let value: serde_json::Value = serde_json::from_str(&text).ok()?;
+    let platform = value
+        .get("config")
+        .and_then(|config| config.get("platform"))
+        .and_then(|platform| platform.get("php"))
+        .and_then(|version| version.as_str());
+    let require = value
+        .get("require")
+        .and_then(|require| require.get("php"))
+        .and_then(|version| version.as_str());
+    for raw in platform.into_iter().chain(require) {
+        if let Some(version) = first_version(raw)
+            && let Some(minor) = channel_of(&version)
+        {
+            return Some(Detected {
+                version: minor,
+                manifest: "composer.json".to_string(),
+            });
+        }
+    }
+    None
+}
+
 /// The text inside the first `<tag>…</tag>` pair, trimmed.
 fn tag_value(xml: &str, tag: &str) -> Option<String> {
     let open = format!("<{tag}>");
@@ -616,6 +652,38 @@ mod tests {
         )
         .unwrap();
         assert_eq!(detect(&dir, "dotnet"), None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn php_reads_php_version_file() {
+        let dir = scratch("php-version");
+        std::fs::write(dir.join(".php-version"), "8.3.1\n").unwrap();
+        assert_eq!(
+            detect(&dir, "php"),
+            Some(Detected {
+                version: "8.3".to_string(),
+                manifest: ".php-version".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn php_reads_composer_constraint() {
+        let dir = scratch("php-composer");
+        std::fs::write(
+            dir.join("composer.json"),
+            "{\"require\":{\"php\":\">=8.1\"}}",
+        )
+        .unwrap();
+        assert_eq!(
+            detect(&dir, "php"),
+            Some(Detected {
+                version: "8.1".to_string(),
+                manifest: "composer.json".to_string(),
+            })
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 

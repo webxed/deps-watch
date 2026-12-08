@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.51.0 - 2026-12-08
+PHP upgrade adapter.
+
+- `deps-watch upgrade php` builds a package from the php.net release JSON. One
+  release per minor (`8.2`, `8.3`, `8.4`, …), carrying that minor's latest
+  patch; notes record the version, date, security tag and support status, and
+  link the release-notes page.
+- `--from` may come from a project pin: `.php-version` or `composer.json`
+  (`config.platform.php`, then `require.php`); `--to` defaults to the current
+  stable minor.
+- Sharing the existing cache, `--offline` and `--refresh`, no HTML scraping; the
+  adapter is wired into `upgrade check` drift detection as ecosystem `php`.
+
 ## 1.50.1 - 2026-12-08
 Help text.
 

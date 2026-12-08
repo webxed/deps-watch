@@ -750,8 +750,8 @@ never serves stale versions.
 
 `deps-watch upgrade <spec.json>` turns release notes into an offline package an
 agent can follow while moving one version range at a time. The spec is
-ecosystem-neutral: an adapter fills it for Rust, Python, Node, Go, the JDK, .NET
-or an internal platform, and the same renderer emits:
+ecosystem-neutral: an adapter fills it for Rust, Python, Node, Go, the JDK, .NET,
+PHP or an internal platform, and the same renderer emits:
 
 | Path | Content |
 |---|---|
@@ -954,6 +954,33 @@ The release metadata carries no changelog text, so the notes are synthesized
 from these fields and `--to` defaults to the highest channel still in active
 support. `--from` may come from `global.json` or a `.csproj` `TargetFramework`
 with `--project`. The page is cached; `--offline` rebuilds from the cache.
+
+### PHP adapter
+
+```bash
+# PHP minors: move from 8.2 to 8.4
+deps-watch upgrade php --from 8.2 --to 8.4 --out ./php-upgrade
+
+# or start from the minor the project pins
+# (.php-version or composer.json require.php)
+deps-watch upgrade php --project . --to latest --out ./php-upgrade
+```
+
+PHP is upgraded by *minor* (`8.2` → `8.4`), so each minor in the range becomes
+one release carrying that minor's latest patch. Two structured JSON documents
+drive it — nothing is scraped:
+
+| Part of the JSON | Becomes |
+|---|---|
+| `index.php?json` (per-major latest, `supported_versions`) | the stable minor and support status |
+| `index.php?json&version=8&max=1000` (every 8.x release) | the version, date and `security` tag |
+| the latest patch of each minor | notes and checklist items |
+
+The release JSON carries no changelog text, so the notes are synthesized from the
+patch (version, date, security tag, support status) and link the per-release
+page. `--from` may come from `.php-version` or `composer.json`
+(`config.platform.php`, then `require.php`) with `--project`. The pages are
+cached; `--offline` rebuilds from the cache.
 
 ### Checking a package
 

@@ -744,8 +744,8 @@ incremental: 12 reused, 0 scanned
 
 `deps-watch upgrade <spec.json>` превращает release notes в офлайн-пакет, по
 которому агент проводит обновление по одному диапазону версий. Spec не зависит
-от экосистемы: адаптер заполняет его для Rust, Python, Node, Go, JDK, .NET или
-внутренней платформы, а общий рендерер выдаёт:
+от экосистемы: адаптер заполняет его для Rust, Python, Node, Go, JDK, .NET, PHP
+или внутренней платформы, а общий рендерер выдаёт:
 
 | Путь | Содержимое |
 |---|---|
@@ -945,6 +945,33 @@ deps-watch upgrade dotnet --project . --to latest --out ./dotnet-upgrade
 полей, а `--to` по умолчанию — последний канал, всё ещё в активной поддержке.
 `--from` может браться из `global.json` или `TargetFramework` в `.csproj` с
 `--project`. Страница кэшируется; `--offline` пересобирает из кэша.
+
+### Адаптер PHP
+
+```bash
+# миноры PHP: переход с 8.2 на 8.4
+deps-watch upgrade php --from 8.2 --to 8.4 --out ./php-upgrade
+
+# или стартовать с минора, закреплённого в проекте
+# (.php-version или require.php в composer.json)
+deps-watch upgrade php --project . --to latest --out ./php-upgrade
+```
+
+PHP обновляется по *минорам* (`8.2` → `8.4`), поэтому каждый минор диапазона
+становится отдельным релизом с последним патчем этого минора. Всё берётся из
+двух структурных JSON-документов — HTML не парсится:
+
+| Часть JSON | Куда попадает |
+|---|---|
+| `index.php?json` (последний релиз мажора, `supported_versions`) | stable-минор и статус поддержки |
+| `index.php?json&version=8&max=1000` (все релизы 8.x) | версия, дата и тег `security` |
+| последний патч каждого минора | notes и пункты чеклиста |
+
+В JSON релиза нет текста changelog, поэтому notes синтезируются из патча
+(версия, дата, тег security, статус поддержки) и ссылаются на страницу релиза.
+`--from` может браться из `.php-version` или `composer.json`
+(`config.platform.php`, затем `require.php`) с `--project`. Страницы
+кэшируются; `--offline` пересобирает из кэша.
 
 ### Проверка пакета
 
