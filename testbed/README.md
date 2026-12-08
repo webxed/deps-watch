@@ -43,6 +43,10 @@ testbed/fetch.sh
 # 2. Assert parsing/ecosystem coverage (offline).
 cargo test --test testbed -- --ignored --nocapture
 
+# 2b. Optional: verify the upgrade adapters against live sources (network).
+TESTBED_UPGRADE=1 cargo test --test testbed \
+  upgrade_live_adapters_build_packages -- --ignored --nocapture
+
 # 3. Optional: produce JSON reports for manual review.
 testbed/run.sh --label 1.x
 ```
@@ -82,8 +86,13 @@ exercised against different dependency versions, not only the latest trees.
   the lockfile graph (`--transitive`), license denial and the SARIF/HTML
   exports, all against the real OSV, crates.io, npm and PyPI endpoints. The
   assertions are deterministic model invariants, not fixed live data.
+- `TESTBED_UPGRADE=1` builds a live upgrade package for every adapter (Rust,
+  Python, Node, Go, JDK, .NET, PHP, Ruby) from the real release sources and
+  asserts the package is non-empty, strictly ordered and renders a `SKILL.md`.
+  It needs no corpus — network only; assertions are model invariants, not fixed
+  versions.
 
-All three are off by default so a partial fetch stays usable and a plain run
+All four are off by default so a partial fetch stays usable and a plain run
 stays offline.
 
 ## Updating pins

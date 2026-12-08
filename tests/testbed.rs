@@ -17,11 +17,13 @@
 //! - `TESTBED_STRICT` `1` requires every pinned project to be present
 //! - `TESTBED_ONLINE` `1` also runs registry lookups through `scan::run`
 //! - `TESTBED_AUDIT`  `1` runs the live `--audit` checks (network; heavier)
+//! - `TESTBED_UPGRADE` `1` builds a live upgrade package per adapter (network)
 
 use deps_watch::audit::{Kind, Report as AuditReport};
 use deps_watch::export;
 use deps_watch::manifest;
 use deps_watch::scan::{self, Options};
+use deps_watch::upgrade::Spec;
 use std::collections::{BTreeSet, HashSet};
 use std::env;
 use std::path::{Path, PathBuf};
@@ -794,4 +796,222 @@ fn audit_live_exports_carry_audit_findings() {
         audit.findings.len(),
         audit.licenses.len()
     );
+}
+
+// ---------------------------------------------------------------------------
+// Live upgrade checks (`TESTBED_UPGRADE=1`).
+//
+// These hit the real release sources for every adapter and assert deterministic
+// properties of the neutral package, not specific live versions: the current
+// stable is non-empty, a one-release range builds a spec whose releases are
+// non-empty and strictly increasing, and the spec renders a `SKILL.md`. Because
+// nothing pins an exact version, the checks stay green as releases move.
+
+/// Every adapter covered by the live upgrade smoke.
+const UPGRADE_ECOSYSTEMS: [&str; 8] = [
+    "rust", "python", "node", "go", "jdk", "dotnet", "php", "ruby",
+];
+
+fn upgrade_live_enabled() -> bool {
+    flag("TESTBED_UPGRADE")
+}
+
+/// A version just below `stable`, used to keep the live range to one release.
+///
+/// Handles majors (`24`), major.minor (`3.14`, `4.0`) and full versions
+/// (`1.85.0`): a `0` minor steps to `<major-1>.999`, so only the stable minor
+/// stays in range.
+fn one_below(stable: &str) -> Option<String> {
+    let parts: Vec<&str> = stable.split('.').collect();
+    match parts.as_slice() {
+        [major] => major
+            .parse::<u64>()
+            .ok()?
+            .checked_sub(1)
+            .map(|m| m.to_string()),
+        [major, minor, ..] => {
+            let major = major.parse::<u64>().ok()?;
+            let minor = minor.parse::<u64>().ok()?;
+            if minor == 0 {
+                Some(format!("{}.999", major.checked_sub(1)?))
+            } else {
+                Some(format!("{major}.{}", minor - 1))
+            }
+        }
+        _ => None,
+    }
+}
+
+/// Compare two version strings numerically, component by component.
+fn version_cmp(a: &str, b: &str) -> std::cmp::Ordering {
+    fn parts(s: &str) -> Vec<u64> {
+        s.split(|c: char| !c.is_ascii_digit())
+            .filter(|p| !p.is_empty())
+            .filter_map(|p| p.parse().ok())
+            .collect()
+    }
+    parts(a).cmp(&parts(b))
+}
+
+/// Fetch the live stable version and build a one-release spec for `ecosystem`.
+fn live_upgrade_build(ecosystem: &str) -> Result<(Spec, String), String> {
+    use deps_watch::{
+        upgrade_dotnet, upgrade_go, upgrade_jdk, upgrade_node, upgrade_php, upgrade_python,
+        upgrade_ruby, upgrade_rust,
+    };
+
+    match ecosystem {
+        "rust" => {
+            let stable = upgrade_rust::current_stable(&upgrade_rust::Options::default())?;
+            let from = one_below(&stable).ok_or("cannot derive a lower Rust version")?;
+            let opts = upgrade_rust::Options {
+                from: Some(from),
+                quiet: true,
+                ..Default::default()
+            };
+            Ok((upgrade_rust::build(&opts)?, stable))
+        }
+        "python" => {
+            let stable = upgrade_python::current_stable(&upgrade_python::Options::default())?;
+            let from = one_below(&stable).ok_or("cannot derive a lower Python version")?;
+            let opts = upgrade_python::Options {
+                from: Some(from),
+                quiet: true,
+                ..Default::default()
+            };
+            Ok((upgrade_python::build(&opts)?, stable))
+        }
+        "node" => {
+            let stable = upgrade_node::current_stable(&upgrade_node::Options::default())?;
+            let from = one_below(&stable).ok_or("cannot derive a lower Node.js major")?;
+            let opts = upgrade_node::Options {
+                from: Some(from),
+                quiet: true,
+                ..Default::default()
+            };
+            Ok((upgrade_node::build(&opts)?, stable))
+        }
+        "go" => {
+            let stable = upgrade_go::current_stable(&upgrade_go::Options::default())?;
+            let from = one_below(&stable).ok_or("cannot derive a lower Go version")?;
+            let opts = upgrade_go::Options {
+                from: Some(from),
+                quiet: true,
+                ..Default::default()
+            };
+            Ok((upgrade_go::build(&opts)?, stable))
+        }
+        "jdk" => {
+            let stable = upgrade_jdk::current_stable(&upgrade_jdk::Options::default())?;
+            let from = one_below(&stable).ok_or("cannot derive a lower JDK major")?;
+            let opts = upgrade_jdk::Options {
+                from: Some(from),
+                quiet: true,
+                ..Default::default()
+            };
+            Ok((upgrade_jdk::build(&opts)?, stable))
+        }
+        "dotnet" => {
+            let stable = upgrade_dotnet::current_stable(&upgrade_dotnet::Options::default())?;
+            let from = one_below(&stable).ok_or("cannot derive a lower .NET channel")?;
+            let opts = upgrade_dotnet::Options {
+                from: Some(from),
+                quiet: true,
+                ..Default::default()
+            };
+            Ok((upgrade_dotnet::build(&opts)?, stable))
+        }
+        "php" => {
+            let stable = upgrade_php::current_stable(&upgrade_php::Options::default())?;
+            let from = one_below(&stable).ok_or("cannot derive a lower PHP minor")?;
+            let opts = upgrade_php::Options {
+                from: Some(from),
+                quiet: true,
+                ..Default::default()
+            };
+            Ok((upgrade_php::build(&opts)?, stable))
+        }
+        "ruby" => {
+            let stable = upgrade_ruby::current_stable(&upgrade_ruby::Options::default())?;
+            let from = one_below(&stable).ok_or("cannot derive a lower Ruby minor")?;
+            let opts = upgrade_ruby::Options {
+                from: Some(from),
+                quiet: true,
+                ..Default::default()
+            };
+            Ok((upgrade_ruby::build(&opts)?, stable))
+        }
+        other => Err(format!("unknown upgrade ecosystem {other}")),
+    }
+}
+
+/// The `ecosystem` an adapter writes into its spec. Most match the CLI key;
+/// the JDK adapter calls its ecosystem `java`.
+fn spec_ecosystem(adapter: &str) -> &str {
+    match adapter {
+        "jdk" => "java",
+        "rust" => "rust",
+        "python" => "python",
+        "node" => "node",
+        "go" => "go",
+        "dotnet" => "dotnet",
+        "php" => "php",
+        "ruby" => "ruby",
+        other => other,
+    }
+}
+
+/// Assert the invariants every adapter's live spec must satisfy.
+fn assert_upgrade_spec(ecosystem: &str, spec: &Spec, stable: &str) {
+    assert!(
+        !stable.trim().is_empty(),
+        "{ecosystem}: current stable is empty"
+    );
+    assert_eq!(
+        spec.ecosystem,
+        spec_ecosystem(ecosystem),
+        "{ecosystem}: spec ecosystem mismatch"
+    );
+    assert!(
+        !spec.from.trim().is_empty() && !spec.to.trim().is_empty(),
+        "{ecosystem}: spec has an empty range endpoint"
+    );
+    assert!(
+        !spec.releases.is_empty(),
+        "{ecosystem}: live build produced no releases"
+    );
+    for pair in spec.releases.windows(2) {
+        assert_eq!(
+            version_cmp(&pair[0].version, &pair[1].version),
+            std::cmp::Ordering::Less,
+            "{ecosystem}: releases are not strictly increasing ({} then {})",
+            pair[0].version,
+            pair[1].version
+        );
+    }
+    let rendered = deps_watch::upgrade::render(spec)
+        .unwrap_or_else(|e| panic!("{ecosystem}: live spec failed to render: {e}"));
+    assert!(
+        rendered.files.iter().any(|file| file.path == "SKILL.md"),
+        "{ecosystem}: rendered package has no SKILL.md"
+    );
+}
+
+#[test]
+#[ignore = "needs network: live upgrade release sources"]
+fn upgrade_live_adapters_build_packages() {
+    if !upgrade_live_enabled() {
+        eprintln!("TESTBED_UPGRADE not set; skipping live upgrade checks");
+        return;
+    }
+    for ecosystem in UPGRADE_ECOSYSTEMS {
+        let (spec, stable) = live_upgrade_build(ecosystem)
+            .unwrap_or_else(|e| panic!("{ecosystem}: live upgrade failed: {e}"));
+        assert_upgrade_spec(ecosystem, &spec, &stable);
+        eprintln!(
+            "{ecosystem}: stable {stable}, {} release(s) from {}",
+            spec.releases.len(),
+            spec.from
+        );
+    }
 }
