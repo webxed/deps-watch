@@ -40,6 +40,7 @@ Useful knobs: `DEMO_TIMEOUT` (per-run `--max-time`, default 90 s),
 | Mode | Where it lands |
 |---|---|
 | text report | `report.txt` |
+| `--format html` (self-contained browser report) | `report.html` |
 | `--json` (schema-shaped) | `report.json` |
 | `--usage` (usage map, `unused`, `impact`) | inside both reports |
 | `--security` (OSV.dev advisories) | inside both reports |
@@ -76,9 +77,15 @@ every ecosystem the tool scans.
 
 - The demo is **read-only**: `deps-watch` never runs git or mutates the clones.
 - Clones are shallow,  so `--transitive` sees the lockfile that is committed —
-  that is the same data a normal user has.
+  that is the same data a normal user has. When a clone has no lockfile the demo
+  recognises, `transitive.skipped.txt` says so instead of running an empty scan.
 - Network-dependent modes (`--security`, registry lookups) can fail offline;
   those runs still produce reports with `errors`/`security_errors` counted, which
-  is itself part of the demo (the tool never fakes "no vulnerabilities").
+  is itself part of the demo (the tool never fakes "no vulnerabilities"). Some of
+  those `errors` are upstream noise rather than misses: fixture and vendored
+  package names (composer's `symlinked/transitive`, …) exist in no registry.
+- A manifest without a lockfile (`sinatra`'s `Gemfile`) yields *constraint
+  floors*, not installed versions, so its `outdated` rows and advisories read as
+  if the floor were installed. That is the whole signal such a project has.
 - Numbers move over time: a version bump upstream changes `outdated`. The
   reports are a snapshot, dated in `summary.txt`.

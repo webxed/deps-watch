@@ -32,6 +32,12 @@ DEMO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$DEMO_DIR/.." && pwd)"
 REPORTS="$DEMO_DIR/reports"
 WORK="${DEMO_WORK:-$REPO_ROOT/.demo-work}"
+# deps-watch resolves the clone to a native path (`C:/Users/...`) while Git Bash
+# keeps the work dir POSIX (`/c/Users/...`). Convert it so the sanitizer below
+# actually matches; on POSIX hosts cygpath is absent and nothing changes.
+if command -v cygpath >/dev/null 2>&1; then
+  WORK="$(cygpath -m "$WORK")"
+fi
 TIMEOUT="${DEMO_TIMEOUT:-90}"
 PORTFOLIO_TIMEOUT="${DEMO_PORTFOLIO_TIMEOUT:-300}"
 NO_CLONE=0
@@ -206,11 +212,17 @@ sanitize_dir_ref() {
 # Rewrite any absolute path ending in this binary's name to the bare command.
 # Mirrors demo.ps1: POSIX or Windows separators, optional drive letter, optional
 # `.exe`. perl supplies the lookahead so `deps-watch-rs` mid-path is untouched.
+# Without perl the pass is skipped with a warning: a demo must not ship this
+# machine's paths silently.
 sanitize_bin_ref() {
   local file="$1"
   [ -f "$file" ] || return 0
+  if ! command -v perl >/dev/null 2>&1; then
+    echo "warning: perl not found — $file may keep this machine's binary path" >&2
+    return 0
+  fi
   perl -i -pe 's{(?:[A-Za-z]:)?[\\/]+[^\n"]*?deps-watch(?:\.exe)?(?![A-Za-z0-9._/-])}{deps-watch}g' \
-    "$file" 2>/dev/null || return 0
+    "$file" || return 0
 }
 
 # Run one step; time it, append stderr to the per-project log, record timing and
@@ -284,6 +296,11 @@ for entry in "${PROJECTS[@]}"; do
     "$dest" --security --max-time "$TIMEOUT" --timeout 15
   total=$((total + STEP_SECS))
 
+  # self-contained HTML report (no assets, no CDN) for the browser
+  run_step 'report-html' "$out/report.html" "$stderr_log" "$timings" \
+    "$dest" --security --format html --max-time "$TIMEOUT" --timeout 15
+  total=$((total + STEP_SECS))
+
   run_step 'usage-json' "$out/usage.json" "$stderr_log" "$timings" \
     "$dest" --json --usage --max-time "$TIMEOUT" --timeout 15
   total=$((total + STEP_SECS))
@@ -303,6 +320,11 @@ for entry in "${PROJECTS[@]}"; do
     printf '  %-20s %7s\n' 'transitive' 'skipped'
     echo "skipped: lockfile is $lock_bytes bytes (over the 300 KB demo limit)" \
       > "$out/transitive.skipped.txt"
+  else
+    printf '%-20s %8s      skipped (no recognised lockfile)\n' 'transitive' '-' >> "$timings"
+    printf '  %-20s %7s\n' 'transitive' 'skipped'
+    echo 'skipped: no lockfile the demo recognises in this clone' \
+      > "$out/transitive.skipped.txt"
   fi
 
   # incremental: the cold run stores state, the warm run must reuse it
@@ -316,7 +338,7 @@ for entry in "${PROJECTS[@]}"; do
   rm -f "$state_file"
 
   # ---- sanitize: reports name the project, not this machine's directory ----
-  for f in report.json report.txt usage.json transitive.txt \
+  for f in report.json report.txt report.html usage.json transitive.txt \
            incremental-cold.txt incremental-warm.txt stderr.log; do
     sanitize_file "$out/$f" "$WORK" "$slug" "$label"
   done
@@ -410,6 +432,8 @@ run_step 'version' "$REPORTS/version.txt" "$portfolio_stderr" "$portfolio_timing
 # mcp-config echoes this binary's absolute path — machine-specific noise in a
 # shared report. Rewrite it to the bare command name; hints that already say
 # `deps-watch` are unaffected (sanitize_bin_ref matches paths, not bare words).
+# The per-project logs are absent from the list on purpose: only mcp-config
+# calls `current_exe()`, so nothing else can print this machine's layout.
 for f in mcp-config-zed.json mcp-config-codex.toml portfolio.stderr.log; do
   sanitize_bin_ref "$REPORTS/$f"
 done

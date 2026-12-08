@@ -268,6 +268,7 @@ foreach ($p in $projects) {
     # ---- the modes (each its own budget) ----
     $totalSecs += Invoke-Step 'report-json' @($dest, '--json', '--security', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'report.json') $stderrLog $timings
     $totalSecs += Invoke-Step 'report-text' @($dest, '--security', '--max-time', $maxTime, '--timeout', '15')              (Join-Path $out 'report.txt')  $stderrLog $timings
+    $totalSecs += Invoke-Step 'report-html' @($dest, '--security', '--format', 'html', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'report.html') $stderrLog $timings
     $totalSecs += Invoke-Step 'usage-json'  @($dest, '--json', '--usage', '--max-time', $maxTime, '--timeout', '15')      (Join-Path $out 'usage.json')  $stderrLog $timings
 
     # transitive graph, only when a lockfile is under the demo's 300 KB cap
@@ -285,6 +286,12 @@ foreach ($p in $projects) {
         $timings.Add(('{0,-20} {1,8}      skipped (lockfile {2} B)' -f 'transitive', '-', $lockBytes))
         Write-Host '  transitive            skipped'
     }
+    else {
+        Set-Content -Path (Join-Path $out 'transitive.skipped.txt') `
+            -Value 'skipped: no lockfile the demo recognises in this clone' -Encoding utf8
+        $timings.Add(('{0,-20} {1,8}      skipped (no recognised lockfile)' -f 'transitive', '-'))
+        Write-Host '  transitive            skipped'
+    }
 
     # incremental: cold run stores state, warm run must reuse it
     $stateFile = Join-Path $out 'incremental-state.json'
@@ -293,7 +300,7 @@ foreach ($p in $projects) {
     Remove-Item $stateFile -ErrorAction SilentlyContinue
 
     # ---- sanitize: strip the clone directory from every report ----
-    foreach ($file in 'report.json','report.txt','usage.json','transitive.txt',
+    foreach ($file in 'report.json','report.txt','report.html','usage.json','transitive.txt',
                       'incremental-cold.txt','incremental-warm.txt','stderr.log') {
         Clear-PathLeak -Path (Join-Path $out $file) -Work $work -Slug $slug -Label $label
     }
