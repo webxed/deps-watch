@@ -293,6 +293,176 @@ fn gh_escape(value: &str, property: bool) -> String {
     out
 }
 
+/// JUnit XML report for CI dashboards.
+///
+/// One `<testsuite>` per category: an advisory or audit finding is a
+/// `<failure>`, a waived advisory is `<skipped>`, a failed lookup is an
+/// `<error>`, and an outdated dependency is a passing `<testcase>` whose
+/// `<system-out>` records the available update. The document is escaped and
+/// built by hand, so there is no XML dependency.
+pub fn junit(
+    report: &Report,
+    project: &str,
+    waived: &std::collections::BTreeSet<String>,
+) -> String {
+    struct Suite {
+        name: &'static str,
+        tests: usize,
+        failures: usize,
+        errors: usize,
+        skipped: usize,
+        body: String,
+    }
+    let mut suites: Vec<Suite> = Vec::new();
+
+    if report
+        .security
+        .iter()
+        .any(|finding| !finding.vulns.is_empty())
+    {
+        let mut suite = Suite {
+            name: "security",
+            tests: 0,
+            failures: 0,
+            errors: 0,
+            skipped: 0,
+            body: String::new(),
+        };
+        for finding in &report.security {
+            for vuln in &finding.vulns {
+                suite.tests += 1;
+                let case = format!("{} {} {}", finding.name, finding.current, vuln.id);
+                if waived_hint(finding, vuln, waived) {
+                    suite.skipped += 1;
+                    suite.body.push_str(&format!(
+                        "    <testcase classname=\"security\" name=\"{}\"><skipped message=\"waived\"/></testcase>\n",
+                        esc(&case)
+                    ));
+                } else {
+                    suite.failures += 1;
+                    let severity = vuln.severity.as_deref().unwrap_or("unknown");
+                    suite.body.push_str(&format!(
+                        "    <testcase classname=\"security\" name=\"{}\"><failure message=\"{}\" type=\"security\">{}</failure></testcase>\n",
+                        esc(&case),
+                        esc(&format!("[{severity}] {}", vuln.summary)),
+                        esc(&format!(
+                            "[{}] {} {}: {} — {}",
+                            finding.ecosystem, finding.name, finding.current, vuln.id, vuln.summary
+                        )),
+                    ));
+                }
+            }
+        }
+        suites.push(suite);
+    }
+
+    if let Some(audit) = &report.audit
+        && !audit.findings.is_empty()
+    {
+        let mut suite = Suite {
+            name: "audit",
+            tests: 0,
+            failures: 0,
+            errors: 0,
+            skipped: 0,
+            body: String::new(),
+        };
+        for finding in &audit.findings {
+            suite.tests += 1;
+            suite.failures += 1;
+            suite.body.push_str(&format!(
+                "    <testcase classname=\"audit\" name=\"{}\"><failure message=\"{}\" type=\"{}\">{}</failure></testcase>\n",
+                esc(&format!(
+                    "{} {} {}",
+                    finding.name,
+                    finding.version,
+                    finding.kind.as_str()
+                )),
+                esc(&finding.detail),
+                finding.kind.as_str(),
+                esc(&format!(
+                    "[{}] {} {}: {} — {}",
+                    finding.ecosystem,
+                    finding.name,
+                    finding.version,
+                    finding.kind.as_str(),
+                    finding.detail
+                )),
+            ));
+        }
+        suites.push(suite);
+    }
+
+    if !report.outdated.is_empty() {
+        let mut suite = Suite {
+            name: "outdated",
+            tests: 0,
+            failures: 0,
+            errors: 0,
+            skipped: 0,
+            body: String::new(),
+        };
+        for item in &report.outdated {
+            suite.tests += 1;
+            let bump = match item.bump {
+                Some(Bump::Major) => "major",
+                Some(Bump::Minor) => "minor",
+                Some(Bump::Patch) => "patch",
+                None => "update",
+            };
+            suite.body.push_str(&format!(
+                "    <testcase classname=\"outdated\" name=\"{}\"><system-out>{}</system-out></testcase>\n",
+                esc(&format!("{} {} {}", item.name, item.current, item.latest)),
+                esc(&format!(
+                    "[{}] {} {} -> {} ({bump})",
+                    item.ecosystem, item.name, item.current, item.latest
+                )),
+            ));
+        }
+        suites.push(suite);
+    }
+
+    let lookup_errors = report.errors + report.security_errors;
+    if lookup_errors > 0 || report.timed_out {
+        let message = match (lookup_errors, report.timed_out) {
+            (0, true) => "scan timed out before every lookup finished".to_string(),
+            (count, true) => format!("{count} lookup error(s); scan timed out"),
+            (count, false) => format!("{count} lookup error(s)"),
+        };
+        suites.push(Suite {
+            name: "lookup",
+            tests: 1,
+            failures: 0,
+            errors: 1,
+            skipped: 0,
+            body: format!(
+                "    <testcase classname=\"lookup\" name=\"registry lookups\"><error message=\"{}\"/></testcase>\n",
+                esc(&message)
+            ),
+        });
+    }
+
+    let tests: usize = suites.iter().map(|suite| suite.tests).sum();
+    let failures: usize = suites.iter().map(|suite| suite.failures).sum();
+    let errors: usize = suites.iter().map(|suite| suite.errors).sum();
+    let skipped: usize = suites.iter().map(|suite| suite.skipped).sum();
+    let mut out = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+    out.push_str(&format!(
+        "<testsuites name=\"{}\" tests=\"{tests}\" failures=\"{failures}\" errors=\"{errors}\" skipped=\"{skipped}\">\n",
+        esc(&format!("deps-watch {project}"))
+    ));
+    for suite in &suites {
+        out.push_str(&format!(
+            "  <testsuite name=\"{}\" tests=\"{}\" failures=\"{}\" errors=\"{}\" skipped=\"{}\">\n",
+            suite.name, suite.tests, suite.failures, suite.errors, suite.skipped
+        ));
+        out.push_str(&suite.body);
+        out.push_str("  </testsuite>\n");
+    }
+    out.push_str("</testsuites>\n");
+    out
+}
+
 /// Markdown report for a pull-request comment or a CI step summary.
 ///
 /// The summary stays short and the details are collapsible, so a PR comment is
@@ -1164,6 +1334,103 @@ mod tests {
         assert!(
             text.contains("::error title=deps-watch lookups::2 lookup error(s)"),
             "{text}"
+        );
+    }
+
+    #[test]
+    fn junit_reports_security_failures() {
+        let report = report();
+        let xml = junit(&report, "demo", &BTreeSet::new());
+        assert!(
+            xml.starts_with(
+                "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites name=\"deps-watch demo\" tests=\"1\" failures=\"1\" errors=\"0\" skipped=\"0\">"
+            ),
+            "{xml}"
+        );
+        assert!(
+            xml.contains(
+                "<testsuite name=\"security\" tests=\"1\" failures=\"1\" errors=\"0\" skipped=\"0\">"
+            ),
+            "{xml}"
+        );
+        assert!(
+            xml.contains(
+                "<testcase classname=\"security\" name=\"demo 1.0.0 GHSA-a\"><failure message=\"[HIGH] bad thing\" type=\"security\">"
+            ),
+            "{xml}"
+        );
+        assert!(xml.trim_end().ends_with("</testsuites>"), "{xml}");
+    }
+
+    #[test]
+    fn junit_marks_waived_advisories_skipped() {
+        let report = report();
+        let finding = &report.security[0];
+        let waived: BTreeSet<String> = [crate::delta::vuln_fingerprint(
+            finding.ecosystem,
+            &finding.name,
+            &finding.vulns[0],
+        )]
+        .into_iter()
+        .collect();
+        let xml = junit(&report, "demo", &waived);
+        assert!(xml.contains("<skipped message=\"waived\"/>"), "{xml}");
+        assert!(
+            xml.contains("tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"1\""),
+            "{xml}"
+        );
+    }
+
+    #[test]
+    fn junit_escapes_markup() {
+        let mut report = report();
+        report.security[0].vulns[0].summary = "<script> & 'quotes'".to_string();
+        let xml = junit(&report, "demo", &BTreeSet::new());
+        assert!(
+            xml.contains("&lt;script&gt; &amp; &#39;quotes&#39;"),
+            "{xml}"
+        );
+        assert!(!xml.contains("<script>"), "{xml}");
+    }
+
+    #[test]
+    fn junit_lists_outdated_and_lookup_errors() {
+        let mut report = report();
+        report.outdated.push(crate::model::Outdated {
+            ecosystem: "cargo",
+            name: "demo".to_string(),
+            current: "1.0.0".to_string(),
+            latest: "2.0.0".to_string(),
+            repo: None,
+            bump: Some(Bump::Major),
+            changelog: None,
+            usage: None,
+        });
+        report.errors = 1;
+        let xml = junit(&report, "demo", &BTreeSet::new());
+        assert!(
+            xml.contains(
+                "<testsuite name=\"outdated\" tests=\"1\" failures=\"0\" errors=\"0\" skipped=\"0\">"
+            ),
+            "{xml}"
+        );
+        assert!(
+            xml.contains("<system-out>[cargo] demo 1.0.0 -&gt; 2.0.0 (major)</system-out>"),
+            "{xml}"
+        );
+        assert!(
+            xml.contains(
+                "<testsuite name=\"lookup\" tests=\"1\" failures=\"0\" errors=\"1\" skipped=\"0\">"
+            ),
+            "{xml}"
+        );
+        assert!(
+            xml.contains("<error message=\"1 lookup error(s)\"/>"),
+            "{xml}"
+        );
+        assert!(
+            xml.contains("tests=\"3\" failures=\"1\" errors=\"1\" skipped=\"0\""),
+            "{xml}"
         );
     }
 

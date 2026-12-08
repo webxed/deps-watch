@@ -329,7 +329,7 @@ npm = 5
 | `--metrics-label NAME` | Значение метки `project` (по умолчанию — basename проекта) |
 | `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
 | `--waivers FILE` | Исключить waiver-находки из дельты и fail-гейтов; показать просроченные |
-| `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html` |
+| `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit` |
 | `--max-age-days N` | Находки старше N дней (нужен `--state`) |
 | `--sbom-diff FILE` | Сравнить зависимости с прошлым CycloneDX |
 | `--fail-on-new` | Выход 4, если `--baseline` даёт новые находки |
@@ -416,6 +416,28 @@ deps-watch:
   artifacts:
     when: always
     paths: [deps-watch.md]
+```
+
+`--format github` печатает команды workflow GitHub Actions вместо документа,
+поэтому runner показывает каждую находку inline-аннотацией: critical/high
+advisories и запреты лицензий — ошибки, остальные advisories и audit-находки —
+предупреждения, доступные обновления — уведомления. Ошибки lookup — тоже ошибки.
+Waiver'ы пропускаются, так что исключение гасит и аннотацию, и запись в отчёте.
+
+```yaml
+      - name: Scan
+        run: deps-watch . --security --audit --format github
+```
+
+`--format junit` пишет JUnit XML отчёт для CI-дашбордов: advisory или
+аудит-находка — это `<failure>`, waived advisory — `<skipped>`, неудачный lookup —
+`<error>`, а доступное обновление — проходящий test case, в `<system-out>`
+которого записан bump. Публикуйте его шагом test-results вашего CI.
+
+```yaml
+      - name: JUnit report
+        if: always()
+        run: deps-watch . --security --audit --format junit > deps-watch.xml
 ```
 
 Скан завершается с кодом 4 при нарушении политики, поэтому job падает, а отчёт

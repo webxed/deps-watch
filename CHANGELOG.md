@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.44.0 - 2026-12-08
+JUnit XML output.
+
+- `--format junit` writes a JUnit XML report for CI dashboards: advisories and
+  audit findings are `<failure>`, waived advisories are `<skipped>`, failed
+  lookups are `<error>`, and available updates are passing test cases whose
+  `<system-out>` records the bump. Escaped by hand, so there is no XML
+  dependency.
+
 ## 1.43.0 - 2026-12-08
 GitHub Actions annotations.
 

@@ -328,7 +328,7 @@ npm = 5
 | `--metrics-label NAME` | Value of the `project` metric label (default: project basename) |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
 | `--waivers FILE` | Suppress waived fingerprints from the delta and `--fail-on-*` gates; reports expired entries |
-| `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github` |
+| `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
@@ -428,6 +428,17 @@ report.
 ```yaml
       - name: Scan
         run: deps-watch . --security --audit --format github
+```
+
+`--format junit` writes a JUnit XML report for CI dashboards: an advisory or
+an audit finding is a `<failure>`, a waived advisory is `<skipped>`, a failed
+lookup is an `<error>`, and an available update is a passing test case whose
+`<system-out>` records the bump. Publish it with your CI's test-results step.
+
+```yaml
+      - name: JUnit report
+        if: always()
+        run: deps-watch . --security --audit --format junit > deps-watch.xml
 ```
 
 The scan exits 4 when a policy gate fails, so the job fails while the report is
