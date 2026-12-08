@@ -818,9 +818,12 @@ fn upgrade_live_enabled() -> bool {
 
 /// A version just below `stable`, used to keep the live range to one release.
 ///
-/// Handles majors (`24`), major.minor (`3.14`, `4.0`) and full versions
-/// (`1.85.0`): a `0` minor steps to `<major-1>.999`, so only the stable minor
-/// stays in range.
+/// Handles majors (`26`), major.minor (`3.15`, `4.0`) and full versions
+/// (`1.100.1`). Every adapter reads its `from` as an *excluded* lower bound and
+/// compares it numerically, so an `x.0` stable steps to `<x-1>.999`: no such
+/// release exists, but it is a legal bound that leaves only the stable minor in
+/// range. An adapter that ever validates `--from` against its own release list
+/// would break this assumption.
 fn one_below(stable: &str) -> Option<String> {
     let parts: Vec<&str> = stable.split('.').collect();
     match parts.as_slice() {
@@ -842,123 +845,93 @@ fn one_below(stable: &str) -> Option<String> {
     }
 }
 
+/// Numeric components of a version-like string (`1.100.1`, `3.15`, `26`).
+///
+/// A component too large for `u64` saturates instead of being dropped, so
+/// ordering stays total and two versions never compare equal by accident.
+fn version_parts(s: &str) -> Vec<u64> {
+    s.split(|c: char| !c.is_ascii_digit())
+        .filter(|p| !p.is_empty())
+        .map(|p| p.parse().unwrap_or(u64::MAX))
+        .collect()
+}
+
 /// Compare two version strings numerically, component by component.
+///
+/// The shorter list is zero-padded, so `3.15` and `3.15.0` are equal rather
+/// than one being "less": a duplicate release written at a different precision
+/// must still trip the strictly-increasing check.
 fn version_cmp(a: &str, b: &str) -> std::cmp::Ordering {
-    fn parts(s: &str) -> Vec<u64> {
-        s.split(|c: char| !c.is_ascii_digit())
-            .filter(|p| !p.is_empty())
-            .filter_map(|p| p.parse().ok())
-            .collect()
-    }
-    parts(a).cmp(&parts(b))
+    let (mut left, mut right) = (version_parts(a), version_parts(b));
+    let width = left.len().max(right.len());
+    left.resize(width, 0);
+    right.resize(width, 0);
+    left.cmp(&right)
+}
+
+/// True when one version is a numeric prefix of the other: adapters report the
+/// same channel at different precision (`1.100` vs `1.100.1`).
+fn is_prefix_or_equal(a: &str, b: &str) -> bool {
+    let (left, right) = (version_parts(a), version_parts(b));
+    let (short, long) = if left.len() <= right.len() {
+        (left, right)
+    } else {
+        (right, left)
+    };
+    long.starts_with(&short)
+}
+
+#[test]
+fn version_cmp_ignores_zero_padding_and_compares_numerically() {
+    use std::cmp::Ordering::{Equal, Greater, Less};
+
+    assert_eq!(version_cmp("3.15", "3.15.0"), Equal);
+    assert_eq!(version_cmp("26", "26.0"), Equal);
+    assert_eq!(version_cmp("1.100.1", "1.99"), Greater);
+    assert_eq!(version_cmp("4.0.10", "4.0.9"), Greater);
+    assert_eq!(version_cmp("3.14", "3.15"), Less);
+    assert!(is_prefix_or_equal("1.100", "1.100.1"));
+    assert!(is_prefix_or_equal("4.0", "4.0"));
+    assert!(!is_prefix_or_equal("3.14", "3.15"));
+}
+
+// Every adapter takes `from` as an *excluded* lower bound compared
+// numerically, so the eight branches below share one shape: read the live
+// stable, step one release below it, build quietly, hand the stable back.
+macro_rules! live_arm {
+    ($adapter:ident, $label:literal) => {{
+        let stable =
+            deps_watch::$adapter::current_stable(&deps_watch::$adapter::Options::default())?;
+        let from = one_below(&stable)
+            .ok_or_else(|| format!("cannot derive a lower {} version from `{stable}`", $label))?;
+        let opts = deps_watch::$adapter::Options {
+            from: Some(from),
+            quiet: true,
+            ..Default::default()
+        };
+        deps_watch::$adapter::build(&opts).map(|spec| (spec, stable))
+    }};
 }
 
 /// Fetch the live stable version and build a one-release spec for `ecosystem`.
 fn live_upgrade_build(ecosystem: &str) -> Result<(Spec, String), String> {
-    use deps_watch::{
-        upgrade_dotnet, upgrade_go, upgrade_jdk, upgrade_node, upgrade_php, upgrade_python,
-        upgrade_ruby, upgrade_rust,
-    };
-
     match ecosystem {
-        "rust" => {
-            let stable = upgrade_rust::current_stable(&upgrade_rust::Options::default())?;
-            let from = one_below(&stable).ok_or("cannot derive a lower Rust version")?;
-            let opts = upgrade_rust::Options {
-                from: Some(from),
-                quiet: true,
-                ..Default::default()
-            };
-            Ok((upgrade_rust::build(&opts)?, stable))
-        }
-        "python" => {
-            let stable = upgrade_python::current_stable(&upgrade_python::Options::default())?;
-            let from = one_below(&stable).ok_or("cannot derive a lower Python version")?;
-            let opts = upgrade_python::Options {
-                from: Some(from),
-                quiet: true,
-                ..Default::default()
-            };
-            Ok((upgrade_python::build(&opts)?, stable))
-        }
-        "node" => {
-            let stable = upgrade_node::current_stable(&upgrade_node::Options::default())?;
-            let from = one_below(&stable).ok_or("cannot derive a lower Node.js major")?;
-            let opts = upgrade_node::Options {
-                from: Some(from),
-                quiet: true,
-                ..Default::default()
-            };
-            Ok((upgrade_node::build(&opts)?, stable))
-        }
-        "go" => {
-            let stable = upgrade_go::current_stable(&upgrade_go::Options::default())?;
-            let from = one_below(&stable).ok_or("cannot derive a lower Go version")?;
-            let opts = upgrade_go::Options {
-                from: Some(from),
-                quiet: true,
-                ..Default::default()
-            };
-            Ok((upgrade_go::build(&opts)?, stable))
-        }
-        "jdk" => {
-            let stable = upgrade_jdk::current_stable(&upgrade_jdk::Options::default())?;
-            let from = one_below(&stable).ok_or("cannot derive a lower JDK major")?;
-            let opts = upgrade_jdk::Options {
-                from: Some(from),
-                quiet: true,
-                ..Default::default()
-            };
-            Ok((upgrade_jdk::build(&opts)?, stable))
-        }
-        "dotnet" => {
-            let stable = upgrade_dotnet::current_stable(&upgrade_dotnet::Options::default())?;
-            let from = one_below(&stable).ok_or("cannot derive a lower .NET channel")?;
-            let opts = upgrade_dotnet::Options {
-                from: Some(from),
-                quiet: true,
-                ..Default::default()
-            };
-            Ok((upgrade_dotnet::build(&opts)?, stable))
-        }
-        "php" => {
-            let stable = upgrade_php::current_stable(&upgrade_php::Options::default())?;
-            let from = one_below(&stable).ok_or("cannot derive a lower PHP minor")?;
-            let opts = upgrade_php::Options {
-                from: Some(from),
-                quiet: true,
-                ..Default::default()
-            };
-            Ok((upgrade_php::build(&opts)?, stable))
-        }
-        "ruby" => {
-            let stable = upgrade_ruby::current_stable(&upgrade_ruby::Options::default())?;
-            let from = one_below(&stable).ok_or("cannot derive a lower Ruby minor")?;
-            let opts = upgrade_ruby::Options {
-                from: Some(from),
-                quiet: true,
-                ..Default::default()
-            };
-            Ok((upgrade_ruby::build(&opts)?, stable))
-        }
+        "rust" => live_arm!(upgrade_rust, "Rust"),
+        "python" => live_arm!(upgrade_python, "Python"),
+        "node" => live_arm!(upgrade_node, "Node.js"),
+        "go" => live_arm!(upgrade_go, "Go"),
+        "jdk" => live_arm!(upgrade_jdk, "JDK"),
+        "dotnet" => live_arm!(upgrade_dotnet, ".NET"),
+        "php" => live_arm!(upgrade_php, "PHP"),
+        "ruby" => live_arm!(upgrade_ruby, "Ruby"),
         other => Err(format!("unknown upgrade ecosystem {other}")),
     }
 }
 
-/// The `ecosystem` an adapter writes into its spec. Most match the CLI key;
-/// the JDK adapter calls its ecosystem `java`.
+/// The `ecosystem` an adapter writes into its spec. Every adapter matches its
+/// CLI key except the JDK one: the scanner files JVM artifacts under `java`.
 fn spec_ecosystem(adapter: &str) -> &str {
-    match adapter {
-        "jdk" => "java",
-        "rust" => "rust",
-        "python" => "python",
-        "node" => "node",
-        "go" => "go",
-        "dotnet" => "dotnet",
-        "php" => "php",
-        "ruby" => "ruby",
-        other => other,
-    }
+    if adapter == "jdk" { "java" } else { adapter }
 }
 
 /// Assert the invariants every adapter's live spec must satisfy.
@@ -975,6 +948,11 @@ fn assert_upgrade_spec(ecosystem: &str, spec: &Spec, stable: &str) {
     assert!(
         !spec.from.trim().is_empty() && !spec.to.trim().is_empty(),
         "{ecosystem}: spec has an empty range endpoint"
+    );
+    assert!(
+        is_prefix_or_equal(&spec.to, stable),
+        "{ecosystem}: spec.to {} no longer matches the live stable {stable}",
+        spec.to
     );
     assert!(
         !spec.releases.is_empty(),
