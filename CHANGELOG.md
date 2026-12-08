@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.42.0 - 2026-12-08
+Auto-pin: link a project's manifest to the upgrade plan.
+
+- MCP `upgrade_plan` accepts an optional `project` path and reports the version
+  the project currently pins for the package's ecosystem — `current`, the
+  `manifest` it came from, and `matches_from` (against the plan's `range.from`,
+  compared up to the shortter version so `1.99` matches `1.99.0`). Detected
+  locally from `rust-toolchain[.toml]` / `Cargo.toml` `rust-version`, `go.mod`,
+  `.nvmrc` / `package.json` `engines.node`, `.python-version` /
+  `pyproject.toml` `requires-python`, or `pom.xml` `maven.compiler.release`.
+- New `pin` module (`crate::pin::detect`); unknown ecosystems and missing files
+  return `None` instead of guessing.
+
 ## 1.41.2 - 2026-12-08
 Audit #26 follow-up: remaining low-severity fixes.
 

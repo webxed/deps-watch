@@ -1,0 +1,351 @@
+//! Detect the version a project currently pins for a given ecosystem.
+//!
+//! This is the local half of "scan → plan": given a project root and an
+//! ecosystem, find the toolchain/language version the project declares in its
+//! own files (no network, no registry). [`detect`] returns the first concrete
+//! pin it can find, with the file it came from, so an MCP `upgrade_plan` can
+//! show where the project actually starts.
+//!
+//! Detection is intentionally best-effort: it reads the canonical files at the
+//! project root (`rust-toolchain.toml`, `go.mod`, `.nvmrc`, `.python-version`,
+//! `pom.xml`, …) and returns `None` when nothing concrete is declared — a range
+//! or a channel name is not a pin.
+
+use std::path::Path;
+
+/// A detected pin: the version and where it was declared.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Detected {
+    /// The declared version, as written (leading `v` stripped).
+    pub version: String,
+    /// The file it was read from, relative to the project root.
+    pub manifest: String,
+}
+
+/// Find the version `project` pins for `ecosystem`.
+///
+/// The ecosystem string matches the upgrade-package ecosystems (`rust`, `go`,
+/// `node`, `python`, `java`); anything else returns `None`.
+pub fn detect(project: &Path, ecosystem: &str) -> Option<Detected> {
+    match ecosystem {
+        "rust" => rust(project),
+        "go" => go(project),
+        "node" => node(project),
+        "python" => python(project),
+        "java" => java(project),
+        _ => None,
+    }
+}
+
+fn read(path: &Path) -> Option<String> {
+    std::fs::read_to_string(path).ok()
+}
+
+/// Strip a leading `v`/`V`, spaces and a trailing `.*`.
+fn clean(version: &str) -> String {
+    version
+        .trim()
+        .trim_start_matches(['v', 'V'])
+        .trim()
+        .to_string()
+}
+
+/// The first numeric `major[.minor[.patch…]]` run inside `text`, if any.
+fn first_version(text: &str) -> Option<String> {
+    let bytes = text.as_bytes();
+    let mut start = None;
+    for (i, &byte) in bytes.iter().enumerate() {
+        if byte.is_ascii_digit() {
+            start = Some(i);
+            break;
+        }
+    }
+    let start = start?;
+    let mut end = start;
+    while end < bytes.len() && (bytes[end].is_ascii_digit() || bytes[end] == b'.') {
+        end += 1;
+    }
+    let candidate = text[start..end].trim_end_matches('.');
+    if candidate.is_empty() {
+        None
+    } else {
+        Some(candidate.to_string())
+    }
+}
+
+/// True when two versions share the same numeric prefix up to the shorter one,
+/// so `1.99` and `1.99.0` match but `1.99` and `1.100` do not.
+pub fn same_base(left: &str, right: &str) -> bool {
+    let left = numbers(left);
+    let right = numbers(right);
+    let shared = left.len().min(right.len());
+    shared > 0 && left[..shared] == right[..shared]
+}
+
+/// The leading numeric components of the first version-like run in `text`.
+fn numbers(text: &str) -> Vec<u64> {
+    first_version(text)
+        .map(|version| {
+            version
+                .split('.')
+                .filter_map(|part| part.parse::<u64>().ok())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn rust(project: &Path) -> Option<Detected> {
+    if let Some(text) = read(&project.join("rust-toolchain.toml"))
+        && let Ok(value) = toml::from_str::<toml::Value>(&text)
+        && let Some(channel) = value
+            .get("toolchain")
+            .and_then(|toolchain| toolchain.get("channel"))
+            .and_then(|channel| channel.as_str())
+    {
+        return Some(Detected {
+            version: clean(channel),
+            manifest: "rust-toolchain.toml".to_string(),
+        });
+    }
+    if let Some(text) = read(&project.join("rust-toolchain"))
+        && let Some(line) = text
+            .lines()
+            .map(str::trim)
+            .find(|line| !line.is_empty() && !line.starts_with('['))
+    {
+        return Some(Detected {
+            version: clean(line),
+            manifest: "rust-toolchain".to_string(),
+        });
+    }
+    if let Some(text) = read(&project.join("Cargo.toml"))
+        && let Ok(value) = toml::from_str::<toml::Value>(&text)
+        && let Some(version) = value
+            .get("package")
+            .and_then(|package| package.get("rust-version"))
+            .and_then(|version| version.as_str())
+    {
+        return Some(Detected {
+            version: clean(version),
+            manifest: "Cargo.toml".to_string(),
+        });
+    }
+    None
+}
+
+fn go(project: &Path) -> Option<Detected> {
+    let text = read(&project.join("go.mod"))?;
+    for line in text.lines() {
+        let line = line.trim();
+        if let Some(rest) = line.strip_prefix("go ") {
+            let version = rest.trim();
+            if version.starts_with(|c: char| c.is_ascii_digit()) {
+                return Some(Detected {
+                    version: version.to_string(),
+                    manifest: "go.mod".to_string(),
+                });
+            }
+        }
+    }
+    None
+}
+
+fn node(project: &Path) -> Option<Detected> {
+    if let Some(text) = read(&project.join(".nvmrc")) {
+        let version = clean(text.lines().next().unwrap_or(""));
+        if version.starts_with(|c: char| c.is_ascii_digit()) {
+            return Some(Detected {
+                version,
+                manifest: ".nvmrc".to_string(),
+            });
+        }
+    }
+    if let Some(text) = read(&project.join("package.json"))
+        && let Ok(value) = serde_json::from_str::<serde_json::Value>(&text)
+        && let Some(range) = value
+            .get("engines")
+            .and_then(|engines| engines.get("node"))
+            .and_then(|node| node.as_str())
+    {
+        // `engines.node` is a range; take its lower bound as the pin.
+        if let Some(version) = first_version(range) {
+            return Some(Detected {
+                version,
+                manifest: "package.json".to_string(),
+            });
+        }
+    }
+    None
+}
+
+fn python(project: &Path) -> Option<Detected> {
+    if let Some(text) = read(&project.join(".python-version")) {
+        let version = clean(text.lines().next().unwrap_or(""));
+        if version.starts_with(|c: char| c.is_ascii_digit()) {
+            return Some(Detected {
+                version,
+                manifest: ".python-version".to_string(),
+            });
+        }
+    }
+    if let Some(text) = read(&project.join("pyproject.toml"))
+        && let Ok(value) = toml::from_str::<toml::Value>(&text)
+        && let Some(range) = value
+            .get("project")
+            .and_then(|project| project.get("requires-python"))
+            .and_then(|range| range.as_str())
+        && let Some(version) = first_version(range)
+    {
+        return Some(Detected {
+            version,
+            manifest: "pyproject.toml".to_string(),
+        });
+    }
+    None
+}
+
+fn java(project: &Path) -> Option<Detected> {
+    let text = read(&project.join("pom.xml"))?;
+    for tag in [
+        "maven.compiler.release",
+        "maven.compiler.target",
+        "maven.compiler.source",
+        "java.version",
+        "release",
+    ] {
+        if let Some(value) = tag_value(&text, tag) {
+            let version = clean(&value);
+            if version.starts_with(|c: char| c.is_ascii_digit()) {
+                return Some(Detected {
+                    version,
+                    manifest: "pom.xml".to_string(),
+                });
+            }
+        }
+    }
+    None
+}
+
+/// The text inside the first `<tag>…</tag>` pair, trimmed.
+fn tag_value(xml: &str, tag: &str) -> Option<String> {
+    let open = format!("<{tag}>");
+    let close = format!("</{tag}>");
+    let start = xml.find(&open)? + open.len();
+    let end = xml[start..].find(&close)? + start;
+    let value = xml[start..end].trim();
+    if value.is_empty() {
+        None
+    } else {
+        Some(value.to_string())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn scratch(name: &str) -> std::path::PathBuf {
+        let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("target/pin-test")
+            .join(name);
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn rust_reads_toolchain_file_before_cargo() {
+        let dir = scratch("rust");
+        std::fs::write(
+            dir.join("rust-toolchain.toml"),
+            "[toolchain]\nchannel = \"1.80.0\"\n",
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nrust-version = \"1.75.0\"\n",
+        )
+        .unwrap();
+        assert_eq!(
+            detect(&dir, "rust"),
+            Some(Detected {
+                version: "1.80.0".to_string(),
+                manifest: "rust-toolchain.toml".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rust_falls_back_to_cargo_rust_version() {
+        let dir = scratch("rust-cargo");
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nrust-version = \"1.75.0\"\n",
+        )
+        .unwrap();
+        assert_eq!(detect(&dir, "rust").unwrap().version, "1.75.0");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn go_reads_the_go_directive() {
+        let dir = scratch("go");
+        std::fs::write(
+            dir.join("go.mod"),
+            "module example.com/x\n\ngo 1.23.4\n\ntoolchain go1.24.0\n",
+        )
+        .unwrap();
+        assert_eq!(detect(&dir, "go").unwrap().version, "1.23.4");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn node_prefers_nvmrc_then_engines() {
+        let dir = scratch("node");
+        std::fs::write(
+            dir.join("package.json"),
+            "{\"engines\":{\"node\":\">=20.9\"}}",
+        )
+        .unwrap();
+        assert_eq!(detect(&dir, "node").unwrap().version, "20.9");
+        std::fs::write(dir.join(".nvmrc"), "v22.1.0\n").unwrap();
+        assert_eq!(detect(&dir, "node").unwrap().version, "22.1.0");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn python_reads_version_file_then_requires_python() {
+        let dir = scratch("python");
+        std::fs::write(
+            dir.join("pyproject.toml"),
+            "[project]\nrequires-python = \">=3.12\"\n",
+        )
+        .unwrap();
+        assert_eq!(detect(&dir, "python").unwrap().version, "3.12");
+        std::fs::write(dir.join(".python-version"), "3.13.1\n").unwrap();
+        assert_eq!(detect(&dir, "python").unwrap().version, "3.13.1");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn java_reads_the_release_property() {
+        let dir = scratch("java");
+        std::fs::write(
+            dir.join("pom.xml"),
+            "<project><properties><maven.compiler.release>21</maven.compiler.release>\
+             </properties></project>",
+        )
+        .unwrap();
+        assert_eq!(detect(&dir, "java").unwrap().version, "21");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn unknown_ecosystem_and_missing_files_are_none() {
+        let dir = scratch("empty");
+        assert_eq!(detect(&dir, "rust"), None);
+        assert_eq!(detect(&dir, "cobol"), None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

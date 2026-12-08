@@ -20,6 +20,7 @@ pub mod mcp;
 pub mod metrics;
 pub mod model;
 pub mod nexus;
+pub mod pin;
 pub mod policy;
 pub mod portfolio;
 pub mod registry;

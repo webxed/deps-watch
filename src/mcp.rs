@@ -229,7 +229,8 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                     "type": "object",
                     "properties": {
                         "spec": { "type": "string", "description": "Path to a neutral upgrade spec JSON (what `deps-watch upgrade <spec.json>` consumes)" },
-                        "dir": { "type": "string", "description": "Package directory; uses <dir>/spec.json when present, else a manifest-only skeleton" }
+                        "dir": { "type": "string", "description": "Package directory; uses <dir>/spec.json when present, else a manifest-only skeleton" },
+                        "project": { "type": "string", "description": "Project root; reports the version the project currently pins (rust-toolchain, go.mod, .nvmrc, .python-version, pom.xml) and whether it matches the plan's range.from" }
                     }
                 }
             }]
@@ -742,10 +743,12 @@ fn upgrade_package_tool(args: &Value) -> Value {
     json!({ "content": [{ "type": "text", "text": serde_json::to_string_pretty(&out).unwrap_or_default() }] })
 }
 
-/// `upgrade_plan`: turn a spec (or a rendered package) into an ordered plan.
+/// Read a rendered package, or turn a spec (or package) into an ordered plan.
 ///
 /// `spec` loads a neutral spec JSON and produces the full plan; `dir` reads
 /// `<dir>/spec.json` when present, else falls back to a manifest-only skeleton.
+/// An optional `project` adds where the project itself currently pins the
+/// version, so the caller can see if the plan starts where they actually are.
 /// Everything is computed locally; no network access.
 fn upgrade_plan_tool(args: &Value) -> Value {
     let plan = if let Some(spec) = args.get("spec").and_then(|value| value.as_str()) {
@@ -773,7 +776,24 @@ fn upgrade_plan_tool(args: &Value) -> Value {
         );
     };
 
-    let text = serde_json::to_string_pretty(&plan).unwrap_or_default();
+    let mut value = serde_json::to_value(&plan).unwrap_or(Value::Null);
+    if let Some(project) = args.get("project").and_then(|value| value.as_str()) {
+        let detected = crate::pin::detect(Path::new(project), &plan.package.ecosystem);
+        value["project"] = match detected {
+            Some(pin) => json!({
+                "current": pin.version,
+                "manifest": pin.manifest,
+                "matches_from": crate::pin::same_base(&pin.version, &plan.range.from),
+            }),
+            None => json!({
+                "current": Value::Null,
+                "matches_from": false,
+                "note": "no pinned version found for this ecosystem in the project",
+            }),
+        };
+    }
+
+    let text = serde_json::to_string_pretty(&value).unwrap_or_default();
     json!({ "content": [{ "type": "text", "text": text }] })
 }
 
@@ -1080,6 +1100,48 @@ mod tests {
         assert_eq!(steps[0]["notes"], "references/versions/1.100.0.md");
         assert_eq!(plan["package"]["name"], "demo-toolchain");
         let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn upgrade_plan_reports_the_project_pin() {
+        let dir = temp_project("plan-project");
+        // A Rust project pinned at 1.99.0, plus a package built for 1.99.0 → 1.100.0.
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nrust-version = \"1.99.0\"\n",
+        )
+        .unwrap();
+        let spec_path = dir.join("spec.json");
+        std::fs::write(
+            &spec_path,
+            serde_json::to_string(&json!({
+                "schema": 1,
+                "ecosystem": "rust",
+                "name": "rust",
+                "kind": "toolchain",
+                "from": "1.99.0",
+                "to": "1.100.0",
+                "releases": [{ "version": "1.100.0" }]
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+
+        let params = json!({
+            "name": "upgrade_plan",
+            "arguments": {
+                "spec": spec_path.to_str().unwrap(),
+                "project": dir.to_str().unwrap()
+            }
+        });
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let plan: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(plan["project"]["current"], "1.99.0");
+        assert_eq!(plan["project"]["manifest"], "Cargo.toml");
+        assert_eq!(plan["project"]["matches_from"], true);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
