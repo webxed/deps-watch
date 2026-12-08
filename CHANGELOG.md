@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.49.1 - 2026-12-08
+Audit #31: keep the upgrade plan aligned with its package.
+
+- `upgrade_package` with `plan: true` now compares `<dir>/spec.json` with the
+  sibling `manifest.json` and only trusts the spec when they describe the same
+  package and range. A stale or foreign spec, or one that fails to parse, falls
+  back to the manifest-only skeleton and says why in `plan_note`, instead of
+  returning a plan for the wrong package or failing the whole call.
+- `upgrade_plan` reads `<dir>/spec.json` through the shared `SPEC_FILE` constant,
+  and `resources/list` only advertises a `spec.json` resource that resolves
+  inside the package directory.
+
 ## 1.49.0 - 2026-12-08
 Package and plan in one call.
 - `upgrade_package` accepts `plan: true` and returns the ordered upgrade plan

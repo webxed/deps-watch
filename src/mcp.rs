@@ -311,11 +311,11 @@ pub(crate) fn resources_snapshot(dirs: &[std::path::PathBuf]) -> Vec<Value> {
                 "mimeType": mime_for(&document.path),
             }));
         }
-        if dir.join(SPEC_FILE).is_file()
-            && !manifest
-                .documents
-                .iter()
-                .any(|document| document.path == SPEC_FILE)
+        if !manifest
+            .documents
+            .iter()
+            .any(|document| document.path == SPEC_FILE)
+            && spec_resource_is_readable(dir)
         {
             out.push(json!({
                 "uri": format!("deps-watch://upgrade/{slug}/{SPEC_FILE}"),
@@ -333,6 +333,18 @@ pub(crate) fn resources_snapshot(dirs: &[std::path::PathBuf]) -> Vec<Value> {
         }
     }
     out
+}
+
+/// True when `<dir>/spec.json` exists and resolves inside `dir`, matching what
+/// [`read_document`] accepts, so a listed spec resource is always readable.
+fn spec_resource_is_readable(dir: &Path) -> bool {
+    let Ok(real_dir) = std::fs::canonicalize(dir) else {
+        return false;
+    };
+    let Ok(real) = std::fs::canonicalize(dir.join(SPEC_FILE)) else {
+        return false;
+    };
+    real.is_file() && real.starts_with(&real_dir)
 }
 
 /// Read one resource: a document listed in the package manifest, or the
@@ -699,6 +711,16 @@ fn tool_error(message: String) -> Value {
     json!({ "content": [{ "type": "text", "text": message }], "isError": true })
 }
 
+/// True when the spec a package was built from agrees with its manifest, so a
+/// plan derived from the spec describes the same package and range.
+fn spec_matches_manifest(spec: &crate::upgrade::Spec, manifest: &crate::upgrade::Manifest) -> bool {
+    spec.ecosystem == manifest.package.ecosystem
+        && spec.name == manifest.package.name
+        && spec.kind == manifest.package.kind
+        && spec.from == manifest.range.from
+        && spec.to == manifest.range.to
+}
+
 /// `upgrade_package`: read a rendered package, one document, an ordered plan,
 /// and optionally re-hash its files / compare its coverage with the current
 /// stable release.
@@ -751,15 +773,30 @@ fn upgrade_package_tool(args: &Value) -> Value {
 
     if flag("plan") {
         let embedded = path.join(SPEC_FILE);
+        let mut plan_note = None;
         let plan = if embedded.is_file() {
             match crate::upgrade::load(&embedded) {
-                Ok(spec) => crate::upgrade::plan(&spec),
-                Err(e) => return tool_error(format!("upgrade_package: {e}")),
+                Ok(spec) if spec_matches_manifest(&spec, &manifest) => crate::upgrade::plan(&spec),
+                Ok(_) => {
+                    plan_note = Some(format!(
+                        "{SPEC_FILE} does not match the manifest; using a manifest-only plan"
+                    ));
+                    crate::upgrade::plan_from_manifest(&manifest)
+                }
+                Err(e) => {
+                    plan_note = Some(format!(
+                        "{SPEC_FILE} is unreadable ({e}); using a manifest-only plan"
+                    ));
+                    crate::upgrade::plan_from_manifest(&manifest)
+                }
             }
         } else {
             crate::upgrade::plan_from_manifest(&manifest)
         };
         out["plan"] = serde_json::to_value(&plan).unwrap_or(Value::Null);
+        if let Some(note) = plan_note {
+            out["plan_note"] = json!(note);
+        }
     }
 
     if flag("verify") || flag("drift") {
@@ -802,7 +839,7 @@ fn upgrade_plan_tool(args: &Value) -> Value {
         }
     } else if let Some(dir) = args.get("dir").and_then(|value| value.as_str()) {
         let path = Path::new(dir);
-        let embedded = path.join("spec.json");
+        let embedded = path.join(SPEC_FILE);
         if embedded.is_file() {
             match crate::upgrade::load(&embedded) {
                 Ok(spec) => crate::upgrade::plan(&spec),
@@ -1019,6 +1056,50 @@ mod tests {
         assert_eq!(
             value["plan"]["steps"][0]["actions"],
             json!(["Raise the pin"])
+        );
+
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn upgrade_tool_falls_back_when_the_spec_disagrees() {
+        let dir = rendered_package("upgrade-stale-spec");
+        let params = json!({
+            "name": "upgrade_package",
+            "arguments": { "dir": dir.to_str().unwrap(), "plan": true }
+        });
+
+        // A spec from another range must not override the manifest's plan.
+        let mut spec = demo_spec();
+        spec["to"] = json!("2.0.0");
+        std::fs::write(
+            dir.join("spec.json"),
+            serde_json::to_string_pretty(&spec).unwrap(),
+        )
+        .unwrap();
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let value: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(value["plan"]["detail"], "manifest");
+        assert!(
+            value["plan_note"]
+                .as_str()
+                .unwrap()
+                .contains("does not match"),
+            "{value}"
+        );
+
+        // A corrupt spec degrades to the skeleton instead of failing the call.
+        std::fs::write(dir.join("spec.json"), "{ not json").unwrap();
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let value: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(value["plan"]["detail"], "manifest");
+        assert!(
+            value["plan_note"].as_str().unwrap().contains("unreadable"),
+            "{value}"
         );
 
         let _ = std::fs::remove_dir_all(dir.parent().unwrap());
