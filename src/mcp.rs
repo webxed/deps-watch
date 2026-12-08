@@ -30,6 +30,9 @@ static UPGRADE_DIRS: Mutex<Vec<std::path::PathBuf>> = Mutex::new(Vec::new());
 /// Longest document a resource read returns, matching the tool's limit.
 const MAX_RESOURCE_BYTES: usize = 1 << 20;
 
+/// Neutral spec kept next to a package; served as a resource when present.
+const SPEC_FILE: &str = "spec.json";
+
 /// Serialize aging-state load/touch/save across worker threads.
 static STATE_LOCK: Mutex<()> = Mutex::new(());
 
@@ -307,11 +310,32 @@ pub(crate) fn resources_snapshot(dirs: &[std::path::PathBuf]) -> Vec<Value> {
                 "mimeType": mime_for(&document.path),
             }));
         }
+        if dir.join(SPEC_FILE).is_file()
+            && !manifest
+                .documents
+                .iter()
+                .any(|document| document.path == SPEC_FILE)
+        {
+            out.push(json!({
+                "uri": format!("deps-watch://upgrade/{slug}/{SPEC_FILE}"),
+                "name": SPEC_FILE,
+                "title": format!(
+                    "{} {} → {}: {SPEC_FILE}",
+                    manifest.package.name, manifest.range.from, manifest.range.to
+                ),
+                "description": format!(
+                    "Neutral spec that regenerates the {} upgrade package",
+                    manifest.package.name
+                ),
+                "mimeType": "application/json",
+            }));
+        }
     }
     out
 }
 
-/// Read one resource; only paths listed in the package manifest are served.
+/// Read one resource: a document listed in the package manifest, or the
+/// package's own `spec.json` when it is kept next to the manifest.
 pub(crate) fn read_resource(
     dirs: &[std::path::PathBuf],
     uri: &str,
@@ -330,20 +354,25 @@ pub(crate) fn read_resource(
         if package_slug(&manifest.package.name) != package {
             continue;
         }
-        let Some(document) = manifest
+        let relative = match manifest
             .documents
             .iter()
             .find(|document| document.path == path)
-        else {
-            return Err((
-                -32602,
-                format!(
-                    "`{path}` is not listed in the {} manifest",
-                    manifest.package.name
-                ),
-            ));
+        {
+            Some(document) => std::path::Path::new(document.path.as_str()),
+            None if path == SPEC_FILE && dir.join(SPEC_FILE).is_file() => {
+                std::path::Path::new(SPEC_FILE)
+            }
+            None => {
+                return Err((
+                    -32602,
+                    format!(
+                        "`{path}` is not listed in the {} manifest",
+                        manifest.package.name
+                    ),
+                ));
+            }
         };
-        let relative = std::path::Path::new(&document.path);
         if relative.is_absolute()
             || relative
                 .components()
@@ -883,10 +912,9 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    /// A small spec, rendered into a package for the upgrade tool tests.
-    fn rendered_package(name: &str) -> std::path::PathBuf {
-        let dir = temp_project(name).join("pkg");
-        let spec: crate::upgrade::Spec = serde_json::from_value(json!({
+    /// The spec rendered into a package for the upgrade tool tests.
+    fn demo_spec() -> Value {
+        json!({
             "schema": 1,
             "ecosystem": "rust",
             "name": "demo-toolchain",
@@ -900,8 +928,13 @@ mod tests {
                 "highlights": ["Raise the pin"]
             }],
             "availability": [{"item": "demo::api", "since": "1.100.0"}]
-        }))
-        .unwrap();
+        })
+    }
+
+    /// A small spec, rendered into a package for the upgrade tool tests.
+    fn rendered_package(name: &str) -> std::path::PathBuf {
+        let dir = temp_project(name).join("pkg");
+        let spec: crate::upgrade::Spec = serde_json::from_value(demo_spec()).unwrap();
         crate::upgrade::write(&spec, &dir).unwrap();
         dir
     }
@@ -984,6 +1017,47 @@ mod tests {
                 .unwrap()
                 .contains("# demo-toolchain: 1.99.0 → 1.100.0")
         );
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn resources_serve_the_package_spec_when_present() {
+        let dir = rendered_package("upgrade-spec-resource");
+        let dirs = vec![dir.clone()];
+
+        // A rendered package carries only its documents until a spec is kept.
+        assert_eq!(resources_snapshot(&dirs).len(), 4);
+        let missing =
+            read_resource(&dirs, "deps-watch://upgrade/demo-toolchain/spec.json").unwrap_err();
+        assert_eq!(missing.0, -32602);
+        assert!(missing.1.contains("not listed"), "{}", missing.1);
+
+        std::fs::write(
+            dir.join("spec.json"),
+            format!("{}\n", serde_json::to_string_pretty(&demo_spec()).unwrap()),
+        )
+        .unwrap();
+
+        let resources = resources_snapshot(&dirs);
+        assert_eq!(resources.len(), 5, "{}", Value::Array(resources.clone()));
+        let listed = resources
+            .iter()
+            .find(|resource| resource["name"] == "spec.json")
+            .expect("spec.json is listed");
+        assert_eq!(
+            listed["uri"],
+            "deps-watch://upgrade/demo-toolchain/spec.json"
+        );
+        assert_eq!(listed["mimeType"], "application/json");
+
+        let uri = listed["uri"].as_str().unwrap();
+        let read = read_resource(&dirs, uri).unwrap();
+        assert_eq!(read["contents"][0]["uri"], uri);
+        assert_eq!(read["contents"][0]["mimeType"], "application/json");
+        let text: Value =
+            serde_json::from_str(read["contents"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(text["name"], "demo-toolchain");
+
         let _ = std::fs::remove_dir_all(dir.parent().unwrap());
     }
 

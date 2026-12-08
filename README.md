@@ -473,6 +473,9 @@ wrapper around the report, and its token comes from the CI secret store.
 Rendered upgrade packages are also served as **MCP resources**: each document
 becomes `deps-watch://upgrade/<package>/<path>` and is read with
 `resources/read`, so a client can list `SKILL.md` and `references/*` natively.
+When a package keeps its `spec.json` next to `manifest.json`, that spec is
+listed too (`deps-watch://upgrade/<package>/spec.json`, `application/json`), so
+an agent can read it and feed it straight back to `upgrade_plan` with `dir`.
 Package directories are read from `DEPS_WATCH_UPGRADE_DIRS` (an OS path list)
 and, when unset, from `./upgrade-skill` if it exists.
 Requests are served on a bounded worker pool; `ping`, `initialize` and

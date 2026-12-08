@@ -471,7 +471,11 @@ Waiver'ы пропускаются, так что исключение гаси�
 
 Готовые upgrade-пакеты отдаются и как **MCP-ресурсы**: каждый документ —
 `deps-watch://upgrade/<package>/<path>`, читается через `resources/read`, так что
-клиент видит `SKILL.md` и `references/*` нативно. Каталоги пакетов берутся из
+клиент видит `SKILL.md` и `references/*` нативно. Если пакет держит свой
+`spec.json` рядом с `manifest.json`, он тоже попадает в список
+(`deps-watch://upgrade/<package>/spec.json`, `application/json`), так что агент
+может прочитать его и сразу передать в `upgrade_plan` через `dir`.
+Каталоги пакетов берутся из
 `DEPS_WATCH_UPGRADE_DIRS` (список путей ОС), а если переменная не задана — из
 `./upgrade-skill`, если он есть.
 Запросы обрабатываются пулом воркеров; `ping`, `initialize` и `tools/list`

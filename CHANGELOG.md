@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.46.0 - 2026-12-08
+Serve package specs as MCP resources.
+
+- `resources/list` now also lists `spec.json` for any package that keeps its
+  neutral spec next to `manifest.json`, as
+  `deps-watch://upgrade/<package>/spec.json` with `application/json`. A client
+  can read it with `resources/read` and pass it back to `upgrade_plan` via
+  `dir`, closing the loop between discovery and planning without shell access.
+  Packages without a stored spec are unchanged, and `spec.json` is still not
+  invented when it is absent.
+
 ## 1.45.0 - 2026-12-08
 Library pins for upgrade plans.
 
