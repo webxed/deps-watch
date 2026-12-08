@@ -373,7 +373,7 @@ pub(crate) fn read_resource(
             .find(|document| document.path == path)
         {
             Some(document) => std::path::Path::new(document.path.as_str()),
-            None if path == SPEC_FILE && dir.join(SPEC_FILE).is_file() => {
+            None if path == SPEC_FILE && spec_resource_is_readable(dir) => {
                 std::path::Path::new(SPEC_FILE)
             }
             None => {
@@ -713,6 +713,10 @@ fn tool_error(message: String) -> Value {
 
 /// True when the spec a package was built from agrees with its manifest, so a
 /// plan derived from the spec describes the same package and range.
+///
+/// `from`/`to` are compared as exact strings: a package built by `render` always
+/// matches, while a hand-edited but semantically equal spec falls back to the
+/// skeleton (the safe default).
 fn spec_matches_manifest(spec: &crate::upgrade::Spec, manifest: &crate::upgrade::Manifest) -> bool {
     spec.ecosystem == manifest.package.ecosystem
         && spec.name == manifest.package.name
@@ -832,24 +836,38 @@ fn upgrade_package_tool(args: &Value) -> Value {
 /// version, so the caller can see if the plan starts where they actually are.
 /// Everything is computed locally; no network access.
 fn upgrade_plan_tool(args: &Value) -> Value {
-    let plan = if let Some(spec) = args.get("spec").and_then(|value| value.as_str()) {
+    let (plan, plan_note) = if let Some(spec) = args.get("spec").and_then(|value| value.as_str()) {
         match crate::upgrade::load(Path::new(spec)) {
-            Ok(spec) => crate::upgrade::plan(&spec),
+            Ok(spec) => (crate::upgrade::plan(&spec), None),
             Err(e) => return tool_error(format!("upgrade_plan: {e}")),
         }
     } else if let Some(dir) = args.get("dir").and_then(|value| value.as_str()) {
         let path = Path::new(dir);
+        let manifest = match crate::upgrade::read_manifest(path) {
+            Ok(manifest) => manifest,
+            Err(e) => return tool_error(format!("upgrade_plan: {e}")),
+        };
         let embedded = path.join(SPEC_FILE);
         if embedded.is_file() {
             match crate::upgrade::load(&embedded) {
-                Ok(spec) => crate::upgrade::plan(&spec),
-                Err(e) => return tool_error(format!("upgrade_plan: {e}")),
+                Ok(spec) if spec_matches_manifest(&spec, &manifest) => {
+                    (crate::upgrade::plan(&spec), None)
+                }
+                Ok(_) => (
+                    crate::upgrade::plan_from_manifest(&manifest),
+                    Some(format!(
+                        "{SPEC_FILE} does not match the manifest; using a manifest-only plan"
+                    )),
+                ),
+                Err(e) => (
+                    crate::upgrade::plan_from_manifest(&manifest),
+                    Some(format!(
+                        "{SPEC_FILE} is unreadable ({e}); using a manifest-only plan"
+                    )),
+                ),
             }
         } else {
-            match crate::upgrade::read_manifest(path) {
-                Ok(manifest) => crate::upgrade::plan_from_manifest(&manifest),
-                Err(e) => return tool_error(format!("upgrade_plan: {e}")),
-            }
+            (crate::upgrade::plan_from_manifest(&manifest), None)
         }
     } else {
         return tool_error(
@@ -858,6 +876,9 @@ fn upgrade_plan_tool(args: &Value) -> Value {
     };
 
     let mut value = serde_json::to_value(&plan).unwrap_or(Value::Null);
+    if let Some(note) = plan_note {
+        value["plan_note"] = json!(note);
+    }
     if let Some(project) = args.get("project").and_then(|value| value.as_str()) {
         let root = Path::new(project);
         let detected = match plan.package.kind {
@@ -1313,6 +1334,60 @@ mod tests {
         assert_eq!(steps[0]["order"], 1);
         assert_eq!(steps[0]["notes"], "references/versions/1.100.0.md");
         assert_eq!(plan["package"]["name"], "demo-toolchain");
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn upgrade_plan_dir_falls_back_when_the_spec_disagrees() {
+        let dir = rendered_package("plan-stale-spec");
+        let params = json!({
+            "name": "upgrade_plan",
+            "arguments": { "dir": dir.to_str().unwrap() }
+        });
+
+        // A spec from another range must not override the manifest's plan.
+        let mut spec = demo_spec();
+        spec["to"] = json!("2.0.0");
+        std::fs::write(
+            dir.join("spec.json"),
+            serde_json::to_string_pretty(&spec).unwrap(),
+        )
+        .unwrap();
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let plan: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(plan["detail"], "manifest");
+        assert!(
+            plan["plan_note"]
+                .as_str()
+                .unwrap()
+                .contains("does not match"),
+            "{plan}"
+        );
+
+        // A corrupt spec degrades to the skeleton instead of failing the call.
+        std::fs::write(dir.join("spec.json"), "{ not json").unwrap();
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let plan: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(plan["detail"], "manifest");
+        assert!(
+            plan["plan_note"].as_str().unwrap().contains("unreadable"),
+            "{plan}"
+        );
+
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn spec_resource_is_readable_requires_a_file_in_the_package() {
+        let dir = temp_project("spec-readable").join("pkg");
+        std::fs::create_dir_all(&dir).unwrap();
+        assert!(!spec_resource_is_readable(&dir));
+        std::fs::write(dir.join(SPEC_FILE), "{}").unwrap();
+        assert!(spec_resource_is_readable(&dir));
         let _ = std::fs::remove_dir_all(dir.parent().unwrap());
     }
 

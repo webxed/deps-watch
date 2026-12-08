@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.49.3 - 2026-12-08
+Audit #32: the same plan guard on both tools.
+
+- `upgrade_plan` with `dir` now reads the package manifest first and only uses
+  `<dir>/spec.json` when it agrees with that manifest; a stale or foreign spec,
+  or one that fails to parse, falls back to the manifest-only skeleton and says
+  why in `plan_note`, matching `upgrade_package`.
+- `resources/read` rejects a `spec.json` that resolves outside the package with
+  the shared `spec_resource_is_readable` check, so a resource that `list` hides
+  is not read either.
+
 ## 1.49.2 - 2026-12-08
 Audit #31: honest adapter flag notes.
 
