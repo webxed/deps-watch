@@ -648,7 +648,7 @@ outdated across the portfolio:
   [nuget] Microsoft.Extensions.Hosting: 1 project(s) behind, latest 11.0.0
   [nuget] Microsoft.Extensions.Hosting.WindowsServices: 1 project(s) behind, latest 11.0.0
   [nuget] Microsoft.Extensions.Logging: 1 project(s) behind, latest 11.0.0
-  [nuget] Microsoft.NET.Test.Sdk: 1 project(s) behind, latest 18.12.0
+  [nuget] Microsoft.NET.Test.Sdk: 1 project(s) behind, latest 18.12.1
   [nuget] Microsoft.SemanticKernel: 1 project(s) behind, latest 1.83.0
   [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1 project(s) behind, latest 1.83.0-beta
   [nuget] Microsoft.SemanticKernel.Connectors.Google: 1 project(s) behind, latest 1.83.0-alpha

@@ -23,7 +23,7 @@
       "current": "17.8.0",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "18.12.0",
+      "latest": "18.12.1",
       "name": "Microsoft.NET.Test.Sdk",
       "repo": null,
       "usage": {

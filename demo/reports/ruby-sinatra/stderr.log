@@ -5,85 +5,107 @@ project: sinatra/sinatra@2e3f7913
 [1/4] scanning manifests...
       found 11 direct deps in 0.00s
 [2/4] querying registries (11 deps, 8 workers)...
-  [2/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
+  [6/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
+  [3/11] [ruby] childprocess: 5 -> 5.1.0
+  [4/11] [ruby] falcon: 0.40 -> 0.57.0
+  [5/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
   [7/11] [ruby] slim: 5 -> 5.2.2
-  [4/11] [ruby] childprocess: 5 -> 5.1.0
-  [3/11] [ruby] falcon: 0.40 -> 0.57.0
   [9/11] [ruby] rspec: 3 -> 3.13.2
-  [6/11] [ruby] rubocop: 1.32.0 -> 1.93.0
+  [2/11] [ruby] rubocop: 1.32.0 -> 1.93.0
+  [10/11] [ruby] rake: 12.3.3 -> 13.4.2
   [1/11] [ruby] minitest: 5.0 -> 6.1.0
   [11/11] [ruby] hamlit: 3 -> 4.0.0
-  [10/11] [ruby] rake: 12.3.3 -> 13.4.2
-  [5/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
   [8/11] [ruby] sass-embedded: 1.54 (up to date)
-      done: 10 outdated, 0 errors in 19.32s
+      done: 10 outdated, 0 errors in 5.05s
 [3/4] checking security advisories (OSV.dev, batched)...
   [5/11] [ruby] nokogiri 1.5.0: 53 advisories
-      done: 1 findings, 0 errors in 15.32s
-== done in 34.64s | deps 11 | outdated 10 | security 1 | errors 0 ==
+      done: 1 findings, 0 errors in 19.55s
+== done in 24.60s | deps 11 | outdated 10 | security 1 | errors 0 ==
 ### report-text
 deps-watch 1.52.0
 project: sinatra/sinatra@2e3f7913
 [1/4] scanning manifests...
       found 11 direct deps in 0.00s
 [2/4] querying registries (11 deps, 8 workers)...
-  [7/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
-  [3/11] [ruby] childprocess: 5 -> 5.1.0
-  [6/11] [ruby] slim: 5 -> 5.2.2
+  [2/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
+  [7/11] [ruby] slim: 5 -> 5.2.2
   [4/11] [ruby] falcon: 0.40 -> 0.57.0
-  [9/11] [ruby] rspec: 3 -> 3.13.2
+  [8/11] [ruby] childprocess: 5 -> 5.1.0
   [1/11] [ruby] minitest: 5.0 -> 6.1.0
-  [5/11] [ruby] rubocop: 1.32.0 -> 1.93.0
   [10/11] [ruby] hamlit: 3 -> 4.0.0
-  [2/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
-  [8/11] [ruby] sass-embedded: 1.54 (up to date)
+  [6/11] [ruby] rubocop: 1.32.0 -> 1.93.0
+  [9/11] [ruby] rspec: 3 -> 3.13.2
+  [5/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
   [11/11] [ruby] rake: 12.3.3 -> 13.4.2
-      done: 10 outdated, 0 errors in 2.33s
+  [3/11] [ruby] sass-embedded: 1.54 (up to date)
+      done: 10 outdated, 0 errors in 1.18s
 [3/4] checking security advisories (OSV.dev, batched)...
   [5/11] [ruby] nokogiri 1.5.0: 53 advisories
-      done: 1 findings, 0 errors in 15.22s
-== done in 17.55s | deps 11 | outdated 10 | security 1 | errors 0 ==
+      done: 1 findings, 0 errors in 22.62s
+== done in 23.80s | deps 11 | outdated 10 | security 1 | errors 0 ==
+### report-html
+deps-watch 1.52.0
+project: sinatra/sinatra@2e3f7913
+[1/4] scanning manifests...
+      found 11 direct deps in 0.00s
+[2/4] querying registries (11 deps, 8 workers)...
+  [3/11] [ruby] childprocess: 5 -> 5.1.0
+  [6/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
+  [7/11] [ruby] slim: 5 -> 5.2.2
+  [4/11] [ruby] falcon: 0.40 -> 0.57.0
+  [2/11] [ruby] rubocop: 1.32.0 -> 1.93.0
+  [9/11] [ruby] rspec: 3 -> 3.13.2
+  [1/11] [ruby] minitest: 5.0 -> 6.1.0
+  [10/11] [ruby] rake: 12.3.3 -> 13.4.2
+  [11/11] [ruby] hamlit: 3 -> 4.0.0
+  [5/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
+  [8/11] [ruby] sass-embedded: 1.54 (up to date)
+      done: 10 outdated, 0 errors in 1.12s
+[3/4] checking security advisories (OSV.dev, batched)...
+  [5/11] [ruby] nokogiri 1.5.0: 53 advisories
+      done: 1 findings, 0 errors in 17.36s
+== done in 18.49s | deps 11 | outdated 10 | security 1 | errors 0 ==
 ### usage-json
 deps-watch 1.52.0
 project: sinatra/sinatra@2e3f7913
 [1/4] scanning manifests...
       found 11 direct deps in 0.00s
-      usage: 7 referenced, 4 not referenced (0.07s)
+      usage: 7 referenced, 4 not referenced (0.06s)
 [2/4] querying registries (11 deps, 8 workers)...
-  [6/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
   [3/11] [ruby] childprocess: 5 -> 5.1.0
+  [6/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
   [7/11] [ruby] slim: 5 -> 5.2.2
-  [4/11] [ruby] falcon: 0.40 -> 0.57.0
-  [2/11] [ruby] rubocop: 1.32.0 -> 1.93.0
   [9/11] [ruby] rspec: 3 -> 3.13.2
-  [10/11] [ruby] rake: 12.3.3 -> 13.4.2
+  [4/11] [ruby] falcon: 0.40 -> 0.57.0
   [1/11] [ruby] minitest: 5.0 -> 6.1.0
-  [5/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
-  [11/11] [ruby] hamlit: 3 -> 4.0.0
+  [10/11] [ruby] hamlit: 3 -> 4.0.0
+  [2/11] [ruby] rubocop: 1.32.0 -> 1.93.0
   [8/11] [ruby] sass-embedded: 1.54 (up to date)
-      done: 10 outdated, 0 errors in 3.41s
-== done in 3.48s | deps 11 | outdated 10 | security 0 | errors 0 ==
+  [11/11] [ruby] rake: 12.3.3 -> 13.4.2
+  [5/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
+      done: 10 outdated, 0 errors in 4.79s
+== done in 4.85s | deps 11 | outdated 10 | security 0 | errors 0 ==
 ### incremental-cold
 deps-watch 1.52.0
 project: sinatra/sinatra@2e3f7913
 [1/4] scanning manifests...
       found 11 direct deps in 0.00s
 [2/4] querying registries (11 deps, 8 workers)...
-  [2/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
-  [3/11] [ruby] childprocess: 5 -> 5.1.0
-  [7/11] [ruby] slim: 5 -> 5.2.2
-  [4/11] [ruby] falcon: 0.40 -> 0.57.0
-  [6/11] [ruby] rubocop: 1.32.0 -> 1.93.0
-  [9/11] [ruby] rspec: 3 -> 3.13.2
-  [10/11] [ruby] rake: 12.3.3 -> 13.4.2
+  [6/11] [ruby] pandoc-ruby: 2.0.2 -> 2.1.10
   [1/11] [ruby] minitest: 5.0 -> 6.1.0
-  [11/11] [ruby] hamlit: 3 -> 4.0.0
-  [5/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
+  [3/11] [ruby] childprocess: 5 -> 5.1.0
+  [4/11] [ruby] falcon: 0.40 -> 0.57.0
+  [9/11] [ruby] hamlit: 3 -> 4.0.0
+  [7/11] [ruby] slim: 5 -> 5.2.2
+  [2/11] [ruby] rubocop: 1.32.0 -> 1.93.0
+  [11/11] [ruby] rake: 12.3.3 -> 13.4.2
+  [10/11] [ruby] rspec: 3 -> 3.13.2
   [8/11] [ruby] sass-embedded: 1.54 (up to date)
-      done: 10 outdated, 0 errors in 6.71s
+  [5/11] [ruby] nokogiri: 1.5.0 -> 1.19.7
+      done: 10 outdated, 0 errors in 2.36s
 [3/4] checking security advisories (OSV.dev, batched)...
   [5/11] [ruby] nokogiri 1.5.0: 53 advisories
-      done: 1 findings, 0 errors in 15.99s
-== done in 22.70s | deps 11 | outdated 10 | security 1 | errors 0 ==
+      done: 1 findings, 0 errors in 16.73s
+== done in 19.09s | deps 11 | outdated 10 | security 1 | errors 0 ==
 ### incremental-warm
 incremental: reusing the stored report (inputs unchanged)

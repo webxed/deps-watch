@@ -1,14 +1,14 @@
-deps-watch demo - 2026-12-08T14:38:06Z
+deps-watch demo - 2026-12-08T16:21:14Z
 ●→ deps-watch 1.52.0
 
 project                ecosystem       commit  deps  outdated   vulns  unused  errors truncated     secs
-rust-codex             Rust          5a118783   269       202      12      70       0       no      486
-python-yt-dlp          Python        2cae166f     5         5       2       0       0       no       88
-javascript-react       JavaScript    65cb72f3   362       275      33       0      12       no      446
-typescript-excalidraw  TypeScript    6515c7d2   116        91       6       0       1       no      263
-go-ollama              Go            e0e73013   138        80       7       0       1       no      252
+rust-codex             Rust          5a118783   269       202      12      70       0       no      571
+python-yt-dlp          Python        2cae166f     5         5       2       0       0       no      111
+javascript-react       JavaScript    65cb72f3   362       267      32       0      20      yes      537
+typescript-excalidraw  TypeScript    6515c7d2   116        91       6       0       1       no      224
+go-ollama              Go            e0e73013   138        80       7       0       1       no      259
 dart-flutter           Dart          035109aa   186        45       2       0      15       no       74
-csharp-powertoys       C#            fbf32347    99        84       1       0       0       no       46
-java-hello-algo        Java          e6bd76fb     7         7       1       0       0       no       24
-php-composer           PHP           591c7d86    36        12       1       0       8       no       16
-ruby-sinatra           Ruby          2e3f7913    11        10       1       0       0       no       76
+csharp-powertoys       C#            fbf32347    99        84       1       0       0       no       33
+java-hello-algo        Java          e6bd76fb     7         7       1       0       0       no       23
+php-composer           PHP           591c7d86    36        12       1       0       8       no       22
+ruby-sinatra           Ruby          2e3f7913    11        10       1       0       0       no       88

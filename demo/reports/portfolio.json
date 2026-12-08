@@ -2056,6 +2056,61 @@
     },
     {
       "ecosystem": "composer",
+      "name": "composer/pcre",
+      "uses": [
+        {
+          "current": "2.3.2",
+          "latest": "3.4.0",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan",
+      "uses": [
+        {
+          "current": "1.12.33",
+          "latest": "2.4.0",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan-deprecation-rules",
+      "uses": [
+        {
+          "current": "1.2.1",
+          "latest": "2.0.7",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan-phpunit",
+      "uses": [
+        {
+          "current": "1.4.2",
+          "latest": "2.1.10",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan-strict-rules",
+      "uses": [
+        {
+          "current": "1.6.2",
+          "latest": "2.1.3",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
       "name": "phpstan/phpstan-symfony",
       "uses": [
         {
@@ -2067,10 +2122,65 @@
     },
     {
       "ecosystem": "composer",
+      "name": "psr/log",
+      "uses": [
+        {
+          "current": "1.1.4",
+          "latest": "3.0.2",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "symfony/console",
+      "uses": [
+        {
+          "current": "5.4.55",
+          "latest": "8.2.0",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "symfony/filesystem",
+      "uses": [
+        {
+          "current": "5.4.56",
+          "latest": "8.2.0",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "symfony/finder",
+      "uses": [
+        {
+          "current": "5.4.45",
+          "latest": "8.2.0",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
       "name": "symfony/phpunit-bridge",
       "uses": [
         {
           "current": "7.3.4",
+          "latest": "8.2.0",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "symfony/process",
+      "uses": [
+        {
+          "current": "5.4.54",
           "latest": "8.2.0",
           "project": "composer/composer@591c7d86"
         }
@@ -3099,6 +3209,17 @@
       "uses": [
         {
           "current": "2.2.0",
+          "latest": "3.10.2",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@docusaurus/module-type-aliases",
+      "uses": [
+        {
+          "current": "2.0.0-rc.1",
           "latest": "3.10.2",
           "project": "excalidraw/excalidraw@6515c7d2"
         }
@@ -4476,6 +4597,17 @@
     },
     {
       "ecosystem": "npm",
+      "name": "docusaurus-plugin-sass",
+      "uses": [
+        {
+          "current": "0.2.3",
+          "latest": "0.2.7",
+          "project": "excalidraw/excalidraw@6515c7d2"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
       "name": "dompurify",
       "uses": [
         {
@@ -5493,6 +5625,11 @@
           "current": "15.5.9",
           "latest": "16.5.1",
           "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "14.1",
+          "latest": "16.5.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -6209,6 +6346,11 @@
           "current": "12.3.0",
           "latest": "17.1.1",
           "project": "react/react@65cb72f3"
+        },
+        {
+          "current": "10.4.1",
+          "latest": "17.1.1",
+          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -7186,7 +7328,7 @@
       "uses": [
         {
           "current": "17.8.0",
-          "latest": "18.12.0",
+          "latest": "18.12.1",
           "project": "krahets/hello-algo@e6bd76fb"
         }
       ]
@@ -8487,8 +8629,8 @@
       "unused": 0
     },
     {
-      "errors": 33,
-      "outdated": 2,
+      "errors": 8,
+      "outdated": 12,
       "project": "composer/composer@591c7d86",
       "security": 1,
       "security_errors": 0,
@@ -8528,11 +8670,11 @@
     },
     {
       "errors": 1,
-      "outdated": 87,
+      "outdated": 91,
       "project": "excalidraw/excalidraw@6515c7d2",
-      "security": 0,
+      "security": 6,
       "security_errors": 0,
-      "timed_out": true,
+      "timed_out": false,
       "total": 116,
       "unused": 0
     }
@@ -9730,6 +9872,17 @@
       "summary": "Babel vulnerable to arbitrary code execution when compiling specifically crafted malicious code"
     },
     {
+      "advisory": "GHSA-39h7-pwv7-rc3x",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@excalidraw/excalidraw:GHSA-39h7-pwv7-rc3x",
+      "package": "@excalidraw/excalidraw",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "MODERATE",
+      "summary": "Excalidraw vulnerable to XSS via Mermaid sequence diagram labels (KaTeX rendering)"
+    },
+    {
       "advisory": "CVE-2025-66414",
       "ecosystem": "npm",
       "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2025-66414",
@@ -10163,6 +10316,17 @@
       "summary": "Electron: Mitigation for compromised eMudhra intermediate certificates"
     },
     {
+      "advisory": "GHSA-67mh-4wv8-2f99",
+      "ecosystem": "npm",
+      "fingerprint": "npm:esbuild:GHSA-67mh-4wv8-2f99",
+      "package": "esbuild",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "MODERATE",
+      "summary": "esbuild enables any website to send any requests to the development server and read the response"
+    },
+    {
       "advisory": "MAL-2025-191488",
       "ecosystem": "npm",
       "fingerprint": "npm:eslint-plugin-react-hooks-published:MAL-2025-191488",
@@ -10350,12 +10514,167 @@
       "summary": "Prototype Pollution in minimist"
     },
     {
+      "advisory": "CVE-2026-67213",
+      "ecosystem": "npm",
+      "fingerprint": "npm:nanoid:CVE-2026-67213",
+      "package": "nanoid",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "HIGH",
+      "summary": "nanoid: custom generators can loop indefinitely when size is zero"
+    },
+    {
+      "advisory": "CVE-2026-67214",
+      "ecosystem": "npm",
+      "fingerprint": "npm:nanoid:CVE-2026-67214",
+      "package": "nanoid",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "HIGH",
+      "summary": "nanoid: non-secure generators can loop indefinitely with negative size"
+    },
+    {
+      "advisory": "CVE-2026-73086",
+      "ecosystem": "npm",
+      "fingerprint": "npm:nanoid:CVE-2026-73086",
+      "package": "nanoid",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "HIGH",
+      "summary": "nanoid: Integer Overflow or Wraparound"
+    },
+    {
+      "advisory": "CVE-2024-34351",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2024-34351",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js Server-Side Request Forgery in Server Actions"
+    },
+    {
+      "advisory": "CVE-2024-46982",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2024-46982",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js Cache Poisoning"
+    },
+    {
+      "advisory": "CVE-2024-47831",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2024-47831",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "MODERATE",
+      "summary": "Denial of Service condition in Next.js image optimization"
+    },
+    {
+      "advisory": "CVE-2024-51479",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2024-51479",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js authorization bypass vulnerability"
+    },
+    {
+      "advisory": "CVE-2024-56332",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2024-56332",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js Allows a Denial of Service (DoS) with Server Actions"
+    },
+    {
+      "advisory": "CVE-2025-29927",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2025-29927",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Authorization Bypass in Next.js Middleware"
+    },
+    {
+      "advisory": "CVE-2025-32421",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2025-32421",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "LOW",
+      "summary": "Next.js Race Condition to Cache Poisoning"
+    },
+    {
+      "advisory": "CVE-2025-48068",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2025-48068",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "LOW",
+      "summary": "Information exposure in Next.js dev server due to lack of origin verification"
+    },
+    {
+      "advisory": "CVE-2025-55173",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2025-55173",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js Content Injection Vulnerability for Image Optimization"
+    },
+    {
+      "advisory": "CVE-2025-57752",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2025-57752",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js Affected by Cache Key Confusion for Image Optimization API Routes"
+    },
+    {
+      "advisory": "CVE-2025-57822",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2025-57822",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js Improper Middleware Redirect Handling Leads to SSRF"
+    },
+    {
       "advisory": "CVE-2025-59471",
       "ecosystem": "npm",
       "fingerprint": "npm:next:CVE-2025-59471",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration"
@@ -10388,7 +10707,8 @@
       "fingerprint": "npm:next:CVE-2026-119348",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses"
@@ -10399,7 +10719,8 @@
       "fingerprint": "npm:next:CVE-2026-27980",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js: Unbounded next/image disk cache growth can exhaust storage"
@@ -10410,7 +10731,8 @@
       "fingerprint": "npm:next:CVE-2026-29057",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js: HTTP request smuggling in rewrites"
@@ -10421,7 +10743,8 @@
       "fingerprint": "npm:next:CVE-2026-44572",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "LOW",
       "summary": "Next.js's Middleware / Proxy redirects can be cache-poisoned"
@@ -10432,7 +10755,8 @@
       "fingerprint": "npm:next:CVE-2026-44573",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n"
@@ -10476,7 +10800,8 @@
       "fingerprint": "npm:next:CVE-2026-44577",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js has a Denial of Service in the Image Optimization API"
@@ -10487,7 +10812,8 @@
       "fingerprint": "npm:next:CVE-2026-44578",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades"
@@ -10509,7 +10835,8 @@
       "fingerprint": "npm:next:CVE-2026-44580",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input"
@@ -10520,7 +10847,8 @@
       "fingerprint": "npm:next:CVE-2026-44581",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces"
@@ -10531,7 +10859,8 @@
       "fingerprint": "npm:next:CVE-2026-44582",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "LOW",
       "summary": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting"
@@ -10553,7 +10882,8 @@
       "fingerprint": "npm:next:CVE-2026-64641",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "Next.js: Denial of Service in App Router using Server Actions"
@@ -10564,7 +10894,8 @@
       "fingerprint": "npm:next:CVE-2026-64643",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js: Unauthenticated disclosure of internal Server Function endpoints"
@@ -10586,7 +10917,8 @@
       "fingerprint": "npm:next:CVE-2026-64645",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname"
@@ -10597,7 +10929,8 @@
       "fingerprint": "npm:next:CVE-2026-64646",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js: Unbounded Server Action payload in Edge runtime"
@@ -10608,7 +10941,8 @@
       "fingerprint": "npm:next:CVE-2026-64647",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences"
@@ -10619,7 +10953,8 @@
       "fingerprint": "npm:next:CVE-2026-64648",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Next.js: Cache confusion of response bodies for requests with bodies"
@@ -10641,7 +10976,8 @@
       "fingerprint": "npm:next:CVE-2026-75604",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "CRITICAL",
       "summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers"
@@ -10652,7 +10988,8 @@
       "fingerprint": "npm:next:CVE-2026-94482",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "Next.js: Denial of Service in App Router using Server Actions"
@@ -10685,7 +11022,8 @@
       "fingerprint": "npm:next:GHSA-2464-fhr4-w9xw",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "CRITICAL",
       "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used"
@@ -10696,10 +11034,22 @@
       "fingerprint": "npm:next:GHSA-2xp9-vwfh-vxw4",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "CRITICAL",
       "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used"
+    },
+    {
+      "advisory": "GHSA-5j59-xgg2-r9c4",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:GHSA-5j59-xgg2-r9c4",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "HIGH",
+      "summary": "Next has a Denial of Service with Server Components - Incomplete Fix Follow-Up"
     },
     {
       "advisory": "GHSA-8h8q-6873-q5fj",
@@ -10707,7 +11057,8 @@
       "fingerprint": "npm:next:GHSA-8h8q-6873-q5fj",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "Next.js Vulnerable to Denial of Service with Server Components"
@@ -10718,10 +11069,22 @@
       "fingerprint": "npm:next:GHSA-h25m-26qc-wcjf",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components"
+    },
+    {
+      "advisory": "GHSA-mwv6-3258-q52c",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:GHSA-mwv6-3258-q52c",
+      "package": "next",
+      "projects": [
+        "excalidraw/excalidraw@6515c7d2"
+      ],
+      "severity": "HIGH",
+      "summary": "Next Vulnerable to Denial of Service with Server Components"
     },
     {
       "advisory": "GHSA-q4gf-8mx6-v5v3",
@@ -10729,7 +11092,8 @@
       "fingerprint": "npm:next:GHSA-q4gf-8mx6-v5v3",
       "package": "next",
       "projects": [
-        "react/react@65cb72f3"
+        "react/react@65cb72f3",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "Next.js has a Denial of Service with Server Components"
@@ -11158,7 +11522,8 @@
       "fingerprint": "npm:vite:CVE-2026-112942",
       "package": "vite",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "HIGH",
       "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows"
@@ -11169,7 +11534,8 @@
       "fingerprint": "npm:vite:CVE-2026-112943",
       "package": "vite",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows"
@@ -11180,7 +11546,8 @@
       "fingerprint": "npm:vite:CVE-2026-112944",
       "package": "vite",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors"
@@ -11191,7 +11558,8 @@
       "fingerprint": "npm:vite:CVE-2026-112945",
       "package": "vite",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "LOW",
       "summary": "Vite: Cross origin script execution through Vite custom middleware"
@@ -11202,7 +11570,8 @@
       "fingerprint": "npm:vite:CVE-2026-112946",
       "package": "vite",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine"
@@ -11224,7 +11593,8 @@
       "fingerprint": "npm:vite:CVE-2026-39365",
       "package": "vite",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling"
@@ -11235,7 +11605,8 @@
       "fingerprint": "npm:vite:CVE-2026-53571",
       "package": "vite",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "vite: `server.fs.deny` bypass on Windows alternate paths"
@@ -11246,7 +11617,8 @@
       "fingerprint": "npm:vite:CVE-2026-53632",
       "package": "vite",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows"
@@ -11257,7 +11629,8 @@
       "fingerprint": "npm:vitest:CVE-2026-47429",
       "package": "vitest",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "CRITICAL",
       "summary": "When Vitest UI server is listening, arbitrary file can be read and executed"
@@ -11268,7 +11641,8 @@
       "fingerprint": "npm:vitest:CVE-2026-84373",
       "package": "vitest",
       "projects": [
-        "ollama/ollama@e0e73013"
+        "ollama/ollama@e0e73013",
+        "excalidraw/excalidraw@6515c7d2"
       ],
       "severity": "MODERATE",
       "summary": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock"

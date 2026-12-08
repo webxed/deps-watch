@@ -1,8 +1,8 @@
 project: react/react@65cb72f3
-scanned: 362 | outdated: 269 | security findings: 27 | errors: 18 | security errors: 0 | TIMED OUT
-  by bump: major 180 · minor 65 · patch 24
-  outdated by ecosystem: cargo 2 · npm 267
-  advisories by severity: CRITICAL 4 · HIGH 30 · LOW 12 · MODERATE 18 · unknown 4
+scanned: 362 | outdated: 267 | security findings: 32 | errors: 20 | security errors: 0 | TIMED OUT
+  by bump: major 179 · minor 64 · patch 24
+  outdated by ecosystem: npm 267
+  advisories by severity: CRITICAL 4 · HIGH 36 · LOW 12 · MODERATE 24 · unknown 7
   [npm] @babel/cli: 7.10.5 -> 8.1.5 [major]
   [npm] @babel/code-frame: 7.10.4 -> 8.1.5 [major]
   [npm] @babel/core: 7.11.1 -> 8.1.5 [major]
@@ -183,7 +183,6 @@ scanned: 362 | outdated: 269 | security findings: 27 | errors: 18 | security err
   [npm] mocha: 11.0.1 -> 12.0.3 [major]
   [npm] monaco-editor: 0.52.0 -> 0.58.0 [major]
   [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1 [patch]
-  [cargo] napi-derive: 3.5.6 -> 3.8.0 [minor]
   [npm] neo-async: 2.6.1 -> 2.6.2 [patch]
   [npm] next: 15.5.9 -> 16.5.1 [major]
   [npm] node-fetch: 1.6.3 -> 3.3.2 [major]
@@ -257,7 +256,6 @@ scanned: 362 | outdated: 269 | security findings: 27 | errors: 18 | security err
   [npm] vscode-languageserver: 9.0.1 -> 11.0.2 [major]
   [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16 [patch]
   [npm] wait-on: 7.2.0 -> 9.5.1 [major]
-  [cargo] walkdir: 2.5.0 -> 3.0.0 [major]
   [npm] web-ext: 10.8.0 -> 10.9.0 [minor]
   [npm] web-streams-polyfill: 3.1.1 -> 4.5.1 [major]
   [npm] web-vitals: 2.1.0 -> 6.2.3 [major]
@@ -276,6 +274,12 @@ scanned: 362 | outdated: 269 | security findings: 27 | errors: 18 | security err
     - GHSA-4x5r-pxfx-6jf8 LOW: @babel/core: Arbitrary File Read via sourceMappingURL Comment
   SECURITY [npm] @babel/traverse 7.11.0
     - GHSA-67hx-6x53-jw92 CRITICAL: Babel vulnerable to arbitrary code execution when compiling specifically crafted malicious code
+  SECURITY [npm] @modelcontextprotocol/sdk 1.9.0
+    - GHSA-46jr-4wx8-v453 HIGH: MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation
+    - GHSA-6prh-2h8m-c8cw MODERATE: MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies
+    - GHSA-8r9q-7v3j-jr4g HIGH: Anthropic's MCP TypeScript SDK has a ReDoS vulnerability
+    - GHSA-rvq5-wwqv-78pq MODERATE: MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service
+    - GHSA-w48q-cv73-mx4w HIGH: Model Context Protocol (MCP) TypeScript SDK does not enable DNS rebinding protection by default
   SECURITY [npm] body-parser 1.20.1
     - GHSA-27r3-jxmh-p828 HIGH: body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body
     - GHSA-qwcr-r2fm-qrc7 HIGH: body-parser vulnerable to denial of service when url encoding is enabled
@@ -285,6 +289,8 @@ scanned: 362 | outdated: 269 | security findings: 27 | errors: 18 | security err
     - GHSA-c83g-rgw3-j3cx HIGH: Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM
   SECURITY [npm] chrome-launcher 0.10.5
     - GHSA-gp2j-mg4w-2rh5 CRITICAL: chrome-launcher subject to OS Command Injection
+  SECURITY [npm] codemirror 5.40.0
+    - GHSA-4gw3-8f77-f72c MODERATE: Regular expression denial of service in codemirror
   SECURITY [npm] compression 1.7.4
     - GHSA-vc2v-76pw-4v95 HIGH: compression vulnerable to Denial of Service via memory leak on premature response close
   SECURITY [npm] cross-spawn 7.0.6
@@ -333,6 +339,12 @@ scanned: 362 | outdated: 269 | security findings: 27 | errors: 18 | security err
     - GHSA-xvch-5gv4-984h CRITICAL: Prototype Pollution in minimist
   SECURITY [npm] node-fetch 1.6.3
     - GHSA-r683-j2x4-v87g HIGH: node-fetch forwards secure headers to untrusted sites
+  SECURITY [npm] postcss 8.4.4
+    - GHSA-6g55-p6wh-862q HIGH: PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments
+    - GHSA-7fh5-64p2-3v2j MODERATE: PostCSS line return parsing error
+    - GHSA-fxqj-rqcc-2cmp MODERATE: PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset
+    - GHSA-qx2v-qp2m-jg93 MODERATE: PostCSS has XSS via Unescaped </style> in its CSS Stringify Output
+    - GHSA-r28c-9q8g-f849 HIGH: PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure
   SECURITY [npm] requirejs 2.3.2
     - GHSA-x3m3-4wpv-5vgc HIGH: jrburke requirejs vulnerable to prototype pollution
   SECURITY [npm] rollup 3.29.5
@@ -341,6 +353,10 @@ scanned: 362 | outdated: 269 | security findings: 27 | errors: 18 | security err
     - MAL-2022-5961 : Malicious code in scheduler-0-13 (npm)
   SECURITY [npm] semver 7.1.1
     - GHSA-c2qf-rxjj-qqgw HIGH: semver vulnerable to Regular Expression Denial of Service
+  SECURITY [cargo] serde_json 1.0.149
+    - RUSTSEC-2026-0649 : Deserializing RawValue from Map skips JSON validation
+    - RUSTSEC-2026-0650 : Parsing Value from untrusted input can overflow stack
+    - RUSTSEC-2026-0659 : Deserialization of `bool` in a map key can produce non-UTF-8 error message
   SECURITY [npm] tmp 0.1.0
     - GHSA-52f5-9888-hmc6 LOW: tmp allows arbitrary temporary file / directory write via symbolic link `dir` parameter
     - GHSA-ph9p-34f9-6g65 HIGH: tmp has Path Traversal via unsanitized prefix/postfix that enables directory escape
@@ -363,6 +379,8 @@ scanned: 362 | outdated: 269 | security findings: 27 | errors: 18 | security err
     - GHSA-v9p9-hfj2-hcw8 HIGH: Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation
     - GHSA-vrm6-8vpv-qv8q HIGH: Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression
     - GHSA-vxpw-j846-p89q HIGH: undici WebSocket client vulnerable to denial of service via fragment count bypass
+  SECURITY [npm] webpack-dev-middleware 5.3.4
+    - GHSA-g84c-rxfj-3j2c HIGH: webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath
   SECURITY [npm] ws 7.5.11
     - GHSA-37g9-w4hg-h9qr HIGH: ws: Memory exhaustion DoS via unbounded automatic pong responses
   SECURITY [npm] zod 3.25.0
