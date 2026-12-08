@@ -540,17 +540,17 @@ fn parse_adapter_cli(args: &[String]) -> Result<AdapterCli, String> {
         }
         i += 1;
     }
-    if cli.project.is_some() && cli.cargo_toml.is_some() {
-        return Err("pass either --project or --cargo-toml, not both".to_string());
-    }
     Ok(cli)
 }
 
 /// The adapter's starting version: an explicit `--from`, else the version the
 /// project pins, so `upgrade <eco> --project DIR` covers pin → latest.
 fn adapter_from(cli: &AdapterCli, ecosystem: &str) -> Result<Option<String>, String> {
-    if cli.from.is_some() {
-        return Ok(cli.from.clone());
+    if let Some(from) = &cli.from {
+        if cli.project.is_some() && !cli.quiet {
+            eprintln!("note: --project ignored because --from is set");
+        }
+        return Ok(Some(from.clone()));
     }
     let Some(project) = &cli.project else {
         return Ok(None);
@@ -770,6 +770,10 @@ fn run_upgrade_rust(args: &[String]) -> i32 {
             return 2;
         }
     };
+    if cli.project.is_some() && cli.cargo_toml.is_some() {
+        eprintln!("error: pass either --project or --cargo-toml, not both");
+        return 2;
+    }
     let from = match adapter_from(&cli, "rust") {
         Ok(from) => from,
         Err(e) => {

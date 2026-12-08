@@ -136,6 +136,26 @@ fn cargo_toml_is_not_applicable() {
 }
 
 #[test]
+fn project_with_cargo_toml_reports_the_unsupported_flag() {
+    // The rust-only `--project`/`--cargo-toml` conflict must not mask the
+    // adapter-specific "cargo-toml is not supported" reason.
+    let out = work("both-flags");
+    let result = run(&[
+        "--project",
+        ".",
+        "--cargo-toml",
+        "Cargo.toml",
+        "--out",
+        out.to_str().unwrap(),
+    ]);
+    assert_eq!(result.status.code(), Some(2));
+    assert!(
+        String::from_utf8_lossy(&result.stderr).contains("not supported for Node"),
+        "adapter-specific message expected"
+    );
+}
+
+#[test]
 fn project_pin_supplies_the_starting_version() {
     let out = work("project");
     let cache = work("project-cache");

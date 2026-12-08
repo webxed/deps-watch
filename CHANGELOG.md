@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.49.2 - 2026-12-08
+Audit #31: honest adapter flag notes.
+
+- `--project` together with `--cargo-toml` is now only a conflict for the Rust
+  adapter; the other adapters report that `--cargo-toml` is unsupported, which
+  is the accurate reason.
+- Passing both `--from` and `--project` notes that `--project` is ignored rather
+  than dropping it silently.
+
 ## 1.49.1 - 2026-12-08
 Audit #31: keep the upgrade plan aligned with its package.
 
