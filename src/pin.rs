@@ -50,6 +50,12 @@ fn clean(version: &str) -> String {
         .to_string()
 }
 
+/// True when `version` names a concrete release. `stable`, `beta`, `nightly`
+/// and similar aliases are channels that float, so they are not pins.
+fn concrete(version: &str) -> bool {
+    version.bytes().any(|byte| byte.is_ascii_digit())
+}
+
 /// The first numeric `major[.minor[.patch…]]` run inside `text`, if any.
 fn first_version(text: &str) -> Option<String> {
     let bytes = text.as_bytes();
@@ -102,10 +108,13 @@ fn rust(project: &Path) -> Option<Detected> {
             .and_then(|toolchain| toolchain.get("channel"))
             .and_then(|channel| channel.as_str())
     {
-        return Some(Detected {
-            version: clean(channel),
-            manifest: "rust-toolchain.toml".to_string(),
-        });
+        let version = clean(channel);
+        if concrete(&version) {
+            return Some(Detected {
+                version,
+                manifest: "rust-toolchain.toml".to_string(),
+            });
+        }
     }
     if let Some(text) = read(&project.join("rust-toolchain"))
         && let Some(line) = text
@@ -113,10 +122,13 @@ fn rust(project: &Path) -> Option<Detected> {
             .map(str::trim)
             .find(|line| !line.is_empty() && !line.starts_with('['))
     {
-        return Some(Detected {
-            version: clean(line),
-            manifest: "rust-toolchain".to_string(),
-        });
+        let version = clean(line);
+        if concrete(&version) {
+            return Some(Detected {
+                version,
+                manifest: "rust-toolchain".to_string(),
+            });
+        }
     }
     if let Some(text) = read(&project.join("Cargo.toml"))
         && let Ok(value) = toml::from_str::<toml::Value>(&text)
@@ -124,6 +136,7 @@ fn rust(project: &Path) -> Option<Detected> {
             .get("package")
             .and_then(|package| package.get("rust-version"))
             .and_then(|version| version.as_str())
+        && concrete(version)
     {
         return Some(Detected {
             version: clean(version),
@@ -273,6 +286,26 @@ mod tests {
                 manifest: "rust-toolchain.toml".to_string(),
             })
         );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rust_channel_is_not_a_pin() {
+        let dir = scratch("rust-channel");
+        std::fs::write(
+            dir.join("rust-toolchain.toml"),
+            "[toolchain]\nchannel = \"stable\"\n",
+        )
+        .unwrap();
+        assert_eq!(detect(&dir, "rust"), None);
+        std::fs::write(dir.join("rust-toolchain"), "nightly\n").unwrap();
+        assert_eq!(detect(&dir, "rust"), None);
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nrust-version = \"1.75.0\"\n",
+        )
+        .unwrap();
+        assert_eq!(detect(&dir, "rust").unwrap().version, "1.75.0");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

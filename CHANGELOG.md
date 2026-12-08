@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.42.1 - 2026-12-08
+Audit #28 follow-up: channels are not pins.
+
+- MCP `upgrade_plan` no longer reports a Rust channel (`stable`, `beta`,
+  `nightly`) as the project's current pin. Detection falls through to the next
+  source (`Cargo.toml` `rust-version`) and reports "no pinned version" when only
+  a channel is declared, instead of showing a floating alias as `current`.
+
 ## 1.42.0 - 2026-12-08
 Auto-pin: link a project's manifest to the upgrade plan.
 
