@@ -41,7 +41,7 @@ fn read(path: &Path) -> Option<String> {
     std::fs::read_to_string(path).ok()
 }
 
-/// Strip a leading `v`/`V`, spaces and a trailing `.*`.
+/// Trim surrounding whitespace and a leading `v`/`V` from a declared version.
 fn clean(version: &str) -> String {
     version
         .trim()
@@ -306,6 +306,20 @@ mod tests {
         )
         .unwrap();
         assert_eq!(detect(&dir, "rust").unwrap().version, "1.75.0");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn rust_reads_plain_toolchain_file() {
+        let dir = scratch("rust-plain");
+        std::fs::write(dir.join("rust-toolchain"), "v1.75.0\n").unwrap();
+        assert_eq!(
+            detect(&dir, "rust"),
+            Some(Detected {
+                version: "1.75.0".to_string(),
+                manifest: "rust-toolchain".to_string(),
+            })
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 

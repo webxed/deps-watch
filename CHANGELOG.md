@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.42.2 - 2026-12-08
+Audit #29 follow-up: pin docs and toolchain coverage.
+
+- The `clean` helper's doc comment no longer claims it strips a trailing `.*`;
+  it only trims whitespace and a leading `v`/`V`, which is what the code does.
+- Added a regression test for a concrete version declared in a plain
+  `rust-toolchain` file, including the leading `v` being stripped.
+
 ## 1.42.1 - 2026-12-08
 Audit #28 follow-up: channels are not pins.
 
