@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.50.0 - 2026-12-08
+.NET upgrade adapter.
+
+- `deps-watch upgrade dotnet` builds a package from the .NET release-metadata
+  index (`releases-index.json`). One release per channel (`8.0`, `9.0`, `10.0`,
+  …); notes carry the release type, support phase, end-of-support date and the
+   latest SDK/runtime, and the checklist flags EOL channels and the target
+  framework.
+- `--from` may come from a project pin: `global.json` `sdk.version` or a
+  `.csproj` `TargetFramework`/`TargetFrameworks`; `--to` defaults to the highest
+  channel still in active support.
+- Sharing the existing cache, `--offline` and `--refresh`, no HTML scraping; the
+  adapter is wired into `upgrade check` drift detection as ecosystem `dotnet`.
+
 ## 1.49.3 - 2026-12-08
 Audit #32: the same plan guard on both tools.
 

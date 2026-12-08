@@ -750,8 +750,8 @@ never serves stale versions.
 
 `deps-watch upgrade <spec.json>` turns release notes into an offline package an
 agent can follow while moving one version range at a time. The spec is
-ecosystem-neutral: an adapter fills it for Rust, Python, Node, Go, the JDK or an
-internal platform, and the same renderer emits:
+ecosystem-neutral: an adapter fills it for Rust, Python, Node, Go, the JDK, .NET
+or an internal platform, and the same renderer emits:
 
 | Path | Content |
 |---|---|
@@ -927,6 +927,33 @@ reference-implementation links on `jdk.java.net/archive/`; each major's page at
 
 Availability stays empty: a JEP is not an "API since version" record. JDK 8–10
 are rejected — their project pages predate this layout.
+
+### .NET adapter
+
+```bash
+# .NET channels: move from 8.0 to 10.0
+deps-watch upgrade dotnet --from 8.0 --to 10.0 --out ./dotnet-upgrade
+
+# or start from the channel the project already pins
+# (global.json sdk.version or a .csproj TargetFramework)
+deps-watch upgrade dotnet --project . --to latest --out ./dotnet-upgrade
+```
+
+.NET is upgraded by *channel* (`8.0` → `10.0`), so each channel in the range
+becomes one release. Everything comes from the structured
+`releases-index.json` — no HTML is scraped:
+
+| Part of the index | Becomes |
+|---|---|
+| `channel-version`, `latest-release-date` | the release version and date |
+| `release-type`, `support-phase`, `eol-date` | the notes (LTS/STS, support window) |
+| `latest-sdk`, `latest-runtime` | notes and checklist items |
+| `security`, `support-phase: eol` | checklist warnings |
+
+The release metadata carries no changelog text, so the notes are synthesized
+from these fields and `--to` defaults to the highest channel still in active
+support. `--from` may come from `global.json` or a `.csproj` `TargetFramework`
+with `--project`. The page is cached; `--offline` rebuilds from the cache.
 
 ### Checking a package
 

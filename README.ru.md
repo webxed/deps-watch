@@ -744,7 +744,7 @@ incremental: 12 reused, 0 scanned
 
 `deps-watch upgrade <spec.json>` превращает release notes в офлайн-пакет, по
 которому агент проводит обновление по одному диапазону версий. Spec не зависит
-от экосистемы: адаптер заполняет его для Rust, Python, Node, Go, JDK или
+от экосистемы: адаптер заполняет его для Rust, Python, Node, Go, JDK, .NET или
 внутренней платформы, а общий рендерер выдаёт:
 
 | Путь | Содержимое |
@@ -918,6 +918,33 @@ reference implementation на `jdk.java.net/archive/`; страница кажд
 
 Availability остаётся пустым: JEP — не запись «API с версии». JDK 8–10
 отклоняются — их страницы старше этой разметки.
+
+### Адаптер .NET
+
+```bash
+# каналы .NET: переход с 8.0 на 10.0
+deps-watch upgrade dotnet --from 8.0 --to 10.0 --out ./dotnet-upgrade
+
+# или стартовать с канала, который уже закреплён в проекте
+# (global.json sdk.version или TargetFramework в .csproj)
+deps-watch upgrade dotnet --project . --to latest --out ./dotnet-upgrade
+```
+
+.NET обновляется по *каналам* (`8.0` → `10.0`), поэтому каждый канал диапазона
+становится отдельным релизом. Всё берётся из структурного
+`releases-index.json` — HTML не парсится:
+
+| Часть индекса | Куда попадает |
+|---|---|
+| `channel-version`, `latest-release-date` | версия и дата релиза |
+| `release-type`, `support-phase`, `eol-date` | notes (LTS/STS, срок поддержки) |
+| `latest-sdk`, `latest-runtime` | notes и пункты чеклиста |
+| `security`, `support-phase: eol` | предупреждения в чеклисте |
+
+В метаданных релиза нет текста changelog, поэтому notes синтезируются из этих
+полей, а `--to` по умолчанию — последний канал, всё ещё в активной поддержке.
+`--from` может браться из `global.json` или `TargetFramework` в `.csproj` с
+`--project`. Страница кэшируется; `--offline` пересобирает из кэша.
 
 ### Проверка пакета
 

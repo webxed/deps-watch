@@ -8,8 +8,8 @@
 //!
 //! Detection is intentionally best-effort: it reads the canonical files at the
 //! project root (`rust-toolchain.toml`, `go.mod`, `.nvmrc`, `.python-version`,
-//! `pom.xml`, …) and returns `None` when nothing concrete is declared — a range
-//! or a channel name is not a pin.
+//! `pom.xml`, `global.json`, …) and returns `None` when nothing concrete is
+//! declared — a range or a channel name is not a pin.
 
 use std::path::Path;
 
@@ -25,7 +25,7 @@ pub struct Detected {
 /// Find the version `project` pins for `ecosystem`.
 ///
 /// The ecosystem string matches the upgrade-package ecosystems (`rust`, `go`,
-/// `node`, `python`, `java`); anything else returns `None`.
+/// `node`, `python`, `java`, `dotnet`); anything else returns `None`.
 pub fn detect(project: &Path, ecosystem: &str) -> Option<Detected> {
     match ecosystem {
         "rust" => rust(project),
@@ -33,6 +33,7 @@ pub fn detect(project: &Path, ecosystem: &str) -> Option<Detected> {
         "node" => node(project),
         "python" => python(project),
         "java" => java(project),
+        "dotnet" => dotnet(project),
         _ => None,
     }
 }
@@ -287,6 +288,90 @@ fn java(project: &Path) -> Option<Detected> {
     None
 }
 
+/// A .NET channel from a declared version: `10.0.100` → `10.0`, `8` → `8.0`.
+fn channel_of(version: &str) -> Option<String> {
+    let version = clean(version);
+    let mut parts = version.split('.');
+    let major = parts.next()?;
+    if major.is_empty() || !major.chars().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let minor: String = parts
+        .next()
+        .unwrap_or("0")
+        .chars()
+        .take_while(char::is_ascii_digit)
+        .collect();
+    let minor = if minor.is_empty() {
+        "0"
+    } else {
+        minor.as_str()
+    };
+    Some(format!("{major}.{minor}"))
+}
+
+/// The .NET channel a project targets, from `global.json` then a `.csproj`.
+fn dotnet(project: &Path) -> Option<Detected> {
+    if let Some(text) = read(&project.join("global.json"))
+        && let Ok(value) = serde_json::from_str::<serde_json::Value>(&text)
+        && let Some(version) = value
+            .get("sdk")
+            .and_then(|sdk| sdk.get("version"))
+            .and_then(|version| version.as_str())
+        && let Some(channel) = channel_of(version)
+    {
+        return Some(Detected {
+            version: channel,
+            manifest: "global.json".to_string(),
+        });
+    }
+    target_framework(project)
+}
+
+/// The `.NET` channel from a project file's `TargetFramework(s)`, if any.
+fn target_framework(project: &Path) -> Option<Detected> {
+    for entry in std::fs::read_dir(project).ok()?.flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|extension| extension.to_str()) != Some("csproj") {
+            continue;
+        }
+        let Some(text) = read(&path) else {
+            continue;
+        };
+        let Some(list) =
+            tag_value(&text, "TargetFrameworks").or_else(|| tag_value(&text, "TargetFramework"))
+        else {
+            continue;
+        };
+        let Some(channel) = list.split(';').map(str::trim).find_map(framework_channel) else {
+            continue;
+        };
+        let manifest = path
+            .file_name()
+            .and_then(|name| name.to_str())
+            .unwrap_or("project.csproj")
+            .to_string();
+        return Some(Detected {
+            version: channel,
+            manifest,
+        });
+    }
+    None
+}
+
+/// `net10.0`, `net8.0-windows`, `netcoreapp3.1` → `10.0`, `8.0`, `3.1`.
+/// `.NET Framework` monikers such as `net48` have no dot and are ignored.
+fn framework_channel(moniker: &str) -> Option<String> {
+    let lower = moniker.to_ascii_lowercase();
+    let rest = lower
+        .strip_prefix("netcoreapp")
+        .or_else(|| lower.strip_prefix("net"))?;
+    if !rest.contains('.') {
+        return None;
+    }
+    channel_of(rest)
+}
+
 /// The text inside the first `<tag>…</tag>` pair, trimmed.
 fn tag_value(xml: &str, tag: &str) -> Option<String> {
     let open = format!("<{tag}>");
@@ -483,6 +568,54 @@ mod tests {
                 manifest: "package.json".to_string(),
             })
         );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn dotnet_reads_global_json_sdk_version() {
+        let dir = scratch("dotnet-global");
+        std::fs::write(
+            dir.join("global.json"),
+            "{\"sdk\":{\"version\":\"10.0.404\"}}",
+        )
+        .unwrap();
+        assert_eq!(
+            detect(&dir, "dotnet"),
+            Some(Detected {
+                version: "10.0".to_string(),
+                manifest: "global.json".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn dotnet_falls_back_to_target_framework() {
+        let dir = scratch("dotnet-csproj");
+        std::fs::write(
+            dir.join("app.csproj"),
+            "<Project><PropertyGroup>\n  <TargetFramework>net8.0-windows</TargetFramework>\n</PropertyGroup></Project>",
+        )
+        .unwrap();
+        assert_eq!(
+            detect(&dir, "dotnet"),
+            Some(Detected {
+                version: "8.0".to_string(),
+                manifest: "app.csproj".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn dotnet_ignores_framework_monikers_without_dot() {
+        let dir = scratch("dotnet-framework");
+        std::fs::write(
+            dir.join("old.csproj"),
+            "<Project><PropertyGroup><TargetFramework>net48</TargetFramework></PropertyGroup></Project>",
+        )
+        .unwrap();
+        assert_eq!(detect(&dir, "dotnet"), None);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

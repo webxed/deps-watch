@@ -187,6 +187,13 @@ UPGRADE KNOWLEDGE
       pages (JEPs + GA date). Versions are feature releases (21 -> 25); --from
       may come from pom.xml with --project DIR, and --to defaults to the
       current released JDK.
+  deps-watch upgrade dotnet [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
+      Build the .NET package from the dotnet release-metadata index. Versions
+      are channels (8.0 -> 10.0); --from may come from global.json or a
+      .csproj TargetFramework with --project DIR, and --to defaults to the
+      highest channel still in active support.
   deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
       Verify a rendered package: re-hash every document against manifest.json
       and compare its newest release with the current stable (unless --local).
@@ -368,6 +375,9 @@ fn run_upgrade(args: &[String]) -> i32 {
     }
     if args.first().map(String::as_str) == Some("jdk") {
         return run_upgrade_jdk(&args[1..]);
+    }
+    if args.first().map(String::as_str) == Some("dotnet") {
+        return run_upgrade_dotnet(&args[1..]);
     }
     if args.first().map(String::as_str) == Some("check") {
         return run_upgrade_check(&args[1..]);
@@ -680,6 +690,48 @@ fn run_upgrade_jdk(args: &[String]) -> i32 {
         quiet: cli.quiet,
     };
     let spec = match deps_watch::upgrade_jdk::build(&opts) {
+        Ok(spec) => spec,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 1;
+        }
+    };
+    if let Err(code) = write_spec_out(&spec, cli.spec_out.as_deref()) {
+        return code;
+    }
+    render_and_report(&spec, cli.out, cli.json)
+}
+
+fn run_upgrade_dotnet(args: &[String]) -> i32 {
+    let cli = match parse_adapter_cli(args) {
+        Ok(cli) => cli,
+        Err(e) => {
+            eprintln!("error: {}", e.replace("`upgrade rust`", "`upgrade dotnet`"));
+            return 2;
+        }
+    };
+    if cli.cargo_toml.is_some() {
+        eprintln!(
+            "error: --cargo-toml is not supported for .NET; pass --project DIR or --from 8.0"
+        );
+        return 2;
+    }
+    let from = match adapter_from(&cli, "dotnet") {
+        Ok(from) => from,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
+    let opts = deps_watch::upgrade_dotnet::Options {
+        from,
+        to: cli.to,
+        cache_dir: cli.cache_dir,
+        offline: cli.offline,
+        refresh: cli.refresh,
+        quiet: cli.quiet,
+    };
+    let spec = match deps_watch::upgrade_dotnet::build(&opts) {
         Ok(spec) => spec,
         Err(e) => {
             eprintln!("error: {e}");

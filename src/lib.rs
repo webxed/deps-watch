@@ -28,6 +28,7 @@ pub mod scan;
 pub mod security;
 pub mod state;
 pub mod upgrade;
+pub mod upgrade_dotnet;
 pub mod upgrade_go;
 pub mod upgrade_jdk;
 pub mod upgrade_node;
