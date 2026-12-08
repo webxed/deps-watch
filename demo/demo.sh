@@ -203,6 +203,16 @@ sanitize_dir_ref() {
   rm -f "${file}.bak"
 }
 
+# Rewrite any absolute path ending in this binary's name to the bare command.
+# Mirrors demo.ps1: POSIX or Windows separators, optional drive letter, optional
+# `.exe`. perl supplies the lookahead so `deps-watch-rs` mid-path is untouched.
+sanitize_bin_ref() {
+  local file="$1"
+  [ -f "$file" ] || return 0
+  perl -i -pe 's{(?:[A-Za-z]:)?[\\/]+[^\n"]*?deps-watch(?:\.exe)?(?![A-Za-z0-9._/-])}{deps-watch}g' \
+    "$file" 2>/dev/null || return 0
+}
+
 # Run one step; time it, append stderr to the per-project log, record timing and
 # the exit code. Sets STEP_SECS for the caller's running total. Never aborts.
 run_step() {
@@ -398,12 +408,10 @@ run_step 'help' "$REPORTS/help.txt" "$portfolio_stderr" "$portfolio_timings" --h
 run_step 'version' "$REPORTS/version.txt" "$portfolio_stderr" "$portfolio_timings" --version
 
 # mcp-config echoes this binary's absolute path — machine-specific noise in a
-# shared report. Replace every spelling (single backslash, JSON-doubled, POSIX)
-# with the bare command name; hints that already say `deps-watch` are unaffected.
-bin_esc="${BIN//\\/\\\\}"
+# shared report. Rewrite it to the bare command name; hints that already say
+# `deps-watch` are unaffected (sanitize_bin_ref matches paths, not bare words).
 for f in mcp-config-zed.json mcp-config-codex.toml portfolio.stderr.log; do
-  replace_in_file "$REPORTS/$f" "$BIN" 'deps-watch'
-  replace_in_file "$REPORTS/$f" "$bin_esc" 'deps-watch'
+  sanitize_bin_ref "$REPORTS/$f"
 done
 
 printf '%-20s %8s s   total\n' 'total' "$portfolio_total" >> "$portfolio_timings"
