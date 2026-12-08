@@ -197,7 +197,8 @@ UPGRADE KNOWLEDGE
   deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
       Verify a rendered package: re-hash every document against manifest.json
       and compare its newest release with the current stable (unless --local).
-      Drift uses the package's own ecosystem (rust, python).
+      Drift uses the package's own ecosystem (rust, python, node, go, jdk,
+      dotnet).
       Exit 0 ok, 1 error, 4 stale or tampered (CI gate).
 
 EXAMPLES

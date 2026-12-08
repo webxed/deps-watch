@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.50.1 - 2026-12-08
+Help text.
+
+- `upgrade check --help` now lists every drift ecosystem (`rust`, `python`,
+  `node`, `go`, `jdk`, `dotnet`) instead of only Rust and Python.
+
 ## 1.50.0 - 2026-12-08
 .NET upgrade adapter.
 
