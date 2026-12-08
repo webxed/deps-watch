@@ -1222,6 +1222,7 @@ mod tests {
         assert!(out.get("isError").is_none(), "{out}");
         let plan: Value =
             serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(plan["schema"], crate::upgrade::PLAN_SCHEMA_VERSION);
         assert_eq!(plan["project"]["current"], "1.99.0");
         assert_eq!(plan["project"]["manifest"], "Cargo.toml");
         assert_eq!(plan["project"]["matches_from"], true);

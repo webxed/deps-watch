@@ -21,6 +21,13 @@ use std::path::Path;
 /// Version of the spec/manifest schema this module reads and writes.
 pub const SCHEMA_VERSION: u32 = 1;
 
+/// Version of the `upgrade_plan` JSON contract.
+///
+/// Kept separate from [`SCHEMA_VERSION`] on purpose: the plan may gain fields
+/// without changing what a spec or manifest may contain. Consumers should key
+/// their parsing off this number and ignore fields they do not know.
+pub const PLAN_SCHEMA_VERSION: u32 = 1;
+
 /// Default output directory when `--out` is not given.
 pub const DEFAULT_DIR: &str = "upgrade-skill";
 
@@ -366,6 +373,8 @@ pub fn write(spec: &Spec, out_dir: &Path) -> Result<Manifest, String> {
 /// that become available in it, and a link to its rendered document.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Plan {
+    /// Version of the plan JSON contract ([`PLAN_SCHEMA_VERSION`]).
+    pub schema: u32,
     /// `spec` for a full plan, `manifest` for a skeleton derived from a package
     /// (a manifest stores documents, not highlights or compatibility notes).
     pub detail: String,
@@ -455,6 +464,7 @@ pub fn plan(spec: &Spec) -> Plan {
     }
 
     Plan {
+        schema: PLAN_SCHEMA_VERSION,
         detail: "spec".to_string(),
         package: PackageRef {
             ecosystem: spec.ecosystem.clone(),
@@ -512,6 +522,7 @@ pub fn plan_from_manifest(manifest: &Manifest) -> Plan {
         .collect();
 
     Plan {
+        schema: PLAN_SCHEMA_VERSION,
         detail: "manifest".to_string(),
         package: manifest.package.clone(),
         range: manifest.range.clone(),
@@ -1688,6 +1699,107 @@ mod tests {
         assert!(plan.steps[0].actions.is_empty());
         assert_eq!(plan.steps[0].notes, "references/versions/1.99.0.md");
         assert_eq!(plan.package.name, "rust");
+    }
+
+    /// The plan JSON is a contract agents parse: this freezes the exact key set
+    /// at [`PLAN_SCHEMA_VERSION`], so a field is not renamed or dropped by
+    /// accident. Adding a field means bumping the constant on purpose.
+    #[test]
+    fn plan_json_shape_is_a_stable_contract() {
+        fn keys(value: &serde_json::Value) -> Vec<String> {
+            value
+                .as_object()
+                .expect("a JSON object")
+                .keys()
+                .cloned()
+                .collect()
+        }
+
+        let full = serde_json::to_value(plan(&spec())).unwrap();
+        assert_eq!(full["schema"], PLAN_SCHEMA_VERSION);
+        assert_eq!(
+            keys(&full),
+            vec![
+                "detail",
+                "generated_at",
+                "latest",
+                "package",
+                "range",
+                "references",
+                "schema",
+                "sources",
+                "steps",
+            ]
+        );
+        assert_eq!(keys(&full["package"]), vec!["ecosystem", "kind", "name"]);
+        assert_eq!(keys(&full["range"]), vec!["from", "to"]);
+        assert_eq!(
+            keys(&full["references"]),
+            vec!["availability", "compatibility", "skill"]
+        );
+        assert_eq!(keys(&full["sources"][0]), vec!["label", "url"]);
+        assert_eq!(
+            keys(&full["steps"][1]),
+            vec![
+                "actions",
+                "available",
+                "breaking",
+                "channel",
+                "date",
+                "notes",
+                "order",
+                "version",
+            ]
+        );
+        assert_eq!(full["steps"][0]["order"], 1);
+        assert_eq!(full["steps"][1]["order"], 2);
+        assert_eq!(full["steps"][1]["channel"], "stable");
+        // A release without a date omits `date` rather than emitting null.
+        assert!(
+            full["steps"][0].get("date").is_none(),
+            "{}",
+            full["steps"][0]
+        );
+
+        // Optional fields are omitted, not null, so agents test for presence.
+        let mut minimal = spec();
+        minimal.latest = None;
+        minimal.generated_at = None;
+        let minimal = serde_json::to_value(plan(&minimal)).unwrap();
+        assert_eq!(
+            keys(&minimal),
+            vec![
+                "detail",
+                "package",
+                "range",
+                "references",
+                "schema",
+                "sources",
+                "steps",
+            ]
+        );
+        assert!(minimal.get("note").is_none());
+
+        // A manifest skeleton keeps the same contract and adds a `note`.
+        let rendered = render(&spec()).unwrap();
+        let skeleton = serde_json::to_value(plan_from_manifest(&rendered.manifest)).unwrap();
+        assert_eq!(skeleton["schema"], PLAN_SCHEMA_VERSION);
+        assert_eq!(skeleton["detail"], "manifest");
+        assert_eq!(
+            keys(&skeleton),
+            vec![
+                "detail",
+                "generated_at",
+                "latest",
+                "note",
+                "package",
+                "range",
+                "references",
+                "schema",
+                "sources",
+                "steps",
+            ]
+        );
     }
 
     #[test]

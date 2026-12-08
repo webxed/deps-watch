@@ -470,6 +470,14 @@ wrapper around the report, and its token comes from the CI secret store.
   the toolchain/language for those plans, or the matching manifest dependency
   for a `library` plan. Local, no network.
 
+  The plan JSON is a **stable contract**: `schema` (currently `1`) versions the
+  shape, and the top-level keys are `schema`, `detail` (`spec` or `manifest`),
+  `package`, `range`, `latest`, `generated_at`, `steps`, `references`, `sources`
+  and optionally `note`. Each step carries `order`, `version`, `date`,
+  `channel`, `actions`, `breaking`, `available` and `notes`. Optional fields are
+  omitted rather than sent as `null`, enums are lowercase, and consumers should
+  ignore keys they do not know.
+
 Rendered upgrade packages are also served as **MCP resources**: each document
 becomes `deps-watch://upgrade/<package>/<path>` and is read with
 `resources/read`, so a client can list `SKILL.md` and `references/*` natively.

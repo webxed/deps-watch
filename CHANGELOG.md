@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.47.0 - 2026-12-08
+Stable JSON contract for upgrade plans.
+
+- Every `upgrade_plan` result now carries `schema: 1`
+  (`upgrade::PLAN_SCHEMA_VERSION`), kept separate from the spec/manifest schema
+  so the plan can evolve independently. Clients can version their parsing off
+  it instead of guessing from the field set.
+- A contract test freezes the exact key set at that version — top-level,
+  `package`, `range`, `references`, `sources` and each step — and pins the
+  rules that optional fields are omitted rather than `null` and that enums stay
+  lowercase. The MCP tool keeps the same shape and only adds an optional
+  `project` block on top.
+
 ## 1.46.0 - 2026-12-08
 Serve package specs as MCP resources.
 
