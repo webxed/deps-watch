@@ -1,6 +1,6 @@
 [package]
 name = "deps-watch"
-version = "1.42.2"
+version = "1.43.0"
 edition = "2024"
 rust-version = "1.100.1"
 description = "Find available dependency updates for a project. No git operations. CLI + MCP server."

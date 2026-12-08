@@ -328,7 +328,7 @@ npm = 5
 | `--metrics-label NAME` | Value of the `project` metric label (default: project basename) |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
 | `--waivers FILE` | Suppress waived fingerprints from the delta and `--fail-on-*` gates; reports expired entries |
-| `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html` |
+| `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
@@ -416,6 +416,18 @@ deps-watch:
   artifacts:
     when: always
     paths: [deps-watch.md]
+```
+
+`--format github` prints GitHub Actions workflow commands instead of a document,
+so the runner shows each finding as an inline annotation: critical/high
+advisories and license denials are errors, other advisories and audit findings
+warn, and available updates are notices. Failed lookups are errors too. Waived
+advisories are skipped, so a waiver silences its annotation as well as the
+report.
+
+```yaml
+      - name: Scan
+        run: deps-watch . --security --audit --format github
 ```
 
 The scan exits 4 when a policy gate fails, so the job fails while the report is

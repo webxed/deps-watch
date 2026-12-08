@@ -176,6 +176,123 @@ fn purl(ecosystem: &str, name: &str, version: &str) -> String {
     format!("pkg:{kind}/{name}@{version}")
 }
 
+/// GitHub Actions workflow-command annotations for `report`.
+///
+/// Each finding becomes one `::level title=…::message` line, which the Actions
+/// runner turns into an annotation: critical and high advisories are errors,
+/// medium ones warnings, the rest notices, license denials are errors and other
+/// audit findings warn, outdated dependencies are notices, and failed lookups
+/// are errors. Waived advisory fingerprints are skipped, matching the markdown
+/// and HTML summaries.
+pub fn github(report: &Report, waived: &std::collections::BTreeSet<String>) -> String {
+    let mut out = String::new();
+    let mut annotate = |level_name: &str, title: &str, message: &str| {
+        out.push_str(&format!(
+            "::{level_name} title={}::{}\n",
+            gh_escape(title, true),
+            gh_escape(message, false)
+        ));
+    };
+    for finding in &report.security {
+        for vuln in &finding.vulns {
+            if waived_hint(finding, vuln, waived) {
+                continue;
+            }
+            let severity = vuln.severity.as_deref().unwrap_or("unknown");
+            let level_name = match level(vuln.severity.as_deref()) {
+                "error" => "error",
+                "warning" => "warning",
+                _ => "notice",
+            };
+            annotate(
+                level_name,
+                "deps-watch advisory",
+                &format!(
+                    "[{}] {} {}: {} ({}) — {}",
+                    finding.ecosystem,
+                    finding.name,
+                    finding.current,
+                    vuln.id,
+                    severity,
+                    vuln.summary
+                ),
+            );
+        }
+    }
+    if let Some(audit) = &report.audit {
+        for finding in &audit.findings {
+            let level_name = if finding.kind == Kind::License {
+                "error"
+            } else {
+                "warning"
+            };
+            annotate(
+                level_name,
+                "deps-watch audit",
+                &format!(
+                    "[{}] {} {}: {} — {}",
+                    finding.ecosystem,
+                    finding.name,
+                    finding.version,
+                    finding.kind.as_str(),
+                    finding.detail
+                ),
+            );
+        }
+    }
+    for item in &report.outdated {
+        let bump = match item.bump {
+            Some(Bump::Major) => " (major)",
+            Some(Bump::Minor) => " (minor)",
+            Some(Bump::Patch) => " (patch)",
+            None => "",
+        };
+        annotate(
+            "notice",
+            "deps-watch update",
+            &format!(
+                "[{}] {} {} -> {}{}",
+                item.ecosystem, item.name, item.current, item.latest, bump
+            ),
+        );
+    }
+    let lookup_errors = report.errors + report.security_errors;
+    if lookup_errors > 0 {
+        annotate(
+            "error",
+            "deps-watch lookups",
+            &format!("{lookup_errors} lookup error(s)"),
+        );
+    }
+    if report.timed_out {
+        annotate(
+            "error",
+            "deps-watch",
+            "scan timed out before every lookup finished",
+        );
+    }
+    out
+}
+
+/// Escape a value for a GitHub workflow command.
+///
+/// Message data escapes `%`, CR and LF; property values (`title=…`) also escape
+/// `:` and `,`, which the runner reserves as separators.
+fn gh_escape(value: &str, property: bool) -> String {
+    let mut out = String::with_capacity(value.len());
+    for ch in value.chars() {
+        match ch {
+            '%' => out.push_str("%25"),
+            '\r' => out.push_str("%0D"),
+            '\n' => out.push_str("%0A"),
+            ':' if property => out.push_str("%3A"),
+            ',' if property => out.push_str("%2C"),
+            other => out.push(other),
+        }
+    }
+    out
+}
+
 /// Markdown report for a pull-request comment or a CI step summary.
 ///
 /// The summary stays short and the details are collapsible, so a PR comment is
@@ -981,6 +1098,73 @@ mod tests {
             "{doc}"
         );
         assert!(doc.contains("**New since the baseline**"), "{doc}");
+    }
+
+    #[test]
+    fn github_maps_severities_to_annotation_levels() {
+        let report = report();
+        assert_eq!(
+            github(&report, &BTreeSet::new()),
+            "::error title=deps-watch advisory::[cargo] demo 1.0.0: GHSA-a (HIGH) — bad thing\n"
+        );
+    }
+
+    #[test]
+    fn github_escapes_workflow_commands() {
+        let mut report = report();
+        report.security[0].vulns[0].summary = "50% off\nnext line".to_string();
+        let text = github(&report, &BTreeSet::new());
+        assert!(text.contains("50%25 off%0Anext line"), "{text}");
+    }
+
+    #[test]
+    fn github_skips_waived_advisories() {
+        let report = report();
+        let finding = &report.security[0];
+        let waived: BTreeSet<String> = [crate::delta::vuln_fingerprint(
+            finding.ecosystem,
+            &finding.name,
+            &finding.vulns[0],
+        )]
+        .into_iter()
+        .collect();
+        assert_eq!(github(&report, &waived), "");
+    }
+
+    #[test]
+    fn github_treats_license_denial_as_error() {
+        let mut report = report();
+        report.audit = Some(crate::audit::Report {
+            findings: vec![crate::audit::Finding {
+                ecosystem: "cargo",
+                name: "demo".to_string(),
+                version: "1.0.0".to_string(),
+                kind: crate::audit::Kind::License,
+                id: None,
+                detail: "GPL-3.0".to_string(),
+                severity: None,
+                indirect: false,
+            }],
+            licenses: vec![],
+            errors: 0,
+            truncated: false,
+        });
+        let text = github(&report, &BTreeSet::new());
+        assert!(
+            text.contains("::error title=deps-watch audit::[cargo] demo 1.0.0: license — GPL-3.0"),
+            "{text}"
+        );
+    }
+
+    #[test]
+    fn github_reports_lookup_errors() {
+        let mut report = report();
+        report.errors = 2;
+        let text = github(&report, &BTreeSet::new());
+        assert!(
+            text.contains("::error title=deps-watch lookups::2 lookup error(s)"),
+            "{text}"
+        );
     }
 
     #[test]

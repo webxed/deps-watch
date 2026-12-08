@@ -72,7 +72,8 @@ OPTIONS
                        --fail-on-new/--fail-on-severity gates
                        (TOML: fingerprint, reason, owner, expires)
   --format FMT         output format: text (default), json, sarif, cyclonedx,
-                       html, markdown (PR comment / CI step summary)
+                       html, markdown (PR comment / CI step summary), github
+                       (Actions annotations)
   --max-age-days N     flag findings older than N days (needs --state)
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
   --audit              consolidated audit: advisories, yanked/deprecated versions,
@@ -1291,10 +1292,10 @@ fn main() {
     };
     if !matches!(
         output.as_str(),
-        "text" | "json" | "sarif" | "cyclonedx" | "html" | "markdown"
+        "text" | "json" | "sarif" | "cyclonedx" | "html" | "markdown" | "github"
     ) {
         eprintln!(
-            "hint: unknown --format `{output}`; use text, json, sarif, cyclonedx, html or markdown"
+            "hint: unknown --format `{output}`; use text, json, sarif, cyclonedx, html, markdown or github"
         );
         std::process::exit(2);
     }
@@ -1778,6 +1779,8 @@ fn main() {
                 &active_waivers,
             )
         );
+    } else if output == "github" {
+        print!("{}", deps_watch::export::github(&report, &active_waivers));
     } else if output == "html" {
         print!(
             "{}",

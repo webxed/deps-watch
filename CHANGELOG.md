@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.43.0 - 2026-12-08
+GitHub Actions annotations.
+
+- `--format github` prints workflow commands instead of a document, so the
+  Actions runner shows each finding as an annotation: critical/high advisories
+  and license denials are `error`, other advisories and audit findings
+  `warning`, available updates `notice`, and failed lookups `error`. Waived
+  advisory fingerprints are skipped, matching the markdown and HTML reports.
+- Messages and `title=` values escape `%`, CR/LF (and `:`/`,` in properties) as
+  the workflow-command format requires.
+
 ## 1.42.2 - 2026-12-08
 Audit #29 follow-up: pin docs and toolchain coverage.
 
