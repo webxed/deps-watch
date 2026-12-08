@@ -1,12 +1,19 @@
-microsoft/PowerToys@fbf32347
-scanned: 99 | outdated: 80 | security findings: 1 | errors: 0 | security errors: 0
+project: microsoft/PowerToys@fbf32347
+scanned: 99 | outdated: 84 | security findings: 1 | errors: 0 | security errors: 0
+  by bump: major 24 · minor 29 · patch 8
+  outdated by ecosystem: npm 3 · nuget 81
+  advisories by severity: HIGH 1 · MODERATE 1
   [npm] @docmd/core: 0.8.6 -> 0.10.2 [major]
-  [nuget] AdaptiveCards.ObjectModel.WinUI3: 2.0.2-beta -> 1.0.0
-  [nuget] AdaptiveCards.Rendering.WinUI3: 2.2.4-beta -> 1.0.2
   [nuget] CommunityToolkit.Common: 8.4.0 -> 8.4.2 [patch]
-  [nuget] CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock: 0.1.261027-build.2704 -> 0.1.251217-build.2433
-  [nuget] CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView: 0.1.261027-build.2704 -> 0.1.251217-build.2433
   [nuget] CommunityToolkit.Mvvm: 8.4.0 -> 8.4.2 [patch]
+  [nuget] CommunityToolkit.WinUI.Animations: 8.2.251219 -> 8.3.261203 [minor]
+  [nuget] CommunityToolkit.WinUI.Collections: 8.2.251219 -> 8.3.261203 [minor]
+  [nuget] CommunityToolkit.WinUI.Controls.Primitives: 8.2.251219 -> 8.3.261203 [minor]
+  [nuget] CommunityToolkit.WinUI.Controls.Segmented: 8.2.251219 -> 8.3.261203 [minor]
+  [nuget] CommunityToolkit.WinUI.Controls.SettingsControls: 8.2.251219 -> 8.3.261203 [minor]
+  [nuget] CommunityToolkit.WinUI.Controls.Sizers: 8.2.251219 -> 8.3.261203 [minor]
+  [nuget] CommunityToolkit.WinUI.Converters: 8.2.251219 -> 8.3.261203 [minor]
+  [nuget] CommunityToolkit.WinUI.Extensions: 8.2.251219 -> 8.3.261203 [minor]
   [nuget] ControlzEx: 6.0.0 -> 7.0.4 [major]
   [nuget] HelixToolkit: 2.24.0 -> 2015.1.715 [major]
   [nuget] HelixToolkit.Core.Wpf: 2.24.0 -> 2.27.3 [minor]
@@ -27,11 +34,11 @@ scanned: 99 | outdated: 80 | security findings: 1 | errors: 0 | security errors:
   [nuget] Microsoft.Extensions.Hosting: $(DotNetRuntimePackageVersion) -> 11.0.0
   [nuget] Microsoft.Extensions.Hosting.WindowsServices: $(DotNetRuntimePackageVersion) -> 11.0.0
   [nuget] Microsoft.Extensions.Logging: $(DotNetRuntimePackageVersion) -> 11.0.0
-  [nuget] Microsoft.SemanticKernel: 1.71.0 -> 1.82.0 [minor]
-  [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1.71.0-beta -> 1.82.0-beta [minor]
-  [nuget] Microsoft.SemanticKernel.Connectors.Google: 1.71.0-alpha -> 1.82.0-alpha [minor]
-  [nuget] Microsoft.SemanticKernel.Connectors.MistralAI: 1.71.0-alpha -> 1.82.0-alpha [minor]
-  [nuget] Microsoft.SemanticKernel.Connectors.Ollama: 1.71.0-alpha -> 1.82.0-alpha [minor]
+  [nuget] Microsoft.SemanticKernel: 1.71.0 -> 1.83.0 [minor]
+  [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1.71.0-beta -> 1.83.0-beta [minor]
+  [nuget] Microsoft.SemanticKernel.Connectors.Google: 1.71.0-alpha -> 1.83.0-alpha [minor]
+  [nuget] Microsoft.SemanticKernel.Connectors.MistralAI: 1.71.0-alpha -> 1.83.0-alpha [minor]
+  [nuget] Microsoft.SemanticKernel.Connectors.Ollama: 1.71.0-alpha -> 1.83.0-alpha [minor]
   [nuget] Microsoft.Toolkit.Uwp.Notifications: 7.1.2 -> 7.1.3 [patch]
   [nuget] Microsoft.Web.WebView2: 1.0.4314.35 -> 1.0.4370.26
   [nuget] Microsoft.Win32.SystemEvents: $(DotNetRuntimePackageVersion) -> 11.0.0
@@ -50,7 +57,7 @@ scanned: 99 | outdated: 80 | security findings: 1 | errors: 0 | security errors:
   [nuget] NLog.Extensions.Logging: 5.3.8 -> 6.3.0 [major]
   [nuget] NLog.Schema: 5.2.8 -> 6.2.2 [major]
   [nuget] OpenAI: 2.14.0 -> 2.15.0 [minor]
-  [nuget] ReverseMarkdown: 4.1.0 -> 6.3.1 [major]
+  [nuget] ReverseMarkdown: 4.1.0 -> 6.4.1 [major]
   [nuget] ScipBe.Common.Office.OneNote: 3.0.1 -> 3.1.1 [minor]
   [nuget] ScreenRecorderLib: 6.6.0 -> 7.0.1 [major]
   [nuget] SharpCompress: 0.50.1 -> 1.0.0 [major]
@@ -65,8 +72,8 @@ scanned: 99 | outdated: 80 | security findings: 1 | errors: 0 | security errors:
   [nuget] System.Diagnostics.EventLog: $(DotNetRuntimePackageVersion) -> 11.0.0
   [nuget] System.Diagnostics.PerformanceCounter: $(DotNetRuntimePackageVersion) -> 11.0.0
   [nuget] System.Drawing.Common: $(DotNetRuntimePackageVersion) -> 11.0.0
-  [nuget] System.IO.Abstractions: 22.0.13 -> 23.1.0 [major]
-  [nuget] System.IO.Abstractions.TestingHelpers: 22.0.13 -> 23.1.0 [major]
+  [nuget] System.IO.Abstractions: 22.0.13 -> 23.1.1 [major]
+  [nuget] System.IO.Abstractions.TestingHelpers: 22.0.13 -> 23.1.1 [major]
   [nuget] System.Management: $(DotNetRuntimePackageVersion) -> 11.0.0
   [nuget] System.Reactive: 6.0.1 -> 7.0.0 [major]
   [nuget] System.Reflection.Metadata: 8.0.1 -> 11.0.0 [major]
@@ -77,7 +84,7 @@ scanned: 99 | outdated: 80 | security findings: 1 | errors: 0 | security errors:
   [nuget] UnitsNet: 5.56.0 -> 5.75.1 [minor]
   [nuget] WinUIEx: 2.8.0 -> 2.9.3 [minor]
   [nuget] WmiLight: 6.14.0 -> 7.4.0 [major]
-  [nuget] YamlDotNet: 16.3.0 -> 18.1.0 [major]
+  [nuget] YamlDotNet: 16.3.0 -> 18.1.1 [major]
   [npm] dompurify: 3.4.17 -> 3.5.1 [minor]
   [npm] monaco-editor: 0.57.0 -> 0.58.0 [major]
   SECURITY [npm] dompurify 3.4.17

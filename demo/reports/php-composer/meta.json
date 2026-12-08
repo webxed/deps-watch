@@ -1,0 +1,8 @@
+{
+  "project": "composer/composer@591c7d86",
+  "repository": "https://github.com/composer/composer",
+  "ecosystem": "PHP",
+  "commit": "591c7d86109cb865ad91b57c470b07fcf3054824",
+  "commit_date": "2026-12-08",
+  "deps_watch": "deps-watch"
+}

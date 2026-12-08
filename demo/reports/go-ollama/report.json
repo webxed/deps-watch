@@ -1,4 +1,5 @@
 {
+  "audit": null,
   "errors": 1,
   "outdated": [
     {
@@ -40,7 +41,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/addon-a11y",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": null
@@ -51,7 +52,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/addon-docs",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": null
@@ -62,7 +63,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/addon-onboarding",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": null
@@ -73,7 +74,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/addon-vitest",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": null
@@ -84,7 +85,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/react-vite",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": null
@@ -117,7 +118,7 @@
       "current": "5.80.7",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "5.108.4",
+      "latest": "5.108.7",
       "name": "@tanstack/react-query",
       "repo": "git+https://github.com/TanStack/query.git",
       "usage": null
@@ -128,7 +129,7 @@
       "current": "1.120.20",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "1.170.46",
+      "latest": "1.171.0",
       "name": "@tanstack/react-router",
       "repo": "git+https://github.com/TanStack/router.git",
       "usage": null
@@ -139,7 +140,7 @@
       "current": "1.120.20",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "1.167.4",
+      "latest": "1.167.5",
       "name": "@tanstack/react-router-devtools",
       "repo": "git+https://github.com/TanStack/router.git",
       "usage": null
@@ -150,7 +151,7 @@
       "current": "1.120.20",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "1.170.0",
+      "latest": "1.170.1",
       "name": "@tanstack/router-plugin",
       "repo": "git+https://github.com/TanStack/router.git",
       "usage": null
@@ -293,7 +294,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "eslint-plugin-storybook",
       "repo": "https://github.com/storybookjs/storybook",
       "usage": null
@@ -304,7 +305,7 @@
       "current": "12.17.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "14.14.0",
+      "latest": "15.0.2",
       "name": "framer-motion",
       "repo": "git+https://github.com/motiondivision/motion.git",
       "usage": null
@@ -343,12 +344,12 @@
       "usage": null
     },
     {
-      "bump": "patch",
+      "bump": "minor",
       "changelog": null,
       "current": "v1.15.4",
       "ecosystem": "go",
       "impact": null,
-      "latest": "v1.15.5",
+      "latest": "v1.16.0",
       "name": "github.com/bytedance/sonic",
       "repo": "https://github.com/bytedance/sonic",
       "usage": null
@@ -530,17 +531,6 @@
       "usage": null
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "v0.0.2-0.20220822084737-6bae6c923850",
-      "ecosystem": "go",
-      "impact": null,
-      "latest": "v0.0.1",
-      "name": "github.com/mattn/go-localereader",
-      "repo": "https://github.com/mattn/go-localereader",
-      "usage": null
-    },
-    {
       "bump": "patch",
       "changelog": null,
       "current": "v0.0.16",
@@ -618,17 +608,6 @@
       "usage": null
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "v0.25.0",
-      "ecosystem": "go",
-      "impact": null,
-      "latest": "v0.24.0",
-      "name": "github.com/tree-sitter/go-tree-sitter",
-      "repo": "https://github.com/tree-sitter/go-tree-sitter",
-      "usage": null
-    },
-    {
       "bump": "major",
       "changelog": null,
       "current": "v0.0.0-20220910002029-abceb7e1c41e",
@@ -684,12 +663,23 @@
       "usage": null
     },
     {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.59.0",
+      "ecosystem": "go",
+      "impact": null,
+      "latest": "v0.60.0",
+      "name": "golang.org/x/crypto",
+      "repo": null,
+      "usage": null
+    },
+    {
       "bump": null,
       "changelog": null,
       "current": "v0.0.0-20250218142911-aa4b98e5adaa",
       "ecosystem": "go",
       "impact": null,
-      "latest": "v0.0.0-20261201173642-769317750722",
+      "latest": "v0.0.0-20261206190424-7640f1e0f9bf",
       "name": "golang.org/x/exp",
       "repo": null,
       "usage": null
@@ -821,7 +811,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "storybook",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": null
@@ -865,7 +855,7 @@
       "current": "8.34.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "8.74.0",
+      "latest": "8.75.0",
       "name": "typescript-eslint",
       "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
       "usage": null
@@ -905,6 +895,7 @@
           "aliases": [
             "CVE-2026-114125"
           ],
+          "fingerprint": "npm:@storybook/addon-vitest:CVE-2026-114125",
           "id": "GHSA-f2ph-cmg5-wxc8",
           "severity": "CRITICAL",
           "summary": "Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites"
@@ -913,6 +904,7 @@
           "aliases": [
             "CVE-2026-114126"
           ],
+          "fingerprint": "npm:@storybook/addon-vitest:CVE-2026-114126",
           "id": "GHSA-px85-f4q5-jh77",
           "severity": "HIGH",
           "summary": "Storybook dev server vulnerable to code injection from the local network"
@@ -929,6 +921,7 @@
           "aliases": [
             "CVE-2026-53633"
           ],
+          "fingerprint": "npm:@vitest/browser:CVE-2026-53633",
           "id": "GHSA-g8mr-85jm-7xhm",
           "severity": "CRITICAL",
           "summary": "Vitest Browser: Exposed Browser Mode API Can Proxy CDP and Overwrite Config Files, Leading to RCE"
@@ -937,6 +930,7 @@
           "aliases": [
             "CVE-2026-73653"
           ],
+          "fingerprint": "npm:@vitest/browser:CVE-2026-73653",
           "id": "GHSA-p63j-vcc4-9vmv",
           "severity": "CRITICAL",
           "summary": "@vitest/browser: Browser Mode provider commands bypass the file-access permission gate"
@@ -953,6 +947,7 @@
           "aliases": [
             "CVE-2026-103923"
           ],
+          "fingerprint": "npm:katex:CVE-2026-103923",
           "id": "GHSA-238p-pmpm-9mq7",
           "severity": "LOW",
           "summary": "KaTeX: Existing prototype pollution can bypass trust restrictions"
@@ -969,6 +964,7 @@
           "aliases": [
             "CVE-2025-59288"
           ],
+          "fingerprint": "npm:playwright:CVE-2025-59288",
           "id": "GHSA-7mvr-c777-76hp",
           "severity": "HIGH",
           "summary": "Playwright downloads and installs browsers without verifying the authenticity of the SSL certificate"
@@ -985,6 +981,7 @@
           "aliases": [
             "CVE-2025-68429"
           ],
+          "fingerprint": "npm:storybook:CVE-2025-68429",
           "id": "GHSA-8452-54wp-rmv6",
           "severity": "HIGH",
           "summary": "Storybook manager bundle may expose environment variables during build"
@@ -993,6 +990,7 @@
           "aliases": [
             "CVE-2026-114125"
           ],
+          "fingerprint": "npm:storybook:CVE-2026-114125",
           "id": "GHSA-f2ph-cmg5-wxc8",
           "severity": "CRITICAL",
           "summary": "Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites"
@@ -1001,6 +999,7 @@
           "aliases": [
             "CVE-2026-27148"
           ],
+          "fingerprint": "npm:storybook:CVE-2026-27148",
           "id": "GHSA-mjf5-7g4m-gx5w",
           "severity": "HIGH",
           "summary": "Storybook Dev Server is Vulnerable to WebSocket Hijacking"
@@ -1009,6 +1008,7 @@
           "aliases": [
             "CVE-2026-114126"
           ],
+          "fingerprint": "npm:storybook:CVE-2026-114126",
           "id": "GHSA-px85-f4q5-jh77",
           "severity": "HIGH",
           "summary": "Storybook dev server vulnerable to code injection from the local network"
@@ -1025,6 +1025,7 @@
           "aliases": [
             "CVE-2026-39365"
           ],
+          "fingerprint": "npm:vite:CVE-2026-39365",
           "id": "GHSA-4w7w-66w2-5vf9",
           "severity": "MODERATE",
           "summary": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling"
@@ -1033,6 +1034,7 @@
           "aliases": [
             "CVE-2026-112942"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112942",
           "id": "GHSA-587h-7wmj-h5pm",
           "severity": "HIGH",
           "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows"
@@ -1041,6 +1043,7 @@
           "aliases": [
             "CVE-2026-112943"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112943",
           "id": "GHSA-698v-4r3x-3vcv",
           "severity": "MODERATE",
           "summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows"
@@ -1049,6 +1052,7 @@
           "aliases": [
             "CVE-2025-62522"
           ],
+          "fingerprint": "npm:vite:CVE-2025-62522",
           "id": "GHSA-93m4-6634-74q7",
           "severity": "MODERATE",
           "summary": "vite allows server.fs.deny bypass via backslash on Windows"
@@ -1057,6 +1061,7 @@
           "aliases": [
             "CVE-2026-112945"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112945",
           "id": "GHSA-9jrq-w75r-8gcw",
           "severity": "LOW",
           "summary": "Vite: Cross origin script execution through Vite custom middleware"
@@ -1065,6 +1070,7 @@
           "aliases": [
             "CVE-2026-53571"
           ],
+          "fingerprint": "npm:vite:CVE-2026-53571",
           "id": "GHSA-fx2h-pf6j-xcff",
           "severity": "MODERATE",
           "summary": "vite: `server.fs.deny` bypass on Windows alternate paths"
@@ -1073,6 +1079,7 @@
           "aliases": [
             "CVE-2025-58751"
           ],
+          "fingerprint": "npm:vite:CVE-2025-58751",
           "id": "GHSA-g4jq-h2w9-997c",
           "severity": "LOW",
           "summary": "Vite middleware may serve files starting with the same name with the public directory"
@@ -1081,6 +1088,7 @@
           "aliases": [
             "CVE-2025-58752"
           ],
+          "fingerprint": "npm:vite:CVE-2025-58752",
           "id": "GHSA-jqfw-vq24-v9c3",
           "severity": "LOW",
           "summary": "Vite's `server.fs` settings were not applied to HTML files"
@@ -1089,6 +1097,7 @@
           "aliases": [
             "CVE-2026-39363"
           ],
+          "fingerprint": "npm:vite:CVE-2026-39363",
           "id": "GHSA-p9ff-h696-f583",
           "severity": "HIGH",
           "summary": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket"
@@ -1097,6 +1106,7 @@
           "aliases": [
             "CVE-2026-112944"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112944",
           "id": "GHSA-r825-w8mm-5pxw",
           "severity": "MODERATE",
           "summary": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors"
@@ -1105,6 +1115,7 @@
           "aliases": [
             "CVE-2026-112946"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112946",
           "id": "GHSA-rq7h-c2jc-7f22",
           "severity": "MODERATE",
           "summary": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine"
@@ -1113,6 +1124,7 @@
           "aliases": [
             "CVE-2026-53632"
           ],
+          "fingerprint": "npm:vite:CVE-2026-53632",
           "id": "GHSA-v6wh-96g9-6wx3",
           "severity": "MODERATE",
           "summary": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows"
@@ -1129,6 +1141,7 @@
           "aliases": [
             "CVE-2026-47429"
           ],
+          "fingerprint": "npm:vitest:CVE-2026-47429",
           "id": "GHSA-5xrq-8626-4rwp",
           "severity": "CRITICAL",
           "summary": "When Vitest UI server is listening, arbitrary file can be read and executed"
@@ -1137,6 +1150,7 @@
           "aliases": [
             "CVE-2026-84373"
           ],
+          "fingerprint": "npm:vitest:CVE-2026-84373",
           "id": "GHSA-82fw-gwwq-j7x9",
           "severity": "MODERATE",
           "summary": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock"

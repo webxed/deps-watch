@@ -1,11 +1,152 @@
 {
+  "audit": null,
   "errors": 0,
-  "outdated": [],
+  "outdated": [
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2026.10.19",
+      "ecosystem": "pypi",
+      "impact": {
+        "files": 5,
+        "modules": [
+          "test",
+          "yt_dlp"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2026.11.20",
+      "name": "certifi",
+      "repo": "https://github.com/certifi/python-certifi",
+      "usage": {
+        "files": [
+          "test/test_networking_utils.py",
+          "yt_dlp/dependencies/__init__.py",
+          "yt_dlp/networking/_curlcffi.py",
+          "yt_dlp/networking/_helper.py",
+          "yt_dlp/utils/_legacy.py"
+        ],
+        "references": 5,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.32.2",
+      "ecosystem": "pypi",
+      "impact": {
+        "files": 5,
+        "modules": [
+          "devscripts",
+          "test",
+          "yt_dlp"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2.34.2",
+      "name": "requests",
+      "repo": "https://github.com/psf/requests",
+      "usage": {
+        "files": [
+          "devscripts/generate_third_party_licenses.py",
+          "test/test_networking.py",
+          "yt_dlp/dependencies/__init__.py",
+          "yt_dlp/networking/_curlcffi.py",
+          "yt_dlp/networking/_requests.py"
+        ],
+        "references": 10,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.0.2",
+      "ecosystem": "pypi",
+      "impact": {
+        "files": 4,
+        "modules": [
+          "test",
+          "yt_dlp"
+        ],
+        "risk": "low"
+      },
+      "latest": "2.8.0",
+      "name": "urllib3",
+      "repo": null,
+      "usage": {
+        "files": [
+          "test/test_http_proxy.py",
+          "test/test_networking.py",
+          "yt_dlp/dependencies/__init__.py",
+          "yt_dlp/networking/_requests.py"
+        ],
+        "references": 10,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "13.0",
+      "ecosystem": "pypi",
+      "impact": {
+        "files": 8,
+        "modules": [
+          "test",
+          "yt_dlp"
+        ],
+        "risk": "high"
+      },
+      "latest": "17.4",
+      "name": "websockets",
+      "repo": "https://github.com/python-websockets/websockets",
+      "usage": {
+        "files": [
+          "test/test_socks.py",
+          "test/test_websockets.py",
+          "yt_dlp/compat/_legacy.py",
+          "yt_dlp/dependencies/__init__.py",
+          "yt_dlp/downloader/websocket.py",
+          "yt_dlp/extractor/twitcasting.py",
+          "yt_dlp/networking/_websockets.py",
+          "yt_dlp/utils/_legacy.py"
+        ],
+        "references": 17,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.8.0",
+      "ecosystem": "pypi",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "yt_dlp"
+        ],
+        "risk": "medium"
+      },
+      "latest": "0.9.0",
+      "name": "yt-dlp-ejs",
+      "repo": "https://github.com/yt-dlp/ejs",
+      "usage": {
+        "files": [
+          "yt_dlp/dependencies/__init__.py",
+          "yt_dlp/extractor/youtube/jsc/_builtin/ejs.py"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    }
+  ],
   "project": "yt-dlp/yt-dlp@2cae166f",
   "security": [],
   "security_errors": 0,
   "timed_out": false,
-  "total": 0,
+  "total": 5,
   "unused": [],
   "usage_complete": true
 }

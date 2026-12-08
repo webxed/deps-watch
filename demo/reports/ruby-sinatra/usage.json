@@ -1,0 +1,241 @@
+{
+  "audit": null,
+  "errors": 0,
+  "outdated": [
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5",
+      "ecosystem": "ruby",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "test"
+        ],
+        "risk": "low"
+      },
+      "latest": "5.1.0",
+      "name": "childprocess",
+      "repo": null,
+      "usage": {
+        "files": [
+          "test/integration_start_helper.rb"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.40",
+      "ecosystem": "ruby",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "lib",
+          "test"
+        ],
+        "risk": "high"
+      },
+      "latest": "0.57.0",
+      "name": "falcon",
+      "repo": null,
+      "usage": {
+        "files": [
+          "lib/sinatra/base.rb",
+          "test/integration_helper.rb",
+          "test/settings_test.rb"
+        ],
+        "references": 7,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3",
+      "ecosystem": "ruby",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "sinatra-contrib"
+        ],
+        "risk": "medium"
+      },
+      "latest": "4.0.0",
+      "name": "hamlit",
+      "repo": null,
+      "usage": {
+        "files": [
+          "sinatra-contrib/spec/capture_spec.rb",
+          "sinatra-contrib/spec/content_for_spec.rb"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.0",
+      "ecosystem": "ruby",
+      "impact": {
+        "files": 4,
+        "modules": [
+          "test"
+        ],
+        "risk": "high"
+      },
+      "latest": "6.1.0",
+      "name": "minitest",
+      "repo": null,
+      "usage": {
+        "files": [
+          "test/contest.rb",
+          "test/indifferent_hash_test.rb",
+          "test/integration_start_helper.rb",
+          "test/test_helper.rb"
+        ],
+        "references": 4,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.5.0",
+      "ecosystem": "ruby",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "test"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.19.7",
+      "name": "nokogiri",
+      "repo": null,
+      "usage": {
+        "files": [
+          "test/nokogiri_test.rb"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.0.2",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "2.1.10",
+      "name": "pandoc-ruby",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "12.3.3",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "13.4.2",
+      "name": "rake",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "3.13.2",
+      "name": "rspec",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.32.0",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "1.93.0",
+      "name": "rubocop",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5",
+      "ecosystem": "ruby",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "sinatra-contrib",
+          "test"
+        ],
+        "risk": "low"
+      },
+      "latest": "5.2.2",
+      "name": "slim",
+      "repo": null,
+      "usage": {
+        "files": [
+          "sinatra-contrib/spec/capture_spec.rb",
+          "test/slim_test.rb"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    }
+  ],
+  "project": "sinatra/sinatra@2e3f7913",
+  "security": [],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 11,
+  "unused": [
+    {
+      "current": "1.32.0",
+      "ecosystem": "ruby",
+      "name": "rubocop"
+    },
+    {
+      "current": "2.0.2",
+      "ecosystem": "ruby",
+      "name": "pandoc-ruby"
+    },
+    {
+      "current": "12.3.3",
+      "ecosystem": "ruby",
+      "name": "rake"
+    },
+    {
+      "current": "3",
+      "ecosystem": "ruby",
+      "name": "rspec"
+    }
+  ],
+  "usage_complete": true
+}

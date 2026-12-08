@@ -1,12 +1,14 @@
-portfolio: 8 project(s) | deps 1172 | outdated 783 | errors 26
-microsoft/PowerToys@fbf32347 — deps 99 | outdated 80 | security 1 | errors 0
-flutter/flutter@035109aa — deps 186 | outdated 41 | security 2 | errors 15
-ollama/ollama@e0e73013 — deps 138 | outdated 81 | security 7 | errors 1
-krahets/hello-algo@e6bd76fb — deps 7 | outdated 7 | security 1 | errors 0
-react/react@65cb72f3 — deps 362 | outdated 286 | security 31 | errors 9
-yt-dlp/yt-dlp@2cae166f — deps 0 | outdated 0 | security 0 | errors 0
-openai/codex@5a118783 — deps 264 | outdated 197 | security 10 | errors 0
-excalidraw/excalidraw@6515c7d2 — deps 116 | outdated 91 | security 6 | errors 1
+portfolio: 10 project(s) | deps 1229 | outdated 814 | advisories 246 | errors 34
+  microsoft/PowerToys@fbf32347 — deps 99 | outdated 84 | security 1 | errors 0
+  flutter/flutter@035109aa — deps 186 | outdated 45 | security 2 | errors 15
+  ollama/ollama@e0e73013 — deps 138 | outdated 80 | security 7 | errors 1
+  krahets/hello-algo@e6bd76fb — deps 7 | outdated 7 | security 1 | errors 0
+  react/react@65cb72f3 — deps 362 | outdated 278 | security 33 | errors 9
+  composer/composer@591c7d86 — deps 36 | outdated 12 | security 1 | errors 8
+  yt-dlp/yt-dlp@2cae166f — deps 5 | outdated 5 | security 2 | errors 0
+  sinatra/sinatra@2e3f7913 — deps 11 | outdated 10 | security 1 | errors 0
+  openai/codex@5a118783 — deps 269 | outdated 202 | security 12 | errors 0
+  excalidraw/excalidraw@6515c7d2 — deps 116 | outdated 91 | security 6 | errors 1
 
 outdated across the portfolio:
   [cargo] age: 1 project(s) behind, latest 0.13.0
@@ -19,8 +21,8 @@ outdated across the portfolio:
   [cargo] aws-credential-types: 1 project(s) behind, latest 1.3.1
   [cargo] aws-lc-rs: 1 project(s) behind, latest 1.19.0
   [cargo] aws-sigv4: 1 project(s) behind, latest 1.6.6
-  [cargo] aws-smithy-runtime-api: 1 project(s) behind, latest 1.22.1
-  [cargo] aws-smithy-types: 1 project(s) behind, latest 1.9.5
+  [cargo] aws-smithy-runtime-api: 1 project(s) behind, latest 1.22.2
+  [cargo] aws-smithy-types: 1 project(s) behind, latest 1.10.0
   [cargo] aws-types: 1 project(s) behind, latest 1.7.0
   [cargo] axum: 1 project(s) behind, latest 0.8.9
   [cargo] base64: 1 project(s) behind, latest 0.23.1
@@ -55,7 +57,7 @@ outdated across the portfolio:
   [cargo] http: 1 project(s) behind, latest 1.6.0
   [cargo] http-body: 1 project(s) behind, latest 1.1.0
   [cargo] http-body-util: 1 project(s) behind, latest 0.1.5
-  [cargo] hyper: 1 project(s) behind, latest 1.13.0
+  [cargo] hyper: 1 project(s) behind, latest 1.13.1
   [cargo] hyper-rustls: 1 project(s) behind, latest 0.27.10
   [cargo] hyper-util: 1 project(s) behind, latest 0.1.21
   [cargo] icu_decimal: 1 project(s) behind, latest 2.4.0
@@ -78,11 +80,11 @@ outdated across the portfolio:
   [cargo] linkify: 1 project(s) behind, latest 0.12.0
   [cargo] log: 1 project(s) behind, latest 0.4.35
   [cargo] lru: 1 project(s) behind, latest 0.19.2
-  [cargo] memchr: 1 project(s) behind, latest 2.8.3
+  [cargo] memchr: 1 project(s) behind, latest 2.8.4
   [cargo] moxcms: 1 project(s) behind, latest 0.9.2
-  [cargo] napi: 1 project(s) behind, latest 3.16.3
+  [cargo] napi: 1 project(s) behind, latest 3.17.0
   [cargo] napi-build: 1 project(s) behind, latest 2.7.0
-  [cargo] napi-derive: 1 project(s) behind, latest 3.7.2
+  [cargo] napi-derive: 1 project(s) behind, latest 3.8.0
   [cargo] native-tls: 1 project(s) behind, latest 0.2.18
   [cargo] notify: 1 project(s) behind, latest 9.0.0
   [cargo] opentelemetry: 1 project(s) behind, latest 0.33.1
@@ -112,15 +114,15 @@ outdated across the portfolio:
   [cargo] rama-tls-rustls: 1 project(s) behind, latest 0.4.0
   [cargo] rand: 2 project(s) behind, latest 0.10.4
   [cargo] rand_regex: 1 project(s) behind, latest 0.19.0
-  [cargo] rcgen: 1 project(s) behind, latest 0.14.10
+  [cargo] rcgen: 1 project(s) behind, latest 0.14.12
   [cargo] ref-cast: 1 project(s) behind, latest 1.0.27
   [cargo] regex: 1 project(s) behind, latest 1.13.2
   [cargo] regex-automata: 1 project(s) behind, latest 0.4.19
   [cargo] regex-lite: 1 project(s) behind, latest 0.1.9
   [cargo] regex-syntax: 1 project(s) behind, latest 0.8.12
   [cargo] reqwest: 1 project(s) behind, latest 0.13.5
-  [cargo] rtc: 1 project(s) behind, latest 0.21.2
-  [cargo] rustc-hash: 1 project(s) behind, latest 2.1.3
+  [cargo] rtc: 1 project(s) behind, latest 0.21.3
+  [cargo] rustc-hash: 1 project(s) behind, latest 2.1.4
   [cargo] rustix: 1 project(s) behind, latest 1.1.6
   [cargo] rustls: 1 project(s) behind, latest 0.23.48
   [cargo] rustls-native-certs: 1 project(s) behind, latest 0.8.5
@@ -130,7 +132,7 @@ outdated across the portfolio:
   [cargo] sentry: 1 project(s) behind, latest 0.49.6
   [cargo] serde: 2 project(s) behind, latest 1.0.229
   [cargo] serde-transcode: 1 project(s) behind, latest 1.2.0
-  [cargo] serde_json: 2 project(s) behind, latest 1.0.154
+  [cargo] serde_json: 2 project(s) behind, latest 1.0.157
   [cargo] serde_with: 1 project(s) behind, latest 3.25.0
   [cargo] serial_test: 1 project(s) behind, latest 4.0.1
   [cargo] sha2: 1 project(s) behind, latest 0.11.3
@@ -151,6 +153,7 @@ outdated across the portfolio:
   [cargo] test-log: 1 project(s) behind, latest 0.2.21
   [cargo] textwrap: 1 project(s) behind, latest 0.16.4
   [cargo] thiserror: 1 project(s) behind, latest 2.0.21
+  [cargo] tikv-jemallocator: 1 project(s) behind, latest 0.8.0
   [cargo] tokio: 1 project(s) behind, latest 1.54.1
   [cargo] tokio-rustls: 1 project(s) behind, latest 0.26.6
   [cargo] tokio-stream: 1 project(s) behind, latest 0.1.19
@@ -176,13 +179,13 @@ outdated across the portfolio:
   [cargo] unicode-segmentation: 1 project(s) behind, latest 1.13.3
   [cargo] unicode-width: 1 project(s) behind, latest 0.2.3
   [cargo] uuid: 1 project(s) behind, latest 1.29.3
-  [cargo] v8: 1 project(s) behind, latest 158.0.0
+  [cargo] v8: 1 project(s) behind, latest 158.1.0
   [cargo] vt100: 1 project(s) behind, latest 0.18.1
   [cargo] vtparse: 1 project(s) behind, latest 0.7.0
-  [cargo] walkdir: 2 project(s) behind, latest 2.5.1
+  [cargo] walkdir: 2 project(s) behind, latest 3.0.0
   [cargo] webbrowser: 1 project(s) behind, latest 1.2.8
-  [cargo] webrtc: 1 project(s) behind, latest 0.21.2
-  [cargo] which: 1 project(s) behind, latest 8.0.6
+  [cargo] webrtc: 1 project(s) behind, latest 0.21.3
+  [cargo] which: 1 project(s) behind, latest 8.0.7
   [cargo] whoami: 1 project(s) behind, latest 2.1.3
   [cargo] wildmatch: 1 project(s) behind, latest 2.7.0
   [cargo] windows: 1 project(s) behind, latest 0.101.0
@@ -192,10 +195,22 @@ outdated across the portfolio:
   [cargo] zeroize: 1 project(s) behind, latest 1.9.2
   [cargo] zip: 1 project(s) behind, latest 9.9.0
   [cargo] zstd: 1 project(s) behind, latest 0.14.5
+  [composer] composer/pcre: 1 project(s) behind, latest 3.4.0
+  [composer] phpstan/phpstan: 1 project(s) behind, latest 2.4.0
+  [composer] phpstan/phpstan-deprecation-rules: 1 project(s) behind, latest 2.0.7
+  [composer] phpstan/phpstan-phpunit: 1 project(s) behind, latest 2.1.10
+  [composer] phpstan/phpstan-strict-rules: 1 project(s) behind, latest 2.1.3
+  [composer] phpstan/phpstan-symfony: 1 project(s) behind, latest 2.1.3
+  [composer] psr/log: 1 project(s) behind, latest 3.0.2
+  [composer] symfony/console: 1 project(s) behind, latest 8.2.0
+  [composer] symfony/filesystem: 1 project(s) behind, latest 8.2.0
+  [composer] symfony/finder: 1 project(s) behind, latest 8.2.0
+  [composer] symfony/phpunit-bridge: 1 project(s) behind, latest 8.2.0
+  [composer] symfony/process: 1 project(s) behind, latest 8.2.0
   [go] github.com/TheTitanrain/w32: 1 project(s) behind, latest v0.0.0-20200114052255-2654d97dbd3d
   [go] github.com/agnivade/levenshtein: 1 project(s) behind, latest v1.2.2
   [go] github.com/buger/jsonparser: 1 project(s) behind, latest v1.6.1
-  [go] github.com/bytedance/sonic: 1 project(s) behind, latest v1.15.5
+  [go] github.com/bytedance/sonic: 1 project(s) behind, latest v1.16.0
   [go] github.com/charmbracelet/bubbletea: 1 project(s) behind, latest v1.3.11
   [go] github.com/charmbracelet/colorprofile: 1 project(s) behind, latest v0.4.3
   [go] github.com/charmbracelet/lipgloss: 1 project(s) behind, latest v1.1.1
@@ -212,7 +227,6 @@ outdated across the portfolio:
   [go] github.com/ledongthuc/pdf: 1 project(s) behind, latest v0.0.0-20261125152515-e8918f005efa
   [go] github.com/lucasb-eyer/go-colorful: 1 project(s) behind, latest v1.4.1
   [go] github.com/mailru/easyjson: 1 project(s) behind, latest v0.9.2
-  [go] github.com/mattn/go-localereader: 1 project(s) behind, latest v0.0.1
   [go] github.com/mattn/go-runewidth: 1 project(s) behind, latest v0.0.31
   [go] github.com/mattn/go-sqlite3: 1 project(s) behind, latest v1.14.53
   [go] github.com/olekukonko/tablewriter: 1 project(s) behind, latest v1.1.5
@@ -220,15 +234,14 @@ outdated across the portfolio:
   [go] github.com/spf13/cobra: 1 project(s) behind, latest v1.10.2
   [go] github.com/spf13/pflag: 1 project(s) behind, latest v1.1.0
   [go] github.com/tkrajina/go-reflector: 1 project(s) behind, latest v0.5.8
-  [go] github.com/tree-sitter/go-tree-sitter: 1 project(s) behind, latest v0.24.0
   [go] github.com/xo/terminfo: 1 project(s) behind, latest v1.3.1
   [go] go.mongodb.org/mongo-driver/v2: 1 project(s) behind, latest v2.10.1
   [go] go.yaml.in/yaml/v3: 1 project(s) behind, latest v3.0.6
   [go] golang.org/x/arch: 1 project(s) behind, latest v0.33.0
-  [go] golang.org/x/exp: 1 project(s) behind, latest v0.0.0-20261201173642-769317750722
+  [go] golang.org/x/crypto: 1 project(s) behind, latest v0.60.0
+  [go] golang.org/x/exp: 1 project(s) behind, latest v0.0.0-20261206190424-7640f1e0f9bf
   [go] golang.org/x/image: 1 project(s) behind, latest v0.48.0
   [go] golang.org/x/mod: 1 project(s) behind, latest v0.43.0
-  [maven] com.android.tools.build:gradle: 1 project(s) behind, latest 2.3.0
   [maven] com.google.guava:guava: 1 project(s) behind, latest 33.8.0-jre
   [maven] com.ibm.icu:icu4j: 1 project(s) behind, latest 79.1
   [maven] io.mockk:mockk: 1 project(s) behind, latest 1.9.kotlin12
@@ -299,33 +312,31 @@ outdated across the portfolio:
   [npm] @jridgewell/sourcemap-codec: 1 project(s) behind, latest 1.6.0
   [npm] @lezer/highlight: 1 project(s) behind, latest 1.2.5
   [npm] @mdx-js/react: 1 project(s) behind, latest 3.1.1
-  [npm] @modelcontextprotocol/conformance: 1 project(s) behind, latest 0.1.16
   [npm] @modelcontextprotocol/sdk: 2 project(s) behind, latest 1.32.2
-  [npm] @monaco-editor/react: 1 project(s) behind, latest 4.7.0
   [npm] @parcel/watcher: 1 project(s) behind, latest 2.6.0
   [npm] @playwright/test: 1 project(s) behind, latest 1.65.2
   [npm] @pmmmwh/react-refresh-webpack-plugin: 1 project(s) behind, latest 0.6.3
   [npm] @reach/menu-button: 1 project(s) behind, latest 0.18.0
   [npm] @reach/tooltip: 1 project(s) behind, latest 0.18.0
   [npm] @rollup/plugin-babel: 1 project(s) behind, latest 7.2.0
-  [npm] @rollup/plugin-commonjs: 1 project(s) behind, latest 29.0.3
+  [npm] @rollup/plugin-commonjs: 1 project(s) behind, latest 29.1.0
   [npm] @rollup/plugin-node-resolve: 1 project(s) behind, latest 16.0.3
   [npm] @rollup/plugin-replace: 1 project(s) behind, latest 6.0.3
   [npm] @rollup/plugin-typescript: 1 project(s) behind, latest 12.3.1
-  [npm] @sentry/browser: 1 project(s) behind, latest 11.23.0
+  [npm] @sentry/browser: 1 project(s) behind, latest 11.24.0
   [npm] @size-limit/preset-big-lib: 1 project(s) behind, latest 14.3.0
-  [npm] @storybook/addon-a11y: 1 project(s) behind, latest 11.0.2
-  [npm] @storybook/addon-docs: 1 project(s) behind, latest 11.0.2
-  [npm] @storybook/addon-onboarding: 1 project(s) behind, latest 11.0.2
-  [npm] @storybook/addon-vitest: 1 project(s) behind, latest 11.0.2
-  [npm] @storybook/react-vite: 1 project(s) behind, latest 11.0.2
+  [npm] @storybook/addon-a11y: 1 project(s) behind, latest 11.0.3
+  [npm] @storybook/addon-docs: 1 project(s) behind, latest 11.0.3
+  [npm] @storybook/addon-onboarding: 1 project(s) behind, latest 11.0.3
+  [npm] @storybook/addon-vitest: 1 project(s) behind, latest 11.0.3
+  [npm] @storybook/react-vite: 1 project(s) behind, latest 11.0.3
   [npm] @svgr/webpack: 1 project(s) behind, latest 8.1.0
   [npm] @tailwindcss/typography: 1 project(s) behind, latest 0.5.20
   [npm] @tailwindcss/vite: 1 project(s) behind, latest 4.3.5
-  [npm] @tanstack/react-query: 1 project(s) behind, latest 5.108.4
-  [npm] @tanstack/react-router: 1 project(s) behind, latest 1.170.46
-  [npm] @tanstack/react-router-devtools: 1 project(s) behind, latest 1.167.4
-  [npm] @tanstack/router-plugin: 1 project(s) behind, latest 1.170.0
+  [npm] @tanstack/react-query: 1 project(s) behind, latest 5.108.7
+  [npm] @tanstack/react-router: 1 project(s) behind, latest 1.171.0
+  [npm] @tanstack/react-router-devtools: 1 project(s) behind, latest 1.167.5
+  [npm] @tanstack/router-plugin: 1 project(s) behind, latest 1.170.1
   [npm] @testing-library/dom: 1 project(s) behind, latest 10.4.2
   [npm] @testing-library/jest-dom: 2 project(s) behind, latest 8.0.0
   [npm] @testing-library/react: 2 project(s) behind, latest 16.3.3
@@ -350,8 +361,8 @@ outdated across the portfolio:
   [npm] @types/react-test-renderer: 1 project(s) behind, latest 19.3.1
   [npm] @types/resize-observer-browser: 1 project(s) behind, latest 0.1.11
   [npm] @types/vscode: 1 project(s) behind, latest 1.146.0
-  [npm] @typescript-eslint/eslint-plugin: 1 project(s) behind, latest 8.74.0
-  [npm] @typescript-eslint/parser: 1 project(s) behind, latest 8.74.0
+  [npm] @typescript-eslint/eslint-plugin: 1 project(s) behind, latest 8.75.0
+  [npm] @typescript-eslint/parser: 1 project(s) behind, latest 8.75.0
   [npm] @use-gesture/react: 1 project(s) behind, latest 10.3.1
   [npm] @vitejs/plugin-react: 2 project(s) behind, latest 6.3.1
   [npm] @vitest/browser: 1 project(s) behind, latest 5.1.2
@@ -366,7 +377,6 @@ outdated across the portfolio:
   [npm] art: 1 project(s) behind, latest 0.10.3
   [npm] autocannon: 1 project(s) behind, latest 9.0.0
   [npm] autoprefixer: 3 project(s) behind, latest 10.7.1
-  [npm] babel-core: 1 project(s) behind, latest 6.26.3
   [npm] babel-eslint: 1 project(s) behind, latest 10.1.0
   [npm] babel-jest: 1 project(s) behind, latest 30.5.2
   [npm] babel-loader: 1 project(s) behind, latest 10.1.1
@@ -380,7 +390,7 @@ outdated across the portfolio:
   [npm] browserslist: 1 project(s) behind, latest 4.29.6
   [npm] brunch: 1 project(s) behind, latest 5.0.1
   [npm] camelcase: 1 project(s) behind, latest 10.0.0
-  [npm] canvas: 1 project(s) behind, latest 3.2.3
+  [npm] canvas: 1 project(s) behind, latest 3.2.4
   [npm] chai: 1 project(s) behind, latest 6.3.0
   [npm] chalk: 1 project(s) behind, latest 6.0.1
   [npm] cheerio: 1 project(s) behind, latest 1.2.0
@@ -401,7 +411,7 @@ outdated across the portfolio:
   [npm] create-react-class: 1 project(s) behind, latest 15.7.0
   [npm] cross-env: 2 project(s) behind, latest 10.1.0
   [npm] cross-spawn: 1 project(s) behind, latest 8.0.0
-  [npm] crx: 1 project(s) behind, latest 5.0.1
+  [npm] crx: 1 project(s) behind, latest 6.0.0
   [npm] css-minimizer-webpack-plugin: 1 project(s) behind, latest 8.0.0
   [npm] csstype: 1 project(s) behind, latest 3.2.4
   [npm] dagre: 1 project(s) behind, latest 0.8.5
@@ -416,8 +426,8 @@ outdated across the portfolio:
   [npm] esbuild: 2 project(s) behind, latest 0.28.2
   [npm] esbuild-sass-plugin: 1 project(s) behind, latest 3.7.0
   [npm] eslint: 4 project(s) behind, latest 10.16.0
-  [npm] eslint-config-next: 1 project(s) behind, latest 16.5.0
-  [npm] eslint-config-prettier: 3 project(s) behind, latest 10.1.9
+  [npm] eslint-config-next: 1 project(s) behind, latest 16.5.1
+  [npm] eslint-config-prettier: 3 project(s) behind, latest 10.2.0
   [npm] eslint-plugin-babel: 1 project(s) behind, latest 5.3.1
   [npm] eslint-plugin-eslint-plugin: 1 project(s) behind, latest 7.6.2
   [npm] eslint-plugin-ft-flow: 1 project(s) behind, latest 3.0.11
@@ -429,28 +439,25 @@ outdated across the portfolio:
   [npm] eslint-plugin-prettier: 1 project(s) behind, latest 5.5.7
   [npm] eslint-plugin-react: 2 project(s) behind, latest 7.37.5
   [npm] eslint-plugin-react-hooks: 1 project(s) behind, latest 7.1.1
-  [npm] eslint-plugin-react-hooks-published: 1 project(s) behind, latest 0.0.1-security
   [npm] eslint-plugin-react-refresh: 1 project(s) behind, latest 0.5.8
-  [npm] eslint-plugin-storybook: 1 project(s) behind, latest 11.0.2
-  [npm] eslint-v7: 1 project(s) behind, latest 0.0.1-security
-  [npm] eslint-v9: 1 project(s) behind, latest 0.0.1-security
+  [npm] eslint-plugin-storybook: 1 project(s) behind, latest 11.0.3
   [npm] express: 1 project(s) behind, latest 5.3.0
-  [npm] fake-indexeddb: 1 project(s) behind, latest 6.2.8
+  [npm] fake-indexeddb: 1 project(s) behind, latest 6.2.9
   [npm] fast-glob: 1 project(s) behind, latest 3.3.3
   [npm] file-loader: 1 project(s) behind, latest 6.2.0
   [npm] file-saver: 1 project(s) behind, latest 2.0.5
   [npm] filesize: 1 project(s) behind, latest 11.0.35
   [npm] firebase: 1 project(s) behind, latest 13.4.0
-  [npm] flow-bin: 1 project(s) behind, latest 0.344.0
-  [npm] flow-remove-types: 1 project(s) behind, latest 2.344.0
-  [npm] folder-hash: 1 project(s) behind, latest 4.1.4
+  [npm] flow-bin: 1 project(s) behind, latest 0.346.0
+  [npm] flow-remove-types: 1 project(s) behind, latest 2.346.0
+  [npm] folder-hash: 1 project(s) behind, latest 6.0.0
   [npm] fonteditor-core: 1 project(s) behind, latest 2.6.3
-  [npm] framer-motion: 1 project(s) behind, latest 14.14.0
+  [npm] framer-motion: 1 project(s) behind, latest 15.0.2
   [npm] fs-extra: 1 project(s) behind, latest 11.4.1
-  [npm] glob: 1 project(s) behind, latest 15.0.0
+  [npm] glob: 1 project(s) behind, latest 15.0.2
   [npm] glob-stream: 1 project(s) behind, latest 8.0.4
   [npm] globals: 1 project(s) behind, latest 17.15.0
-  [npm] google-closure-compiler: 1 project(s) behind, latest 20261201.0.0
+  [npm] google-closure-compiler: 1 project(s) behind, latest 20261202.0.0
   [npm] gzip-size: 1 project(s) behind, latest 7.0.0
   [npm] harfbuzzjs: 1 project(s) behind, latest 1.6.4
   [npm] hermes-eslint: 1 project(s) behind, latest 0.37.0
@@ -465,7 +472,7 @@ outdated across the portfolio:
   [npm] idb-keyval: 1 project(s) behind, latest 6.3.0
   [npm] image-blob-reduce: 1 project(s) behind, latest 5.0.1
   [npm] immutable: 1 project(s) behind, latest 5.2.1
-  [npm] inquirer: 1 project(s) behind, latest 14.3.1
+  [npm] inquirer: 1 project(s) behind, latest 15.0.0
   [npm] internal-ip: 1 project(s) behind, latest 9.0.0
   [npm] javascript-brunch: 1 project(s) behind, latest 2.10.0
   [npm] jest: 2 project(s) behind, latest 30.5.2
@@ -482,13 +489,13 @@ outdated across the portfolio:
   [npm] jsdom: 2 project(s) behind, latest 31.0.1
   [npm] katex: 1 project(s) behind, latest 0.19.1
   [npm] lighthouse: 1 project(s) behind, latest 13.7.0
-  [npm] lint-staged: 1 project(s) behind, latest 17.6.3
+  [npm] lint-staged: 1 project(s) behind, latest 17.7.0
   [npm] log-update: 1 project(s) behind, latest 8.0.0
   [npm] lru-cache: 1 project(s) behind, latest 11.5.4
   [npm] micromark-extension-llm-math: 1 project(s) behind, latest 3.1.1-20250610
   [npm] mime: 1 project(s) behind, latest 4.1.2
   [npm] mini-css-extract-plugin: 1 project(s) behind, latest 2.10.2
-  [npm] minimatch: 1 project(s) behind, latest 11.0.10
+  [npm] minimatch: 1 project(s) behind, latest 11.0.11
   [npm] minimist: 1 project(s) behind, latest 1.2.8
   [npm] mkdirp: 1 project(s) behind, latest 3.0.1
   [npm] mocha: 1 project(s) behind, latest 12.0.3
@@ -496,7 +503,7 @@ outdated across the portfolio:
   [npm] monaco-editor-webpack-plugin: 1 project(s) behind, latest 7.1.1
   [npm] nanoid: 1 project(s) behind, latest 6.0.2
   [npm] neo-async: 1 project(s) behind, latest 2.6.2
-  [npm] next: 2 project(s) behind, latest 16.5.0
+  [npm] next: 2 project(s) behind, latest 16.5.1
   [npm] node-fetch: 1 project(s) behind, latest 3.3.2
   [npm] nodegit: 1 project(s) behind, latest 0.27.0
   [npm] nodemon: 1 project(s) behind, latest 3.1.14
@@ -524,16 +531,14 @@ outdated across the portfolio:
   [npm] puppeteer: 1 project(s) behind, latest 26.0.0
   [npm] pushstate-server: 1 project(s) behind, latest 3.1.0
   [npm] query-string: 1 project(s) behind, latest 10.0.0
-  [npm] radix-ui: 1 project(s) behind, latest 1.8.1
+  [npm] radix-ui: 1 project(s) behind, latest 1.8.4
   [npm] raw-loader: 1 project(s) behind, latest 4.0.2
-  [npm] re-resizable: 1 project(s) behind, latest 6.11.2
+  [npm] re-resizable: 1 project(s) behind, latest 6.11.3
   [npm] react: 3 project(s) behind, latest 19.3.1
-  [npm] react-15: 1 project(s) behind, latest 0.2.1
-  [npm] react-17: 1 project(s) behind, latest 0.0.1
   [npm] react-art: 1 project(s) behind, latest 19.3.1
   [npm] react-dom: 3 project(s) behind, latest 19.3.1
   [npm] react-draggable: 1 project(s) behind, latest 4.7.2
-  [npm] react-error-boundary: 1 project(s) behind, latest 6.1.6
+  [npm] react-error-boundary: 1 project(s) behind, latest 6.1.7
   [npm] react-is: 1 project(s) behind, latest 19.3.1
   [npm] react-markdown: 1 project(s) behind, latest 10.1.0
   [npm] react-motion: 1 project(s) behind, latest 0.5.2
@@ -544,14 +549,14 @@ outdated across the portfolio:
   [npm] react-test-renderer: 1 project(s) behind, latest 19.3.1
   [npm] react-virtualized: 1 project(s) behind, latest 10.0.2
   [npm] react-virtualized-auto-sizer: 1 project(s) behind, latest 2.0.4
-  [npm] react-window: 1 project(s) behind, latest 2.5.4
+  [npm] react-window: 1 project(s) behind, latest 2.5.5
   [npm] redux: 1 project(s) behind, latest 5.0.1
   [npm] rehype-prism-plus: 1 project(s) behind, latest 2.0.2
   [npm] requirejs: 1 project(s) behind, latest 2.3.8
   [npm] resolve: 1 project(s) behind, latest 1.22.14
   [npm] resolve-url-loader: 1 project(s) behind, latest 5.0.0
   [npm] rimraf: 2 project(s) behind, latest 6.1.4
-  [npm] rollup: 1 project(s) behind, latest 4.69.3
+  [npm] rollup: 1 project(s) behind, latest 4.70.1
   [npm] rollup-plugin-dts: 1 project(s) behind, latest 6.5.1
   [npm] rollup-plugin-prettier: 1 project(s) behind, latest 4.2.0
   [npm] rollup-plugin-strip-banner: 1 project(s) behind, latest 3.1.0
@@ -560,7 +565,6 @@ outdated across the portfolio:
   [npm] rxjs: 1 project(s) behind, latest 7.8.2
   [npm] sass: 1 project(s) behind, latest 1.108.2
   [npm] sass-loader: 2 project(s) behind, latest 17.1.1
-  [npm] scheduler-0-13: 1 project(s) behind, latest 0.0.1-security
   [npm] semver: 1 project(s) behind, latest 7.8.6
   [npm] shell-quote: 1 project(s) behind, latest 1.12.0
   [npm] shelljs: 1 project(s) behind, latest 0.10.0
@@ -568,7 +572,7 @@ outdated across the portfolio:
   [npm] socket.io-client: 1 project(s) behind, latest 4.8.4
   [npm] source-map-js: 1 project(s) behind, latest 1.3.0
   [npm] source-map-loader: 1 project(s) behind, latest 5.0.0
-  [npm] storybook: 1 project(s) behind, latest 11.0.2
+  [npm] storybook: 1 project(s) behind, latest 11.0.3
   [npm] streamdown: 1 project(s) behind, latest 2.8.1
   [npm] systemjs-builder: 1 project(s) behind, latest 0.16.15
   [npm] tailwindcss: 2 project(s) behind, latest 4.3.5
@@ -579,8 +583,8 @@ outdated across the portfolio:
   [npm] ts-jest-mock-import-meta: 1 project(s) behind, latest 1.3.2
   [npm] tsup: 2 project(s) behind, latest 9.0.0
   [npm] typescript: 5 project(s) behind, latest 7.0.2
-  [npm] typescript-eslint: 3 project(s) behind, latest 8.74.0
-  [npm] undici: 1 project(s) behind, latest 8.14.0
+  [npm] typescript-eslint: 3 project(s) behind, latest 8.75.0
+  [npm] undici: 1 project(s) behind, latest 8.14.1
   [npm] uqr: 1 project(s) behind, latest 0.1.3
   [npm] use-sync-external-store: 1 project(s) behind, latest 1.7.0
   [npm] util: 1 project(s) behind, latest 0.12.5
@@ -601,25 +605,29 @@ outdated across the portfolio:
   [npm] web-streams-polyfill: 1 project(s) behind, latest 4.5.1
   [npm] web-vitals: 1 project(s) behind, latest 6.2.3
   [npm] webpack: 1 project(s) behind, latest 5.113.0
-  [npm] webpack-cli: 1 project(s) behind, latest 7.3.1
-  [npm] webpack-dev-middleware: 1 project(s) behind, latest 8.6.3
-  [npm] webpack-dev-server: 1 project(s) behind, latest 6.1.0
+  [npm] webpack-cli: 1 project(s) behind, latest 7.3.3
+  [npm] webpack-dev-middleware: 1 project(s) behind, latest 8.7.4
+  [npm] webpack-dev-server: 1 project(s) behind, latest 6.2.1
   [npm] webpack-hot-middleware: 1 project(s) behind, latest 2.26.1
   [npm] webpack-manifest-plugin: 1 project(s) behind, latest 6.0.1
   [npm] webpack-sources: 1 project(s) behind, latest 3.7.1
   [npm] which: 1 project(s) behind, latest 7.0.0
   [npm] workbox-window: 1 project(s) behind, latest 7.4.1
   [npm] ws: 1 project(s) behind, latest 8.23.1
-  [npm] yargs: 1 project(s) behind, latest 18.2.0
+  [npm] yargs: 1 project(s) behind, latest 18.2.1
   [npm] zod: 2 project(s) behind, latest 4.6.7
   [npm] zod-to-json-schema: 1 project(s) behind, latest 3.25.2
   [npm] zod-validation-error: 1 project(s) behind, latest 5.0.0
-  [nuget] AdaptiveCards.ObjectModel.WinUI3: 1 project(s) behind, latest 1.0.0
-  [nuget] AdaptiveCards.Rendering.WinUI3: 1 project(s) behind, latest 1.0.2
   [nuget] CommunityToolkit.Common: 1 project(s) behind, latest 8.4.2
-  [nuget] CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock: 1 project(s) behind, latest 0.1.251217-build.2433
-  [nuget] CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView: 1 project(s) behind, latest 0.1.251217-build.2433
   [nuget] CommunityToolkit.Mvvm: 1 project(s) behind, latest 8.4.2
+  [nuget] CommunityToolkit.WinUI.Animations: 1 project(s) behind, latest 8.3.261203
+  [nuget] CommunityToolkit.WinUI.Collections: 1 project(s) behind, latest 8.3.261203
+  [nuget] CommunityToolkit.WinUI.Controls.Primitives: 1 project(s) behind, latest 8.3.261203
+  [nuget] CommunityToolkit.WinUI.Controls.Segmented: 1 project(s) behind, latest 8.3.261203
+  [nuget] CommunityToolkit.WinUI.Controls.SettingsControls: 1 project(s) behind, latest 8.3.261203
+  [nuget] CommunityToolkit.WinUI.Controls.Sizers: 1 project(s) behind, latest 8.3.261203
+  [nuget] CommunityToolkit.WinUI.Converters: 1 project(s) behind, latest 8.3.261203
+  [nuget] CommunityToolkit.WinUI.Extensions: 1 project(s) behind, latest 8.3.261203
   [nuget] ControlzEx: 1 project(s) behind, latest 7.0.4
   [nuget] HelixToolkit: 1 project(s) behind, latest 2015.1.715
   [nuget] HelixToolkit.Core.Wpf: 1 project(s) behind, latest 2.27.3
@@ -641,11 +649,11 @@ outdated across the portfolio:
   [nuget] Microsoft.Extensions.Hosting.WindowsServices: 1 project(s) behind, latest 11.0.0
   [nuget] Microsoft.Extensions.Logging: 1 project(s) behind, latest 11.0.0
   [nuget] Microsoft.NET.Test.Sdk: 1 project(s) behind, latest 18.12.0
-  [nuget] Microsoft.SemanticKernel: 1 project(s) behind, latest 1.82.0
-  [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1 project(s) behind, latest 1.82.0-beta
-  [nuget] Microsoft.SemanticKernel.Connectors.Google: 1 project(s) behind, latest 1.82.0-alpha
-  [nuget] Microsoft.SemanticKernel.Connectors.MistralAI: 1 project(s) behind, latest 1.82.0-alpha
-  [nuget] Microsoft.SemanticKernel.Connectors.Ollama: 1 project(s) behind, latest 1.82.0-alpha
+  [nuget] Microsoft.SemanticKernel: 1 project(s) behind, latest 1.83.0
+  [nuget] Microsoft.SemanticKernel.Connectors.AzureAIInference: 1 project(s) behind, latest 1.83.0-beta
+  [nuget] Microsoft.SemanticKernel.Connectors.Google: 1 project(s) behind, latest 1.83.0-alpha
+  [nuget] Microsoft.SemanticKernel.Connectors.MistralAI: 1 project(s) behind, latest 1.83.0-alpha
+  [nuget] Microsoft.SemanticKernel.Connectors.Ollama: 1 project(s) behind, latest 1.83.0-alpha
   [nuget] Microsoft.Toolkit.Uwp.Notifications: 1 project(s) behind, latest 7.1.3
   [nuget] Microsoft.Web.WebView2: 1 project(s) behind, latest 1.0.4370.26
   [nuget] Microsoft.Win32.SystemEvents: 1 project(s) behind, latest 11.0.0
@@ -666,7 +674,7 @@ outdated across the portfolio:
   [nuget] NUnit: 1 project(s) behind, latest 5.0.0
   [nuget] NUnit3TestAdapter: 1 project(s) behind, latest 6.4.0
   [nuget] OpenAI: 1 project(s) behind, latest 2.15.0
-  [nuget] ReverseMarkdown: 1 project(s) behind, latest 6.3.1
+  [nuget] ReverseMarkdown: 1 project(s) behind, latest 6.4.1
   [nuget] ScipBe.Common.Office.OneNote: 1 project(s) behind, latest 3.1.1
   [nuget] ScreenRecorderLib: 1 project(s) behind, latest 7.0.1
   [nuget] SharpCompress: 1 project(s) behind, latest 1.0.0
@@ -681,8 +689,8 @@ outdated across the portfolio:
   [nuget] System.Diagnostics.EventLog: 1 project(s) behind, latest 11.0.0
   [nuget] System.Diagnostics.PerformanceCounter: 1 project(s) behind, latest 11.0.0
   [nuget] System.Drawing.Common: 1 project(s) behind, latest 11.0.0
-  [nuget] System.IO.Abstractions: 1 project(s) behind, latest 23.1.0
-  [nuget] System.IO.Abstractions.TestingHelpers: 1 project(s) behind, latest 23.1.0
+  [nuget] System.IO.Abstractions: 1 project(s) behind, latest 23.1.1
+  [nuget] System.IO.Abstractions.TestingHelpers: 1 project(s) behind, latest 23.1.1
   [nuget] System.Management: 1 project(s) behind, latest 11.0.0
   [nuget] System.Reactive: 1 project(s) behind, latest 7.0.0
   [nuget] System.Reflection.Metadata: 1 project(s) behind, latest 11.0.0
@@ -693,7 +701,7 @@ outdated across the portfolio:
   [nuget] UnitsNet: 1 project(s) behind, latest 5.75.1
   [nuget] WinUIEx: 1 project(s) behind, latest 2.9.3
   [nuget] WmiLight: 1 project(s) behind, latest 7.4.0
-  [nuget] YamlDotNet: 1 project(s) behind, latest 18.1.0
+  [nuget] YamlDotNet: 1 project(s) behind, latest 18.1.1
   [nuget] coverlet.collector: 1 project(s) behind, latest 10.1.1
   [pub] _fe_analyzer_shared: 1 project(s) behind, latest 111.0.0
   [pub] analyzer: 1 project(s) behind, latest 14.7.0
@@ -703,7 +711,9 @@ outdated across the portfolio:
   [pub] built_value: 1 project(s) behind, latest 8.13.1
   [pub] cli_util: 1 project(s) behind, latest 0.6.2
   [pub] coverage: 1 project(s) behind, latest 1.16.2
-  [pub] devtools_shared: 1 project(s) behind, latest 14.0.0
+  [pub] cupertino_ui: 1 project(s) behind, latest 1.1.8
+  [pub] dds: 1 project(s) behind, latest 6.0.0
+  [pub] devtools_shared: 1 project(s) behind, latest 15.0.0
   [pub] flutter_template_images: 1 project(s) behind, latest 5.0.1
   [pub] gcloud: 1 project(s) behind, latest 0.9.0
   [pub] google_fonts: 1 project(s) behind, latest 9.0.0
@@ -713,22 +723,45 @@ outdated across the portfolio:
   [pub] hooks_runner: 1 project(s) behind, latest 2.0.0
   [pub] image: 1 project(s) behind, latest 4.13.1
   [pub] material_color_utilities: 1 project(s) behind, latest 0.13.1
-  [pub] material_ui: 1 project(s) behind, latest 1.12.0
+  [pub] material_ui: 1 project(s) behind, latest 1.13.0
   [pub] native_stack_traces: 1 project(s) behind, latest 0.7.1
   [pub] package_config: 1 project(s) behind, latest 3.0.0
-  [pub] petitparser: 1 project(s) behind, latest 7.2.0
-  [pub] skills_lint: 1 project(s) behind, latest 0.5.3+1
+  [pub] petitparser: 1 project(s) behind, latest 7.3.0
+  [pub] shelf_packages_handler: 1 project(s) behind, latest 3.0.3
+  [pub] shelf_static: 1 project(s) behind, latest 1.2.1
+  [pub] skills_lint: 1 project(s) behind, latest 0.5.4
   [pub] sse: 1 project(s) behind, latest 5.0.0
   [pub] sync_http: 1 project(s) behind, latest 0.3.2
+  [pub] test_api: 1 project(s) behind, latest 0.7.16
   [pub] url_launcher_android: 1 project(s) behind, latest 6.3.35
   [pub] url_launcher_windows: 1 project(s) behind, latest 3.1.7
   [pub] video_player_android: 1 project(s) behind, latest 2.13.0
   [pub] video_player_avfoundation: 1 project(s) behind, latest 2.12.6
   [pub] webview_flutter_wkwebview: 1 project(s) behind, latest 3.27.2
   [pub] xml: 1 project(s) behind, latest 7.2.0
-  [pypi] blake3: 1 project(s) behind, latest 1.0.11
+  [pypi] blake3: 1 project(s) behind, latest 1.0.12
+  [pypi] certifi: 1 project(s) behind, latest 2026.11.20
   [pypi] openai-codex-cli-bin: 1 project(s) behind, latest 0.174.0
-  [pypi] uv: 1 project(s) behind, latest 0.13.12
+  [pypi] packaging: 1 project(s) behind, latest 26.4
+  [pypi] pydantic: 1 project(s) behind, latest 2.14.4
+  [pypi] pytest: 1 project(s) behind, latest 9.2.0
+  [pypi] requests: 1 project(s) behind, latest 2.34.2
+  [pypi] ruff: 1 project(s) behind, latest 0.17.6
+  [pypi] urllib3: 1 project(s) behind, latest 2.8.0
+  [pypi] uv: 1 project(s) behind, latest 0.13.13
+  [pypi] websockets: 1 project(s) behind, latest 17.4
+  [pypi] yt-dlp-ejs: 1 project(s) behind, latest 0.9.0
+  [pypi] zstandard: 1 project(s) behind, latest 0.26.0
+  [ruby] childprocess: 1 project(s) behind, latest 5.1.0
+  [ruby] falcon: 1 project(s) behind, latest 0.57.0
+  [ruby] hamlit: 1 project(s) behind, latest 4.0.0
+  [ruby] minitest: 1 project(s) behind, latest 6.1.0
+  [ruby] nokogiri: 1 project(s) behind, latest 1.19.7
+  [ruby] pandoc-ruby: 1 project(s) behind, latest 2.1.10
+  [ruby] rake: 1 project(s) behind, latest 13.4.2
+  [ruby] rspec: 1 project(s) behind, latest 3.13.2
+  [ruby] rubocop: 1 project(s) behind, latest 1.93.0
+  [ruby] slim: 1 project(s) behind, latest 5.2.2
 
 shared dependencies (same dep in 2+ projects):
   [cargo] indexmap: 2.13.0 ×1, 2.14.0 ×1
@@ -782,3 +815,251 @@ shared dependencies (same dep in 2+ projects):
   [npm] vite: 5.4.21 ×1, 6.3.5 ×1
   [npm] vitest: 3.0.6 ×1, 3.2.4 ×1
   [npm] zod: 3.24.2 ×1, 3.25.0 ×1
+
+vulnerabilities across the portfolio:
+  [cargo] chrono RUSTSEC-2026-0543 — 1 project(s): openai/codex@5a118783
+  [cargo] gix GHSA-q54r-jf2p-rfr2 HIGH — 1 project(s): openai/codex@5a118783
+  [cargo] jsonwebtoken CVE-2026-25537 MODERATE — 1 project(s): openai/codex@5a118783
+  [cargo] opentelemetry_sdk CVE-2026-48504 MODERATE — 1 project(s): openai/codex@5a118783
+  [cargo] rand RUSTSEC-2026-0097 LOW — 1 project(s): krahets/hello-algo@e6bd76fb
+  [cargo] rustix RUSTSEC-2026-0486 — 1 project(s): openai/codex@5a118783
+  [cargo] serde_json RUSTSEC-2026-0649 — 2 project(s): react/react@65cb72f3, openai/codex@5a118783
+  [cargo] serde_json RUSTSEC-2026-0650 — 2 project(s): react/react@65cb72f3, openai/codex@5a118783
+  [cargo] serde_json RUSTSEC-2026-0659 — 2 project(s): react/react@65cb72f3, openai/codex@5a118783
+  [cargo] serde_with GHSA-7gcf-g7xr-8hxj MODERATE — 1 project(s): openai/codex@5a118783
+  [cargo] tar GHSA-3pv8-6f4r-ffg2 MODERATE — 1 project(s): openai/codex@5a118783
+  [cargo] tokio RUSTSEC-2026-0386 — 1 project(s): openai/codex@5a118783
+  [composer] phpunit/phpunit CVE-2026-24765 HIGH — 1 project(s): composer/composer@591c7d86
+  [maven] com.google.guava:guava CVE-2020-8908 LOW — 1 project(s): flutter/flutter@035109aa
+  [maven] com.google.guava:guava CVE-2023-2976 MODERATE — 1 project(s): flutter/flutter@035109aa
+  [maven] com.google.guava:guava CVE-2026-102554 HIGH — 1 project(s): flutter/flutter@035109aa
+  [maven] org.jetbrains.kotlin:kotlin-gradle-plugin CVE-2026-53914 MODERATE — 1 project(s): flutter/flutter@035109aa
+  [npm] @babel/core CVE-2026-49356 LOW — 1 project(s): react/react@65cb72f3
+  [npm] @babel/traverse CVE-2023-45133 CRITICAL — 1 project(s): react/react@65cb72f3
+  [npm] @excalidraw/excalidraw GHSA-39h7-pwv7-rc3x MODERATE — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] @modelcontextprotocol/sdk CVE-2025-66414 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] @modelcontextprotocol/sdk CVE-2026-0621 HIGH — 2 project(s): react/react@65cb72f3, openai/codex@5a118783
+  [npm] @modelcontextprotocol/sdk CVE-2026-104850 HIGH — 1 project(s): openai/codex@5a118783
+  [npm] @modelcontextprotocol/sdk CVE-2026-111767 HIGH — 1 project(s): openai/codex@5a118783
+  [npm] @modelcontextprotocol/sdk CVE-2026-111768 HIGH — 2 project(s): react/react@65cb72f3, openai/codex@5a118783
+  [npm] @modelcontextprotocol/sdk CVE-2026-111769 MODERATE — 2 project(s): react/react@65cb72f3, openai/codex@5a118783
+  [npm] @modelcontextprotocol/sdk CVE-2026-111771 MODERATE — 2 project(s): react/react@65cb72f3, openai/codex@5a118783
+  [npm] @modelcontextprotocol/sdk CVE-2026-25536 HIGH — 1 project(s): openai/codex@5a118783
+  [npm] @modelcontextprotocol/sdk GHSA-f897-62hf-6gxq HIGH — 1 project(s): openai/codex@5a118783
+  [npm] @storybook/addon-vitest CVE-2026-114125 CRITICAL — 1 project(s): ollama/ollama@e0e73013
+  [npm] @storybook/addon-vitest CVE-2026-114126 HIGH — 1 project(s): ollama/ollama@e0e73013
+  [npm] @vitest/browser CVE-2026-53633 CRITICAL — 1 project(s): ollama/ollama@e0e73013
+  [npm] @vitest/browser CVE-2026-73653 CRITICAL — 1 project(s): ollama/ollama@e0e73013
+  [npm] body-parser CVE-2024-45590 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] body-parser CVE-2026-111181 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] body-parser CVE-2026-12590 LOW — 1 project(s): react/react@65cb72f3
+  [npm] browserslist CVE-2026-73088 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] browserslist CVE-2026-73089 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] chrome-launcher CVE-2020-7645 CRITICAL — 1 project(s): react/react@65cb72f3
+  [npm] codemirror CVE-2020-7760 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] compression CVE-2026-87776 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] cross-spawn CVE-2026-137197 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] cross-spawn CVE-2026-137198 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] cross-spawn CVE-2026-137199 CRITICAL — 1 project(s): react/react@65cb72f3
+  [npm] diff CVE-2026-24001 LOW — 1 project(s): react/react@65cb72f3
+  [npm] dompurify CVE-2026-140391 MODERATE — 1 project(s): microsoft/PowerToys@fbf32347
+  [npm] dompurify CVE-2026-144292 HIGH — 1 project(s): microsoft/PowerToys@fbf32347
+  [npm] electron CVE-2026-102673 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-102674 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-102675 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-102676 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-113796 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-113797 LOW — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-113798 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-113800 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-114121 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-114122 LOW — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-114124 LOW — 1 project(s): react/react@65cb72f3
+  [npm] electron CVE-2026-115570 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] esbuild GHSA-67mh-4wv8-2f99 MODERATE — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] eslint-plugin-react-hooks-published MAL-2025-191488 — 1 project(s): react/react@65cb72f3
+  [npm] eslint-v7 MAL-2024-9598 — 1 project(s): react/react@65cb72f3
+  [npm] eslint-v9 MAL-2025-653 — 1 project(s): react/react@65cb72f3
+  [npm] express CVE-2024-29041 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] express CVE-2024-43796 LOW — 1 project(s): react/react@65cb72f3
+  [npm] glob CVE-2026-144291 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] http-proxy-middleware CVE-2025-32996 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] http-proxy-middleware CVE-2025-32997 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] http-proxy-middleware CVE-2026-140102 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] http-proxy-middleware CVE-2026-55602 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] katex CVE-2026-103923 LOW — 1 project(s): ollama/ollama@e0e73013
+  [npm] mime CVE-2017-16138 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] minimatch CVE-2022-3517 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] minimatch CVE-2026-26996 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] minimatch CVE-2026-27903 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] minimatch CVE-2026-27904 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] minimist CVE-2021-44906 CRITICAL — 1 project(s): react/react@65cb72f3
+  [npm] nanoid CVE-2026-67213 HIGH — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] nanoid CVE-2026-67214 HIGH — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] nanoid CVE-2026-73086 HIGH — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2024-34351 HIGH — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2024-46982 HIGH — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2024-47831 MODERATE — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2024-51479 HIGH — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2024-56332 MODERATE — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2025-29927 CRITICAL — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2025-32421 LOW — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2025-48068 LOW — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2025-55173 MODERATE — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2025-57752 MODERATE — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2025-57822 MODERATE — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2025-59471 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-119346 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-119347 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-119348 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-27980 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-29057 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-44572 LOW — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-44573 HIGH — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-44574 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-44575 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-44576 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-44577 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-44578 HIGH — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-44579 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-44580 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-44581 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-44582 LOW — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-45109 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-64641 HIGH — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-64643 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-64644 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-64645 HIGH — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-64646 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-64647 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-64648 MODERATE — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-64649 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-75604 CRITICAL — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-94482 HIGH — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next CVE-2026-94484 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] next CVE-2026-94543 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] next GHSA-2464-fhr4-w9xw CRITICAL — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next GHSA-2xp9-vwfh-vxw4 CRITICAL — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next GHSA-5j59-xgg2-r9c4 HIGH — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next GHSA-8h8q-6873-q5fj HIGH — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next GHSA-h25m-26qc-wcjf HIGH — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] next GHSA-mwv6-3258-q52c HIGH — 1 project(s): excalidraw/excalidraw@6515c7d2
+  [npm] next GHSA-q4gf-8mx6-v5v3 HIGH — 2 project(s): react/react@65cb72f3, excalidraw/excalidraw@6515c7d2
+  [npm] node-fetch CVE-2022-0235 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] playwright CVE-2025-59288 HIGH — 1 project(s): ollama/ollama@e0e73013
+  [npm] postcss CVE-2023-44270 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] postcss CVE-2026-41305 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] postcss CVE-2026-45623 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] postcss CVE-2026-69153 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] postcss CVE-2026-73646 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] requirejs CVE-2024-38999 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] rollup CVE-2026-27606 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] scheduler-0-13 MAL-2022-5961 — 1 project(s): react/react@65cb72f3
+  [npm] semver CVE-2022-25883 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] storybook CVE-2025-68429 HIGH — 1 project(s): ollama/ollama@e0e73013
+  [npm] storybook CVE-2026-114125 CRITICAL — 1 project(s): ollama/ollama@e0e73013
+  [npm] storybook CVE-2026-114126 HIGH — 1 project(s): ollama/ollama@e0e73013
+  [npm] storybook CVE-2026-27148 HIGH — 1 project(s): ollama/ollama@e0e73013
+  [npm] tmp CVE-2025-54798 LOW — 1 project(s): react/react@65cb72f3
+  [npm] tmp CVE-2026-44705 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2025-22150 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2025-47279 LOW — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-109383 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-109932 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-11525 LOW — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-12151 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-15157 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-1525 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-1526 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-1527 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-16728 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-16729 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-18540 LOW — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-22036 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-2229 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-6733 LOW — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-87018 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] undici CVE-2026-9679 MODERATE — 1 project(s): react/react@65cb72f3
+  [npm] vite CVE-2025-58751 LOW — 1 project(s): ollama/ollama@e0e73013
+  [npm] vite CVE-2025-58752 LOW — 1 project(s): ollama/ollama@e0e73013
+  [npm] vite CVE-2025-62522 MODERATE — 1 project(s): ollama/ollama@e0e73013
+  [npm] vite CVE-2026-112942 HIGH — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vite CVE-2026-112943 MODERATE — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vite CVE-2026-112944 MODERATE — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vite CVE-2026-112945 LOW — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vite CVE-2026-112946 MODERATE — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vite CVE-2026-39363 HIGH — 1 project(s): ollama/ollama@e0e73013
+  [npm] vite CVE-2026-39365 MODERATE — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vite CVE-2026-53571 MODERATE — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vite CVE-2026-53632 MODERATE — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vitest CVE-2026-47429 CRITICAL — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] vitest CVE-2026-84373 MODERATE — 2 project(s): ollama/ollama@e0e73013, excalidraw/excalidraw@6515c7d2
+  [npm] webpack-dev-middleware CVE-2026-76844 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] ws CVE-2026-140009 HIGH — 1 project(s): react/react@65cb72f3
+  [npm] zod CVE-2023-54404 HIGH — 2 project(s): react/react@65cb72f3, openai/codex@5a118783
+  [pypi] pytest CVE-2025-71176 MODERATE — 1 project(s): openai/codex@5a118783
+  [pypi] requests CVE-2024-47081 MODERATE — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] requests CVE-2026-25645 MODERATE — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2023-43804 HIGH — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2023-45803 MODERATE — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2024-37891 MODERATE — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2025-50181 MODERATE — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2025-66418 HIGH — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2025-66471 HIGH — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2026-21441 HIGH — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2026-44431 HIGH — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2026-97687 HIGH — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [pypi] urllib3 CVE-2026-97689 HIGH — 1 project(s): yt-dlp/yt-dlp@2cae166f
+  [ruby] nokogiri CVE-2012-6685 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2013-6460 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2013-6461 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2016-4658 CRITICAL — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2017-15412 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2017-16932 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2017-18258 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2017-5029 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2017-9050 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2018-14404 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2018-25032 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2018-8048 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2019-11068 CRITICAL — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2019-13117 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2019-13118 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2019-18197 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2019-5477 CRITICAL — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2019-5815 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2020-26247 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2020-7595 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2021-30560 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2021-3517 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2021-3518 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2021-3537 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2021-41098 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2022-24836 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2022-29181 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-126062 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-126064 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-57234 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-57235 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-57236 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-57434 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-57435 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-57436 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-57437 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-57438 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-79770 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri CVE-2026-79771 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-2qc6-mcvw-92cw MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-353f-x4gh-cqq8 CRITICAL — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-5w6v-399v-w3cc LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-7rrm-v45f-jp64 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-cgx6-hpwq-fhv5 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-fq42-c5rg-92c2 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-gx8x-g87m-h5q6 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-mrxw-mxhj-p664 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-pxvg-2qj5-37jq MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-r95h-9x8f-r3f7 LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-v6gp-9mmm-c6p5 HIGH — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-vvfq-8hwr-qm4m LOW — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-xc9x-jj77-9p9j MODERATE — 1 project(s): sinatra/sinatra@2e3f7913
+  [ruby] nokogiri GHSA-xxx9-3xcr-gjj3 MODERATE — 1 project(s): sinatra/sinatra@2e3f7913

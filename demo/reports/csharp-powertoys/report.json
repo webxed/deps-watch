@@ -1,4 +1,5 @@
 {
+  "audit": null,
   "errors": 0,
   "outdated": [
     {
@@ -13,28 +14,6 @@
       "usage": null
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "2.0.2-beta",
-      "ecosystem": "nuget",
-      "impact": null,
-      "latest": "1.0.0",
-      "name": "AdaptiveCards.ObjectModel.WinUI3",
-      "repo": null,
-      "usage": null
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "2.2.4-beta",
-      "ecosystem": "nuget",
-      "impact": null,
-      "latest": "1.0.2",
-      "name": "AdaptiveCards.Rendering.WinUI3",
-      "repo": null,
-      "usage": null
-    },
-    {
       "bump": "patch",
       "changelog": null,
       "current": "8.4.0",
@@ -46,28 +25,6 @@
       "usage": null
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "0.1.261027-build.2704",
-      "ecosystem": "nuget",
-      "impact": null,
-      "latest": "0.1.251217-build.2433",
-      "name": "CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock",
-      "repo": null,
-      "usage": null
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "0.1.261027-build.2704",
-      "ecosystem": "nuget",
-      "impact": null,
-      "latest": "0.1.251217-build.2433",
-      "name": "CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView",
-      "repo": null,
-      "usage": null
-    },
-    {
       "bump": "patch",
       "changelog": null,
       "current": "8.4.0",
@@ -75,6 +32,94 @@
       "impact": null,
       "latest": "8.4.2",
       "name": "CommunityToolkit.Mvvm",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Animations",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Collections",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Controls.Primitives",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Controls.Segmented",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Controls.SettingsControls",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Controls.Sizers",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Converters",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Extensions",
       "repo": null,
       "usage": null
     },
@@ -304,7 +349,7 @@
       "current": "1.71.0",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "1.82.0",
+      "latest": "1.83.0",
       "name": "Microsoft.SemanticKernel",
       "repo": null,
       "usage": null
@@ -315,7 +360,7 @@
       "current": "1.71.0-beta",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "1.82.0-beta",
+      "latest": "1.83.0-beta",
       "name": "Microsoft.SemanticKernel.Connectors.AzureAIInference",
       "repo": null,
       "usage": null
@@ -326,7 +371,7 @@
       "current": "1.71.0-alpha",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "1.82.0-alpha",
+      "latest": "1.83.0-alpha",
       "name": "Microsoft.SemanticKernel.Connectors.Google",
       "repo": null,
       "usage": null
@@ -337,7 +382,7 @@
       "current": "1.71.0-alpha",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "1.82.0-alpha",
+      "latest": "1.83.0-alpha",
       "name": "Microsoft.SemanticKernel.Connectors.MistralAI",
       "repo": null,
       "usage": null
@@ -348,7 +393,7 @@
       "current": "1.71.0-alpha",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "1.82.0-alpha",
+      "latest": "1.83.0-alpha",
       "name": "Microsoft.SemanticKernel.Connectors.Ollama",
       "repo": null,
       "usage": null
@@ -557,7 +602,7 @@
       "current": "4.1.0",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "6.3.1",
+      "latest": "6.4.1",
       "name": "ReverseMarkdown",
       "repo": null,
       "usage": null
@@ -722,7 +767,7 @@
       "current": "22.0.13",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "23.1.0",
+      "latest": "23.1.1",
       "name": "System.IO.Abstractions",
       "repo": null,
       "usage": null
@@ -733,7 +778,7 @@
       "current": "22.0.13",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "23.1.0",
+      "latest": "23.1.1",
       "name": "System.IO.Abstractions.TestingHelpers",
       "repo": null,
       "usage": null
@@ -854,7 +899,7 @@
       "current": "16.3.0",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "18.1.0",
+      "latest": "18.1.1",
       "name": "YamlDotNet",
       "repo": null,
       "usage": null
@@ -894,6 +939,7 @@
           "aliases": [
             "CVE-2026-144292"
           ],
+          "fingerprint": "npm:dompurify:CVE-2026-144292",
           "id": "GHSA-hrxw-jjj6-2g2j",
           "severity": "HIGH",
           "summary": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed"
@@ -902,6 +948,7 @@
           "aliases": [
             "CVE-2026-140391"
           ],
+          "fingerprint": "npm:dompurify:CVE-2026-140391",
           "id": "GHSA-qm7q-q8h9-jg8q",
           "severity": "MODERATE",
           "summary": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)"

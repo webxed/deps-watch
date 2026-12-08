@@ -1,1895 +1,1807 @@
 project: react/react
 ### report-json
-deps-watch 0.31.0
-react/react@65cb72f3
+deps-watch 1.52.0
+project: react/react@65cb72f3
 [1/4] scanning manifests...
-      found 362 direct deps in 0.05s
+      found 362 direct deps in 0.03s
 [2/4] querying registries (362 deps, 8 workers)...
-  [4/362] [npm] @babel/helper-define-map: 7.18.6 (up to date)
-  [3/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
-  [8/362] [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6
-  [7/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
+  [2/362] [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6
   [5/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
-  [10/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
-  [9/362] [npm] @babel/plugin-syntax-jsx: 7.23.3 -> 8.1.5
+  [8/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
   [1/362] [npm] @babel/cli: 7.10.5 -> 8.1.5
-  [12/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
-  [16/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
-  [13/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
-  [11/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
-  [14/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
-  [15/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
-  [18/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
-  [17/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
-  [19/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
-  [20/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
-  [2/362] [npm] @babel/core: 7.11.1 -> 8.1.5
-  [23/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
-  [22/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
-  [27/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
-  [25/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
-  [24/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
-  [21/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
-  [28/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
-  [6/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
-  [33/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
-  [31/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
-  [32/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
-  [36/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
-  [29/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
-  [34/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
-  [30/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
-  [39/362] [npm] chalk: 3.0.0 -> 6.0.1
-  [38/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
-  [37/362] [npm] art: 0.10.1 -> 0.10.3
-  [35/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
-  [41/362] [npm] busboy: 1.6.0 (up to date)
-  [44/362] [npm] create-react-class: 15.6.3 -> 15.7.0
-  [43/362] [npm] eslint-config-prettier: 6.9.0 -> 10.1.9
-  [45/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
-  [46/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
-  [42/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
-  [26/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
-  [49/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
-  [50/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
-  [53/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
-  [54/362] [npm] glob-stream: 6.1.0 -> 8.0.4
-  [51/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
-  [52/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
-  [56/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
-  [55/362] [npm] filesize: 6.0.1 -> 11.0.35
-  [60/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
-  [58/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.0.3
-  [61/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
-  [62/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
-  [57/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
-  [47/362] [npm] eslint: 7.7.0 -> 10.16.0
-  [48/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
-  [64/362] [npm] minimatch: 3.0.4 -> 11.0.10
-  [65/362] [npm] flow-typed: 4.1.1 (up to date)
-  [63/362] [npm] babel-jest: 30.4.1 -> 30.5.2
-  [66/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
-  [67/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
-  [69/362] [npm] random-seed: 0.3.0 (up to date)
+  [4/362] [npm] @babel/helper-define-map: 7.18.6 (up to date)
+  [7/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
+  [10/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
+  [11/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
+  [9/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
+  [3/362] [npm] @babel/core: 7.11.1 -> 8.1.5
+  [6/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
+  [14/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
+  [15/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
+  [18/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
+  [12/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
+  [16/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
+  [13/362] [npm] @babel/plugin-syntax-jsx: 7.23.3 -> 8.1.5
+  [21/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
+  [20/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
+  [17/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
+  [23/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
+  [24/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
+  [26/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
+  [22/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
+  [19/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
+  [30/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
+  [29/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
+  [27/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
+  [32/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
+  [31/362] [npm] art: 0.10.1 -> 0.10.3
+  [28/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [25/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
+  [34/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
+  [38/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
+  [40/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
+  [35/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
+  [39/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
+  [41/362] [npm] chalk: 3.0.0 -> 6.0.1
+  [37/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
+  [33/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
+  [36/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.1.0
+  [43/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
+  [46/362] [npm] eslint-config-prettier: 6.9.0 -> 10.2.0
+  [45/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
+  [44/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
+  [42/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
+  [48/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
+  [53/362] [npm] busboy: 1.6.0 (up to date)
+  [52/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
+  [55/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
+  [51/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
+  [54/362] [npm] filesize: 6.0.1 -> 11.0.35
+  [58/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
+  [49/362] [npm] babel-jest: 30.4.1 -> 30.5.2
+  [59/362] [npm] glob-stream: 6.1.0 -> 8.0.4
+  [57/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
+  [60/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
+  [61/362] [npm] create-react-class: 15.6.3 -> 15.7.0
+  [63/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
+  [65/362] [npm] minimatch: 3.0.4 -> 11.0.11
+  [64/362] [npm] flow-typed: 4.1.1 (up to date)
+  [68/362] [npm] random-seed: 0.3.0 (up to date)
+  [62/362] [npm] core-js: 3.6.4 -> 3.51.0
+  [67/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
+  [70/362] [npm] shelljs: 0.8.5 -> 0.10.0
+  [71/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
+  [56/362] [npm] eslint: 7.7.0 -> 10.16.0
   [72/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
-  [74/362] [npm] shelljs: 0.8.5 -> 0.10.0
-  [75/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
-  [73/362] [npm] glob: 7.1.6 -> 15.0.0
-  [77/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
-  [71/362] [npm] core-js: 3.6.4 -> 3.51.0
-  [79/362] [npm] prompt-promise: 1.0.3 (up to date)
-  [68/362] [npm] flow-remove-types: 2.317.0 -> 2.344.0
-  [70/362] [npm] jest-cli: 30.4.1 -> 30.5.2
-  [80/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
-  [81/362] [npm] mime: 1.3.6 -> 4.1.2
-  [83/362] [npm] ncp: 2.0.0 (up to date)
-  [78/362] [npm] jest-diff: 30.4.1 -> 30.5.2
-  [76/362] [npm] undici: 5.28.4 -> 8.14.0
-  [82/362] [npm] jest: 30.4.1 -> 30.5.2
-  [89/362] [npm] mkdirp: 0.5.1 -> 3.0.1
-  [87/362] [npm] prettier: 3.3.3 -> 3.10.2
-  [88/362] [npm] diff: 3.5.0 -> 9.0.0
-  [84/362] [npm] flow-bin: 0.317.0 -> 0.344.0
-  [90/362] [npm] rimraf: 3.0.0 -> 6.1.4
-  [93/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
-  [91/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
-  [95/362] [npm] minimist: 1.2.3 -> 1.2.8
-  [96/362] [npm] tmp: 0.1.0 -> 0.2.7
-  [92/362] [npm] inquirer: 8.1.2 -> 14.3.1
-  [94/362] [npm] targz: 1.0.1 (up to date)
-  [97/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
-  [101/362] [npm] signedsource: 2.0.0 (up to date)
-  [98/362] [npm] clear: 0.1.0 (up to date)
-  [99/362] [npm] react-17: 17 -> 0.0.1
-  [103/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
-  [102/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
-  [104/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
-  [106/362] [npm] folder-hash: 2.1.2 -> 4.1.4
-  [100/362] [npm] yargs: 15.3.1 -> 18.2.0
-  [108/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
-  [107/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
-  [109/362] [npm] fs-extra: 4.0.2 -> 11.4.1
-  [110/362] [npm] react-dom-17: ERROR http error: 404
-  [112/362] [npm] http-server: 0.10.0 -> 14.1.1
-  [113/362] [npm] react-16-8: ERROR npm: no latest
-  [111/362] [npm] webpack-dev-server: 5.2.7 -> 6.1.0
-  [115/362] [npm] babel-loader: 8.0.4 -> 10.1.1
-  [116/362] [npm] local-storage-fallback: 5.0.0 (up to date)
-  [86/362] [npm] rollup: 3.29.5 -> 4.69.3
-  [85/362] [npm] scheduler: 0.28.0 (up to date)
-  [119/362] [npm] through2: 3.0.1 -> 5.0.13
-  [121/362] [npm] child-process-promise: 2.2.1 (up to date)
-  [122/362] [npm] log-update: 2.1.0 -> 8.0.0
+  [66/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
+  [75/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
+  [76/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
+  [79/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
+  [78/362] [npm] glob: 7.1.6 -> 15.0.2
+  [80/362] [npm] prompt-promise: 1.0.3 (up to date)
+  [74/362] [npm] flow-bin: 0.317.0 -> 0.346.0
+  [77/362] [npm] flow-remove-types: 2.317.0 -> 2.346.0
+  [69/362] [npm] jest-cli: 30.4.1 -> 30.5.2
+  [82/362] [npm] mime: 1.3.6 -> 4.1.2
+  [83/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
+  [85/362] [npm] ncp: 2.0.0 (up to date)
+  [81/362] [npm] jest-diff: 30.4.1 -> 30.5.2
+  [87/362] [npm] minimist: 1.2.3 -> 1.2.8
+  [73/362] [npm] undici: 5.28.4 -> 8.14.1
+  [90/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
+  [92/362] [npm] signedsource: 2.0.0 (up to date)
+  [91/362] [npm] diff: 3.5.0 -> 9.0.0
+  [84/362] [npm] jest: 30.4.1 -> 30.5.2
+  [93/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
+  [89/362] [npm] prettier: 3.3.3 -> 3.10.2
+  [95/362] [npm] mkdirp: 0.5.1 -> 3.0.1
+  [96/362] [npm] folder-hash: 2.1.2 -> 6.0.0
+  [97/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
+  [98/362] [npm] rimraf: 3.0.0 -> 6.1.4
+  [94/362] [npm] inquirer: 8.1.2 -> 15.0.0
+  [99/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
+  [100/362] [npm] tmp: 0.1.0 -> 0.2.7
+  [101/362] [npm] targz: 1.0.1 (up to date)
+  [104/362] [npm] clear: 0.1.0 (up to date)
+  [102/362] [npm] react-17: 17 (up to date)
+  [103/362] [npm] react-dom-17: ERROR http error: 404
+  [106/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
+  [108/362] [npm] react-16-8: ERROR npm: no latest
+  [107/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
+  [105/362] [npm] yargs: 15.3.1 -> 18.2.1
+  [110/362] [npm] babel-loader: 8.0.4 -> 10.1.1
+  [112/362] [npm] fs-extra: 4.0.2 -> 11.4.1
+  [111/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
+  [114/362] [npm] http-server: 0.10.0 -> 14.1.1
+  [50/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.75.0
+  [117/362] [npm] coffee-script: 1.12.7 (up to date)
+  [115/362] [npm] webpack-dev-server: 5.2.7 -> 6.2.1
+  [86/362] [npm] scheduler: 0.28.0 (up to date)
+  [118/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
+  [121/362] [npm] fbjs-scripts: 3.0.1 (up to date)
+  [119/362] [npm] local-storage-fallback: 5.0.0 (up to date)
+  [122/362] [npm] gzip-size: 5.1.1 -> 7.0.0
   [120/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
-  [123/362] [npm] http2: 3.3.6 -> 3.3.7
-  [117/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
-  [126/362] [npm] rbush: 4.0.1 (up to date)
-  [124/362] [npm] style-loader: 4.0.0 (up to date)
+  [124/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
+  [126/362] [npm] prop-types: 15.6.2 -> 15.8.1
+  [125/362] [npm] style-loader: 4.0.0 (up to date)
+  [127/362] [npm] semver: 7.1.1 -> 7.8.6
   [128/362] [npm] compare-versions: 5.0.3 -> 6.1.1
-  [114/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
-  [127/362] [npm] buffer: 6.0.3 (up to date)
-  [129/362] [npm] react-dom-15: ERROR npm: no latest
-  [131/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
-  [130/362] [npm] react-dom-16-8: ERROR npm: no latest
-  [133/362] [npm] nullthrows: 1.0.0 -> 1.1.1
-  [125/362] [npm] rxjs: 5.5.6 -> 7.8.2
-  [134/362] [npm] cross-env: 7.0.3 -> 10.1.0
-  [40/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.74.0
-  [132/362] [npm] workerize-loader: 2.0.2 (up to date)
-  [136/362] [npm] scheduler-0-13: 0.13.0 -> 0.0.1-security
-  [135/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
-  [138/362] [npm] coffee-script: 1.12.7 (up to date)
-  [139/362] [npm] crx: 5.0.0 -> 5.0.1
-  [142/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
-  [141/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
-  [143/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
-  [137/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
-  [140/362] [npm] css-loader: 7.1.5 (up to date)
-  [145/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
-  [144/362] [npm] fbjs-scripts: 3.0.1 (up to date)
-  [147/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
-  [150/362] [npm] gzip-size: 5.1.1 -> 7.0.0
-  [149/362] [npm] ignore-styles: 5.0.1 (up to date)
-  [151/362] [npm] file-loader: 6.1.0 -> 6.2.0
-  [146/362] [npm] react-devtools-core: 8.0.0 (up to date)
-  [152/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
-  [153/362] [npm] compression: 1.7.4 -> 1.8.2
-  [148/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
-  [155/362] [npm] @types/estree: 1.0.6 -> 1.0.11
-  [156/362] [npm] prop-types: 15.6.2 -> 15.8.1
-  [154/362] [npm] archiver: 3.0.0 -> 8.0.0
-  [159/362] [npm] eslint-v8: ERROR http error: 404
-  [160/362] [npm] semver: 7.1.1 -> 7.8.6
-  [161/362] [npm] open: 7.0.2 -> 11.0.4
-  [158/362] [npm] react-window: 1.8.10 -> 2.5.4
+  [130/362] [npm] react-dom-15: ERROR npm: no latest
+  [131/362] [npm] workerize-loader: 2.0.2 (up to date)
+  [132/362] [npm] crx: 5.0.0 -> 6.0.0
+  [113/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
+  [134/362] [npm] rbush: 4.0.1 (up to date)
+  [133/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
+  [135/362] [npm] buffer: 6.0.3 (up to date)
+  [137/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
+  [136/362] [npm] react-devtools-core: 8.0.0 (up to date)
+  [138/362] [npm] nullthrows: 1.0.0 -> 1.1.1
+  [139/362] [npm] @types/estree: 1.0.6 -> 1.0.11
+  [116/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
+  [140/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
+  [88/362] [npm] rollup: 3.29.5 -> 4.70.0
+  [141/362] [npm] eslint-v8: ERROR http error: 404
+  [144/362] [npm] through2: 3.0.1 -> 5.0.13
+  [145/362] [npm] concurrently: 3.1.0 -> 10.1.0
+  [142/362] [npm] react-dom-16-8: ERROR npm: no latest
+  [143/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
+  [146/362] [npm] child-process-promise: 2.2.1 (up to date)
+  [148/362] [npm] cross-env: 7.0.3 -> 10.1.0
+  [147/362] [npm] import-export: 1.0.1 (up to date)
+  [149/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
+  [150/362] [npm] log-update: 2.1.0 -> 8.0.0
+  [153/362] [npm] ignore-styles: 5.0.1 (up to date)
+  [154/362] [npm] http2: 3.3.6 -> 3.3.7
+  [155/362] [npm] compression: 1.7.4 -> 1.8.2
+  [152/362] [npm] web-vitals: 2.1.0 -> 6.2.3
+  [151/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
+  [159/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
+  [160/362] [npm] file-loader: 6.1.0 -> 6.2.0
   [157/362] [npm] brunch: 2.9.1 -> 5.0.1
-  [165/362] [npm] process: 0.11.10 (up to date)
-  [162/362] [npm] concurrently: 3.1.0 -> 10.1.0
-  [164/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
-  [168/362] [npm] import-export: 1.0.1 (up to date)
-  [166/362] [npm] react-redux: 7.2.1 -> 9.3.1
-  [169/362] [npm] @babel/types: 7.19.0 -> 8.1.5
-  [167/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
-  [172/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
-  [173/362] [npm] os-name: 3.1.0 -> 7.0.1
-  [170/362] [npm] web-vitals: 2.1.0 -> 6.2.3
-  [171/362] [npm] browserslist: 4.18.1 -> 4.29.6
-  [177/362] [npm] camelcase: 6.2.1 -> 10.0.0
-  [178/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
-  [179/362] [npm] react-dev-utils: 12.0.1 (up to date)
+  [156/362] [npm] rxjs: 5.5.6 -> 7.8.2
+  [161/362] [npm] archiver: 3.0.0 -> 8.0.0
+  [163/362] [npm] scheduler-0-13: 0.13.0 (up to date)
+  [164/362] [npm] open: 7.0.2 -> 11.0.4
+  [162/362] [npm] react-redux: 7.2.1 -> 9.3.1
+  [166/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
+  [165/362] [npm] css-loader: 7.1.5 (up to date)
+  [167/362] [npm] browserslist: 4.18.1 -> 4.29.6
+  [168/362] [npm] @babel/types: 7.19.0 -> 8.1.5
+  [158/362] [npm] @types/react: 19 -> 19.3.3
+  [170/362] [npm] camelcase: 6.2.1 -> 10.0.0
+  [169/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
+  [173/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
+  [171/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
+  [123/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
+  [174/362] [npm] react-window: 1.8.10 -> 2.5.5
+  [172/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
+  [175/362] [npm] react-dev-utils: 12.0.1 (up to date)
+  [178/362] [npm] process: 0.11.10 (up to date)
+  [177/362] [npm] @babel/node: 7.14.7 -> 8.1.5
   [180/362] [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1
-  [181/362] [npm] query-string: 4.2.3 -> 10.0.0
-  [118/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
-  [59/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.74.0
-  [184/362] [npm] cli-table: 0.3.1 -> 0.3.11
-  [182/362] [npm] npm-dts: 1.3.13 (up to date)
-  [183/362] [npm] @babel/node: 7.14.7 -> 8.1.5
-  [185/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
-  [187/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
-  [188/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 -> 0.0.1-security
-  [189/362] [npm] @babel/register: 7.14.5 -> 8.1.5
-  [191/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
-  [176/362] [npm] @types/react: 19 -> 19.3.3
-  [186/362] [npm] jsdom: 22.1.0 -> 31.0.1
-  [192/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
-  [175/362] [npm] electron: 39.8.10 -> 45.6.1
-  [194/362] [npm] html-to-text: 9.0.5 -> 10.0.1
-  [197/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
-  [193/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
-  [196/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
-  [195/362] [npm] express: 4.14.0 -> 5.3.0
-  [199/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
-  [200/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
-  [202/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
-  [198/362] [npm] ts-node: 10.9.2 (up to date)
-  [201/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
-  [204/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
-  [206/362] [npm] requirejs: 2.3.2 -> 2.3.8
-  [174/362] [npm] react: 19.0.0 -> 19.3.1
-  [205/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
-  [208/362] [npm] npm-run-all: 4.1.5 (up to date)
-  [207/362] [npm] jiti: 2.4.2 -> 2.7.0
-  [212/362] [npm] file-saver: 1.3.3 -> 2.0.5
-  [211/362] [npm] body-parser: 1.20.1 -> 2.4.0
-  [209/362] [npm] nodemon: 2.0.6 -> 3.1.14
-  [210/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
-  [214/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
-  [215/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
-  [213/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
-  [216/362] [npm] re-resizable: 6.9.16 -> 6.11.2
-  [217/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
-  [219/362] [npm] @types/glob: 8.1.0 -> 9.0.0
-  [221/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
-  [222/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
-  [220/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
-  [190/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261201.0.0
-  [225/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
-  [224/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
-  [218/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
-  [226/362] [npm] pretty-format: 30.4.1 -> 30.5.1
-  [228/362] [npm] prompts: 2.4.2 (up to date)
-  [229/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
-  [230/362] [npm] canvas: 3.1.0 -> 3.2.3
-  [231/362] [npm] tsup: 8.4.0 -> 9.0.0
-  [232/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
-  [223/362] [cargo] serde: 1.0.228 -> 1.0.229
-  [233/362] [npm] command-line-args: 4.0.7 -> 6.0.2
-  [235/362] [cargo] hmac-sha256: 1.1.14 -> 1.1.15
-  [237/362] [npm] lz-string: 1.5.0 (up to date)
-  [227/362] [npm] codemirror: 5.40.0 -> 6.0.2
-  [203/362] [npm] react-dom: 19.0.0 -> 19.3.1
-  [163/362] [npm] typescript: 5.4.3 -> 7.0.2
-  [105/362] [npm] lighthouse: 3.2.1 -> 13.7.0
-  [238/362] [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1
-  [241/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
-  [240/362] [npm] react-error-boundary: 3.1.3 -> 6.1.6
-  [243/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
+  [179/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
+  [182/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
+  [184/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
+  [183/362] [npm] query-string: 4.2.3 -> 10.0.0
+  [186/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
+  [181/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
+  [185/362] [npm] @babel/register: 7.14.5 -> 8.1.5
+  [187/362] [npm] npm-dts: 1.3.13 (up to date)
+  [189/362] [npm] os-name: 3.1.0 -> 7.0.1
+  [190/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
+  [188/362] [npm] jiti: 2.4.2 -> 2.7.0
+  [194/362] [npm] file-saver: 1.3.3 -> 2.0.5
+  [129/362] [npm] typescript: 5.4.3 -> 7.0.2
+  [193/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
+  [196/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
+  [47/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.75.0
+  [195/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
+  [198/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
+  [191/362] [npm] jsdom: 22.1.0 -> 31.0.1
+  [199/362] [npm] cli-table: 0.3.1 -> 0.3.11
+  [197/362] [npm] express: 4.14.0 -> 5.3.0
+  [200/362] [npm] @types/glob: 8.1.0 -> 9.0.0
+  [202/362] [npm] html-to-text: 9.0.5 -> 10.0.1
+  [201/362] [npm] stats-analysis: 2.0.0 (up to date)
+  [204/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
+  [205/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
+  [203/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
+  [208/362] [npm] requirejs: 2.3.2 -> 2.3.8
+  [209/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
+  [207/362] [npm] neo-async: 2.6.1 -> 2.6.2
+  [210/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 (up to date)
+  [206/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
+  [211/362] [npm] npm-run-all: 4.1.5 (up to date)
+  [213/362] [npm] babel-core: 7.0.0-bridge (up to date)
+  [216/362] [npm] body-parser: 1.20.1 -> 2.4.0
+  [215/362] [npm] ts-node: 10.9.2 (up to date)
+  [217/362] [npm] webpack-cli: 5.1.1 -> 7.3.3
+  [218/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
+  [192/362] [npm] electron: 39.8.10 -> 45.6.1
+  [220/362] [npm] json5: 2.2.3 (up to date)
+  [222/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
+  [223/362] [npm] source-map-js: 0.6.2 -> 1.3.0
+  [219/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
+  [176/362] [npm] react: 19.0.0 -> 19.3.1
+  [221/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
+  [224/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
+  [226/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
+  [227/362] [npm] nodemon: 2.0.6 -> 3.1.14
+  [225/362] [npm] web-ext: 10.8.0 -> 10.9.0
+  [228/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
+  [233/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
+  [230/362] [npm] re-resizable: 6.9.16 -> 6.11.3
+  [231/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
+  [232/362] [npm] firefox-profile: 4.7.1 (up to date)
+  [236/362] [npm] ws: 7.5.11 -> 8.23.1
+  [109/362] [npm] lighthouse: 3.2.1 -> 13.7.0
+  [234/362] [npm] codemirror: 5.40.0 -> 6.0.2
+  [214/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261202.0.0
+  [240/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
+  [235/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
   [239/362] [npm] esbuild: 0.25.0 -> 0.28.2
-  [245/362] [npm] stats-analysis: 2.0.0 (up to date)
-  [246/362] [npm] fbt: 1.0.2 (up to date)
-  [247/362] [npm] neo-async: 2.6.1 -> 2.6.2
+  [242/362] [npm] prompts: 2.4.2 (up to date)
+  [241/362] [npm] pretty-format: 30.4.1 -> 30.5.1
+  [244/362] [npm] canvas: 3.1.0 -> 3.2.4
+  [245/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
+  [243/362] [npm] fbt: 1.0.2 (up to date)
+  [237/362] [npm] zod: 3.25.0 -> 4.6.7
+  [247/362] [npm] tsup: 8.4.0 -> 9.0.0
+  [246/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
   [248/362] [npm] cheerio: 1.0.0 -> 1.2.0
-  [244/362] [npm] browserify: 13.3.0 -> 17.0.1
-  [249/362] [npm] babel-core: 7.0.0-bridge -> 6.26.3
-  [251/362] [npm] autocannon: 8.0.0 -> 9.0.0
-  [236/362] [npm] puppeteer: 1.13.0 -> 26.0.0
-  [250/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
-  [253/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
-  [252/362] [npm] webpack-cli: 5.1.1 -> 7.3.1
-  [255/362] [npm] invariant: 2.2.4 (up to date)
-  [256/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
-  [257/362] [npm] json5: 2.2.3 (up to date)
-  [259/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
-  [242/362] [npm] react-is: 19.3.0 -> 19.3.1
-  [260/362] [npm] source-map-js: 0.6.2 -> 1.3.0
-  [254/362] [npm] nodegit: 0.18.3 -> 0.27.0
-  [234/362] [npm] react-refresh: 0.11.0 -> 0.19.0
-  [264/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
-  [261/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
-  [262/362] [npm] immutable: 4.3.9 -> 5.2.1
-  [265/362] [npm] dagre: 0.7.4 -> 0.8.5
-  [258/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
-  [268/362] [npm] raw-loader: 3.1.0 -> 4.0.2
-  [263/362] [npm] web-ext: 10.8.0 -> 10.9.0
-  [267/362] [npm] react-draggable: 2.2.6 -> 4.7.2
-  [266/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
-  [272/362] [npm] firefox-profile: 4.7.1 (up to date)
-  [269/362] [npm] glamor: 2.20.40 (up to date)
-  [271/362] [npm] clipboard-js: 0.3.6 (up to date)
-  [273/362] [npm] react-markdown: 3.2.0 -> 10.1.0
-  [270/362] [cargo] walkdir: 2.5.0 -> 2.5.1
-  [276/362] [npm] object-assign: 4.1.1 (up to date)
-  [278/362] [npm] ora: 5.4.1 -> 10.0.0
-  [275/362] [npm] ws: 7.5.11 -> 8.23.1
-  [277/362] [npm] react-15: 15 -> 0.2.1
-  [279/362] [npm] notistack: 3.0.0-alpha.7 -> 3.0.2
-  [280/362] [npm] readline: 1.3.0 (up to date)
-  [283/362] [npm] util: 0.10.4 -> 0.12.5
-  [281/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
-  [284/362] [npm] @types/html-to-text: 9.0.4 (up to date)
-  [285/362] [npm] chrome-launch: 1.1.4 (up to date)
-  [286/362] [npm] @types/jest: 29.5.14 -> 30.0.0
-  [288/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
-  [290/362] [npm] internal-ip: 6.2.0 -> 9.0.0
-  [291/362] [npm] @types/eslint: 9.6.1 (up to date)
-  [282/362] [npm] zod: 3.25.0 -> 4.6.7
-  [292/362] [npm] eslint-v7: 7.7.0 -> 0.0.1-security
-  [294/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
-  [295/362] [npm] resolve: 1.12.0 -> 1.22.14
-  [287/362] [npm] mocha: 11.0.1 -> 12.0.3
-  [296/362] [npm] envify: 4.0.0 -> 4.1.0
-  [297/362] [npm] regexp.escape: 2.0.1 (up to date)
-  [274/362] [npm] webpack: 5.104.1 -> 5.113.0
-  [300/362] [npm] jsc-safe-url: 0.2.4 (up to date)
-  [299/362] [npm] babel-plugin-fbt-runtime: 1.0.0 (up to date)
-  [289/362] [npm] typescript-eslint: 8.16.0 -> 8.74.0
-  [301/362] [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0
-  [298/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
-  [302/362] [npm] @monaco-editor/react: 4.8.0-rc.2 -> 4.7.0
-  [305/362] [npm] @svgr/webpack: 5.5.0 -> 8.1.0
-  [304/362] [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2
-  [307/362] [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0
-  [308/362] [npm] find: 0.3.0 (up to date)
-  [310/362] [npm] shell-quote: 1.11.0 -> 1.12.0
-  [311/362] [npm] update-notifier: 7.3.1 (up to date)
-  [306/362] [npm] autoprefixer: 10.4.13 -> 10.7.1
-  [309/362] [npm] postcss: 8.4.4 -> 8.5.34
-  [312/362] [npm] @types/estree-jsx: 1.0.5 (up to date)
-  [313/362] [npm] sass-loader: 12.3.0 -> 17.1.1
-  [303/362] [cargo] napi: 3.8.6 -> 3.16.3
-  [314/362] [npm] eslint-v9: 9.0.0 -> 0.0.1-security
-  [293/362] [npm] @types/node: 20.2.5 -> 26.6.11
-  [315/362] [npm] react-motion: 0.5.0 -> 0.5.2
-  [317/362] [npm] http-proxy-middleware: 3.0.3 -> 4.2.2
-  [318/362] [npm] animation-timelines: 0.0.4 (up to date)
-  [319/362] [npm] victory: 0.25.6 -> 38.1.1
-  [322/362] [npm] wait-on: 7.2.0 -> 9.5.1
-  [320/362] [npm] node-fetch: 1.6.3 -> 3.3.2
-  [321/362] [npm] react-scripts: 5.0.1 (up to date)
-  [324/362] [npm] redux: 4.0.5 -> 5.0.1
-  [316/362] [cargo] indexmap: 2.13.0 -> 2.14.2
-  [323/362] [npm] @types/fbt: 1.0.4 -> 1.0.5
-  [325/362] [npm] systemjs-builder: 0.15.34 -> 0.16.15
-  [327/362] [npm] @use-gesture/react: 10.2.22 -> 10.3.1
-  [326/362] [npm] @types/react-dom: 19 -> 19.3.0
-  [330/362] [npm] clsx: 1.2.1 -> 2.1.1
+  [212/362] [cargo] serde: ERROR http error: 429
+  [252/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
+  [250/362] [npm] command-line-args: 4.0.7 -> 6.0.2
+  [254/362] [npm] invariant: 2.2.4 (up to date)
+  [238/362] [npm] react-is: 19.3.0 -> 19.3.1
+  [256/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
+  [257/362] [npm] immutable: 4.3.9 -> 5.2.1
+  [259/362] [npm] raw-loader: 3.1.0 -> 4.0.2
+  [229/362] [npm] react-dom: 19.0.0 -> 19.3.1
+  [260/362] [npm] clipboard-js: 0.3.6 (up to date)
+  [262/362] [npm] react-15: 15 (up to date)
+  [261/362] [npm] react-error-boundary: 3.1.3 -> 6.1.7
+  [263/362] [npm] util: 0.10.4 -> 0.12.5
+  [255/362] [npm] puppeteer: 1.13.0 -> 26.0.0
+  [265/362] [npm] chrome-launch: 1.1.4 (up to date)
+  [267/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
+  [264/362] [npm] browserify: 13.3.0 -> 17.0.1
+  [268/362] [npm] internal-ip: 6.2.0 -> 9.0.0
+  [266/362] [npm] nodegit: 0.18.3 -> 0.27.0
+  [271/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
+  [270/362] [npm] @types/eslint: 9.6.1 (up to date)
+  [273/362] [npm] eslint-v7: 7.7.0 (up to date)
+  [272/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
+  [269/362] [npm] autocannon: 8.0.0 -> 9.0.0
+  [274/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
+  [276/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
+  [277/362] [npm] resolve: 1.12.0 -> 1.22.14
+  [278/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
+  [279/362] [npm] envify: 4.0.0 -> 4.1.0
+  [251/362] [npm] react-refresh: 0.11.0 -> 0.19.0
+  [280/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
+  [282/362] [npm] dagre: 0.7.4 -> 0.8.5
+  [283/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
+  [281/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
+  [284/362] [npm] glamor: 2.20.40 (up to date)
+  [286/362] [npm] @svgr/webpack: 5.5.0 -> 8.1.0
+  [285/362] [npm] react-draggable: 2.2.6 -> 4.7.2
+  [287/362] [npm] object-assign: 4.1.1 (up to date)
+  [249/362] [npm] @types/node: 20.2.5 -> 26.6.11
+  [288/362] [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0
+  [290/362] [npm] readline: 1.3.0 (up to date)
+  [289/362] [npm] react-markdown: 3.2.0 -> 10.1.0
+  [291/362] [npm] animation-timelines: 0.0.4 (up to date)
+  [294/362] [npm] ora: 5.4.1 -> 10.0.0
+  [292/362] [npm] postcss: 8.4.4 -> 8.5.34
+  [296/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
+  [253/362] [cargo] hmac-sha256: ERROR http error: 429
+  [293/362] [npm] @types/html-to-text: 9.0.4 (up to date)
+  [295/362] [npm] react-scripts: 5.0.1 (up to date)
+  [299/362] [npm] lz-string: 1.5.0 (up to date)
+  [302/362] [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1
+  [297/362] [npm] sass-loader: 12.3.0 -> 17.1.1
+  [298/362] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [301/362] [npm] systemjs-builder: 0.15.34 -> 0.16.15
+  [305/362] [npm] cpx: 1.5.0 (up to date)
+  [275/362] [npm] webpack: 5.104.1 -> 5.113.0
+  [303/362] [npm] react-motion: 0.5.0 -> 0.5.2
+  [307/362] [npm] jsc-safe-url: 0.2.4 (up to date)
+  [258/362] [cargo] walkdir: ERROR http error: 429
+  [306/362] [npm] rsc-html-stream: 0.0.4 -> 0.0.8
+  [309/362] [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0
+  [310/362] [npm] notistack: 3.0.0-alpha.7 -> 3.0.2
+  [312/362] [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2
+  [311/362] [npm] @testing-library/user-event: 13.2.1 -> 14.6.14
+  [313/362] [npm] find: 0.3.0 (up to date)
+  [314/362] [npm] dotenv-expand: 5.1.0 -> 1000.0.0
+  [315/362] [npm] shell-quote: 1.11.0 -> 1.12.0
+  [316/362] [npm] postcss-normalize: 10.0.1 -> 13.0.1
+  [308/362] [npm] victory: 0.25.6 -> 38.1.1
+  [300/362] [npm] mocha: 11.0.1 -> 12.0.3
+  [317/362] [npm] update-notifier: 7.3.1 (up to date)
+  [319/362] [npm] wait-on: 7.2.0 -> 9.5.1
+  [320/362] [npm] regexp.escape: 2.0.1 (up to date)
+  [318/362] [npm] webpack-dev-middleware: 5.3.4 -> 8.7.4
+  [321/362] [npm] @types/estree-jsx: 1.0.5 (up to date)
+  [324/362] [npm] classnames: 2.2.5 -> 2.5.1
+  [323/362] [npm] babel-plugin-fbt-runtime: 1.0.0 (up to date)
+  [322/362] [npm] @types/fbt: 1.0.4 -> 1.0.5
+  [325/362] [npm] eslint-v9: 9.0.0 (up to date)
+  [327/362] [npm] @monaco-editor/react: 4.8.0-rc.2 (up to date)
   [328/362] [npm] ts-jest: 29.3.2 -> 29.4.15
-  [329/362] [npm] cpx: 1.5.0 (up to date)
-  [331/362] [npm] @testing-library/react: 13.0.0 -> 16.3.3
-  [332/362] [npm] vscode-languageserver: 9.0.1 -> 11.0.2
-  [333/362] [npm] rsc-html-stream: 0.0.4 -> 0.0.8
-  [334/362] [npm] dotenv: 10.0.0 -> 18.0.10
-  [337/362] [npm] postcss-loader: 6.2.1 -> 8.2.2
-  [336/362] [npm] @testing-library/user-event: 13.2.1 -> 14.6.14
-  [339/362] [npm] dotenv-expand: 5.1.0 -> 1000.0.0
-  [340/362] [npm] postcss-normalize: 10.0.1 -> 13.0.1
-  [341/362] [npm] webpack-dev-middleware: 5.3.4 -> 8.6.3
-  [342/362] [npm] classnames: 2.2.5 -> 2.5.1
-  [335/362] [cargo] napi-derive: 3.5.6 -> 3.7.2
-  [344/362] [cargo] rustc-hash: 2.1.2 -> 2.1.3
-  [345/362] [npm] lru-cache: 11.2.2 -> 11.5.4
-  [338/362] [npm] tailwindcss: 3.0.2 -> 4.3.5
-  [343/362] [npm] react-art: 19.0.0 -> 19.3.1
-  [348/362] [npm] babel-plugin-idx: 3.0.3 (up to date)
-  [346/362] [npm] eslint-config-next: 15.5.2 -> 16.5.0
-  [347/362] [npm] @babel/standalone: 7.0.0 -> 8.1.5
-  [350/362] [npm] react-virtualized: 9.9.0 -> 10.0.2
-  [351/362] [npm] @parcel/watcher: 2.1.0 -> 2.6.0
-  [349/362] [npm] algoliasearch: 5.23.3 -> 5.65.1
-  [352/362] [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2
-  [353/362] [npm] @types/vscode: 1.96.0 -> 1.146.0
-  [354/362] [npm] @types/mocha: 10.0.10 (up to date)
-  [355/362] [npm] fast-glob: 3.3.2 -> 3.3.3
-  [356/362] [npm] vscode-languageclient: 9.0.1 -> 12.0.0
-  [357/362] [cargo] napi-build: 2.3.1 -> 2.7.0
-  [358/362] [cargo] serde_json: 1.0.149 -> 1.0.154
-  [359/362] [cargo] similar: 3.1.1 -> 3.2.1
-  [360/362] [cargo] serde-transcode: 1.1.1 -> 1.2.0
+  [329/362] [npm] http-proxy-middleware: 3.0.3 -> 4.2.2
+  [304/362] [npm] typescript-eslint: 8.16.0 -> 8.75.0
+  [331/362] [npm] vscode-languageserver: 9.0.1 -> 11.0.2
+  [330/362] [npm] autoprefixer: 10.4.13 -> 10.7.1
+  [332/362] [npm] node-fetch: 1.6.3 -> 3.3.2
+  [335/362] [npm] redux: 4.0.5 -> 5.0.1
+  [336/362] [npm] @types/react-dom: 19 -> 19.3.0
+  [337/362] [npm] @testing-library/react: 13.0.0 -> 16.3.3
+  [338/362] [npm] dotenv: 10.0.0 -> 18.0.10
+  [334/362] [cargo] napi-derive: 3.5.6 -> 3.8.0
+  [339/362] [npm] postcss-loader: 6.2.1 -> 8.2.2
+  [326/362] [npm] react-art: 19.0.0 -> 19.3.1
+  [342/362] [npm] babel-plugin-idx: 3.0.3 (up to date)
+  [340/362] [cargo] rustc-hash: 2.1.2 -> 2.1.4
+  [344/362] [npm] lru-cache: 11.2.2 -> 11.5.4
+  [343/362] [npm] algoliasearch: 5.23.3 -> 5.65.1
+  [346/362] [npm] @types/vscode: 1.96.0 -> 1.146.0
+  [347/362] [npm] fast-glob: 3.3.2 -> 3.3.3
+  [333/362] [cargo] napi: 3.8.6 -> 3.17.0
+  [348/362] [cargo] napi-build: 2.3.1 -> 2.7.0
+  [349/362] [cargo] indexmap: 2.13.0 -> 2.14.2
+  [351/362] [npm] @use-gesture/react: 10.2.22 -> 10.3.1
+  [352/362] [npm] clsx: 1.2.1 -> 2.1.1
+  [350/362] [cargo] similar: 3.1.1 -> 3.2.1
+  [341/362] [npm] tailwindcss: 3.0.2 -> 4.3.5
+  [345/362] [npm] eslint-config-next: 15.5.2 -> 16.5.1
+  [354/362] [npm] @babel/standalone: 7.0.0 -> 8.1.5
+  [355/362] [npm] react-virtualized: 9.9.0 -> 10.0.2
+  [356/362] [npm] @parcel/watcher: 2.1.0 -> 2.6.0
+  [357/362] [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2
+  [358/362] [npm] @types/mocha: 10.0.10 (up to date)
+  [359/362] [npm] vscode-languageclient: 9.0.1 -> 12.0.0
+  [360/362] [cargo] serde_json: 1.0.149 -> 1.0.157
+  [361/362] [cargo] serde-transcode: 1.1.1 -> 1.2.0
   [362/362] [npm] monaco-editor: 0.52.0 -> 0.58.0
-  [361/362] [npm] next: 15.5.9 -> 16.5.0
-      done: 286 outdated, 9 errors in 52.01s
-[3/4] checking security advisories (OSV.dev)...
+  [353/362] [npm] next: 15.5.9 -> 16.5.1
+      done: 275 outdated, 12 errors in 50.05s
+[3/4] checking security advisories (OSV.dev, batched)...
   [3/362] [npm] @babel/core 7.11.1: 1 advisories
-  [39/362] [npm] @babel/traverse 7.11.0: 1 advisories
-  [72/362] [npm] eslint-plugin-react-hooks-published 5.2.0: 1 advisories
-  [82/362] [npm] minimatch 3.0.4: 4 advisories
+  [36/362] [npm] @babel/traverse 7.11.0: 1 advisories
+  [67/362] [npm] eslint-plugin-react-hooks-published 5.2.0: 1 advisories
+  [73/362] [npm] glob 7.1.6: 1 advisories
+  [85/362] [npm] minimatch 3.0.4: 4 advisories
   [86/362] [npm] minimist 1.2.3: 1 advisories
-  [90/362] [npm] rollup 3.29.5: 1 advisories
-  [99/362] [npm] semver 7.1.1: 1 advisories
-  [107/362] [npm] undici 5.28.4: 18 advisories
-  [115/362] [npm] tmp 0.1.0: 2 advisories
+  [96/362] [npm] rollup 3.29.5: 1 advisories
+  [100/362] [npm] semver 7.1.1: 1 advisories
+  [105/362] [npm] tmp 0.1.0: 2 advisories
+  [109/362] [npm] undici 5.28.4: 18 advisories
   [117/362] [npm] diff 3.5.0: 1 advisories
-  [123/362] [npm] chrome-launcher 0.10.5: 1 advisories
-  [129/362] [npm] mime 1.3.6: 1 advisories
-  [135/362] [npm] scheduler-0-13 0.13.0: 1 advisories
-  [187/362] [npm] cross-spawn 7.0.6: 2 advisories
-  [189/362] [npm] ws 7.5.11: 1 advisories
-  [190/362] [npm] electron 39.8.10: 12 advisories
-  [196/362] [npm] zod 3.25.0: 1 advisories
-  [208/362] [npm] eslint-v7 7.7.0: 1 advisories
-  [210/362] [npm] express 4.14.0: 2 advisories
-  [212/362] [npm] eslint-v9 9.0.0: 1 advisories
-  [223/362] [npm] requirejs 2.3.2: 1 advisories
-  [218/362] [npm] http-proxy-middleware 3.0.3: 4 advisories
+  [126/362] [npm] chrome-launcher 0.10.5: 1 advisories
+  [130/362] [npm] mime 1.3.6: 1 advisories
+  [144/362] [npm] scheduler-0-13 0.13.0: 1 advisories
+  [196/362] [npm] ws 7.5.11: 1 advisories
+  [199/362] [npm] cross-spawn 7.0.6: 3 advisories
+  [200/362] [npm] electron 39.8.10: 12 advisories
+  [204/362] [npm] zod 3.25.0: 1 advisories
+  [217/362] [npm] eslint-v7 7.7.0: 1 advisories
+  [219/362] [npm] eslint-v9 9.0.0: 1 advisories
+  [221/362] [npm] express 4.14.0: 2 advisories
+  [227/362] [npm] http-proxy-middleware 3.0.3: 4 advisories
+  [230/362] [npm] compression 1.7.4: 1 advisories
   [235/362] [npm] node-fetch 1.6.3: 1 advisories
-  [236/362] [npm] body-parser 1.20.1: 3 advisories
-  [252/362] [npm] postcss 8.4.4: 5 advisories
-  [267/362] [npm] webpack-dev-middleware 5.3.4: 1 advisories
-  [269/362] [npm] codemirror 5.40.0: 1 advisories
-  [304/362] [npm] compression 1.7.4: 1 advisories
-  [310/362] [npm] @modelcontextprotocol/sdk 1.9.0: 5 advisories
-  [325/362] [npm] browserslist 4.18.1: 2 advisories
-  [326/362] [npm] next 15.5.9: 35 advisories
-      done: 31 findings, 0 errors in 33.17s
-== done in 85.23s | deps 362 | outdated 286 | security 31 | errors 9 ==
+  [237/362] [npm] requirejs 2.3.2: 1 advisories
+  [253/362] [npm] body-parser 1.20.1: 3 advisories
+  [254/362] [npm] browserslist 4.18.1: 2 advisories
+  [273/362] [npm] postcss 8.4.4: 5 advisories
+  [284/362] [npm] webpack-dev-middleware 5.3.4: 1 advisories
+  [293/362] [npm] codemirror 5.40.0: 1 advisories
+  [315/362] [npm] @modelcontextprotocol/sdk 1.9.0: 5 advisories
+  [339/362] [cargo] serde_json 1.0.149: 3 advisories
+  [356/362] [npm] next 15.5.9: 35 advisories
+      done: 33 findings, 0 errors in 33.35s
+== done in 83.43s | deps 362 | outdated 275 | security 33 | errors 12 ==
 ### report-text
-deps-watch 0.31.0
-react/react@65cb72f3
+deps-watch 1.52.0
+project: react/react@65cb72f3
 [1/4] scanning manifests...
       found 362 direct deps in 0.03s
 [2/4] querying registries (362 deps, 8 workers)...
   [4/362] [npm] @babel/helper-define-map: 7.18.6 (up to date)
   [3/362] [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6
-  [5/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
-  [2/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
+  [2/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
+  [8/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
+  [1/362] [npm] @babel/cli: 7.10.5 -> 8.1.5
+  [11/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
   [12/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
-  [7/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
-  [1/362] [npm] @babel/cli: 7.10.5 -> 8.1.5
   [9/362] [npm] @babel/plugin-syntax-jsx: 7.23.3 -> 8.1.5
-  [11/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
   [10/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
-  [14/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
-  [13/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
-  [8/362] [npm] @babel/core: 7.11.1 -> 8.1.5
   [6/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
-  [16/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
-  [17/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
-  [21/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
-  [22/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
-  [20/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
-  [18/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
-  [19/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
-  [15/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
-  [23/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
-  [24/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
-  [25/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
-  [32/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
-  [31/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
-  [30/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
-  [33/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
-  [29/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
-  [34/362] [npm] art: 0.10.1 -> 0.10.3
-  [27/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
-  [36/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
-  [38/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
-  [26/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
-  [28/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
-  [37/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
-  [42/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
-  [41/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
-  [40/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
-  [39/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
-  [44/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
-  [43/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
-  [46/362] [npm] create-react-class: 15.6.3 -> 15.7.0
-  [50/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
-  [48/362] [npm] chalk: 3.0.0 -> 6.0.1
-  [53/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
-  [49/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
-  [51/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.0.3
-  [47/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
-  [55/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
-  [54/362] [npm] eslint-config-prettier: 6.9.0 -> 10.1.9
-  [58/362] [npm] busboy: 1.6.0 (up to date)
-  [56/362] [npm] filesize: 6.0.1 -> 11.0.35
-  [59/362] [npm] flow-typed: 4.1.1 (up to date)
-  [62/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
-  [60/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
-  [57/362] [npm] babel-jest: 30.4.1 -> 30.5.2
-  [52/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
-  [65/362] [npm] glob-stream: 6.1.0 -> 8.0.4
-  [64/362] [npm] minimatch: 3.0.4 -> 11.0.10
-  [69/362] [npm] random-seed: 0.3.0 (up to date)
-  [63/362] [npm] jest-cli: 30.4.1 -> 30.5.2
-  [66/362] [npm] core-js: 3.6.4 -> 3.51.0
-  [71/362] [npm] ncp: 2.0.0 (up to date)
-  [70/362] [npm] shelljs: 0.8.5 -> 0.10.0
-  [68/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
-  [67/362] [npm] flow-remove-types: 2.317.0 -> 2.344.0
-  [72/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
-  [75/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
-  [61/362] [npm] eslint: 7.7.0 -> 10.16.0
-  [76/362] [npm] jest: 30.4.1 -> 30.5.2
-  [79/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
-  [78/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
-  [74/362] [npm] undici: 5.28.4 -> 8.14.0
-  [80/362] [npm] mkdirp: 0.5.1 -> 3.0.1
-  [82/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
-  [77/362] [npm] flow-bin: 0.317.0 -> 0.344.0
-  [83/362] [npm] diff: 3.5.0 -> 9.0.0
-  [85/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
-  [81/362] [npm] glob: 7.1.6 -> 15.0.0
-  [84/362] [npm] rimraf: 3.0.0 -> 6.1.4
-  [88/362] [npm] prompt-promise: 1.0.3 (up to date)
-  [90/362] [npm] targz: 1.0.1 (up to date)
-  [86/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
-  [91/362] [npm] mime: 1.3.6 -> 4.1.2
-  [87/362] [npm] inquirer: 8.1.2 -> 14.3.1
-  [95/362] [npm] react-17: 17 -> 0.0.1
-  [93/362] [npm] minimist: 1.2.3 -> 1.2.8
-  [89/362] [npm] jest-diff: 30.4.1 -> 30.5.2
-  [97/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
-  [99/362] [npm] signedsource: 2.0.0 (up to date)
-  [96/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
-  [92/362] [npm] yargs: 15.3.1 -> 18.2.0
-  [100/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
-  [98/362] [npm] prettier: 3.3.3 -> 3.10.2
-  [103/362] [npm] folder-hash: 2.1.2 -> 4.1.4
-  [102/362] [npm] fs-extra: 4.0.2 -> 11.4.1
-  [101/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
-  [105/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
-  [106/362] [npm] http-server: 0.10.0 -> 14.1.1
-  [108/362] [npm] react-dom-17: ERROR http error: 404
-  [104/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
-  [110/362] [npm] react-16-8: ERROR npm: no latest
-  [111/362] [npm] tmp: 0.1.0 -> 0.2.7
-  [107/362] [npm] webpack-dev-server: 5.2.7 -> 6.1.0
-  [112/362] [npm] babel-loader: 8.0.4 -> 10.1.1
-  [114/362] [npm] local-storage-fallback: 5.0.0 (up to date)
-  [113/362] [npm] clear: 0.1.0 (up to date)
-  [73/362] [npm] rollup: 3.29.5 -> 4.69.3
-  [117/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
-  [118/362] [npm] through2: 3.0.1 -> 5.0.13
-  [35/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.74.0
-  [120/362] [npm] child-process-promise: 2.2.1 (up to date)
-  [122/362] [npm] log-update: 2.1.0 -> 8.0.0
-  [121/362] [npm] coffee-script: 1.12.7 (up to date)
-  [123/362] [npm] http2: 3.3.6 -> 3.3.7
-  [124/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
-  [126/362] [npm] fbjs-scripts: 3.0.1 (up to date)
-  [127/362] [npm] gzip-size: 5.1.1 -> 7.0.0
-  [128/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
-  [129/362] [npm] prop-types: 15.6.2 -> 15.8.1
-  [130/362] [npm] semver: 7.1.1 -> 7.8.6
-  [125/362] [npm] rxjs: 5.5.6 -> 7.8.2
-  [115/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
-  [94/362] [npm] scheduler: 0.28.0 (up to date)
-  [133/362] [npm] rbush: 4.0.1 (up to date)
-  [132/362] [npm] scheduler-0-13: 0.13.0 -> 0.0.1-security
-  [135/362] [npm] buffer: 6.0.3 (up to date)
-  [109/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
-  [137/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
-  [136/362] [npm] css-loader: 7.1.5 (up to date)
-  [138/362] [npm] react-dom-16-8: ERROR npm: no latest
-  [139/362] [npm] nullthrows: 1.0.0 -> 1.1.1
-  [141/362] [npm] cross-env: 7.0.3 -> 10.1.0
-  [134/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
-  [140/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
-  [142/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
-  [144/362] [npm] style-loader: 4.0.0 (up to date)
-  [146/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
-  [143/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
-  [145/362] [npm] react-window: 1.8.10 -> 2.5.4
-  [147/362] [npm] compare-versions: 5.0.3 -> 6.1.1
-  [148/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
-  [150/362] [npm] process: 0.11.10 (up to date)
-  [151/362] [npm] react-dom-15: ERROR npm: no latest
-  [149/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
-  [152/362] [npm] ignore-styles: 5.0.1 (up to date)
-  [154/362] [npm] workerize-loader: 2.0.2 (up to date)
-  [155/362] [npm] file-loader: 6.1.0 -> 6.2.0
-  [156/362] [npm] compression: 1.7.4 -> 1.8.2
-  [157/362] [npm] crx: 5.0.0 -> 5.0.1
-  [153/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
-  [161/362] [npm] os-name: 3.1.0 -> 7.0.1
-  [158/362] [npm] archiver: 3.0.0 -> 8.0.0
-  [160/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
-  [159/362] [npm] brunch: 2.9.1 -> 5.0.1
-  [163/362] [npm] open: 7.0.2 -> 11.0.4
-  [166/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
-  [165/362] [npm] react-redux: 7.2.1 -> 9.3.1
-  [116/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
-  [169/362] [npm] @babel/node: 7.14.7 -> 8.1.5
-  [168/362] [npm] browserslist: 4.18.1 -> 4.29.6
-  [167/362] [npm] @babel/types: 7.19.0 -> 8.1.5
-  [171/362] [npm] camelcase: 6.2.1 -> 10.0.0
-  [172/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
-  [173/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
-  [170/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
-  [164/362] [npm] react-devtools-core: 8.0.0 (up to date)
-  [176/362] [npm] @babel/register: 7.14.5 -> 8.1.5
-  [175/362] [npm] react-dev-utils: 12.0.1 (up to date)
-  [45/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.74.0
-  [178/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
-  [180/362] [npm] cli-table: 0.3.1 -> 0.3.11
-  [177/362] [npm] @types/estree: 1.0.6 -> 1.0.11
-  [181/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
-  [183/362] [npm] eslint-v8: ERROR http error: 404
-  [182/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
-  [179/362] [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1
-  [162/362] [npm] electron: 39.8.10 -> 45.6.1
-  [187/362] [npm] query-string: 4.2.3 -> 10.0.0
-  [186/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 -> 0.0.1-security
-  [188/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
-  [184/362] [npm] express: 4.14.0 -> 5.3.0
-  [191/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
-  [189/362] [npm] npm-dts: 1.3.13 (up to date)
-  [192/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
-  [195/362] [npm] requirejs: 2.3.2 -> 2.3.8
-  [185/362] [npm] concurrently: 3.1.0 -> 10.1.0
-  [197/362] [npm] import-export: 1.0.1 (up to date)
-  [196/362] [npm] npm-run-all: 4.1.5 (up to date)
-  [199/362] [npm] body-parser: 1.20.1 -> 2.4.0
-  [194/362] [npm] jsdom: 22.1.0 -> 31.0.1
-  [200/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
-  [131/362] [npm] typescript: 5.4.3 -> 7.0.2
-  [198/362] [npm] web-vitals: 2.1.0 -> 6.2.3
-  [201/362] [npm] html-to-text: 9.0.5 -> 10.0.1
-  [202/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
-  [203/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
-  [205/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
-  [207/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
-  [209/362] [npm] stats-analysis: 2.0.0 (up to date)
-  [208/362] [npm] ts-node: 10.9.2 (up to date)
-  [210/362] [npm] neo-async: 2.6.1 -> 2.6.2
-  [211/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
-  [206/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
-  [212/362] [npm] babel-core: 7.0.0-bridge -> 6.26.3
-  [214/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
-  [213/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
-  [215/362] [npm] webpack-cli: 5.1.1 -> 7.3.1
-  [193/362] [npm] react-dom: 19.0.0 -> 19.3.1
-  [218/362] [npm] json5: 2.2.3 (up to date)
-  [219/362] [npm] react-error-boundary: 3.1.3 -> 6.1.6
-  [220/362] [npm] source-map-js: 0.6.2 -> 1.3.0
-  [217/362] [npm] re-resizable: 6.9.16 -> 6.11.2
-  [222/362] [npm] web-ext: 10.8.0 -> 10.9.0
-  [223/362] [npm] firefox-profile: 4.7.1 (up to date)
-  [221/362] [npm] browserify: 13.3.0 -> 17.0.1
-  [174/362] [npm] react: 19.0.0 -> 19.3.1
-  [224/362] [npm] ws: 7.5.11 -> 8.23.1
-  [225/362] [npm] autocannon: 8.0.0 -> 9.0.0
-  [119/362] [npm] lighthouse: 3.2.1 -> 13.7.0
-  [226/362] [npm] nodemon: 2.0.6 -> 3.1.14
-  [228/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
-  [230/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
-  [231/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
-  [233/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
-  [204/362] [npm] @types/react: 19 -> 19.3.3
-  [234/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
-  [236/362] [npm] react-draggable: 2.2.6 -> 4.7.2
-  [235/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
-  [216/362] [npm] codemirror: 5.40.0 -> 6.0.2
-  [238/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
-  [237/362] [npm] react-markdown: 3.2.0 -> 10.1.0
-  [240/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
-  [241/362] [npm] ora: 5.4.1 -> 10.0.0
-  [243/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
-  [242/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
-  [232/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
-  [229/362] [npm] react-is: 19.3.0 -> 19.3.1
-  [246/362] [npm] prompts: 2.4.2 (up to date)
-  [227/362] [npm] zod: 3.25.0 -> 4.6.7
-  [239/362] [npm] esbuild: 0.25.0 -> 0.28.2
-  [247/362] [npm] immutable: 4.3.9 -> 5.2.1
-  [251/362] [npm] raw-loader: 3.1.0 -> 4.0.2
-  [244/362] [npm] @types/jest: 29.5.14 -> 30.0.0
-  [248/362] [npm] canvas: 3.1.0 -> 3.2.3
-  [250/362] [npm] fbt: 1.0.2 (up to date)
-  [245/362] [npm] jiti: 2.4.2 -> 2.7.0
-  [252/362] [npm] clipboard-js: 0.3.6 (up to date)
-  [256/362] [npm] file-saver: 1.3.3 -> 2.0.5
-  [255/362] [npm] cheerio: 1.0.0 -> 1.2.0
-  [254/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
-  [259/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
-  [257/362] [npm] react-15: 15 -> 0.2.1
-  [261/362] [npm] invariant: 2.2.4 (up to date)
-  [262/362] [npm] util: 0.10.4 -> 0.12.5
-  [190/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261201.0.0
-  [264/362] [npm] chrome-launch: 1.1.4 (up to date)
-  [263/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
-  [265/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
-  [258/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
-  [266/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
-  [269/362] [npm] @types/glob: 8.1.0 -> 9.0.0
-  [270/362] [npm] internal-ip: 6.2.0 -> 9.0.0
-  [271/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
-  [272/362] [npm] @types/eslint: 9.6.1 (up to date)
-  [273/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
-  [268/362] [npm] pretty-format: 30.4.1 -> 30.5.1
-  [274/362] [npm] eslint-v7: 7.7.0 -> 0.0.1-security
-  [276/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
-  [277/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
-  [279/362] [npm] resolve: 1.12.0 -> 1.22.14
-  [253/362] [npm] typescript-eslint: 8.16.0 -> 8.74.0
-  [280/362] [npm] envify: 4.0.0 -> 4.1.0
-  [282/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
-  [278/362] [npm] tsup: 8.4.0 -> 9.0.0
-  [283/362] [npm] @svgr/webpack: 5.5.0 -> 8.1.0
-  [260/362] [npm] react-refresh: 0.11.0 -> 0.19.0
-  [286/362] [npm] dagre: 0.7.4 -> 0.8.5
-  [285/362] [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0
-  [284/362] [npm] command-line-args: 4.0.7 -> 6.0.2
-  [288/362] [npm] postcss: 8.4.4 -> 8.5.34
-  [287/362] [npm] glamor: 2.20.40 (up to date)
-  [291/362] [npm] object-assign: 4.1.1 (up to date)
-  [290/362] [npm] sass-loader: 12.3.0 -> 17.1.1
-  [292/362] [npm] readline: 1.3.0 (up to date)
-  [294/362] [npm] @types/html-to-text: 9.0.4 (up to date)
-  [249/362] [npm] @types/node: 20.2.5 -> 26.6.11
-  [293/362] [npm] react-motion: 0.5.0 -> 0.5.2
-  [296/362] [npm] animation-timelines: 0.0.4 (up to date)
-  [298/362] [npm] react-scripts: 5.0.1 (up to date)
-  [299/362] [npm] systemjs-builder: 0.15.34 -> 0.16.15
-  [300/362] [npm] cpx: 1.5.0 (up to date)
-  [297/362] [npm] victory: 0.25.6 -> 38.1.1
-  [301/362] [npm] rsc-html-stream: 0.0.4 -> 0.0.8
-  [302/362] [npm] wait-on: 7.2.0 -> 9.5.1
-  [304/362] [npm] @types/fbt: 1.0.4 -> 1.0.5
-  [303/362] [npm] @testing-library/user-event: 13.2.1 -> 14.6.14
-  [306/362] [npm] dotenv-expand: 5.1.0 -> 1000.0.0
-  [295/362] [npm] mocha: 11.0.1 -> 12.0.3
-  [305/362] [npm] ts-jest: 29.3.2 -> 29.4.15
-  [307/362] [npm] postcss-normalize: 10.0.1 -> 13.0.1
-  [308/362] [npm] regexp.escape: 2.0.1 (up to date)
-  [310/362] [npm] webpack-dev-middleware: 5.3.4 -> 8.6.3
-  [311/362] [npm] babel-plugin-fbt-runtime: 1.0.0 (up to date)
-  [309/362] [npm] vscode-languageserver: 9.0.1 -> 11.0.2
-  [312/362] [npm] classnames: 2.2.5 -> 2.5.1
-  [313/362] [npm] @monaco-editor/react: 4.8.0-rc.2 -> 4.7.0
-  [316/362] [npm] autoprefixer: 10.4.13 -> 10.7.1
-  [289/362] [npm] puppeteer: 1.13.0 -> 26.0.0
-  [317/362] [npm] nodegit: 0.18.3 -> 0.27.0
-  [318/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
-  [319/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
-  [267/362] [cargo] walkdir: ERROR http error: 429
-  [315/362] [npm] react-art: 19.0.0 -> 19.3.1
-  [322/362] [npm] babel-plugin-idx: 3.0.3 (up to date)
-  [321/362] [npm] notistack: 3.0.0-alpha.7 -> 3.0.2
-  [275/362] [cargo] serde: ERROR http error: 429
-  [323/362] [npm] algoliasearch: 5.23.3 -> 5.65.1
-  [325/362] [npm] @types/vscode: 1.96.0 -> 1.146.0
-  [326/362] [npm] fast-glob: 3.3.2 -> 3.3.3
-  [281/362] [cargo] napi: ERROR http error: 429
-  [320/362] [npm] webpack: 5.104.1 -> 5.113.0
-  [329/362] [npm] jsc-safe-url: 0.2.4 (up to date)
-  [330/362] [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0
-  [331/362] [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2
-  [332/362] [npm] find: 0.3.0 (up to date)
-  [333/362] [npm] shell-quote: 1.11.0 -> 1.12.0
-  [334/362] [npm] update-notifier: 7.3.1 (up to date)
-  [335/362] [npm] @types/estree-jsx: 1.0.5 (up to date)
-  [336/362] [npm] eslint-v9: 9.0.0 -> 0.0.1-security
-  [337/362] [npm] http-proxy-middleware: 3.0.3 -> 4.2.2
-  [338/362] [npm] node-fetch: 1.6.3 -> 3.3.2
-  [339/362] [npm] redux: 4.0.5 -> 5.0.1
-  [340/362] [npm] @types/react-dom: 19 -> 19.3.0
-  [341/362] [npm] @testing-library/react: 13.0.0 -> 16.3.3
-  [342/362] [npm] dotenv: 10.0.0 -> 18.0.10
-  [343/362] [npm] postcss-loader: 6.2.1 -> 8.2.2
-  [314/362] [cargo] napi-derive: ERROR http error: 429
-  [344/362] [npm] tailwindcss: 3.0.2 -> 4.3.5
-  [324/362] [cargo] hmac-sha256: ERROR http error: 429
-  [347/362] [npm] lz-string: 1.5.0 (up to date)
-  [346/362] [npm] @babel/standalone: 7.0.0 -> 8.1.5
-  [348/362] [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1
-  [349/362] [npm] react-virtualized: 9.9.0 -> 10.0.2
-  [327/362] [cargo] napi-build: ERROR http error: 429
-  [328/362] [cargo] indexmap: ERROR http error: 429
-  [350/362] [npm] @parcel/watcher: 2.1.0 -> 2.6.0
-  [352/362] [npm] @use-gesture/react: 10.2.22 -> 10.3.1
-  [353/362] [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2
-  [354/362] [npm] clsx: 1.2.1 -> 2.1.1
-  [355/362] [npm] @types/mocha: 10.0.10 (up to date)
-  [356/362] [npm] vscode-languageclient: 9.0.1 -> 12.0.0
-  [345/362] [cargo] rustc-hash: ERROR http error: 429
-  [358/362] [npm] lru-cache: 11.2.2 -> 11.5.4
-  [359/362] [npm] eslint-config-next: 15.5.2 -> 16.5.0
-  [351/362] [cargo] similar: ERROR http error: 429
-  [357/362] [cargo] serde_json: ERROR http error: 429
-  [360/362] [npm] next: 15.5.9 -> 16.5.0
-  [361/362] [cargo] serde-transcode: ERROR http error: 429
-  [362/362] [npm] monaco-editor: 0.52.0 -> 0.58.0
-      done: 275 outdated, 20 errors in 54.09s
-[3/4] checking security advisories (OSV.dev)...
-  [7/362] [npm] @babel/core 7.11.1: 1 advisories
-  [34/362] [npm] @babel/traverse 7.11.0: 1 advisories
-  [67/362] [npm] eslint-plugin-react-hooks-published 5.2.0: 1 advisories
-  [82/362] [npm] minimist 1.2.3: 1 advisories
-  [85/362] [npm] minimatch 3.0.4: 4 advisories
-  [95/362] [npm] semver 7.1.1: 1 advisories
-  [98/362] [npm] tmp 0.1.0: 2 advisories
-  [103/362] [npm] undici 5.28.4: 18 advisories
-  [108/362] [npm] diff 3.5.0: 1 advisories
-  [112/362] [npm] chrome-launcher 0.10.5: 1 advisories
-  [150/362] [npm] cross-spawn 7.0.6: 2 advisories
-  [169/362] [npm] eslint-v9 9.0.0: 1 advisories
-  [177/362] [npm] http-proxy-middleware 3.0.3: 4 advisories
-  [179/362] [npm] eslint-v7 7.7.0: 1 advisories
-  [186/362] [npm] rollup 3.29.5: 1 advisories
-  [185/362] [npm] node-fetch 1.6.3: 1 advisories
-  [187/362] [npm] express 4.14.0: 2 advisories
-  [188/362] [npm] compression 1.7.4: 1 advisories
-  [204/362] [npm] requirejs 2.3.2: 1 advisories
-  [220/362] [npm] body-parser 1.20.1: 3 advisories
-  [221/362] [npm] mime 1.3.6: 1 advisories
-  [213/362] [npm] browserslist 4.18.1: 2 advisories
-  [229/362] [npm] ws 7.5.11: 1 advisories
-  [232/362] [npm] postcss 8.4.4: 5 advisories
-  [233/362] [npm] scheduler-0-13 0.13.0: 1 advisories
-  [237/362] [npm] zod 3.25.0: 1 advisories
-  [260/362] [npm] @modelcontextprotocol/sdk 1.9.0: 5 advisories
-  [275/362] [npm] codemirror 5.40.0: 1 advisories
-  [286/362] [npm] electron 39.8.10: 12 advisories
-  [310/362] [npm] webpack-dev-middleware 5.3.4: 1 advisories
-  [342/362] [npm] next 15.5.9: 35 advisories
-      done: 31 findings, 0 errors in 22.10s
-== done in 76.22s | deps 362 | outdated 275 | security 31 | errors 20 ==
-### usage-json
-deps-watch 0.31.0
-react/react@65cb72f3
-[1/4] scanning manifests...
-      found 362 direct deps in 0.03s
-      usage: 284 referenced, 78 not referenced (62.14s)
-[2/4] querying registries (362 deps, 8 workers)...
-  [8/362] [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6
-  [2/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
-  [5/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
-  [7/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
-  [1/362] [npm] @babel/cli: 7.10.5 -> 8.1.5
-  [10/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
-  [11/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
-  [12/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
-  [4/362] [npm] @babel/helper-define-map: 7.18.6 (up to date)
-  [3/362] [npm] @babel/core: 7.11.1 -> 8.1.5
   [13/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
-  [15/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
-  [18/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
-  [9/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
-  [6/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
+  [5/362] [npm] @babel/core: 7.11.1 -> 8.1.5
+  [14/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
+  [17/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
+  [7/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
+  [16/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
+  [15/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
+  [18/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
   [19/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
-  [17/362] [npm] @babel/plugin-syntax-jsx: 7.23.3 -> 8.1.5
-  [16/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
-  [20/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
-  [14/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
-  [24/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
-  [22/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
-  [23/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
-  [21/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
-  [25/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
-  [27/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
-  [26/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
-  [28/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
-  [34/362] [npm] art: 0.10.1 -> 0.10.3
-  [29/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
-  [35/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
-  [32/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
-  [33/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
-  [37/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
-  [36/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
-  [38/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
-  [31/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
-  [39/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
-  [40/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
-  [30/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
-  [43/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
-  [44/362] [npm] busboy: 1.6.0 (up to date)
-  [46/362] [npm] create-react-class: 15.6.3 -> 15.7.0
-  [41/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
-  [45/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
-  [48/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
-  [49/362] [npm] chalk: 3.0.0 -> 6.0.1
-  [42/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
-  [55/362] [npm] eslint-config-prettier: 6.9.0 -> 10.1.9
-  [54/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
-  [53/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.0.3
-  [56/362] [npm] filesize: 6.0.1 -> 11.0.35
-  [58/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
-  [61/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
-  [59/362] [npm] babel-jest: 30.4.1 -> 30.5.2
-  [62/362] [npm] flow-typed: 4.1.1 (up to date)
-  [57/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
+  [20/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
+  [21/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
+  [23/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
+  [27/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
+  [31/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
+  [25/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
+  [26/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
+  [28/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
+  [29/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
+  [24/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
+  [30/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
+  [22/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [36/362] [npm] art: 0.10.1 -> 0.10.3
+  [39/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
+  [32/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
+  [35/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
+  [40/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
+  [38/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
+  [42/362] [npm] busboy: 1.6.0 (up to date)
+  [34/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
+  [43/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
+  [41/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
+  [47/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.1.0
+  [37/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
+  [45/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
+  [44/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
+  [49/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
+  [33/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
+  [54/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
+  [52/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
+  [55/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
+  [56/362] [npm] flow-typed: 4.1.1 (up to date)
+  [53/362] [npm] filesize: 6.0.1 -> 11.0.35
+  [57/362] [npm] create-react-class: 15.6.3 -> 15.7.0
+  [50/362] [npm] babel-jest: 30.4.1 -> 30.5.2
+  [58/362] [npm] chalk: 3.0.0 -> 6.0.1
   [60/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
-  [65/362] [npm] glob-stream: 6.1.0 -> 8.0.4
-  [51/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
-  [63/362] [npm] core-js: 3.6.4 -> 3.51.0
-  [66/362] [npm] minimatch: 3.0.4 -> 11.0.10
-  [69/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
-  [70/362] [npm] random-seed: 0.3.0 (up to date)
-  [50/362] [npm] eslint: 7.7.0 -> 10.16.0
-  [73/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
-  [64/362] [npm] jest-cli: 30.4.1 -> 30.5.2
-  [72/362] [npm] shelljs: 0.8.5 -> 0.10.0
-  [67/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
-  [75/362] [npm] ncp: 2.0.0 (up to date)
-  [68/362] [npm] flow-remove-types: 2.317.0 -> 2.344.0
-  [77/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
-  [80/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
-  [71/362] [npm] flow-bin: 0.317.0 -> 0.344.0
-  [74/362] [npm] glob: 7.1.6 -> 15.0.0
-  [81/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
-  [84/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
-  [82/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
-  [79/362] [npm] jest: 30.4.1 -> 30.5.2
-  [85/362] [npm] prompt-promise: 1.0.3 (up to date)
-  [83/362] [npm] jest-diff: 30.4.1 -> 30.5.2
-  [86/362] [npm] minimist: 1.2.3 -> 1.2.8
-  [90/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
-  [88/362] [npm] mime: 1.3.6 -> 4.1.2
-  [87/362] [npm] mkdirp: 0.5.1 -> 3.0.1
-  [91/362] [npm] signedsource: 2.0.0 (up to date)
-  [93/362] [npm] rimraf: 3.0.0 -> 6.1.4
-  [89/362] [npm] prettier: 3.3.3 -> 3.10.2
-  [76/362] [npm] undici: 5.28.4 -> 8.14.0
-  [94/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
-  [95/362] [npm] targz: 1.0.1 (up to date)
-  [98/362] [npm] folder-hash: 2.1.2 -> 4.1.4
-  [96/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
-  [97/362] [npm] diff: 3.5.0 -> 9.0.0
-  [100/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
-  [101/362] [npm] tmp: 0.1.0 -> 0.2.7
-  [103/362] [npm] react-dom-17: ERROR http error: 404
-  [104/362] [npm] clear: 0.1.0 (up to date)
-  [105/362] [npm] react-16-8: ERROR npm: no latest
-  [99/362] [npm] yargs: 15.3.1 -> 18.2.0
-  [106/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
-  [107/362] [npm] babel-loader: 8.0.4 -> 10.1.1
-  [108/362] [npm] fs-extra: 4.0.2 -> 11.4.1
-  [102/362] [npm] inquirer: 8.1.2 -> 14.3.1
-  [112/362] [npm] react-17: 17 -> 0.0.1
-  [111/362] [npm] http-server: 0.10.0 -> 14.1.1
-  [113/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
-  [115/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
-  [78/362] [npm] rollup: 3.29.5 -> 4.69.3
-  [117/362] [npm] through2: 3.0.1 -> 5.0.13
-  [118/362] [npm] child-process-promise: 2.2.1 (up to date)
-  [116/362] [npm] webpack-dev-server: 5.2.7 -> 6.1.0
-  [119/362] [npm] log-update: 2.1.0 -> 8.0.0
-  [120/362] [npm] local-storage-fallback: 5.0.0 (up to date)
-  [121/362] [npm] http2: 3.3.6 -> 3.3.7
-  [110/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
+  [63/362] [npm] eslint-config-prettier: 6.9.0 -> 10.2.0
+  [46/362] [npm] eslint: 7.7.0 -> 10.16.0
+  [64/362] [npm] minimatch: 3.0.4 -> 11.0.11
+  [62/362] [npm] core-js: 3.6.4 -> 3.51.0
+  [66/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
+  [67/362] [npm] random-seed: 0.3.0 (up to date)
+  [59/362] [npm] jest-cli: 30.4.1 -> 30.5.2
+  [65/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
+  [70/362] [npm] shelljs: 0.8.5 -> 0.10.0
+  [68/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
+  [71/362] [npm] ncp: 2.0.0 (up to date)
+  [61/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
+  [72/362] [npm] glob-stream: 6.1.0 -> 8.0.4
+  [69/362] [npm] glob: 7.1.6 -> 15.0.2
+  [77/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
+  [78/362] [npm] jest-diff: 30.4.1 -> 30.5.2
+  [79/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
+  [76/362] [npm] flow-remove-types: 2.317.0 -> 2.346.0
+  [81/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
+  [74/362] [npm] flow-bin: 0.317.0 -> 0.346.0
+  [73/362] [npm] undici: 5.28.4 -> 8.14.1
+  [83/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
+  [80/362] [npm] prettier: 3.3.3 -> 3.10.2
+  [86/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
+  [85/362] [npm] diff: 3.5.0 -> 9.0.0
+  [84/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
+  [82/362] [npm] jest: 30.4.1 -> 30.5.2
+  [88/362] [npm] prompt-promise: 1.0.3 (up to date)
+  [90/362] [npm] minimist: 1.2.3 -> 1.2.8
+  [87/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
+  [91/362] [npm] mkdirp: 0.5.1 -> 3.0.1
+  [92/362] [npm] mime: 1.3.6 -> 4.1.2
+  [93/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
+  [94/362] [npm] tmp: 0.1.0 -> 0.2.7
+  [89/362] [npm] inquirer: 8.1.2 -> 15.0.0
+  [97/362] [npm] signedsource: 2.0.0 (up to date)
+  [95/362] [npm] rimraf: 3.0.0 -> 6.1.4
+  [99/362] [npm] react-17: 17 (up to date)
+  [101/362] [npm] targz: 1.0.1 (up to date)
+  [98/362] [npm] clear: 0.1.0 (up to date)
+  [100/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
+  [102/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
+  [104/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
+  [105/362] [npm] folder-hash: 2.1.2 -> 6.0.0
+  [106/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
+  [108/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
+  [110/362] [npm] react-dom-17: ERROR http error: 404
+  [103/362] [npm] yargs: 15.3.1 -> 18.2.1
+  [111/362] [npm] react-16-8: ERROR npm: no latest
+  [113/362] [npm] babel-loader: 8.0.4 -> 10.1.1
+  [112/362] [npm] fs-extra: 4.0.2 -> 11.4.1
+  [109/362] [npm] webpack-dev-server: 5.2.7 -> 6.2.1
+  [115/362] [npm] http-server: 0.10.0 -> 14.1.1
+  [116/362] [npm] local-storage-fallback: 5.0.0 (up to date)
+  [75/362] [npm] rollup: 3.29.5 -> 4.70.1
+  [119/362] [npm] through2: 3.0.1 -> 5.0.13
+  [120/362] [npm] child-process-promise: 2.2.1 (up to date)
+  [121/362] [npm] log-update: 2.1.0 -> 8.0.0
+  [122/362] [npm] http2: 3.3.6 -> 3.3.7
+  [114/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
   [124/362] [npm] rbush: 4.0.1 (up to date)
-  [52/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.74.0
-  [126/362] [npm] coffee-script: 1.12.7 (up to date)
+  [96/362] [npm] scheduler: 0.28.0 (up to date)
   [125/362] [npm] buffer: 6.0.3 (up to date)
-  [127/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
+  [127/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
+  [128/362] [npm] nullthrows: 1.0.0 -> 1.1.1
   [123/362] [npm] rxjs: 5.5.6 -> 7.8.2
-  [128/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
-  [129/362] [npm] fbjs-scripts: 3.0.1 (up to date)
-  [130/362] [npm] scheduler-0-13: 0.13.0 -> 0.0.1-security
-  [131/362] [npm] nullthrows: 1.0.0 -> 1.1.1
-  [132/362] [npm] gzip-size: 5.1.1 -> 7.0.0
-  [92/362] [npm] scheduler: 0.28.0 (up to date)
-  [114/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
-  [134/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
-  [137/362] [npm] react-dom-16-8: ERROR npm: no latest
-  [135/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
-  [133/362] [npm] css-loader: 7.1.5 (up to date)
-  [138/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
-  [140/362] [npm] prop-types: 15.6.2 -> 15.8.1
-  [139/362] [npm] cross-env: 7.0.3 -> 10.1.0
-  [142/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
-  [136/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
-  [143/362] [npm] semver: 7.1.1 -> 7.8.6
-  [145/362] [npm] ignore-styles: 5.0.1 (up to date)
-  [141/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
-  [146/362] [npm] style-loader: 4.0.0 (up to date)
-  [148/362] [npm] compression: 1.7.4 -> 1.8.2
-  [144/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
-  [150/362] [npm] compare-versions: 5.0.3 -> 6.1.1
-  [47/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.74.0
-  [149/362] [npm] react-window: 1.8.10 -> 2.5.4
-  [153/362] [npm] react-dom-15: ERROR npm: no latest
-  [154/362] [npm] cli-table: 0.3.1 -> 0.3.11
-  [155/362] [npm] process: 0.11.10 (up to date)
-  [156/362] [npm] workerize-loader: 2.0.2 (up to date)
-  [157/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
-  [151/362] [npm] brunch: 2.9.1 -> 5.0.1
-  [159/362] [npm] crx: 5.0.0 -> 5.0.1
-  [160/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 -> 0.0.1-security
-  [158/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
-  [162/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
-  [152/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
-  [164/362] [npm] os-name: 3.1.0 -> 7.0.1
-  [161/362] [npm] react-redux: 7.2.1 -> 9.3.1
-  [166/362] [npm] file-loader: 6.1.0 -> 6.2.0
-  [165/362] [npm] react-devtools-core: 8.0.0 (up to date)
-  [170/362] [npm] @types/estree: 1.0.6 -> 1.0.11
-  [168/362] [npm] browserslist: 4.18.1 -> 4.29.6
-  [171/362] [npm] eslint-v8: ERROR http error: 404
-  [169/362] [npm] archiver: 3.0.0 -> 8.0.0
-  [172/362] [npm] camelcase: 6.2.1 -> 10.0.0
-  [175/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
-  [173/362] [npm] concurrently: 3.1.0 -> 10.1.0
-  [174/362] [npm] open: 7.0.2 -> 11.0.4
-  [176/362] [npm] react-dev-utils: 12.0.1 (up to date)
-  [178/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
-  [177/362] [npm] import-export: 1.0.1 (up to date)
-  [179/362] [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1
-  [181/362] [npm] web-vitals: 2.1.0 -> 6.2.3
-  [182/362] [npm] query-string: 4.2.3 -> 10.0.0
-  [180/362] [npm] @babel/types: 7.19.0 -> 8.1.5
-  [185/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
-  [167/362] [npm] electron: 39.8.10 -> 45.6.1
-  [184/362] [npm] npm-dts: 1.3.13 (up to date)
-  [187/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
-  [189/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
-  [122/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
-  [188/362] [npm] jsdom: 22.1.0 -> 31.0.1
-  [192/362] [npm] html-to-text: 9.0.5 -> 10.0.1
-  [191/362] [npm] @babel/node: 7.14.7 -> 8.1.5
-  [183/362] [npm] @types/react: 19 -> 19.3.3
-  [193/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
-  [194/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
-  [195/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
-  [197/362] [npm] @babel/register: 7.14.5 -> 8.1.5
-  [198/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
-  [196/362] [npm] ts-node: 10.9.2 (up to date)
-  [200/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
-  [199/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
-  [202/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
-  [203/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
-  [163/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261201.0.0
-  [201/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
-  [204/362] [npm] jiti: 2.4.2 -> 2.7.0
-  [206/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
-  [208/362] [npm] file-saver: 1.3.3 -> 2.0.5
-  [205/362] [npm] express: 4.14.0 -> 5.3.0
-  [207/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
-  [209/362] [npm] pretty-format: 30.4.1 -> 30.5.1
-  [211/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
-  [212/362] [npm] re-resizable: 6.9.16 -> 6.11.2
-  [213/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
-  [214/362] [npm] requirejs: 2.3.2 -> 2.3.8
-  [216/362] [npm] npm-run-all: 4.1.5 (up to date)
-  [109/362] [npm] lighthouse: 3.2.1 -> 13.7.0
-  [210/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
-  [217/362] [npm] body-parser: 1.20.1 -> 2.4.0
-  [219/362] [npm] @types/glob: 8.1.0 -> 9.0.0
-  [215/362] [npm] tsup: 8.4.0 -> 9.0.0
-  [220/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
-  [222/362] [npm] command-line-args: 4.0.7 -> 6.0.2
-  [221/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
-  [223/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
-  [225/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
-  [147/362] [npm] typescript: 5.4.3 -> 7.0.2
-  [190/362] [npm] react-dom: 19.0.0 -> 19.3.1
-  [228/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
-  [230/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
-  [231/362] [npm] stats-analysis: 2.0.0 (up to date)
-  [229/362] [npm] react-error-boundary: 3.1.3 -> 6.1.6
-  [232/362] [npm] neo-async: 2.6.1 -> 2.6.2
-  [226/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
-  [234/362] [npm] babel-core: 7.0.0-bridge -> 6.26.3
-  [186/362] [npm] react: 19.0.0 -> 19.3.1
-  [235/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
-  [236/362] [npm] webpack-cli: 5.1.1 -> 7.3.1
-  [239/362] [npm] json5: 2.2.3 (up to date)
-  [224/362] [npm] puppeteer: 1.13.0 -> 26.0.0
-  [237/362] [npm] nodemon: 2.0.6 -> 3.1.14
-  [240/362] [npm] source-map-js: 0.6.2 -> 1.3.0
-  [233/362] [npm] browserify: 13.3.0 -> 17.0.1
-  [242/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
-  [243/362] [npm] web-ext: 10.8.0 -> 10.9.0
-  [241/362] [npm] nodegit: 0.18.3 -> 0.27.0
-  [218/362] [npm] react-is: 19.3.0 -> 19.3.1
-  [247/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
-  [248/362] [npm] immutable: 4.3.9 -> 5.2.1
-  [249/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
-  [244/362] [npm] autocannon: 8.0.0 -> 9.0.0
-  [246/362] [npm] firefox-profile: 4.7.1 (up to date)
-  [252/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
-  [250/362] [npm] raw-loader: 3.1.0 -> 4.0.2
-  [253/362] [npm] ws: 7.5.11 -> 8.23.1
-  [254/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
-  [257/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
-  [255/362] [npm] clipboard-js: 0.3.6 (up to date)
-  [259/362] [npm] react-15: 15 -> 0.2.1
-  [258/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
-  [260/362] [npm] util: 0.10.4 -> 0.12.5
-  [238/362] [npm] codemirror: 5.40.0 -> 6.0.2
-  [261/362] [npm] react-draggable: 2.2.6 -> 4.7.2
-  [262/362] [npm] chrome-launch: 1.1.4 (up to date)
-  [245/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
-  [266/362] [npm] prompts: 2.4.2 (up to date)
-  [265/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
-  [264/362] [npm] react-markdown: 3.2.0 -> 10.1.0
-  [268/362] [npm] internal-ip: 6.2.0 -> 9.0.0
-  [267/362] [npm] canvas: 3.1.0 -> 3.2.3
-  [269/362] [npm] ora: 5.4.1 -> 10.0.0
-  [270/362] [npm] @types/eslint: 9.6.1 (up to date)
-  [272/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
-  [263/362] [npm] esbuild: 0.25.0 -> 0.28.2
-  [273/362] [npm] eslint-v7: 7.7.0 -> 0.0.1-security
-  [256/362] [npm] zod: 3.25.0 -> 4.6.7
-  [275/362] [npm] fbt: 1.0.2 (up to date)
-  [271/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
-  [276/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
-  [278/362] [npm] cheerio: 1.0.0 -> 1.2.0
-  [281/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
-  [280/362] [npm] resolve: 1.12.0 -> 1.22.14
-  [274/362] [npm] @types/jest: 29.5.14 -> 30.0.0
-  [282/362] [npm] invariant: 2.2.4 (up to date)
-  [283/362] [npm] envify: 4.0.0 -> 4.1.0
-  [286/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
+  [130/362] [npm] scheduler-0-13: 0.13.0 (up to date)
+  [129/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
+  [117/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
+  [133/362] [npm] react-dom-16-8: ERROR npm: no latest
+  [126/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
+  [134/362] [npm] cross-env: 7.0.3 -> 10.1.0
+  [132/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
+  [131/362] [npm] css-loader: 7.1.5 (up to date)
+  [137/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
+  [135/362] [npm] style-loader: 4.0.0 (up to date)
+  [139/362] [npm] ignore-styles: 5.0.1 (up to date)
+  [136/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
+  [140/362] [npm] compare-versions: 5.0.3 -> 6.1.1
+  [138/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
+  [141/362] [npm] compression: 1.7.4 -> 1.8.2
+  [143/362] [npm] react-dom-15: ERROR npm: no latest
+  [142/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
+  [146/362] [npm] workerize-loader: 2.0.2 (up to date)
+  [147/362] [npm] file-loader: 6.1.0 -> 6.2.0
+  [144/362] [npm] react-window: 1.8.10 -> 2.5.5
+  [145/362] [npm] brunch: 2.9.1 -> 5.0.1
+  [148/362] [npm] crx: 5.0.0 -> 6.0.0
+  [150/362] [npm] process: 0.11.10 (up to date)
+  [149/362] [npm] archiver: 3.0.0 -> 8.0.0
+  [152/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
+  [154/362] [npm] open: 7.0.2 -> 11.0.4
+  [151/362] [npm] react-redux: 7.2.1 -> 9.3.1
+  [153/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
+  [156/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
+  [118/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
+  [158/362] [npm] os-name: 3.1.0 -> 7.0.1
+  [155/362] [npm] react-devtools-core: 8.0.0 (up to date)
+  [162/362] [npm] @types/estree: 1.0.6 -> 1.0.11
+  [157/362] [npm] browserslist: 4.18.1 -> 4.29.6
+  [159/362] [npm] @babel/types: 7.19.0 -> 8.1.5
+  [163/362] [npm] eslint-v8: ERROR http error: 404
+  [164/362] [npm] camelcase: 6.2.1 -> 10.0.0
+  [160/362] [npm] @babel/node: 7.14.7 -> 8.1.5
+  [165/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
+  [167/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
+  [168/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
+  [166/362] [npm] concurrently: 3.1.0 -> 10.1.0
+  [172/362] [npm] import-export: 1.0.1 (up to date)
+  [170/362] [npm] react-dev-utils: 12.0.1 (up to date)
+  [171/362] [npm] @babel/register: 7.14.5 -> 8.1.5
+  [174/362] [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1
+  [175/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
+  [177/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
+  [51/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.75.0
+  [173/362] [npm] web-vitals: 2.1.0 -> 6.2.3
+  [176/362] [npm] query-string: 4.2.3 -> 10.0.0
+  [48/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.75.0
+  [179/362] [npm] coffee-script: 1.12.7 (up to date)
+  [182/362] [npm] cli-table: 0.3.1 -> 0.3.11
+  [181/362] [npm] npm-dts: 1.3.13 (up to date)
+  [183/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
+  [178/362] [npm] express: 4.14.0 -> 5.3.0
+  [184/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
+  [186/362] [npm] fbjs-scripts: 3.0.1 (up to date)
+  [188/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 (up to date)
+  [189/362] [npm] gzip-size: 5.1.1 -> 7.0.0
+  [187/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
+  [192/362] [npm] requirejs: 2.3.2 -> 2.3.8
+  [191/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
+  [194/362] [npm] prop-types: 15.6.2 -> 15.8.1
+  [193/362] [npm] npm-run-all: 4.1.5 (up to date)
+  [195/362] [npm] semver: 7.1.1 -> 7.8.6
+  [185/362] [npm] jsdom: 22.1.0 -> 31.0.1
+  [196/362] [npm] body-parser: 1.20.1 -> 2.4.0
+  [198/362] [npm] html-to-text: 9.0.5 -> 10.0.1
+  [161/362] [npm] electron: 39.8.10 -> 45.6.1
+  [199/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
+  [200/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
+  [201/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
+  [180/362] [npm] @types/react: 19 -> 19.3.3
+  [204/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
+  [202/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
+  [203/362] [npm] ts-node: 10.9.2 (up to date)
+  [205/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
+  [209/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
+  [210/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
+  [208/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
+  [207/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
+  [211/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
+  [212/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
+  [213/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
+  [169/362] [npm] react: 19.0.0 -> 19.3.1
+  [214/362] [npm] jiti: 2.4.2 -> 2.7.0
+  [218/362] [npm] file-saver: 1.3.3 -> 2.0.5
+  [215/362] [npm] re-resizable: 6.9.16 -> 6.11.3
+  [217/362] [npm] nodemon: 2.0.6 -> 3.1.14
+  [219/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
+  [220/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
+  [221/362] [npm] @types/glob: 8.1.0 -> 9.0.0
+  [223/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
+  [224/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
+  [216/362] [npm] codemirror: 5.40.0 -> 6.0.2
+  [190/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261202.0.0
+  [227/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
+  [222/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
+  [229/362] [npm] prompts: 2.4.2 (up to date)
+  [228/362] [npm] pretty-format: 30.4.1 -> 30.5.1
+  [226/362] [npm] esbuild: 0.25.0 -> 0.28.2
+  [231/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
+  [107/362] [npm] lighthouse: 3.2.1 -> 13.7.0
+  [232/362] [npm] fbt: 1.0.2 (up to date)
+  [230/362] [npm] canvas: 3.1.0 -> 3.2.4
+  [235/362] [npm] cheerio: 1.0.0 -> 1.2.0
+  [237/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
+  [233/362] [npm] tsup: 8.4.0 -> 9.0.0
+  [238/362] [npm] invariant: 2.2.4 (up to date)
+  [236/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
+  [239/362] [npm] command-line-args: 4.0.7 -> 6.0.2
+  [240/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
+  [243/362] [cargo] walkdir: 2.5.0 -> 3.0.0
+  [244/362] [npm] notistack: 3.0.0-alpha.7 -> 3.0.2
+  [242/362] [npm] puppeteer: 1.13.0 -> 26.0.0
+  [245/362] [npm] nodegit: 0.18.3 -> 0.27.0
+  [246/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
+  [247/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
+  [234/362] [npm] react-is: 19.3.0 -> 19.3.1
+  [197/362] [npm] typescript: 5.4.3 -> 7.0.2
+  [225/362] [cargo] serde: ERROR http error: 429
+  [249/362] [npm] immutable: 4.3.9 -> 5.2.1
+  [250/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
+  [252/362] [npm] raw-loader: 3.1.0 -> 4.0.2
+  [253/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
+  [254/362] [npm] clipboard-js: 0.3.6 (up to date)
+  [255/362] [npm] stats-analysis: 2.0.0 (up to date)
+  [256/362] [npm] react-15: 15 (up to date)
+  [241/362] [npm] react-refresh: 0.11.0 -> 0.19.0
+  [258/362] [npm] util: 0.10.4 -> 0.12.5
+  [257/362] [npm] neo-async: 2.6.1 -> 2.6.2
+  [259/362] [npm] dagre: 0.7.4 -> 0.8.5
+  [260/362] [npm] chrome-launch: 1.1.4 (up to date)
+  [206/362] [npm] react-dom: 19.0.0 -> 19.3.1
+  [263/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
+  [262/362] [npm] glamor: 2.20.40 (up to date)
+  [261/362] [npm] babel-core: 7.0.0-bridge (up to date)
+  [264/362] [npm] react-error-boundary: 3.1.3 -> 6.1.7
+  [265/362] [npm] internal-ip: 6.2.0 -> 9.0.0
+  [266/362] [npm] object-assign: 4.1.1 (up to date)
+  [270/362] [npm] readline: 1.3.0 (up to date)
+  [269/362] [npm] @types/eslint: 9.6.1 (up to date)
+  [271/362] [npm] @types/html-to-text: 9.0.4 (up to date)
+  [267/362] [npm] webpack-cli: 5.1.1 -> 7.3.3
+  [272/362] [npm] eslint-v7: 7.7.0 (up to date)
+  [274/362] [npm] json5: 2.2.3 (up to date)
+  [276/362] [npm] source-map-js: 0.6.2 -> 1.3.0
+  [275/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
+  [248/362] [npm] webpack: 5.104.1 -> 5.113.0
+  [279/362] [npm] jsc-safe-url: 0.2.4 (up to date)
+  [278/362] [npm] resolve: 1.12.0 -> 1.22.14
+  [280/362] [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0
+  [277/362] [npm] web-ext: 10.8.0 -> 10.9.0
+  [281/362] [npm] envify: 4.0.0 -> 4.1.0
+  [268/362] [npm] browserify: 13.3.0 -> 17.0.1
+  [282/362] [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2
+  [284/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
+  [283/362] [npm] firefox-profile: 4.7.1 (up to date)
+  [286/362] [npm] find: 0.3.0 (up to date)
   [287/362] [npm] @svgr/webpack: 5.5.0 -> 8.1.0
-  [288/362] [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0
-  [285/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
-  [289/362] [npm] postcss: 8.4.4 -> 8.5.34
-  [251/362] [npm] webpack: 5.104.1 -> 5.113.0
-  [291/362] [npm] sass-loader: 12.3.0 -> 17.1.1
-  [227/362] [cargo] serde: ERROR http error: 429
-  [284/362] [npm] typescript-eslint: 8.16.0 -> 8.74.0
-  [279/362] [npm] react-refresh: 0.11.0 -> 0.19.0
-  [277/362] [npm] @types/node: 20.2.5 -> 26.6.11
-  [290/362] [cargo] walkdir: ERROR http error: 429
-      done: 229 outdated, 11 errors in 33.67s
-== done in 95.84s | deps 362 | outdated 229 | security 0 | errors 11 ==
+  [289/362] [npm] shell-quote: 1.11.0 -> 1.12.0
+  [285/362] [npm] autocannon: 8.0.0 -> 9.0.0
+  [291/362] [npm] update-notifier: 7.3.1 (up to date)
+  [290/362] [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0
+  [288/362] [npm] ws: 7.5.11 -> 8.23.1
+  [293/362] [npm] @types/estree-jsx: 1.0.5 (up to date)
+  [296/362] [npm] eslint-v9: 9.0.0 (up to date)
+  [292/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
+  [297/362] [npm] http-proxy-middleware: 3.0.3 -> 4.2.2
+  [298/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
+  [294/362] [npm] postcss: 8.4.4 -> 8.5.34
+  [273/362] [npm] mocha: 11.0.1 -> 12.0.3
+  [302/362] [npm] regexp.escape: 2.0.1 (up to date)
+  [300/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
+  [299/362] [npm] node-fetch: 1.6.3 -> 3.3.2
+  [303/362] [npm] babel-plugin-fbt-runtime: 1.0.0 (up to date)
+  [301/362] [npm] sass-loader: 12.3.0 -> 17.1.1
+  [305/362] [npm] redux: 4.0.5 -> 5.0.1
+  [307/362] [npm] react-motion: 0.5.0 -> 0.5.2
+  [304/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
+  [308/362] [npm] @types/react-dom: 19 -> 19.3.0
+  [306/362] [npm] @monaco-editor/react: 4.8.0-rc.2 (up to date)
+  [310/362] [npm] react-draggable: 2.2.6 -> 4.7.2
+  [311/362] [npm] @testing-library/react: 13.0.0 -> 16.3.3
+  [314/362] [npm] dotenv: 10.0.0 -> 18.0.10
+  [312/362] [npm] autoprefixer: 10.4.13 -> 10.7.1
+  [315/362] [npm] postcss-loader: 6.2.1 -> 8.2.2
+  [295/362] [npm] zod: 3.25.0 -> 4.6.7
+  [313/362] [npm] react-markdown: 3.2.0 -> 10.1.0
+  [318/362] [npm] ora: 5.4.1 -> 10.0.0
+  [309/362] [npm] victory: 0.25.6 -> 38.1.1
+  [320/362] [npm] wait-on: 7.2.0 -> 9.5.1
+  [319/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
+  [321/362] [npm] @types/fbt: 1.0.4 -> 1.0.5
+  [251/362] [cargo] hmac-sha256: ERROR http error: 429
+  [324/362] [npm] lz-string: 1.5.0 (up to date)
+  [325/362] [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1
+  [322/362] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [323/362] [npm] ts-jest: 29.3.2 -> 29.4.15
+  [327/362] [npm] vscode-languageserver: 9.0.1 -> 11.0.2
+  [316/362] [npm] tailwindcss: 3.0.2 -> 4.3.5
+  [329/362] [npm] @babel/standalone: 7.0.0 -> 8.1.5
+  [317/362] [npm] @types/node: 20.2.5 -> 26.6.11
+  [331/362] [npm] animation-timelines: 0.0.4 (up to date)
+  [332/362] [npm] react-scripts: 5.0.1 (up to date)
+  [330/362] [npm] react-virtualized: 9.9.0 -> 10.0.2
+  [333/362] [npm] systemjs-builder: 0.15.34 -> 0.16.15
+  [334/362] [npm] @parcel/watcher: 2.1.0 -> 2.6.0
+  [326/362] [npm] typescript-eslint: 8.16.0 -> 8.75.0
+  [328/362] [cargo] napi-derive: 3.5.6 -> 3.8.0
+  [335/362] [npm] cpx: 1.5.0 (up to date)
+  [336/362] [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2
+  [340/362] [npm] @types/mocha: 10.0.10 (up to date)
+  [339/362] [npm] rsc-html-stream: 0.0.4 -> 0.0.8
+  [342/362] [npm] @testing-library/user-event: 13.2.1 -> 14.6.14
+  [341/362] [npm] vscode-languageclient: 9.0.1 -> 12.0.0
+  [343/362] [npm] dotenv-expand: 5.1.0 -> 1000.0.0
+  [345/362] [npm] postcss-normalize: 10.0.1 -> 13.0.1
+  [346/362] [npm] webpack-dev-middleware: 5.3.4 -> 8.7.4
+  [347/362] [npm] classnames: 2.2.5 -> 2.5.1
+  [348/362] [npm] react-art: 19.0.0 -> 19.3.1
+  [349/362] [npm] babel-plugin-idx: 3.0.3 (up to date)
+  [350/362] [npm] algoliasearch: 5.23.3 -> 5.65.1
+  [351/362] [npm] @types/vscode: 1.96.0 -> 1.146.0
+  [352/362] [npm] fast-glob: 3.3.2 -> 3.3.3
+  [337/362] [cargo] napi: ERROR http error: 429
+  [338/362] [cargo] rustc-hash: ERROR http error: 429
+  [355/362] [npm] lru-cache: 11.2.2 -> 11.5.4
+  [344/362] [cargo] serde_json: ERROR http error: 429
+  [356/362] [npm] eslint-config-next: 15.5.2 -> 16.5.1
+  [353/362] [cargo] napi-build: ERROR http error: 429
+  [354/362] [cargo] indexmap: ERROR http error: 429
+  [359/362] [npm] @use-gesture/react: 10.2.22 -> 10.3.1
+  [360/362] [npm] clsx: 1.2.1 -> 2.1.1
+  [357/362] [cargo] serde-transcode: ERROR http error: 429
+  [361/362] [npm] monaco-editor: 0.52.0 -> 0.58.0
+  [358/362] [cargo] similar: ERROR http error: 429
+  [362/362] [npm] next: 15.5.9 -> 16.5.1
+      done: 269 outdated, 18 errors in 69.93s
+[3/4] checking security advisories (OSV.dev, batched)...
+  [3/362] [npm] @babel/core 7.11.1: 1 advisories
+  [36/362] [npm] @babel/traverse 7.11.0: 1 advisories
+  [67/362] [npm] eslint-plugin-react-hooks-published 5.2.0: 1 advisories
+  [73/362] [npm] glob 7.1.6: 1 advisories
+  [85/362] [npm] minimatch 3.0.4: 4 advisories
+  [86/362] [npm] minimist 1.2.3: 1 advisories
+  [96/362] [npm] rollup 3.29.5: 1 advisories
+  [100/362] [npm] semver 7.1.1: 1 advisories
+  [105/362] [npm] tmp 0.1.0: 2 advisories
+  [109/362] [npm] undici 5.28.4: 18 advisories
+  [117/362] [npm] diff 3.5.0: 1 advisories
+  [126/362] [npm] chrome-launcher 0.10.5: 1 advisories
+  [130/362] [npm] mime 1.3.6: 1 advisories
+  [144/362] [npm] scheduler-0-13 0.13.0: 1 advisories
+  [196/362] [npm] ws 7.5.11: 1 advisories
+  [199/362] [npm] cross-spawn 7.0.6: 3 advisories
+  [200/362] [npm] electron 39.8.10: 12 advisories
+  [204/362] [npm] zod 3.25.0: 1 advisories
+  [217/362] [npm] eslint-v7 7.7.0: 1 advisories
+  [219/362] [npm] eslint-v9 9.0.0: 1 advisories
+  [221/362] [npm] express 4.14.0: 2 advisories
+  [227/362] [npm] http-proxy-middleware 3.0.3: 4 advisories
+  [230/362] [npm] compression 1.7.4: 1 advisories
+  [235/362] [npm] node-fetch 1.6.3: 1 advisories
+  [237/362] [npm] requirejs 2.3.2: 1 advisories
+  [253/362] [npm] body-parser 1.20.1: 3 advisories
+  [254/362] [npm] browserslist 4.18.1: 2 advisories
+      done: 27 findings, 0 errors in 20.16s
+== done in 90.13s | deps 362 | outdated 269 | security 27 | errors 18 ==
+### usage-json
+deps-watch 1.52.0
+project: react/react@65cb72f3
+[1/4] scanning manifests...
+      found 362 direct deps in 0.03s
+      usage: 284 referenced, 78 not referenced (67.82s)
+[2/4] querying registries (362 deps, 8 workers)...
+  [5/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
+  [7/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
+  [8/362] [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6
+  [2/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
+  [1/362] [npm] @babel/cli: 7.10.5 -> 8.1.5
+  [4/362] [npm] @babel/helper-define-map: 7.18.6 (up to date)
+  [12/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
+  [9/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
+  [10/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
+  [6/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
+  [16/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
+  [13/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
+  [3/362] [npm] @babel/core: 7.11.1 -> 8.1.5
+  [14/362] [npm] @babel/plugin-syntax-jsx: 7.23.3 -> 8.1.5
+  [19/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
+  [21/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
+  [18/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
+  [11/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
+  [15/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
+  [20/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
+  [23/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
+  [22/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
+  [28/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
+  [24/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
+  [17/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
+  [30/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
+  [29/362] [npm] art: 0.10.1 -> 0.10.3
+  [27/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
+  [25/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
+  [32/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
+  [33/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
+  [35/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
+  [31/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
+  [26/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
+  [37/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
+  [39/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
+  [36/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
+  [38/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
+  [34/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
+  [40/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
+  [41/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
+  [43/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.1.0
+  [45/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
+  [44/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
+  [49/362] [npm] busboy: 1.6.0 (up to date)
+  [52/362] [npm] create-react-class: 15.6.3 -> 15.7.0
+  [51/362] [npm] chalk: 3.0.0 -> 6.0.1
+  [48/362] [npm] filesize: 6.0.1 -> 11.0.35
+  [55/362] [npm] eslint-config-prettier: 6.9.0 -> 10.2.0
+  [50/362] [npm] babel-jest: 30.4.1 -> 30.5.2
+  [56/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
+  [42/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [57/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
+  [58/362] [npm] core-js: 3.6.4 -> 3.51.0
+  [59/362] [npm] minimatch: 3.0.4 -> 11.0.11
+  [60/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
+  [63/362] [npm] random-seed: 0.3.0 (up to date)
+  [61/362] [npm] glob-stream: 6.1.0 -> 8.0.4
+  [62/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
+  [65/362] [npm] shelljs: 0.8.5 -> 0.10.0
+  [53/362] [npm] eslint: 7.7.0 -> 10.16.0
+  [64/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
+  [54/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
+  [69/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
+  [70/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
+  [73/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
+  [66/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
+  [72/362] [npm] glob: 7.1.6 -> 15.0.2
+  [74/362] [npm] flow-typed: 4.1.1 (up to date)
+  [75/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
+  [78/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
+  [71/362] [npm] flow-remove-types: 2.317.0 -> 2.346.0
+  [67/362] [npm] flow-bin: 0.317.0 -> 0.346.0
+  [79/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
+  [68/362] [npm] undici: 5.28.4 -> 8.14.1
+  [76/362] [npm] jest-diff: 30.4.1 -> 30.5.2
+  [82/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
+  [81/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
+  [83/362] [npm] diff: 3.5.0 -> 9.0.0
+  [86/362] [npm] minimist: 1.2.3 -> 1.2.8
+  [85/362] [npm] prompt-promise: 1.0.3 (up to date)
+  [84/362] [npm] prettier: 3.3.3 -> 3.10.2
+  [88/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
+  [80/362] [npm] jest: 30.4.1 -> 30.5.2
+  [89/362] [npm] mime: 1.3.6 -> 4.1.2
+  [77/362] [npm] jest-cli: 30.4.1 -> 30.5.2
+  [92/362] [npm] mkdirp: 0.5.1 -> 3.0.1
+  [91/362] [npm] signedsource: 2.0.0 (up to date)
+  [90/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
+  [94/362] [npm] ncp: 2.0.0 (up to date)
+  [97/362] [npm] tmp: 0.1.0 -> 0.2.7
+  [96/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
+  [95/362] [npm] rimraf: 3.0.0 -> 6.1.4
+  [87/362] [npm] inquirer: 8.1.2 -> 15.0.0
+  [99/362] [npm] clear: 0.1.0 (up to date)
+  [102/362] [npm] react-17: 17 (up to date)
+  [103/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
+  [100/362] [npm] folder-hash: 2.1.2 -> 6.0.0
+  [101/362] [npm] targz: 1.0.1 (up to date)
+  [104/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
+  [106/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
+  [109/362] [npm] react-dom-17: ERROR http error: 404
+  [110/362] [npm] react-16-8: ERROR npm: no latest
+  [108/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
+  [107/362] [npm] yargs: 15.3.1 -> 18.2.1
+  [111/362] [npm] babel-loader: 8.0.4 -> 10.1.1
+  [113/362] [npm] fs-extra: 4.0.2 -> 11.4.1
+  [112/362] [npm] webpack-dev-server: 5.2.7 -> 6.2.1
+  [116/362] [npm] local-storage-fallback: 5.0.0 (up to date)
+  [115/362] [npm] http-server: 0.10.0 -> 14.1.1
+  [93/362] [npm] scheduler: 0.28.0 (up to date)
+  [47/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.75.0
+  [114/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
+  [120/362] [npm] coffee-script: 1.12.7 (up to date)
+  [121/362] [npm] rbush: 4.0.1 (up to date)
+  [122/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
+  [98/362] [npm] rollup: 3.29.5 -> 4.70.1
+  [124/362] [npm] fbjs-scripts: 3.0.1 (up to date)
+  [123/362] [npm] buffer: 6.0.3 (up to date)
+  [125/362] [npm] through2: 3.0.1 -> 5.0.13
+  [126/362] [npm] gzip-size: 5.1.1 -> 7.0.0
+  [127/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
+  [119/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
+  [129/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
+  [128/362] [npm] child-process-promise: 2.2.1 (up to date)
+  [130/362] [npm] nullthrows: 1.0.0 -> 1.1.1
+  [132/362] [npm] prop-types: 15.6.2 -> 15.8.1
+  [133/362] [npm] log-update: 2.1.0 -> 8.0.0
+  [131/362] [npm] style-loader: 4.0.0 (up to date)
+  [135/362] [npm] semver: 7.1.1 -> 7.8.6
+  [134/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
+  [136/362] [npm] http2: 3.3.6 -> 3.3.7
+  [46/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.75.0
+  [137/362] [npm] compare-versions: 5.0.3 -> 6.1.1
+  [141/362] [npm] cli-table: 0.3.1 -> 0.3.11
+  [142/362] [npm] react-dom-15: ERROR npm: no latest
+  [139/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
+  [144/362] [npm] workerize-loader: 2.0.2 (up to date)
+  [143/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
+  [145/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
+  [147/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 (up to date)
+  [118/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
+  [146/362] [npm] crx: 5.0.0 -> 6.0.0
+  [148/362] [npm] ignore-styles: 5.0.1 (up to date)
+  [150/362] [npm] react-dom-16-8: ERROR npm: no latest
+  [151/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
+  [152/362] [npm] compression: 1.7.4 -> 1.8.2
+  [140/362] [npm] rxjs: 5.5.6 -> 7.8.2
+  [153/362] [npm] cross-env: 7.0.3 -> 10.1.0
+  [156/362] [npm] scheduler-0-13: 0.13.0 (up to date)
+  [157/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
+  [155/362] [npm] brunch: 2.9.1 -> 5.0.1
+  [154/362] [npm] react-devtools-core: 8.0.0 (up to date)
+  [159/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
+  [158/362] [npm] css-loader: 7.1.5 (up to date)
+  [161/362] [npm] @types/estree: 1.0.6 -> 1.0.11
+  [164/362] [npm] eslint-v8: ERROR http error: 404
+  [162/362] [npm] file-loader: 6.1.0 -> 6.2.0
+  [160/362] [npm] react-redux: 7.2.1 -> 9.3.1
+  [163/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
+  [166/362] [npm] archiver: 3.0.0 -> 8.0.0
+  [165/362] [npm] concurrently: 3.1.0 -> 10.1.0
+  [117/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
+  [169/362] [npm] open: 7.0.2 -> 11.0.4
+  [168/362] [npm] react-window: 1.8.10 -> 2.5.5
+  [171/362] [npm] @babel/node: 7.14.7 -> 8.1.5
+  [167/362] [npm] browserslist: 4.18.1 -> 4.29.6
+  [173/362] [npm] process: 0.11.10 (up to date)
+  [170/362] [npm] import-export: 1.0.1 (up to date)
+  [172/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
+  [174/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
+  [175/362] [npm] camelcase: 6.2.1 -> 10.0.0
+  [180/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
+  [179/362] [npm] @babel/register: 7.14.5 -> 8.1.5
+  [178/362] [npm] @babel/types: 7.19.0 -> 8.1.5
+  [176/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
+  [181/362] [npm] react-dev-utils: 12.0.1 (up to date)
+  [182/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
+  [177/362] [npm] web-vitals: 2.1.0 -> 6.2.3
+  [149/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261202.0.0
+  [138/362] [npm] typescript: 5.4.3 -> 7.0.2
+  [105/362] [npm] lighthouse: 3.2.1 -> 13.7.0
+      done: 143 outdated, 6 errors in 30.00s
+== done in 97.85s | deps 362 | outdated 143 | security 0 | errors 6 ==
 ### incremental-cold
-deps-watch 0.31.0
-react/react@65cb72f3
+deps-watch 1.52.0
+project: react/react@65cb72f3
 [1/4] scanning manifests...
       found 362 direct deps in 0.03s
 [2/4] querying registries (362 deps, 8 workers)...
   [4/362] [npm] @babel/helper-define-map: 7.18.6 (up to date)
-  [8/362] [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6
-  [6/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
-  [2/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
-  [7/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
+  [3/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
+  [5/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
   [1/362] [npm] @babel/cli: 7.10.5 -> 8.1.5
-  [12/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
+  [8/362] [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6
+  [7/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
+  [10/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
   [9/362] [npm] @babel/plugin-syntax-jsx: 7.23.3 -> 8.1.5
-  [10/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
-  [11/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
-  [13/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
-  [5/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
-  [3/362] [npm] @babel/core: 7.11.1 -> 8.1.5
-  [14/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
-  [17/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
-  [18/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
-  [15/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
-  [19/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
-  [21/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
-  [20/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
+  [12/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
+  [11/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
+  [14/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
+  [6/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
   [16/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
-  [22/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
-  [24/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
-  [25/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
-  [26/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
-  [30/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
-  [27/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
+  [17/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
+  [15/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
+  [13/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
+  [18/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
+  [2/362] [npm] @babel/core: 7.11.1 -> 8.1.5
+  [19/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
+  [20/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
+  [22/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
+  [21/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
+  [25/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
+  [26/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
+  [24/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
+  [23/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
+  [27/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
+  [31/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
+  [29/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
   [28/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
-  [29/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
-  [31/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
-  [32/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
-  [33/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
-  [35/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
-  [34/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
-  [36/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
-  [38/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
-  [23/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
-  [41/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
-  [42/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
-  [43/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.0.3
-  [44/362] [npm] create-react-class: 15.6.3 -> 15.7.0
-  [45/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
-  [40/362] [npm] art: 0.10.1 -> 0.10.3
-  [39/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
-  [37/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
-  [47/362] [npm] busboy: 1.6.0 (up to date)
-  [52/362] [npm] chalk: 3.0.0 -> 6.0.1
-  [48/362] [npm] babel-jest: 30.4.1 -> 30.5.2
-  [51/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
-  [50/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
-  [55/362] [npm] eslint-config-prettier: 6.9.0 -> 10.1.9
-  [58/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
-  [57/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
-  [56/362] [npm] core-js: 3.6.4 -> 3.51.0
-  [60/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
-  [49/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
-  [59/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
-  [61/362] [npm] filesize: 6.0.1 -> 11.0.35
-  [62/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
-  [66/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
-  [65/362] [npm] glob-stream: 6.1.0 -> 8.0.4
-  [64/362] [npm] flow-remove-types: 2.317.0 -> 2.344.0
-  [63/362] [npm] flow-typed: 4.1.1 (up to date)
-  [54/362] [npm] eslint: 7.7.0 -> 10.16.0
-  [69/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
-  [72/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
-  [68/362] [npm] minimatch: 3.0.4 -> 11.0.10
-  [70/362] [npm] jest: 30.4.1 -> 30.5.2
-  [73/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
-  [75/362] [npm] random-seed: 0.3.0 (up to date)
-  [76/362] [npm] mkdirp: 0.5.1 -> 3.0.1
-  [77/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
-  [74/362] [npm] glob: 7.1.6 -> 15.0.0
-  [78/362] [npm] shelljs: 0.8.5 -> 0.10.0
-  [80/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
-  [79/362] [npm] rimraf: 3.0.0 -> 6.1.4
-  [84/362] [npm] targz: 1.0.1 (up to date)
-  [67/362] [npm] flow-bin: 0.317.0 -> 0.344.0
-  [83/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
-  [87/362] [npm] prompt-promise: 1.0.3 (up to date)
-  [81/362] [npm] jest-diff: 30.4.1 -> 30.5.2
+  [36/362] [npm] art: 0.10.1 -> 0.10.3
+  [32/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
+  [34/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
+  [30/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
+  [35/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
+  [37/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
+  [38/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
+  [40/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
+  [43/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
+  [39/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
+  [44/362] [npm] busboy: 1.6.0 (up to date)
+  [41/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
+  [47/362] [npm] create-react-class: 15.6.3 -> 15.7.0
+  [33/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [46/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
+  [48/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
+  [45/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.1.0
+  [50/362] [npm] chalk: 3.0.0 -> 6.0.1
+  [52/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
+  [56/362] [npm] eslint-config-prettier: 6.9.0 -> 10.2.0
+  [57/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
+  [54/362] [npm] filesize: 6.0.1 -> 11.0.35
+  [59/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
+  [55/362] [npm] babel-jest: 30.4.1 -> 30.5.2
+  [49/362] [npm] eslint: 7.7.0 -> 10.16.0
+  [61/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
+  [51/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
+  [63/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
+  [58/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
+  [60/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
+  [64/362] [npm] flow-typed: 4.1.1 (up to date)
+  [67/362] [npm] glob-stream: 6.1.0 -> 8.0.4
+  [62/362] [npm] core-js: 3.6.4 -> 3.51.0
+  [66/362] [npm] glob: 7.1.6 -> 15.0.2
+  [65/362] [npm] flow-remove-types: 2.317.0 -> 2.346.0
+  [68/362] [npm] minimatch: 3.0.4 -> 11.0.11
+  [71/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
+  [74/362] [npm] random-seed: 0.3.0 (up to date)
+  [72/362] [npm] jest-diff: 30.4.1 -> 30.5.2
+  [69/362] [npm] jest-cli: 30.4.1 -> 30.5.2
+  [70/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
+  [76/362] [npm] shelljs: 0.8.5 -> 0.10.0
+  [73/362] [npm] jest: 30.4.1 -> 30.5.2
+  [78/362] [npm] ncp: 2.0.0 (up to date)
+  [79/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
+  [77/362] [npm] prettier: 3.3.3 -> 3.10.2
+  [81/362] [npm] mkdirp: 0.5.1 -> 3.0.1
+  [75/362] [npm] flow-bin: 0.317.0 -> 0.346.0
+  [83/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
+  [85/362] [npm] rimraf: 3.0.0 -> 6.1.4
+  [87/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
   [86/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
-  [88/362] [npm] mime: 1.3.6 -> 4.1.2
-  [82/362] [npm] undici: 5.28.4 -> 8.14.0
+  [88/362] [npm] targz: 1.0.1 (up to date)
+  [84/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
+  [89/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
+  [92/362] [npm] tmp: 0.1.0 -> 0.2.7
+  [93/362] [npm] prompt-promise: 1.0.3 (up to date)
+  [94/362] [npm] clear: 0.1.0 (up to date)
   [90/362] [npm] minimist: 1.2.3 -> 1.2.8
-  [85/362] [npm] yargs: 15.3.1 -> 18.2.0
-  [89/362] [npm] prettier: 3.3.3 -> 3.10.2
-  [93/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
-  [96/362] [npm] signedsource: 2.0.0 (up to date)
-  [92/362] [npm] diff: 3.5.0 -> 9.0.0
-  [94/362] [npm] fs-extra: 4.0.2 -> 11.4.1
-  [95/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
-  [99/362] [npm] http-server: 0.10.0 -> 14.1.1
-  [100/362] [npm] tmp: 0.1.0 -> 0.2.7
-  [97/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
-  [98/362] [npm] inquirer: 8.1.2 -> 14.3.1
-  [102/362] [npm] clear: 0.1.0 (up to date)
-  [103/362] [npm] folder-hash: 2.1.2 -> 4.1.4
-  [104/362] [npm] react-17: 17 -> 0.0.1
-  [105/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
-  [106/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
-  [71/362] [npm] jest-cli: 30.4.1 -> 30.5.2
-  [109/362] [npm] react-dom-17: ERROR http error: 404
-  [110/362] [npm] ncp: 2.0.0 (up to date)
-  [111/362] [npm] react-16-8: ERROR npm: no latest
-  [107/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
-  [114/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
-  [113/362] [npm] babel-loader: 8.0.4 -> 10.1.1
-  [115/362] [npm] webpack-dev-server: 5.2.7 -> 6.1.0
-  [117/362] [npm] local-storage-fallback: 5.0.0 (up to date)
-  [91/362] [npm] scheduler: 0.28.0 (up to date)
-  [119/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
-  [101/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
-  [120/362] [npm] style-loader: 4.0.0 (up to date)
-  [121/362] [npm] react-dom-16-8: ERROR npm: no latest
-  [122/362] [npm] compare-versions: 5.0.3 -> 6.1.1
-  [124/362] [npm] react-dom-15: ERROR npm: no latest
-  [123/362] [npm] cross-env: 7.0.3 -> 10.1.0
-  [125/362] [npm] workerize-loader: 2.0.2 (up to date)
-  [53/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.74.0
-  [127/362] [npm] crx: 5.0.0 -> 5.0.1
-  [126/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
-  [128/362] [npm] coffee-script: 1.12.7 (up to date)
-  [129/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
-  [130/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
-  [131/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
-  [46/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.74.0
-  [133/362] [npm] file-loader: 6.1.0 -> 6.2.0
-  [135/362] [npm] cli-table: 0.3.1 -> 0.3.11
-  [134/362] [npm] fbjs-scripts: 3.0.1 (up to date)
-  [132/362] [npm] react-devtools-core: 8.0.0 (up to date)
-  [137/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
-  [138/362] [npm] gzip-size: 5.1.1 -> 7.0.0
-  [136/362] [npm] archiver: 3.0.0 -> 8.0.0
-  [139/362] [npm] @types/estree: 1.0.6 -> 1.0.11
-  [140/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 -> 0.0.1-security
-  [141/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
-  [143/362] [npm] eslint-v8: ERROR http error: 404
-  [142/362] [npm] open: 7.0.2 -> 11.0.4
-  [145/362] [npm] prop-types: 15.6.2 -> 15.8.1
-  [146/362] [npm] concurrently: 3.1.0 -> 10.1.0
-  [147/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
-  [148/362] [npm] semver: 7.1.1 -> 7.8.6
-  [149/362] [npm] import-export: 1.0.1 (up to date)
-  [150/362] [npm] @babel/types: 7.19.0 -> 8.1.5
-  [152/362] [npm] web-vitals: 2.1.0 -> 6.2.3
-  [153/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
-  [118/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
-  [112/362] [npm] rollup: 3.29.5 -> 4.69.3
-  [156/362] [npm] @babel/node: 7.14.7 -> 8.1.5
-  [157/362] [npm] through2: 3.0.1 -> 5.0.13
-  [158/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
-  [159/362] [npm] child-process-promise: 2.2.1 (up to date)
-  [161/362] [npm] log-update: 2.1.0 -> 8.0.0
-  [160/362] [npm] @babel/register: 7.14.5 -> 8.1.5
-  [154/362] [npm] @types/react: 19 -> 19.3.3
-  [162/362] [npm] http2: 3.3.6 -> 3.3.7
-  [163/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
-  [116/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
-  [166/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
-  [167/362] [npm] rbush: 4.0.1 (up to date)
-  [164/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
-  [170/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
-  [171/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
-  [169/362] [npm] buffer: 6.0.3 (up to date)
-  [172/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
-  [168/362] [npm] express: 4.14.0 -> 5.3.0
-  [165/362] [npm] rxjs: 5.5.6 -> 7.8.2
-  [173/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
-  [176/362] [npm] scheduler-0-13: 0.13.0 -> 0.0.1-security
-  [177/362] [npm] nullthrows: 1.0.0 -> 1.1.1
-  [175/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
-  [174/362] [npm] jiti: 2.4.2 -> 2.7.0
-  [181/362] [npm] file-saver: 1.3.3 -> 2.0.5
-  [180/362] [npm] requirejs: 2.3.2 -> 2.3.8
-  [144/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261201.0.0
-  [179/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
-  [178/362] [npm] css-loader: 7.1.5 (up to date)
-  [183/362] [npm] npm-run-all: 4.1.5 (up to date)
-  [184/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
-  [187/362] [npm] body-parser: 1.20.1 -> 2.4.0
-  [186/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
-  [182/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
-  [185/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
-  [189/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
-  [192/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
-  [191/362] [npm] @types/glob: 8.1.0 -> 9.0.0
-  [194/362] [npm] ignore-styles: 5.0.1 (up to date)
-  [196/362] [npm] compression: 1.7.4 -> 1.8.2
-  [188/362] [npm] pretty-format: 30.4.1 -> 30.5.1
-  [190/362] [npm] react-window: 1.8.10 -> 2.5.4
-  [195/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
-  [193/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
-  [198/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
-  [199/362] [npm] process: 0.11.10 (up to date)
-  [200/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
-  [197/362] [npm] brunch: 2.9.1 -> 5.0.1
-  [155/362] [npm] react: 19.0.0 -> 19.3.1
-  [203/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
-  [201/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
-  [205/362] [npm] react-redux: 7.2.1 -> 9.3.1
-  [208/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
-  [202/362] [npm] tsup: 8.4.0 -> 9.0.0
-  [207/362] [npm] os-name: 3.1.0 -> 7.0.1
-  [206/362] [npm] nodemon: 2.0.6 -> 3.1.14
-  [213/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
-  [209/362] [npm] browserslist: 4.18.1 -> 4.29.6
-  [211/362] [npm] command-line-args: 4.0.7 -> 6.0.2
-  [215/362] [npm] camelcase: 6.2.1 -> 10.0.0
-  [217/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
-  [218/362] [npm] react-dev-utils: 12.0.1 (up to date)
-  [219/362] [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1
-  [108/362] [npm] lighthouse: 3.2.1 -> 13.7.0
-  [220/362] [npm] query-string: 4.2.3 -> 10.0.0
-  [210/362] [npm] codemirror: 5.40.0 -> 6.0.2
-  [222/362] [npm] npm-dts: 1.3.13 (up to date)
-  [214/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
-  [225/362] [npm] prompts: 2.4.2 (up to date)
-  [151/362] [npm] typescript: 5.4.3 -> 7.0.2
-  [223/362] [npm] esbuild: 0.25.0 -> 0.28.2
-  [227/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
-  [212/362] [npm] electron: 39.8.10 -> 45.6.1
-  [226/362] [npm] canvas: 3.1.0 -> 3.2.3
-  [224/362] [npm] jsdom: 22.1.0 -> 31.0.1
-  [228/362] [npm] fbt: 1.0.2 (up to date)
-  [229/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
-  [230/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
-  [232/362] [npm] html-to-text: 9.0.5 -> 10.0.1
-  [234/362] [npm] stats-analysis: 2.0.0 (up to date)
-  [235/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
-  [233/362] [npm] cheerio: 1.0.0 -> 1.2.0
-  [236/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
-  [237/362] [npm] neo-async: 2.6.1 -> 2.6.2
-  [239/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
-  [231/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
-  [242/362] [npm] invariant: 2.2.4 (up to date)
-  [244/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
-  [240/362] [npm] ts-node: 10.9.2 (up to date)
-  [241/362] [npm] babel-core: 7.0.0-bridge -> 6.26.3
-  [246/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
-  [216/362] [npm] puppeteer: 1.13.0 -> 26.0.0
-  [247/362] [npm] webpack-cli: 5.1.1 -> 7.3.1
-  [221/362] [npm] react-is: 19.3.0 -> 19.3.1
-  [248/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
-  [250/362] [npm] json5: 2.2.3 (up to date)
-  [253/362] [npm] source-map-js: 0.6.2 -> 1.3.0
-  [251/362] [npm] immutable: 4.3.9 -> 5.2.1
-  [252/362] [npm] re-resizable: 6.9.16 -> 6.11.2
-  [249/362] [npm] nodegit: 0.18.3 -> 0.27.0
-  [255/362] [npm] raw-loader: 3.1.0 -> 4.0.2
-  [256/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
-  [257/362] [npm] clipboard-js: 0.3.6 (up to date)
-  [254/362] [npm] web-ext: 10.8.0 -> 10.9.0
-  [259/362] [npm] react-15: 15 -> 0.2.1
-  [260/362] [npm] firefox-profile: 4.7.1 (up to date)
-  [261/362] [npm] util: 0.10.4 -> 0.12.5
-  [258/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
-  [263/362] [npm] chrome-launch: 1.1.4 (up to date)
-  [262/362] [npm] ws: 7.5.11 -> 8.23.1
-  [265/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
-  [267/362] [npm] internal-ip: 6.2.0 -> 9.0.0
-  [268/362] [npm] @types/eslint: 9.6.1 (up to date)
-  [269/362] [npm] eslint-v7: 7.7.0 -> 0.0.1-security
-  [270/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
-  [243/362] [npm] react-refresh: 0.11.0 -> 0.19.0
-  [271/362] [npm] resolve: 1.12.0 -> 1.22.14
-  [272/362] [npm] dagre: 0.7.4 -> 0.8.5
-  [273/362] [npm] envify: 4.0.0 -> 4.1.0
-  [274/362] [npm] glamor: 2.20.40 (up to date)
-  [275/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
-  [276/362] [npm] object-assign: 4.1.1 (up to date)
-  [204/362] [cargo] serde: ERROR http error: 429
-  [238/362] [npm] react-dom: 19.0.0 -> 19.3.1
-  [277/362] [npm] @svgr/webpack: 5.5.0 -> 8.1.0
-  [278/362] [npm] readline: 1.3.0 (up to date)
-  [280/362] [npm] react-error-boundary: 3.1.3 -> 6.1.6
-  [282/362] [npm] @types/html-to-text: 9.0.4 (up to date)
+  [95/362] [npm] mime: 1.3.6 -> 4.1.2
+  [96/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
+  [91/362] [npm] yargs: 15.3.1 -> 18.2.1
+  [97/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
+  [101/362] [npm] signedsource: 2.0.0 (up to date)
+  [102/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
+  [100/362] [npm] fs-extra: 4.0.2 -> 11.4.1
+  [103/362] [npm] folder-hash: 2.1.2 -> 6.0.0
+  [104/362] [npm] http-server: 0.10.0 -> 14.1.1
+  [80/362] [npm] undici: 5.28.4 -> 8.14.1
+  [105/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
+  [108/362] [npm] react-dom-17: ERROR http error: 404
+  [109/362] [npm] react-16-8: ERROR npm: no latest
+  [107/362] [npm] diff: 3.5.0 -> 9.0.0
+  [110/362] [npm] babel-loader: 8.0.4 -> 10.1.1
+  [111/362] [npm] inquirer: 8.1.2 -> 15.0.0
+  [113/362] [npm] react-17: 17 (up to date)
+  [114/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
+  [115/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
+  [106/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
+  [117/362] [npm] react-dom-16-8: ERROR npm: no latest
+  [118/362] [npm] cross-env: 7.0.3 -> 10.1.0
+  [98/362] [npm] scheduler: 0.28.0 (up to date)
+  [119/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
+  [116/362] [npm] webpack-dev-server: 5.2.7 -> 6.2.1
+  [82/362] [npm] rollup: 3.29.5 -> 4.70.1
+  [122/362] [npm] local-storage-fallback: 5.0.0 (up to date)
+  [121/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
+  [123/362] [npm] through2: 3.0.1 -> 5.0.13
+  [125/362] [npm] file-loader: 6.1.0 -> 6.2.0
+  [112/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
+  [120/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
+  [126/362] [npm] child-process-promise: 2.2.1 (up to date)
+  [128/362] [npm] rbush: 4.0.1 (up to date)
+  [127/362] [npm] archiver: 3.0.0 -> 8.0.0
+  [130/362] [npm] log-update: 2.1.0 -> 8.0.0
+  [129/362] [npm] style-loader: 4.0.0 (up to date)
+  [133/362] [npm] http2: 3.3.6 -> 3.3.7
+  [132/362] [npm] open: 7.0.2 -> 11.0.4
+  [134/362] [npm] compare-versions: 5.0.3 -> 6.1.1
+  [131/362] [npm] buffer: 6.0.3 (up to date)
+  [137/362] [npm] react-dom-15: ERROR npm: no latest
+  [136/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
+  [138/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
+  [139/362] [npm] workerize-loader: 2.0.2 (up to date)
+  [141/362] [npm] nullthrows: 1.0.0 -> 1.1.1
+  [142/362] [npm] crx: 5.0.0 -> 6.0.0
+  [144/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
+  [140/362] [npm] @babel/types: 7.19.0 -> 8.1.5
+  [143/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
+  [135/362] [npm] rxjs: 5.5.6 -> 7.8.2
+  [148/362] [npm] scheduler-0-13: 0.13.0 (up to date)
+  [146/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
+  [147/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
+  [145/362] [npm] react-devtools-core: 8.0.0 (up to date)
+  [151/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
+  [152/362] [npm] @types/estree: 1.0.6 -> 1.0.11
+  [153/362] [npm] ignore-styles: 5.0.1 (up to date)
+  [149/362] [npm] css-loader: 7.1.5 (up to date)
+  [154/362] [npm] eslint-v8: ERROR http error: 404
+  [155/362] [npm] compression: 1.7.4 -> 1.8.2
+  [156/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
+  [157/362] [npm] concurrently: 3.1.0 -> 10.1.0
+  [158/362] [npm] brunch: 2.9.1 -> 5.0.1
+  [42/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.75.0
+  [160/362] [npm] import-export: 1.0.1 (up to date)
+  [162/362] [npm] coffee-script: 1.12.7 (up to date)
+  [159/362] [npm] react-window: 1.8.10 -> 2.5.5
+  [164/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
+  [165/362] [npm] process: 0.11.10 (up to date)
+  [166/362] [npm] fbjs-scripts: 3.0.1 (up to date)
+  [161/362] [npm] react-redux: 7.2.1 -> 9.3.1
+  [168/362] [npm] gzip-size: 5.1.1 -> 7.0.0
+  [170/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
+  [163/362] [npm] web-vitals: 2.1.0 -> 6.2.3
+  [167/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
+  [171/362] [npm] prop-types: 15.6.2 -> 15.8.1
+  [169/362] [npm] browserslist: 4.18.1 -> 4.29.6
+  [175/362] [npm] camelcase: 6.2.1 -> 10.0.0
+  [173/362] [npm] os-name: 3.1.0 -> 7.0.1
+  [174/362] [npm] semver: 7.1.1 -> 7.8.6
+  [176/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
+  [179/362] [npm] react-dev-utils: 12.0.1 (up to date)
+  [53/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.75.0
+  [180/362] [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1
+  [181/362] [npm] cli-table: 0.3.1 -> 0.3.11
+  [182/362] [npm] query-string: 4.2.3 -> 10.0.0
+  [183/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
+  [185/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 (up to date)
+  [184/362] [npm] npm-dts: 1.3.13 (up to date)
+  [172/362] [npm] @types/react: 19 -> 19.3.3
+  [150/362] [npm] react: 19.0.0 -> 19.3.1
+  [188/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
+  [190/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
+  [191/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
+  [124/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
+  [187/362] [npm] jsdom: 22.1.0 -> 31.0.1
+  [189/362] [npm] nodemon: 2.0.6 -> 3.1.14
+  [192/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
+  [195/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
+  [194/362] [npm] html-to-text: 9.0.5 -> 10.0.1
+  [193/362] [npm] @babel/node: 7.14.7 -> 8.1.5
+  [199/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
+  [198/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
+  [196/362] [npm] jiti: 2.4.2 -> 2.7.0
+  [200/362] [npm] @babel/register: 7.14.5 -> 8.1.5
+  [202/362] [npm] file-saver: 1.3.3 -> 2.0.5
+  [177/362] [npm] electron: 39.8.10 -> 45.6.1
+  [203/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
+  [205/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
+  [201/362] [npm] ts-node: 10.9.2 (up to date)
+  [204/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
+  [206/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
+  [207/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
+  [197/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
+  [209/362] [npm] @types/glob: 8.1.0 -> 9.0.0
+  [212/362] [npm] prompts: 2.4.2 (up to date)
+  [213/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
+  [208/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
+  [215/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
+  [214/362] [npm] canvas: 3.1.0 -> 3.2.4
+  [210/362] [npm] express: 4.14.0 -> 5.3.0
+  [216/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
+  [218/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
+  [219/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
+  [222/362] [npm] requirejs: 2.3.2 -> 2.3.8
+  [220/362] [npm] re-resizable: 6.9.16 -> 6.11.3
+  [223/362] [npm] npm-run-all: 4.1.5 (up to date)
+  [224/362] [npm] body-parser: 1.20.1 -> 2.4.0
+  [225/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
+  [186/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261202.0.0
+  [227/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
+  [226/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
+  [228/362] [npm] pretty-format: 30.4.1 -> 30.5.1
+  [229/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
+  [230/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
+  [231/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
+  [99/362] [npm] lighthouse: 3.2.1 -> 13.7.0
+  [232/362] [npm] tsup: 8.4.0 -> 9.0.0
+  [235/362] [npm] command-line-args: 4.0.7 -> 6.0.2
+  [178/362] [npm] typescript: 5.4.3 -> 7.0.2
+  [237/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
+  [238/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
+  [239/362] [npm] stats-analysis: 2.0.0 (up to date)
+  [217/362] [cargo] serde: ERROR http error: 429
+  [240/362] [npm] neo-async: 2.6.1 -> 2.6.2
+  [233/362] [npm] codemirror: 5.40.0 -> 6.0.2
+  [242/362] [npm] babel-core: 7.0.0-bridge (up to date)
+  [234/362] [npm] react-is: 19.3.0 -> 19.3.1
+  [245/362] [npm] immutable: 4.3.9 -> 5.2.1
+  [246/362] [npm] raw-loader: 3.1.0 -> 4.0.2
+  [244/362] [npm] webpack-cli: 5.1.1 -> 7.3.3
+  [248/362] [npm] json5: 2.2.3 (up to date)
+  [247/362] [npm] clipboard-js: 0.3.6 (up to date)
+  [249/362] [npm] source-map-js: 0.6.2 -> 1.3.0
+  [250/362] [npm] react-15: 15 (up to date)
+  [243/362] [npm] esbuild: 0.25.0 -> 0.28.2
+  [252/362] [npm] util: 0.10.4 -> 0.12.5
+  [236/362] [npm] puppeteer: 1.13.0 -> 26.0.0
+  [253/362] [npm] fbt: 1.0.2 (up to date)
+  [251/362] [npm] web-ext: 10.8.0 -> 10.9.0
+  [256/362] [npm] cheerio: 1.0.0 -> 1.2.0
+  [254/362] [npm] chrome-launch: 1.1.4 (up to date)
+  [258/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
+  [255/362] [npm] nodegit: 0.18.3 -> 0.27.0
+  [221/362] [npm] react-refresh: 0.11.0 -> 0.19.0
+  [257/362] [npm] firefox-profile: 4.7.1 (up to date)
+  [260/362] [npm] invariant: 2.2.4 (up to date)
+  [261/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
+  [259/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
+  [262/362] [npm] dagre: 0.7.4 -> 0.8.5
+  [264/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
+  [266/362] [npm] internal-ip: 6.2.0 -> 9.0.0
+  [263/362] [npm] ws: 7.5.11 -> 8.23.1
+  [265/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
+  [269/362] [npm] @types/eslint: 9.6.1 (up to date)
+  [272/362] [npm] eslint-v7: 7.7.0 (up to date)
+  [267/362] [npm] glamor: 2.20.40 (up to date)
+  [273/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
+  [274/362] [npm] object-assign: 4.1.1 (up to date)
+  [275/362] [npm] resolve: 1.12.0 -> 1.22.14
+  [276/362] [npm] readline: 1.3.0 (up to date)
+  [277/362] [npm] envify: 4.0.0 -> 4.1.0
+  [279/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
+  [280/362] [npm] @svgr/webpack: 5.5.0 -> 8.1.0
+  [278/362] [npm] @types/html-to-text: 9.0.4 (up to date)
   [281/362] [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0
-  [264/362] [npm] webpack: 5.104.1 -> 5.113.0
-  [286/362] [npm] jsc-safe-url: 0.2.4 (up to date)
-  [283/362] [npm] browserify: 13.3.0 -> 17.0.1
-  [287/362] [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0
-  [266/362] [npm] zod: 3.25.0 -> 4.6.7
-  [289/362] [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2
-  [288/362] [npm] autocannon: 8.0.0 -> 9.0.0
-  [291/362] [npm] find: 0.3.0 (up to date)
-  [284/362] [npm] mocha: 11.0.1 -> 12.0.3
-  [293/362] [npm] shell-quote: 1.11.0 -> 1.12.0
-  [294/362] [npm] regexp.escape: 2.0.1 (up to date)
-  [295/362] [npm] update-notifier: 7.3.1 (up to date)
-  [296/362] [npm] babel-plugin-fbt-runtime: 1.0.0 (up to date)
-  [297/362] [npm] @types/estree-jsx: 1.0.5 (up to date)
-  [292/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
-  [285/362] [npm] postcss: 8.4.4 -> 8.5.34
-  [299/362] [npm] eslint-v9: 9.0.0 -> 0.0.1-security
-  [298/362] [npm] @monaco-editor/react: 4.8.0-rc.2 -> 4.7.0
-  [302/362] [npm] http-proxy-middleware: 3.0.3 -> 4.2.2
-  [300/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
-  [303/362] [npm] autoprefixer: 10.4.13 -> 10.7.1
-  [304/362] [npm] node-fetch: 1.6.3 -> 3.3.2
-  [301/362] [npm] sass-loader: 12.3.0 -> 17.1.1
-  [306/362] [npm] redux: 4.0.5 -> 5.0.1
-  [245/362] [cargo] walkdir: ERROR http error: 429
-  [308/362] [npm] @types/react-dom: 19 -> 19.3.0
-  [307/362] [npm] react-motion: 0.5.0 -> 0.5.2
-  [310/362] [npm] @testing-library/react: 13.0.0 -> 16.3.3
-  [309/362] [npm] notistack: 3.0.0-alpha.7 -> 3.0.2
-  [312/362] [npm] dotenv: 10.0.0 -> 18.0.10
-  [313/362] [npm] postcss-loader: 6.2.1 -> 8.2.2
-  [311/362] [npm] victory: 0.25.6 -> 38.1.1
-  [279/362] [cargo] hmac-sha256: ERROR http error: 429
-  [314/362] [npm] tailwindcss: 3.0.2 -> 4.3.5
-  [316/362] [npm] lz-string: 1.5.0 (up to date)
-  [318/362] [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1
-  [315/362] [npm] wait-on: 7.2.0 -> 9.5.1
-  [317/362] [npm] @babel/standalone: 7.0.0 -> 8.1.5
-  [319/362] [npm] @types/fbt: 1.0.4 -> 1.0.5
-  [305/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
-  [320/362] [npm] react-virtualized: 9.9.0 -> 10.0.2
-  [323/362] [npm] @parcel/watcher: 2.1.0 -> 2.6.0
-  [324/362] [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2
-  [322/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
-  [325/362] [npm] @types/mocha: 10.0.10 (up to date)
-  [327/362] [npm] vscode-languageclient: 9.0.1 -> 12.0.0
-  [326/362] [npm] react-draggable: 2.2.6 -> 4.7.2
-  [321/362] [npm] ts-jest: 29.3.2 -> 29.4.15
-  [329/362] [npm] react-markdown: 3.2.0 -> 10.1.0
-  [331/362] [npm] ora: 5.4.1 -> 10.0.0
-  [332/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
-  [333/362] [npm] @types/jest: 29.5.14 -> 30.0.0
-  [330/362] [npm] vscode-languageserver: 9.0.1 -> 11.0.2
-  [328/362] [cargo] serde_json: ERROR http error: 429
-  [334/362] [npm] typescript-eslint: 8.16.0 -> 8.74.0
-  [290/362] [npm] @types/node: 20.2.5 -> 26.6.11
-  [335/362] [cargo] napi-derive: ERROR http error: 429
-  [338/362] [npm] animation-timelines: 0.0.4 (up to date)
-  [340/362] [npm] react-scripts: 5.0.1 (up to date)
-  [336/362] [cargo] serde-transcode: ERROR http error: 429
-  [337/362] [cargo] napi: ERROR http error: 429
-  [339/362] [cargo] rustc-hash: ERROR http error: 429
-  [342/362] [npm] monaco-editor: 0.52.0 -> 0.58.0
-  [341/362] [npm] systemjs-builder: 0.15.34 -> 0.16.15
-  [345/362] [npm] cpx: 1.5.0 (up to date)
-  [344/362] [npm] lru-cache: 11.2.2 -> 11.5.4
-  [346/362] [npm] rsc-html-stream: 0.0.4 -> 0.0.8
-  [343/362] [cargo] indexmap: ERROR http error: 429
-  [348/362] [npm] @testing-library/user-event: 13.2.1 -> 14.6.14
-  [349/362] [npm] @use-gesture/react: 10.2.22 -> 10.3.1
-  [350/362] [npm] dotenv-expand: 5.1.0 -> 1000.0.0
-  [351/362] [npm] clsx: 1.2.1 -> 2.1.1
-  [352/362] [npm] postcss-normalize: 10.0.1 -> 13.0.1
-  [353/362] [npm] webpack-dev-middleware: 5.3.4 -> 8.6.3
-  [354/362] [npm] classnames: 2.2.5 -> 2.5.1
-  [347/362] [npm] eslint-config-next: 15.5.2 -> 16.5.0
-  [355/362] [npm] react-art: 19.0.0 -> 19.3.1
-  [356/362] [npm] babel-plugin-idx: 3.0.3 (up to date)
-  [357/362] [npm] algoliasearch: 5.23.3 -> 5.65.1
-  [358/362] [npm] @types/vscode: 1.96.0 -> 1.146.0
-  [359/362] [npm] fast-glob: 3.3.2 -> 3.3.3
-  [360/362] [cargo] napi-build: ERROR http error: 429
-  [361/362] [cargo] similar: ERROR http error: 429
-  [362/362] [npm] next: 15.5.9 -> 16.5.0
-      done: 275 outdated, 20 errors in 81.48s
-[3/4] checking security advisories (OSV.dev)...
+  [211/362] [npm] react-dom: 19.0.0 -> 19.3.1
+  [283/362] [npm] postcss: 8.4.4 -> 8.5.34
+  [285/362] [npm] sass-loader: 12.3.0 -> 17.1.1
+  [284/362] [npm] react-error-boundary: 3.1.3 -> 6.1.7
+  [270/362] [npm] zod: 3.25.0 -> 4.6.7
+  [286/362] [npm] react-motion: 0.5.0 -> 0.5.2
+  [287/362] [npm] browserify: 13.3.0 -> 17.0.1
+  [271/362] [npm] webpack: 5.104.1 -> 5.113.0
+  [291/362] [npm] jsc-safe-url: 0.2.4 (up to date)
+  [290/362] [npm] autocannon: 8.0.0 -> 9.0.0
+  [289/362] [npm] victory: 0.25.6 -> 38.1.1
+  [292/362] [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0
+  [294/362] [npm] wait-on: 7.2.0 -> 9.5.1
+  [293/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
+  [295/362] [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2
+  [297/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
+  [298/362] [npm] find: 0.3.0 (up to date)
+  [299/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
+  [300/362] [npm] shell-quote: 1.11.0 -> 1.12.0
+  [296/362] [npm] @types/fbt: 1.0.4 -> 1.0.5
+  [301/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
+  [302/362] [npm] update-notifier: 7.3.1 (up to date)
+  [305/362] [npm] @types/estree-jsx: 1.0.5 (up to date)
+  [304/362] [npm] react-draggable: 2.2.6 -> 4.7.2
+  [306/362] [npm] eslint-v9: 9.0.0 (up to date)
+  [303/362] [npm] ts-jest: 29.3.2 -> 29.4.15
+  [241/362] [cargo] hmac-sha256: ERROR http error: 429
+  [307/362] [npm] react-markdown: 3.2.0 -> 10.1.0
+  [310/362] [npm] lz-string: 1.5.0 (up to date)
+  [308/362] [npm] http-proxy-middleware: 3.0.3 -> 4.2.2
+  [309/362] [npm] vscode-languageserver: 9.0.1 -> 11.0.2
+  [311/362] [npm] ora: 5.4.1 -> 10.0.0
+  [282/362] [npm] mocha: 11.0.1 -> 12.0.3
+  [312/362] [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1
+  [315/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
+  [316/362] [npm] regexp.escape: 2.0.1 (up to date)
+  [313/362] [npm] node-fetch: 1.6.3 -> 3.3.2
+  [318/362] [npm] babel-plugin-fbt-runtime: 1.0.0 (up to date)
+  [317/362] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [319/362] [npm] redux: 4.0.5 -> 5.0.1
+  [320/362] [npm] @monaco-editor/react: 4.8.0-rc.2 (up to date)
+  [322/362] [npm] @types/react-dom: 19 -> 19.3.0
+  [324/362] [npm] @testing-library/react: 13.0.0 -> 16.3.3
+  [323/362] [npm] autoprefixer: 10.4.13 -> 10.7.1
+  [325/362] [npm] dotenv: 10.0.0 -> 18.0.10
+  [268/362] [cargo] walkdir: ERROR http error: 429
+  [326/362] [npm] postcss-loader: 6.2.1 -> 8.2.2
+  [321/362] [npm] typescript-eslint: 8.16.0 -> 8.75.0
+  [327/362] [npm] notistack: 3.0.0-alpha.7 -> 3.0.2
+  [288/362] [npm] @types/node: 20.2.5 -> 26.6.11
+  [330/362] [npm] animation-timelines: 0.0.4 (up to date)
+  [331/362] [npm] react-scripts: 5.0.1 (up to date)
+  [332/362] [npm] systemjs-builder: 0.15.34 -> 0.16.15
+  [333/362] [npm] cpx: 1.5.0 (up to date)
+  [334/362] [npm] rsc-html-stream: 0.0.4 -> 0.0.8
+  [335/362] [npm] @testing-library/user-event: 13.2.1 -> 14.6.14
+  [336/362] [npm] dotenv-expand: 5.1.0 -> 1000.0.0
+  [337/362] [npm] postcss-normalize: 10.0.1 -> 13.0.1
+  [338/362] [npm] webpack-dev-middleware: 5.3.4 -> 8.7.4
+  [339/362] [npm] classnames: 2.2.5 -> 2.5.1
+  [328/362] [npm] tailwindcss: 3.0.2 -> 4.3.5
+  [314/362] [cargo] napi-derive: ERROR http error: 429
+  [341/362] [npm] @babel/standalone: 7.0.0 -> 8.1.5
+  [343/362] [npm] react-virtualized: 9.9.0 -> 10.0.2
+  [344/362] [npm] @parcel/watcher: 2.1.0 -> 2.6.0
+  [345/362] [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2
+  [346/362] [npm] @types/mocha: 10.0.10 (up to date)
+  [340/362] [npm] react-art: 19.0.0 -> 19.3.1
+  [348/362] [npm] babel-plugin-idx: 3.0.3 (up to date)
+  [347/362] [npm] vscode-languageclient: 9.0.1 -> 12.0.0
+  [349/362] [npm] algoliasearch: 5.23.3 -> 5.65.1
+  [351/362] [npm] @types/vscode: 1.96.0 -> 1.146.0
+  [329/362] [cargo] napi: ERROR http error: 429
+  [352/362] [npm] fast-glob: 3.3.2 -> 3.3.3
+  [342/362] [cargo] rustc-hash: ERROR http error: 429
+  [355/362] [npm] lru-cache: 11.2.2 -> 11.5.4
+  [350/362] [cargo] serde_json: ERROR http error: 429
+  [356/362] [npm] eslint-config-next: 15.5.2 -> 16.5.1
+  [353/362] [cargo] indexmap: ERROR http error: 429
+  [358/362] [npm] @use-gesture/react: 10.2.22 -> 10.3.1
+  [359/362] [npm] clsx: 1.2.1 -> 2.1.1
+  [354/362] [cargo] napi-build: ERROR http error: 429
+  [357/362] [cargo] serde-transcode: ERROR http error: 429
+  [361/362] [npm] monaco-editor: 0.52.0 -> 0.58.0
+  [360/362] [cargo] similar: ERROR http error: 429
+  [362/362] [npm] next: 15.5.9 -> 16.5.1
+      done: 267 outdated, 20 errors in 64.81s
+[3/4] checking security advisories (OSV.dev, batched)...
   [3/362] [npm] @babel/core 7.11.1: 1 advisories
-  [32/362] [npm] @babel/traverse 7.11.0: 1 advisories
-  [75/362] [npm] eslint-plugin-react-hooks-published 5.2.0: 1 advisories
-  [81/362] [npm] minimist 1.2.3: 1 advisories
-  [86/362] [npm] rollup 3.29.5: 1 advisories
-  [87/362] [npm] minimatch 3.0.4: 4 advisories
-  [98/362] [npm] semver 7.1.1: 1 advisories
-  [113/362] [npm] chrome-launcher 0.10.5: 1 advisories
-  [115/362] [npm] mime 1.3.6: 1 advisories
-  [122/362] [npm] scheduler-0-13 0.13.0: 1 advisories
-  [155/362] [npm] cross-spawn 7.0.6: 2 advisories
-      done: 11 findings, 0 errors in 10.32s
-== done in 91.83s | deps 362 | outdated 275 | security 11 | errors 20 ==
+  [36/362] [npm] @babel/traverse 7.11.0: 1 advisories
+  [67/362] [npm] eslint-plugin-react-hooks-published 5.2.0: 1 advisories
+  [73/362] [npm] glob 7.1.6: 1 advisories
+  [85/362] [npm] minimatch 3.0.4: 4 advisories
+  [86/362] [npm] minimist 1.2.3: 1 advisories
+  [96/362] [npm] rollup 3.29.5: 1 advisories
+  [100/362] [npm] semver 7.1.1: 1 advisories
+  [105/362] [npm] tmp 0.1.0: 2 advisories
+  [109/362] [npm] undici 5.28.4: 18 advisories
+  [117/362] [npm] diff 3.5.0: 1 advisories
+  [126/362] [npm] chrome-launcher 0.10.5: 1 advisories
+  [130/362] [npm] mime 1.3.6: 1 advisories
+  [144/362] [npm] scheduler-0-13 0.13.0: 1 advisories
+  [196/362] [npm] ws 7.5.11: 1 advisories
+  [199/362] [npm] cross-spawn 7.0.6: 3 advisories
+  [200/362] [npm] electron 39.8.10: 12 advisories
+  [204/362] [npm] zod 3.25.0: 1 advisories
+  [217/362] [npm] eslint-v7 7.7.0: 1 advisories
+  [219/362] [npm] eslint-v9 9.0.0: 1 advisories
+  [221/362] [npm] express 4.14.0: 2 advisories
+  [227/362] [npm] http-proxy-middleware 3.0.3: 4 advisories
+  [230/362] [npm] compression 1.7.4: 1 advisories
+  [235/362] [npm] node-fetch 1.6.3: 1 advisories
+  [237/362] [npm] requirejs 2.3.2: 1 advisories
+  [253/362] [npm] body-parser 1.20.1: 3 advisories
+  [254/362] [npm] browserslist 4.18.1: 2 advisories
+  [273/362] [npm] postcss 8.4.4: 5 advisories
+  [284/362] [npm] webpack-dev-middleware 5.3.4: 1 advisories
+  [293/362] [npm] codemirror 5.40.0: 1 advisories
+  [315/362] [npm] @modelcontextprotocol/sdk 1.9.0: 5 advisories
+  [339/362] [cargo] serde_json 1.0.149: 3 advisories
+      done: 32 findings, 0 errors in 24.95s
+== done in 89.79s | deps 362 | outdated 267 | security 32 | errors 20 ==
 incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)
 ### incremental-warm
-deps-watch 0.31.0
-react/react@65cb72f3
+deps-watch 1.52.0
+project: react/react@65cb72f3
 [1/4] scanning manifests...
       found 362 direct deps in 0.03s
 [2/4] querying registries (362 deps, 8 workers)...
-  [3/362] [npm] @babel/helper-define-map: 7.18.6 (up to date)
-  [7/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
+  [4/362] [npm] @babel/helper-define-map: 7.18.6 (up to date)
   [8/362] [npm] @babel/plugin-proposal-class-properties: 7.10.4 -> 7.18.6
-  [5/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
-  [2/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
-  [1/362] [npm] @babel/cli: 7.10.5 -> 8.1.5
+  [7/362] [npm] @babel/plugin-external-helpers: 7.10.4 -> 8.1.5
   [9/362] [npm] @babel/plugin-syntax-jsx: 7.23.3 -> 8.1.5
-  [13/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
-  [14/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
-  [11/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
-  [12/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
-  [6/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
-  [4/362] [npm] @babel/core: 7.11.1 -> 8.1.5
-  [15/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
-  [17/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
-  [16/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
-  [22/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
-  [10/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
-  [18/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
-  [23/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
-  [19/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
-  [20/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
-  [24/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
-  [21/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
-  [29/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
-  [32/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
-  [25/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
-  [28/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
-  [31/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
-  [30/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
-  [34/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
-  [33/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
-  [27/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
-  [37/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
-  [36/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
-  [40/362] [npm] art: 0.10.1 -> 0.10.3
-  [39/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
-  [26/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
-  [42/362] [npm] create-react-class: 15.6.3 -> 15.7.0
-  [38/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
-  [41/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
-  [43/362] [npm] busboy: 1.6.0 (up to date)
-  [49/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
-  [44/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
-  [51/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
-  [48/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.0.3
-  [46/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
-  [53/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
-  [52/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
-  [56/362] [npm] flow-typed: 4.1.1 (up to date)
-  [54/362] [npm] babel-jest: 30.4.1 -> 30.5.2
+  [5/362] [npm] @babel/helper-module-imports: 7.10.4 -> 8.1.5
+  [6/362] [npm] @babel/code-frame: 7.10.4 -> 8.1.5
+  [1/362] [npm] @babel/cli: 7.10.5 -> 8.1.5
+  [10/362] [npm] @babel/plugin-transform-block-scoping: 7.11.1 -> 8.1.5
+  [12/362] [npm] @babel/plugin-transform-for-of: 7.10.4 -> 8.1.5
+  [2/362] [npm] @babel/parser: 7.11.3 -> 8.1.5
+  [3/362] [npm] @babel/core: 7.11.1 -> 8.1.5
+  [15/362] [npm] @babel/plugin-proposal-object-rest-spread: 7.11.0 -> 7.20.7
+  [14/362] [npm] @babel/plugin-syntax-dynamic-import: 7.8.3 (up to date)
+  [11/362] [npm] @babel/plugin-transform-block-scoped-functions: 7.10.4 -> 8.1.5
+  [16/362] [npm] @babel/plugin-transform-parameters: 7.10.5 -> 8.1.5
+  [19/362] [npm] @babel/plugin-syntax-import-meta: 7.10.4 (up to date)
+  [20/362] [npm] @babel/plugin-transform-class-properties: 7.25.9 -> 8.1.5
+  [13/362] [npm] @babel/plugin-syntax-typescript: 7.14.5 -> 8.1.5
+  [17/362] [npm] @babel/plugin-transform-react-jsx-source: 7.10.5 -> 7.29.7
+  [18/362] [npm] @babel/plugin-transform-arrow-functions: 7.10.4 -> 8.1.5
+  [24/362] [npm] @babel/plugin-transform-destructuring: 7.10.4 -> 8.1.5
+  [25/362] [npm] @babel/plugin-transform-private-methods: 7.10.4 -> 8.1.5
+  [26/362] [npm] @babel/plugin-transform-literals: 7.10.4 -> 8.1.5
+  [22/362] [npm] @babel/plugin-transform-object-super: 7.10.4 -> 8.1.5
+  [29/362] [npm] @babel/plugin-transform-react-jsx-development: 7.22.5 -> 8.1.5
+  [31/362] [npm] @babel/plugin-transform-shorthand-properties: 7.10.4 -> 8.1.5
+  [30/362] [npm] @babel/preset-flow: 7.10.4 -> 8.1.5
+  [28/362] [npm] @babel/plugin-transform-modules-commonjs: 7.10.4 -> 8.1.5
+  [33/362] [npm] @babel/preset-typescript: 7.26.0 -> 8.1.5
+  [27/362] [npm] @babel/traverse: 7.11.0 -> 8.1.5
+  [34/362] [npm] @rollup/plugin-babel: 6.0.3 -> 7.2.0
+  [23/362] [npm] @babel/preset-env: 7.26.9 -> 8.1.5
+  [32/362] [npm] @babel/plugin-transform-template-literals: 7.10.5 -> 8.1.5
+  [21/362] [npm] @babel/plugin-transform-classes: 7.10.4 -> 8.1.5
+  [39/362] [npm] art: 0.10.1 -> 0.10.3
+  [40/362] [npm] @rollup/plugin-replace: 5.0.2 -> 6.0.3
+  [36/362] [npm] @babel/plugin-transform-spread: 7.11.0 -> 8.1.5
+  [43/362] [npm] confusing-browser-globals: 1.0.9 -> 1.0.11
+  [35/362] [npm] @rollup/plugin-typescript: 12.1.2 -> 12.3.1
+  [44/362] [npm] babel-plugin-syntax-trailing-function-commas: 6.5.0 -> 6.22.0
+  [41/362] [npm] @rollup/plugin-node-resolve: 15.0.1 -> 16.0.3
+  [47/362] [npm] busboy: 1.6.0 (up to date)
+  [45/362] [npm] @rollup/plugin-commonjs: 24.0.1 -> 29.1.0
+  [48/362] [npm] error-stack-parser: 2.0.6 -> 2.1.4
+  [46/362] [npm] eslint-plugin-eslint-plugin: 3.5.3 -> 7.6.2
+  [52/362] [npm] eslint-plugin-no-for-of-loops: 1.0.0 -> 1.0.1
+  [42/362] [npm] @babel/plugin-transform-react-jsx: 7.23.4 -> 8.1.5
+  [49/362] [npm] babel-plugin-syntax-hermes-parser: 0.36.1 -> 0.37.0
+  [56/362] [npm] create-react-class: 15.6.3 -> 15.7.0
+  [51/362] [npm] babel-jest: 30.4.1 -> 30.5.2
+  [54/362] [npm] flow-typed: 4.1.1 (up to date)
+  [53/362] [npm] filesize: 6.0.1 -> 11.0.35
   [55/362] [npm] @babel/preset-react: 7.23.3 -> 8.1.5
-  [60/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
-  [47/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
-  [57/362] [npm] filesize: 6.0.1 -> 11.0.35
-  [61/362] [npm] chalk: 3.0.0 -> 6.0.1
-  [58/362] [npm] jest-cli: 30.4.1 -> 30.5.2
+  [60/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
   [50/362] [npm] eslint: 7.7.0 -> 10.16.0
-  [65/362] [npm] ncp: 2.0.0 (up to date)
-  [63/362] [npm] hermes-eslint: 0.36.1 -> 0.37.0
-  [64/362] [npm] eslint-config-prettier: 6.9.0 -> 10.1.9
-  [66/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
-  [62/362] [npm] flow-remove-types: 2.317.0 -> 2.344.0
-  [59/362] [npm] core-js: 3.6.4 -> 3.51.0
-  [68/362] [npm] minimatch: 3.0.4 -> 11.0.10
-  [70/362] [npm] glob: 7.1.6 -> 15.0.0
-  [69/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
-  [72/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
-  [75/362] [npm] glob-stream: 6.1.0 -> 8.0.4
-  [71/362] [npm] jest: 30.4.1 -> 30.5.2
-  [73/362] [npm] random-seed: 0.3.0 (up to date)
-  [74/362] [npm] jest-diff: 30.4.1 -> 30.5.2
-  [78/362] [npm] mkdirp: 0.5.1 -> 3.0.1
-  [79/362] [npm] shelljs: 0.8.5 -> 0.10.0
-  [77/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
-  [81/362] [npm] rimraf: 3.0.0 -> 6.1.4
-  [76/362] [npm] flow-bin: 0.317.0 -> 0.344.0
-  [80/362] [npm] prettier: 3.3.3 -> 3.10.2
-  [83/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
-  [84/362] [npm] targz: 1.0.1 (up to date)
-  [87/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
-  [85/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
-  [86/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
-  [89/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
-  [90/362] [npm] minimist: 1.2.3 -> 1.2.8
-  [92/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
-  [91/362] [npm] tmp: 0.1.0 -> 0.2.7
-  [94/362] [npm] prompt-promise: 1.0.3 (up to date)
-  [95/362] [npm] clear: 0.1.0 (up to date)
-  [88/362] [npm] yargs: 15.3.1 -> 18.2.0
-  [93/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
-  [96/362] [npm] mime: 1.3.6 -> 4.1.2
-  [97/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
-  [82/362] [npm] undici: 5.28.4 -> 8.14.0
-  [98/362] [npm] fs-extra: 4.0.2 -> 11.4.1
-  [102/362] [npm] diff: 3.5.0 -> 9.0.0
-  [99/362] [npm] signedsource: 2.0.0 (up to date)
-  [103/362] [npm] http-server: 0.10.0 -> 14.1.1
-  [67/362] [npm] rollup: 3.29.5 -> 4.69.3
-  [105/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
-  [107/362] [npm] through2: 3.0.1 -> 5.0.13
-  [104/362] [npm] inquirer: 8.1.2 -> 14.3.1
-  [109/362] [npm] child-process-promise: 2.2.1 (up to date)
-  [108/362] [npm] folder-hash: 2.1.2 -> 4.1.4
-  [110/362] [npm] react-17: 17 -> 0.0.1
-  [111/362] [npm] log-update: 2.1.0 -> 8.0.0
-  [112/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
-  [113/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
-  [115/362] [npm] react-dom-17: ERROR http error: 404
-  [114/362] [npm] http2: 3.3.6 -> 3.3.7
-  [116/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
-  [117/362] [npm] react-16-8: ERROR npm: no latest
-  [120/362] [npm] babel-loader: 8.0.4 -> 10.1.1
-  [118/362] [npm] rxjs: 5.5.6 -> 7.8.2
-  [119/362] [npm] webpack-dev-server: 5.2.7 -> 6.1.0
-  [122/362] [npm] scheduler-0-13: 0.13.0 -> 0.0.1-security
-  [123/362] [npm] local-storage-fallback: 5.0.0 (up to date)
-  [124/362] [npm] css-loader: 7.1.5 (up to date)
-  [106/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
-  [126/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
-  [100/362] [npm] scheduler: 0.28.0 (up to date)
-  [127/362] [npm] react-dom-16-8: ERROR npm: no latest
-  [128/362] [npm] react-window: 1.8.10 -> 2.5.4
-  [130/362] [npm] cross-env: 7.0.3 -> 10.1.0
-  [131/362] [npm] process: 0.11.10 (up to date)
-  [132/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
-  [134/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
-  [133/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
-  [136/362] [npm] os-name: 3.1.0 -> 7.0.1
-  [135/362] [npm] file-loader: 6.1.0 -> 6.2.0
-  [138/362] [npm] archiver: 3.0.0 -> 8.0.0
-  [35/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.74.0
-  [129/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
-  [45/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.74.0
-  [140/362] [npm] coffee-script: 1.12.7 (up to date)
-  [139/362] [npm] open: 7.0.2 -> 11.0.4
-  [142/362] [npm] cli-table: 0.3.1 -> 0.3.11
-  [143/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
-  [141/362] [npm] style-loader: 4.0.0 (up to date)
-  [144/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
-  [145/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
-  [146/362] [npm] fbjs-scripts: 3.0.1 (up to date)
-  [147/362] [npm] compare-versions: 5.0.3 -> 6.1.1
-  [149/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 -> 0.0.1-security
-  [150/362] [npm] gzip-size: 5.1.1 -> 7.0.0
-  [153/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
-  [148/362] [npm] @babel/types: 7.19.0 -> 8.1.5
-  [121/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
-  [151/362] [npm] react-dom-15: ERROR npm: no latest
-  [154/362] [npm] prop-types: 15.6.2 -> 15.8.1
-  [155/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
-  [158/362] [npm] semver: 7.1.1 -> 7.8.6
-  [157/362] [npm] workerize-loader: 2.0.2 (up to date)
-  [156/362] [npm] rbush: 4.0.1 (up to date)
-  [161/362] [npm] crx: 5.0.0 -> 5.0.1
-  [163/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
-  [162/362] [npm] buffer: 6.0.3 (up to date)
-  [165/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
-  [137/362] [npm] electron: 39.8.10 -> 45.6.1
-  [167/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
-  [166/362] [npm] nullthrows: 1.0.0 -> 1.1.1
-  [164/362] [npm] react-devtools-core: 8.0.0 (up to date)
-  [168/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
-  [170/362] [npm] @types/estree: 1.0.6 -> 1.0.11
-  [172/362] [npm] eslint-v8: ERROR http error: 404
-  [169/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
-  [173/362] [npm] concurrently: 3.1.0 -> 10.1.0
-  [175/362] [npm] import-export: 1.0.1 (up to date)
-  [174/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
-  [177/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
-  [176/362] [npm] web-vitals: 2.1.0 -> 6.2.3
-  [178/362] [npm] ignore-styles: 5.0.1 (up to date)
-  [180/362] [npm] compression: 1.7.4 -> 1.8.2
-  [152/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261201.0.0
-  [182/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
-  [181/362] [npm] brunch: 2.9.1 -> 5.0.1
-  [183/362] [npm] pretty-format: 30.4.1 -> 30.5.1
-  [125/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
-  [185/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
-  [179/362] [npm] @types/react: 19 -> 19.3.3
-  [184/362] [npm] react-redux: 7.2.1 -> 9.3.1
-  [187/362] [npm] tsup: 8.4.0 -> 9.0.0
-  [186/362] [npm] @babel/node: 7.14.7 -> 8.1.5
-  [190/362] [npm] command-line-args: 4.0.7 -> 6.0.2
-  [188/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
-  [191/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
-  [193/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
-  [195/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
-  [189/362] [npm] browserslist: 4.18.1 -> 4.29.6
-  [194/362] [npm] @babel/register: 7.14.5 -> 8.1.5
-  [196/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
-  [197/362] [npm] camelcase: 6.2.1 -> 10.0.0
-  [198/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
-  [101/362] [npm] lighthouse: 3.2.1 -> 13.7.0
-  [200/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
-  [199/362] [npm] jiti: 2.4.2 -> 2.7.0
-  [192/362] [npm] puppeteer: 1.13.0 -> 26.0.0
-  [201/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
-  [203/362] [npm] react-dev-utils: 12.0.1 (up to date)
-  [204/362] [npm] file-saver: 1.3.3 -> 2.0.5
-  [171/362] [npm] react-dom: 19.0.0 -> 19.3.1
-  [205/362] [npm] nodegit: 0.18.3 -> 0.27.0
-  [207/362] [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1
-  [210/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
-  [209/362] [npm] react-error-boundary: 3.1.3 -> 6.1.6
-  [159/362] [npm] react: 19.0.0 -> 19.3.1
-  [212/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
-  [211/362] [npm] query-string: 4.2.3 -> 10.0.0
-  [216/362] [npm] npm-dts: 1.3.13 (up to date)
-  [206/362] [npm] express: 4.14.0 -> 5.3.0
-  [213/362] [npm] browserify: 13.3.0 -> 17.0.1
-  [214/362] [npm] nodemon: 2.0.6 -> 3.1.14
-  [208/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
-  [220/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
-  [219/362] [npm] autocannon: 8.0.0 -> 9.0.0
-  [218/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
-  [217/362] [npm] jsdom: 22.1.0 -> 31.0.1
-  [202/362] [npm] react-is: 19.3.0 -> 19.3.1
-  [223/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
-  [224/362] [npm] requirejs: 2.3.2 -> 2.3.8
-  [225/362] [npm] html-to-text: 9.0.5 -> 10.0.1
-  [227/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
-  [226/362] [npm] immutable: 4.3.9 -> 5.2.1
-  [221/362] [npm] @types/glob: 8.1.0 -> 9.0.0
-  [231/362] [npm] raw-loader: 3.1.0 -> 4.0.2
-  [230/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
-  [228/362] [npm] npm-run-all: 4.1.5 (up to date)
-  [233/362] [npm] clipboard-js: 0.3.6 (up to date)
-  [229/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
-  [234/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
-  [236/362] [npm] react-15: 15 -> 0.2.1
-  [239/362] [npm] util: 0.10.4 -> 0.12.5
-  [238/362] [npm] react-draggable: 2.2.6 -> 4.7.2
-  [235/362] [npm] body-parser: 1.20.1 -> 2.4.0
-  [215/362] [npm] webpack: 5.104.1 -> 5.113.0
-  [237/362] [npm] ts-node: 10.9.2 (up to date)
-  [232/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
-  [241/362] [npm] react-markdown: 3.2.0 -> 10.1.0
-  [240/362] [npm] chrome-launch: 1.1.4 (up to date)
-  [242/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
-  [243/362] [npm] jsc-safe-url: 0.2.4 (up to date)
-  [246/362] [npm] ora: 5.4.1 -> 10.0.0
-  [249/362] [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0
-  [248/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
-  [250/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
-  [244/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
-  [245/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
-  [251/362] [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2
-  [252/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
-  [247/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
-  [253/362] [npm] @types/jest: 29.5.14 -> 30.0.0
-  [256/362] [npm] find: 0.3.0 (up to date)
-  [254/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
-  [222/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
-  [257/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
-  [258/362] [npm] internal-ip: 6.2.0 -> 9.0.0
-  [260/362] [npm] shell-quote: 1.11.0 -> 1.12.0
-  [262/362] [npm] prompts: 2.4.2 (up to date)
-  [261/362] [npm] re-resizable: 6.9.16 -> 6.11.2
-  [264/362] [npm] @types/eslint: 9.6.1 (up to date)
-  [265/362] [npm] update-notifier: 7.3.1 (up to date)
-  [266/362] [npm] canvas: 3.1.0 -> 3.2.3
-  [268/362] [npm] @types/estree-jsx: 1.0.5 (up to date)
-  [267/362] [npm] eslint-v7: 7.7.0 -> 0.0.1-security
-  [270/362] [npm] eslint-v9: 9.0.0 -> 0.0.1-security
-  [263/362] [npm] codemirror: 5.40.0 -> 6.0.2
-  [269/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
-  [271/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
-  [272/362] [npm] http-proxy-middleware: 3.0.3 -> 4.2.2
-  [275/362] [npm] resolve: 1.12.0 -> 1.22.14
-  [255/362] [cargo] serde: 1.0.228 -> 1.0.229
-  [277/362] [npm] envify: 4.0.0 -> 4.1.0
-  [273/362] [npm] esbuild: 0.25.0 -> 0.28.2
-  [259/362] [npm] typescript-eslint: 8.16.0 -> 8.74.0
-  [276/362] [npm] node-fetch: 1.6.3 -> 3.3.2
-  [280/362] [npm] fbt: 1.0.2 (up to date)
-  [282/362] [npm] redux: 4.0.5 -> 5.0.1
-  [279/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
-  [283/362] [npm] cheerio: 1.0.0 -> 1.2.0
-  [286/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
-  [278/362] [cargo] hmac-sha256: 1.1.14 -> 1.1.15
-  [287/362] [npm] invariant: 2.2.4 (up to date)
-  [285/362] [npm] @svgr/webpack: 5.5.0 -> 8.1.0
-  [284/362] [npm] @types/react-dom: 19 -> 19.3.0
-  [288/362] [npm] lz-string: 1.5.0 (up to date)
-  [289/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
-  [290/362] [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0
-  [291/362] [npm] @testing-library/react: 13.0.0 -> 16.3.3
-  [292/362] [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1
-  [295/362] [npm] dotenv: 10.0.0 -> 18.0.10
-  [160/362] [npm] typescript: 5.4.3 -> 7.0.2
-  [296/362] [npm] postcss-loader: 6.2.1 -> 8.2.2
-  [297/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
-  [293/362] [cargo] walkdir: 2.5.0 -> 2.5.1
-  [294/362] [npm] postcss: 8.4.4 -> 8.5.34
-  [281/362] [cargo] napi: 3.8.6 -> 3.16.3
-  [300/362] [npm] notistack: 3.0.0-alpha.7 -> 3.0.2
-  [299/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
-  [303/362] [npm] stats-analysis: 2.0.0 (up to date)
-  [304/362] [npm] neo-async: 2.6.1 -> 2.6.2
-  [274/362] [npm] react-refresh: 0.11.0 -> 0.19.0
-  [301/362] [npm] sass-loader: 12.3.0 -> 17.1.1
-  [306/362] [npm] dagre: 0.7.4 -> 0.8.5
-  [305/362] [npm] babel-core: 7.0.0-bridge -> 6.26.3
-  [308/362] [npm] glamor: 2.20.40 (up to date)
-  [307/362] [npm] react-motion: 0.5.0 -> 0.5.2
-  [310/362] [npm] object-assign: 4.1.1 (up to date)
-  [302/362] [cargo] indexmap: 2.13.0 -> 2.14.2
-  [312/362] [npm] readline: 1.3.0 (up to date)
-  [309/362] [npm] webpack-cli: 5.1.1 -> 7.3.1
-  [314/362] [npm] @types/html-to-text: 9.0.4 (up to date)
-  [315/362] [npm] json5: 2.2.3 (up to date)
-  [313/362] [npm] @use-gesture/react: 10.2.22 -> 10.3.1
-  [318/362] [npm] clsx: 1.2.1 -> 2.1.1
-  [317/362] [npm] source-map-js: 0.6.2 -> 1.3.0
-  [319/362] [npm] web-ext: 10.8.0 -> 10.9.0
-  [320/362] [npm] firefox-profile: 4.7.1 (up to date)
-  [311/362] [npm] victory: 0.25.6 -> 38.1.1
-  [321/362] [npm] ws: 7.5.11 -> 8.23.1
-  [322/362] [npm] wait-on: 7.2.0 -> 9.5.1
-  [316/362] [npm] mocha: 11.0.1 -> 12.0.3
-  [298/362] [npm] tailwindcss: 3.0.2 -> 4.3.5
-  [325/362] [npm] regexp.escape: 2.0.1 (up to date)
-  [324/362] [npm] @types/fbt: 1.0.4 -> 1.0.5
-  [327/362] [npm] babel-plugin-fbt-runtime: 1.0.0 (up to date)
-  [329/362] [npm] @monaco-editor/react: 4.8.0-rc.2 -> 4.7.0
-  [328/362] [npm] ts-jest: 29.3.2 -> 29.4.15
-  [326/362] [npm] @babel/standalone: 7.0.0 -> 8.1.5
-  [323/362] [npm] zod: 3.25.0 -> 4.6.7
-  [331/362] [npm] vscode-languageserver: 9.0.1 -> 11.0.2
-  [330/362] [npm] autoprefixer: 10.4.13 -> 10.7.1
-  [332/362] [npm] react-virtualized: 9.9.0 -> 10.0.2
-  [335/362] [npm] @parcel/watcher: 2.1.0 -> 2.6.0
-  [336/362] [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2
-  [337/362] [npm] @types/mocha: 10.0.10 (up to date)
-  [334/362] [cargo] napi-derive: 3.5.6 -> 3.7.2
-  [338/362] [npm] vscode-languageclient: 9.0.1 -> 12.0.0
-  [339/362] [cargo] rustc-hash: 2.1.2 -> 2.1.3
-  [341/362] [npm] lru-cache: 11.2.2 -> 11.5.4
-  [340/362] [cargo] serde_json: 1.0.149 -> 1.0.154
-  [343/362] [cargo] serde-transcode: 1.1.1 -> 1.2.0
-  [344/362] [npm] monaco-editor: 0.52.0 -> 0.58.0
-  [342/362] [npm] eslint-config-next: 15.5.2 -> 16.5.0
-  [333/362] [npm] @types/node: 20.2.5 -> 26.6.11
-  [345/362] [npm] animation-timelines: 0.0.4 (up to date)
-  [346/362] [npm] react-scripts: 5.0.1 (up to date)
-  [347/362] [npm] systemjs-builder: 0.15.34 -> 0.16.15
-  [348/362] [npm] cpx: 1.5.0 (up to date)
-  [349/362] [npm] rsc-html-stream: 0.0.4 -> 0.0.8
-  [350/362] [npm] @testing-library/user-event: 13.2.1 -> 14.6.14
-  [351/362] [npm] dotenv-expand: 5.1.0 -> 1000.0.0
-  [352/362] [npm] postcss-normalize: 10.0.1 -> 13.0.1
-  [353/362] [npm] webpack-dev-middleware: 5.3.4 -> 8.6.3
-  [354/362] [npm] classnames: 2.2.5 -> 2.5.1
-  [355/362] [npm] react-art: 19.0.0 -> 19.3.1
-  [356/362] [npm] babel-plugin-idx: 3.0.3 (up to date)
-  [357/362] [npm] algoliasearch: 5.23.3 -> 5.65.1
-  [358/362] [npm] @types/vscode: 1.96.0 -> 1.146.0
-  [359/362] [npm] fast-glob: 3.3.2 -> 3.3.3
-  [360/362] [cargo] napi-build: 2.3.1 -> 2.7.0
-  [361/362] [cargo] similar: 3.1.1 -> 3.2.1
-  [362/362] [npm] next: 15.5.9 -> 16.5.0
-      done: 286 outdated, 9 errors in 47.86s
-[3/4] checking security advisories (OSV.dev)...
-  [4/362] [npm] @babel/core 7.11.1: 1 advisories
-  [37/362] [npm] @babel/traverse 7.11.0: 1 advisories
-  [63/362] [npm] eslint-plugin-react-hooks-published 5.2.0: 1 advisories
-  [82/362] [npm] minimist 1.2.3: 1 advisories
+  [58/362] [npm] core-js: 3.6.4 -> 3.51.0
+  [61/362] [npm] @types/invariant: 2.2.35 -> 2.2.37
+  [63/362] [npm] eslint-plugin-no-function-declare-after-return: 1.0.0 -> 1.1.0
+  [64/362] [npm] eslint-plugin-ft-flow: 2.0.3 -> 3.0.11
+  [62/362] [npm] minimatch: 3.0.4 -> 11.0.11
+  [65/362] [npm] chalk: 3.0.0 -> 6.0.1
+  [68/362] [npm] random-seed: 0.3.0 (up to date)
+  [66/362] [npm] glob: 7.1.6 -> 15.0.2
+  [70/362] [npm] shelljs: 0.8.5 -> 0.10.0
+  [69/362] [npm] eslint-config-prettier: 6.9.0 -> 10.2.0
+  [71/362] [npm] jest-diff: 30.4.1 -> 30.5.2
+  [67/362] [npm] flow-bin: 0.317.0 -> 0.346.0
+  [57/362] [npm] eslint-plugin-jest: 28.4.0 -> 29.17.2
+  [75/362] [npm] hermes-parser: 0.36.1 -> 0.37.0
+  [59/362] [npm] jest-cli: 30.4.1 -> 30.5.2
+  [74/362] [npm] prettier: 3.3.3 -> 3.10.2
+  [77/362] [npm] minimist: 1.2.3 -> 1.2.8
+  [78/362] [npm] ncp: 2.0.0 (up to date)
+  [72/362] [npm] undici: 5.28.4 -> 8.14.1
+  [80/362] [npm] react-lifecycles-compat: 3.0.4 (up to date)
+  [79/362] [npm] rollup-plugin-dts: 6.1.1 -> 6.5.1
+  [76/362] [npm] flow-remove-types: 2.317.0 -> 2.346.0
+  [82/362] [npm] diff: 3.5.0 -> 9.0.0
+  [73/362] [npm] eslint-plugin-react: 6.7.1 -> 7.37.5
+  [84/362] [npm] tmp: 0.1.0 -> 0.2.7
+  [88/362] [npm] clear: 0.1.0 (up to date)
+  [83/362] [npm] signedsource: 2.0.0 (up to date)
+  [87/362] [npm] glob-stream: 6.1.0 -> 8.0.4
+  [89/362] [npm] progress-estimator: 0.2.1 -> 0.3.1
+  [86/362] [npm] inquirer: 8.1.2 -> 15.0.0
+  [90/362] [npm] web-streams-polyfill: 3.1.1 -> 4.5.1
+  [94/362] [npm] folder-hash: 2.1.2 -> 6.0.0
+  [85/362] [npm] jest: 30.4.1 -> 30.5.2
+  [93/362] [npm] react-17: 17 (up to date)
+  [96/362] [npm] mkdirp: 0.5.1 -> 3.0.1
+  [97/362] [npm] webpack-sources: 3.2.0 -> 3.7.1
+  [95/362] [npm] chrome-launcher: 0.10.5 -> 1.2.3
+  [98/362] [npm] rimraf: 3.0.0 -> 6.1.4
+  [99/362] [npm] babel-eslint: 9.0.0 -> 10.1.0
+  [100/362] [npm] react-dom-17: ERROR http error: 404
+  [101/362] [npm] targz: 1.0.1 (up to date)
+  [91/362] [npm] jest-environment-jsdom: 30.4.1 -> 30.5.2
+  [103/362] [npm] react-16-8: ERROR npm: no latest
+  [105/362] [npm] prettier-plugin-hermes-parser: 0.36.1 -> 0.37.0
+  [102/362] [npm] webpack-dev-server: 5.2.7 -> 6.2.1
+  [106/362] [npm] babel-loader: 8.0.4 -> 10.1.1
+  [104/362] [npm] yargs: 15.3.1 -> 18.2.1
+  [107/362] [npm] rollup-plugin-prettier: 4.1.1 -> 4.2.0
+  [108/362] [npm] local-storage-fallback: 5.0.0 (up to date)
+  [111/362] [npm] to-fast-properties: 2.0.0 -> 4.0.0
+  [110/362] [npm] fs-extra: 4.0.2 -> 11.4.1
+  [113/362] [npm] cli-spinners: 1.1.0 -> 3.4.0
+  [114/362] [npm] http-server: 0.10.0 -> 14.1.1
+  [115/362] [npm] prompt-promise: 1.0.3 (up to date)
+  [117/362] [npm] mime: 1.3.6 -> 4.1.2
+  [38/362] [npm] @typescript-eslint/parser: 6.21.0 -> 8.75.0
+  [119/362] [npm] coffee-script: 1.12.7 (up to date)
+  [120/362] [npm] eslint-plugin-es: 4.1.0 (up to date)
+  [121/362] [npm] fbjs-scripts: 3.0.1 (up to date)
+  [122/362] [npm] gzip-size: 5.1.1 -> 7.0.0
+  [123/362] [npm] jest-snapshot-serializer-raw: 1.2.0 -> 2.0.0
+  [124/362] [npm] prop-types: 15.6.2 -> 15.8.1
+  [125/362] [npm] semver: 7.1.1 -> 7.8.6
+  [109/362] [npm] @babel/runtime: 7.26.10 -> 8.1.5
+  [127/362] [npm] rbush: 4.0.1 (up to date)
+  [128/362] [npm] buffer: 6.0.3 (up to date)
+  [129/362] [npm] acorn-jsx: 5.2.0 -> 5.3.2
+  [130/362] [npm] nullthrows: 1.0.0 -> 1.1.1
+  [131/362] [npm] chrome-devtools-mcp: 1.8.0 -> 1.15.0
+  [116/362] [npm] use-sync-external-store: 1.5.0 -> 1.7.0
+  [132/362] [npm] @babel/eslint-parser: 7.11.4 -> 8.1.5
+  [37/362] [npm] @typescript-eslint/eslint-plugin: 6.21.0 -> 8.75.0
+  [134/362] [npm] @typescript-eslint/parser-v3: ERROR http error: 404
+  [135/362] [npm] cli-table: 0.3.1 -> 0.3.11
+  [136/362] [npm] ignore-styles: 5.0.1 (up to date)
+  [133/362] [npm] react-dom-16-8: ERROR npm: no latest
+  [137/362] [npm] eslint-plugin-babel: 5.3.0 -> 5.3.1
+  [138/362] [npm] compression: 1.7.4 -> 1.8.2
+  [81/362] [npm] rollup: 3.29.5 -> 4.70.1
+  [139/362] [npm] cross-env: 7.0.3 -> 10.1.0
+  [142/362] [npm] through2: 3.0.1 -> 5.0.13
+  [140/362] [npm] eslint-plugin-react-hooks-published: 5.2.0 (up to date)
+  [143/362] [npm] @reach/menu-button: 0.16.1 -> 0.18.0
+  [141/362] [npm] brunch: 2.9.1 -> 5.0.1
+  [144/362] [npm] child-process-promise: 2.2.1 (up to date)
+  [146/362] [npm] react-virtualized-auto-sizer: 1.0.23 -> 2.0.4
+  [112/362] [npm] @playwright/test: 1.65.1 -> 1.65.2
+  [148/362] [npm] log-update: 2.1.0 -> 8.0.0
+  [149/362] [npm] file-loader: 6.1.0 -> 6.2.0
+  [151/362] [npm] http2: 3.3.6 -> 3.3.7
+  [150/362] [npm] @babel/node: 7.14.7 -> 8.1.5
+  [147/362] [npm] react-redux: 7.2.1 -> 9.3.1
+  [152/362] [npm] archiver: 3.0.0 -> 8.0.0
+  [156/362] [npm] open: 7.0.2 -> 11.0.4
+  [154/362] [npm] jest-fetch-mock: 3.0.3 -> 4.2.0
+  [155/362] [npm] browserslist: 4.18.1 -> 4.29.6
+  [157/362] [npm] cross-spawn: 7.0.6 -> 8.0.0
+  [158/362] [npm] @babel/register: 7.14.5 -> 8.1.5
+  [159/362] [npm] camelcase: 6.2.1 -> 10.0.0
+  [162/362] [npm] identity-obj-proxy: 3.0.0 (up to date)
+  [153/362] [npm] rxjs: 5.5.6 -> 7.8.2
+  [161/362] [npm] zod-validation-error: 3.5.0 -> 5.0.0
+  [160/362] [npm] @babel/types: 7.19.0 -> 8.1.5
+  [163/362] [npm] react-dev-utils: 12.0.1 (up to date)
+  [166/362] [npm] @typescript-eslint/parser-v4: ERROR http error: 404
+  [164/362] [npm] scheduler-0-13: 0.13.0 (up to date)
+  [165/362] [npm] @typescript-eslint/parser-v2: ERROR http error: 404
+  [118/362] [npm] scheduler: 0.28.0 (up to date)
+  [167/362] [npm] webpack-manifest-plugin: 4.0.2 -> 6.0.1
+  [169/362] [npm] css-loader: 7.1.5 (up to date)
+  [172/362] [npm] query-string: 4.2.3 -> 10.0.0
+  [170/362] [npm] express: 4.14.0 -> 5.3.0
+  [174/362] [npm] npm-dts: 1.3.13 (up to date)
+  [175/362] [npm] babel-preset-react-app: 10.0.0 -> 10.1.0
+  [173/362] [npm] @reach/tooltip: 0.16.0 -> 0.18.0
+  [171/362] [npm] react-native-web: 0.0.0-26873b469 -> 0.21.4
+  [177/362] [npm] requirejs: 2.3.2 -> 2.3.8
+  [180/362] [npm] npm-run-all: 4.1.5 (up to date)
+  [178/362] [npm] react-window: 1.8.10 -> 2.5.5
+  [179/362] [npm] style-loader: 4.0.0 (up to date)
+  [182/362] [npm] process: 0.11.10 (up to date)
+  [183/362] [npm] compare-versions: 5.0.3 -> 6.1.1
+  [181/362] [npm] body-parser: 1.20.1 -> 2.4.0
+  [176/362] [npm] jsdom: 22.1.0 -> 31.0.1
+  [186/362] [npm] babel-plugin-named-asset-import: 0.3.8 (up to date)
+  [185/362] [npm] react-dom-15: ERROR npm: no latest
+  [189/362] [npm] workerize-loader: 2.0.2 (up to date)
+  [187/362] [npm] html-to-text: 9.0.5 -> 10.0.1
+  [184/362] [npm] babel-preset-minify: 0.5.1 -> 0.5.2
+  [192/362] [npm] os-name: 3.1.0 -> 7.0.1
+  [188/362] [npm] html-webpack-plugin: 5.5.0 -> 5.6.8
+  [191/362] [npm] @vscode/test-electron: 2.4.1 -> 3.1.0
+  [190/362] [npm] crx: 5.0.0 -> 6.0.0
+  [196/362] [npm] webpack-stats-plugin: 1.1.3 (up to date)
+  [195/362] [npm] ts-node: 10.9.2 (up to date)
+  [194/362] [npm] postcss-preset-env: 7.0.1 -> 11.6.3
+  [198/362] [npm] babel-plugin-fbt: 1.0.0 (up to date)
+  [199/362] [npm] webpack-hot-middleware: 2.25.3 -> 2.26.1
+  [197/362] [npm] react-devtools-core: 8.0.0 (up to date)
+  [145/362] [npm] google-closure-compiler: 20230206.0.0 -> 20261202.0.0
+  [202/362] [npm] @types/estree: 1.0.6 -> 1.0.11
+  [200/362] [npm] @heroicons/react: 1.0.6 -> 2.2.0
+  [203/362] [npm] jest-silent-reporter: 0.6.0 (up to date)
+  [204/362] [npm] eslint-v8: ERROR http error: 404
+  [205/362] [npm] re-resizable: 6.9.16 -> 6.11.3
+  [207/362] [npm] concurrently: 3.1.0 -> 10.1.0
+  [206/362] [npm] pretty-format: 30.4.1 -> 30.5.1
+  [208/362] [npm] import-export: 1.0.1 (up to date)
+  [209/362] [npm] rollup-plugin-strip-banner: 3.0.0 -> 3.1.0
+  [168/362] [npm] react: 19.0.0 -> 19.3.1
+  [211/362] [npm] tsup: 8.4.0 -> 9.0.0
+  [213/362] [npm] command-line-args: 4.0.7 -> 6.0.2
+  [212/362] [npm] nodemon: 2.0.6 -> 3.1.14
+  [193/362] [npm] electron: 39.8.10 -> 45.6.1
+  [210/362] [npm] web-vitals: 2.1.0 -> 6.2.3
+  [215/362] [npm] javascript-brunch: 2.0.0 -> 2.10.0
+  [216/362] [npm] @tsconfig/strictest: 2.0.5 -> 2.0.9
+  [201/362] [npm] codemirror: 5.40.0 -> 6.0.2
+  [219/362] [npm] @typescript-eslint/parser-v5: ERROR http error: 404
+  [220/362] [npm] esbuild: 0.25.0 -> 0.28.2
+  [222/362] [npm] fbt: 1.0.2 (up to date)
+  [92/362] [npm] lighthouse: 3.2.1 -> 13.7.0
+  [126/362] [npm] typescript: 5.4.3 -> 7.0.2
+  [223/362] [npm] cheerio: 1.0.0 -> 1.2.0
+  [226/362] [npm] @vscode/test-cli: 0.0.10 -> 0.0.15
+  [225/362] [npm] command-line-usage: 4.0.1 -> 7.0.4
+  [218/362] [npm] react-router-dom: 5.2.0 -> 7.18.7
+  [214/362] [npm] puppeteer: 1.13.0 -> 26.0.0
+  [227/362] [npm] invariant: 2.2.4 (up to date)
+  [229/362] [npm] prompts: 2.4.2 (up to date)
+  [228/362] [npm] pushstate-server: 3.0.1 -> 3.1.0
+  [233/362] [npm] stats-analysis: 2.0.0 (up to date)
+  [232/362] [npm] canvas: 3.1.0 -> 3.2.4
+  [231/362] [npm] @tsconfig/node18-strictest: 1.0.0 (up to date)
+  [230/362] [npm] nodegit: 0.18.3 -> 0.27.0
+  [217/362] [npm] @types/react: 19 -> 19.3.3
+  [234/362] [npm] neo-async: 2.6.1 -> 2.6.2
+  [237/362] [npm] acorn-loose: 8.3.0 -> 8.5.2
+  [235/362] [npm] jest-resolve: 27.4.2 -> 30.5.1
+  [240/362] [npm] @babel/plugin-transform-flow-strip-types: 7.10.4 -> 8.1.5
+  [238/362] [npm] @testing-library/jest-dom: 5.14.1 -> 8.0.0
+  [243/362] [npm] devtools-ignore-webpack-plugin: 0.2.0 (up to date)
+  [239/362] [npm] babel-core: 7.0.0-bridge (up to date)
+  [244/362] [npm] postcss-flexbugs-fixes: 5.0.2 (up to date)
+  [246/362] [npm] source-map-loader: 3.0.0 -> 5.0.0
+  [245/362] [npm] webpack-cli: 5.1.1 -> 7.3.3
+  [247/362] [npm] jiti: 2.4.2 -> 2.7.0
+  [249/362] [npm] file-saver: 1.3.3 -> 2.0.5
+  [248/362] [npm] json5: 2.2.3 (up to date)
+  [251/362] [npm] source-map-js: 0.6.2 -> 1.3.0
+  [250/362] [npm] @babel/generator: 7.19.1 -> 8.1.5
+  [252/362] [npm] web-ext: 10.8.0 -> 10.9.0
+  [253/362] [npm] @types/glob: 8.1.0 -> 9.0.0
+  [254/362] [npm] firefox-profile: 4.7.1 (up to date)
+  [255/362] [npm] @eslint/js: 9.13.0 -> 10.0.1
+  [257/362] [npm] vscode-languageserver-textdocument: 1.0.12 -> 1.0.16
+  [224/362] [npm] react-is: 19.3.0 -> 19.3.1
+  [256/362] [npm] ws: 7.5.11 -> 8.23.1
+  [221/362] [npm] react-dom: 19.0.0 -> 19.3.1
+  [259/362] [npm] immutable: 4.3.9 -> 5.2.1
+  [262/362] [npm] raw-loader: 3.1.0 -> 4.0.2
+  [261/362] [npm] react-error-boundary: 3.1.3 -> 6.1.7
+  [263/362] [npm] clipboard-js: 0.3.6 (up to date)
+  [265/362] [npm] react-15: 15 (up to date)
+  [242/362] [npm] webpack: 5.104.1 -> 5.113.0
+  [266/362] [npm] util: 0.10.4 -> 0.12.5
+  [267/362] [npm] jsc-safe-url: 0.2.4 (up to date)
+  [268/362] [npm] chrome-launch: 1.1.4 (up to date)
+  [269/362] [npm] @jridgewell/sourcemap-codec: 1.5.5 -> 1.6.0
+  [264/362] [npm] browserify: 13.3.0 -> 17.0.1
+  [270/362] [npm] terser-webpack-plugin: 5.6.1 (up to date)
+  [273/362] [npm] internal-ip: 6.2.0 -> 9.0.0
+  [271/362] [npm] mini-css-extract-plugin: 2.7.7 -> 2.10.2
+  [275/362] [npm] find: 0.3.0 (up to date)
+  [272/362] [npm] autocannon: 8.0.0 -> 9.0.0
+  [241/362] [npm] react-refresh: 0.11.0 -> 0.19.0
+  [260/362] [npm] zod: 3.25.0 -> 4.6.7
+  [274/362] [npm] @types/eslint: 9.6.1 (up to date)
+  [276/362] [npm] shell-quote: 1.11.0 -> 1.12.0
+  [278/362] [npm] dagre: 0.7.4 -> 0.8.5
+  [280/362] [npm] eslint-v7: 7.7.0 (up to date)
+  [277/362] [npm] @pmmmwh/react-refresh-webpack-plugin: 0.5.15 -> 0.6.3
+  [281/362] [npm] update-notifier: 7.3.1 (up to date)
+  [283/362] [npm] @babel/plugin-proposal-private-property-in-object: 7.21.11 (up to date)
+  [284/362] [npm] case-sensitive-paths-webpack-plugin: 2.4.0 (up to date)
+  [285/362] [npm] @types/estree-jsx: 1.0.5 (up to date)
+  [236/362] [cargo] walkdir: ERROR http error: 429
+  [282/362] [npm] glamor: 2.20.40 (up to date)
+  [286/362] [npm] resolve: 1.12.0 -> 1.22.14
+  [287/362] [npm] jest-watch-typeahead: 1.0.0 -> 3.0.1
+  [288/362] [npm] eslint-v9: 9.0.0 (up to date)
+  [290/362] [npm] object-assign: 4.1.1 (up to date)
+  [291/362] [npm] envify: 4.0.0 -> 4.1.0
+  [289/362] [npm] notistack: 3.0.0-alpha.7 -> 3.0.2
+  [292/362] [npm] resolve-url-loader: 4.0.0 -> 5.0.0
+  [294/362] [npm] readline: 1.3.0 (up to date)
+  [293/362] [npm] http-proxy-middleware: 3.0.3 -> 4.2.2
+  [295/362] [npm] @types/parcel-env: 0.0.6 -> 0.0.9
+  [296/362] [npm] react-draggable: 2.2.6 -> 4.7.2
+  [297/362] [npm] @types/html-to-text: 9.0.4 (up to date)
+  [299/362] [npm] @svgr/webpack: 5.5.0 -> 8.1.0
+  [302/362] [npm] css-minimizer-webpack-plugin: 3.2.0 -> 8.0.0
+  [300/362] [npm] react-markdown: 3.2.0 -> 10.1.0
+  [298/362] [npm] node-fetch: 1.6.3 -> 3.3.2
+  [304/362] [npm] ora: 5.4.1 -> 10.0.0
+  [306/362] [npm] @types/babel__code-frame: 7.0.6 -> 7.27.0
+  [303/362] [npm] postcss: 8.4.4 -> 8.5.34
+  [305/362] [npm] redux: 4.0.5 -> 5.0.1
+  [308/362] [npm] sass-loader: 12.3.0 -> 17.1.1
+  [309/362] [npm] @types/react-dom: 19 -> 19.3.0
+  [307/362] [npm] @types/jest: 29.5.14 -> 30.0.0
+  [310/362] [npm] react-motion: 0.5.0 -> 0.5.2
+  [279/362] [npm] @types/node: 20.2.5 -> 26.6.11
+  [311/362] [npm] @testing-library/react: 13.0.0 -> 16.3.3
+  [314/362] [npm] animation-timelines: 0.0.4 (up to date)
+  [315/362] [npm] dotenv: 10.0.0 -> 18.0.10
+  [316/362] [npm] react-scripts: 5.0.1 (up to date)
+  [318/362] [npm] systemjs-builder: 0.15.34 -> 0.16.15
+  [313/362] [npm] victory: 0.25.6 -> 38.1.1
+  [317/362] [npm] postcss-loader: 6.2.1 -> 8.2.2
+  [319/362] [npm] cpx: 1.5.0 (up to date)
+  [320/362] [npm] wait-on: 7.2.0 -> 9.5.1
+  [323/362] [npm] @types/fbt: 1.0.4 -> 1.0.5
+  [322/362] [npm] rsc-html-stream: 0.0.4 -> 0.0.8
+  [258/362] [cargo] serde: 1.0.228 -> 1.0.229
+  [301/362] [npm] mocha: 11.0.1 -> 12.0.3
+  [327/362] [npm] regexp.escape: 2.0.1 (up to date)
+  [325/362] [npm] @testing-library/user-event: 13.2.1 -> 14.6.14
+  [329/362] [npm] dotenv-expand: 5.1.0 -> 1000.0.0
+  [328/362] [npm] babel-plugin-fbt-runtime: 1.0.0 (up to date)
+  [324/362] [npm] ts-jest: 29.3.2 -> 29.4.15
+  [330/362] [npm] postcss-normalize: 10.0.1 -> 13.0.1
+  [326/362] [cargo] hmac-sha256: 1.1.14 -> 1.1.15
+  [334/362] [npm] lz-string: 1.5.0 (up to date)
+  [333/362] [npm] webpack-dev-middleware: 5.3.4 -> 8.7.4
+  [336/362] [npm] classnames: 2.2.5 -> 2.5.1
+  [331/362] [npm] @monaco-editor/react: 4.8.0-rc.2 (up to date)
+  [332/362] [npm] vscode-languageserver: 9.0.1 -> 11.0.2
+  [335/362] [npm] monaco-editor-webpack-plugin: 7.1.0 -> 7.1.1
+  [338/362] [npm] autoprefixer: 10.4.13 -> 10.7.1
+  [339/362] [cargo] napi-derive: 3.5.6 -> 3.8.0
+  [312/362] [npm] typescript-eslint: 8.16.0 -> 8.75.0
+  [340/362] [cargo] rustc-hash: 2.1.2 -> 2.1.4
+  [342/362] [npm] lru-cache: 11.2.2 -> 11.5.4
+  [337/362] [npm] react-art: 19.0.0 -> 19.3.1
+  [344/362] [npm] babel-plugin-idx: 3.0.3 (up to date)
+  [341/362] [cargo] napi: 3.8.6 -> 3.17.0
+  [345/362] [npm] algoliasearch: 5.23.3 -> 5.65.1
+  [347/362] [npm] @types/vscode: 1.96.0 -> 1.146.0
+  [346/362] [cargo] indexmap: 2.13.0 -> 2.14.2
+  [348/362] [npm] fast-glob: 3.3.2 -> 3.3.3
+  [349/362] [npm] @use-gesture/react: 10.2.22 -> 10.3.1
+  [351/362] [npm] clsx: 1.2.1 -> 2.1.1
+  [321/362] [npm] tailwindcss: 3.0.2 -> 4.3.5
+  [350/362] [cargo] napi-build: 2.3.1 -> 2.7.0
+  [353/362] [cargo] similar: 3.1.1 -> 3.2.1
+  [343/362] [npm] eslint-config-next: 15.5.2 -> 16.5.1
+  [352/362] [npm] @babel/standalone: 7.0.0 -> 8.1.5
+  [355/362] [npm] react-virtualized: 9.9.0 -> 10.0.2
+  [356/362] [npm] @parcel/watcher: 2.1.0 -> 2.6.0
+  [357/362] [npm] @modelcontextprotocol/sdk: 1.9.0 -> 1.32.2
+  [358/362] [npm] @types/mocha: 10.0.10 (up to date)
+  [359/362] [npm] vscode-languageclient: 9.0.1 -> 12.0.0
+  [360/362] [cargo] serde_json: 1.0.149 -> 1.0.157
+  [361/362] [cargo] serde-transcode: 1.1.1 -> 1.2.0
+  [362/362] [npm] monaco-editor: 0.52.0 -> 0.58.0
+  [354/362] [npm] next: 15.5.9 -> 16.5.1
+      done: 277 outdated, 10 errors in 53.02s
+[3/4] checking security advisories (OSV.dev, batched)...
+  [3/362] [npm] @babel/core 7.11.1: 1 advisories
+  [36/362] [npm] @babel/traverse 7.11.0: 1 advisories
+  [67/362] [npm] eslint-plugin-react-hooks-published 5.2.0: 1 advisories
+  [73/362] [npm] glob 7.1.6: 1 advisories
   [85/362] [npm] minimatch 3.0.4: 4 advisories
-  [90/362] [npm] rollup 3.29.5: 1 advisories
-  [99/362] [npm] semver 7.1.1: 1 advisories
-  [113/362] [npm] undici 5.28.4: 18 advisories
-  [119/362] [npm] chrome-launcher 0.10.5: 1 advisories
-  [117/362] [npm] tmp 0.1.0: 2 advisories
-  [123/362] [npm] diff 3.5.0: 1 advisories
-  [132/362] [npm] mime 1.3.6: 1 advisories
-  [134/362] [npm] scheduler-0-13 0.13.0: 1 advisories
-  [187/362] [npm] ws 7.5.11: 1 advisories
-  [197/362] [npm] zod 3.25.0: 1 advisories
-  [194/362] [npm] electron 39.8.10: 12 advisories
-  [200/362] [npm] cross-spawn 7.0.6: 2 advisories
-  [215/362] [npm] compression 1.7.4: 1 advisories
-  [226/362] [npm] eslint-v7 7.7.0: 1 advisories
-  [227/362] [npm] express 4.14.0: 2 advisories
-  [216/362] [npm] eslint-v9 9.0.0: 1 advisories
-  [235/362] [npm] http-proxy-middleware 3.0.3: 4 advisories
-  [239/362] [npm] browserslist 4.18.1: 2 advisories
-  [242/362] [npm] requirejs 2.3.2: 1 advisories
-  [243/362] [npm] node-fetch 1.6.3: 1 advisories
-  [258/362] [npm] body-parser 1.20.1: 3 advisories
-  [279/362] [npm] postcss 8.4.4: 5 advisories
-  [282/362] [npm] webpack-dev-middleware 5.3.4: 1 advisories
-  [296/362] [npm] codemirror 5.40.0: 1 advisories
-  [320/362] [npm] @modelcontextprotocol/sdk 1.9.0: 5 advisories
-  [351/362] [npm] next 15.5.9: 35 advisories
-      done: 31 findings, 0 errors in 17.06s
-== done in 64.96s | deps 362 | outdated 286 | security 31 | errors 9 ==
+  [86/362] [npm] minimist 1.2.3: 1 advisories
+  [96/362] [npm] rollup 3.29.5: 1 advisories
+  [100/362] [npm] semver 7.1.1: 1 advisories
+  [105/362] [npm] tmp 0.1.0: 2 advisories
+  [109/362] [npm] undici 5.28.4: 18 advisories
+  [117/362] [npm] diff 3.5.0: 1 advisories
+  [126/362] [npm] chrome-launcher 0.10.5: 1 advisories
+  [130/362] [npm] mime 1.3.6: 1 advisories
+  [144/362] [npm] scheduler-0-13 0.13.0: 1 advisories
+  [196/362] [npm] ws 7.5.11: 1 advisories
+  [199/362] [npm] cross-spawn 7.0.6: 3 advisories
+  [200/362] [npm] electron 39.8.10: 12 advisories
+  [204/362] [npm] zod 3.25.0: 1 advisories
+  [217/362] [npm] eslint-v7 7.7.0: 1 advisories
+  [219/362] [npm] eslint-v9 9.0.0: 1 advisories
+  [221/362] [npm] express 4.14.0: 2 advisories
+  [227/362] [npm] http-proxy-middleware 3.0.3: 4 advisories
+  [230/362] [npm] compression 1.7.4: 1 advisories
+  [235/362] [npm] node-fetch 1.6.3: 1 advisories
+  [237/362] [npm] requirejs 2.3.2: 1 advisories
+  [253/362] [npm] body-parser 1.20.1: 3 advisories
+  [254/362] [npm] browserslist 4.18.1: 2 advisories
+  [273/362] [npm] postcss 8.4.4: 5 advisories
+  [284/362] [npm] webpack-dev-middleware 5.3.4: 1 advisories
+  [293/362] [npm] codemirror 5.40.0: 1 advisories
+  [315/362] [npm] @modelcontextprotocol/sdk 1.9.0: 5 advisories
+  [339/362] [cargo] serde_json 1.0.149: 3 advisories
+  [356/362] [npm] next 15.5.9: 35 advisories
+      done: 33 findings, 0 errors in 33.21s
+== done in 86.26s | deps 362 | outdated 277 | security 33 | errors 10 ==
 incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)

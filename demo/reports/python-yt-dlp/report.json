@@ -1,11 +1,205 @@
 {
+  "audit": null,
   "errors": 0,
-  "outdated": [],
+  "outdated": [
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2026.10.19",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "2026.11.20",
+      "name": "certifi",
+      "repo": "https://github.com/certifi/python-certifi",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.32.2",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "2.34.2",
+      "name": "requests",
+      "repo": "https://github.com/psf/requests",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.0.2",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "2.8.0",
+      "name": "urllib3",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "13.0",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "17.4",
+      "name": "websockets",
+      "repo": "https://github.com/python-websockets/websockets",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.8.0",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.9.0",
+      "name": "yt-dlp-ejs",
+      "repo": "https://github.com/yt-dlp/ejs",
+      "usage": null
+    }
+  ],
   "project": "yt-dlp/yt-dlp@2cae166f",
-  "security": [],
+  "security": [
+    {
+      "current": "2.32.2",
+      "ecosystem": "pypi",
+      "indirect": false,
+      "name": "requests",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2024-47081",
+            "PYSEC-2026-1872"
+          ],
+          "fingerprint": "pypi:requests:CVE-2024-47081",
+          "id": "GHSA-9hjg-9r4m-mvj7",
+          "severity": "MODERATE",
+          "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs"
+        },
+        {
+          "aliases": [
+            "CVE-2026-25645",
+            "PYSEC-2026-2275"
+          ],
+          "fingerprint": "pypi:requests:CVE-2026-25645",
+          "id": "GHSA-gc5v-m9x4-r6x2",
+          "severity": "MODERATE",
+          "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function"
+        }
+      ]
+    },
+    {
+      "current": "2.0.2",
+      "ecosystem": "pypi",
+      "indirect": false,
+      "name": "urllib3",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2025-66471",
+            "PYSEC-2026-1994"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2025-66471",
+          "id": "GHSA-2xpw-w6gg-jr37",
+          "severity": "HIGH",
+          "summary": "urllib3 streaming API improperly handles highly compressed data"
+        },
+        {
+          "aliases": [
+            "CVE-2024-37891",
+            "PYSEC-2026-1995"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2024-37891",
+          "id": "GHSA-34jh-p97f-mpxf",
+          "severity": "MODERATE",
+          "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects"
+        },
+        {
+          "aliases": [
+            "CVE-2026-21441",
+            "PYSEC-2026-1996"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2026-21441",
+          "id": "GHSA-38jv-5279-wg99",
+          "severity": "HIGH",
+          "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97687",
+            "PYSEC-2026-4175"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2026-97687",
+          "id": "GHSA-8988-9cw3-xx77",
+          "severity": "HIGH",
+          "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden"
+        },
+        {
+          "aliases": [
+            "CVE-2023-45803",
+            "PYSEC-2023-212"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2023-45803",
+          "id": "GHSA-g4mx-q9vg-27p4",
+          "severity": "MODERATE",
+          "summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET"
+        },
+        {
+          "aliases": [
+            "CVE-2025-66418",
+            "PYSEC-2026-1998"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2025-66418",
+          "id": "GHSA-gm62-xv2j-4w53",
+          "severity": "HIGH",
+          "summary": "urllib3 allows an unbounded number of links in the decompression chain"
+        },
+        {
+          "aliases": [
+            "CVE-2025-50181",
+            "PYSEC-2026-1999"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2025-50181",
+          "id": "GHSA-pq67-6m6q-mj2v",
+          "severity": "MODERATE",
+          "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44431",
+            "PYSEC-2026-141"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2026-44431",
+          "id": "GHSA-qccp-gfcp-xxvc",
+          "severity": "HIGH",
+          "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects"
+        },
+        {
+          "aliases": [
+            "CVE-2023-43804",
+            "PYSEC-2023-192"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2023-43804",
+          "id": "GHSA-v845-jxx5-vc9f",
+          "severity": "HIGH",
+          "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects"
+        },
+        {
+          "aliases": [
+            "CVE-2026-97689",
+            "PYSEC-2026-4177"
+          ],
+          "fingerprint": "pypi:urllib3:CVE-2026-97689",
+          "id": "GHSA-vxq7-64xx-v4gw",
+          "severity": "HIGH",
+          "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory"
+        }
+      ]
+    }
+  ],
   "security_errors": 0,
   "timed_out": false,
-  "total": 0,
+  "total": 5,
   "unused": [],
   "usage_complete": true
 }

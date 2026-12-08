@@ -1,0 +1,6 @@
+report-json                34 s   exit 0
+report-text                17 s   exit 0
+usage-json                  3 s   exit 0
+incremental-cold           22 s   exit 0
+incremental-warm            0 s   exit 0
+total                      76 s   total

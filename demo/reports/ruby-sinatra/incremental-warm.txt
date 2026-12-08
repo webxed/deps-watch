@@ -1,0 +1,69 @@
+project: sinatra/sinatra@2e3f7913
+scanned: 11 | outdated: 10 | security findings: 1 | errors: 0 | security errors: 0
+  by bump: major 4 · minor 6
+  outdated by ecosystem: ruby 10
+  advisories by severity: CRITICAL 4 · HIGH 23 · LOW 12 · MODERATE 14
+  [ruby] childprocess: 5 -> 5.1.0 [minor]
+  [ruby] falcon: 0.40 -> 0.57.0 [major]
+  [ruby] hamlit: 3 -> 4.0.0 [major]
+  [ruby] minitest: 5.0 -> 6.1.0 [major]
+  [ruby] nokogiri: 1.5.0 -> 1.19.7 [minor]
+  [ruby] pandoc-ruby: 2.0.2 -> 2.1.10 [minor]
+  [ruby] rake: 12.3.3 -> 13.4.2 [major]
+  [ruby] rspec: 3 -> 3.13.2 [minor]
+  [ruby] rubocop: 1.32.0 -> 1.93.0 [minor]
+  [ruby] slim: 5 -> 5.2.2 [minor]
+  SECURITY [ruby] nokogiri 1.5.0
+    - GHSA-242x-7cm6-4w8j HIGH: Nokogiri affected by libxslt Use of Uninitialized Resource/Use After Free vulnerability
+    - GHSA-286v-pcf5-25rc MODERATE: Nokogiri Implements libxml2 version vulnerable to null pointer dereferencing
+    - GHSA-2qc6-mcvw-92cw MODERATE: Update bundled libxml2 to v2.10.3 to resolve multiple CVEs
+    - GHSA-2rr5-8q37-2w7h HIGH: Improper Restriction of XML External Entity Reference (XXE) in Nokogiri on JRuby
+    - GHSA-353f-x4gh-cqq8 CRITICAL: Nokogiri patches vendored libxml2 to resolve multiple CVEs
+    - GHSA-3w22-6jfg-527w LOW: Nokogiri: Use-After-Free in Nokogiri when replacing an attribute value
+    - GHSA-4hm9-844j-jmxp MODERATE: Uninitialized read in Nokogiri gem
+    - GHSA-59gp-qqm7-cw4j HIGH: Nokogiri has vulnerable dependencies on libxml2 and libxslt
+    - GHSA-5prr-v3j2-97mh MODERATE: Nokogiri: Possible Out-of-Bounds Read in `Nokogiri::XML::NodeSet#[]`
+    - GHSA-5v8h-3h3q-446p LOW: Nokogiri: Possible Use-After-Free when `Nokogiri::XML::Document#encoding=` raises an exception
+    - GHSA-5w6v-399v-w3cc LOW: Nokogiri updates packaged libxml2 to v2.13.8 to resolve CVE-2025-32414 and CVE-2025-32415
+    - GHSA-62qp-3fxm-9wxf MODERATE: Nokogiri vulnerable to DoS while parsing XML documents
+    - GHSA-6qvp-r6r3-9p7h HIGH: Nokogiri NULL Pointer Dereference
+    - GHSA-6wj9-77wq-jq7p HIGH: Nokogiri is vulnerable to XML External Entity (XXE) attack
+    - GHSA-7553-jr98-vx47 HIGH: libxml as used in Nokogiri has an infinite loop in a certain end-of-file situation
+    - GHSA-7rrm-v45f-jp64 MODERATE: Nokogiri updates packaged dependency on libxml2 from 2.9.10 to 2.9.12
+    - GHSA-8678-w3jw-xfc2 LOW: Nokogiri: XML::Schema on JRuby allows network requests when NONET is set, bypassing CVE-2020-26247
+    - GHSA-882p-jqgm-f45g MODERATE: Uncontrolled resource consumption in nokogiri
+    - GHSA-8c56-cpmw-89x7 HIGH: Out-of-bounds read in nokogiri
+    - GHSA-9cv2-cfxc-v4v2 LOW: Nokogiri: Null Pointer Dereference calling methods on uninitialized wrapper classes
+    - GHSA-c4rq-3m3g-8wgx HIGH: Nokogiri CSS selector tokenizer has regular expression backtracking
+    - GHSA-cf46-6xxh-pc75 HIGH: libxslt Type Confusion vulnerability that affects Nokogiri
+    - GHSA-cgx6-hpwq-fhv5 HIGH: Integer Overflow or Wraparound in libxml2 affects Nokogiri
+    - GHSA-cr5j-953j-xw5p CRITICAL: Nokogiri Command Injection Vulnerability
+    - GHSA-crjr-9rc5-ghw8 HIGH: Nokogiri Inefficient Regular Expression Complexity
+    - GHSA-fq42-c5rg-92c2 HIGH: Vulnerable dependencies in Nokogiri
+    - GHSA-fr52-4hqw-p27f CRITICAL: Nokogiri does not forbid namespace nodes in XPointer ranges
+    - GHSA-gx8x-g87m-h5q6 HIGH: Denial of Service (DoS) in Nokogiri on JRuby
+    - GHSA-jc36-42cf-vqwj HIGH: Nokogiri affected by zlib's Out-of-bounds Write vulnerability
+    - GHSA-jmhh-w7xp-wg39 MODERATE: Nokogiri vulnerable to DoS while parsing XML entities
+    - GHSA-jw9f-hh49-cvp9 HIGH: Nokogiri contains libxml Out-of-bounds Write vulnerability
+    - GHSA-mrxw-mxhj-p664 HIGH: Nokogiri updates packaged libxslt to v1.1.43 to resolve multiple CVEs
+    - GHSA-p67v-3w7g-wjg7 LOW: Nokogiri: Possible Use-After-Free when directly using `NokogirI::XML::XPathContext` beyond document lifetime
+    - GHSA-pf6m-fxpq-fg8v HIGH: Nokogiri implementation of libxslt lacks integer overflow checks
+    - GHSA-phwj-rprq-35pp LOW: Nokogiri: Possible Use-After-Free when setting an attribute value via `Nokogiri::XML::Attr#value=` or `#content=`
+    - GHSA-pxvg-2qj5-37jq MODERATE: Nokogiri updates packaged libxml2 to v2.10.4 to resolve multiple CVEs
+    - GHSA-qxcg-xjjg-66mj CRITICAL: Nokogiri vulnerable to libxslt protection mechanism bypass
+    - GHSA-r58r-74gx-6wx3 HIGH: Nokogiri gem, via libxml, is affected by DoS vulnerabilities
+    - GHSA-r95h-9x8f-r3f7 LOW: Nokogiri updates packaged libxml2 to v2.12.7 to resolve CVE-2024-34459
+    - GHSA-v2fc-qm4h-8hqv MODERATE: Nokogiri XSLT transform has a memory leak
+    - GHSA-v4f8-2847-rwm7 HIGH: Nokogiri Implements libxml2 version vulnerable to use-after-free
+    - GHSA-v6gp-9mmm-c6p5 HIGH: Out-of-bounds Write in zlib affects Nokogiri
+    - GHSA-v995-44v6-5fqm LOW: JRuby: NONET is bypassed for external DTDs and entities when the systemId uses a short-form IPv4 host
+    - GHSA-vmfx-gcfq-wvm2 HIGH: Nokogiri implementation of libxslt vulnerable to heap corruption
+    - GHSA-vr8q-g5c7-m54m MODERATE: Nokogiri::XML::Schema trusts input by default, exposing risk of XXE vulnerability
+    - GHSA-vvfq-8hwr-qm4m LOW: Nokogiri updates packaged libxml2 to 2.13.6 to resolve CVE-2025-24928 and CVE-2024-56171
+    - GHSA-wfpw-mmfh-qq69 LOW: Nokogiri: Possible Use-After-Free in XInclude Processing
+    - GHSA-wjv4-x9w8-wm3h LOW: Nokogiri: Possible Use-After-Free when setting `Document#root=` to an invalid node type
+    - GHSA-x2fm-93ww-ggvx HIGH: Nokogiri gem, via libxml, is affected by DoS vulnerabilities
+    - GHSA-x7rv-cr6v-4vm4 MODERATE: Cross-site Scripting in loofah
+    - GHSA-xc9x-jj77-9p9j MODERATE: Nokogiri update packaged libxml2 to v2.12.5 to resolve CVE-2024-25062
+    - GHSA-xh29-r2w5-wx8m HIGH: Nokogiri Improperly Handles Unexpected Data Type
+    - GHSA-xxx9-3xcr-gjj3 MODERATE: XML Injection in Xerces Java affects Nokogiri

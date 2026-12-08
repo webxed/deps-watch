@@ -1,4 +1,5 @@
 {
+  "audit": null,
   "errors": 0,
   "outdated": [
     {
@@ -91,6 +92,7 @@
           "aliases": [
             "RUSTSEC-2026-0097"
           ],
+          "fingerprint": "cargo:rand:RUSTSEC-2026-0097",
           "id": "GHSA-cq8v-f236-94qc",
           "severity": "LOW",
           "summary": "Rand is unsound with a custom logger using rand::rng()"

@@ -116,7 +116,7 @@
       "uses": [
         {
           "current": "1.12.0",
-          "latest": "1.22.1",
+          "latest": "1.22.2",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -127,7 +127,7 @@
       "uses": [
         {
           "current": "1.4.7",
-          "latest": "1.9.5",
+          "latest": "1.10.0",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -512,7 +512,7 @@
       "uses": [
         {
           "current": "1.11.1",
-          "latest": "1.13.0",
+          "latest": "1.13.1",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -770,7 +770,7 @@
       "uses": [
         {
           "current": "2.8.1",
-          "latest": "2.8.3",
+          "latest": "2.8.4",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -792,7 +792,7 @@
       "uses": [
         {
           "current": "3.8.6",
-          "latest": "3.16.3",
+          "latest": "3.17.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -814,7 +814,7 @@
       "uses": [
         {
           "current": "3.5.6",
-          "latest": "3.7.2",
+          "latest": "3.8.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -1149,7 +1149,7 @@
       "uses": [
         {
           "current": "0.14.9",
-          "latest": "0.14.10",
+          "latest": "0.14.12",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -1226,7 +1226,7 @@
       "uses": [
         {
           "current": "0.20.3",
-          "latest": "0.21.2",
+          "latest": "0.21.3",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -1237,7 +1237,7 @@
       "uses": [
         {
           "current": "2.1.2",
-          "latest": "2.1.3",
+          "latest": "2.1.4",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -1352,12 +1352,12 @@
       "uses": [
         {
           "current": "1.0.149",
-          "latest": "1.0.154",
+          "latest": "1.0.157",
           "project": "react/react@65cb72f3"
         },
         {
           "current": "1.0.149",
-          "latest": "1.0.154",
+          "latest": "1.0.157",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -1583,6 +1583,17 @@
         {
           "current": "2.0.18",
           "latest": "2.0.21",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "cargo",
+      "name": "tikv-jemallocator",
+      "uses": [
+        {
+          "current": "0.7.0",
+          "latest": "0.8.0",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -1868,7 +1879,7 @@
       "uses": [
         {
           "current": "152.2.0",
-          "latest": "158.0.0",
+          "latest": "158.1.0",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -1901,12 +1912,12 @@
       "uses": [
         {
           "current": "2.5.0",
-          "latest": "2.5.1",
+          "latest": "3.0.0",
           "project": "react/react@65cb72f3"
         },
         {
           "current": "2.5.0",
-          "latest": "2.5.1",
+          "latest": "3.0.0",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -1928,7 +1939,7 @@
       "uses": [
         {
           "current": "0.20.3",
-          "latest": "0.21.2",
+          "latest": "0.21.3",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -1939,7 +1950,7 @@
       "uses": [
         {
           "current": "8.0.0",
-          "latest": "8.0.6",
+          "latest": "8.0.7",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -2044,6 +2055,28 @@
       ]
     },
     {
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan-symfony",
+      "uses": [
+        {
+          "current": "1.4.16",
+          "latest": "2.1.3",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
+      "ecosystem": "composer",
+      "name": "symfony/phpunit-bridge",
+      "uses": [
+        {
+          "current": "7.3.4",
+          "latest": "8.2.0",
+          "project": "composer/composer@591c7d86"
+        }
+      ]
+    },
+    {
       "ecosystem": "go",
       "name": "github.com/TheTitanrain/w32",
       "uses": [
@@ -2082,7 +2115,7 @@
       "uses": [
         {
           "current": "v1.15.4",
-          "latest": "v1.15.5",
+          "latest": "v1.16.0",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -2265,17 +2298,6 @@
     },
     {
       "ecosystem": "go",
-      "name": "github.com/mattn/go-localereader",
-      "uses": [
-        {
-          "current": "v0.0.2-0.20220822084737-6bae6c923850",
-          "latest": "v0.0.1",
-          "project": "ollama/ollama@e0e73013"
-        }
-      ]
-    },
-    {
-      "ecosystem": "go",
       "name": "github.com/mattn/go-runewidth",
       "uses": [
         {
@@ -2353,17 +2375,6 @@
     },
     {
       "ecosystem": "go",
-      "name": "github.com/tree-sitter/go-tree-sitter",
-      "uses": [
-        {
-          "current": "v0.25.0",
-          "latest": "v0.24.0",
-          "project": "ollama/ollama@e0e73013"
-        }
-      ]
-    },
-    {
-      "ecosystem": "go",
       "name": "github.com/xo/terminfo",
       "uses": [
         {
@@ -2408,11 +2419,22 @@
     },
     {
       "ecosystem": "go",
+      "name": "golang.org/x/crypto",
+      "uses": [
+        {
+          "current": "v0.59.0",
+          "latest": "v0.60.0",
+          "project": "ollama/ollama@e0e73013"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
       "name": "golang.org/x/exp",
       "uses": [
         {
           "current": "v0.0.0-20250218142911-aa4b98e5adaa",
-          "latest": "v0.0.0-20261201173642-769317750722",
+          "latest": "v0.0.0-20261206190424-7640f1e0f9bf",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -2436,17 +2458,6 @@
           "current": "v0.42.0",
           "latest": "v0.43.0",
           "project": "ollama/ollama@e0e73013"
-        }
-      ]
-    },
-    {
-      "ecosystem": "maven",
-      "name": "com.android.tools.build:gradle",
-      "uses": [
-        {
-          "current": "9.3.1",
-          "latest": "2.3.0",
-          "project": "flutter/flutter@035109aa"
         }
       ]
     },
@@ -3095,17 +3106,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "@docusaurus/module-type-aliases",
-      "uses": [
-        {
-          "current": "2.0.0-rc.1",
-          "latest": "3.10.2",
-          "project": "excalidraw/excalidraw@6515c7d2"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
       "name": "@docusaurus/preset-classic",
       "uses": [
         {
@@ -3232,17 +3232,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "@modelcontextprotocol/conformance",
-      "uses": [
-        {
-          "current": "49103de6ed70804e940637bf3e9e29e4a3f54e64",
-          "latest": "0.1.16",
-          "project": "openai/codex@5a118783"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
       "name": "@modelcontextprotocol/sdk",
       "uses": [
         {
@@ -3254,17 +3243,6 @@
           "current": "1.24.0",
           "latest": "1.32.2",
           "project": "openai/codex@5a118783"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
-      "name": "@monaco-editor/react",
-      "uses": [
-        {
-          "current": "4.8.0-rc.2",
-          "latest": "4.7.0",
-          "project": "react/react@65cb72f3"
         }
       ]
     },
@@ -3340,7 +3318,7 @@
       "uses": [
         {
           "current": "24.0.1",
-          "latest": "29.0.3",
+          "latest": "29.1.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -3384,7 +3362,7 @@
       "uses": [
         {
           "current": "9.0.1",
-          "latest": "11.23.0",
+          "latest": "11.24.0",
           "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
@@ -3406,7 +3384,7 @@
       "uses": [
         {
           "current": "9.0.14",
-          "latest": "11.0.2",
+          "latest": "11.0.3",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3417,7 +3395,7 @@
       "uses": [
         {
           "current": "9.0.14",
-          "latest": "11.0.2",
+          "latest": "11.0.3",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3428,7 +3406,7 @@
       "uses": [
         {
           "current": "9.0.14",
-          "latest": "11.0.2",
+          "latest": "11.0.3",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3439,7 +3417,7 @@
       "uses": [
         {
           "current": "9.0.14",
-          "latest": "11.0.2",
+          "latest": "11.0.3",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3450,7 +3428,7 @@
       "uses": [
         {
           "current": "9.0.14",
-          "latest": "11.0.2",
+          "latest": "11.0.3",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3494,7 +3472,7 @@
       "uses": [
         {
           "current": "5.80.7",
-          "latest": "5.108.4",
+          "latest": "5.108.7",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3505,7 +3483,7 @@
       "uses": [
         {
           "current": "1.120.20",
-          "latest": "1.170.46",
+          "latest": "1.171.0",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3516,7 +3494,7 @@
       "uses": [
         {
           "current": "1.120.20",
-          "latest": "1.167.4",
+          "latest": "1.167.5",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3527,7 +3505,7 @@
       "uses": [
         {
           "current": "1.120.20",
-          "latest": "1.170.0",
+          "latest": "1.170.1",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -3862,7 +3840,7 @@
       "uses": [
         {
           "current": "6.21.0",
-          "latest": "8.74.0",
+          "latest": "8.75.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -3873,7 +3851,7 @@
       "uses": [
         {
           "current": "6.21.0",
-          "latest": "8.74.0",
+          "latest": "8.75.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -4059,17 +4037,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "babel-core",
-      "uses": [
-        {
-          "current": "7.0.0-bridge",
-          "latest": "6.26.3",
-          "project": "react/react@65cb72f3"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
       "name": "babel-eslint",
       "uses": [
         {
@@ -4217,7 +4184,7 @@
       "uses": [
         {
           "current": "3.1.0",
-          "latest": "3.2.3",
+          "latest": "3.2.4",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -4458,7 +4425,7 @@
       "uses": [
         {
           "current": "5.0.0",
-          "latest": "5.0.1",
+          "latest": "6.0.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -4504,17 +4471,6 @@
           "current": "3.5.0",
           "latest": "9.0.0",
           "project": "react/react@65cb72f3"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
-      "name": "docusaurus-plugin-sass",
-      "uses": [
-        {
-          "current": "0.2.3",
-          "latest": "0.2.7",
-          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -4648,7 +4604,7 @@
       "uses": [
         {
           "current": "15.5.2",
-          "latest": "16.5.0",
+          "latest": "16.5.1",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -4659,17 +4615,17 @@
       "uses": [
         {
           "current": "6.9.0",
-          "latest": "10.1.9",
+          "latest": "10.2.0",
           "project": "react/react@65cb72f3"
         },
         {
           "current": "9.1.2",
-          "latest": "10.1.9",
+          "latest": "10.2.0",
           "project": "openai/codex@5a118783"
         },
         {
           "current": "8.5.0",
-          "latest": "10.1.9",
+          "latest": "10.2.0",
           "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
@@ -4807,17 +4763,6 @@
     },
     {
       "ecosystem": "npm",
-      "name": "eslint-plugin-react-hooks-published",
-      "uses": [
-        {
-          "current": "5.2.0",
-          "latest": "0.0.1-security",
-          "project": "react/react@65cb72f3"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
       "name": "eslint-plugin-react-refresh",
       "uses": [
         {
@@ -4833,30 +4778,8 @@
       "uses": [
         {
           "current": "9.0.14",
-          "latest": "11.0.2",
+          "latest": "11.0.3",
           "project": "ollama/ollama@e0e73013"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
-      "name": "eslint-v7",
-      "uses": [
-        {
-          "current": "7.7.0",
-          "latest": "0.0.1-security",
-          "project": "react/react@65cb72f3"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
-      "name": "eslint-v9",
-      "uses": [
-        {
-          "current": "9.0.0",
-          "latest": "0.0.1-security",
-          "project": "react/react@65cb72f3"
         }
       ]
     },
@@ -4877,7 +4800,7 @@
       "uses": [
         {
           "current": "3.1.7",
-          "latest": "6.2.8",
+          "latest": "6.2.9",
           "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
@@ -4943,7 +4866,7 @@
       "uses": [
         {
           "current": "0.317.0",
-          "latest": "0.344.0",
+          "latest": "0.346.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -4954,7 +4877,7 @@
       "uses": [
         {
           "current": "2.317.0",
-          "latest": "2.344.0",
+          "latest": "2.346.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -4965,7 +4888,7 @@
       "uses": [
         {
           "current": "2.1.2",
-          "latest": "4.1.4",
+          "latest": "6.0.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -4987,7 +4910,7 @@
       "uses": [
         {
           "current": "12.17.0",
-          "latest": "14.14.0",
+          "latest": "15.0.2",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -5009,7 +4932,7 @@
       "uses": [
         {
           "current": "7.1.6",
-          "latest": "15.0.0",
+          "latest": "15.0.2",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -5042,7 +4965,7 @@
       "uses": [
         {
           "current": "20230206.0.0",
-          "latest": "20261201.0.0",
+          "latest": "20261202.0.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -5207,7 +5130,7 @@
       "uses": [
         {
           "current": "8.1.2",
-          "latest": "14.3.1",
+          "latest": "15.0.0",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -5409,7 +5332,7 @@
       "uses": [
         {
           "current": "12.3.7",
-          "latest": "17.6.3",
+          "latest": "17.7.0",
           "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
@@ -5475,7 +5398,7 @@
       "uses": [
         {
           "current": "3.0.4",
-          "latest": "11.0.10",
+          "latest": "11.0.11",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -5568,13 +5491,8 @@
       "uses": [
         {
           "current": "15.5.9",
-          "latest": "16.5.0",
+          "latest": "16.5.1",
           "project": "react/react@65cb72f3"
-        },
-        {
-          "current": "14.1",
-          "latest": "16.5.0",
-          "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
     },
@@ -5901,7 +5819,7 @@
       "uses": [
         {
           "current": "1.4.3",
-          "latest": "1.8.1",
+          "latest": "1.8.4",
           "project": "excalidraw/excalidraw@6515c7d2"
         }
       ]
@@ -5923,7 +5841,7 @@
       "uses": [
         {
           "current": "6.9.16",
-          "latest": "6.11.2",
+          "latest": "6.11.3",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -5946,28 +5864,6 @@
           "current": "19.0.0",
           "latest": "19.3.1",
           "project": "excalidraw/excalidraw@6515c7d2"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
-      "name": "react-15",
-      "uses": [
-        {
-          "current": "15",
-          "latest": "0.2.1",
-          "project": "react/react@65cb72f3"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
-      "name": "react-17",
-      "uses": [
-        {
-          "current": "17",
-          "latest": "0.0.1",
-          "project": "react/react@65cb72f3"
         }
       ]
     },
@@ -6020,7 +5916,7 @@
       "uses": [
         {
           "current": "3.1.3",
-          "latest": "6.1.6",
+          "latest": "6.1.7",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -6141,7 +6037,7 @@
       "uses": [
         {
           "current": "1.8.10",
-          "latest": "2.5.4",
+          "latest": "2.5.5",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -6223,7 +6119,7 @@
       "uses": [
         {
           "current": "3.29.5",
-          "latest": "4.69.3",
+          "latest": "4.70.1",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -6313,22 +6209,6 @@
           "current": "12.3.0",
           "latest": "17.1.1",
           "project": "react/react@65cb72f3"
-        },
-        {
-          "current": "10.4.1",
-          "latest": "17.1.1",
-          "project": "excalidraw/excalidraw@6515c7d2"
-        }
-      ]
-    },
-    {
-      "ecosystem": "npm",
-      "name": "scheduler-0-13",
-      "uses": [
-        {
-          "current": "0.13.0",
-          "latest": "0.0.1-security",
-          "project": "react/react@65cb72f3"
         }
       ]
     },
@@ -6415,7 +6295,7 @@
       "uses": [
         {
           "current": "9.0.14",
-          "latest": "11.0.2",
+          "latest": "11.0.3",
           "project": "ollama/ollama@e0e73013"
         }
       ]
@@ -6571,17 +6451,17 @@
       "uses": [
         {
           "current": "8.34.0",
-          "latest": "8.74.0",
+          "latest": "8.75.0",
           "project": "ollama/ollama@e0e73013"
         },
         {
           "current": "8.16.0",
-          "latest": "8.74.0",
+          "latest": "8.75.0",
           "project": "react/react@65cb72f3"
         },
         {
           "current": "8.45.0",
-          "latest": "8.74.0",
+          "latest": "8.75.0",
           "project": "openai/codex@5a118783"
         }
       ]
@@ -6592,7 +6472,7 @@
       "uses": [
         {
           "current": "5.28.4",
-          "latest": "8.14.0",
+          "latest": "8.14.1",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -6828,7 +6708,7 @@
       "uses": [
         {
           "current": "5.1.1",
-          "latest": "7.3.1",
+          "latest": "7.3.3",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -6839,7 +6719,7 @@
       "uses": [
         {
           "current": "5.3.4",
-          "latest": "8.6.3",
+          "latest": "8.7.4",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -6850,7 +6730,7 @@
       "uses": [
         {
           "current": "5.2.7",
-          "latest": "6.1.0",
+          "latest": "6.2.1",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -6927,7 +6807,7 @@
       "uses": [
         {
           "current": "15.3.1",
-          "latest": "18.2.0",
+          "latest": "18.2.1",
           "project": "react/react@65cb72f3"
         }
       ]
@@ -6972,28 +6852,6 @@
     },
     {
       "ecosystem": "nuget",
-      "name": "AdaptiveCards.ObjectModel.WinUI3",
-      "uses": [
-        {
-          "current": "2.0.2-beta",
-          "latest": "1.0.0",
-          "project": "microsoft/PowerToys@fbf32347"
-        }
-      ]
-    },
-    {
-      "ecosystem": "nuget",
-      "name": "AdaptiveCards.Rendering.WinUI3",
-      "uses": [
-        {
-          "current": "2.2.4-beta",
-          "latest": "1.0.2",
-          "project": "microsoft/PowerToys@fbf32347"
-        }
-      ]
-    },
-    {
-      "ecosystem": "nuget",
       "name": "CommunityToolkit.Common",
       "uses": [
         {
@@ -7005,33 +6863,99 @@
     },
     {
       "ecosystem": "nuget",
-      "name": "CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock",
-      "uses": [
-        {
-          "current": "0.1.261027-build.2704",
-          "latest": "0.1.251217-build.2433",
-          "project": "microsoft/PowerToys@fbf32347"
-        }
-      ]
-    },
-    {
-      "ecosystem": "nuget",
-      "name": "CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView",
-      "uses": [
-        {
-          "current": "0.1.261027-build.2704",
-          "latest": "0.1.251217-build.2433",
-          "project": "microsoft/PowerToys@fbf32347"
-        }
-      ]
-    },
-    {
-      "ecosystem": "nuget",
       "name": "CommunityToolkit.Mvvm",
       "uses": [
         {
           "current": "8.4.0",
           "latest": "8.4.2",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Animations",
+      "uses": [
+        {
+          "current": "8.2.251219",
+          "latest": "8.3.261203",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Collections",
+      "uses": [
+        {
+          "current": "8.2.251219",
+          "latest": "8.3.261203",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Controls.Primitives",
+      "uses": [
+        {
+          "current": "8.2.251219",
+          "latest": "8.3.261203",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Controls.Segmented",
+      "uses": [
+        {
+          "current": "8.2.251219",
+          "latest": "8.3.261203",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Controls.SettingsControls",
+      "uses": [
+        {
+          "current": "8.2.251219",
+          "latest": "8.3.261203",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Controls.Sizers",
+      "uses": [
+        {
+          "current": "8.2.251219",
+          "latest": "8.3.261203",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Converters",
+      "uses": [
+        {
+          "current": "8.2.251219",
+          "latest": "8.3.261203",
+          "project": "microsoft/PowerToys@fbf32347"
+        }
+      ]
+    },
+    {
+      "ecosystem": "nuget",
+      "name": "CommunityToolkit.WinUI.Extensions",
+      "uses": [
+        {
+          "current": "8.2.251219",
+          "latest": "8.3.261203",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7273,7 +7197,7 @@
       "uses": [
         {
           "current": "1.71.0",
-          "latest": "1.82.0",
+          "latest": "1.83.0",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7284,7 +7208,7 @@
       "uses": [
         {
           "current": "1.71.0-beta",
-          "latest": "1.82.0-beta",
+          "latest": "1.83.0-beta",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7295,7 +7219,7 @@
       "uses": [
         {
           "current": "1.71.0-alpha",
-          "latest": "1.82.0-alpha",
+          "latest": "1.83.0-alpha",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7306,7 +7230,7 @@
       "uses": [
         {
           "current": "1.71.0-alpha",
-          "latest": "1.82.0-alpha",
+          "latest": "1.83.0-alpha",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7317,7 +7241,7 @@
       "uses": [
         {
           "current": "1.71.0-alpha",
-          "latest": "1.82.0-alpha",
+          "latest": "1.83.0-alpha",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7548,7 +7472,7 @@
       "uses": [
         {
           "current": "4.1.0",
-          "latest": "6.3.1",
+          "latest": "6.4.1",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7713,7 +7637,7 @@
       "uses": [
         {
           "current": "22.0.13",
-          "latest": "23.1.0",
+          "latest": "23.1.1",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7724,7 +7648,7 @@
       "uses": [
         {
           "current": "22.0.13",
-          "latest": "23.1.0",
+          "latest": "23.1.1",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7845,7 +7769,7 @@
       "uses": [
         {
           "current": "16.3.0",
-          "latest": "18.1.0",
+          "latest": "18.1.1",
           "project": "microsoft/PowerToys@fbf32347"
         }
       ]
@@ -7951,11 +7875,33 @@
     },
     {
       "ecosystem": "pub",
+      "name": "cupertino_ui",
+      "uses": [
+        {
+          "current": "1.1.7",
+          "latest": "1.1.8",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "dds",
+      "uses": [
+        {
+          "current": "5.4.0",
+          "latest": "6.0.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
       "name": "devtools_shared",
       "uses": [
         {
           "current": "13.1.0",
-          "latest": "14.0.0",
+          "latest": "15.0.0",
           "project": "flutter/flutter@035109aa"
         }
       ]
@@ -8065,7 +8011,7 @@
       "uses": [
         {
           "current": "1.11.1",
-          "latest": "1.12.0",
+          "latest": "1.13.0",
           "project": "flutter/flutter@035109aa"
         }
       ]
@@ -8098,7 +8044,29 @@
       "uses": [
         {
           "current": "7.1.0",
-          "latest": "7.2.0",
+          "latest": "7.3.0",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "shelf_packages_handler",
+      "uses": [
+        {
+          "current": "3.0.2",
+          "latest": "3.0.3",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "shelf_static",
+      "uses": [
+        {
+          "current": "1.2.0",
+          "latest": "1.2.1",
           "project": "flutter/flutter@035109aa"
         }
       ]
@@ -8109,7 +8077,7 @@
       "uses": [
         {
           "current": "0.5.3",
-          "latest": "0.5.3+1",
+          "latest": "0.5.4",
           "project": "flutter/flutter@035109aa"
         }
       ]
@@ -8132,6 +8100,17 @@
         {
           "current": "0.3.1",
           "latest": "0.3.2",
+          "project": "flutter/flutter@035109aa"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "test_api",
+      "uses": [
+        {
+          "current": "0.7.15",
+          "latest": "0.7.16",
           "project": "flutter/flutter@035109aa"
         }
       ]
@@ -8208,8 +8187,19 @@
       "uses": [
         {
           "current": "1.0.8",
-          "latest": "1.0.11",
+          "latest": "1.0.12",
           "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "certifi",
+      "uses": [
+        {
+          "current": "2026.10.19",
+          "latest": "2026.11.20",
+          "project": "yt-dlp/yt-dlp@2cae166f"
         }
       ]
     },
@@ -8226,12 +8216,221 @@
     },
     {
       "ecosystem": "pypi",
+      "name": "packaging",
+      "uses": [
+        {
+          "current": "26.2",
+          "latest": "26.4",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pydantic",
+      "uses": [
+        {
+          "current": "2.12",
+          "latest": "2.14.4",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "pytest",
+      "uses": [
+        {
+          "current": "8.0",
+          "latest": "9.2.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "requests",
+      "uses": [
+        {
+          "current": "2.32.2",
+          "latest": "2.34.2",
+          "project": "yt-dlp/yt-dlp@2cae166f"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "ruff",
+      "uses": [
+        {
+          "current": "0.15.8",
+          "latest": "0.17.6",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "urllib3",
+      "uses": [
+        {
+          "current": "2.0.2",
+          "latest": "2.8.0",
+          "project": "yt-dlp/yt-dlp@2cae166f"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
       "name": "uv",
       "uses": [
         {
           "current": "0.13.5",
-          "latest": "0.13.12",
+          "latest": "0.13.13",
           "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "websockets",
+      "uses": [
+        {
+          "current": "13.0",
+          "latest": "17.4",
+          "project": "yt-dlp/yt-dlp@2cae166f"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "yt-dlp-ejs",
+      "uses": [
+        {
+          "current": "0.8.0",
+          "latest": "0.9.0",
+          "project": "yt-dlp/yt-dlp@2cae166f"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pypi",
+      "name": "zstandard",
+      "uses": [
+        {
+          "current": "0.23",
+          "latest": "0.26.0",
+          "project": "openai/codex@5a118783"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "childprocess",
+      "uses": [
+        {
+          "current": "5",
+          "latest": "5.1.0",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "falcon",
+      "uses": [
+        {
+          "current": "0.40",
+          "latest": "0.57.0",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "hamlit",
+      "uses": [
+        {
+          "current": "3",
+          "latest": "4.0.0",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "minitest",
+      "uses": [
+        {
+          "current": "5.0",
+          "latest": "6.1.0",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "nokogiri",
+      "uses": [
+        {
+          "current": "1.5.0",
+          "latest": "1.19.7",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "pandoc-ruby",
+      "uses": [
+        {
+          "current": "2.0.2",
+          "latest": "2.1.10",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "rake",
+      "uses": [
+        {
+          "current": "12.3.3",
+          "latest": "13.4.2",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "rspec",
+      "uses": [
+        {
+          "current": "3",
+          "latest": "3.13.2",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "rubocop",
+      "uses": [
+        {
+          "current": "1.32.0",
+          "latest": "1.93.0",
+          "project": "sinatra/sinatra@2e3f7913"
+        }
+      ]
+    },
+    {
+      "ecosystem": "ruby",
+      "name": "slim",
+      "uses": [
+        {
+          "current": "5",
+          "latest": "5.2.2",
+          "project": "sinatra/sinatra@2e3f7913"
         }
       ]
     }
@@ -8239,7 +8438,7 @@
   "projects": [
     {
       "errors": 0,
-      "outdated": 80,
+      "outdated": 84,
       "project": "microsoft/PowerToys@fbf32347",
       "security": 1,
       "security_errors": 0,
@@ -8249,7 +8448,7 @@
     },
     {
       "errors": 15,
-      "outdated": 41,
+      "outdated": 45,
       "project": "flutter/flutter@035109aa",
       "security": 2,
       "security_errors": 0,
@@ -8259,7 +8458,7 @@
     },
     {
       "errors": 1,
-      "outdated": 81,
+      "outdated": 80,
       "project": "ollama/ollama@e0e73013",
       "security": 7,
       "security_errors": 0,
@@ -8279,41 +8478,61 @@
     },
     {
       "errors": 9,
-      "outdated": 286,
+      "outdated": 278,
       "project": "react/react@65cb72f3",
-      "security": 31,
+      "security": 33,
       "security_errors": 0,
       "timed_out": false,
       "total": 362,
       "unused": 0
     },
     {
-      "errors": 0,
-      "outdated": 0,
-      "project": "yt-dlp/yt-dlp@2cae166f",
-      "security": 0,
+      "errors": 33,
+      "outdated": 2,
+      "project": "composer/composer@591c7d86",
+      "security": 1,
       "security_errors": 0,
       "timed_out": false,
-      "total": 0,
+      "total": 36,
       "unused": 0
     },
     {
       "errors": 0,
-      "outdated": 197,
-      "project": "openai/codex@5a118783",
-      "security": 10,
+      "outdated": 5,
+      "project": "yt-dlp/yt-dlp@2cae166f",
+      "security": 2,
       "security_errors": 0,
       "timed_out": false,
-      "total": 264,
+      "total": 5,
+      "unused": 0
+    },
+    {
+      "errors": 0,
+      "outdated": 10,
+      "project": "sinatra/sinatra@2e3f7913",
+      "security": 1,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 11,
+      "unused": 0
+    },
+    {
+      "errors": 0,
+      "outdated": 202,
+      "project": "openai/codex@5a118783",
+      "security": 12,
+      "security_errors": 0,
+      "timed_out": false,
+      "total": 269,
       "unused": 0
     },
     {
       "errors": 1,
-      "outdated": 91,
+      "outdated": 87,
       "project": "excalidraw/excalidraw@6515c7d2",
-      "security": 6,
+      "security": 0,
       "security_errors": 0,
-      "timed_out": false,
+      "timed_out": true,
       "total": 116,
       "unused": 0
     }
@@ -9295,6 +9514,2524 @@
           "version": "3.25.0"
         }
       ]
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "advisory": "RUSTSEC-2026-0543",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:chrono:RUSTSEC-2026-0543",
+      "package": "chrono",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": null,
+      "summary": "chrono is unmaintained"
+    },
+    {
+      "advisory": "GHSA-q54r-jf2p-rfr2",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:gix:GHSA-q54r-jf2p-rfr2",
+      "package": "gix",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "HIGH",
+      "summary": "gitoxide gix: untrusted .git/config disables filesystem .git-protection path checks via unfiltered protect_options()"
+    },
+    {
+      "advisory": "CVE-2026-25537",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:jsonwebtoken:CVE-2026-25537",
+      "package": "jsonwebtoken",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "MODERATE",
+      "summary": "jsonwebtoken has Type Confusion that leads to potential authorization bypass"
+    },
+    {
+      "advisory": "CVE-2026-48504",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:opentelemetry_sdk:CVE-2026-48504",
+      "package": "opentelemetry_sdk",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "MODERATE",
+      "summary": "opentelemetry_sdk has unbounded memory allocation in W3C Baggage propagation"
+    },
+    {
+      "advisory": "RUSTSEC-2026-0097",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:rand:RUSTSEC-2026-0097",
+      "package": "rand",
+      "projects": [
+        "krahets/hello-algo@e6bd76fb"
+      ],
+      "severity": "LOW",
+      "summary": "Rand is unsound with a custom logger using rand::rng()"
+    },
+    {
+      "advisory": "RUSTSEC-2026-0486",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:rustix:RUSTSEC-2026-0486",
+      "package": "rustix",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": null,
+      "summary": "xattr functions mark unwritten bytes as initialized when given a zero-length buffer"
+    },
+    {
+      "advisory": "RUSTSEC-2026-0649",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:serde_json:RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "projects": [
+        "react/react@65cb72f3",
+        "openai/codex@5a118783"
+      ],
+      "severity": null,
+      "summary": "Deserializing RawValue from Map skips JSON validation"
+    },
+    {
+      "advisory": "RUSTSEC-2026-0650",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:serde_json:RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "projects": [
+        "react/react@65cb72f3",
+        "openai/codex@5a118783"
+      ],
+      "severity": null,
+      "summary": "Parsing Value from untrusted input can overflow stack"
+    },
+    {
+      "advisory": "RUSTSEC-2026-0659",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:serde_json:RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "projects": [
+        "react/react@65cb72f3",
+        "openai/codex@5a118783"
+      ],
+      "severity": null,
+      "summary": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
+    },
+    {
+      "advisory": "GHSA-7gcf-g7xr-8hxj",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:serde_with:GHSA-7gcf-g7xr-8hxj",
+      "package": "serde_with",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "MODERATE",
+      "summary": "serde_with: KeyValueMap serialization panics on empty sequence or map entries"
+    },
+    {
+      "advisory": "GHSA-3pv8-6f4r-ffg2",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:tar:GHSA-3pv8-6f4r-ffg2",
+      "package": "tar",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "MODERATE",
+      "summary": "tar has a PAX header desynchronization issue"
+    },
+    {
+      "advisory": "RUSTSEC-2026-0386",
+      "ecosystem": "cargo",
+      "fingerprint": "cargo:tokio:RUSTSEC-2026-0386",
+      "package": "tokio",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": null,
+      "summary": "`AsyncFd::new` and related constructors violate I/O safety"
+    },
+    {
+      "advisory": "CVE-2026-24765",
+      "ecosystem": "composer",
+      "fingerprint": "composer:phpunit/phpunit:CVE-2026-24765",
+      "package": "phpunit/phpunit",
+      "projects": [
+        "composer/composer@591c7d86"
+      ],
+      "severity": "HIGH",
+      "summary": "PHPUnit Vulnerable to Unsafe Deserialization in PHPT Code Coverage Handling"
+    },
+    {
+      "advisory": "CVE-2020-8908",
+      "ecosystem": "maven",
+      "fingerprint": "maven:com.google.guava:guava:CVE-2020-8908",
+      "package": "com.google.guava:guava",
+      "projects": [
+        "flutter/flutter@035109aa"
+      ],
+      "severity": "LOW",
+      "summary": "Information Disclosure in Guava"
+    },
+    {
+      "advisory": "CVE-2023-2976",
+      "ecosystem": "maven",
+      "fingerprint": "maven:com.google.guava:guava:CVE-2023-2976",
+      "package": "com.google.guava:guava",
+      "projects": [
+        "flutter/flutter@035109aa"
+      ],
+      "severity": "MODERATE",
+      "summary": "Guava vulnerable to insecure use of temporary directory"
+    },
+    {
+      "advisory": "CVE-2026-102554",
+      "ecosystem": "maven",
+      "fingerprint": "maven:com.google.guava:guava:CVE-2026-102554",
+      "package": "com.google.guava:guava",
+      "projects": [
+        "flutter/flutter@035109aa"
+      ],
+      "severity": "HIGH",
+      "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation"
+    },
+    {
+      "advisory": "CVE-2026-53914",
+      "ecosystem": "maven",
+      "fingerprint": "maven:org.jetbrains.kotlin:kotlin-gradle-plugin:CVE-2026-53914",
+      "package": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "projects": [
+        "flutter/flutter@035109aa"
+      ],
+      "severity": "MODERATE",
+      "summary": "JetBrains Kotlin: Unsafe Deserialization in Kotlin Build Cache Enables Code Execution"
+    },
+    {
+      "advisory": "CVE-2026-49356",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@babel/core:CVE-2026-49356",
+      "package": "@babel/core",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "@babel/core: Arbitrary File Read via sourceMappingURL Comment"
+    },
+    {
+      "advisory": "CVE-2023-45133",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@babel/traverse:CVE-2023-45133",
+      "package": "@babel/traverse",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Babel vulnerable to arbitrary code execution when compiling specifically crafted malicious code"
+    },
+    {
+      "advisory": "CVE-2025-66414",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2025-66414",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Model Context Protocol (MCP) TypeScript SDK does not enable DNS rebinding protection by default"
+    },
+    {
+      "advisory": "CVE-2026-0621",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-0621",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "react/react@65cb72f3",
+        "openai/codex@5a118783"
+      ],
+      "severity": "HIGH",
+      "summary": "Anthropic's MCP TypeScript SDK has a ReDoS vulnerability"
+    },
+    {
+      "advisory": "CVE-2026-104850",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-104850",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "HIGH",
+      "summary": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server"
+    },
+    {
+      "advisory": "CVE-2026-111767",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111767",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "HIGH",
+      "summary": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them"
+    },
+    {
+      "advisory": "CVE-2026-111768",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111768",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "react/react@65cb72f3",
+        "openai/codex@5a118783"
+      ],
+      "severity": "HIGH",
+      "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation"
+    },
+    {
+      "advisory": "CVE-2026-111769",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111769",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "react/react@65cb72f3",
+        "openai/codex@5a118783"
+      ],
+      "severity": "MODERATE",
+      "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies"
+    },
+    {
+      "advisory": "CVE-2026-111771",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111771",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "react/react@65cb72f3",
+        "openai/codex@5a118783"
+      ],
+      "severity": "MODERATE",
+      "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service"
+    },
+    {
+      "advisory": "CVE-2026-25536",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-25536",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "HIGH",
+      "summary": "@modelcontextprotocol/sdk has cross-client data leak via shared server/transport instance reuse"
+    },
+    {
+      "advisory": "GHSA-f897-62hf-6gxq",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@modelcontextprotocol/sdk:GHSA-f897-62hf-6gxq",
+      "package": "@modelcontextprotocol/sdk",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "HIGH",
+      "summary": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length"
+    },
+    {
+      "advisory": "CVE-2026-114125",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@storybook/addon-vitest:CVE-2026-114125",
+      "package": "@storybook/addon-vitest",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites"
+    },
+    {
+      "advisory": "CVE-2026-114126",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@storybook/addon-vitest:CVE-2026-114126",
+      "package": "@storybook/addon-vitest",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "HIGH",
+      "summary": "Storybook dev server vulnerable to code injection from the local network"
+    },
+    {
+      "advisory": "CVE-2026-53633",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@vitest/browser:CVE-2026-53633",
+      "package": "@vitest/browser",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Vitest Browser: Exposed Browser Mode API Can Proxy CDP and Overwrite Config Files, Leading to RCE"
+    },
+    {
+      "advisory": "CVE-2026-73653",
+      "ecosystem": "npm",
+      "fingerprint": "npm:@vitest/browser:CVE-2026-73653",
+      "package": "@vitest/browser",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "CRITICAL",
+      "summary": "@vitest/browser: Browser Mode provider commands bypass the file-access permission gate"
+    },
+    {
+      "advisory": "CVE-2024-45590",
+      "ecosystem": "npm",
+      "fingerprint": "npm:body-parser:CVE-2024-45590",
+      "package": "body-parser",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "body-parser vulnerable to denial of service when url encoding is enabled"
+    },
+    {
+      "advisory": "CVE-2026-111181",
+      "ecosystem": "npm",
+      "fingerprint": "npm:body-parser:CVE-2026-111181",
+      "package": "body-parser",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body"
+    },
+    {
+      "advisory": "CVE-2026-12590",
+      "ecosystem": "npm",
+      "fingerprint": "npm:body-parser:CVE-2026-12590",
+      "package": "body-parser",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement"
+    },
+    {
+      "advisory": "CVE-2026-73088",
+      "ecosystem": "npm",
+      "fingerprint": "npm:browserslist:CVE-2026-73088",
+      "package": "browserslist",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)"
+    },
+    {
+      "advisory": "CVE-2026-73089",
+      "ecosystem": "npm",
+      "fingerprint": "npm:browserslist:CVE-2026-73089",
+      "package": "browserslist",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM"
+    },
+    {
+      "advisory": "CVE-2020-7645",
+      "ecosystem": "npm",
+      "fingerprint": "npm:chrome-launcher:CVE-2020-7645",
+      "package": "chrome-launcher",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "CRITICAL",
+      "summary": "chrome-launcher subject to OS Command Injection"
+    },
+    {
+      "advisory": "CVE-2020-7760",
+      "ecosystem": "npm",
+      "fingerprint": "npm:codemirror:CVE-2020-7760",
+      "package": "codemirror",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Regular expression denial of service in codemirror"
+    },
+    {
+      "advisory": "CVE-2026-87776",
+      "ecosystem": "npm",
+      "fingerprint": "npm:compression:CVE-2026-87776",
+      "package": "compression",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "compression vulnerable to Denial of Service via memory leak on premature response close"
+    },
+    {
+      "advisory": "CVE-2026-137197",
+      "ecosystem": "npm",
+      "fingerprint": "npm:cross-spawn:CVE-2026-137197",
+      "package": "cross-spawn",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path"
+    },
+    {
+      "advisory": "CVE-2026-137198",
+      "ecosystem": "npm",
+      "fingerprint": "npm:cross-spawn:CVE-2026-137198",
+      "package": "cross-spawn",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote"
+    },
+    {
+      "advisory": "CVE-2026-137199",
+      "ecosystem": "npm",
+      "fingerprint": "npm:cross-spawn:CVE-2026-137199",
+      "package": "cross-spawn",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "CRITICAL",
+      "summary": "cross-spawn: Command injection on Windows when spawning batch files"
+    },
+    {
+      "advisory": "CVE-2026-24001",
+      "ecosystem": "npm",
+      "fingerprint": "npm:diff:CVE-2026-24001",
+      "package": "diff",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch"
+    },
+    {
+      "advisory": "CVE-2026-140391",
+      "ecosystem": "npm",
+      "fingerprint": "npm:dompurify:CVE-2026-140391",
+      "package": "dompurify",
+      "projects": [
+        "microsoft/PowerToys@fbf32347"
+      ],
+      "severity": "MODERATE",
+      "summary": "DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)"
+    },
+    {
+      "advisory": "CVE-2026-144292",
+      "ecosystem": "npm",
+      "fingerprint": "npm:dompurify:CVE-2026-144292",
+      "package": "dompurify",
+      "projects": [
+        "microsoft/PowerToys@fbf32347"
+      ],
+      "severity": "HIGH",
+      "summary": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed"
+    },
+    {
+      "advisory": "CVE-2026-102673",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-102673",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Electron drops inherited HTML sandbox restrictions for popups opened through OpenURLFromTab"
+    },
+    {
+      "advisory": "CVE-2026-102674",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-102674",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Electron: Windows opened from a sandboxed top-level document do not inherit its sandbox restrictions"
+    },
+    {
+      "advisory": "CVE-2026-102675",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-102675",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Electron: File and HTTP protocol handlers allow cross-origin reads without corsEnabled"
+    },
+    {
+      "advisory": "CVE-2026-102676",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-102676",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Electron: <webview> can enable Node.js integration in Web Workers despite embedder restrictions"
+    },
+    {
+      "advisory": "CVE-2026-113796",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-113796",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Electron: SameSite cookie restrictions are not applied to windows opened from links"
+    },
+    {
+      "advisory": "CVE-2026-113797",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-113797",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "Electron: Extension tabs.query returns tab URLs and titles without the tabs permission"
+    },
+    {
+      "advisory": "CVE-2026-113798",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-113798",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Electron: Pointer lock permission requests can be attributed to the wrong frame"
+    },
+    {
+      "advisory": "CVE-2026-113800",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-113800",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Electron: HID and USB permission checks can be attributed to the wrong origin"
+    },
+    {
+      "advisory": "CVE-2026-114121",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-114121",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Electron: openExternal permission requests can be attributed to the wrong origin"
+    },
+    {
+      "advisory": "CVE-2026-114122",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-114122",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "Electron: Frame subscription trusts GPU-supplied frame geometry"
+    },
+    {
+      "advisory": "CVE-2026-114124",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-114124",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "Electron: Off-screen rendering on macOS trusts GPU-supplied frame geometry"
+    },
+    {
+      "advisory": "CVE-2026-115570",
+      "ecosystem": "npm",
+      "fingerprint": "npm:electron:CVE-2026-115570",
+      "package": "electron",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Electron: Mitigation for compromised eMudhra intermediate certificates"
+    },
+    {
+      "advisory": "MAL-2025-191488",
+      "ecosystem": "npm",
+      "fingerprint": "npm:eslint-plugin-react-hooks-published:MAL-2025-191488",
+      "package": "eslint-plugin-react-hooks-published",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": null,
+      "summary": "Malicious code in eslint-plugin-react-hooks-published (npm)"
+    },
+    {
+      "advisory": "MAL-2024-9598",
+      "ecosystem": "npm",
+      "fingerprint": "npm:eslint-v7:MAL-2024-9598",
+      "package": "eslint-v7",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": null,
+      "summary": "Malicious code in eslint-v7 (npm)"
+    },
+    {
+      "advisory": "MAL-2025-653",
+      "ecosystem": "npm",
+      "fingerprint": "npm:eslint-v9:MAL-2025-653",
+      "package": "eslint-v9",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": null,
+      "summary": "Malicious code in eslint-v9 (npm)"
+    },
+    {
+      "advisory": "CVE-2024-29041",
+      "ecosystem": "npm",
+      "fingerprint": "npm:express:CVE-2024-29041",
+      "package": "express",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Express.js Open Redirect in malformed URLs"
+    },
+    {
+      "advisory": "CVE-2024-43796",
+      "ecosystem": "npm",
+      "fingerprint": "npm:express:CVE-2024-43796",
+      "package": "express",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "express vulnerable to XSS via response.redirect()"
+    },
+    {
+      "advisory": "CVE-2026-144291",
+      "ecosystem": "npm",
+      "fingerprint": "npm:glob:CVE-2026-144291",
+      "package": "glob",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces"
+    },
+    {
+      "advisory": "CVE-2025-32996",
+      "ecosystem": "npm",
+      "fingerprint": "npm:http-proxy-middleware:CVE-2025-32996",
+      "package": "http-proxy-middleware",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "http-proxy-middleware can call writeBody twice because \"else if\" is not used"
+    },
+    {
+      "advisory": "CVE-2025-32997",
+      "ecosystem": "npm",
+      "fingerprint": "npm:http-proxy-middleware:CVE-2025-32997",
+      "package": "http-proxy-middleware",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "http-proxy-middleware allows fixRequestBody to proceed even if bodyParser has failed"
+    },
+    {
+      "advisory": "CVE-2026-140102",
+      "ecosystem": "npm",
+      "fingerprint": "npm:http-proxy-middleware:CVE-2026-140102",
+      "package": "http-proxy-middleware",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)"
+    },
+    {
+      "advisory": "CVE-2026-55602",
+      "ecosystem": "npm",
+      "fingerprint": "npm:http-proxy-middleware:CVE-2026-55602",
+      "package": "http-proxy-middleware",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "http-proxy-middleware `router` host+path substring matching allows Host-header-driven backend routing bypass"
+    },
+    {
+      "advisory": "CVE-2026-103923",
+      "ecosystem": "npm",
+      "fingerprint": "npm:katex:CVE-2026-103923",
+      "package": "katex",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "LOW",
+      "summary": "KaTeX: Existing prototype pollution can bypass trust restrictions"
+    },
+    {
+      "advisory": "CVE-2017-16138",
+      "ecosystem": "npm",
+      "fingerprint": "npm:mime:CVE-2017-16138",
+      "package": "mime",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "mime Regular Expression Denial of Service when MIME lookup performed on untrusted user input"
+    },
+    {
+      "advisory": "CVE-2022-3517",
+      "ecosystem": "npm",
+      "fingerprint": "npm:minimatch:CVE-2022-3517",
+      "package": "minimatch",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "minimatch ReDoS vulnerability"
+    },
+    {
+      "advisory": "CVE-2026-26996",
+      "ecosystem": "npm",
+      "fingerprint": "npm:minimatch:CVE-2026-26996",
+      "package": "minimatch",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern"
+    },
+    {
+      "advisory": "CVE-2026-27903",
+      "ecosystem": "npm",
+      "fingerprint": "npm:minimatch:CVE-2026-27903",
+      "package": "minimatch",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments"
+    },
+    {
+      "advisory": "CVE-2026-27904",
+      "ecosystem": "npm",
+      "fingerprint": "npm:minimatch:CVE-2026-27904",
+      "package": "minimatch",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions"
+    },
+    {
+      "advisory": "CVE-2021-44906",
+      "ecosystem": "npm",
+      "fingerprint": "npm:minimist:CVE-2021-44906",
+      "package": "minimist",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Prototype Pollution in minimist"
+    },
+    {
+      "advisory": "CVE-2025-59471",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2025-59471",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration"
+    },
+    {
+      "advisory": "CVE-2026-119346",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-119346",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes"
+    },
+    {
+      "advisory": "CVE-2026-119347",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-119347",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: SVG rejection bypass in the image optimization"
+    },
+    {
+      "advisory": "CVE-2026-119348",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-119348",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses"
+    },
+    {
+      "advisory": "CVE-2026-27980",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-27980",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: Unbounded next/image disk cache growth can exhaust storage"
+    },
+    {
+      "advisory": "CVE-2026-29057",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-29057",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: HTTP request smuggling in rewrites"
+    },
+    {
+      "advisory": "CVE-2026-44572",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44572",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "Next.js's Middleware / Proxy redirects can be cache-poisoned"
+    },
+    {
+      "advisory": "CVE-2026-44573",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44573",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n"
+    },
+    {
+      "advisory": "CVE-2026-44574",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44574",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection"
+    },
+    {
+      "advisory": "CVE-2026-44575",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44575",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes"
+    },
+    {
+      "advisory": "CVE-2026-44576",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44576",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js vulnerable to cache poisoning in React Server Component responses"
+    },
+    {
+      "advisory": "CVE-2026-44577",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44577",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js has a Denial of Service in the Image Optimization API"
+    },
+    {
+      "advisory": "CVE-2026-44578",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44578",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades"
+    },
+    {
+      "advisory": "CVE-2026-44579",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44579",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components"
+    },
+    {
+      "advisory": "CVE-2026-44580",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44580",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input"
+    },
+    {
+      "advisory": "CVE-2026-44581",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44581",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces"
+    },
+    {
+      "advisory": "CVE-2026-44582",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-44582",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting"
+    },
+    {
+      "advisory": "CVE-2026-45109",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-45109",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up"
+    },
+    {
+      "advisory": "CVE-2026-64641",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-64641",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js: Denial of Service in App Router using Server Actions"
+    },
+    {
+      "advisory": "CVE-2026-64643",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-64643",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: Unauthenticated disclosure of internal Server Function endpoints"
+    },
+    {
+      "advisory": "CVE-2026-64644",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-64644",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: Denial of Service in the Image Optimization API using SVGs"
+    },
+    {
+      "advisory": "CVE-2026-64645",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-64645",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname"
+    },
+    {
+      "advisory": "CVE-2026-64646",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-64646",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: Unbounded Server Action payload in Edge runtime"
+    },
+    {
+      "advisory": "CVE-2026-64647",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-64647",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences"
+    },
+    {
+      "advisory": "CVE-2026-64648",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-64648",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js: Cache confusion of response bodies for requests with bodies"
+    },
+    {
+      "advisory": "CVE-2026-64649",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-64649",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js: Server-Side Request Forgery in Server Actions on custom servers"
+    },
+    {
+      "advisory": "CVE-2026-75604",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-75604",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers"
+    },
+    {
+      "advisory": "CVE-2026-94482",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-94482",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js: Denial of Service in App Router using Server Actions"
+    },
+    {
+      "advisory": "CVE-2026-94484",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-94484",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service"
+    },
+    {
+      "advisory": "CVE-2026-94543",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:CVE-2026-94543",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications"
+    },
+    {
+      "advisory": "GHSA-2464-fhr4-w9xw",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:GHSA-2464-fhr4-w9xw",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used"
+    },
+    {
+      "advisory": "GHSA-2xp9-vwfh-vxw4",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:GHSA-2xp9-vwfh-vxw4",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used"
+    },
+    {
+      "advisory": "GHSA-8h8q-6873-q5fj",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:GHSA-8h8q-6873-q5fj",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js Vulnerable to Denial of Service with Server Components"
+    },
+    {
+      "advisory": "GHSA-h25m-26qc-wcjf",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:GHSA-h25m-26qc-wcjf",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components"
+    },
+    {
+      "advisory": "GHSA-q4gf-8mx6-v5v3",
+      "ecosystem": "npm",
+      "fingerprint": "npm:next:GHSA-q4gf-8mx6-v5v3",
+      "package": "next",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Next.js has a Denial of Service with Server Components"
+    },
+    {
+      "advisory": "CVE-2022-0235",
+      "ecosystem": "npm",
+      "fingerprint": "npm:node-fetch:CVE-2022-0235",
+      "package": "node-fetch",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "node-fetch forwards secure headers to untrusted sites"
+    },
+    {
+      "advisory": "CVE-2025-59288",
+      "ecosystem": "npm",
+      "fingerprint": "npm:playwright:CVE-2025-59288",
+      "package": "playwright",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "HIGH",
+      "summary": "Playwright downloads and installs browsers without verifying the authenticity of the SSL certificate"
+    },
+    {
+      "advisory": "CVE-2023-44270",
+      "ecosystem": "npm",
+      "fingerprint": "npm:postcss:CVE-2023-44270",
+      "package": "postcss",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "PostCSS line return parsing error"
+    },
+    {
+      "advisory": "CVE-2026-41305",
+      "ecosystem": "npm",
+      "fingerprint": "npm:postcss:CVE-2026-41305",
+      "package": "postcss",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output"
+    },
+    {
+      "advisory": "CVE-2026-45623",
+      "ecosystem": "npm",
+      "fingerprint": "npm:postcss:CVE-2026-45623",
+      "package": "postcss",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments"
+    },
+    {
+      "advisory": "CVE-2026-69153",
+      "ecosystem": "npm",
+      "fingerprint": "npm:postcss:CVE-2026-69153",
+      "package": "postcss",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset"
+    },
+    {
+      "advisory": "CVE-2026-73646",
+      "ecosystem": "npm",
+      "fingerprint": "npm:postcss:CVE-2026-73646",
+      "package": "postcss",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure"
+    },
+    {
+      "advisory": "CVE-2024-38999",
+      "ecosystem": "npm",
+      "fingerprint": "npm:requirejs:CVE-2024-38999",
+      "package": "requirejs",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "jrburke requirejs vulnerable to prototype pollution"
+    },
+    {
+      "advisory": "CVE-2026-27606",
+      "ecosystem": "npm",
+      "fingerprint": "npm:rollup:CVE-2026-27606",
+      "package": "rollup",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Rollup 4 has Arbitrary File Write via Path Traversal"
+    },
+    {
+      "advisory": "MAL-2022-5961",
+      "ecosystem": "npm",
+      "fingerprint": "npm:scheduler-0-13:MAL-2022-5961",
+      "package": "scheduler-0-13",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": null,
+      "summary": "Malicious code in scheduler-0-13 (npm)"
+    },
+    {
+      "advisory": "CVE-2022-25883",
+      "ecosystem": "npm",
+      "fingerprint": "npm:semver:CVE-2022-25883",
+      "package": "semver",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "semver vulnerable to Regular Expression Denial of Service"
+    },
+    {
+      "advisory": "CVE-2025-68429",
+      "ecosystem": "npm",
+      "fingerprint": "npm:storybook:CVE-2025-68429",
+      "package": "storybook",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "HIGH",
+      "summary": "Storybook manager bundle may expose environment variables during build"
+    },
+    {
+      "advisory": "CVE-2026-114125",
+      "ecosystem": "npm",
+      "fingerprint": "npm:storybook:CVE-2026-114125",
+      "package": "storybook",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Storybook: Missing origin validation in Storybook preview allows code injection from malicious websites"
+    },
+    {
+      "advisory": "CVE-2026-114126",
+      "ecosystem": "npm",
+      "fingerprint": "npm:storybook:CVE-2026-114126",
+      "package": "storybook",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "HIGH",
+      "summary": "Storybook dev server vulnerable to code injection from the local network"
+    },
+    {
+      "advisory": "CVE-2026-27148",
+      "ecosystem": "npm",
+      "fingerprint": "npm:storybook:CVE-2026-27148",
+      "package": "storybook",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "HIGH",
+      "summary": "Storybook Dev Server is Vulnerable to WebSocket Hijacking"
+    },
+    {
+      "advisory": "CVE-2025-54798",
+      "ecosystem": "npm",
+      "fingerprint": "npm:tmp:CVE-2025-54798",
+      "package": "tmp",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "tmp allows arbitrary temporary file / directory write via symbolic link `dir` parameter"
+    },
+    {
+      "advisory": "CVE-2026-44705",
+      "ecosystem": "npm",
+      "fingerprint": "npm:tmp:CVE-2026-44705",
+      "package": "tmp",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "tmp has Path Traversal via unsanitized prefix/postfix that enables directory escape"
+    },
+    {
+      "advisory": "CVE-2025-22150",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2025-22150",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Use of Insufficiently Random Values in undici"
+    },
+    {
+      "advisory": "CVE-2025-47279",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2025-47279",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "undici Denial of Service attack via bad certificate data"
+    },
+    {
+      "advisory": "CVE-2026-109383",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-109383",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent"
+    },
+    {
+      "advisory": "CVE-2026-109932",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-109932",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering"
+    },
+    {
+      "advisory": "CVE-2026-11525",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-11525",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "undici vulnerable to Set-Cookie SameSite attribute downgrade via permissive substring matching"
+    },
+    {
+      "advisory": "CVE-2026-12151",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-12151",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "undici WebSocket client vulnerable to denial of service via fragment count bypass"
+    },
+    {
+      "advisory": "CVE-2026-15157",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-15157",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "undici vulnerable to CRLF Injection via blob-like body 'type' property"
+    },
+    {
+      "advisory": "CVE-2026-1525",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-1525",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Undici has an HTTP Request/Response Smuggling issue"
+    },
+    {
+      "advisory": "CVE-2026-1526",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-1526",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression"
+    },
+    {
+      "advisory": "CVE-2026-1527",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-1527",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Undici has CRLF Injection in undici via `upgrade` option"
+    },
+    {
+      "advisory": "CVE-2026-16728",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-16728",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "undici vulnerable to downstream response desynchronization via retry interceptor"
+    },
+    {
+      "advisory": "CVE-2026-16729",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-16729",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields"
+    },
+    {
+      "advisory": "CVE-2026-18540",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-18540",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "undici vulnerable to downstream response splitting via retry interceptor"
+    },
+    {
+      "advisory": "CVE-2026-22036",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-22036",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion"
+    },
+    {
+      "advisory": "CVE-2026-2229",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-2229",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation"
+    },
+    {
+      "advisory": "CVE-2026-6733",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-6733",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "LOW",
+      "summary": "undici vulnerable to HTTP response queue poisoning via keep-alive socket reuse"
+    },
+    {
+      "advisory": "CVE-2026-87018",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-87018",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation"
+    },
+    {
+      "advisory": "CVE-2026-9679",
+      "ecosystem": "npm",
+      "fingerprint": "npm:undici:CVE-2026-9679",
+      "package": "undici",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "MODERATE",
+      "summary": "undici vulnerable to HTTP header injection via Set-Cookie percent-decoding"
+    },
+    {
+      "advisory": "CVE-2025-58751",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2025-58751",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "LOW",
+      "summary": "Vite middleware may serve files starting with the same name with the public directory"
+    },
+    {
+      "advisory": "CVE-2025-58752",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2025-58752",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "LOW",
+      "summary": "Vite's `server.fs` settings were not applied to HTML files"
+    },
+    {
+      "advisory": "CVE-2025-62522",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2025-62522",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "MODERATE",
+      "summary": "vite allows server.fs.deny bypass via backslash on Windows"
+    },
+    {
+      "advisory": "CVE-2026-112942",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-112942",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "HIGH",
+      "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows"
+    },
+    {
+      "advisory": "CVE-2026-112943",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-112943",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "MODERATE",
+      "summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows"
+    },
+    {
+      "advisory": "CVE-2026-112944",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-112944",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "MODERATE",
+      "summary": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors"
+    },
+    {
+      "advisory": "CVE-2026-112945",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-112945",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "LOW",
+      "summary": "Vite: Cross origin script execution through Vite custom middleware"
+    },
+    {
+      "advisory": "CVE-2026-112946",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-112946",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "MODERATE",
+      "summary": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine"
+    },
+    {
+      "advisory": "CVE-2026-39363",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-39363",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "HIGH",
+      "summary": "Vite Vulnerable to Arbitrary File Read via Vite Dev Server WebSocket"
+    },
+    {
+      "advisory": "CVE-2026-39365",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-39365",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "MODERATE",
+      "summary": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling"
+    },
+    {
+      "advisory": "CVE-2026-53571",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-53571",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "MODERATE",
+      "summary": "vite: `server.fs.deny` bypass on Windows alternate paths"
+    },
+    {
+      "advisory": "CVE-2026-53632",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vite:CVE-2026-53632",
+      "package": "vite",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "MODERATE",
+      "summary": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows"
+    },
+    {
+      "advisory": "CVE-2026-47429",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vitest:CVE-2026-47429",
+      "package": "vitest",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "CRITICAL",
+      "summary": "When Vitest UI server is listening, arbitrary file can be read and executed"
+    },
+    {
+      "advisory": "CVE-2026-84373",
+      "ecosystem": "npm",
+      "fingerprint": "npm:vitest:CVE-2026-84373",
+      "package": "vitest",
+      "projects": [
+        "ollama/ollama@e0e73013"
+      ],
+      "severity": "MODERATE",
+      "summary": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock"
+    },
+    {
+      "advisory": "CVE-2026-76844",
+      "ecosystem": "npm",
+      "fingerprint": "npm:webpack-dev-middleware:CVE-2026-76844",
+      "package": "webpack-dev-middleware",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath"
+    },
+    {
+      "advisory": "CVE-2026-140009",
+      "ecosystem": "npm",
+      "fingerprint": "npm:ws:CVE-2026-140009",
+      "package": "ws",
+      "projects": [
+        "react/react@65cb72f3"
+      ],
+      "severity": "HIGH",
+      "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses"
+    },
+    {
+      "advisory": "CVE-2023-54404",
+      "ecosystem": "npm",
+      "fingerprint": "npm:zod:CVE-2023-54404",
+      "package": "zod",
+      "projects": [
+        "react/react@65cb72f3",
+        "openai/codex@5a118783"
+      ],
+      "severity": "HIGH",
+      "summary": "Zod can exhaust memory while validating oversized constrained collections"
+    },
+    {
+      "advisory": "CVE-2025-71176",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:pytest:CVE-2025-71176",
+      "package": "pytest",
+      "projects": [
+        "openai/codex@5a118783"
+      ],
+      "severity": "MODERATE",
+      "summary": "pytest has vulnerable tmpdir handling"
+    },
+    {
+      "advisory": "CVE-2024-47081",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:requests:CVE-2024-47081",
+      "package": "requests",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "MODERATE",
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs"
+    },
+    {
+      "advisory": "CVE-2026-25645",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:requests:CVE-2026-25645",
+      "package": "requests",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "MODERATE",
+      "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function"
+    },
+    {
+      "advisory": "CVE-2023-43804",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2023-43804",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "HIGH",
+      "summary": "`Cookie` HTTP header isn't stripped on cross-origin redirects"
+    },
+    {
+      "advisory": "CVE-2023-45803",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2023-45803",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "MODERATE",
+      "summary": "urllib3's request body not stripped after redirect from 303 status changes request method to GET"
+    },
+    {
+      "advisory": "CVE-2024-37891",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2024-37891",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "MODERATE",
+      "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects"
+    },
+    {
+      "advisory": "CVE-2025-50181",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2025-50181",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "MODERATE",
+      "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation"
+    },
+    {
+      "advisory": "CVE-2025-66418",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2025-66418",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "HIGH",
+      "summary": "urllib3 allows an unbounded number of links in the decompression chain"
+    },
+    {
+      "advisory": "CVE-2025-66471",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2025-66471",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "HIGH",
+      "summary": "urllib3 streaming API improperly handles highly compressed data"
+    },
+    {
+      "advisory": "CVE-2026-21441",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2026-21441",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "HIGH",
+      "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)"
+    },
+    {
+      "advisory": "CVE-2026-44431",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2026-44431",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "HIGH",
+      "summary": "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects"
+    },
+    {
+      "advisory": "CVE-2026-97687",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2026-97687",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "HIGH",
+      "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden"
+    },
+    {
+      "advisory": "CVE-2026-97689",
+      "ecosystem": "pypi",
+      "fingerprint": "pypi:urllib3:CVE-2026-97689",
+      "package": "urllib3",
+      "projects": [
+        "yt-dlp/yt-dlp@2cae166f"
+      ],
+      "severity": "HIGH",
+      "summary": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory"
+    },
+    {
+      "advisory": "CVE-2012-6685",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2012-6685",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri is vulnerable to XML External Entity (XXE) attack"
+    },
+    {
+      "advisory": "CVE-2013-6460",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2013-6460",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri vulnerable to DoS while parsing XML documents"
+    },
+    {
+      "advisory": "CVE-2013-6461",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2013-6461",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri vulnerable to DoS while parsing XML entities"
+    },
+    {
+      "advisory": "CVE-2016-4658",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2016-4658",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Nokogiri does not forbid namespace nodes in XPointer ranges"
+    },
+    {
+      "advisory": "CVE-2017-15412",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2017-15412",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri gem, via libxml, is affected by DoS vulnerabilities"
+    },
+    {
+      "advisory": "CVE-2017-16932",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2017-16932",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri gem, via libxml, is affected by DoS vulnerabilities"
+    },
+    {
+      "advisory": "CVE-2017-18258",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2017-18258",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Uncontrolled resource consumption in nokogiri"
+    },
+    {
+      "advisory": "CVE-2017-5029",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2017-5029",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri implementation of libxslt lacks integer overflow checks"
+    },
+    {
+      "advisory": "CVE-2017-9050",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2017-9050",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Out-of-bounds read in nokogiri"
+    },
+    {
+      "advisory": "CVE-2018-14404",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2018-14404",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri NULL Pointer Dereference"
+    },
+    {
+      "advisory": "CVE-2018-25032",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2018-25032",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri affected by zlib's Out-of-bounds Write vulnerability"
+    },
+    {
+      "advisory": "CVE-2018-8048",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2018-8048",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Cross-site Scripting in loofah"
+    },
+    {
+      "advisory": "CVE-2019-11068",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2019-11068",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Nokogiri vulnerable to libxslt protection mechanism bypass"
+    },
+    {
+      "advisory": "CVE-2019-13117",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2019-13117",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Uninitialized read in Nokogiri gem"
+    },
+    {
+      "advisory": "CVE-2019-13118",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2019-13118",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "libxslt Type Confusion vulnerability that affects Nokogiri"
+    },
+    {
+      "advisory": "CVE-2019-18197",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2019-18197",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri affected by libxslt Use of Uninitialized Resource/Use After Free vulnerability"
+    },
+    {
+      "advisory": "CVE-2019-5477",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2019-5477",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Nokogiri Command Injection Vulnerability"
+    },
+    {
+      "advisory": "CVE-2019-5815",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2019-5815",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri implementation of libxslt vulnerable to heap corruption"
+    },
+    {
+      "advisory": "CVE-2020-26247",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2020-26247",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri::XML::Schema trusts input by default, exposing risk of XXE vulnerability"
+    },
+    {
+      "advisory": "CVE-2020-7595",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2020-7595",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "libxml as used in Nokogiri has an infinite loop in a certain end-of-file situation"
+    },
+    {
+      "advisory": "CVE-2021-30560",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2021-30560",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri has vulnerable dependencies on libxml2 and libxslt"
+    },
+    {
+      "advisory": "CVE-2021-3517",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2021-3517",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri contains libxml Out-of-bounds Write vulnerability"
+    },
+    {
+      "advisory": "CVE-2021-3518",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2021-3518",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri Implements libxml2 version vulnerable to use-after-free"
+    },
+    {
+      "advisory": "CVE-2021-3537",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2021-3537",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri Implements libxml2 version vulnerable to null pointer dereferencing"
+    },
+    {
+      "advisory": "CVE-2021-41098",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2021-41098",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Improper Restriction of XML External Entity Reference (XXE) in Nokogiri on JRuby"
+    },
+    {
+      "advisory": "CVE-2022-24836",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2022-24836",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri Inefficient Regular Expression Complexity"
+    },
+    {
+      "advisory": "CVE-2022-29181",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2022-29181",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri Improperly Handles Unexpected Data Type"
+    },
+    {
+      "advisory": "CVE-2026-126062",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-126062",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "JRuby: NONET is bypassed for external DTDs and entities when the systemId uses a short-form IPv4 host"
+    },
+    {
+      "advisory": "CVE-2026-126064",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-126064",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri: Use-After-Free in Nokogiri when replacing an attribute value"
+    },
+    {
+      "advisory": "CVE-2026-57234",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-57234",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri: XML::Schema on JRuby allows network requests when NONET is set, bypassing CVE-2020-26247"
+    },
+    {
+      "advisory": "CVE-2026-57235",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-57235",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri: Possible Out-of-Bounds Read in `Nokogiri::XML::NodeSet#[]`"
+    },
+    {
+      "advisory": "CVE-2026-57236",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-57236",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri: Possible Use-After-Free when `Nokogiri::XML::Document#encoding=` raises an exception"
+    },
+    {
+      "advisory": "CVE-2026-57434",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-57434",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri: Null Pointer Dereference calling methods on uninitialized wrapper classes"
+    },
+    {
+      "advisory": "CVE-2026-57435",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-57435",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri: Possible Use-After-Free when setting an attribute value via `Nokogiri::XML::Attr#value=` or `#content=`"
+    },
+    {
+      "advisory": "CVE-2026-57436",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-57436",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri: Possible Use-After-Free when setting `Document#root=` to an invalid node type"
+    },
+    {
+      "advisory": "CVE-2026-57437",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-57437",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri: Possible Use-After-Free when directly using `NokogirI::XML::XPathContext` beyond document lifetime"
+    },
+    {
+      "advisory": "CVE-2026-57438",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-57438",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri: Possible Use-After-Free in XInclude Processing"
+    },
+    {
+      "advisory": "CVE-2026-79770",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-79770",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri CSS selector tokenizer has regular expression backtracking"
+    },
+    {
+      "advisory": "CVE-2026-79771",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:CVE-2026-79771",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri XSLT transform has a memory leak"
+    },
+    {
+      "advisory": "GHSA-2qc6-mcvw-92cw",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-2qc6-mcvw-92cw",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Update bundled libxml2 to v2.10.3 to resolve multiple CVEs"
+    },
+    {
+      "advisory": "GHSA-353f-x4gh-cqq8",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-353f-x4gh-cqq8",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "CRITICAL",
+      "summary": "Nokogiri patches vendored libxml2 to resolve multiple CVEs"
+    },
+    {
+      "advisory": "GHSA-5w6v-399v-w3cc",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-5w6v-399v-w3cc",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri updates packaged libxml2 to v2.13.8 to resolve CVE-2025-32414 and CVE-2025-32415"
+    },
+    {
+      "advisory": "GHSA-7rrm-v45f-jp64",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-7rrm-v45f-jp64",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri updates packaged dependency on libxml2 from 2.9.10 to 2.9.12"
+    },
+    {
+      "advisory": "GHSA-cgx6-hpwq-fhv5",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-cgx6-hpwq-fhv5",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Integer Overflow or Wraparound in libxml2 affects Nokogiri"
+    },
+    {
+      "advisory": "GHSA-fq42-c5rg-92c2",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-fq42-c5rg-92c2",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Vulnerable dependencies in Nokogiri"
+    },
+    {
+      "advisory": "GHSA-gx8x-g87m-h5q6",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-gx8x-g87m-h5q6",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Denial of Service (DoS) in Nokogiri on JRuby"
+    },
+    {
+      "advisory": "GHSA-mrxw-mxhj-p664",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-mrxw-mxhj-p664",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Nokogiri updates packaged libxslt to v1.1.43 to resolve multiple CVEs"
+    },
+    {
+      "advisory": "GHSA-pxvg-2qj5-37jq",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-pxvg-2qj5-37jq",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri updates packaged libxml2 to v2.10.4 to resolve multiple CVEs"
+    },
+    {
+      "advisory": "GHSA-r95h-9x8f-r3f7",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-r95h-9x8f-r3f7",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri updates packaged libxml2 to v2.12.7 to resolve CVE-2024-34459"
+    },
+    {
+      "advisory": "GHSA-v6gp-9mmm-c6p5",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-v6gp-9mmm-c6p5",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "HIGH",
+      "summary": "Out-of-bounds Write in zlib affects Nokogiri"
+    },
+    {
+      "advisory": "GHSA-vvfq-8hwr-qm4m",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-vvfq-8hwr-qm4m",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "LOW",
+      "summary": "Nokogiri updates packaged libxml2 to 2.13.6 to resolve CVE-2025-24928 and CVE-2024-56171"
+    },
+    {
+      "advisory": "GHSA-xc9x-jj77-9p9j",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-xc9x-jj77-9p9j",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "Nokogiri update packaged libxml2 to v2.12.5 to resolve CVE-2024-25062"
+    },
+    {
+      "advisory": "GHSA-xxx9-3xcr-gjj3",
+      "ecosystem": "ruby",
+      "fingerprint": "ruby:nokogiri:GHSA-xxx9-3xcr-gjj3",
+      "package": "nokogiri",
+      "projects": [
+        "sinatra/sinatra@2e3f7913"
+      ],
+      "severity": "MODERATE",
+      "summary": "XML Injection in Xerces Java affects Nokogiri"
     }
   ]
 }

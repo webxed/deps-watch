@@ -1,17 +1,7 @@
 {
+  "audit": null,
   "errors": 0,
   "outdated": [
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "49103de6ed70804e940637bf3e9e29e4a3f54e64",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "0.1.16",
-      "name": "@modelcontextprotocol/conformance",
-      "repo": "git+https://github.com/modelcontextprotocol/conformance.git",
-      "usage": null
-    },
     {
       "bump": "minor",
       "changelog": null,
@@ -161,7 +151,7 @@
       "current": "1.12.0",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "1.22.1",
+      "latest": "1.22.2",
       "name": "aws-smithy-runtime-api",
       "repo": "https://github.com/smithy-lang/smithy-rs",
       "usage": null
@@ -172,7 +162,7 @@
       "current": "1.4.7",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "1.9.5",
+      "latest": "1.10.0",
       "name": "aws-smithy-types",
       "repo": "https://github.com/smithy-lang/smithy-rs",
       "usage": null
@@ -238,9 +228,9 @@
       "current": "1.0.8",
       "ecosystem": "pypi",
       "impact": null,
-      "latest": "1.0.11",
+      "latest": "1.0.12",
       "name": "blake3",
-      "repo": "https://github.com/oconnor663/blake3-py",
+      "repo": null,
       "usage": null
     },
     {
@@ -282,7 +272,7 @@
       "current": "1.2.55",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "1.12.0",
+      "latest": "1.13.0",
       "name": "cc",
       "repo": "https://github.com/rust-lang/cc-rs",
       "usage": null
@@ -469,9 +459,9 @@
       "current": "9.1.2",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "10.1.9",
+      "latest": "10.2.0",
       "name": "eslint-config-prettier",
-      "repo": "git+https://github.com/prettier/eslint-config-prettier.git",
+      "repo": "prettier/eslint-config-prettier",
       "usage": null
     },
     {
@@ -601,7 +591,7 @@
       "current": "1.11.1",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "1.13.0",
+      "latest": "1.13.1",
       "name": "hyper",
       "repo": "https://github.com/hyperium/hyper",
       "usage": null
@@ -865,7 +855,7 @@
       "current": "2.8.1",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "2.8.3",
+      "latest": "2.8.4",
       "name": "memchr",
       "repo": "https://github.com/BurntSushi/memchr",
       "usage": null
@@ -1014,6 +1004,17 @@
       "usage": null
     },
     {
+      "bump": "minor",
+      "changelog": null,
+      "current": "26.2",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "26.4",
+      "name": "packaging",
+      "repo": "https://github.com/pypa/packaging",
+      "usage": null
+    },
+    {
       "bump": "patch",
       "changelog": null,
       "current": "0.3.32",
@@ -1088,6 +1089,28 @@
       "latest": "0.13.6",
       "name": "pulldown-cmark",
       "repo": "https://github.com/raphlinus/pulldown-cmark",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.12",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "2.14.4",
+      "name": "pydantic",
+      "repo": "https://github.com/pydantic/pydantic",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.0",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "9.2.0",
+      "name": "pytest",
+      "repo": "https://github.com/pytest-dev/pytest",
       "usage": null
     },
     {
@@ -1228,7 +1251,7 @@
       "current": "0.14.9",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "0.14.10",
+      "latest": "0.14.12",
       "name": "rcgen",
       "repo": "https://github.com/rustls/rcgen",
       "usage": null
@@ -1305,9 +1328,20 @@
       "current": "0.20.3",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "0.21.2",
+      "latest": "0.21.3",
       "name": "rtc",
       "repo": "https://github.com/webrtc-rs/rtc",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.15.8",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.17.6",
+      "name": "ruff",
+      "repo": "https://github.com/astral-sh/ruff",
       "usage": null
     },
     {
@@ -1404,7 +1438,7 @@
       "current": "1.0.149",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "1.0.154",
+      "latest": "1.0.157",
       "name": "serde_json",
       "repo": "https://github.com/serde-rs/json",
       "usage": null
@@ -1627,6 +1661,17 @@
       "latest": "2.0.21",
       "name": "thiserror",
       "repo": "https://github.com/dtolnay/thiserror",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.7.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "0.8.0",
+      "name": "tikv-jemallocator",
+      "repo": "https://github.com/tikv/jemallocator",
       "usage": null
     },
     {
@@ -1899,7 +1944,7 @@
       "current": "8.45.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "8.74.0",
+      "latest": "8.75.0",
       "name": "typescript-eslint",
       "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
       "usage": null
@@ -1965,7 +2010,7 @@
       "current": "0.13.5",
       "ecosystem": "pypi",
       "impact": null,
-      "latest": "0.13.12",
+      "latest": "0.13.13",
       "name": "uv",
       "repo": "https://github.com/astral-sh/uv",
       "usage": null
@@ -1976,7 +2021,7 @@
       "current": "152.2.0",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "158.0.0",
+      "latest": "158.1.0",
       "name": "v8",
       "repo": "https://github.com/denoland/rusty_v8",
       "usage": null
@@ -2004,12 +2049,12 @@
       "usage": null
     },
     {
-      "bump": "patch",
+      "bump": "major",
       "changelog": null,
       "current": "2.5.0",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "2.5.1",
+      "latest": "3.0.0",
       "name": "walkdir",
       "repo": "https://github.com/BurntSushi/walkdir",
       "usage": null
@@ -2031,7 +2076,7 @@
       "current": "0.20.3",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "0.21.2",
+      "latest": "0.21.3",
       "name": "webrtc",
       "repo": "https://github.com/webrtc-rs/webrtc",
       "usage": null
@@ -2042,7 +2087,7 @@
       "current": "8.0.0",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "8.0.6",
+      "latest": "8.0.7",
       "name": "which",
       "repo": "https://github.com/harryfei/which-rs.git",
       "usage": null
@@ -2158,6 +2203,17 @@
       "usage": null
     },
     {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.23",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.26.0",
+      "name": "zstandard",
+      "repo": "https://github.com/indygreg/python-zstandard",
+      "usage": null
+    },
+    {
       "bump": "patch",
       "changelog": null,
       "current": "0.14.3",
@@ -2181,6 +2237,7 @@
           "aliases": [
             "CVE-2026-111767"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111767",
           "id": "GHSA-22jm-h49p-29qw",
           "severity": "HIGH",
           "summary": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them"
@@ -2189,6 +2246,7 @@
           "aliases": [
             "CVE-2026-25536"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-25536",
           "id": "GHSA-345p-7cg4-v4c7",
           "severity": "HIGH",
           "summary": "@modelcontextprotocol/sdk has cross-client data leak via shared server/transport instance reuse"
@@ -2197,6 +2255,7 @@
           "aliases": [
             "CVE-2026-111768"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111768",
           "id": "GHSA-46jr-4wx8-v453",
           "severity": "HIGH",
           "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation"
@@ -2205,6 +2264,7 @@
           "aliases": [
             "CVE-2026-111769"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111769",
           "id": "GHSA-6prh-2h8m-c8cw",
           "severity": "MODERATE",
           "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies"
@@ -2213,6 +2273,7 @@
           "aliases": [
             "CVE-2026-104850"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-104850",
           "id": "GHSA-6qxp-vccf-f47h",
           "severity": "HIGH",
           "summary": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server"
@@ -2221,12 +2282,14 @@
           "aliases": [
             "CVE-2026-0621"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-0621",
           "id": "GHSA-8r9q-7v3j-jr4g",
           "severity": "HIGH",
           "summary": "Anthropic's MCP TypeScript SDK has a ReDoS vulnerability"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:GHSA-f897-62hf-6gxq",
           "id": "GHSA-f897-62hf-6gxq",
           "severity": "HIGH",
           "summary": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length"
@@ -2235,6 +2298,7 @@
           "aliases": [
             "CVE-2026-111771"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111771",
           "id": "GHSA-rvq5-wwqv-78pq",
           "severity": "MODERATE",
           "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service"
@@ -2249,6 +2313,7 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "cargo:chrono:RUSTSEC-2026-0543",
           "id": "RUSTSEC-2026-0543",
           "severity": null,
           "summary": "chrono is unmaintained"
@@ -2263,6 +2328,7 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "cargo:gix:GHSA-q54r-jf2p-rfr2",
           "id": "GHSA-q54r-jf2p-rfr2",
           "severity": "HIGH",
           "summary": "gitoxide gix: untrusted .git/config disables filesystem .git-protection path checks via unfiltered protect_options()"
@@ -2279,6 +2345,7 @@
           "aliases": [
             "CVE-2026-25537"
           ],
+          "fingerprint": "cargo:jsonwebtoken:CVE-2026-25537",
           "id": "GHSA-h395-gr6q-cpjc",
           "severity": "MODERATE",
           "summary": "jsonwebtoken has Type Confusion that leads to potential authorization bypass"
@@ -2295,9 +2362,28 @@
           "aliases": [
             "CVE-2026-48504"
           ],
+          "fingerprint": "cargo:opentelemetry_sdk:CVE-2026-48504",
           "id": "GHSA-w9wp-h8wv-79jx",
           "severity": "MODERATE",
           "summary": "opentelemetry_sdk has unbounded memory allocation in W3C Baggage propagation"
+        }
+      ]
+    },
+    {
+      "current": "8.0",
+      "ecosystem": "pypi",
+      "indirect": false,
+      "name": "pytest",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2025-71176",
+            "PYSEC-2026-1845"
+          ],
+          "fingerprint": "pypi:pytest:CVE-2025-71176",
+          "id": "GHSA-6w46-j5rx-g56g",
+          "severity": "MODERATE",
+          "summary": "pytest has vulnerable tmpdir handling"
         }
       ]
     },
@@ -2311,9 +2397,39 @@
           "aliases": [
             "GHSA-jh2m-fhpj-3vr7"
           ],
+          "fingerprint": "cargo:rustix:RUSTSEC-2026-0486",
           "id": "RUSTSEC-2026-0486",
           "severity": null,
           "summary": "xattr functions mark unwritten bytes as initialized when given a zero-length buffer"
+        }
+      ]
+    },
+    {
+      "current": "1.0.149",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "serde_json",
+      "vulns": [
+        {
+          "aliases": [],
+          "fingerprint": "cargo:serde_json:RUSTSEC-2026-0649",
+          "id": "RUSTSEC-2026-0649",
+          "severity": null,
+          "summary": "Deserializing RawValue from Map skips JSON validation"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "cargo:serde_json:RUSTSEC-2026-0650",
+          "id": "RUSTSEC-2026-0650",
+          "severity": null,
+          "summary": "Parsing Value from untrusted input can overflow stack"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "cargo:serde_json:RUSTSEC-2026-0659",
+          "id": "RUSTSEC-2026-0659",
+          "severity": null,
+          "summary": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
         }
       ]
     },
@@ -2325,6 +2441,7 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "cargo:serde_with:GHSA-7gcf-g7xr-8hxj",
           "id": "GHSA-7gcf-g7xr-8hxj",
           "severity": "MODERATE",
           "summary": "serde_with: KeyValueMap serialization panics on empty sequence or map entries"
@@ -2339,6 +2456,7 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "cargo:tar:GHSA-3pv8-6f4r-ffg2",
           "id": "GHSA-3pv8-6f4r-ffg2",
           "severity": "MODERATE",
           "summary": "tar has a PAX header desynchronization issue"
@@ -2353,6 +2471,7 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "cargo:tokio:RUSTSEC-2026-0386",
           "id": "RUSTSEC-2026-0386",
           "severity": null,
           "summary": "`AsyncFd::new` and related constructors violate I/O safety"
@@ -2369,6 +2488,7 @@
           "aliases": [
             "CVE-2023-54404"
           ],
+          "fingerprint": "npm:zod:CVE-2023-54404",
           "id": "GHSA-mrhx-c7xc-m3w5",
           "severity": "HIGH",
           "summary": "Zod can exhaust memory while validating oversized constrained collections"
@@ -2378,7 +2498,7 @@
   ],
   "security_errors": 0,
   "timed_out": false,
-  "total": 264,
+  "total": 269,
   "unused": [],
   "usage_complete": true
 }

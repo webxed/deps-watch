@@ -1,5 +1,6 @@
 {
-  "errors": 9,
+  "audit": null,
+  "errors": 12,
   "outdated": [
     {
       "bump": "major",
@@ -497,17 +498,6 @@
       "usage": null
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "4.8.0-rc.2",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "4.7.0",
-      "name": "@monaco-editor/react",
-      "repo": "git+https://github.com/suren-atoyan/monaco-react.git",
-      "usage": null
-    },
-    {
       "bump": "minor",
       "changelog": null,
       "current": "2.1.0",
@@ -579,7 +569,7 @@
       "current": "24.0.1",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "29.0.3",
+      "latest": "29.1.0",
       "name": "@rollup/plugin-commonjs",
       "repo": "git+https://github.com/rollup/plugins.git",
       "usage": null
@@ -799,7 +789,7 @@
       "current": "6.21.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "8.74.0",
+      "latest": "8.75.0",
       "name": "@typescript-eslint/eslint-plugin",
       "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
       "usage": null
@@ -810,7 +800,7 @@
       "current": "6.21.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "8.74.0",
+      "latest": "8.75.0",
       "name": "@typescript-eslint/parser",
       "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
       "usage": null
@@ -923,17 +913,6 @@
       "latest": "10.7.1",
       "name": "autoprefixer",
       "repo": "git+https://github.com/postcss/autoprefixer.git",
-      "usage": null
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "7.0.0-bridge",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "6.26.3",
-      "name": "babel-core",
-      "repo": "https://github.com/babel/babel/tree/master/packages/babel-core",
       "usage": null
     },
     {
@@ -1074,7 +1053,7 @@
       "current": "3.1.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "3.2.3",
+      "latest": "3.2.4",
       "name": "canvas",
       "repo": "git://github.com/Automattic/node-canvas.git",
       "usage": null
@@ -1289,14 +1268,14 @@
       "usage": null
     },
     {
-      "bump": "patch",
+      "bump": "major",
       "changelog": null,
       "current": "5.0.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "5.0.1",
+      "latest": "6.0.0",
       "name": "crx",
-      "repo": "git://github.com/oncletom/crx.git",
+      "repo": "git+https://github.com/thom4parisot/crx.git",
       "usage": null
     },
     {
@@ -1415,7 +1394,7 @@
       "current": "15.5.2",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "16.5.0",
+      "latest": "16.5.1",
       "name": "eslint-config-next",
       "repo": "vercel/next.js",
       "usage": null
@@ -1426,9 +1405,9 @@
       "current": "6.9.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "10.1.9",
+      "latest": "10.2.0",
       "name": "eslint-config-prettier",
-      "repo": "git+https://github.com/prettier/eslint-config-prettier.git",
+      "repo": "prettier/eslint-config-prettier",
       "usage": null
     },
     {
@@ -1509,39 +1488,6 @@
       "usage": null
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "5.2.0",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "0.0.1-security",
-      "name": "eslint-plugin-react-hooks-published",
-      "repo": "npm/security-holder",
-      "usage": null
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "7.7.0",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "0.0.1-security",
-      "name": "eslint-v7",
-      "repo": "npm/security-holder",
-      "usage": null
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "9.0.0",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "0.0.1-security",
-      "name": "eslint-v9",
-      "repo": "npm/security-holder",
-      "usage": null
-    },
-    {
       "bump": "major",
       "changelog": null,
       "current": "4.14.0",
@@ -1602,7 +1548,7 @@
       "current": "0.317.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "0.344.0",
+      "latest": "0.346.0",
       "name": "flow-bin",
       "repo": "git+https://github.com/meta/flow.git",
       "usage": null
@@ -1613,7 +1559,7 @@
       "current": "2.317.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "2.344.0",
+      "latest": "2.346.0",
       "name": "flow-remove-types",
       "repo": "git+https://github.com/meta/flow.git",
       "usage": null
@@ -1624,7 +1570,7 @@
       "current": "2.1.2",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "4.1.4",
+      "latest": "6.0.0",
       "name": "folder-hash",
       "repo": "git+https://github.com/marc136/node-folder-hash.git",
       "usage": null
@@ -1646,7 +1592,7 @@
       "current": "7.1.6",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "15.0.0",
+      "latest": "15.0.2",
       "name": "glob",
       "repo": "git+ssh://git@github.com/isaacs/node-glob.git",
       "usage": null
@@ -1668,7 +1614,7 @@
       "current": "20230206.0.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "20261201.0.0",
+      "latest": "20261202.0.0",
       "name": "google-closure-compiler",
       "repo": "git+https://github.com/ChadKillingsworth/closure-compiler-npm.git",
       "usage": null
@@ -1704,17 +1650,6 @@
       "latest": "0.37.0",
       "name": "hermes-parser",
       "repo": "git+https://github.com/facebook/hermes.git",
-      "usage": null
-    },
-    {
-      "bump": "patch",
-      "changelog": null,
-      "current": "1.1.14",
-      "ecosystem": "cargo",
-      "impact": null,
-      "latest": "1.1.15",
-      "name": "hmac-sha256",
-      "repo": "https://github.com/jedisct1/rust-hmac-sha256",
       "usage": null
     },
     {
@@ -1800,7 +1735,7 @@
       "current": "8.1.2",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "14.3.1",
+      "latest": "15.0.0",
       "name": "inquirer",
       "repo": "git+https://github.com/SBoudrias/Inquirer.js.git",
       "usage": null
@@ -1998,7 +1933,7 @@
       "current": "3.0.4",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.10",
+      "latest": "11.0.11",
       "name": "minimatch",
       "repo": "git+ssh://git@github.com/isaacs/minimatch.git",
       "usage": null
@@ -2064,7 +1999,7 @@
       "current": "3.8.6",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "3.16.3",
+      "latest": "3.17.0",
       "name": "napi",
       "repo": "https://github.com/napi-rs/napi-rs",
       "usage": null
@@ -2086,7 +2021,7 @@
       "current": "3.5.6",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "3.7.2",
+      "latest": "3.8.0",
       "name": "napi-derive",
       "repo": "https://github.com/napi-rs/napi-rs",
       "usage": null
@@ -2108,7 +2043,7 @@
       "current": "15.5.9",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "16.5.0",
+      "latest": "16.5.1",
       "name": "next",
       "repo": "vercel/next.js",
       "usage": null
@@ -2350,7 +2285,7 @@
       "current": "6.9.16",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "6.11.2",
+      "latest": "6.11.3",
       "name": "re-resizable",
       "repo": "git+https://github.com/bokuweb/react-resizable-box.git",
       "usage": null
@@ -2364,28 +2299,6 @@
       "latest": "19.3.1",
       "name": "react",
       "repo": "git+https://github.com/react/react.git",
-      "usage": null
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "15",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "0.2.1",
-      "name": "react-15",
-      "repo": "git+https://github.com/remarkablemark/react-dom-core.git",
-      "usage": null
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "17",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "0.0.1",
-      "name": "react-17",
-      "repo": null,
       "usage": null
     },
     {
@@ -2427,7 +2340,7 @@
       "current": "3.1.3",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "6.1.6",
+      "latest": "6.1.7",
       "name": "react-error-boundary",
       "repo": "git+https://github.com/bvaughn/react-error-boundary.git",
       "usage": null
@@ -2537,7 +2450,7 @@
       "current": "1.8.10",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "2.5.4",
+      "latest": "2.5.5",
       "name": "react-window",
       "repo": "git+https://github.com/bvaughn/react-window.git",
       "usage": null
@@ -2603,7 +2516,7 @@
       "current": "3.29.5",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "4.69.3",
+      "latest": "4.70.0",
       "name": "rollup",
       "repo": "git+https://github.com/rollup/rollup.git",
       "usage": null
@@ -2658,7 +2571,7 @@
       "current": "2.1.2",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "2.1.3",
+      "latest": "2.1.4",
       "name": "rustc-hash",
       "repo": "https://github.com/rust-lang/rustc-hash",
       "usage": null
@@ -2686,17 +2599,6 @@
       "usage": null
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "0.13.0",
-      "ecosystem": "npm",
-      "impact": null,
-      "latest": "0.0.1-security",
-      "name": "scheduler-0-13",
-      "repo": "npm/security-holder",
-      "usage": null
-    },
-    {
       "bump": "minor",
       "changelog": null,
       "current": "7.1.1",
@@ -2705,17 +2607,6 @@
       "latest": "7.8.6",
       "name": "semver",
       "repo": "git+https://github.com/npm/node-semver.git",
-      "usage": null
-    },
-    {
-      "bump": "patch",
-      "changelog": null,
-      "current": "1.0.228",
-      "ecosystem": "cargo",
-      "impact": null,
-      "latest": "1.0.229",
-      "name": "serde",
-      "repo": "https://github.com/serde-rs/serde",
       "usage": null
     },
     {
@@ -2735,7 +2626,7 @@
       "current": "1.0.149",
       "ecosystem": "cargo",
       "impact": null,
-      "latest": "1.0.154",
+      "latest": "1.0.157",
       "name": "serde_json",
       "repo": "https://github.com/serde-rs/json",
       "usage": null
@@ -2889,7 +2780,7 @@
       "current": "8.16.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "8.74.0",
+      "latest": "8.75.0",
       "name": "typescript-eslint",
       "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
       "usage": null
@@ -2900,7 +2791,7 @@
       "current": "5.28.4",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "8.14.0",
+      "latest": "8.14.1",
       "name": "undici",
       "repo": "git+https://github.com/nodejs/undici.git",
       "usage": null
@@ -2983,17 +2874,6 @@
       "usage": null
     },
     {
-      "bump": "patch",
-      "changelog": null,
-      "current": "2.5.0",
-      "ecosystem": "cargo",
-      "impact": null,
-      "latest": "2.5.1",
-      "name": "walkdir",
-      "repo": "https://github.com/BurntSushi/walkdir",
-      "usage": null
-    },
-    {
       "bump": "minor",
       "changelog": null,
       "current": "10.8.0",
@@ -3043,7 +2923,7 @@
       "current": "5.1.1",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "7.3.1",
+      "latest": "7.3.3",
       "name": "webpack-cli",
       "repo": "git+https://github.com/webpack/webpack-cli.git",
       "usage": null
@@ -3054,7 +2934,7 @@
       "current": "5.3.4",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "8.6.3",
+      "latest": "8.7.4",
       "name": "webpack-dev-middleware",
       "repo": "git+https://github.com/webpack/webpack-dev-middleware.git",
       "usage": null
@@ -3065,7 +2945,7 @@
       "current": "5.2.7",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "6.1.0",
+      "latest": "6.2.1",
       "name": "webpack-dev-server",
       "repo": "git+https://github.com/webpack/webpack-dev-server.git",
       "usage": null
@@ -3120,7 +3000,7 @@
       "current": "15.3.1",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "18.2.0",
+      "latest": "18.2.1",
       "name": "yargs",
       "repo": "git+https://github.com/yargs/yargs.git",
       "usage": null
@@ -3160,6 +3040,7 @@
           "aliases": [
             "CVE-2026-49356"
           ],
+          "fingerprint": "npm:@babel/core:CVE-2026-49356",
           "id": "GHSA-4x5r-pxfx-6jf8",
           "severity": "LOW",
           "summary": "@babel/core: Arbitrary File Read via sourceMappingURL Comment"
@@ -3176,6 +3057,7 @@
           "aliases": [
             "CVE-2023-45133"
           ],
+          "fingerprint": "npm:@babel/traverse:CVE-2023-45133",
           "id": "GHSA-67hx-6x53-jw92",
           "severity": "CRITICAL",
           "summary": "Babel vulnerable to arbitrary code execution when compiling specifically crafted malicious code"
@@ -3192,6 +3074,7 @@
           "aliases": [
             "CVE-2026-111768"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111768",
           "id": "GHSA-46jr-4wx8-v453",
           "severity": "HIGH",
           "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation"
@@ -3200,6 +3083,7 @@
           "aliases": [
             "CVE-2026-111769"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111769",
           "id": "GHSA-6prh-2h8m-c8cw",
           "severity": "MODERATE",
           "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies"
@@ -3208,6 +3092,7 @@
           "aliases": [
             "CVE-2026-0621"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-0621",
           "id": "GHSA-8r9q-7v3j-jr4g",
           "severity": "HIGH",
           "summary": "Anthropic's MCP TypeScript SDK has a ReDoS vulnerability"
@@ -3216,6 +3101,7 @@
           "aliases": [
             "CVE-2026-111771"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2026-111771",
           "id": "GHSA-rvq5-wwqv-78pq",
           "severity": "MODERATE",
           "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service"
@@ -3224,6 +3110,7 @@
           "aliases": [
             "CVE-2025-66414"
           ],
+          "fingerprint": "npm:@modelcontextprotocol/sdk:CVE-2025-66414",
           "id": "GHSA-w48q-cv73-mx4w",
           "severity": "HIGH",
           "summary": "Model Context Protocol (MCP) TypeScript SDK does not enable DNS rebinding protection by default"
@@ -3240,6 +3127,7 @@
           "aliases": [
             "CVE-2026-111181"
           ],
+          "fingerprint": "npm:body-parser:CVE-2026-111181",
           "id": "GHSA-27r3-jxmh-p828",
           "severity": "HIGH",
           "summary": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body"
@@ -3248,6 +3136,7 @@
           "aliases": [
             "CVE-2024-45590"
           ],
+          "fingerprint": "npm:body-parser:CVE-2024-45590",
           "id": "GHSA-qwcr-r2fm-qrc7",
           "severity": "HIGH",
           "summary": "body-parser vulnerable to denial of service when url encoding is enabled"
@@ -3256,6 +3145,7 @@
           "aliases": [
             "CVE-2026-12590"
           ],
+          "fingerprint": "npm:body-parser:CVE-2026-12590",
           "id": "GHSA-v422-hmwv-36x6",
           "severity": "LOW",
           "summary": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement"
@@ -3272,6 +3162,7 @@
           "aliases": [
             "CVE-2026-73088"
           ],
+          "fingerprint": "npm:browserslist:CVE-2026-73088",
           "id": "GHSA-73wf-gq98-2v4g",
           "severity": "HIGH",
           "summary": "Browserslist: Uncaught crash / prototype write via untrusted browserslist-stats.json custom stats (normalizeStats)"
@@ -3280,6 +3171,7 @@
           "aliases": [
             "CVE-2026-73089"
           ],
+          "fingerprint": "npm:browserslist:CVE-2026-73089",
           "id": "GHSA-c83g-rgw3-j3cx",
           "severity": "HIGH",
           "summary": "Browserslist: Unbounded memory growth (no cache eviction) via distinct query results, leading to eventual OOM"
@@ -3297,6 +3189,7 @@
             "CVE-2020-7645",
             "SNYK-JS-CHROMELAUNCHER-537575"
           ],
+          "fingerprint": "npm:chrome-launcher:CVE-2020-7645",
           "id": "GHSA-gp2j-mg4w-2rh5",
           "severity": "CRITICAL",
           "summary": "chrome-launcher subject to OS Command Injection"
@@ -3313,6 +3206,7 @@
           "aliases": [
             "CVE-2020-7760"
           ],
+          "fingerprint": "npm:codemirror:CVE-2020-7760",
           "id": "GHSA-4gw3-8f77-f72c",
           "severity": "MODERATE",
           "summary": "Regular expression denial of service in codemirror"
@@ -3329,6 +3223,7 @@
           "aliases": [
             "CVE-2026-87776"
           ],
+          "fingerprint": "npm:compression:CVE-2026-87776",
           "id": "GHSA-vc2v-76pw-4v95",
           "severity": "HIGH",
           "summary": "compression vulnerable to Denial of Service via memory leak on premature response close"
@@ -3345,6 +3240,7 @@
           "aliases": [
             "CVE-2026-137199"
           ],
+          "fingerprint": "npm:cross-spawn:CVE-2026-137199",
           "id": "GHSA-ghv9-86vm-4v8m",
           "severity": "CRITICAL",
           "summary": "cross-spawn: Command injection on Windows when spawning batch files"
@@ -3353,9 +3249,19 @@
           "aliases": [
             "CVE-2026-137198"
           ],
+          "fingerprint": "npm:cross-spawn:CVE-2026-137198",
           "id": "GHSA-m6qr-m48x-3xhh",
           "severity": "HIGH",
           "summary": "cross-spawn: Argument injection on Windows via backslashes before a double quote"
+        },
+        {
+          "aliases": [
+            "CVE-2026-137197"
+          ],
+          "fingerprint": "npm:cross-spawn:CVE-2026-137197",
+          "id": "GHSA-w3gc-668g-rf8f",
+          "severity": "HIGH",
+          "summary": "cross-spawn: Command injection on Windows when the command is not a plain program name or path"
         }
       ]
     },
@@ -3369,6 +3275,7 @@
           "aliases": [
             "CVE-2026-24001"
           ],
+          "fingerprint": "npm:diff:CVE-2026-24001",
           "id": "GHSA-73rr-hh4g-fpgx",
           "severity": "LOW",
           "summary": "jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch"
@@ -3385,6 +3292,7 @@
           "aliases": [
             "CVE-2026-113796"
           ],
+          "fingerprint": "npm:electron:CVE-2026-113796",
           "id": "GHSA-2p8c-gr87-2676",
           "severity": "MODERATE",
           "summary": "Electron: SameSite cookie restrictions are not applied to windows opened from links"
@@ -3393,6 +3301,7 @@
           "aliases": [
             "CVE-2026-114122"
           ],
+          "fingerprint": "npm:electron:CVE-2026-114122",
           "id": "GHSA-3qxv-5xgr-q7w9",
           "severity": "LOW",
           "summary": "Electron: Frame subscription trusts GPU-supplied frame geometry"
@@ -3401,6 +3310,7 @@
           "aliases": [
             "CVE-2026-113797"
           ],
+          "fingerprint": "npm:electron:CVE-2026-113797",
           "id": "GHSA-98mx-cjp9-gchm",
           "severity": "LOW",
           "summary": "Electron: Extension tabs.query returns tab URLs and titles without the tabs permission"
@@ -3409,6 +3319,7 @@
           "aliases": [
             "CVE-2026-114121"
           ],
+          "fingerprint": "npm:electron:CVE-2026-114121",
           "id": "GHSA-997q-gvvc-jwmx",
           "severity": "MODERATE",
           "summary": "Electron: openExternal permission requests can be attributed to the wrong origin"
@@ -3417,6 +3328,7 @@
           "aliases": [
             "CVE-2026-102676"
           ],
+          "fingerprint": "npm:electron:CVE-2026-102676",
           "id": "GHSA-9qh4-3jw8-366w",
           "severity": "HIGH",
           "summary": "Electron: <webview> can enable Node.js integration in Web Workers despite embedder restrictions"
@@ -3425,6 +3337,7 @@
           "aliases": [
             "CVE-2026-113800"
           ],
+          "fingerprint": "npm:electron:CVE-2026-113800",
           "id": "GHSA-fw47-9c62-h3vw",
           "severity": "MODERATE",
           "summary": "Electron: HID and USB permission checks can be attributed to the wrong origin"
@@ -3433,6 +3346,7 @@
           "aliases": [
             "CVE-2026-102674"
           ],
+          "fingerprint": "npm:electron:CVE-2026-102674",
           "id": "GHSA-gr2m-v5gq-v685",
           "severity": "HIGH",
           "summary": "Electron: Windows opened from a sandboxed top-level document do not inherit its sandbox restrictions"
@@ -3441,6 +3355,7 @@
           "aliases": [
             "CVE-2026-114124"
           ],
+          "fingerprint": "npm:electron:CVE-2026-114124",
           "id": "GHSA-h3v5-h239-pg29",
           "severity": "LOW",
           "summary": "Electron: Off-screen rendering on macOS trusts GPU-supplied frame geometry"
@@ -3449,6 +3364,7 @@
           "aliases": [
             "CVE-2026-102673"
           ],
+          "fingerprint": "npm:electron:CVE-2026-102673",
           "id": "GHSA-hq2x-r82h-9wj4",
           "severity": "HIGH",
           "summary": "Electron drops inherited HTML sandbox restrictions for popups opened through OpenURLFromTab"
@@ -3457,6 +3373,7 @@
           "aliases": [
             "CVE-2026-102675"
           ],
+          "fingerprint": "npm:electron:CVE-2026-102675",
           "id": "GHSA-j84w-jfhq-vhvj",
           "severity": "HIGH",
           "summary": "Electron: File and HTTP protocol handlers allow cross-origin reads without corsEnabled"
@@ -3465,6 +3382,7 @@
           "aliases": [
             "CVE-2026-115570"
           ],
+          "fingerprint": "npm:electron:CVE-2026-115570",
           "id": "GHSA-jr5w-w6x2-84p9",
           "severity": "HIGH",
           "summary": "Electron: Mitigation for compromised eMudhra intermediate certificates"
@@ -3473,6 +3391,7 @@
           "aliases": [
             "CVE-2026-113798"
           ],
+          "fingerprint": "npm:electron:CVE-2026-113798",
           "id": "GHSA-x562-297c-g43g",
           "severity": "MODERATE",
           "summary": "Electron: Pointer lock permission requests can be attributed to the wrong frame"
@@ -3489,6 +3408,7 @@
           "aliases": [
             "GHSA-35rg-r2fv-8hp3"
           ],
+          "fingerprint": "npm:eslint-plugin-react-hooks-published:MAL-2025-191488",
           "id": "MAL-2025-191488",
           "severity": null,
           "summary": "Malicious code in eslint-plugin-react-hooks-published (npm)"
@@ -3506,6 +3426,7 @@
             "GHSA-6644-jfww-rxrw",
             "SNYK-JS-ESLINTV7-8648214"
           ],
+          "fingerprint": "npm:eslint-v7:MAL-2024-9598",
           "id": "MAL-2024-9598",
           "severity": null,
           "summary": "Malicious code in eslint-v7 (npm)"
@@ -3523,6 +3444,7 @@
             "GHSA-mfjr-x476-m4qw",
             "SNYK-JS-ESLINTV9-8685334"
           ],
+          "fingerprint": "npm:eslint-v9:MAL-2025-653",
           "id": "MAL-2025-653",
           "severity": null,
           "summary": "Malicious code in eslint-v9 (npm)"
@@ -3539,6 +3461,7 @@
           "aliases": [
             "CVE-2024-43796"
           ],
+          "fingerprint": "npm:express:CVE-2024-43796",
           "id": "GHSA-qw6h-vgh9-j6wx",
           "severity": "LOW",
           "summary": "express vulnerable to XSS via response.redirect()"
@@ -3547,9 +3470,27 @@
           "aliases": [
             "CVE-2024-29041"
           ],
+          "fingerprint": "npm:express:CVE-2024-29041",
           "id": "GHSA-rv95-896h-c2vc",
           "severity": "MODERATE",
           "summary": "Express.js Open Redirect in malformed URLs"
+        }
+      ]
+    },
+    {
+      "current": "7.1.6",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "glob",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-144291"
+          ],
+          "fingerprint": "npm:glob:CVE-2026-144291",
+          "id": "GHSA-c6wh-w8c3-cv3g",
+          "severity": "MODERATE",
+          "summary": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces"
         }
       ]
     },
@@ -3563,6 +3504,7 @@
           "aliases": [
             "CVE-2025-32996"
           ],
+          "fingerprint": "npm:http-proxy-middleware:CVE-2025-32996",
           "id": "GHSA-4www-5p9h-95mh",
           "severity": "MODERATE",
           "summary": "http-proxy-middleware can call writeBody twice because \"else if\" is not used"
@@ -3571,6 +3513,7 @@
           "aliases": [
             "CVE-2026-55602"
           ],
+          "fingerprint": "npm:http-proxy-middleware:CVE-2026-55602",
           "id": "GHSA-64mm-vxmg-q3vj",
           "severity": "MODERATE",
           "summary": "http-proxy-middleware `router` host+path substring matching allows Host-header-driven backend routing bypass"
@@ -3579,6 +3522,7 @@
           "aliases": [
             "CVE-2025-32997"
           ],
+          "fingerprint": "npm:http-proxy-middleware:CVE-2025-32997",
           "id": "GHSA-9gqv-wp59-fq42",
           "severity": "MODERATE",
           "summary": "http-proxy-middleware allows fixRequestBody to proceed even if bodyParser has failed"
@@ -3587,6 +3531,7 @@
           "aliases": [
             "CVE-2026-140102"
           ],
+          "fingerprint": "npm:http-proxy-middleware:CVE-2026-140102",
           "id": "GHSA-hvp5-3mrg-q5hg",
           "severity": "HIGH",
           "summary": "http-proxy-middleware: Unauthenticated remote gateway crash via an `Upgrade` request to a path outside `pathFilter` followed by a TCP RST (ws: true)"
@@ -3603,6 +3548,7 @@
           "aliases": [
             "CVE-2017-16138"
           ],
+          "fingerprint": "npm:mime:CVE-2017-16138",
           "id": "GHSA-wrvr-8mpx-r7pp",
           "severity": "HIGH",
           "summary": "mime Regular Expression Denial of Service when MIME lookup performed on untrusted user input"
@@ -3619,6 +3565,7 @@
           "aliases": [
             "CVE-2026-27904"
           ],
+          "fingerprint": "npm:minimatch:CVE-2026-27904",
           "id": "GHSA-23c5-xmqv-rm74",
           "severity": "HIGH",
           "summary": "minimatch ReDoS: nested *() extglobs generate catastrophically backtracking regular expressions"
@@ -3627,6 +3574,7 @@
           "aliases": [
             "CVE-2026-26996"
           ],
+          "fingerprint": "npm:minimatch:CVE-2026-26996",
           "id": "GHSA-3ppc-4f35-3m26",
           "severity": "HIGH",
           "summary": "minimatch has a ReDoS via repeated wildcards with non-matching literal in pattern"
@@ -3635,6 +3583,7 @@
           "aliases": [
             "CVE-2026-27903"
           ],
+          "fingerprint": "npm:minimatch:CVE-2026-27903",
           "id": "GHSA-7r86-cg39-jmmj",
           "severity": "HIGH",
           "summary": "minimatch has ReDoS: matchOne() combinatorial backtracking via multiple non-adjacent GLOBSTAR segments"
@@ -3643,6 +3592,7 @@
           "aliases": [
             "CVE-2022-3517"
           ],
+          "fingerprint": "npm:minimatch:CVE-2022-3517",
           "id": "GHSA-f8q6-p94x-37v3",
           "severity": "HIGH",
           "summary": "minimatch ReDoS vulnerability"
@@ -3659,6 +3609,7 @@
           "aliases": [
             "CVE-2021-44906"
           ],
+          "fingerprint": "npm:minimist:CVE-2021-44906",
           "id": "GHSA-xvch-5gv4-984h",
           "severity": "CRITICAL",
           "summary": "Prototype Pollution in minimist"
@@ -3673,6 +3624,7 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-2464-fhr4-w9xw",
           "id": "GHSA-2464-fhr4-w9xw",
           "severity": "CRITICAL",
           "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used"
@@ -3681,6 +3633,7 @@
           "aliases": [
             "CVE-2026-44575"
           ],
+          "fingerprint": "npm:next:CVE-2026-44575",
           "id": "GHSA-267c-6grr-h53f",
           "severity": "HIGH",
           "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes"
@@ -3689,12 +3642,14 @@
           "aliases": [
             "CVE-2026-45109"
           ],
+          "fingerprint": "npm:next:CVE-2026-45109",
           "id": "GHSA-26hh-7cqf-hhc6",
           "severity": "HIGH",
           "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-2xp9-vwfh-vxw4",
           "id": "GHSA-2xp9-vwfh-vxw4",
           "severity": "CRITICAL",
           "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used"
@@ -3703,6 +3658,7 @@
           "aliases": [
             "CVE-2026-44573"
           ],
+          "fingerprint": "npm:next:CVE-2026-44573",
           "id": "GHSA-36qx-fr4f-26g5",
           "severity": "HIGH",
           "summary": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n"
@@ -3711,6 +3667,7 @@
           "aliases": [
             "CVE-2026-44572"
           ],
+          "fingerprint": "npm:next:CVE-2026-44572",
           "id": "GHSA-3g8h-86w9-wvmq",
           "severity": "LOW",
           "summary": "Next.js's Middleware / Proxy redirects can be cache-poisoned"
@@ -3719,6 +3676,7 @@
           "aliases": [
             "CVE-2026-27980"
           ],
+          "fingerprint": "npm:next:CVE-2026-27980",
           "id": "GHSA-3x4c-7xq6-9pq8",
           "severity": "MODERATE",
           "summary": "Next.js: Unbounded next/image disk cache growth can exhaust storage"
@@ -3727,6 +3685,7 @@
           "aliases": [
             "CVE-2026-64647"
           ],
+          "fingerprint": "npm:next:CVE-2026-64647",
           "id": "GHSA-4633-3j49-mh5q",
           "severity": "MODERATE",
           "summary": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences"
@@ -3735,6 +3694,7 @@
           "aliases": [
             "CVE-2026-44574"
           ],
+          "fingerprint": "npm:next:CVE-2026-44574",
           "id": "GHSA-492v-c6pp-mqqv",
           "severity": "HIGH",
           "summary": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection"
@@ -3743,6 +3703,7 @@
           "aliases": [
             "CVE-2026-64646"
           ],
+          "fingerprint": "npm:next:CVE-2026-64646",
           "id": "GHSA-4c39-4ccg-62r3",
           "severity": "MODERATE",
           "summary": "Next.js: Unbounded Server Action payload in Edge runtime"
@@ -3751,6 +3712,7 @@
           "aliases": [
             "CVE-2026-94543"
           ],
+          "fingerprint": "npm:next:CVE-2026-94543",
           "id": "GHSA-4jqv-mc3x-m676",
           "severity": "MODERATE",
           "summary": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications"
@@ -3759,6 +3721,7 @@
           "aliases": [
             "CVE-2026-64648"
           ],
+          "fingerprint": "npm:next:CVE-2026-64648",
           "id": "GHSA-68g3-v927-f742",
           "severity": "MODERATE",
           "summary": "Next.js: Cache confusion of response bodies for requests with bodies"
@@ -3767,6 +3730,7 @@
           "aliases": [
             "CVE-2026-119347"
           ],
+          "fingerprint": "npm:next:CVE-2026-119347",
           "id": "GHSA-7qx7-33qx-rqx2",
           "severity": "MODERATE",
           "summary": "Next.js: SVG rejection bypass in the image optimization"
@@ -3775,12 +3739,14 @@
           "aliases": [
             "CVE-2026-64649"
           ],
+          "fingerprint": "npm:next:CVE-2026-64649",
           "id": "GHSA-89xv-2m56-2m9x",
           "severity": "HIGH",
           "summary": "Next.js: Server-Side Request Forgery in Server Actions on custom servers"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-8h8q-6873-q5fj",
           "id": "GHSA-8h8q-6873-q5fj",
           "severity": "HIGH",
           "summary": "Next.js Vulnerable to Denial of Service with Server Components"
@@ -3789,6 +3755,7 @@
           "aliases": [
             "CVE-2026-64643"
           ],
+          "fingerprint": "npm:next:CVE-2026-64643",
           "id": "GHSA-955p-x3mx-jcvp",
           "severity": "MODERATE",
           "summary": "Next.js: Unauthenticated disclosure of internal Server Function endpoints"
@@ -3797,6 +3764,7 @@
           "aliases": [
             "CVE-2025-59471"
           ],
+          "fingerprint": "npm:next:CVE-2025-59471",
           "id": "GHSA-9g9p-9gw9-jx7f",
           "severity": "MODERATE",
           "summary": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration"
@@ -3805,6 +3773,7 @@
           "aliases": [
             "CVE-2026-44578"
           ],
+          "fingerprint": "npm:next:CVE-2026-44578",
           "id": "GHSA-c4j6-fc7j-m34r",
           "severity": "HIGH",
           "summary": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades"
@@ -3813,6 +3782,7 @@
           "aliases": [
             "CVE-2026-119346"
           ],
+          "fingerprint": "npm:next:CVE-2026-119346",
           "id": "GHSA-f3mh-rxg3-f5g2",
           "severity": "MODERATE",
           "summary": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes"
@@ -3821,6 +3791,7 @@
           "aliases": [
             "CVE-2026-44581"
           ],
+          "fingerprint": "npm:next:CVE-2026-44581",
           "id": "GHSA-ffhc-5mcf-pf4q",
           "severity": "MODERATE",
           "summary": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces"
@@ -3829,6 +3800,7 @@
           "aliases": [
             "CVE-2026-29057"
           ],
+          "fingerprint": "npm:next:CVE-2026-29057",
           "id": "GHSA-ggv3-7p47-pfv8",
           "severity": "MODERATE",
           "summary": "Next.js: HTTP request smuggling in rewrites"
@@ -3837,12 +3809,14 @@
           "aliases": [
             "CVE-2026-44580"
           ],
+          "fingerprint": "npm:next:CVE-2026-44580",
           "id": "GHSA-gx5p-jg67-6x7h",
           "severity": "MODERATE",
           "summary": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-h25m-26qc-wcjf",
           "id": "GHSA-h25m-26qc-wcjf",
           "severity": "HIGH",
           "summary": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components"
@@ -3851,6 +3825,7 @@
           "aliases": [
             "CVE-2026-44577"
           ],
+          "fingerprint": "npm:next:CVE-2026-44577",
           "id": "GHSA-h64f-5h5j-jqjh",
           "severity": "MODERATE",
           "summary": "Next.js has a Denial of Service in the Image Optimization API"
@@ -3859,6 +3834,7 @@
           "aliases": [
             "CVE-2026-64641"
           ],
+          "fingerprint": "npm:next:CVE-2026-64641",
           "id": "GHSA-m99w-x7hq-7vfj",
           "severity": "HIGH",
           "summary": "Next.js: Denial of Service in App Router using Server Actions"
@@ -3867,6 +3843,7 @@
           "aliases": [
             "CVE-2026-94484"
           ],
+          "fingerprint": "npm:next:CVE-2026-94484",
           "id": "GHSA-mcj8-r9mp-w47p",
           "severity": "MODERATE",
           "summary": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service"
@@ -3875,6 +3852,7 @@
           "aliases": [
             "CVE-2026-44579"
           ],
+          "fingerprint": "npm:next:CVE-2026-44579",
           "id": "GHSA-mg66-mrh9-m8jx",
           "severity": "HIGH",
           "summary": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components"
@@ -3883,6 +3861,7 @@
           "aliases": [
             "CVE-2026-75604"
           ],
+          "fingerprint": "npm:next:CVE-2026-75604",
           "id": "GHSA-p293-qw3h-jr36",
           "severity": "CRITICAL",
           "summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers"
@@ -3891,6 +3870,7 @@
           "aliases": [
             "CVE-2026-94482"
           ],
+          "fingerprint": "npm:next:CVE-2026-94482",
           "id": "GHSA-p3m5-59mp-jv5r",
           "severity": "HIGH",
           "summary": "Next.js: Denial of Service in App Router using Server Actions"
@@ -3899,6 +3879,7 @@
           "aliases": [
             "CVE-2026-64645"
           ],
+          "fingerprint": "npm:next:CVE-2026-64645",
           "id": "GHSA-p9j2-gv94-2wf4",
           "severity": "HIGH",
           "summary": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname"
@@ -3907,12 +3888,14 @@
           "aliases": [
             "CVE-2026-119348"
           ],
+          "fingerprint": "npm:next:CVE-2026-119348",
           "id": "GHSA-pc58-hwjq-p385",
           "severity": "MODERATE",
           "summary": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-q4gf-8mx6-v5v3",
           "id": "GHSA-q4gf-8mx6-v5v3",
           "severity": "HIGH",
           "summary": "Next.js has a Denial of Service with Server Components"
@@ -3921,6 +3904,7 @@
           "aliases": [
             "CVE-2026-64644"
           ],
+          "fingerprint": "npm:next:CVE-2026-64644",
           "id": "GHSA-q8wf-6r8g-63ch",
           "severity": "MODERATE",
           "summary": "Next.js: Denial of Service in the Image Optimization API using SVGs"
@@ -3929,6 +3913,7 @@
           "aliases": [
             "CVE-2026-44582"
           ],
+          "fingerprint": "npm:next:CVE-2026-44582",
           "id": "GHSA-vfv6-92ff-j949",
           "severity": "LOW",
           "summary": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting"
@@ -3937,6 +3922,7 @@
           "aliases": [
             "CVE-2026-44576"
           ],
+          "fingerprint": "npm:next:CVE-2026-44576",
           "id": "GHSA-wfc6-r584-vfw7",
           "severity": "MODERATE",
           "summary": "Next.js vulnerable to cache poisoning in React Server Component responses"
@@ -3953,6 +3939,7 @@
           "aliases": [
             "CVE-2022-0235"
           ],
+          "fingerprint": "npm:node-fetch:CVE-2022-0235",
           "id": "GHSA-r683-j2x4-v87g",
           "severity": "HIGH",
           "summary": "node-fetch forwards secure headers to untrusted sites"
@@ -3969,6 +3956,7 @@
           "aliases": [
             "CVE-2026-45623"
           ],
+          "fingerprint": "npm:postcss:CVE-2026-45623",
           "id": "GHSA-6g55-p6wh-862q",
           "severity": "HIGH",
           "summary": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments"
@@ -3977,6 +3965,7 @@
           "aliases": [
             "CVE-2023-44270"
           ],
+          "fingerprint": "npm:postcss:CVE-2023-44270",
           "id": "GHSA-7fh5-64p2-3v2j",
           "severity": "MODERATE",
           "summary": "PostCSS line return parsing error"
@@ -3985,6 +3974,7 @@
           "aliases": [
             "CVE-2026-69153"
           ],
+          "fingerprint": "npm:postcss:CVE-2026-69153",
           "id": "GHSA-fxqj-rqcc-2cmp",
           "severity": "MODERATE",
           "summary": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset"
@@ -3993,6 +3983,7 @@
           "aliases": [
             "CVE-2026-41305"
           ],
+          "fingerprint": "npm:postcss:CVE-2026-41305",
           "id": "GHSA-qx2v-qp2m-jg93",
           "severity": "MODERATE",
           "summary": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output"
@@ -4001,6 +3992,7 @@
           "aliases": [
             "CVE-2026-73646"
           ],
+          "fingerprint": "npm:postcss:CVE-2026-73646",
           "id": "GHSA-r28c-9q8g-f849",
           "severity": "HIGH",
           "summary": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure"
@@ -4017,6 +4009,7 @@
           "aliases": [
             "CVE-2024-38999"
           ],
+          "fingerprint": "npm:requirejs:CVE-2024-38999",
           "id": "GHSA-x3m3-4wpv-5vgc",
           "severity": "HIGH",
           "summary": "jrburke requirejs vulnerable to prototype pollution"
@@ -4033,6 +4026,7 @@
           "aliases": [
             "CVE-2026-27606"
           ],
+          "fingerprint": "npm:rollup:CVE-2026-27606",
           "id": "GHSA-mw96-cpmx-2vgc",
           "severity": "HIGH",
           "summary": "Rollup 4 has Arbitrary File Write via Path Traversal"
@@ -4049,6 +4043,7 @@
           "aliases": [
             "GHSA-mwjg-3r3r-26mw"
           ],
+          "fingerprint": "npm:scheduler-0-13:MAL-2022-5961",
           "id": "MAL-2022-5961",
           "severity": null,
           "summary": "Malicious code in scheduler-0-13 (npm)"
@@ -4065,9 +4060,39 @@
           "aliases": [
             "CVE-2022-25883"
           ],
+          "fingerprint": "npm:semver:CVE-2022-25883",
           "id": "GHSA-c2qf-rxjj-qqgw",
           "severity": "HIGH",
           "summary": "semver vulnerable to Regular Expression Denial of Service"
+        }
+      ]
+    },
+    {
+      "current": "1.0.149",
+      "ecosystem": "cargo",
+      "indirect": false,
+      "name": "serde_json",
+      "vulns": [
+        {
+          "aliases": [],
+          "fingerprint": "cargo:serde_json:RUSTSEC-2026-0649",
+          "id": "RUSTSEC-2026-0649",
+          "severity": null,
+          "summary": "Deserializing RawValue from Map skips JSON validation"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "cargo:serde_json:RUSTSEC-2026-0650",
+          "id": "RUSTSEC-2026-0650",
+          "severity": null,
+          "summary": "Parsing Value from untrusted input can overflow stack"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "cargo:serde_json:RUSTSEC-2026-0659",
+          "id": "RUSTSEC-2026-0659",
+          "severity": null,
+          "summary": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
         }
       ]
     },
@@ -4081,6 +4106,7 @@
           "aliases": [
             "CVE-2025-54798"
           ],
+          "fingerprint": "npm:tmp:CVE-2025-54798",
           "id": "GHSA-52f5-9888-hmc6",
           "severity": "LOW",
           "summary": "tmp allows arbitrary temporary file / directory write via symbolic link `dir` parameter"
@@ -4089,6 +4115,7 @@
           "aliases": [
             "CVE-2026-44705"
           ],
+          "fingerprint": "npm:tmp:CVE-2026-44705",
           "id": "GHSA-ph9p-34f9-6g65",
           "severity": "HIGH",
           "summary": "tmp has Path Traversal via unsanitized prefix/postfix that enables directory escape"
@@ -4105,6 +4132,7 @@
           "aliases": [
             "CVE-2026-109383"
           ],
+          "fingerprint": "npm:undici:CVE-2026-109383",
           "id": "GHSA-2m5v-pch6-74hx",
           "severity": "HIGH",
           "summary": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent"
@@ -4113,6 +4141,7 @@
           "aliases": [
             "CVE-2026-1525"
           ],
+          "fingerprint": "npm:undici:CVE-2026-1525",
           "id": "GHSA-2mjp-6q6p-2qxm",
           "severity": "MODERATE",
           "summary": "Undici has an HTTP Request/Response Smuggling issue"
@@ -4121,6 +4150,7 @@
           "aliases": [
             "CVE-2026-6733"
           ],
+          "fingerprint": "npm:undici:CVE-2026-6733",
           "id": "GHSA-35p6-xmwp-9g52",
           "severity": "LOW",
           "summary": "undici vulnerable to HTTP response queue poisoning via keep-alive socket reuse"
@@ -4129,6 +4159,7 @@
           "aliases": [
             "CVE-2026-1527"
           ],
+          "fingerprint": "npm:undici:CVE-2026-1527",
           "id": "GHSA-4992-7rv2-5pvq",
           "severity": "MODERATE",
           "summary": "Undici has CRLF Injection in undici via `upgrade` option"
@@ -4137,6 +4168,7 @@
           "aliases": [
             "CVE-2026-16728"
           ],
+          "fingerprint": "npm:undici:CVE-2026-16728",
           "id": "GHSA-8xcm-r25x-g524",
           "severity": "MODERATE",
           "summary": "undici vulnerable to downstream response desynchronization via retry interceptor"
@@ -4145,6 +4177,7 @@
           "aliases": [
             "CVE-2026-109932"
           ],
+          "fingerprint": "npm:undici:CVE-2026-109932",
           "id": "GHSA-9fm3-97px-rjf6",
           "severity": "MODERATE",
           "summary": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering"
@@ -4153,6 +4186,7 @@
           "aliases": [
             "CVE-2025-22150"
           ],
+          "fingerprint": "npm:undici:CVE-2025-22150",
           "id": "GHSA-c76h-2ccp-4975",
           "severity": "MODERATE",
           "summary": "Use of Insufficiently Random Values in undici"
@@ -4161,6 +4195,7 @@
           "aliases": [
             "CVE-2025-47279"
           ],
+          "fingerprint": "npm:undici:CVE-2025-47279",
           "id": "GHSA-cxrh-j4jr-qwg3",
           "severity": "LOW",
           "summary": "undici Denial of Service attack via bad certificate data"
@@ -4169,6 +4204,7 @@
           "aliases": [
             "CVE-2026-11525"
           ],
+          "fingerprint": "npm:undici:CVE-2026-11525",
           "id": "GHSA-g8m3-5g58-fq7m",
           "severity": "LOW",
           "summary": "undici vulnerable to Set-Cookie SameSite attribute downgrade via permissive substring matching"
@@ -4177,6 +4213,7 @@
           "aliases": [
             "CVE-2026-22036"
           ],
+          "fingerprint": "npm:undici:CVE-2026-22036",
           "id": "GHSA-g9mf-h72j-4rw9",
           "severity": "MODERATE",
           "summary": "Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion"
@@ -4185,6 +4222,7 @@
           "aliases": [
             "CVE-2026-15157"
           ],
+          "fingerprint": "npm:undici:CVE-2026-15157",
           "id": "GHSA-m8rv-5g2x-5cg5",
           "severity": "MODERATE",
           "summary": "undici vulnerable to CRLF Injection via blob-like body 'type' property"
@@ -4193,6 +4231,7 @@
           "aliases": [
             "CVE-2026-9679"
           ],
+          "fingerprint": "npm:undici:CVE-2026-9679",
           "id": "GHSA-p88m-4jfj-68fv",
           "severity": "MODERATE",
           "summary": "undici vulnerable to HTTP header injection via Set-Cookie percent-decoding"
@@ -4201,6 +4240,7 @@
           "aliases": [
             "CVE-2026-87018"
           ],
+          "fingerprint": "npm:undici:CVE-2026-87018",
           "id": "GHSA-qrxm-fqhp-jwvm",
           "severity": "HIGH",
           "summary": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation"
@@ -4209,6 +4249,7 @@
           "aliases": [
             "CVE-2026-18540"
           ],
+          "fingerprint": "npm:undici:CVE-2026-18540",
           "id": "GHSA-r53p-7pc4-xj5r",
           "severity": "LOW",
           "summary": "undici vulnerable to downstream response splitting via retry interceptor"
@@ -4217,6 +4258,7 @@
           "aliases": [
             "CVE-2026-16729"
           ],
+          "fingerprint": "npm:undici:CVE-2026-16729",
           "id": "GHSA-v3r7-h72x-cjcm",
           "severity": "MODERATE",
           "summary": "undici vulnerable to cookie attribute injection via unsanitized domain and unparsed setCookie fields"
@@ -4225,6 +4267,7 @@
           "aliases": [
             "CVE-2026-2229"
           ],
+          "fingerprint": "npm:undici:CVE-2026-2229",
           "id": "GHSA-v9p9-hfj2-hcw8",
           "severity": "HIGH",
           "summary": "Undici has Unhandled Exception in WebSocket Client Due to Invalid server_max_window_bits Validation"
@@ -4233,6 +4276,7 @@
           "aliases": [
             "CVE-2026-1526"
           ],
+          "fingerprint": "npm:undici:CVE-2026-1526",
           "id": "GHSA-vrm6-8vpv-qv8q",
           "severity": "HIGH",
           "summary": "Undici has Unbounded Memory Consumption in WebSocket permessage-deflate Decompression"
@@ -4241,6 +4285,7 @@
           "aliases": [
             "CVE-2026-12151"
           ],
+          "fingerprint": "npm:undici:CVE-2026-12151",
           "id": "GHSA-vxpw-j846-p89q",
           "severity": "HIGH",
           "summary": "undici WebSocket client vulnerable to denial of service via fragment count bypass"
@@ -4257,6 +4302,7 @@
           "aliases": [
             "CVE-2026-76844"
           ],
+          "fingerprint": "npm:webpack-dev-middleware:CVE-2026-76844",
           "id": "GHSA-g84c-rxfj-3j2c",
           "severity": "HIGH",
           "summary": "webpack-dev-middleware vulnerable to Path Traversal via non-slash-terminated publicPath"
@@ -4273,6 +4319,7 @@
           "aliases": [
             "CVE-2026-140009"
           ],
+          "fingerprint": "npm:ws:CVE-2026-140009",
           "id": "GHSA-37g9-w4hg-h9qr",
           "severity": "HIGH",
           "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses"
@@ -4289,6 +4336,7 @@
           "aliases": [
             "CVE-2023-54404"
           ],
+          "fingerprint": "npm:zod:CVE-2023-54404",
           "id": "GHSA-mrhx-c7xc-m3w5",
           "severity": "HIGH",
           "summary": "Zod can exhaust memory while validating oversized constrained collections"

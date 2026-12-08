@@ -1,7 +1,7 @@
-report-json             18,58 s   exit 1
-report-text             16,62 s   exit 1
-usage-json              37,70 s   exit 1
-transitive              14,97 s   exit 1
-incremental-cold        26,78 s   exit 1
-incremental-warm        30,88 s   exit 1
-total                  145,53 s   total
+report-json                10 s   exit 1
+report-text                 7 s   exit 1
+usage-json                 35 s   exit 1
+transitive                  7 s   exit 1
+incremental-cold            8 s   exit 1
+incremental-warm            7 s   exit 1
+total                      74 s   total

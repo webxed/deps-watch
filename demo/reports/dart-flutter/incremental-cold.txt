@@ -1,5 +1,8 @@
-flutter/flutter@035109aa
-scanned: 186 | outdated: 41 | security findings: 2 | errors: 15 | security errors: 0
+project: flutter/flutter@035109aa
+scanned: 186 | outdated: 45 | security findings: 2 | errors: 15 | security errors: 0
+  by bump: major 18 · minor 11 · patch 13
+  outdated by ecosystem: maven 9 · pub 36
+  advisories by severity: HIGH 1 · LOW 1 · MODERATE 2
   [pub] _fe_analyzer_shared: 107.0.0 -> 111.0.0 [major]
   [pub] analyzer: 14.3.0 -> 14.7.0 [minor]
   [pub] animations: 2.2.0 -> 3.0.0 [major]
@@ -7,11 +10,12 @@ scanned: 186 | outdated: 41 | security findings: 2 | errors: 15 | security error
   [pub] built_collection: 5.1.2 -> 6.0.0 [major]
   [pub] built_value: 8.13.0 -> 8.13.1 [patch]
   [pub] cli_util: 0.4.2 -> 0.6.2 [major]
-  [maven] com.android.tools.build:gradle: 9.3.1 -> 2.3.0
   [maven] com.google.guava:guava: 28.1-android -> 33.8.0-jre
   [maven] com.ibm.icu:icu4j: 69.1 -> 79.1 [major]
   [pub] coverage: 1.15.1 -> 1.16.2 [minor]
-  [pub] devtools_shared: 13.1.0 -> 14.0.0 [major]
+  [pub] cupertino_ui: 1.1.7 -> 1.1.8 [patch]
+  [pub] dds: 5.4.0 -> 6.0.0 [major]
+  [pub] devtools_shared: 13.1.0 -> 15.0.0 [major]
   [pub] flutter_template_images: 5.0.0 -> 5.0.1 [patch]
   [pub] gcloud: 0.8.19 -> 0.9.0 [major]
   [pub] google_fonts: 6.3.3 -> 9.0.0 [major]
@@ -23,7 +27,7 @@ scanned: 186 | outdated: 41 | security findings: 2 | errors: 15 | security error
   [maven] io.mockk:mockk: 1.14.11 -> 1.9.kotlin12
   [maven] junit:junit: 4.13.2 -> 4.9
   [pub] material_color_utilities: 0.13.0 -> 0.13.1 [patch]
-  [pub] material_ui: 1.11.1 -> 1.12.0 [minor]
+  [pub] material_ui: 1.11.1 -> 1.13.0 [minor]
   [pub] native_stack_traces: 0.6.1 -> 0.7.1 [major]
   [maven] org.jetbrains.kotlin:kotlin-gradle-plugin: 2.4.10 -> 2.5.0 [minor]
   [maven] org.jetbrains.kotlin:kotlin-stdlib-jdk7: 1.6.0 -> 2.5.0 [major]
@@ -31,10 +35,13 @@ scanned: 186 | outdated: 41 | security findings: 2 | errors: 15 | security error
   [maven] org.mockito:mockito-core: 5.20.0 -> 5.25.0 [minor]
   [maven] org.robolectric:robolectric: 4.17 -> 4.18.1 [minor]
   [pub] package_config: 2.2.0 -> 3.0.0 [major]
-  [pub] petitparser: 7.1.0 -> 7.2.0 [minor]
-  [pub] skills_lint: 0.5.3 -> 0.5.3+1
+  [pub] petitparser: 7.1.0 -> 7.3.0 [minor]
+  [pub] shelf_packages_handler: 3.0.2 -> 3.0.3 [patch]
+  [pub] shelf_static: 1.2.0 -> 1.2.1 [patch]
+  [pub] skills_lint: 0.5.3 -> 0.5.4 [patch]
   [pub] sse: 4.2.0 -> 5.0.0 [major]
   [pub] sync_http: 0.3.1 -> 0.3.2 [patch]
+  [pub] test_api: 0.7.15 -> 0.7.16 [patch]
   [pub] url_launcher_android: 6.3.33 -> 6.3.35 [patch]
   [pub] url_launcher_windows: 3.1.6 -> 3.1.7 [patch]
   [pub] video_player_android: 2.12.4 -> 2.13.0 [minor]

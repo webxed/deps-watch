@@ -1,0 +1,582 @@
+{
+  "audit": null,
+  "errors": 0,
+  "outdated": [
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "5.1.0",
+      "name": "childprocess",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.40",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "0.57.0",
+      "name": "falcon",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "4.0.0",
+      "name": "hamlit",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.0",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "6.1.0",
+      "name": "minitest",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.5.0",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "1.19.7",
+      "name": "nokogiri",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.0.2",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "2.1.10",
+      "name": "pandoc-ruby",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "12.3.3",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "13.4.2",
+      "name": "rake",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "3.13.2",
+      "name": "rspec",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.32.0",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "1.93.0",
+      "name": "rubocop",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5",
+      "ecosystem": "ruby",
+      "impact": null,
+      "latest": "5.2.2",
+      "name": "slim",
+      "repo": null,
+      "usage": null
+    }
+  ],
+  "project": "sinatra/sinatra@2e3f7913",
+  "security": [
+    {
+      "current": "1.5.0",
+      "ecosystem": "ruby",
+      "indirect": false,
+      "name": "nokogiri",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2019-18197"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2019-18197",
+          "id": "GHSA-242x-7cm6-4w8j",
+          "severity": "HIGH",
+          "summary": "Nokogiri affected by libxslt Use of Uninitialized Resource/Use After Free vulnerability"
+        },
+        {
+          "aliases": [
+            "CVE-2021-3537"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2021-3537",
+          "id": "GHSA-286v-pcf5-25rc",
+          "severity": "MODERATE",
+          "summary": "Nokogiri Implements libxml2 version vulnerable to null pointer dereferencing"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-2qc6-mcvw-92cw",
+          "id": "GHSA-2qc6-mcvw-92cw",
+          "severity": "MODERATE",
+          "summary": "Update bundled libxml2 to v2.10.3 to resolve multiple CVEs"
+        },
+        {
+          "aliases": [
+            "CVE-2021-41098"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2021-41098",
+          "id": "GHSA-2rr5-8q37-2w7h",
+          "severity": "HIGH",
+          "summary": "Improper Restriction of XML External Entity Reference (XXE) in Nokogiri on JRuby"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-353f-x4gh-cqq8",
+          "id": "GHSA-353f-x4gh-cqq8",
+          "severity": "CRITICAL",
+          "summary": "Nokogiri patches vendored libxml2 to resolve multiple CVEs"
+        },
+        {
+          "aliases": [
+            "CVE-2026-126064"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-126064",
+          "id": "GHSA-3w22-6jfg-527w",
+          "severity": "LOW",
+          "summary": "Nokogiri: Use-After-Free in Nokogiri when replacing an attribute value"
+        },
+        {
+          "aliases": [
+            "CVE-2019-13117"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2019-13117",
+          "id": "GHSA-4hm9-844j-jmxp",
+          "severity": "MODERATE",
+          "summary": "Uninitialized read in Nokogiri gem"
+        },
+        {
+          "aliases": [
+            "CVE-2021-30560"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2021-30560",
+          "id": "GHSA-59gp-qqm7-cw4j",
+          "severity": "HIGH",
+          "summary": "Nokogiri has vulnerable dependencies on libxml2 and libxslt"
+        },
+        {
+          "aliases": [
+            "CVE-2026-57235"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-57235",
+          "id": "GHSA-5prr-v3j2-97mh",
+          "severity": "MODERATE",
+          "summary": "Nokogiri: Possible Out-of-Bounds Read in `Nokogiri::XML::NodeSet#[]`"
+        },
+        {
+          "aliases": [
+            "CVE-2026-57236"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-57236",
+          "id": "GHSA-5v8h-3h3q-446p",
+          "severity": "LOW",
+          "summary": "Nokogiri: Possible Use-After-Free when `Nokogiri::XML::Document#encoding=` raises an exception"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-5w6v-399v-w3cc",
+          "id": "GHSA-5w6v-399v-w3cc",
+          "severity": "LOW",
+          "summary": "Nokogiri updates packaged libxml2 to v2.13.8 to resolve CVE-2025-32414 and CVE-2025-32415"
+        },
+        {
+          "aliases": [
+            "CVE-2013-6460"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2013-6460",
+          "id": "GHSA-62qp-3fxm-9wxf",
+          "severity": "MODERATE",
+          "summary": "Nokogiri vulnerable to DoS while parsing XML documents"
+        },
+        {
+          "aliases": [
+            "CVE-2018-14404"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2018-14404",
+          "id": "GHSA-6qvp-r6r3-9p7h",
+          "severity": "HIGH",
+          "summary": "Nokogiri NULL Pointer Dereference"
+        },
+        {
+          "aliases": [
+            "CVE-2012-6685"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2012-6685",
+          "id": "GHSA-6wj9-77wq-jq7p",
+          "severity": "HIGH",
+          "summary": "Nokogiri is vulnerable to XML External Entity (XXE) attack"
+        },
+        {
+          "aliases": [
+            "CVE-2020-7595"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2020-7595",
+          "id": "GHSA-7553-jr98-vx47",
+          "severity": "HIGH",
+          "summary": "libxml as used in Nokogiri has an infinite loop in a certain end-of-file situation"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-7rrm-v45f-jp64",
+          "id": "GHSA-7rrm-v45f-jp64",
+          "severity": "MODERATE",
+          "summary": "Nokogiri updates packaged dependency on libxml2 from 2.9.10 to 2.9.12"
+        },
+        {
+          "aliases": [
+            "CVE-2026-57234"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-57234",
+          "id": "GHSA-8678-w3jw-xfc2",
+          "severity": "LOW",
+          "summary": "Nokogiri: XML::Schema on JRuby allows network requests when NONET is set, bypassing CVE-2020-26247"
+        },
+        {
+          "aliases": [
+            "CVE-2017-18258"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2017-18258",
+          "id": "GHSA-882p-jqgm-f45g",
+          "severity": "MODERATE",
+          "summary": "Uncontrolled resource consumption in nokogiri"
+        },
+        {
+          "aliases": [
+            "CVE-2017-9050"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2017-9050",
+          "id": "GHSA-8c56-cpmw-89x7",
+          "severity": "HIGH",
+          "summary": "Out-of-bounds read in nokogiri"
+        },
+        {
+          "aliases": [
+            "CVE-2026-57434"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-57434",
+          "id": "GHSA-9cv2-cfxc-v4v2",
+          "severity": "LOW",
+          "summary": "Nokogiri: Null Pointer Dereference calling methods on uninitialized wrapper classes"
+        },
+        {
+          "aliases": [
+            "CVE-2026-79770"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-79770",
+          "id": "GHSA-c4rq-3m3g-8wgx",
+          "severity": "HIGH",
+          "summary": "Nokogiri CSS selector tokenizer has regular expression backtracking"
+        },
+        {
+          "aliases": [
+            "CVE-2019-13118"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2019-13118",
+          "id": "GHSA-cf46-6xxh-pc75",
+          "severity": "HIGH",
+          "summary": "libxslt Type Confusion vulnerability that affects Nokogiri"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-cgx6-hpwq-fhv5",
+          "id": "GHSA-cgx6-hpwq-fhv5",
+          "severity": "HIGH",
+          "summary": "Integer Overflow or Wraparound in libxml2 affects Nokogiri"
+        },
+        {
+          "aliases": [
+            "CVE-2019-5477"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2019-5477",
+          "id": "GHSA-cr5j-953j-xw5p",
+          "severity": "CRITICAL",
+          "summary": "Nokogiri Command Injection Vulnerability"
+        },
+        {
+          "aliases": [
+            "CVE-2022-24836"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2022-24836",
+          "id": "GHSA-crjr-9rc5-ghw8",
+          "severity": "HIGH",
+          "summary": "Nokogiri Inefficient Regular Expression Complexity"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-fq42-c5rg-92c2",
+          "id": "GHSA-fq42-c5rg-92c2",
+          "severity": "HIGH",
+          "summary": "Vulnerable dependencies in Nokogiri"
+        },
+        {
+          "aliases": [
+            "CVE-2016-4658"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2016-4658",
+          "id": "GHSA-fr52-4hqw-p27f",
+          "severity": "CRITICAL",
+          "summary": "Nokogiri does not forbid namespace nodes in XPointer ranges"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-gx8x-g87m-h5q6",
+          "id": "GHSA-gx8x-g87m-h5q6",
+          "severity": "HIGH",
+          "summary": "Denial of Service (DoS) in Nokogiri on JRuby"
+        },
+        {
+          "aliases": [
+            "CVE-2018-25032",
+            "PSF-2022-3"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2018-25032",
+          "id": "GHSA-jc36-42cf-vqwj",
+          "severity": "HIGH",
+          "summary": "Nokogiri affected by zlib's Out-of-bounds Write vulnerability"
+        },
+        {
+          "aliases": [
+            "CVE-2013-6461"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2013-6461",
+          "id": "GHSA-jmhh-w7xp-wg39",
+          "severity": "MODERATE",
+          "summary": "Nokogiri vulnerable to DoS while parsing XML entities"
+        },
+        {
+          "aliases": [
+            "CVE-2021-3517"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2021-3517",
+          "id": "GHSA-jw9f-hh49-cvp9",
+          "severity": "HIGH",
+          "summary": "Nokogiri contains libxml Out-of-bounds Write vulnerability"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-mrxw-mxhj-p664",
+          "id": "GHSA-mrxw-mxhj-p664",
+          "severity": "HIGH",
+          "summary": "Nokogiri updates packaged libxslt to v1.1.43 to resolve multiple CVEs"
+        },
+        {
+          "aliases": [
+            "CVE-2026-57437"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-57437",
+          "id": "GHSA-p67v-3w7g-wjg7",
+          "severity": "LOW",
+          "summary": "Nokogiri: Possible Use-After-Free when directly using `NokogirI::XML::XPathContext` beyond document lifetime"
+        },
+        {
+          "aliases": [
+            "CVE-2017-5029"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2017-5029",
+          "id": "GHSA-pf6m-fxpq-fg8v",
+          "severity": "HIGH",
+          "summary": "Nokogiri implementation of libxslt lacks integer overflow checks"
+        },
+        {
+          "aliases": [
+            "CVE-2026-57435"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-57435",
+          "id": "GHSA-phwj-rprq-35pp",
+          "severity": "LOW",
+          "summary": "Nokogiri: Possible Use-After-Free when setting an attribute value via `Nokogiri::XML::Attr#value=` or `#content=`"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-pxvg-2qj5-37jq",
+          "id": "GHSA-pxvg-2qj5-37jq",
+          "severity": "MODERATE",
+          "summary": "Nokogiri updates packaged libxml2 to v2.10.4 to resolve multiple CVEs"
+        },
+        {
+          "aliases": [
+            "CVE-2019-11068"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2019-11068",
+          "id": "GHSA-qxcg-xjjg-66mj",
+          "severity": "CRITICAL",
+          "summary": "Nokogiri vulnerable to libxslt protection mechanism bypass"
+        },
+        {
+          "aliases": [
+            "CVE-2017-15412"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2017-15412",
+          "id": "GHSA-r58r-74gx-6wx3",
+          "severity": "HIGH",
+          "summary": "Nokogiri gem, via libxml, is affected by DoS vulnerabilities"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-r95h-9x8f-r3f7",
+          "id": "GHSA-r95h-9x8f-r3f7",
+          "severity": "LOW",
+          "summary": "Nokogiri updates packaged libxml2 to v2.12.7 to resolve CVE-2024-34459"
+        },
+        {
+          "aliases": [
+            "CVE-2026-79771"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-79771",
+          "id": "GHSA-v2fc-qm4h-8hqv",
+          "severity": "MODERATE",
+          "summary": "Nokogiri XSLT transform has a memory leak"
+        },
+        {
+          "aliases": [
+            "CVE-2021-3518"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2021-3518",
+          "id": "GHSA-v4f8-2847-rwm7",
+          "severity": "HIGH",
+          "summary": "Nokogiri Implements libxml2 version vulnerable to use-after-free"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-v6gp-9mmm-c6p5",
+          "id": "GHSA-v6gp-9mmm-c6p5",
+          "severity": "HIGH",
+          "summary": "Out-of-bounds Write in zlib affects Nokogiri"
+        },
+        {
+          "aliases": [
+            "CVE-2026-126062"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-126062",
+          "id": "GHSA-v995-44v6-5fqm",
+          "severity": "LOW",
+          "summary": "JRuby: NONET is bypassed for external DTDs and entities when the systemId uses a short-form IPv4 host"
+        },
+        {
+          "aliases": [
+            "CVE-2019-5815"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2019-5815",
+          "id": "GHSA-vmfx-gcfq-wvm2",
+          "severity": "HIGH",
+          "summary": "Nokogiri implementation of libxslt vulnerable to heap corruption"
+        },
+        {
+          "aliases": [
+            "CVE-2020-26247"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2020-26247",
+          "id": "GHSA-vr8q-g5c7-m54m",
+          "severity": "MODERATE",
+          "summary": "Nokogiri::XML::Schema trusts input by default, exposing risk of XXE vulnerability"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-vvfq-8hwr-qm4m",
+          "id": "GHSA-vvfq-8hwr-qm4m",
+          "severity": "LOW",
+          "summary": "Nokogiri updates packaged libxml2 to 2.13.6 to resolve CVE-2025-24928 and CVE-2024-56171"
+        },
+        {
+          "aliases": [
+            "CVE-2026-57438"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-57438",
+          "id": "GHSA-wfpw-mmfh-qq69",
+          "severity": "LOW",
+          "summary": "Nokogiri: Possible Use-After-Free in XInclude Processing"
+        },
+        {
+          "aliases": [
+            "CVE-2026-57436"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2026-57436",
+          "id": "GHSA-wjv4-x9w8-wm3h",
+          "severity": "LOW",
+          "summary": "Nokogiri: Possible Use-After-Free when setting `Document#root=` to an invalid node type"
+        },
+        {
+          "aliases": [
+            "CVE-2017-16932"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2017-16932",
+          "id": "GHSA-x2fm-93ww-ggvx",
+          "severity": "HIGH",
+          "summary": "Nokogiri gem, via libxml, is affected by DoS vulnerabilities"
+        },
+        {
+          "aliases": [
+            "CVE-2018-8048"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2018-8048",
+          "id": "GHSA-x7rv-cr6v-4vm4",
+          "severity": "MODERATE",
+          "summary": "Cross-site Scripting in loofah"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-xc9x-jj77-9p9j",
+          "id": "GHSA-xc9x-jj77-9p9j",
+          "severity": "MODERATE",
+          "summary": "Nokogiri update packaged libxml2 to v2.12.5 to resolve CVE-2024-25062"
+        },
+        {
+          "aliases": [
+            "CVE-2022-29181"
+          ],
+          "fingerprint": "ruby:nokogiri:CVE-2022-29181",
+          "id": "GHSA-xh29-r2w5-wx8m",
+          "severity": "HIGH",
+          "summary": "Nokogiri Improperly Handles Unexpected Data Type"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "ruby:nokogiri:GHSA-xxx9-3xcr-gjj3",
+          "id": "GHSA-xxx9-3xcr-gjj3",
+          "severity": "MODERATE",
+          "summary": "XML Injection in Xerces Java affects Nokogiri"
+        }
+      ]
+    }
+  ],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 11,
+  "unused": [],
+  "usage_complete": true
+}

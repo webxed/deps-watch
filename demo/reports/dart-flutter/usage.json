@@ -1,4 +1,5 @@
 {
+  "audit": null,
   "errors": 15,
   "outdated": [
     {
@@ -193,17 +194,6 @@
     {
       "bump": null,
       "changelog": null,
-      "current": "9.3.1",
-      "ecosystem": "maven",
-      "impact": null,
-      "latest": "2.3.0",
-      "name": "com.android.tools.build:gradle",
-      "repo": null,
-      "usage": null
-    },
-    {
-      "bump": null,
-      "changelog": null,
       "current": "28.1-android",
       "ecosystem": "maven",
       "impact": null,
@@ -239,12 +229,58 @@
       }
     },
     {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.1.7",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 8,
+        "modules": [
+          "dev",
+          "packages"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1.1.8",
+      "name": "cupertino_ui",
+      "repo": "https://github.com/flutter/packages/tree/main/packages/cupertino_ui",
+      "usage": {
+        "files": [
+          "dev/bots/cross_imports_checker_utils.dart",
+          "dev/bots/test/check_examples_cross_imports_test.dart",
+          "dev/bots/test/check_tests_cross_imports_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/custom_previews_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/localizations_test.dart",
+          "dev/integration_tests/widget_preview_scaffold/test/theming_test.dart",
+          "dev/tools/localization/gen_cupertino_localizations.dart",
+          "packages/flutter/lib/cupertino.dart"
+        ],
+        "references": 10,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.0",
+      "ecosystem": "pub",
+      "impact": null,
+      "latest": "6.0.0",
+      "name": "dds",
+      "repo": "https://github.com/dart-lang/sdk/tree/main/pkg/dds",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
       "bump": "major",
       "changelog": null,
       "current": "13.1.0",
       "ecosystem": "pub",
       "impact": null,
-      "latest": "14.0.0",
+      "latest": "15.0.0",
       "name": "devtools_shared",
       "repo": "https://github.com/flutter/devtools/tree/master/packages/devtools_shared",
       "usage": {
@@ -479,7 +515,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "1.12.0",
+      "latest": "1.13.0",
       "name": "material_ui",
       "repo": "https://github.com/flutter/packages/tree/main/packages/material_ui",
       "usage": {
@@ -641,7 +677,7 @@
       "current": "7.1.0",
       "ecosystem": "pub",
       "impact": null,
-      "latest": "7.2.0",
+      "latest": "7.3.0",
       "name": "petitparser",
       "repo": "https://github.com/petitparser/dart-petitparser",
       "usage": {
@@ -651,7 +687,56 @@
       }
     },
     {
-      "bump": null,
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.0.2",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "engine"
+        ],
+        "risk": "low"
+      },
+      "latest": "3.0.3",
+      "name": "shelf_packages_handler",
+      "repo": "https://github.com/dart-lang/shelf/tree/master/pkgs/shelf_packages_handler",
+      "usage": {
+        "files": [
+          "engine/src/flutter/lib/web_ui/dev/test_platform.dart"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.2.0",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "dev",
+          "engine"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.2.1",
+      "name": "shelf_static",
+      "repo": "https://github.com/dart-lang/shelf/tree/master/pkgs/shelf_static",
+      "usage": {
+        "files": [
+          "dev/bots/browser.dart",
+          "dev/devicelab/lib/tasks/web_benchmarks.dart",
+          "engine/src/flutter/lib/web_ui/dev/test_platform.dart"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
       "changelog": null,
       "current": "0.5.3",
       "ecosystem": "pub",
@@ -662,7 +747,7 @@
         ],
         "risk": "low"
       },
-      "latest": "0.5.3+1",
+      "latest": "0.5.4",
       "name": "skills_lint",
       "repo": "https://github.com/google/skills_lint.dart",
       "usage": {
@@ -702,6 +787,42 @@
         "files": [],
         "references": 0,
         "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.7.15",
+      "ecosystem": "pub",
+      "impact": {
+        "files": 12,
+        "modules": [
+          "dev",
+          "engine",
+          "packages"
+        ],
+        "risk": "medium"
+      },
+      "latest": "0.7.16",
+      "name": "test_api",
+      "repo": "https://github.com/dart-lang/test/tree/master/pkgs/test_api",
+      "usage": {
+        "files": [
+          "dev/flutter_analyzer_plugin/lib/src/rules/no_test_imports.dart",
+          "dev/flutter_analyzer_plugin/test/no_test_imports_test.dart",
+          "dev/tools/android_driver_extensions/lib/native_driver.dart",
+          "dev/tools/android_driver_extensions/lib/skia_gold.dart",
+          "engine/src/flutter/lib/web_ui/dev/browser.dart",
+          "engine/src/flutter/lib/web_ui/dev/chrome.dart",
+          "engine/src/flutter/lib/web_ui/dev/edge.dart",
+          "engine/src/flutter/lib/web_ui/dev/firefox.dart",
+          "engine/src/flutter/lib/web_ui/dev/safari_macos.dart",
+          "engine/src/flutter/lib/web_ui/dev/steps/run_suite_step.dart",
+          "packages/flutter/test/foundation/stack_frame_test.dart",
+          "packages/flutter/test/foundation/stack_trace_test.dart"
+        ],
+        "references": 25,
+        "unused": false
       }
     },
     {

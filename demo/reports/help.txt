@@ -1,4 +1,4 @@
-●→ deps-watch 0.31.0
+●→ deps-watch 1.52.0
    9 ecosystems · no git · one binary · CLI + MCP server
 
 deps-watch — find dependency updates and security advisories for a project.
@@ -8,6 +8,7 @@ USAGE
   deps-watch mcp                                start the MCP server on stdin/stdout
   deps-watch mcp-config [--target T]            print a ready-to-paste client config
   deps-watch schema                             print the report JSON Schema
+  deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
   deps-watch --help | -h
   deps-watch --version | -V
 
@@ -15,6 +16,33 @@ OPTIONS
   --json               machine-readable report on stdout (progress stays on stderr)
   --changelogs         fetch changelogs for outdated dependencies
   --security           check OSV.dev advisories for the current versions
+  --baseline FILE      diff security findings against a previous --json report
+  --waivers FILE       suppress waived fingerprints from the delta and the
+                       --fail-on-new/--fail-on-severity gates
+                       (TOML: fingerprint, reason, owner, expires)
+  --format FMT         output format: text (default), json, sarif, cyclonedx,
+                       html, markdown (PR comment / CI step summary), github
+                       (Actions annotations), junit (JUnit XML)
+  --max-age-days N     flag findings older than N days (needs --state)
+  --adaptive-aging     learn each project's time-to-fix and flag overdue findings
+  --audit              consolidated audit: advisories, yanked/deprecated versions,
+                       licenses (implies --security; metadata: cargo, npm, pypi)
+                       network-bound: one metadata lookup per dependency
+                       with --transitive: check the whole lockfile graph too
+  --deny-license LIST  with --audit: flag licenses matching LIST (comma-separated)
+  --fail-on-audit      exit 4 when --audit reports any finding
+  --metrics-file FILE  write a Prometheus exposition file (node_exporter textfile)
+  --metrics-push URL   POST the exposition to a Pushgateway / VictoriaMetrics URL
+  --metrics-label NAME value of the `project` metric label (default: basename)
+  --sbom-diff FILE     compare current deps with a previous CycloneDX file
+  --fail-on-new        exit 4 when --baseline reports new findings
+  --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
+  --fail-on-new         exit 4 when the --baseline delta has new findings
+  --fail-on-severity L  exit 4 when any finding is at or above L
+  --config FILE        read defaults from .deps-watch.toml
+  --max-major N        exit 4 when more than N major updates are pending
+  --host-gap-ms N      minimum gap between requests to one host (default 20)
+  --no-discover-mirrors  ignore .cargo/config.toml registry redirects
   --transitive         also check the whole lockfile graph (slower)
   --usage              map where each dependency is imported/used in the code;
                        deps with zero references are flagged `unused`
@@ -51,6 +79,7 @@ EXIT CODES
   1  some lookups failed (registry or OSV)
   2  invalid usage / bad arguments
   3  --max-time deadline truncated the scan
+  4  a policy gate failed, or `upgrade check` found drift/tampering
 
 MCP
   deps-watch mcp                         serve MCP over stdio (tool: scan_dependencies)
@@ -65,6 +94,75 @@ MCP
     codex     https://developers.openai.com/codex/mcp
     dsh       https://github.com/deepseek-ai/deepseek-harness
 
+UPGRADE KNOWLEDGE
+  deps-watch upgrade <spec.json> [--out DIR] [--json]
+      Render a neutral upgrade package from an adapter-produced JSON spec:
+      SKILL.md, references/versions/<v>.md, availability, compatibility and
+      manifest.json with SHA-256 of every file. DIR defaults to ./upgrade-skill.
+      --json prints the manifest instead of a one-line summary.
+  deps-watch upgrade rust [--from V] [--to V|latest] [--cargo-toml FILE]
+                          [--out DIR] [--spec-out FILE] [--project DIR]
+                          [--offline] [--refresh] [--cache-dir DIR] [--json]
+                          [--quiet]
+      Build the Rust package from releases.rs. --from is the version being
+      left, or read from the project's pin with --project DIR (rust-toolchain,
+      rust-toolchain.toml, Cargo.toml rust-version) or from one file with
+      --cargo-toml; --to defaults to the current stable. Pages are cached for
+      30 days; --offline rebuilds from the cache and --refresh bypasses it.
+  deps-watch upgrade python [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
+      Build the CPython package from python.org release data and the
+      What's New pages. Versions are minors (3.12 -> 3.13); --from may come
+      from .python-version with --project DIR, and --to defaults to the
+      current stable minor.
+  deps-watch upgrade node [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
+      Build the Node.js package from the nodejs.org index and the Markdown
+      changelog. Versions are majors (20 -> 22); --from may come from .nvmrc
+      with --project DIR, and --to defaults to the current stable major.
+  deps-watch upgrade go [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
+      Build the Go package from go.dev release history and release notes.
+      Versions are minors (1.22 -> 1.23); --from may come from the go.mod
+      directive with --project DIR, and --to defaults to the current stable
+      minor.
+  deps-watch upgrade jdk [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
+      Build the OpenJDK package from jdk.java.net and the OpenJDK project
+      pages (JEPs + GA date). Versions are feature releases (21 -> 25); --from
+      may come from pom.xml with --project DIR, and --to defaults to the
+      current released JDK.
+  deps-watch upgrade dotnet [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
+      Build the .NET package from the dotnet release-metadata index. Versions
+      are channels (8.0 -> 10.0); --from may come from global.json or a
+      .csproj TargetFramework with --project DIR, and --to defaults to the
+      highest channel still in active support.
+  deps-watch upgrade php [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
+      Build the PHP package from the php.net release JSON. Versions are minors
+      (8.1 -> 8.4); --from may come from .php-version or composer.json with
+      --project DIR, and --to defaults to the current stable minor.
+  deps-watch upgrade ruby [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
+      Build the Ruby package from the ruby-lang.org releases table and each
+      minor's NEWS.md. Versions are minors (3.3 -> 4.0); --from may come from
+      .ruby-version or Gemfile with --project DIR, and --to defaults to the
+      current stable minor.
+  deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
+      Verify a rendered package: re-hash every document against manifest.json
+      and compare its newest release with the current stable (unless --local).
+      Drift uses the package's own ecosystem (rust, python, node, go, jdk,
+      dotnet, php, ruby).
+      Exit 0 ok, 1 error, 4 stale or tampered (CI gate).
+
 EXAMPLES
   deps-watch .
   deps-watch . --json --security
@@ -72,3 +170,4 @@ EXAMPLES
   deps-watch . --nexus https://nexus.corp --ca-cert /etc/ssl/corp.pem
   deps-watch . --proxy socks5://user:pass@proxy:1080
   deps-watch mcp-config --target zed
+  deps-watch upgrade rust.json --out ./upgrade-skill

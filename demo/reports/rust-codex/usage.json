@@ -1,11 +1,12 @@
 {
+  "audit": null,
   "errors": 0,
   "outdated": [],
   "project": "openai/codex@5a118783",
   "security": [],
   "security_errors": 0,
   "timed_out": true,
-  "total": 264,
+  "total": 269,
   "unused": [
     {
       "current": "3.5.3",
@@ -108,6 +109,16 @@
       "name": "zod-to-json-schema"
     },
     {
+      "current": "2.12",
+      "ecosystem": "pypi",
+      "name": "pydantic"
+    },
+    {
+      "current": "26.2",
+      "ecosystem": "pypi",
+      "name": "packaging"
+    },
+    {
       "current": "0.153.4",
       "ecosystem": "pypi",
       "name": "openai-codex-cli-bin"
@@ -116,6 +127,21 @@
       "current": "0.13.5",
       "ecosystem": "pypi",
       "name": "uv"
+    },
+    {
+      "current": "0.15.8",
+      "ecosystem": "pypi",
+      "name": "ruff"
+    },
+    {
+      "current": "8.0",
+      "ecosystem": "pypi",
+      "name": "pytest"
+    },
+    {
+      "current": "0.23",
+      "ecosystem": "pypi",
+      "name": "zstandard"
     },
     {
       "current": "3.6.1",

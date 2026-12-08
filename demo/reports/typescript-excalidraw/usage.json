@@ -1,4 +1,5 @@
 {
+  "audit": null,
   "errors": 1,
   "outdated": [
     {
@@ -395,7 +396,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "11.23.0",
+      "latest": "11.24.0",
       "name": "@sentry/browser",
       "repo": "git://github.com/getsentry/sentry-javascript.git",
       "usage": {
@@ -1053,9 +1054,9 @@
       "current": "8.5.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "10.1.9",
+      "latest": "10.2.0",
       "name": "eslint-config-prettier",
-      "repo": "git+https://github.com/prettier/eslint-config-prettier.git",
+      "repo": "prettier/eslint-config-prettier",
       "usage": {
         "files": [],
         "references": 0,
@@ -1119,7 +1120,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "6.2.8",
+      "latest": "6.2.9",
       "name": "fake-indexeddb",
       "repo": "git://github.com/dumbmatter/fakeIndexedDB.git",
       "usage": {
@@ -1381,7 +1382,7 @@
       "current": "12.3.7",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "17.6.3",
+      "latest": "17.7.0",
       "name": "lint-staged",
       "repo": "git+https://github.com/lint-staged/lint-staged.git",
       "usage": {
@@ -1433,7 +1434,7 @@
         ],
         "risk": "high"
       },
-      "latest": "16.5.0",
+      "latest": "16.5.1",
       "name": "next",
       "repo": "vercel/next.js",
       "usage": {
@@ -1607,7 +1608,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "1.8.1",
+      "latest": "1.8.4",
       "name": "radix-ui",
       "repo": "git+https://github.com/radix-ui/primitives.git",
       "usage": {

@@ -1,4 +1,5 @@
 {
+  "audit": null,
   "errors": 1,
   "outdated": [
     {
@@ -172,7 +173,7 @@
       "current": "9.0.1",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.23.0",
+      "latest": "11.24.0",
       "name": "@sentry/browser",
       "repo": "git://github.com/getsentry/sentry-javascript.git",
       "usage": null
@@ -502,9 +503,9 @@
       "current": "8.5.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "10.1.9",
+      "latest": "10.2.0",
       "name": "eslint-config-prettier",
-      "repo": "git+https://github.com/prettier/eslint-config-prettier.git",
+      "repo": "prettier/eslint-config-prettier",
       "usage": null
     },
     {
@@ -546,7 +547,7 @@
       "current": "3.1.7",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "6.2.8",
+      "latest": "6.2.9",
       "name": "fake-indexeddb",
       "repo": "git://github.com/dumbmatter/fakeIndexedDB.git",
       "usage": null
@@ -678,7 +679,7 @@
       "current": "12.3.7",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "17.6.3",
+      "latest": "17.7.0",
       "name": "lint-staged",
       "repo": "git+https://github.com/lint-staged/lint-staged.git",
       "usage": null
@@ -700,7 +701,7 @@
       "current": "14.1",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "16.5.0",
+      "latest": "16.5.1",
       "name": "next",
       "repo": "vercel/next.js",
       "usage": null
@@ -788,7 +789,7 @@
       "current": "1.4.3",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "1.8.1",
+      "latest": "1.8.4",
       "name": "radix-ui",
       "repo": "git+https://github.com/radix-ui/primitives.git",
       "usage": null
@@ -1013,6 +1014,7 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "npm:@excalidraw/excalidraw:GHSA-39h7-pwv7-rc3x",
           "id": "GHSA-39h7-pwv7-rc3x",
           "severity": "MODERATE",
           "summary": "Excalidraw vulnerable to XSS via Mermaid sequence diagram labels (KaTeX rendering)"
@@ -1027,6 +1029,7 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "npm:esbuild:GHSA-67mh-4wv8-2f99",
           "id": "GHSA-67mh-4wv8-2f99",
           "severity": "MODERATE",
           "summary": "esbuild enables any website to send any requests to the development server and read the response"
@@ -1043,6 +1046,7 @@
           "aliases": [
             "CVE-2026-67214"
           ],
+          "fingerprint": "npm:nanoid:CVE-2026-67214",
           "id": "GHSA-28wg-ghj8-5hjv",
           "severity": "HIGH",
           "summary": "nanoid: non-secure generators can loop indefinitely with negative size"
@@ -1051,6 +1055,7 @@
           "aliases": [
             "CVE-2026-67213"
           ],
+          "fingerprint": "npm:nanoid:CVE-2026-67213",
           "id": "GHSA-2v37-7h3g-55p8",
           "severity": "HIGH",
           "summary": "nanoid: custom generators can loop indefinitely when size is zero"
@@ -1059,6 +1064,7 @@
           "aliases": [
             "CVE-2026-73086"
           ],
+          "fingerprint": "npm:nanoid:CVE-2026-73086",
           "id": "GHSA-xwg4-73v4-xw9w",
           "severity": "HIGH",
           "summary": "nanoid: Integer Overflow or Wraparound"
@@ -1073,12 +1079,14 @@
       "vulns": [
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-2464-fhr4-w9xw",
           "id": "GHSA-2464-fhr4-w9xw",
           "severity": "CRITICAL",
           "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-2xp9-vwfh-vxw4",
           "id": "GHSA-2xp9-vwfh-vxw4",
           "severity": "CRITICAL",
           "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used"
@@ -1087,6 +1095,7 @@
           "aliases": [
             "CVE-2026-44573"
           ],
+          "fingerprint": "npm:next:CVE-2026-44573",
           "id": "GHSA-36qx-fr4f-26g5",
           "severity": "HIGH",
           "summary": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n"
@@ -1095,6 +1104,7 @@
           "aliases": [
             "CVE-2026-44572"
           ],
+          "fingerprint": "npm:next:CVE-2026-44572",
           "id": "GHSA-3g8h-86w9-wvmq",
           "severity": "LOW",
           "summary": "Next.js's Middleware / Proxy redirects can be cache-poisoned"
@@ -1103,6 +1113,7 @@
           "aliases": [
             "CVE-2025-48068"
           ],
+          "fingerprint": "npm:next:CVE-2025-48068",
           "id": "GHSA-3h52-269p-cp9r",
           "severity": "LOW",
           "summary": "Information exposure in Next.js dev server due to lack of origin verification"
@@ -1111,6 +1122,7 @@
           "aliases": [
             "CVE-2026-27980"
           ],
+          "fingerprint": "npm:next:CVE-2026-27980",
           "id": "GHSA-3x4c-7xq6-9pq8",
           "severity": "MODERATE",
           "summary": "Next.js: Unbounded next/image disk cache growth can exhaust storage"
@@ -1119,6 +1131,7 @@
           "aliases": [
             "CVE-2025-57822"
           ],
+          "fingerprint": "npm:next:CVE-2025-57822",
           "id": "GHSA-4342-x723-ch2f",
           "severity": "MODERATE",
           "summary": "Next.js Improper Middleware Redirect Handling Leads to SSRF"
@@ -1127,6 +1140,7 @@
           "aliases": [
             "CVE-2026-64647"
           ],
+          "fingerprint": "npm:next:CVE-2026-64647",
           "id": "GHSA-4633-3j49-mh5q",
           "severity": "MODERATE",
           "summary": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences"
@@ -1135,12 +1149,14 @@
           "aliases": [
             "CVE-2026-64646"
           ],
+          "fingerprint": "npm:next:CVE-2026-64646",
           "id": "GHSA-4c39-4ccg-62r3",
           "severity": "MODERATE",
           "summary": "Next.js: Unbounded Server Action payload in Edge runtime"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-5j59-xgg2-r9c4",
           "id": "GHSA-5j59-xgg2-r9c4",
           "severity": "HIGH",
           "summary": "Next has a Denial of Service with Server Components - Incomplete Fix Follow-Up"
@@ -1149,6 +1165,7 @@
           "aliases": [
             "CVE-2026-64648"
           ],
+          "fingerprint": "npm:next:CVE-2026-64648",
           "id": "GHSA-68g3-v927-f742",
           "severity": "MODERATE",
           "summary": "Next.js: Cache confusion of response bodies for requests with bodies"
@@ -1157,6 +1174,7 @@
           "aliases": [
             "CVE-2024-51479"
           ],
+          "fingerprint": "npm:next:CVE-2024-51479",
           "id": "GHSA-7gfc-8cq8-jh5f",
           "severity": "HIGH",
           "summary": "Next.js authorization bypass vulnerability"
@@ -1165,12 +1183,14 @@
           "aliases": [
             "CVE-2024-56332"
           ],
+          "fingerprint": "npm:next:CVE-2024-56332",
           "id": "GHSA-7m27-7ghc-44w9",
           "severity": "MODERATE",
           "summary": "Next.js Allows a Denial of Service (DoS) with Server Actions"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-8h8q-6873-q5fj",
           "id": "GHSA-8h8q-6873-q5fj",
           "severity": "HIGH",
           "summary": "Next.js Vulnerable to Denial of Service with Server Components"
@@ -1179,6 +1199,7 @@
           "aliases": [
             "CVE-2026-64643"
           ],
+          "fingerprint": "npm:next:CVE-2026-64643",
           "id": "GHSA-955p-x3mx-jcvp",
           "severity": "MODERATE",
           "summary": "Next.js: Unauthenticated disclosure of internal Server Function endpoints"
@@ -1187,6 +1208,7 @@
           "aliases": [
             "CVE-2025-59471"
           ],
+          "fingerprint": "npm:next:CVE-2025-59471",
           "id": "GHSA-9g9p-9gw9-jx7f",
           "severity": "MODERATE",
           "summary": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration"
@@ -1195,6 +1217,7 @@
           "aliases": [
             "CVE-2026-44578"
           ],
+          "fingerprint": "npm:next:CVE-2026-44578",
           "id": "GHSA-c4j6-fc7j-m34r",
           "severity": "HIGH",
           "summary": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades"
@@ -1203,6 +1226,7 @@
           "aliases": [
             "CVE-2025-29927"
           ],
+          "fingerprint": "npm:next:CVE-2025-29927",
           "id": "GHSA-f82v-jwr5-mffw",
           "severity": "CRITICAL",
           "summary": "Authorization Bypass in Next.js Middleware"
@@ -1211,6 +1235,7 @@
           "aliases": [
             "CVE-2026-44581"
           ],
+          "fingerprint": "npm:next:CVE-2026-44581",
           "id": "GHSA-ffhc-5mcf-pf4q",
           "severity": "MODERATE",
           "summary": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces"
@@ -1219,6 +1244,7 @@
           "aliases": [
             "CVE-2024-34351"
           ],
+          "fingerprint": "npm:next:CVE-2024-34351",
           "id": "GHSA-fr5h-rqp8-mj6g",
           "severity": "HIGH",
           "summary": "Next.js Server-Side Request Forgery in Server Actions"
@@ -1227,6 +1253,7 @@
           "aliases": [
             "CVE-2025-57752"
           ],
+          "fingerprint": "npm:next:CVE-2025-57752",
           "id": "GHSA-g5qg-72qw-gw5v",
           "severity": "MODERATE",
           "summary": "Next.js Affected by Cache Key Confusion for Image Optimization API Routes"
@@ -1235,6 +1262,7 @@
           "aliases": [
             "CVE-2024-47831"
           ],
+          "fingerprint": "npm:next:CVE-2024-47831",
           "id": "GHSA-g77x-44xx-532m",
           "severity": "MODERATE",
           "summary": "Denial of Service condition in Next.js image optimization"
@@ -1243,6 +1271,7 @@
           "aliases": [
             "CVE-2026-29057"
           ],
+          "fingerprint": "npm:next:CVE-2026-29057",
           "id": "GHSA-ggv3-7p47-pfv8",
           "severity": "MODERATE",
           "summary": "Next.js: HTTP request smuggling in rewrites"
@@ -1251,6 +1280,7 @@
           "aliases": [
             "CVE-2024-46982"
           ],
+          "fingerprint": "npm:next:CVE-2024-46982",
           "id": "GHSA-gp8f-8m3g-qvj9",
           "severity": "HIGH",
           "summary": "Next.js Cache Poisoning"
@@ -1259,12 +1289,14 @@
           "aliases": [
             "CVE-2026-44580"
           ],
+          "fingerprint": "npm:next:CVE-2026-44580",
           "id": "GHSA-gx5p-jg67-6x7h",
           "severity": "MODERATE",
           "summary": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-h25m-26qc-wcjf",
           "id": "GHSA-h25m-26qc-wcjf",
           "severity": "HIGH",
           "summary": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components"
@@ -1273,6 +1305,7 @@
           "aliases": [
             "CVE-2026-44577"
           ],
+          "fingerprint": "npm:next:CVE-2026-44577",
           "id": "GHSA-h64f-5h5j-jqjh",
           "severity": "MODERATE",
           "summary": "Next.js has a Denial of Service in the Image Optimization API"
@@ -1281,12 +1314,14 @@
           "aliases": [
             "CVE-2026-64641"
           ],
+          "fingerprint": "npm:next:CVE-2026-64641",
           "id": "GHSA-m99w-x7hq-7vfj",
           "severity": "HIGH",
           "summary": "Next.js: Denial of Service in App Router using Server Actions"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-mwv6-3258-q52c",
           "id": "GHSA-mwv6-3258-q52c",
           "severity": "HIGH",
           "summary": "Next Vulnerable to Denial of Service with Server Components"
@@ -1295,6 +1330,7 @@
           "aliases": [
             "CVE-2026-75604"
           ],
+          "fingerprint": "npm:next:CVE-2026-75604",
           "id": "GHSA-p293-qw3h-jr36",
           "severity": "CRITICAL",
           "summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers"
@@ -1303,6 +1339,7 @@
           "aliases": [
             "CVE-2026-94482"
           ],
+          "fingerprint": "npm:next:CVE-2026-94482",
           "id": "GHSA-p3m5-59mp-jv5r",
           "severity": "HIGH",
           "summary": "Next.js: Denial of Service in App Router using Server Actions"
@@ -1311,6 +1348,7 @@
           "aliases": [
             "CVE-2026-64645"
           ],
+          "fingerprint": "npm:next:CVE-2026-64645",
           "id": "GHSA-p9j2-gv94-2wf4",
           "severity": "HIGH",
           "summary": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname"
@@ -1319,12 +1357,14 @@
           "aliases": [
             "CVE-2026-119348"
           ],
+          "fingerprint": "npm:next:CVE-2026-119348",
           "id": "GHSA-pc58-hwjq-p385",
           "severity": "MODERATE",
           "summary": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses"
         },
         {
           "aliases": [],
+          "fingerprint": "npm:next:GHSA-q4gf-8mx6-v5v3",
           "id": "GHSA-q4gf-8mx6-v5v3",
           "severity": "HIGH",
           "summary": "Next.js has a Denial of Service with Server Components"
@@ -1333,6 +1373,7 @@
           "aliases": [
             "CVE-2025-32421"
           ],
+          "fingerprint": "npm:next:CVE-2025-32421",
           "id": "GHSA-qpjv-v59x-3qc4",
           "severity": "LOW",
           "summary": "Next.js Race Condition to Cache Poisoning"
@@ -1341,6 +1382,7 @@
           "aliases": [
             "CVE-2026-44582"
           ],
+          "fingerprint": "npm:next:CVE-2026-44582",
           "id": "GHSA-vfv6-92ff-j949",
           "severity": "LOW",
           "summary": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting"
@@ -1349,6 +1391,7 @@
           "aliases": [
             "CVE-2025-55173"
           ],
+          "fingerprint": "npm:next:CVE-2025-55173",
           "id": "GHSA-xv57-4mr9-wg8v",
           "severity": "MODERATE",
           "summary": "Next.js Content Injection Vulnerability for Image Optimization"
@@ -1365,6 +1408,7 @@
           "aliases": [
             "CVE-2026-39365"
           ],
+          "fingerprint": "npm:vite:CVE-2026-39365",
           "id": "GHSA-4w7w-66w2-5vf9",
           "severity": "MODERATE",
           "summary": "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling"
@@ -1373,6 +1417,7 @@
           "aliases": [
             "CVE-2026-112942"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112942",
           "id": "GHSA-587h-7wmj-h5pm",
           "severity": "HIGH",
           "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows"
@@ -1381,6 +1426,7 @@
           "aliases": [
             "CVE-2026-112943"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112943",
           "id": "GHSA-698v-4r3x-3vcv",
           "severity": "MODERATE",
           "summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows"
@@ -1389,6 +1435,7 @@
           "aliases": [
             "CVE-2026-112945"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112945",
           "id": "GHSA-9jrq-w75r-8gcw",
           "severity": "LOW",
           "summary": "Vite: Cross origin script execution through Vite custom middleware"
@@ -1397,6 +1444,7 @@
           "aliases": [
             "CVE-2026-53571"
           ],
+          "fingerprint": "npm:vite:CVE-2026-53571",
           "id": "GHSA-fx2h-pf6j-xcff",
           "severity": "MODERATE",
           "summary": "vite: `server.fs.deny` bypass on Windows alternate paths"
@@ -1405,6 +1453,7 @@
           "aliases": [
             "CVE-2026-112944"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112944",
           "id": "GHSA-r825-w8mm-5pxw",
           "severity": "MODERATE",
           "summary": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors"
@@ -1413,6 +1462,7 @@
           "aliases": [
             "CVE-2026-112946"
           ],
+          "fingerprint": "npm:vite:CVE-2026-112946",
           "id": "GHSA-rq7h-c2jc-7f22",
           "severity": "MODERATE",
           "summary": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine"
@@ -1421,6 +1471,7 @@
           "aliases": [
             "CVE-2026-53632"
           ],
+          "fingerprint": "npm:vite:CVE-2026-53632",
           "id": "GHSA-v6wh-96g9-6wx3",
           "severity": "MODERATE",
           "summary": "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows"
@@ -1437,6 +1488,7 @@
           "aliases": [
             "CVE-2026-47429"
           ],
+          "fingerprint": "npm:vitest:CVE-2026-47429",
           "id": "GHSA-5xrq-8626-4rwp",
           "severity": "CRITICAL",
           "summary": "When Vitest UI server is listening, arbitrary file can be read and executed"
@@ -1445,6 +1497,7 @@
           "aliases": [
             "CVE-2026-84373"
           ],
+          "fingerprint": "npm:vitest:CVE-2026-84373",
           "id": "GHSA-82fw-gwwq-j7x9",
           "severity": "MODERATE",
           "summary": "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock"

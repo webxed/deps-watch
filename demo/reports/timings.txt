@@ -1,8 +1,8 @@
-portfolio-json         211,32 exit 1
-portfolio-text         243,37 exit 1
-mcp-config-zed           0,02 exit 0
-mcp-config-codex         0,01 exit 0
-schema                   0,01 exit 0
-help                     0,01 exit 0
-version                  0,01 exit 0
-total                  454,75 total
+portfolio-json            304 s   exit 3
+portfolio-text            265 s   exit 1
+mcp-config-zed              0 s   exit 0
+mcp-config-codex            0 s   exit 0
+schema                      0 s   exit 0
+help                        0 s   exit 0
+version                     0 s   exit 0
+total                     569 s   total

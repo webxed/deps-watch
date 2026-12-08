@@ -1,2 +1,24 @@
-yt-dlp/yt-dlp@2cae166f
-scanned: 0 | outdated: 0 | security findings: 0 | errors: 0 | security errors: 0
+project: yt-dlp/yt-dlp@2cae166f
+scanned: 5 | outdated: 5 | security findings: 2 | errors: 0 | security errors: 0
+  by bump: major 2 · minor 3
+  outdated by ecosystem: pypi 5
+  advisories by severity: HIGH 7 · MODERATE 5
+  [pypi] certifi: 2026.10.19 -> 2026.11.20 [minor]
+  [pypi] requests: 2.32.2 -> 2.34.2 [minor]
+  [pypi] urllib3: 2.0.2 -> 2.8.0 [minor]
+  [pypi] websockets: 13.0 -> 17.4 [major]
+  [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0 [major]
+  SECURITY [pypi] requests 2.32.2
+    - GHSA-9hjg-9r4m-mvj7 MODERATE: Requests vulnerable to .netrc credentials leak via malicious URLs
+    - GHSA-gc5v-m9x4-r6x2 MODERATE: Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function
+  SECURITY [pypi] urllib3 2.0.2
+    - GHSA-2xpw-w6gg-jr37 HIGH: urllib3 streaming API improperly handles highly compressed data
+    - GHSA-34jh-p97f-mpxf MODERATE: urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects
+    - GHSA-38jv-5279-wg99 HIGH: Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)
+    - GHSA-8988-9cw3-xx77 HIGH: urllib3: HTTPS proxy TLS configuration may be ignored or overridden
+    - GHSA-g4mx-q9vg-27p4 MODERATE: urllib3's request body not stripped after redirect from 303 status changes request method to GET
+    - GHSA-gm62-xv2j-4w53 HIGH: urllib3 allows an unbounded number of links in the decompression chain
+    - GHSA-pq67-6m6q-mj2v MODERATE: urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation
+    - GHSA-qccp-gfcp-xxvc HIGH: urllib3: Sensitive headers forwarded across origins in proxied low-level redirects
+    - GHSA-v845-jxx5-vc9f HIGH: `Cookie` HTTP header isn't stripped on cross-origin redirects
+    - GHSA-vxq7-64xx-v4gw HIGH: urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory

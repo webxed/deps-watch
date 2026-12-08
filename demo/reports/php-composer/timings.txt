@@ -1,0 +1,7 @@
+report-json                 3 s   exit 1
+report-text                 2 s   exit 1
+usage-json                  3 s   exit 1
+transitive                  2 s   exit 1
+incremental-cold            3 s   exit 1
+incremental-warm            3 s   exit 1
+total                      16 s   total

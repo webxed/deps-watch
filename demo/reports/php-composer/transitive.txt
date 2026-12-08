@@ -1,0 +1,19 @@
+project: composer/composer@591c7d86
+scanned: 36 | outdated: 12 | security findings: 1 | errors: 8 | security errors: 0
+  by bump: major 12
+  outdated by ecosystem: composer 12
+  advisories by severity: HIGH 1
+  [composer] composer/pcre: 2.3.2 -> 3.4.0 [major]
+  [composer] phpstan/phpstan: 1.12.33 -> 2.4.0 [major]
+  [composer] phpstan/phpstan-deprecation-rules: 1.2.1 -> 2.0.7 [major]
+  [composer] phpstan/phpstan-phpunit: 1.4.2 -> 2.1.10 [major]
+  [composer] phpstan/phpstan-strict-rules: 1.6.2 -> 2.1.3 [major]
+  [composer] phpstan/phpstan-symfony: 1.4.16 -> 2.1.3 [major]
+  [composer] psr/log: 1.1.4 -> 3.0.2 [major]
+  [composer] symfony/console: 5.4.55 -> 8.2.0 [major]
+  [composer] symfony/filesystem: 5.4.56 -> 8.2.0 [major]
+  [composer] symfony/finder: 5.4.45 -> 8.2.0 [major]
+  [composer] symfony/phpunit-bridge: 7.3.4 -> 8.2.0 [major]
+  [composer] symfony/process: 5.4.54 -> 8.2.0 [major]
+  SECURITY [composer] phpunit/phpunit 4.5
+    - GHSA-vvj3-c3rp-c85p HIGH: PHPUnit Vulnerable to Unsafe Deserialization in PHPT Code Coverage Handling

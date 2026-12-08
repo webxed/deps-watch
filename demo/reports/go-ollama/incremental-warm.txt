@@ -1,19 +1,22 @@
-ollama/ollama@e0e73013
-scanned: 138 | outdated: 81 | security findings: 7 | errors: 1 | security errors: 0
+project: ollama/ollama@e0e73013
+scanned: 138 | outdated: 80 | security findings: 7 | errors: 1 | security errors: 0
+  by bump: major 36 · minor 23 · patch 18
+  outdated by ecosystem: go 35 · npm 45
+  advisories by severity: CRITICAL 5 · HIGH 7 · LOW 4 · MODERATE 8
   [npm] @chromatic-com/storybook: 4.0.1 -> 5.6.1 [major]
   [npm] @eslint/js: 9.28.0 -> 10.0.1 [major]
   [npm] @headlessui/react: 2.2.4 -> 2.2.10 [patch]
-  [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.2 [major]
-  [npm] @storybook/addon-docs: 9.0.14 -> 11.0.2 [major]
-  [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.2 [major]
-  [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.2 [major]
-  [npm] @storybook/react-vite: 9.0.14 -> 11.0.2 [major]
+  [npm] @storybook/addon-a11y: 9.0.14 -> 11.0.3 [major]
+  [npm] @storybook/addon-docs: 9.0.14 -> 11.0.3 [major]
+  [npm] @storybook/addon-onboarding: 9.0.14 -> 11.0.3 [major]
+  [npm] @storybook/addon-vitest: 9.0.14 -> 11.0.3 [major]
+  [npm] @storybook/react-vite: 9.0.14 -> 11.0.3 [major]
   [npm] @tailwindcss/typography: 0.5.16 -> 0.5.20 [patch]
   [npm] @tailwindcss/vite: 4.1.11 -> 4.3.5 [minor]
-  [npm] @tanstack/react-query: 5.80.7 -> 5.108.4 [minor]
-  [npm] @tanstack/react-router: 1.120.20 -> 1.170.46 [minor]
-  [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.4 [minor]
-  [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.0 [minor]
+  [npm] @tanstack/react-query: 5.80.7 -> 5.108.7 [minor]
+  [npm] @tanstack/react-router: 1.120.20 -> 1.171.0 [minor]
+  [npm] @tanstack/react-router-devtools: 1.120.20 -> 1.167.5 [minor]
+  [npm] @tanstack/router-plugin: 1.120.20 -> 1.170.1 [minor]
   [npm] @types/node: 24.7.2 -> 26.6.11 [major]
   [npm] @types/react: 19.1.7 -> 19.3.3 [minor]
   [npm] @types/react-dom: 19.1.6 -> 19.3.0 [minor]
@@ -26,12 +29,12 @@ scanned: 138 | outdated: 81 | security findings: 7 | errors: 1 | security errors
   [npm] eslint: 9.28.0 -> 10.16.0 [major]
   [npm] eslint-plugin-react-hooks: 5.2.0 -> 7.1.1 [major]
   [npm] eslint-plugin-react-refresh: 0.4.20 -> 0.5.8 [major]
-  [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.2 [major]
-  [npm] framer-motion: 12.17.0 -> 14.14.0 [major]
+  [npm] eslint-plugin-storybook: 9.0.14 -> 11.0.3 [major]
+  [npm] framer-motion: 12.17.0 -> 15.0.2 [major]
   [go] github.com/TheTitanrain/w32: v0.0.0-20180517000239-4f5cfb03fabf -> v0.0.0-20200114052255-2654d97dbd3d
   [go] github.com/agnivade/levenshtein: v1.1.1 -> v1.2.2 [minor]
   [go] github.com/buger/jsonparser: v1.1.2 -> v1.6.1 [minor]
-  [go] github.com/bytedance/sonic: v1.15.4 -> v1.15.5 [patch]
+  [go] github.com/bytedance/sonic: v1.15.4 -> v1.16.0 [minor]
   [go] github.com/charmbracelet/bubbletea: v1.3.10 -> v1.3.11 [patch]
   [go] github.com/charmbracelet/colorprofile: v0.2.3-0.20250311203215-f60798e515dc -> v0.4.3 [major]
   [go] github.com/charmbracelet/lipgloss: v1.1.0 -> v1.1.1 [patch]
@@ -48,7 +51,6 @@ scanned: 138 | outdated: 81 | security findings: 7 | errors: 1 | security errors
   [go] github.com/ledongthuc/pdf: v0.0.0-20261020125853-5e46805f718e -> v0.0.0-20261125152515-e8918f005efa
   [go] github.com/lucasb-eyer/go-colorful: v1.2.0 -> v1.4.1 [minor]
   [go] github.com/mailru/easyjson: v0.7.7 -> v0.9.2 [major]
-  [go] github.com/mattn/go-localereader: v0.0.2-0.20220822084737-6bae6c923850 -> v0.0.1
   [go] github.com/mattn/go-runewidth: v0.0.16 -> v0.0.31 [patch]
   [go] github.com/mattn/go-sqlite3: v1.14.52 -> v1.14.53 [patch]
   [go] github.com/olekukonko/tablewriter: v0.0.5 -> v1.1.5 [major]
@@ -56,13 +58,13 @@ scanned: 138 | outdated: 81 | security findings: 7 | errors: 1 | security errors
   [go] github.com/spf13/cobra: v1.7.0 -> v1.10.2 [minor]
   [go] github.com/spf13/pflag: v1.0.5 -> v1.1.0 [minor]
   [go] github.com/tkrajina/go-reflector: v0.5.5 -> v0.5.8 [patch]
-  [go] github.com/tree-sitter/go-tree-sitter: v0.25.0 -> v0.24.0
   [go] github.com/xo/terminfo: v0.0.0-20220910002029-abceb7e1c41e -> v1.3.1 [major]
   [npm] globals: 16.2.0 -> 17.15.0 [major]
   [go] go.mongodb.org/mongo-driver/v2: v2.9.2 -> v2.10.1 [minor]
   [go] go.yaml.in/yaml/v3: v3.0.5 -> v3.0.6 [patch]
   [go] golang.org/x/arch: v0.32.0 -> v0.33.0 [major]
-  [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261201173642-769317750722
+  [go] golang.org/x/crypto: v0.59.0 -> v0.60.0 [major]
+  [go] golang.org/x/exp: v0.0.0-20250218142911-aa4b98e5adaa -> v0.0.0-20261206190424-7640f1e0f9bf
   [go] golang.org/x/image: v0.47.0 -> v0.48.0 [major]
   [go] golang.org/x/mod: v0.42.0 -> v0.43.0 [major]
   [npm] katex: 0.16.22 -> 0.19.1 [major]
@@ -74,11 +76,11 @@ scanned: 138 | outdated: 81 | security findings: 7 | errors: 1 | security errors
   [npm] react-dom: 19.1.0 -> 19.3.1 [minor]
   [npm] react-test-renderer: 19.1.0 -> 19.3.1 [minor]
   [npm] rehype-prism-plus: 2.0.1 -> 2.0.2 [patch]
-  [npm] storybook: 9.0.14 -> 11.0.2 [major]
+  [npm] storybook: 9.0.14 -> 11.0.3 [major]
   [npm] streamdown: 1.4.0 -> 2.8.1 [major]
   [npm] tailwindcss: 4.1.11 -> 4.3.5 [minor]
   [npm] typescript: 5.8.3 -> 7.0.2 [major]
-  [npm] typescript-eslint: 8.34.0 -> 8.74.0 [minor]
+  [npm] typescript-eslint: 8.34.0 -> 8.75.0 [minor]
   [npm] vite-tsconfig-paths: 5.1.4 -> 6.1.1 [major]
   [npm] vitest: 3.2.4 -> 5.1.2 [major]
   SECURITY [npm] @storybook/addon-vitest 9.0.14

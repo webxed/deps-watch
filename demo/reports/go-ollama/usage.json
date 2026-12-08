@@ -1,4 +1,5 @@
 {
+  "audit": null,
   "errors": 1,
   "outdated": [
     {
@@ -81,7 +82,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/addon-a11y",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": {
@@ -96,7 +97,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/addon-docs",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": {
@@ -111,7 +112,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/addon-onboarding",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": {
@@ -126,7 +127,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/addon-vitest",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": {
@@ -147,7 +148,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "@storybook/react-vite",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": {
@@ -216,7 +217,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "5.108.4",
+      "latest": "5.108.7",
       "name": "@tanstack/react-query",
       "repo": "git+https://github.com/TanStack/query.git",
       "usage": {
@@ -266,7 +267,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "1.170.46",
+      "latest": "1.171.0",
       "name": "@tanstack/react-router",
       "repo": "git+https://github.com/TanStack/router.git",
       "usage": {
@@ -298,7 +299,7 @@
       "current": "1.120.20",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "1.167.4",
+      "latest": "1.167.5",
       "name": "@tanstack/react-router-devtools",
       "repo": "git+https://github.com/TanStack/router.git",
       "usage": {
@@ -319,7 +320,7 @@
         ],
         "risk": "low"
       },
-      "latest": "1.170.0",
+      "latest": "1.170.1",
       "name": "@tanstack/router-plugin",
       "repo": "git+https://github.com/TanStack/router.git",
       "usage": {
@@ -555,7 +556,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "eslint-plugin-storybook",
       "repo": "https://github.com/storybookjs/storybook",
       "usage": {
@@ -572,7 +573,7 @@
       "current": "12.17.0",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "14.14.0",
+      "latest": "15.0.2",
       "name": "framer-motion",
       "repo": "git+https://github.com/motiondivision/motion.git",
       "usage": {
@@ -643,12 +644,12 @@
       }
     },
     {
-      "bump": "patch",
+      "bump": "minor",
       "changelog": null,
       "current": "v1.15.4",
       "ecosystem": "go",
       "impact": null,
-      "latest": "v1.15.5",
+      "latest": "v1.16.0",
       "name": "github.com/bytedance/sonic",
       "repo": "https://github.com/bytedance/sonic",
       "usage": {
@@ -977,21 +978,6 @@
       }
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "v0.0.2-0.20220822084737-6bae6c923850",
-      "ecosystem": "go",
-      "impact": null,
-      "latest": "v0.0.1",
-      "name": "github.com/mattn/go-localereader",
-      "repo": "https://github.com/mattn/go-localereader",
-      "usage": {
-        "files": [],
-        "references": 0,
-        "unused": true
-      }
-    },
-    {
       "bump": "patch",
       "changelog": null,
       "current": "v0.0.16",
@@ -1148,29 +1134,6 @@
       }
     },
     {
-      "bump": null,
-      "changelog": null,
-      "current": "v0.25.0",
-      "ecosystem": "go",
-      "impact": {
-        "files": 1,
-        "modules": [
-          "mlx"
-        ],
-        "risk": "low"
-      },
-      "latest": "v0.24.0",
-      "name": "github.com/tree-sitter/go-tree-sitter",
-      "repo": "https://github.com/tree-sitter/go-tree-sitter",
-      "usage": {
-        "files": [
-          "mlx/generator/main.go"
-        ],
-        "references": 1,
-        "unused": false
-      }
-    },
-    {
       "bump": "major",
       "changelog": null,
       "current": "v0.0.0-20220910002029-abceb7e1c41e",
@@ -1254,12 +1217,39 @@
       }
     },
     {
+      "bump": "major",
+      "changelog": null,
+      "current": "v0.59.0",
+      "ecosystem": "go",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "auth",
+          "cmd",
+          "server"
+        ],
+        "risk": "high"
+      },
+      "latest": "v0.60.0",
+      "name": "golang.org/x/crypto",
+      "repo": null,
+      "usage": {
+        "files": [
+          "auth/auth.go",
+          "cmd/cmd.go",
+          "server/model_recommendations_test.go"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
       "bump": null,
       "changelog": null,
       "current": "v0.0.0-20250218142911-aa4b98e5adaa",
       "ecosystem": "go",
       "impact": null,
-      "latest": "v0.0.0-20261201173642-769317750722",
+      "latest": "v0.0.0-20261206190424-7640f1e0f9bf",
       "name": "golang.org/x/exp",
       "repo": null,
       "usage": {
@@ -1606,7 +1596,7 @@
       "current": "9.0.14",
       "ecosystem": "npm",
       "impact": null,
-      "latest": "11.0.2",
+      "latest": "11.0.3",
       "name": "storybook",
       "repo": "https://github.com/storybookjs/storybook.git",
       "usage": {
@@ -1697,7 +1687,7 @@
         ],
         "risk": "low"
       },
-      "latest": "8.74.0",
+      "latest": "8.75.0",
       "name": "typescript-eslint",
       "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
       "usage": {

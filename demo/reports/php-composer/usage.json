@@ -1,0 +1,470 @@
+{
+  "audit": null,
+  "errors": 8,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.3.2",
+      "ecosystem": "composer",
+      "impact": {
+        "files": 125,
+        "modules": [
+          "src",
+          "tests"
+        ],
+        "risk": "high"
+      },
+      "latest": "3.4.0",
+      "name": "composer/pcre",
+      "repo": "https://github.com/composer/pcre.git",
+      "usage": {
+        "files": [
+          "src/Composer/Advisory/Auditor.php",
+          "src/Composer/Advisory/PartialSecurityAdvisory.php",
+          "src/Composer/Autoload/AutoloadGenerator.php",
+          "src/Composer/Cache.php",
+          "src/Composer/Command/ArchiveCommand.php",
+          "src/Composer/Command/BumpCommand.php",
+          "src/Composer/Command/CompletionTrait.php",
+          "src/Composer/Command/ConfigCommand.php",
+          "src/Composer/Command/CreateProjectCommand.php",
+          "src/Composer/Command/DiagnoseCommand.php",
+          "src/Composer/Command/FundCommand.php",
+          "src/Composer/Command/GlobalCommand.php",
+          "src/Composer/Command/HomeCommand.php",
+          "src/Composer/Command/InitCommand.php",
+          "src/Composer/Command/PackageDiscoveryTrait.php",
+          "src/Composer/Command/PolicyCommand.php",
+          "src/Composer/Command/ReinstallCommand.php",
+          "src/Composer/Command/RemoveCommand.php",
+          "src/Composer/Command/RepositoryCommand.php",
+          "src/Composer/Command/RequireCommand.php",
+          "src/Composer/Command/ScriptAliasCommand.php",
+          "src/Composer/Command/SelfUpdateCommand.php",
+          "src/Composer/Command/ShowCommand.php",
+          "src/Composer/Command/UpdateCommand.php",
+          "src/Composer/Compiler.php",
+          "src/Composer/Composer.php",
+          "src/Composer/Config.php",
+          "src/Composer/Config/JsonConfigSource.php",
+          "src/Composer/Console/AbstractOscProgramStatusEncoder.php",
+          "src/Composer/Console/HtmlOutputFormatter.php",
+          "src/Composer/Console/OscHelper.php",
+          "src/Composer/Console/TerminalStatusPolicy.php",
+          "src/Composer/DependencyResolver/LockTransaction.php",
+          "src/Composer/DependencyResolver/PoolBuilder.php",
+          "src/Composer/DependencyResolver/Problem.php",
+          "src/Composer/DependencyResolver/Request.php",
+          "src/Composer/Downloader/DownloadManager.php",
+          "src/Composer/Downloader/FileDownloader.php",
+          "src/Composer/Downloader/FossilDownloader.php",
+          "src/Composer/Downloader/GitDownloader.php",
+          "src/Composer/Downloader/SvnDownloader.php",
+          "src/Composer/Downloader/ZipDownloader.php",
+          "src/Composer/EventDispatcher/EventDispatcher.php",
+          "src/Composer/Filter/PlatformRequirementFilter/IgnoreListPlatformRequirementFilter.php",
+          "src/Composer/FilterList/FilterListAuditor.php",
+          "src/Composer/IO/BaseIO.php",
+          "src/Composer/IO/BufferIO.php",
+          "src/Composer/IO/ConsoleIO.php",
+          "src/Composer/Installer/BinaryInstaller.php",
+          "src/Composer/Installer/LibraryInstaller.php",
+          "src/Composer/Installer/SuggestedPackagesReporter.php",
+          "src/Composer/Json/JsonFile.php",
+          "src/Composer/Json/JsonFormatter.php",
+          "src/Composer/Json/JsonManipulator.php",
+          "src/Composer/Package/Archiver/ArchivableFilesFinder.php",
+          "src/Composer/Package/Archiver/ArchiveManager.php",
+          "src/Composer/Package/Archiver/BaseExcludeFilter.php",
+          "src/Composer/Package/Archiver/GitExcludeFilter.php",
+          "src/Composer/Package/Loader/ArrayLoader.php",
+          "src/Composer/Package/Loader/RootPackageLoader.php",
+          "src/Composer/Package/Loader/ValidatingArrayLoader.php",
+          "src/Composer/Package/Locker.php",
+          "src/Composer/Package/Package.php",
+          "src/Composer/Package/Version/VersionBumper.php",
+          "src/Composer/Package/Version/VersionGuesser.php",
+          "src/Composer/Package/Version/VersionParser.php",
+          "src/Composer/Package/Version/VersionSelector.php",
+          "src/Composer/Platform/Runtime.php",
+          "src/Composer/Platform/Version.php",
+          "src/Composer/Plugin/PluginManager.php",
+          "src/Composer/Policy/CooldownPolicyConfig.php",
+          "src/Composer/Question/StrictConfirmationQuestion.php",
+          "src/Composer/Repository/ArrayRepository.php",
+          "src/Composer/Repository/ComposerRepository.php",
+          "src/Composer/Repository/FilesystemRepository.php",
+          "src/Composer/Repository/FilterRepository.php",
+          "src/Composer/Repository/PackageRepository.php",
+          "src/Composer/Repository/PathRepository.php",
+          "src/Composer/Repository/PlatformRepository.php",
+          "src/Composer/Repository/RepositoryFactory.php",
+          "src/Composer/Repository/Vcs/ForgejoDriver.php",
+          "src/Composer/Repository/Vcs/FossilDriver.php",
+          "src/Composer/Repository/Vcs/GitBitbucketDriver.php",
+          "src/Composer/Repository/Vcs/GitDriver.php",
+          "src/Composer/Repository/Vcs/GitHubDriver.php",
+          "src/Composer/Repository/Vcs/GitLabDriver.php",
+          "src/Composer/Repository/Vcs/HgDriver.php",
+          "src/Composer/Repository/Vcs/PerforceDriver.php",
+          "src/Composer/Repository/Vcs/SvnDriver.php",
+          "src/Composer/Repository/Vcs/VcsDriver.php",
+          "src/Composer/Repository/VcsRepository.php",
+          "src/Composer/SelfUpdate/Keys.php",
+          "src/Composer/SelfUpdate/Versions.php",
+          "src/Composer/Util/AuthHelper.php",
+          "src/Composer/Util/ComposerMirror.php",
+          "src/Composer/Util/ConfigValidator.php",
+          "src/Composer/Util/Filesystem.php",
+          "src/Composer/Util/ForgejoUrl.php",
+          "src/Composer/Util/Git.php",
+          "src/Composer/Util/GitHub.php",
+          "src/Composer/Util/GitLab.php",
+          "src/Composer/Util/Hg.php",
+          "src/Composer/Util/Http/CurlDownloader.php",
+          "src/Composer/Util/Http/Response.php",
+          "src/Composer/Util/Http/ResponseWarnings.php",
+          "src/Composer/Util/HttpDownloader.php",
+          "src/Composer/Util/NoProxyPattern.php",
+          "src/Composer/Util/Perforce.php",
+          "src/Composer/Util/Platform.php",
+          "src/Composer/Util/ProcessExecutor.php",
+          "src/Composer/Util/RemoteFilesystem.php",
+          "src/Composer/Util/StreamContextFactory.php",
+          "src/Composer/Util/Svn.php",
+          "src/Composer/Util/TlsHelper.php",
+          "src/Composer/Util/Url.php",
+          "tests/Composer/Test/AllFunctionalTest.php",
+          "tests/Composer/Test/Command/ShowCommandTest.php",
+          "tests/Composer/Test/DependencyResolver/PoolBuilderTest.php",
+          "tests/Composer/Test/DependencyResolver/PoolOptimizerTest.php",
+          "tests/Composer/Test/Downloader/GitDownloaderTest.php",
+          "tests/Composer/Test/IO/ConsoleIOTest.php",
+          "tests/Composer/Test/InstallerTest.php",
+          "tests/Composer/Test/Mock/IOMock.php",
+          "tests/Composer/Test/Package/Archiver/ArchivableFilesFinderTest.php",
+          "tests/Composer/Test/TestCase.php"
+        ],
+        "references": 127,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.12.33",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "phpstan/phpstan",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.2.1",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.0.7",
+      "name": "phpstan/phpstan-deprecation-rules",
+      "repo": "https://github.com/phpstan/phpstan-deprecation-rules.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.4.2",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.1.10",
+      "name": "phpstan/phpstan-phpunit",
+      "repo": "https://github.com/phpstan/phpstan-phpunit.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.6.2",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.1.3",
+      "name": "phpstan/phpstan-strict-rules",
+      "repo": "https://github.com/phpstan/phpstan-strict-rules.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.4.16",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.1.3",
+      "name": "phpstan/phpstan-symfony",
+      "repo": "https://github.com/phpstan/phpstan-symfony.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.1.4",
+      "ecosystem": "composer",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "src"
+        ],
+        "risk": "high"
+      },
+      "latest": "3.0.2",
+      "name": "psr/log",
+      "repo": "https://github.com/php-fig/log.git",
+      "usage": {
+        "files": [
+          "src/Composer/IO/BaseIO.php",
+          "src/Composer/IO/IOInterface.php",
+          "src/Composer/Util/StreamContextFactory.php"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.55",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/console",
+      "repo": "https://github.com/symfony/console.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.56",
+      "ecosystem": "composer",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "medium"
+      },
+      "latest": "8.2.0",
+      "name": "symfony/filesystem",
+      "repo": "https://github.com/symfony/filesystem.git",
+      "usage": {
+        "files": [
+          "src/Composer/Downloader/PathDownloader.php"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.45",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/finder",
+      "repo": "https://github.com/symfony/finder.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.3.4",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/phpunit-bridge",
+      "repo": "https://github.com/symfony/phpunit-bridge.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.54",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/process",
+      "repo": "https://github.com/symfony/process.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    }
+  ],
+  "project": "composer/composer@591c7d86",
+  "security": [],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 36,
+  "unused": [
+    {
+      "current": "1.6.0",
+      "ecosystem": "composer",
+      "name": "composer/spdx-licenses"
+    },
+    {
+      "current": "6.16.0",
+      "ecosystem": "composer",
+      "name": "justinrainbow/json-schema"
+    },
+    {
+      "current": "2.0.2",
+      "ecosystem": "composer",
+      "name": "seld/signal-handler"
+    },
+    {
+      "current": "5.4.55",
+      "ecosystem": "composer",
+      "name": "symfony/console"
+    },
+    {
+      "current": "5.4.45",
+      "ecosystem": "composer",
+      "name": "symfony/finder"
+    },
+    {
+      "current": "1.37.0",
+      "ecosystem": "composer",
+      "name": "symfony/polyfill-php73"
+    },
+    {
+      "current": "1.43.0",
+      "ecosystem": "composer",
+      "name": "symfony/polyfill-php80"
+    },
+    {
+      "current": "1.38.1",
+      "ecosystem": "composer",
+      "name": "symfony/polyfill-php81"
+    },
+    {
+      "current": "1.43.0",
+      "ecosystem": "composer",
+      "name": "symfony/polyfill-php84"
+    },
+    {
+      "current": "5.4.54",
+      "ecosystem": "composer",
+      "name": "symfony/process"
+    },
+    {
+      "current": "1.12.33",
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan"
+    },
+    {
+      "current": "1.2.1",
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan-deprecation-rules"
+    },
+    {
+      "current": "1.4.2",
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan-phpunit"
+    },
+    {
+      "current": "1.6.2",
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan-strict-rules"
+    },
+    {
+      "current": "1.4.16",
+      "ecosystem": "composer",
+      "name": "phpstan/phpstan-symfony"
+    },
+    {
+      "current": "7.3.4",
+      "ecosystem": "composer",
+      "name": "symfony/phpunit-bridge"
+    },
+    {
+      "current": "2.0",
+      "ecosystem": "composer",
+      "name": "composer-plugin-api"
+    },
+    {
+      "current": "4.5",
+      "ecosystem": "composer",
+      "name": "phpunit/phpunit"
+    },
+    {
+      "current": "2.",
+      "ecosystem": "composer",
+      "name": "symlinked/transitive"
+    },
+    {
+      "current": "2.",
+      "ecosystem": "composer",
+      "name": "symlinked/transitive3-replaced"
+    },
+    {
+      "current": "1.0.3",
+      "ecosystem": "composer",
+      "name": "symlinked/transitive5-replaced"
+    },
+    {
+      "current": "2.",
+      "ecosystem": "composer",
+      "name": "symlinked/transitive4"
+    },
+    {
+      "current": "2.",
+      "ecosystem": "composer",
+      "name": "symlinked/transitive2"
+    },
+    {
+      "current": "2.",
+      "ecosystem": "composer",
+      "name": "mirrored/transitive"
+    },
+    {
+      "current": "2.",
+      "ecosystem": "composer",
+      "name": "mirrored/transitive2"
+    }
+  ],
+  "usage_complete": true
+}

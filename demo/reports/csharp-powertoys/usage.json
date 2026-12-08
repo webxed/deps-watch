@@ -1,4 +1,5 @@
 {
+  "audit": null,
   "errors": 0,
   "outdated": [
     {
@@ -14,79 +15,6 @@
         "files": [],
         "references": 0,
         "unused": true
-      }
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "2.0.2-beta",
-      "ecosystem": "nuget",
-      "impact": {
-        "files": 17,
-        "modules": [
-          "src"
-        ],
-        "risk": "medium"
-      },
-      "latest": "1.0.0",
-      "name": "AdaptiveCards.ObjectModel.WinUI3",
-      "repo": null,
-      "usage": {
-        "files": [
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.IncrementalRendering/IncrementalAdaptiveCardUpdater.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.IncrementalRendering/IncrementalAdaptiveCardVisualTree.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveCardPolyfills.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveContainerDecoratorRenderer.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveCustomElementJson.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveFallbackRenderer.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveVisualElement.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/AdaptiveCardParserRegistrations.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI.ViewModels/ContentFormViewModel.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveCustomElementJson.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveCustomInputValue.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveFilePathInputElement.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveInputValidation.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveKeyValueListInputElement.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveListInputElements.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ContentFormControl.xaml.cs",
-          "src/modules/cmdpal/Tests/Microsoft.CmdPal.UI.ViewModels.UnitTests/DockPageNavigationViewModelTests.cs"
-        ],
-        "references": 17,
-        "unused": false
-      }
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "2.2.4-beta",
-      "ecosystem": "nuget",
-      "impact": {
-        "files": 12,
-        "modules": [
-          "src"
-        ],
-        "risk": "medium"
-      },
-      "latest": "1.0.2",
-      "name": "AdaptiveCards.Rendering.WinUI3",
-      "repo": null,
-      "usage": {
-        "files": [
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.IncrementalRendering/IncrementalAdaptiveCardUpdater.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.IncrementalRendering/IncrementalAdaptiveCardVisualTree.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveCardPolyfills.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveContainerDecoratorRenderer.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveFallbackRenderer.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.AdaptiveCards.Polyfills/AdaptiveVisualElement.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveCustomInputValue.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveFilePathInputElement.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveKeyValueListInputElement.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCards/AdaptiveListInputElements.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/AdaptiveCardsConfig.cs",
-          "src/modules/cmdpal/Microsoft.CmdPal.UI/Controls/ContentFormControl.xaml.cs"
-        ],
-        "references": 12,
-        "unused": false
       }
     },
     {
@@ -110,36 +38,6 @@
         ],
         "references": 1,
         "unused": false
-      }
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "0.1.261027-build.2704",
-      "ecosystem": "nuget",
-      "impact": null,
-      "latest": "0.1.251217-build.2433",
-      "name": "CommunityToolkit.Labs.WinUI.Controls.MarkdownTextBlock",
-      "repo": null,
-      "usage": {
-        "files": [],
-        "references": 0,
-        "unused": true
-      }
-    },
-    {
-      "bump": null,
-      "changelog": null,
-      "current": "0.1.261027-build.2704",
-      "ecosystem": "nuget",
-      "impact": null,
-      "latest": "0.1.251217-build.2433",
-      "name": "CommunityToolkit.Labs.WinUI.Controls.OpacityMaskView",
-      "repo": null,
-      "usage": {
-        "files": [],
-        "references": 0,
-        "unused": true
       }
     },
     {
@@ -318,6 +216,144 @@
         ],
         "references": 196,
         "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Animations",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/common/Common.UI.Controls/Controls/TransientSurface/TransientSurface.xaml.cs",
+          "src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/Controls/TaskbarIndicator.xaml.cs",
+          "src/modules/ShortcutGuide/ShortcutGuide.Ui/ShortcutGuideXAML/OverlayWindow.xaml.cs"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "src"
+        ],
+        "risk": "low"
+      },
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Collections",
+      "repo": null,
+      "usage": {
+        "files": [
+          "src/modules/Hosts/HostsUILib/ViewModels/MainViewModel.cs"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Controls.Primitives",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Controls.Segmented",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Controls.SettingsControls",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Controls.Sizers",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Converters",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.2.251219",
+      "ecosystem": "nuget",
+      "impact": null,
+      "latest": "8.3.261203",
+      "name": "CommunityToolkit.WinUI.Extensions",
+      "repo": null,
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
       }
     },
     {
@@ -1412,7 +1448,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "1.82.0",
+      "latest": "1.83.0",
       "name": "Microsoft.SemanticKernel",
       "repo": null,
       "usage": {
@@ -1443,7 +1479,7 @@
         ],
         "risk": "low"
       },
-      "latest": "1.82.0-beta",
+      "latest": "1.83.0-beta",
       "name": "Microsoft.SemanticKernel.Connectors.AzureAIInference",
       "repo": null,
       "usage": {
@@ -1466,7 +1502,7 @@
         ],
         "risk": "low"
       },
-      "latest": "1.82.0-alpha",
+      "latest": "1.83.0-alpha",
       "name": "Microsoft.SemanticKernel.Connectors.Google",
       "repo": null,
       "usage": {
@@ -1489,7 +1525,7 @@
         ],
         "risk": "low"
       },
-      "latest": "1.82.0-alpha",
+      "latest": "1.83.0-alpha",
       "name": "Microsoft.SemanticKernel.Connectors.MistralAI",
       "repo": null,
       "usage": {
@@ -1512,7 +1548,7 @@
         ],
         "risk": "low"
       },
-      "latest": "1.82.0-alpha",
+      "latest": "1.83.0-alpha",
       "name": "Microsoft.SemanticKernel.Connectors.Ollama",
       "repo": null,
       "usage": {
@@ -1962,7 +1998,7 @@
       "current": "4.1.0",
       "ecosystem": "nuget",
       "impact": null,
-      "latest": "6.3.1",
+      "latest": "6.4.1",
       "name": "ReverseMarkdown",
       "repo": null,
       "usage": {
@@ -2326,7 +2362,7 @@
         ],
         "risk": "high"
       },
-      "latest": "23.1.0",
+      "latest": "23.1.1",
       "name": "System.IO.Abstractions",
       "repo": null,
       "usage": {
@@ -2452,7 +2488,7 @@
         ],
         "risk": "high"
       },
-      "latest": "23.1.0",
+      "latest": "23.1.1",
       "name": "System.IO.Abstractions.TestingHelpers",
       "repo": null,
       "usage": {
@@ -2751,7 +2787,7 @@
         ],
         "risk": "medium"
       },
-      "latest": "18.1.0",
+      "latest": "18.1.1",
       "name": "YamlDotNet",
       "repo": null,
       "usage": {

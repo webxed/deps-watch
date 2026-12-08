@@ -5,7 +5,7 @@
   "description": "Report printed by `deps-watch <project> --json`. Progress goes to stderr; this document is on stdout.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security", "unused", "usage_complete"],
+  "required": ["project", "total", "errors", "security_errors", "timed_out", "outdated", "security", "unused", "usage_complete", "audit"],
   "properties": {
     "project": { "type": "string", "description": "Absolute project path" },
     "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
@@ -88,6 +88,8 @@
           "name": { "type": "string" },
           "current": { "type": "string" },
           "indirect": { "type": "boolean", "description": "Lockfile transitive dep (--transitive)" },
+          "waived": { "type": "boolean", "description": "Present and true when every advisory on this package is under an active waiver" },
+          "waiver_reason": { "type": ["string", "null"], "description": "Reason from the first active waiver" },
           "vulns": {
             "type": "array",
             "items": {
@@ -121,6 +123,184 @@
           "name": { "type": "string" },
           "current": { "type": "string" }
         }
+      }
+    },
+    "audit": {
+      "description": "Present with --audit: consolidated advisories, maintenance/registry findings and licenses. Null otherwise.",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["findings", "licenses", "errors", "truncated"],
+          "properties": {
+            "findings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ecosystem", "name", "version", "kind", "id", "detail", "severity", "indirect"],
+                "properties": {
+                  "ecosystem": {
+                    "type": "string",
+                    "enum": ["cargo", "pypi", "pub", "npm", "go", "composer", "nuget", "ruby", "maven"]
+                  },
+                  "name": { "type": "string" },
+                  "version": { "type": "string" },
+                  "kind": {
+                    "type": "string",
+                    "enum": ["advisory", "unmaintained", "yanked", "deprecated", "license"]
+                  },
+                  "id": { "type": ["string", "null"], "description": "OSV id for advisories; null for registry findings" },
+                  "detail": { "type": "string" },
+                  "severity": { "type": ["string", "null"] },
+                  "indirect": { "type": "boolean" }
+                }
+              }
+            },
+            "licenses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ecosystem", "name", "version", "license", "indirect"],
+                "properties": {
+                  "ecosystem": {
+                    "type": "string",
+                    "enum": ["cargo", "pypi", "pub", "npm", "go", "composer", "nuget", "ruby", "maven"]
+                  },
+                  "name": { "type": "string" },
+                  "version": { "type": "string" },
+                  "license": { "type": ["string", "null"] },
+                  "indirect": { "type": "boolean" }
+                }
+              }
+            },
+            "errors": { "type": "integer", "minimum": 0 },
+            "truncated": { "type": "boolean" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "sbom_diff": {
+      "type": "object",
+      "description": "Present with --sbom-diff: components added/removed since a previous CycloneDX document.",
+      "additionalProperties": false,
+      "required": ["added", "removed", "updated", "unchanged"],
+      "properties": {
+        "added": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+        "removed": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+        "updated": { "type": "array", "items": { "$ref": "#/$defs/component_update" } },
+        "unchanged": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "delta": {
+      "type": "object",
+      "description": "Present only with --baseline: findings compared by stable fingerprint.",
+      "additionalProperties": false,
+      "required": ["new", "fixed", "still_open"],
+      "properties": {
+        "new": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "fixed": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "still_open": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+      }
+    },
+    "aging": {
+      "type": "object",
+      "description": "Present with --max-age-days or --adaptive-aging and state: how long current findings have been open.",
+      "additionalProperties": false,
+      "required": ["max_age_days", "aged"],
+      "properties": {
+        "max_age_days": { "type": "integer", "minimum": 0 },
+        "source": { "type": "string", "enum": ["fixed", "adaptive"], "description": "Whether the threshold was passed in or learned from resolved findings" },
+        "learned_days": { "type": "integer", "minimum": 1, "description": "Median time-to-fix learned for this project (adaptive only)" },
+        "samples": { "type": "integer", "minimum": 0, "description": "Resolved findings the learned threshold is based on (adaptive only)" },
+        "by_severity": {
+          "type": "array",
+          "description": "Per-severity learned thresholds (adaptive only, enough samples per bucket)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["severity", "days", "samples"],
+            "properties": {
+              "severity": { "type": "string" },
+              "days": { "type": "integer", "minimum": 1 },
+              "samples": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "aged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fingerprint", "package", "advisory", "age_days"],
+            "properties": {
+              "fingerprint": { "type": "string" },
+              "package": { "type": "string" },
+              "advisory": { "type": "string" },
+              "age_days": { "type": "integer", "minimum": 0 },
+              "severity": { "type": ["string", "null"] },
+              "threshold_days": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "waivers": {
+      "type": "object",
+      "description": "Present with --waivers: active and expired entries plus how many findings were suppressed from the delta.",
+      "additionalProperties": false,
+      "required": ["active", "expired", "suppressed"],
+      "properties": {
+        "active": { "type": "array", "items": { "$ref": "#/$defs/waiver" } },
+        "expired": { "type": "array", "items": { "$ref": "#/$defs/waiver" } },
+        "suppressed": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fingerprint", "ecosystem", "package", "advisory", "severity", "summary"],
+      "properties": {
+        "fingerprint": { "type": "string" },
+        "ecosystem": { "type": "string" },
+        "package": { "type": "string" },
+        "advisory": { "type": "string" },
+        "severity": { "type": ["string", "null"] },
+        "summary": { "type": "string" }
+      }
+    },
+    "waiver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fingerprint", "reason", "owner", "expires"],
+      "properties": {
+        "fingerprint": { "type": "string" },
+        "reason": { "type": "string" },
+        "owner": { "type": ["string", "null"] },
+        "expires": { "type": ["string", "null"] }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "component_update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "from", "to"],
+      "properties": {
+        "name": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" }
       }
     }
   }

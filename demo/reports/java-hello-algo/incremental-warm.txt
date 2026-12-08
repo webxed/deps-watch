@@ -1,5 +1,8 @@
-krahets/hello-algo@e6bd76fb
+project: krahets/hello-algo@e6bd76fb
 scanned: 7 | outdated: 7 | security findings: 1 | errors: 0 | security errors: 0
+  by bump: major 7
+  outdated by ecosystem: cargo 1 · npm 2 · nuget 4
+  advisories by severity: LOW 1
   [npm] @types/node: 24.9.2 -> 26.6.11 [major]
   [nuget] Microsoft.NET.Test.Sdk: 17.8.0 -> 18.12.0 [major]
   [nuget] NUnit: 3.14.0 -> 5.0.0 [major]

@@ -1,0 +1,163 @@
+{
+  "audit": null,
+  "errors": 8,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.3.2",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "3.4.0",
+      "name": "composer/pcre",
+      "repo": "https://github.com/composer/pcre.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.12.33",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.4.0",
+      "name": "phpstan/phpstan",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.2.1",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.0.7",
+      "name": "phpstan/phpstan-deprecation-rules",
+      "repo": "https://github.com/phpstan/phpstan-deprecation-rules.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.4.2",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.1.10",
+      "name": "phpstan/phpstan-phpunit",
+      "repo": "https://github.com/phpstan/phpstan-phpunit.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.6.2",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.1.3",
+      "name": "phpstan/phpstan-strict-rules",
+      "repo": "https://github.com/phpstan/phpstan-strict-rules.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.4.16",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "2.1.3",
+      "name": "phpstan/phpstan-symfony",
+      "repo": "https://github.com/phpstan/phpstan-symfony.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.1.4",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "3.0.2",
+      "name": "psr/log",
+      "repo": "https://github.com/php-fig/log.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.55",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/console",
+      "repo": "https://github.com/symfony/console.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.56",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/filesystem",
+      "repo": "https://github.com/symfony/filesystem.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.45",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/finder",
+      "repo": "https://github.com/symfony/finder.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.3.4",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/phpunit-bridge",
+      "repo": "https://github.com/symfony/phpunit-bridge.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.4.54",
+      "ecosystem": "composer",
+      "impact": null,
+      "latest": "8.2.0",
+      "name": "symfony/process",
+      "repo": "https://github.com/symfony/process.git",
+      "usage": null
+    }
+  ],
+  "project": "composer/composer@591c7d86",
+  "security": [
+    {
+      "current": "4.5",
+      "ecosystem": "composer",
+      "indirect": false,
+      "name": "phpunit/phpunit",
+      "vulns": [
+        {
+          "aliases": [
+            "CVE-2026-24765"
+          ],
+          "fingerprint": "composer:phpunit/phpunit:CVE-2026-24765",
+          "id": "GHSA-vvj3-c3rp-c85p",
+          "severity": "HIGH",
+          "summary": "PHPUnit Vulnerable to Unsafe Deserialization in PHPT Code Coverage Handling"
+        }
+      ]
+    }
+  ],
+  "security_errors": 0,
+  "timed_out": false,
+  "total": 36,
+  "unused": [],
+  "usage_complete": true
+}
