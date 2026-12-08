@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.45.0 - 2026-12-08
+Library pins for upgrade plans.
+
+- MCP `upgrade_plan` with `project` now reports the version a project pins for
+  a **library** package, not just the toolchain. A `library` plan reads the
+  project manifests (`Cargo.toml`, `package.json`, `requirements.txt`,
+  `go.mod`, `pom.xml`) through the manifest scanner, prefers direct
+  dependencies, and reports the matched version and the file it came from.
+  Toolchain/language plans keep using the toolchain-specific detection.
+
 ## 1.44.0 - 2026-12-08
 JUnit XML output.
 

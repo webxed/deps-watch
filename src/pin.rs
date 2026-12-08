@@ -37,6 +37,54 @@ pub fn detect(project: &Path, ecosystem: &str) -> Option<Detected> {
     }
 }
 
+/// Map an upgrade-package ecosystem to the ecosystem name the manifest
+/// scanner uses, so a library package can be looked up in the project files.
+fn manifest_ecosystem(ecosystem: &str) -> Option<&'static str> {
+    match ecosystem {
+        "rust" => Some("cargo"),
+        "go" => Some("go"),
+        "node" => Some("npm"),
+        "python" => Some("pypi"),
+        "java" => Some("maven"),
+        _ => None,
+    }
+}
+
+/// Find the version `project` pins for the library `name` in `ecosystem`.
+///
+/// Unlike [`detect`], which targets the toolchain/language pin, this scans the
+/// project manifests for a matching dependency and reports the version and file
+/// it was declared in. Direct dependencies win over indirect ones; the first
+/// matching entry is returned, else `None`.
+pub fn detect_package(project: &Path, ecosystem: &str, name: &str) -> Option<Detected> {
+    let ecosystem = manifest_ecosystem(ecosystem)?;
+    let deps = crate::manifest::scan(project);
+    let mut indirect = None;
+    for dep in &deps {
+        if dep.ecosystem != ecosystem || !dep.name.eq_ignore_ascii_case(name) {
+            continue;
+        }
+        let found = Detected {
+            version: clean(&dep.current),
+            manifest: relative_manifest(&dep.file, project),
+        };
+        if dep.indirect {
+            indirect.get_or_insert(found);
+        } else {
+            return Some(found);
+        }
+    }
+    indirect
+}
+
+/// Make a scanner file path relative to the project root when possible.
+fn relative_manifest(file: &str, project: &Path) -> String {
+    Path::new(file)
+        .strip_prefix(project)
+        .map(|path| path.display().to_string())
+        .unwrap_or_else(|_| file.to_string())
+}
+
 fn read(path: &Path) -> Option<String> {
     std::fs::read_to_string(path).ok()
 }
@@ -385,6 +433,56 @@ mod tests {
         )
         .unwrap();
         assert_eq!(detect(&dir, "java").unwrap().version, "21");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn package_pin_reads_cargo_manifest() {
+        let dir = scratch("pkg-cargo");
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[dependencies]\nserde = \"1.0.200\"\n",
+        )
+        .unwrap();
+        assert_eq!(
+            detect_package(&dir, "rust", "serde"),
+            Some(Detected {
+                version: "1.0.200".to_string(),
+                manifest: "Cargo.toml".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn package_pin_reads_requirements() {
+        let dir = scratch("pkg-pypi");
+        std::fs::write(dir.join("requirements.txt"), "serde==1.0.200").unwrap();
+        assert_eq!(
+            detect_package(&dir, "python", "serde"),
+            Some(Detected {
+                version: "1.0.200".to_string(),
+                manifest: "requirements.txt".to_string(),
+            })
+        );
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn package_pin_reads_package_json() {
+        let dir = scratch("pkg-npm");
+        std::fs::write(
+            dir.join("package.json"),
+            "{\"dependencies\":{\"react\":\"18.2.0\"}}",
+        )
+        .unwrap();
+        assert_eq!(
+            detect_package(&dir, "node", "react"),
+            Some(Detected {
+                version: "18.2.0".to_string(),
+                manifest: "package.json".to_string(),
+            })
+        );
         let _ = std::fs::remove_dir_all(&dir);
     }
 

@@ -778,7 +778,13 @@ fn upgrade_plan_tool(args: &Value) -> Value {
 
     let mut value = serde_json::to_value(&plan).unwrap_or(Value::Null);
     if let Some(project) = args.get("project").and_then(|value| value.as_str()) {
-        let detected = crate::pin::detect(Path::new(project), &plan.package.ecosystem);
+        let root = Path::new(project);
+        let detected = match plan.package.kind {
+            crate::upgrade::Kind::Library => {
+                crate::pin::detect_package(root, &plan.package.ecosystem, &plan.package.name)
+            }
+            _ => crate::pin::detect(root, &plan.package.ecosystem),
+        };
         value["project"] = match detected {
             Some(pin) => json!({
                 "current": pin.version,
@@ -788,7 +794,11 @@ fn upgrade_plan_tool(args: &Value) -> Value {
             None => json!({
                 "current": Value::Null,
                 "matches_from": false,
-                "note": "no pinned version found for this ecosystem in the project",
+                "note": match plan.package.kind {
+                    crate::upgrade::Kind::Library =>
+                        "no matching dependency found in the project manifests",
+                    _ => "no pinned version found for this ecosystem in the project",
+                },
             }),
         };
     }
@@ -1140,6 +1150,47 @@ mod tests {
             serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
         assert_eq!(plan["project"]["current"], "1.99.0");
         assert_eq!(plan["project"]["manifest"], "Cargo.toml");
+        assert_eq!(plan["project"]["matches_from"], true);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn upgrade_plan_pins_a_library_from_the_project() {
+        let dir = temp_project("plan-library");
+        std::fs::write(
+            dir.join("package.json"),
+            "{\"dependencies\":{\"react\":\"18.2.0\"}}",
+        )
+        .unwrap();
+        let spec_path = dir.join("library-spec.json");
+        std::fs::write(
+            &spec_path,
+            serde_json::to_string(&json!({
+                "schema": 1,
+                "ecosystem": "node",
+                "name": "react",
+                "kind": "library",
+                "from": "18.2.0",
+                "to": "19.0.0",
+                "releases": [{ "version": "19.0.0" }]
+            }))
+            .unwrap(),
+        )
+        .unwrap();
+
+        let params = json!({
+            "name": "upgrade_plan",
+            "arguments": {
+                "spec": spec_path.to_str().unwrap(),
+                "project": dir.to_str().unwrap()
+            }
+        });
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let plan: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(plan["project"]["current"], "18.2.0");
+        assert_eq!(plan["project"]["manifest"], "package.json");
         assert_eq!(plan["project"]["matches_from"], true);
         let _ = std::fs::remove_dir_all(&dir);
     }
