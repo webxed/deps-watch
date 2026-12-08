@@ -1,7 +1,368 @@
 {
   "audit": null,
-  "errors": 0,
-  "outdated": [],
+  "errors": 58,
+  "outdated": [
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.24.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.32.2",
+      "name": "@modelcontextprotocol/sdk",
+      "repo": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "29.5.14",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.0.0",
+      "name": "@types/jest",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "20.19.18",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "26.6.11",
+      "name": "@types/node",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.3.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "6.4.0",
+      "name": "dylint_testing",
+      "repo": "https://github.com/trailofbits/dylint",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.36.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.16.0",
+      "name": "eslint",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.1.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.2.0",
+      "name": "eslint-config-prettier",
+      "repo": "prettier/eslint-config-prettier",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "29.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "29.17.2",
+      "name": "eslint-plugin-jest",
+      "repo": "git+https://github.com/jest-community/eslint-plugin-jest.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.0.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.2.0",
+      "name": "eslint-plugin-node-import",
+      "repo": "git+https://github.com/kytta/eslint-plugin-node-import.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "29.7.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "30.5.2",
+      "name": "jest",
+      "repo": "git+https://github.com/jestjs/jest.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.153.4",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.174.0",
+      "name": "openai-codex-cli-bin",
+      "repo": "https://github.com/openai/codex",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "26.2",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "26.4",
+      "name": "packaging",
+      "repo": "https://github.com/pypa/packaging",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.5.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.10.2",
+      "name": "prettier",
+      "repo": "git+https://github.com/prettier/prettier.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.12",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "2.14.4",
+      "name": "pydantic",
+      "repo": "https://github.com/pydantic/pydantic",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.0",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "9.2.0",
+      "name": "pytest",
+      "repo": "https://github.com/pytest-dev/pytest",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.15.8",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.17.6",
+      "name": "ruff",
+      "repo": "https://github.com/astral-sh/ruff",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "29.3.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "29.4.15",
+      "name": "ts-jest",
+      "repo": "git+https://github.com/kulshekhar/ts-jest.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.3.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.3.2",
+      "name": "ts-jest-mock-import-meta",
+      "repo": "git+https://github.com/ThomZz/ts-jest-mock-import-meta.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "tsup",
+      "repo": "git+https://github.com/egoist/tsup.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.9.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.2",
+      "name": "typescript",
+      "repo": "git+https://github.com/microsoft/TypeScript.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.45.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.75.0",
+      "name": "typescript-eslint",
+      "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.13.5",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.13.13",
+      "name": "uv",
+      "repo": "https://github.com/astral-sh/uv",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "3.24.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.6.7",
+      "name": "zod",
+      "repo": "git+https://github.com/colinhacks/zod.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.24.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.25.2",
+      "name": "zod-to-json-schema",
+      "repo": "git+https://github.com/StefanTerdell/zod-to-json-schema.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.23",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.26.0",
+      "name": "zstandard",
+      "repo": "https://github.com/indygreg/python-zstandard",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    }
+  ],
   "project": "openai/codex@5a118783",
   "security": [],
   "security_errors": 0,

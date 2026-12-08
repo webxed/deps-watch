@@ -1,6 +1,6 @@
 {
   "audit": null,
-  "errors": 13,
+  "errors": 20,
   "outdated": [
     {
       "bump": "major",
@@ -1029,6 +1029,29 @@
     {
       "bump": "major",
       "changelog": null,
+      "current": "7.0.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "fixtures"
+        ],
+        "risk": "medium"
+      },
+      "latest": "8.1.5",
+      "name": "@babel/standalone",
+      "repo": "git+https://github.com/babel/babel.git",
+      "usage": {
+        "files": [
+          "fixtures/dom/src/components/fixtures/hydration/code-transformer.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
       "current": "7.11.0",
       "ecosystem": "npm",
       "impact": {
@@ -1195,6 +1218,52 @@
           "packages/react-devtools-shared/src/hooks/generateHookMap.js"
         ],
         "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.9.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "low"
+      },
+      "latest": "1.32.2",
+      "name": "@modelcontextprotocol/sdk",
+      "repo": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
+      "usage": {
+        "files": [
+          "compiler/packages/react-mcp-server/src/index.ts"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.1.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "low"
+      },
+      "latest": "2.6.0",
+      "name": "@parcel/watcher",
+      "repo": "git+https://github.com/parcel-bundler/watcher.git",
+      "usage": {
+        "files": [
+          "compiler/packages/snap/src/runner-watch.ts"
+        ],
+        "references": 1,
         "unused": false
       }
     },
@@ -1493,6 +1562,21 @@
       }
     },
     {
+      "bump": "major",
+      "changelog": null,
+      "current": "13.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.6.14",
+      "name": "@testing-library/user-event",
+      "repo": "git+https://github.com/testing-library/user-event.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
       "bump": "patch",
       "changelog": null,
       "current": "2.0.5",
@@ -1658,6 +1742,21 @@
       }
     },
     {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.96.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.146.0",
+      "name": "@types/vscode",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
+      }
+    },
+    {
       "bump": "major",
       "changelog": null,
       "current": "6.21.0",
@@ -1696,6 +1795,21 @@
         ],
         "references": 3,
         "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.2.22",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.3.1",
+      "name": "@use-gesture/react",
+      "repo": "git+https://github.com/pmndrs/use-gesture.git",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
       }
     },
     {
@@ -1784,6 +1898,29 @@
           "packages/react-server-dom-webpack/src/ReactFlightWebpackPlugin.js"
         ],
         "references": 6,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.23.3",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "low"
+      },
+      "latest": "5.65.1",
+      "name": "algoliasearch",
+      "repo": "git+https://github.com/algolia/algoliasearch-client-javascript.git",
+      "usage": {
+        "files": [
+          "compiler/packages/react-mcp-server/src/utils/algolia.ts"
+        ],
+        "references": 1,
         "unused": false
       }
     },
@@ -2288,6 +2425,29 @@
       }
     },
     {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.2.5",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "fixtures"
+        ],
+        "risk": "low"
+      },
+      "latest": "2.5.1",
+      "name": "classnames",
+      "repo": "git+https://github.com/JedWatson/classnames.git",
+      "usage": {
+        "files": [
+          "fixtures/dom/src/components/TestCase.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
       "bump": "major",
       "changelog": null,
       "current": "1.1.0",
@@ -2321,6 +2481,30 @@
         "files": [
           "scripts/bench/stats.js",
           "scripts/rollup/stats.js"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.2.1",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "medium"
+      },
+      "latest": "2.1.1",
+      "name": "clsx",
+      "repo": "git+https://github.com/lukeed/clsx.git",
+      "usage": {
+        "files": [
+          "compiler/apps/playground/components/Header.tsx",
+          "compiler/apps/playground/components/TabbedWindow.tsx"
         ],
         "references": 2,
         "unused": false
@@ -2688,6 +2872,29 @@
     {
       "bump": "major",
       "changelog": null,
+      "current": "5.1.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "fixtures"
+        ],
+        "risk": "medium"
+      },
+      "latest": "1000.0.0",
+      "name": "dotenv-expand",
+      "repo": "git+https://github.com/dotenvx/dotenv-expand.git",
+      "usage": {
+        "files": [
+          "fixtures/flight/config/env.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
       "current": "39.8.10",
       "ecosystem": "npm",
       "impact": {
@@ -2826,6 +3033,21 @@
         ],
         "references": 27,
         "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "15.5.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.5.1",
+      "name": "eslint-config-next",
+      "repo": "vercel/next.js",
+      "usage": {
+        "files": [],
+        "references": 0,
+        "unused": true
       }
     },
     {
@@ -2976,6 +3198,31 @@
           "fixtures/view-transition/server/index.js"
         ],
         "references": 9,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.3.2",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "low"
+      },
+      "latest": "3.3.3",
+      "name": "fast-glob",
+      "repo": "git+https://github.com/mrmlnc/fast-glob.git",
+      "usage": {
+        "files": [
+          "compiler/packages/react-compiler-healthcheck/src/index.ts",
+          "compiler/packages/react-compiler-healthcheck/tsup.config.ts",
+          "compiler/scripts/babel-ast-to-json.mjs"
+        ],
+        "references": 3,
         "unused": false
       }
     },
@@ -3822,6 +4069,33 @@
       }
     },
     {
+      "bump": "minor",
+      "changelog": null,
+      "current": "11.2.2",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 4,
+        "modules": [
+          "compiler",
+          "packages"
+        ],
+        "risk": "low"
+      },
+      "latest": "11.5.4",
+      "name": "lru-cache",
+      "repo": "git+ssh://git@github.com/isaacs/node-lru-cache.git",
+      "usage": {
+        "files": [
+          "compiler/apps/playground/components/Editor/Output.tsx",
+          "packages/react-devtools-shared/src/hooks/parseHookNames/parseSourceAndMetadata.js",
+          "packages/react-devtools-shared/src/inspectedElementMutableSource.js",
+          "packages/react-devtools-shared/src/utils.js"
+        ],
+        "references": 4,
+        "unused": false
+      }
+    },
+    {
       "bump": "major",
       "changelog": null,
       "current": "1.3.6",
@@ -3964,6 +4238,55 @@
       }
     },
     {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.52.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 4,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "high"
+      },
+      "latest": "0.58.0",
+      "name": "monaco-editor",
+      "repo": "git+https://github.com/microsoft/monaco-editor.git",
+      "usage": {
+        "files": [
+          "compiler/apps/playground/components/Editor/ConfigEditor.tsx",
+          "compiler/apps/playground/components/Editor/Input.tsx",
+          "compiler/apps/playground/lib/reactCompilerMonacoDiagnostics.ts",
+          "compiler/apps/playground/next.config.js"
+        ],
+        "references": 6,
+        "unused": false
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "7.1.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "low"
+      },
+      "latest": "7.1.1",
+      "name": "monaco-editor-webpack-plugin",
+      "repo": "git+https://github.com/microsoft/monaco-editor.git",
+      "usage": {
+        "files": [
+          "compiler/apps/playground/next.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
       "bump": "patch",
       "changelog": null,
       "current": "2.6.1",
@@ -3986,6 +4309,43 @@
           "scripts/rollup/bundles.js"
         ],
         "references": 3,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "15.5.9",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 13,
+        "modules": [
+          "compiler",
+          "packages",
+          "scripts"
+        ],
+        "risk": "high"
+      },
+      "latest": "16.5.1",
+      "name": "next",
+      "repo": "vercel/next.js",
+      "usage": {
+        "files": [
+          "compiler/apps/playground/components/Editor/index.tsx",
+          "compiler/apps/playground/components/Header.tsx",
+          "packages/react-devtools-shared/src/backend/fiber/renderer.js",
+          "packages/react-devtools-shared/src/devtools/views/ButtonIcon.js",
+          "packages/react-devtools-shared/src/devtools/views/Profiler/SnapshotSelector.js",
+          "packages/react-dom/src/__tests__/ReactDOMFloat-test.js",
+          "scripts/flags/flags.js",
+          "scripts/release/build-release-locally-commands/confirm-automated-testing.js",
+          "scripts/release/build-release-locally.js",
+          "scripts/release/build-release.js",
+          "scripts/release/shared-commands/print-prerelease-summary.js",
+          "scripts/release/utils.js",
+          "scripts/rollup/build-all-release-channels.js"
+        ],
+        "references": 30,
         "unused": false
       }
     },
@@ -4048,6 +4408,31 @@
         "files": [],
         "references": 0,
         "unused": true
+      }
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.0.0-alpha.7",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "low"
+      },
+      "latest": "3.0.2",
+      "name": "notistack",
+      "repo": "git+https://github.com/iamhosseindhv/notistack.git",
+      "usage": {
+        "files": [
+          "compiler/apps/playground/app/page.tsx",
+          "compiler/apps/playground/components/Header.tsx",
+          "compiler/apps/playground/components/Message.tsx"
+        ],
+        "references": 4,
+        "unused": false
       }
     },
     {
@@ -4201,6 +4586,29 @@
       "latest": "8.2.2",
       "name": "postcss-loader",
       "repo": "git+https://github.com/webpack/postcss-loader.git",
+      "usage": {
+        "files": [
+          "fixtures/flight/config/webpack.config.js"
+        ],
+        "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "10.0.1",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "fixtures"
+        ],
+        "risk": "medium"
+      },
+      "latest": "13.0.1",
+      "name": "postcss-normalize",
+      "repo": "git+https://github.com/csstools/postcss-normalize.git",
       "usage": {
         "files": [
           "fixtures/flight/config/webpack.config.js"
@@ -5811,6 +6219,43 @@
       "current": "19.0.0",
       "ecosystem": "npm",
       "impact": {
+        "files": 12,
+        "modules": [
+          "ReactVersions.js",
+          "fixtures",
+          "packages",
+          "scripts"
+        ],
+        "risk": "medium"
+      },
+      "latest": "19.3.1",
+      "name": "react-art",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": {
+        "files": [
+          "ReactVersions.js",
+          "fixtures/art/VectorWidget.js",
+          "packages/react-art/npm/Circle.js",
+          "packages/react-art/npm/Rectangle.js",
+          "packages/react-art/npm/Wedge.js",
+          "packages/react-art/src/ReactFiberConfigART.js",
+          "packages/react-art/src/__tests__/ReactART-test.js",
+          "packages/react-devtools-shared/src/__tests__/inspectedElement-test.js",
+          "packages/react-reconciler/src/forks/ReactFiberConfig.art.js",
+          "packages/react-refresh/src/__tests__/ReactFreshMultipleRenderer-test.internal.js",
+          "scripts/rollup/bundles.js",
+          "scripts/shared/inlinedHostConfigs.js"
+        ],
+        "references": 18,
+        "unused": false
+      }
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.0.0",
+      "ecosystem": "npm",
+      "impact": {
         "files": 312,
         "modules": [
           "ReactVersions.js",
@@ -6376,6 +6821,29 @@
     {
       "bump": "major",
       "changelog": null,
+      "current": "9.9.0",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "fixtures"
+        ],
+        "risk": "medium"
+      },
+      "latest": "10.0.2",
+      "name": "react-virtualized",
+      "repo": "git+https://github.com/bvaughn/react-virtualized.git",
+      "usage": {
+        "files": [
+          "fixtures/attribute-behavior/src/App.js"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
       "current": "1.0.23",
       "ecosystem": "npm",
       "impact": {
@@ -6641,6 +7109,30 @@
       }
     },
     {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.0.4",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "fixtures"
+        ],
+        "risk": "low"
+      },
+      "latest": "0.0.8",
+      "name": "rsc-html-stream",
+      "repo": "git+https://github.com/devongovett/rsc-html-stream.git",
+      "usage": {
+        "files": [
+          "fixtures/flight-parcel/src/client.tsx",
+          "fixtures/flight-parcel/src/server.tsx"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
       "bump": "major",
       "changelog": null,
       "current": "5.5.6",
@@ -6822,6 +7314,30 @@
           "fixtures/flight/config/webpack.config.js"
         ],
         "references": 1,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.15.34",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "fixtures"
+        ],
+        "risk": "medium"
+      },
+      "latest": "0.16.15",
+      "name": "systemjs-builder",
+      "repo": "git+ssh://git@github.com/systemjs/builder.git",
+      "usage": {
+        "files": [
+          "fixtures/packaging/systemjs-builder/dev/build.js",
+          "fixtures/packaging/systemjs-builder/prod/build.js"
+        ],
+        "references": 2,
         "unused": false
       }
     },
@@ -7200,6 +7716,55 @@
       }
     },
     {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.1",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 2,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "medium"
+      },
+      "latest": "12.0.0",
+      "name": "vscode-languageclient",
+      "repo": "git+https://github.com/Microsoft/vscode-languageserver-node.git",
+      "usage": {
+        "files": [
+          "compiler/packages/react-forgive/client/src/extension.ts",
+          "compiler/packages/react-forgive/client/src/mapping.ts"
+        ],
+        "references": 2,
+        "unused": false
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.0.1",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 3,
+        "modules": [
+          "compiler"
+        ],
+        "risk": "high"
+      },
+      "latest": "11.0.2",
+      "name": "vscode-languageserver",
+      "repo": "git+https://github.com/Microsoft/vscode-languageserver-node.git",
+      "usage": {
+        "files": [
+          "compiler/packages/react-forgive/server/src/compiler/compat.ts",
+          "compiler/packages/react-forgive/server/src/index.ts",
+          "compiler/packages/react-forgive/server/src/utils/range.ts"
+        ],
+        "references": 3,
+        "unused": false
+      }
+    },
+    {
       "bump": "patch",
       "changelog": null,
       "current": "1.0.12",
@@ -7372,6 +7937,29 @@
         "files": [],
         "references": 0,
         "unused": true
+      }
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.3.4",
+      "ecosystem": "npm",
+      "impact": {
+        "files": 1,
+        "modules": [
+          "fixtures"
+        ],
+        "risk": "medium"
+      },
+      "latest": "8.7.4",
+      "name": "webpack-dev-middleware",
+      "repo": "git+https://github.com/webpack/webpack-dev-middleware.git",
+      "usage": {
+        "files": [
+          "fixtures/flight/server/global.js"
+        ],
+        "references": 1,
+        "unused": false
       }
     },
     {
@@ -7605,7 +8193,7 @@
   "project": "react/react@65cb72f3",
   "security": [],
   "security_errors": 0,
-  "timed_out": true,
+  "timed_out": false,
   "total": 362,
   "unused": [
     {

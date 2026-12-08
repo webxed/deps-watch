@@ -1,8 +1,8 @@
-report-json                90 s   exit 3
-report-text                90 s   exit 3
-report-html                83 s   exit 1
-usage-json                 94 s   exit 3
+report-json                74 s   exit 1
+report-text                85 s   exit 1
+report-html                82 s   exit 1
+usage-json                107 s   exit 1
 transitive                  -      skipped (lockfile 729086 B)
-incremental-cold           90 s   exit 3
-incremental-warm           90 s   exit 3
-total                     537 s   total
+incremental-cold           72 s   exit 1
+incremental-warm           69 s   exit 1
+total                     489 s   total

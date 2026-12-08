@@ -1,5 +1,5 @@
 project: openai/codex@5a118783
-scanned: 269 | outdated: 23 | security findings: 0 | errors: 78 | security errors: 0 | TIMED OUT
+scanned: 269 | outdated: 23 | security findings: 0 | errors: 167 | security errors: 0 | TIMED OUT
   by bump: major 12 · minor 9 · patch 2
   outdated by ecosystem: npm 16 · pypi 7
   [npm] @modelcontextprotocol/sdk: 1.24.0 -> 1.32.2 [minor]

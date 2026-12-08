@@ -5,66 +5,18 @@ project: yt-dlp/yt-dlp@2cae166f
 [1/4] scanning manifests...
       found 5 direct deps in 0.00s
 [2/4] querying registries (5 deps, 8 workers)...
-  [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
-  [3/5] [pypi] urllib3: 2.0.2 -> 2.8.0
-  [2/5] [pypi] requests: 2.32.2 -> 2.34.2
-  [4/5] [pypi] websockets: 13.0 -> 17.4
   [5/5] [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0
-      done: 5 outdated, 0 errors in 16.47s
+  [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
+  [2/5] [pypi] requests: 2.32.2 -> 2.34.2
+  [3/5] [pypi] urllib3: 2.0.2 -> 2.8.0
+  [4/5] [pypi] websockets: 13.0 -> 17.4
+      done: 5 outdated, 0 errors in 16.01s
 [3/4] checking security advisories (OSV.dev, batched)...
   [2/5] [pypi] requests 2.32.2: 2 advisories
   [3/5] [pypi] urllib3 2.0.2: 10 advisories
-      done: 2 findings, 0 errors in 8.32s
-== done in 24.79s | deps 5 | outdated 5 | security 2 | errors 0 ==
+      done: 2 findings, 0 errors in 10.82s
+== done in 26.84s | deps 5 | outdated 5 | security 2 | errors 0 ==
 ### report-text
-deps-watch 1.52.0
-project: yt-dlp/yt-dlp@2cae166f
-[1/4] scanning manifests...
-      found 5 direct deps in 0.00s
-[2/4] querying registries (5 deps, 8 workers)...
-  [4/5] [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0
-  [2/5] [pypi] urllib3: 2.0.2 -> 2.8.0
-  [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
-  [5/5] [pypi] requests: 2.32.2 -> 2.34.2
-  [3/5] [pypi] websockets: 13.0 -> 17.4
-      done: 5 outdated, 0 errors in 16.55s
-[3/4] checking security advisories (OSV.dev, batched)...
-  [2/5] [pypi] requests 2.32.2: 2 advisories
-  [3/5] [pypi] urllib3 2.0.2: 10 advisories
-      done: 2 findings, 0 errors in 7.27s
-== done in 23.83s | deps 5 | outdated 5 | security 2 | errors 0 ==
-### report-html
-deps-watch 1.52.0
-project: yt-dlp/yt-dlp@2cae166f
-[1/4] scanning manifests...
-      found 5 direct deps in 0.00s
-[2/4] querying registries (5 deps, 8 workers)...
-  [5/5] [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0
-  [3/5] [pypi] urllib3: 2.0.2 -> 2.8.0
-  [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
-  [2/5] [pypi] requests: 2.32.2 -> 2.34.2
-  [4/5] [pypi] websockets: 13.0 -> 17.4
-      done: 5 outdated, 0 errors in 17.04s
-[3/4] checking security advisories (OSV.dev, batched)...
-  [2/5] [pypi] requests 2.32.2: 2 advisories
-  [3/5] [pypi] urllib3 2.0.2: 10 advisories
-      done: 2 findings, 0 errors in 7.30s
-== done in 24.34s | deps 5 | outdated 5 | security 2 | errors 0 ==
-### usage-json
-deps-watch 1.52.0
-project: yt-dlp/yt-dlp@2cae166f
-[1/4] scanning manifests...
-      found 5 direct deps in 0.00s
-      usage: 5 referenced, 0 not referenced (0.24s)
-[2/4] querying registries (5 deps, 8 workers)...
-  [4/5] [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0
-  [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
-  [2/5] [pypi] urllib3: 2.0.2 -> 2.8.0
-  [5/5] [pypi] requests: 2.32.2 -> 2.34.2
-  [3/5] [pypi] websockets: 13.0 -> 17.4
-      done: 5 outdated, 0 errors in 16.37s
-== done in 16.62s | deps 5 | outdated 5 | security 0 | errors 0 ==
-### incremental-cold
 deps-watch 1.52.0
 project: yt-dlp/yt-dlp@2cae166f
 [1/4] scanning manifests...
@@ -72,14 +24,62 @@ project: yt-dlp/yt-dlp@2cae166f
 [2/4] querying registries (5 deps, 8 workers)...
   [2/5] [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0
   [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
+  [5/5] [pypi] requests: 2.32.2 -> 2.34.2
   [4/5] [pypi] urllib3: 2.0.2 -> 2.8.0
-  [3/5] [pypi] requests: 2.32.2 -> 2.34.2
-  [5/5] [pypi] websockets: 13.0 -> 17.4
-      done: 5 outdated, 0 errors in 17.16s
+  [3/5] [pypi] websockets: 13.0 -> 17.4
+      done: 5 outdated, 0 errors in 15.97s
 [3/4] checking security advisories (OSV.dev, batched)...
   [2/5] [pypi] requests 2.32.2: 2 advisories
   [3/5] [pypi] urllib3 2.0.2: 10 advisories
-      done: 2 findings, 0 errors in 7.36s
-== done in 24.53s | deps 5 | outdated 5 | security 2 | errors 0 ==
+      done: 2 findings, 0 errors in 15.62s
+== done in 31.60s | deps 5 | outdated 5 | security 2 | errors 0 ==
+### report-html
+deps-watch 1.52.0
+project: yt-dlp/yt-dlp@2cae166f
+[1/4] scanning manifests...
+      found 5 direct deps in 0.00s
+[2/4] querying registries (5 deps, 8 workers)...
+  [5/5] [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0
+  [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
+  [3/5] [pypi] urllib3: 2.0.2 -> 2.8.0
+  [2/5] [pypi] requests: 2.32.2 -> 2.34.2
+  [4/5] [pypi] websockets: 13.0 -> 17.4
+      done: 5 outdated, 0 errors in 16.98s
+[3/4] checking security advisories (OSV.dev, batched)...
+  [2/5] [pypi] requests 2.32.2: 2 advisories
+  [3/5] [pypi] urllib3 2.0.2: 10 advisories
+      done: 2 findings, 0 errors in 7.30s
+== done in 24.29s | deps 5 | outdated 5 | security 2 | errors 0 ==
+### usage-json
+deps-watch 1.52.0
+project: yt-dlp/yt-dlp@2cae166f
+[1/4] scanning manifests...
+      found 5 direct deps in 0.00s
+      usage: 5 referenced, 0 not referenced (0.23s)
+[2/4] querying registries (5 deps, 8 workers)...
+  [4/5] [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0
+  [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
+  [2/5] [pypi] requests: 2.32.2 -> 2.34.2
+  [5/5] [pypi] urllib3: 2.0.2 -> 2.8.0
+  [3/5] [pypi] websockets: 13.0 -> 17.4
+      done: 5 outdated, 0 errors in 16.17s
+== done in 16.41s | deps 5 | outdated 5 | security 0 | errors 0 ==
+### incremental-cold
+deps-watch 1.52.0
+project: yt-dlp/yt-dlp@2cae166f
+[1/4] scanning manifests...
+      found 5 direct deps in 0.00s
+[2/4] querying registries (5 deps, 8 workers)...
+  [4/5] [pypi] yt-dlp-ejs: 0.8.0 -> 0.9.0
+  [1/5] [pypi] certifi: 2026.10.19 -> 2026.11.20
+  [2/5] [pypi] urllib3: 2.0.2 -> 2.8.0
+  [5/5] [pypi] requests: 2.32.2 -> 2.34.2
+  [3/5] [pypi] websockets: 13.0 -> 17.4
+      done: 5 outdated, 0 errors in 16.62s
+[3/4] checking security advisories (OSV.dev, batched)...
+  [2/5] [pypi] requests 2.32.2: 2 advisories
+  [3/5] [pypi] urllib3 2.0.2: 10 advisories
+      done: 2 findings, 0 errors in 8.35s
+== done in 24.97s | deps 5 | outdated 5 | security 2 | errors 0 ==
 ### incremental-warm
 incremental: reusing the stored report (inputs unchanged)

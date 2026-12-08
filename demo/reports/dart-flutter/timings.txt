@@ -1,8 +1,8 @@
 report-json                10 s   exit 1
-report-text                 6 s   exit 1
+report-text                 8 s   exit 1
 report-html                 6 s   exit 1
-usage-json                 31 s   exit 1
-transitive                  7 s   exit 1
+usage-json                 30 s   exit 1
+transitive                  6 s   exit 1
 incremental-cold            7 s   exit 1
 incremental-warm            7 s   exit 1
 total                      74 s   total

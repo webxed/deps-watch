@@ -1,6 +1,6 @@
 {
   "audit": null,
-  "errors": 20,
+  "errors": 9,
   "outdated": [
     {
       "bump": "major",
@@ -1653,6 +1653,17 @@
       "usage": null
     },
     {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.1.14",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.1.15",
+      "name": "hmac-sha256",
+      "repo": "https://github.com/jedisct1/rust-hmac-sha256",
+      "usage": null
+    },
+    {
       "bump": "major",
       "changelog": null,
       "current": "9.0.5",
@@ -1716,6 +1727,17 @@
       "latest": "5.2.1",
       "name": "immutable",
       "repo": "git://github.com/immutable-js/immutable-js.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.13.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.14.2",
+      "name": "indexmap",
+      "repo": "https://github.com/indexmap-rs/indexmap",
       "usage": null
     },
     {
@@ -1980,6 +2002,39 @@
       "latest": "7.1.1",
       "name": "monaco-editor-webpack-plugin",
       "repo": "git+https://github.com/microsoft/monaco-editor.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.8.6",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.17.0",
+      "name": "napi",
+      "repo": "https://github.com/napi-rs/napi-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.3.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.7.0",
+      "name": "napi-build",
+      "repo": "https://github.com/napi-rs/napi-rs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.5.6",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.8.0",
+      "name": "napi-derive",
+      "repo": "https://github.com/napi-rs/napi-rs",
       "usage": null
     },
     {
@@ -2522,6 +2577,17 @@
       "usage": null
     },
     {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.1.2",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "2.1.4",
+      "name": "rustc-hash",
+      "repo": "https://github.com/rust-lang/rustc-hash",
+      "usage": null
+    },
+    {
       "bump": "major",
       "changelog": null,
       "current": "5.5.6",
@@ -2555,6 +2621,39 @@
       "usage": null
     },
     {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.228",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.229",
+      "name": "serde",
+      "repo": "https://github.com/serde-rs/serde",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.1.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.2.0",
+      "name": "serde-transcode",
+      "repo": "https://github.com/sfackler/serde-transcode",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.0.149",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "1.0.157",
+      "name": "serde_json",
+      "repo": "https://github.com/serde-rs/json",
+      "usage": null
+    },
+    {
       "bump": "minor",
       "changelog": null,
       "current": "1.11.0",
@@ -2574,6 +2673,17 @@
       "latest": "0.10.0",
       "name": "shelljs",
       "repo": "git://github.com/shelljs/shelljs.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.1.1",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.2.1",
+      "name": "similar",
+      "repo": "https://github.com/mitsuhiko/similar",
       "usage": null
     },
     {
@@ -2783,6 +2893,17 @@
       "latest": "9.5.1",
       "name": "wait-on",
       "repo": "git+https://github.com/jeffbski/wait-on.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "2.5.0",
+      "ecosystem": "cargo",
+      "impact": null,
+      "latest": "3.0.0",
+      "name": "walkdir",
+      "repo": "https://github.com/BurntSushi/walkdir",
       "usage": null
     },
     {
@@ -3529,6 +3650,319 @@
       ]
     },
     {
+      "current": "15.5.9",
+      "ecosystem": "npm",
+      "indirect": false,
+      "name": "next",
+      "vulns": [
+        {
+          "aliases": [],
+          "fingerprint": "npm:next:GHSA-2464-fhr4-w9xw",
+          "id": "GHSA-2464-fhr4-w9xw",
+          "severity": "CRITICAL",
+          "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44575"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44575",
+          "id": "GHSA-267c-6grr-h53f",
+          "severity": "HIGH",
+          "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes"
+        },
+        {
+          "aliases": [
+            "CVE-2026-45109"
+          ],
+          "fingerprint": "npm:next:CVE-2026-45109",
+          "id": "GHSA-26hh-7cqf-hhc6",
+          "severity": "HIGH",
+          "summary": "Next.js has a Middleware / Proxy bypass in App Router applications via segment-prefetch routes - Incomplete Fix Follow-Up"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "npm:next:GHSA-2xp9-vwfh-vxw4",
+          "id": "GHSA-2xp9-vwfh-vxw4",
+          "severity": "CRITICAL",
+          "summary": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44573"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44573",
+          "id": "GHSA-36qx-fr4f-26g5",
+          "severity": "HIGH",
+          "summary": "Next.js has a Middleware / Proxy bypass in Pages Router applications using i18n"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44572"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44572",
+          "id": "GHSA-3g8h-86w9-wvmq",
+          "severity": "LOW",
+          "summary": "Next.js's Middleware / Proxy redirects can be cache-poisoned"
+        },
+        {
+          "aliases": [
+            "CVE-2026-27980"
+          ],
+          "fingerprint": "npm:next:CVE-2026-27980",
+          "id": "GHSA-3x4c-7xq6-9pq8",
+          "severity": "MODERATE",
+          "summary": "Next.js: Unbounded next/image disk cache growth can exhaust storage"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64647"
+          ],
+          "fingerprint": "npm:next:CVE-2026-64647",
+          "id": "GHSA-4633-3j49-mh5q",
+          "severity": "MODERATE",
+          "summary": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44574"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44574",
+          "id": "GHSA-492v-c6pp-mqqv",
+          "severity": "HIGH",
+          "summary": "Next.js has a Middleware / Proxy bypass through dynamic route parameter injection"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64646"
+          ],
+          "fingerprint": "npm:next:CVE-2026-64646",
+          "id": "GHSA-4c39-4ccg-62r3",
+          "severity": "MODERATE",
+          "summary": "Next.js: Unbounded Server Action payload in Edge runtime"
+        },
+        {
+          "aliases": [
+            "CVE-2026-94543"
+          ],
+          "fingerprint": "npm:next:CVE-2026-94543",
+          "id": "GHSA-4jqv-mc3x-m676",
+          "severity": "MODERATE",
+          "summary": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64648"
+          ],
+          "fingerprint": "npm:next:CVE-2026-64648",
+          "id": "GHSA-68g3-v927-f742",
+          "severity": "MODERATE",
+          "summary": "Next.js: Cache confusion of response bodies for requests with bodies"
+        },
+        {
+          "aliases": [
+            "CVE-2026-119347"
+          ],
+          "fingerprint": "npm:next:CVE-2026-119347",
+          "id": "GHSA-7qx7-33qx-rqx2",
+          "severity": "MODERATE",
+          "summary": "Next.js: SVG rejection bypass in the image optimization"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64649"
+          ],
+          "fingerprint": "npm:next:CVE-2026-64649",
+          "id": "GHSA-89xv-2m56-2m9x",
+          "severity": "HIGH",
+          "summary": "Next.js: Server-Side Request Forgery in Server Actions on custom servers"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "npm:next:GHSA-8h8q-6873-q5fj",
+          "id": "GHSA-8h8q-6873-q5fj",
+          "severity": "HIGH",
+          "summary": "Next.js Vulnerable to Denial of Service with Server Components"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64643"
+          ],
+          "fingerprint": "npm:next:CVE-2026-64643",
+          "id": "GHSA-955p-x3mx-jcvp",
+          "severity": "MODERATE",
+          "summary": "Next.js: Unauthenticated disclosure of internal Server Function endpoints"
+        },
+        {
+          "aliases": [
+            "CVE-2025-59471"
+          ],
+          "fingerprint": "npm:next:CVE-2025-59471",
+          "id": "GHSA-9g9p-9gw9-jx7f",
+          "severity": "MODERATE",
+          "summary": "Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44578"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44578",
+          "id": "GHSA-c4j6-fc7j-m34r",
+          "severity": "HIGH",
+          "summary": "Next.js vulnerable to server-side request forgery in applications using WebSocket upgrades"
+        },
+        {
+          "aliases": [
+            "CVE-2026-119346"
+          ],
+          "fingerprint": "npm:next:CVE-2026-119346",
+          "id": "GHSA-f3mh-rxg3-f5g2",
+          "severity": "MODERATE",
+          "summary": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44581"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44581",
+          "id": "GHSA-ffhc-5mcf-pf4q",
+          "severity": "MODERATE",
+          "summary": "Next.js vulnerable to cross-site scripting in App Router applications using CSP nonces"
+        },
+        {
+          "aliases": [
+            "CVE-2026-29057"
+          ],
+          "fingerprint": "npm:next:CVE-2026-29057",
+          "id": "GHSA-ggv3-7p47-pfv8",
+          "severity": "MODERATE",
+          "summary": "Next.js: HTTP request smuggling in rewrites"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44580"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44580",
+          "id": "GHSA-gx5p-jg67-6x7h",
+          "severity": "MODERATE",
+          "summary": "Next.js has cross-site scripting in beforeInteractive scripts with untrusted input"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "npm:next:GHSA-h25m-26qc-wcjf",
+          "id": "GHSA-h25m-26qc-wcjf",
+          "severity": "HIGH",
+          "summary": "Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44577"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44577",
+          "id": "GHSA-h64f-5h5j-jqjh",
+          "severity": "MODERATE",
+          "summary": "Next.js has a Denial of Service in the Image Optimization API"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64641"
+          ],
+          "fingerprint": "npm:next:CVE-2026-64641",
+          "id": "GHSA-m99w-x7hq-7vfj",
+          "severity": "HIGH",
+          "summary": "Next.js: Denial of Service in App Router using Server Actions"
+        },
+        {
+          "aliases": [
+            "CVE-2026-94484"
+          ],
+          "fingerprint": "npm:next:CVE-2026-94484",
+          "id": "GHSA-mcj8-r9mp-w47p",
+          "severity": "MODERATE",
+          "summary": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44579"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44579",
+          "id": "GHSA-mg66-mrh9-m8jx",
+          "severity": "HIGH",
+          "summary": "Next.js vulnerable to Denial of Service via connection exhaustion in applications using Cache Components"
+        },
+        {
+          "aliases": [
+            "CVE-2026-75604"
+          ],
+          "fingerprint": "npm:next:CVE-2026-75604",
+          "id": "GHSA-p293-qw3h-jr36",
+          "severity": "CRITICAL",
+          "summary": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers"
+        },
+        {
+          "aliases": [
+            "CVE-2026-94482"
+          ],
+          "fingerprint": "npm:next:CVE-2026-94482",
+          "id": "GHSA-p3m5-59mp-jv5r",
+          "severity": "HIGH",
+          "summary": "Next.js: Denial of Service in App Router using Server Actions"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64645"
+          ],
+          "fingerprint": "npm:next:CVE-2026-64645",
+          "id": "GHSA-p9j2-gv94-2wf4",
+          "severity": "HIGH",
+          "summary": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname"
+        },
+        {
+          "aliases": [
+            "CVE-2026-119348"
+          ],
+          "fingerprint": "npm:next:CVE-2026-119348",
+          "id": "GHSA-pc58-hwjq-p385",
+          "severity": "MODERATE",
+          "summary": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses"
+        },
+        {
+          "aliases": [],
+          "fingerprint": "npm:next:GHSA-q4gf-8mx6-v5v3",
+          "id": "GHSA-q4gf-8mx6-v5v3",
+          "severity": "HIGH",
+          "summary": "Next.js has a Denial of Service with Server Components"
+        },
+        {
+          "aliases": [
+            "CVE-2026-64644"
+          ],
+          "fingerprint": "npm:next:CVE-2026-64644",
+          "id": "GHSA-q8wf-6r8g-63ch",
+          "severity": "MODERATE",
+          "summary": "Next.js: Denial of Service in the Image Optimization API using SVGs"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44582"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44582",
+          "id": "GHSA-vfv6-92ff-j949",
+          "severity": "LOW",
+          "summary": "Next.js vulnerable to cache poisoning via collisions in React Server Component cache-busting"
+        },
+        {
+          "aliases": [
+            "CVE-2026-44576"
+          ],
+          "fingerprint": "npm:next:CVE-2026-44576",
+          "id": "GHSA-wfc6-r584-vfw7",
+          "severity": "MODERATE",
+          "summary": "Next.js vulnerable to cache poisoning in React Server Component responses"
+        }
+      ]
+    },
+    {
       "current": "1.6.3",
       "ecosystem": "npm",
       "indirect": false,
@@ -3944,7 +4378,7 @@
     }
   ],
   "security_errors": 0,
-  "timed_out": true,
+  "timed_out": false,
   "total": 362,
   "unused": [],
   "usage_complete": true
