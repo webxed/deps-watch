@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.49.0 - 2026-12-08
+Package and plan in one call.
+- `upgrade_package` accepts `plan: true` and returns the ordered upgrade plan
+  alongside the manifest: the full plan when the package keeps `<dir>/spec.json`,
+  otherwise the manifest-only skeleton. The plan has the same shape (and
+  `schema: 1` contract) as `upgrade_plan`, so an agent can read the package,
+  walk the steps and verify the hashes in one local call instead of three.
+
 ## 1.48.0 - 2026-12-08
 Auto-range from the project's own pin.
 

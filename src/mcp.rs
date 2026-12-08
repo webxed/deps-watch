@@ -214,12 +214,13 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                 }
             }, {
                 "name": "upgrade_package",
-                "description": "Read a rendered upgrade-knowledge package: its manifest, optionally one document's text, and a local integrity (and drift) check. Packages are built with `deps-watch upgrade`.",
+                "description": "Read a rendered upgrade-knowledge package: its manifest, optionally one document's text, an ordered plan, and a local integrity (and drift) check. Packages are built with `deps-watch upgrade`.",
                 "inputSchema": {
                     "type": "object",
                     "properties": {
                         "dir": { "type": "string", "description": "Package directory (default ./upgrade-skill)" },
                         "document": { "type": "string", "description": "Return this document's text, e.g. SKILL.md or references/availability.md" },
+                        "plan": { "type": "boolean", "description": "Also return the ordered upgrade plan: the full plan from <dir>/spec.json when present, else a manifest-only skeleton" },
                         "verify": { "type": "boolean", "description": "Re-hash every document against manifest.json" },
                          "drift": { "type": "boolean", "description": "Also compare the covered range with the current stable release (network unless offline)" },
                         "offline": { "type": "boolean", "description": "With drift: use only cached release pages" }
@@ -698,8 +699,9 @@ fn tool_error(message: String) -> Value {
     json!({ "content": [{ "type": "text", "text": message }], "isError": true })
 }
 
-/// `upgrade_package`: read a rendered package, one document, and optionally
-/// re-hash its files / compare its coverage with the current stable release.
+/// `upgrade_package`: read a rendered package, one document, an ordered plan,
+/// and optionally re-hash its files / compare its coverage with the current
+/// stable release.
 fn upgrade_package_tool(args: &Value) -> Value {
     let dir = args
         .get("dir")
@@ -745,6 +747,19 @@ fn upgrade_package_tool(args: &Value) -> Value {
             Err(e) => return tool_error(format!("upgrade_package: {e}")),
         };
         out["document"] = json!({ "path": document.path, "text": text });
+    }
+
+    if flag("plan") {
+        let embedded = path.join(SPEC_FILE);
+        let plan = if embedded.is_file() {
+            match crate::upgrade::load(&embedded) {
+                Ok(spec) => crate::upgrade::plan(&spec),
+                Err(e) => return tool_error(format!("upgrade_package: {e}")),
+            }
+        } else {
+            crate::upgrade::plan_from_manifest(&manifest)
+        };
+        out["plan"] = serde_json::to_value(&plan).unwrap_or(Value::Null);
     }
 
     if flag("verify") || flag("drift") {
@@ -972,6 +987,40 @@ mod tests {
         );
         assert_eq!(value["check"]["drift"], false);
         assert_eq!(value["check"]["documents"]["checked"], 4);
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+
+    #[test]
+    fn upgrade_tool_attaches_a_plan_when_asked() {
+        let dir = rendered_package("upgrade-plan");
+        let params = json!({
+            "name": "upgrade_package",
+            "arguments": { "dir": dir.to_str().unwrap(), "plan": true }
+        });
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let value: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(value["plan"]["schema"], crate::upgrade::PLAN_SCHEMA_VERSION);
+        assert_eq!(value["plan"]["detail"], "manifest");
+        assert_eq!(value["plan"]["range"]["from"], "1.99.0");
+        assert_eq!(value["plan"]["steps"][0]["version"], "1.100.0");
+
+        // A stored spec turns the skeleton into the full plan in the same call.
+        std::fs::write(
+            dir.join("spec.json"),
+            serde_json::to_string_pretty(&demo_spec()).unwrap(),
+        )
+        .unwrap();
+        let out = call_tool(Some(&params));
+        let value: Value =
+            serde_json::from_str(out["content"][0]["text"].as_str().unwrap()).unwrap();
+        assert_eq!(value["plan"]["detail"], "spec");
+        assert_eq!(
+            value["plan"]["steps"][0]["actions"],
+            json!(["Raise the pin"])
+        );
+
         let _ = std::fs::remove_dir_all(dir.parent().unwrap());
     }
 

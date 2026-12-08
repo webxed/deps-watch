@@ -456,10 +456,12 @@ Waiver'ы пропускаются, так что исключение гаси�
   `include_security`, `include_transitive`, `include_usage`, `include_audit`,
   `deny_license`, `timeout_secs`, `max_time_secs`, `waivers`, `baseline`,
   `max_age_days`, `adaptive_aging`, `state`, `format`.
-- `upgrade_package` — аргументы `dir`, `document`, `verify`, `drift`, `offline`:
-  манифест готового upgrade-пакета, опционально текст одного документа
-  (`SKILL.md`, `references/availability.md`, …) и локальная проверка целостности,
-  чтобы агент мог читать заметки без доступа к shell.
+- `upgrade_package` — аргументы `dir`, `document`, `plan`, `verify`, `drift`,
+  `offline`: манифест готового upgrade-пакета, опционально текст одного
+  документа (`SKILL.md`, `references/availability.md`, …), упорядоченный план
+  апгрейда (`plan: true`) и локальная проверка целостности, чтобы агент мог
+  получить всё одним вызовом. План полный, если пакет держит `<dir>/spec.json`,
+  иначе — скелет из манифеста; форма та же, что у `upgrade_plan`.
 - `upgrade_plan` — аргументы `spec` (нейтральный spec JSON), `dir` (каталог
   пакета) и необязательный `project`: превращает апгрейд в упорядоченный
   машиночитаемый план — по шагу на релиз с `actions` (highlights),

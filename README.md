@@ -457,10 +457,13 @@ wrapper around the report, and its token comes from the CI secret store.
   `include_security`, `include_transitive`, `include_usage`, `include_audit`,
   `deny_license`, `timeout_secs`, `max_time_secs`, `waivers`, `baseline`,
   `max_age_days`, `adaptive_aging`, `state` and `format`.
-- `upgrade_package` with arguments `dir`, `document`, `verify`, `drift` and
-  `offline`: returns the manifest of a rendered upgrade package, optionally one
-  document's text (`SKILL.md`, `references/availability.md`, …) and a local
-  integrity check, so an agent can follow the notes without shell access.
+- `upgrade_package` with arguments `dir`, `document`, `plan`, `verify`, `drift`
+  and `offline`: returns the manifest of a rendered upgrade package, optionally
+  one document's text (`SKILL.md`, `references/availability.md`, …), the ordered
+  upgrade plan (`plan: true`) and a local integrity check, so an agent can read
+  the notes, walk the plan and verify the package without shell access. The
+  plan is the full one when the package keeps `<dir>/spec.json`, else a
+  manifest-only skeleton — the same shape `upgrade_plan` returns.
 - `upgrade_plan` with arguments `spec` (a neutral spec JSON), `dir` (a package
   directory) and optional `project`: turns the upgrade into an ordered,
   machine-readable plan — one step per release with its `actions` (highlights),
