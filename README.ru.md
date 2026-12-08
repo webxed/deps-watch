@@ -790,6 +790,10 @@ Spec — обычный JSON; `kind` — `language`, `runtime`, `toolchain` ил
 # пакет для текущего пина тулчейна проекта
 deps-watch upgrade rust --cargo-toml Cargo.toml --out ./upgrade-skill
 
+# или пусть --project прочитает любой пин проекта (rust-toolchain*,
+# rust-version) и остановится на текущем stable
+deps-watch upgrade rust --project . --out ./upgrade-skill
+
 # или явный диапазон; --to по умолчанию — текущий stable
 deps-watch upgrade rust --from 1.99 --to 1.100.0 --out ./upgrade-skill
 
@@ -802,6 +806,7 @@ deps-watch upgrade rust --from 1.99 --offline --out ./upgrade-skill
 | `--from V` | первая версия, которая **не** входит в диапазон (текущий пин) |
 | `--to V\|latest` | последняя включённая версия; `latest` (по умолчанию) — stable |
 | `--cargo-toml FILE` | взять `rust-version`, если `--from` не задан |
+| `--project DIR` | взять `--from` из пина самого проекта (`rust-toolchain*`, `rust-version`) |
 | `--cache-dir DIR` | каталог кэша (по умолчанию: OS cache dir + `upgrade-notes`) |
 | `--offline` | только из кэша; промах — ошибка с именем URL |
 | `--refresh` | игнорировать кэш (30 дней) и скачать заново |
@@ -811,6 +816,12 @@ deps-watch upgrade rust --from 1.99 --offline --out ./upgrade-skill
 четырёх highlights, все новые стабильные API (в индекс availability) и все
 compatibility notes. Секции Stabilized APIs, Compiler и Platform Support не идут
 в текст: стабильные элементы и так ищутся в индексе availability.
+
+Все адаптеры принимают и `--project DIR`: тогда `--from` берётся из пина
+самого проекта — `rust-toolchain*`/`rust-version` для Rust, `.python-version`
+для Python, `.nvmrc` для Node.js, директива `go` в `go.mod` для Go и `pom.xml`
+для JDK — так пакет покрывает *текущий пин → latest* без ручного указания
+версий. `--to` по-прежнему по умолчанию равен текущему stable.
 
 ### Адаптер Python
 

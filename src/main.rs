@@ -152,36 +152,41 @@ UPGRADE KNOWLEDGE
       manifest.json with SHA-256 of every file. DIR defaults to ./upgrade-skill.
       --json prints the manifest instead of a one-line summary.
   deps-watch upgrade rust [--from V] [--to V|latest] [--cargo-toml FILE]
+                          [--out DIR] [--spec-out FILE] [--project DIR]
+                          [--offline] [--refresh] [--cache-dir DIR] [--json]
+                          [--quiet]
+      Build the Rust package from releases.rs. --from is the version being
+      left, or read from the project's pin with --project DIR (rust-toolchain,
+      rust-toolchain.toml, Cargo.toml rust-version) or from one file with
+      --cargo-toml; --to defaults to the current stable. Pages are cached for
+      30 days; --offline rebuilds from the cache and --refresh bypasses it.
+  deps-watch upgrade python [--from V] [--to V|latest] [--project DIR]
                           [--out DIR] [--spec-out FILE] [--offline]
                           [--refresh] [--cache-dir DIR] [--json] [--quiet]
-      Build the Rust package from releases.rs. --from is the version being
-      left (or read from rust-version with --cargo-toml); --to defaults to
-      the current stable. Pages are cached for 30 days; --offline rebuilds
-      from the cache and --refresh bypasses it.
-  deps-watch upgrade python [--from V] [--to V|latest] [--out DIR]
-                          [--spec-out FILE] [--offline] [--refresh]
-                          [--cache-dir DIR] [--json] [--quiet]
       Build the CPython package from python.org release data and the
-      What's New pages. Versions are minors (3.12 -> 3.13); --to defaults
-      to the current stable minor.
-  deps-watch upgrade node [--from V] [--to V|latest] [--out DIR]
-                          [--spec-out FILE] [--offline] [--refresh]
-                          [--cache-dir DIR] [--json] [--quiet]
+      What's New pages. Versions are minors (3.12 -> 3.13); --from may come
+      from .python-version with --project DIR, and --to defaults to the
+      current stable minor.
+  deps-watch upgrade node [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
       Build the Node.js package from the nodejs.org index and the Markdown
-      changelog. Versions are majors (20 -> 22); --to defaults to the current
-      stable major.
-  deps-watch upgrade go [--from V] [--to V|latest] [--out DIR]
-                          [--spec-out FILE] [--offline] [--refresh]
-                          [--cache-dir DIR] [--json] [--quiet]
+      changelog. Versions are majors (20 -> 22); --from may come from .nvmrc
+      with --project DIR, and --to defaults to the current stable major.
+  deps-watch upgrade go [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
       Build the Go package from go.dev release history and release notes.
-      Versions are minors (1.22 -> 1.23); --to defaults to the current stable
+      Versions are minors (1.22 -> 1.23); --from may come from the go.mod
+      directive with --project DIR, and --to defaults to the current stable
       minor.
-  deps-watch upgrade jdk [--from V] [--to V|latest] [--out DIR]
-                          [---spec-out FILE] [--offline] [--refresh]
-                          [--cache-dir DIR] [--json] [--quiet]
+  deps-watch upgrade jdk [--from V] [--to V|latest] [--project DIR]
+                          [--out DIR] [--spec-out FILE] [--offline]
+                          [--refresh] [--cache-dir DIR] [--json] [--quiet]
       Build the OpenJDK package from jdk.java.net and the OpenJDK project
-      pages (JEPs + GA date). Versions are feature releases (21 -> 25); --to
-      defaults to the current released JDK.
+      pages (JEPs + GA date). Versions are feature releases (21 -> 25); --from
+      may come from pom.xml with --project DIR, and --to defaults to the
+      current released JDK.
   deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]
       Verify a rendered package: re-hash every document against manifest.json
       and compare its newest release with the current stable (unless --local).
@@ -455,6 +460,8 @@ fn render_and_report(spec: &deps_watch::upgrade::Spec, out_dir: Option<String>, 
 
 struct AdapterCli {
     from: Option<String>,
+    /// Project root whose own pin supplies `--from` when it is absent.
+    project: Option<std::path::PathBuf>,
     to: Option<String>,
     cargo_toml: Option<std::path::PathBuf>,
     cache_dir: Option<std::path::PathBuf>,
@@ -487,6 +494,7 @@ fn take_value(
 fn parse_adapter_cli(args: &[String]) -> Result<AdapterCli, String> {
     let mut cli = AdapterCli {
         from: None,
+        project: None,
         to: None,
         cargo_toml: None,
         cache_dir: None,
@@ -506,6 +514,11 @@ fn parse_adapter_cli(args: &[String]) -> Result<AdapterCli, String> {
         };
         match flag {
             "--from" => cli.from = Some(take_value(args, &mut i, inline, flag)?),
+            "--project" => {
+                cli.project = Some(std::path::PathBuf::from(take_value(
+                    args, &mut i, inline, flag,
+                )?));
+            }
             "--to" => cli.to = Some(take_value(args, &mut i, inline, flag)?),
             "--cargo-toml" => {
                 cli.cargo_toml = Some(std::path::PathBuf::from(take_value(
@@ -527,7 +540,34 @@ fn parse_adapter_cli(args: &[String]) -> Result<AdapterCli, String> {
         }
         i += 1;
     }
+    if cli.project.is_some() && cli.cargo_toml.is_some() {
+        return Err("pass either --project or --cargo-toml, not both".to_string());
+    }
     Ok(cli)
+}
+
+/// The adapter's starting version: an explicit `--from`, else the version the
+/// project pins, so `upgrade <eco> --project DIR` covers pin → latest.
+fn adapter_from(cli: &AdapterCli, ecosystem: &str) -> Result<Option<String>, String> {
+    if cli.from.is_some() {
+        return Ok(cli.from.clone());
+    }
+    let Some(project) = &cli.project else {
+        return Ok(None);
+    };
+    let Some(detected) = deps_watch::pin::detect(project, ecosystem) else {
+        return Err(format!(
+            "no {ecosystem} version pin found in {}; pass --from explicitly",
+            project.display()
+        ));
+    };
+    if !cli.quiet {
+        eprintln!(
+            "note: using {ecosystem} {} from {}",
+            detected.version, detected.manifest
+        );
+    }
+    Ok(Some(detected.version))
 }
 
 fn run_upgrade_node(args: &[String]) -> i32 {
@@ -539,11 +579,18 @@ fn run_upgrade_node(args: &[String]) -> i32 {
         }
     };
     if cli.cargo_toml.is_some() {
-        eprintln!("error: --cargo-toml is not supported for Node; pass --from 20");
+        eprintln!("error: --cargo-toml is not supported for Node; pass --project DIR or --from 20");
         return 2;
     }
+    let from = match adapter_from(&cli, "node") {
+        Ok(from) => from,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
     let opts = deps_watch::upgrade_node::Options {
-        from: cli.from,
+        from,
         to: cli.to,
         cache_dir: cli.cache_dir,
         offline: cli.offline,
@@ -572,11 +619,18 @@ fn run_upgrade_go(args: &[String]) -> i32 {
         }
     };
     if cli.cargo_toml.is_some() {
-        eprintln!("error: --cargo-toml is not supported for Go; pass --from 1.22");
+        eprintln!("error: --cargo-toml is not supported for Go; pass --project DIR or --from 1.22");
         return 2;
     }
+    let from = match adapter_from(&cli, "go") {
+        Ok(from) => from,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
     let opts = deps_watch::upgrade_go::Options {
-        from: cli.from,
+        from,
         to: cli.to,
         cache_dir: cli.cache_dir,
         offline: cli.offline,
@@ -605,11 +659,20 @@ fn run_upgrade_jdk(args: &[String]) -> i32 {
         }
     };
     if cli.cargo_toml.is_some() {
-        eprintln!("error: --cargo-toml is not supported for the JDK; pass --from 21");
+        eprintln!(
+            "error: --cargo-toml is not supported for the JDK; pass --project DIR or --from 21"
+        );
         return 2;
     }
+    let from = match adapter_from(&cli, "java") {
+        Ok(from) => from,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
     let opts = deps_watch::upgrade_jdk::Options {
-        from: cli.from,
+        from,
         to: cli.to,
         cache_dir: cli.cache_dir,
         offline: cli.offline,
@@ -638,11 +701,20 @@ fn run_upgrade_python(args: &[String]) -> i32 {
         }
     };
     if cli.cargo_toml.is_some() {
-        eprintln!("error: --cargo-toml is not supported for Python; pass --from 3.12");
+        eprintln!(
+            "error: --cargo-toml is not supported for Python; pass --project DIR or --from 3.12"
+        );
         return 2;
     }
+    let from = match adapter_from(&cli, "python") {
+        Ok(from) => from,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
     let opts = deps_watch::upgrade_python::Options {
-        from: cli.from,
+        from,
         to: cli.to,
         cache_dir: cli.cache_dir,
         offline: cli.offline,
@@ -698,8 +770,15 @@ fn run_upgrade_rust(args: &[String]) -> i32 {
             return 2;
         }
     };
+    let from = match adapter_from(&cli, "rust") {
+        Ok(from) => from,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
     let opts = deps_watch::upgrade_rust::Options {
-        from: cli.from,
+        from,
         to: cli.to,
         cargo_toml: cli.cargo_toml,
         cache_dir: cli.cache_dir,

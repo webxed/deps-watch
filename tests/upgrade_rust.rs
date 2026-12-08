@@ -197,6 +197,93 @@ fn spec_path(dir: &Path) -> PathBuf {
 }
 
 #[test]
+fn project_pin_supplies_the_starting_version() {
+    let out = work("project");
+    let cache = work("project-cache");
+    let project = work("project-root");
+    seed_cache(&cache);
+    std::fs::write(
+        project.join("rust-toolchain.toml"),
+        "[toolchain]\nchannel = \"1.99.0\"\n",
+    )
+    .unwrap();
+
+    let result = run(&[
+        "--project",
+        project.to_str().unwrap(),
+        "--to",
+        "1.100.0",
+        "--offline",
+        "--quiet",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--out",
+        out.to_str().unwrap(),
+    ]);
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let manifest: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(out.join("manifest.json")).unwrap()).unwrap();
+    assert_eq!(manifest["range"]["from"], "1.99.0");
+    assert_eq!(manifest["range"]["to"], "1.100.0");
+}
+
+#[test]
+fn project_and_cargo_toml_together_are_a_usage_error() {
+    let out = work("both");
+    let cache = work("both-cache");
+    let project = work("both-root");
+    seed_cache(&cache);
+
+    let result = run(&[
+        "--project",
+        project.to_str().unwrap(),
+        "--cargo-toml",
+        "Cargo.toml",
+        "--offline",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--out",
+        out.to_str().unwrap(),
+    ]);
+    assert_eq!(result.status.code(), Some(2));
+    assert!(
+        String::from_utf8_lossy(&result.stderr).contains("either --project or --cargo-toml"),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+}
+
+#[test]
+fn project_without_a_pin_is_a_usage_error() {
+    let out = work("no-pin");
+    let cache = work("no-pin-cache");
+    let project = work("no-pin-root");
+    seed_cache(&cache);
+
+    let result = run(&[
+        "--project",
+        project.to_str().unwrap(),
+        "--to",
+        "1.100.0",
+        "--offline",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--out",
+        out.to_str().unwrap(),
+    ]);
+    assert_eq!(result.status.code(), Some(2));
+    assert!(
+        String::from_utf8_lossy(&result.stderr).contains("no rust version pin found"),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+}
+
+#[test]
 fn unknown_option_is_a_usage_error() {
     let out = work("usage");
     let result = run(&["--nope", "--out", out.to_str().unwrap()]);

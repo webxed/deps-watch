@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.48.0 - 2026-12-08
+Auto-range from the project's own pin.
+
+- Every adapter (`upgrade rust|python|node|go|jdk`) accepts `--project DIR`:
+  with no `--from`, the starting version is read from the pin the project
+  carries — `rust-toolchain`/`rust-toolchain.toml`/`Cargo.toml` `rust-version`,
+  `.python-version`, `.nvmrc`, the `go` directive in `go.mod` and `pom.xml` —
+  so the package covers *current pin → latest* without naming versions by hand.
+  `--to` still defaults to the current stable, and a non-quiet run prints which
+  file the pin came from.
+- `--project` together with `--cargo-toml` is a usage error, and a project with
+  no detectable pin fails with a message naming the ecosystem instead of
+  silently falling back.
+
 ## 1.47.0 - 2026-12-08
 Stable JSON contract for upgrade plans.
 

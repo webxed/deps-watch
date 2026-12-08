@@ -136,6 +136,43 @@ fn cargo_toml_is_not_applicable() {
 }
 
 #[test]
+fn project_pin_supplies_the_starting_version() {
+    let out = work("project");
+    let cache = work("project-cache");
+    let project = work("project-root");
+    seed_cache(&cache);
+    std::fs::write(project.join(".nvmrc"), "20.11.0\n").unwrap();
+
+    let result = run(&[
+        "--project",
+        project.to_str().unwrap(),
+        "--to",
+        "22",
+        "--offline",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--out",
+        out.to_str().unwrap(),
+    ]);
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    // The note reports the raw pin the project carries; the adapter
+    // normalizes it to the major the package covers.
+    assert!(
+        String::from_utf8_lossy(&result.stderr).contains("using node 20.11.0 from .nvmrc"),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let manifest: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(out.join("manifest.json")).unwrap()).unwrap();
+    assert_eq!(manifest["range"]["from"], "20");
+    assert_eq!(manifest["range"]["to"], "22");
+}
+
+#[test]
 fn missing_from_is_an_error_before_any_fetch() {
     let out = work("no-from");
     let cache = work("no-from-cache");
