@@ -147,7 +147,7 @@ pub fn build(opts: &Options) -> Result<Spec, String> {
 
 /// Parse the releases table: one [`Published`] per stable release row.
 ///
-/// Preview rows such as `Ruby 4.1.0-preview1` are skipped by [`split_minor`].
+/// Preview rows such as `Ruby 4.1.0-preview1` are skipped by `split_minor`.
 pub fn parse_releases(html: &str) -> Vec<Published> {
     let lines: Vec<&str> = html.lines().collect();
     let mut out = Vec::new();
