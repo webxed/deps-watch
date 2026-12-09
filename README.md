@@ -418,7 +418,7 @@ npm = 5
 | `--ca-cert PEM` | Extra CA bundle for TLS (corporate CA) |
 | `--cargo-registry URL` | Cargo sparse registry (e.g. a Nexus Cargo proxy) |
 | `--nexus URL` | Discover mirrors from a Sonatype Nexus instance |
-| `--no-cache` | Disable the on-disk registry cache |
+| `--no-cache` | Disable the on-disk registry and changelog caches |
 | `--cache-ttl SECS` | Cache TTL in seconds, 0 disables (default 3600) |
 | `--cache-dir DIR` | Cache directory (default: OS cache dir) |
 | `--quiet`, `-q` | Suppress progress output |
@@ -775,7 +775,8 @@ incremental: 12 reused, 0 scanned
 - **Only clean reports are stored.** A report with registry errors, OSV errors or
   a truncated (`timed_out`) scan is never cached: one flaky moment must not
   become a permanent answer.
-- `--no-cache` bypasses the state as well as the registry cache (a hint says so):
+- `--no-cache` bypasses the state as well as the registry and changelog caches
+  (a hint says so):
   "ask the network" and "reuse a stored answer" are contradictory.
 - A missing or corrupt state file is ignored (a full scan just runs); the file
   is replaced atomically, and failed saves are reported instead of being silently
@@ -853,7 +854,8 @@ incremental: 12 reused, 0 scanned
 - Registry responses are cached on disk (default: `LOCALAPPDATA` on Windows,
   `XDG_CACHE_HOME`/`~/.cache` elsewhere, overridable with `--cache-dir DIR`) with
   a 1-hour TTL (`--cache-ttl SECS`); `--no-cache` disables it. Cache hits show
-  `[cached]` in the progress.
+  `[cached]` in the progress. The same directory and TTL hold the changelog cache
+  (`changelog-cache.json`).
 
 What is cached and what is not:
 
@@ -862,7 +864,7 @@ What is cached and what is not:
 | Project manifests and lockfiles | no | re-read from disk on **every** run |
 | Registry "latest version" responses | yes — key `eco:source:name`, TTL 1 h by default | can lag up to the TTL; use `--no-cache` / `--cache-ttl 0` for absolute freshness |
 | OSV advisories (`--security`) | no | always live |
-| Changelogs (`--changelogs`) | no | always live |
+| Changelogs (`--changelogs`) | yes — `changelog-cache.json`, same TTL; misses are cached too | reused for up to the TTL; a repository is probed at most once per window |
 | The report itself | no | rebuilt every run |
 
 Local files are never cached, so editing a dependency in the project is picked up
