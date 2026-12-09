@@ -1,7 +1,8 @@
 # Demo: deps-watch against real projects
 
-A reproducible run of `deps-watch` over popular open-source projects — one per
-ecosystem, shallow-cloned with no history so the demo stays about *the tool*.
+A reproducible run of `deps-watch` over popular open-source projects spanning
+every ecosystem the tool scans, shallow-cloned with no history so the demo stays
+about *the tool*.
 Most come from the
 [Top-100 by stars](https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md)
 list; PHP and Ruby use the standard repositories the testbed also relies on,

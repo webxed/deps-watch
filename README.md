@@ -25,6 +25,46 @@ PR) and live in CI. `deps-watch` is the opposite: a small local tool that reads
 the project's manifests, asks public registries for the latest version of each
 direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
 
+## New since 0.x
+
+> **🆕 v1.x line** — everything below is new compared to the last `0.x` release
+> (`v0.31.0`). `0.x` already shipped: the CLI + MCP `scan_dependencies`, the
+> nine-ecosystem manifest/registry scan, `--security` / `--transitive`,
+> `--changelogs`, egress proxies, Nexus mirrors, the on-disk cache, the usage
+> map, portfolio mode, impact analysis and incremental runs.
+
+- 🆕 **Finding identity & CI gates** — every security finding carries a stable,
+  version-independent `fingerprint`; `--baseline` diffs the current report into
+  `new` / `fixed` / `still_open`; `--fail-on-new`, `--fail-on-severity` and
+  `--fail-on-audit` gate CI (exit `4`) and honor `--waivers`.
+- 🆕 **Consolidated audit** — `--audit` folds OSV advisories, unmaintained /
+  yanked / deprecated packages and license checks into one pass (implies
+  `--security`; `--transitive` extends it to the lockfile graph), and its
+  findings also land in the SARIF / HTML / JUnit exports.
+- 🆕 **More report formats** — `--format` gained `html` (inline SVG charts),
+  `markdown` (PR comments), `github` (Actions annotations), `junit` (CI
+  dashboards) and `cyclonedx` (SBOM), plus version-aware SBOM diffing.
+- 🆕 **Metrics & aging** — a Prometheus exposition via `--metrics-file`, a push to
+  a Pushgateway / VictoriaMetrics via `--metrics-push`; per-severity adaptive
+  aging (`--adaptive-aging`) with a learned time-to-fix cadence and
+  per-ecosystem major-update budgets.
+- 🆕 **Upgrade-knowledge packages** — `deps-watch upgrade` renders a neutral,
+  agent-readable package from a spec (per-release steps, breaking changes,
+  links), with adapters for Rust, Python, Node, Go, OpenJDK, .NET, PHP and Ruby;
+  it auto-pins to the project's own manifest, checks package integrity/drift and
+  is served to agents as MCP resources.
+- 🆕 **Network model** — local resources (Nexus, a Go proxy, Pushgateway,
+  loopback / private / `.local`-style hosts) stay **off** the egress proxy via
+  zero-config detection (`--proxy-all` forces everything through); the direct
+  path adds `--resolve` host overrides, a custom `--dns-server` resolver, a
+  `--hosts-file`, DNS-over-TLS and per-server transport; `deps-watch mcp` now
+  honors all of it (`HTTPS_PROXY` / `NO_PROXY` / `DEPS_WATCH_*` / the nearest
+  `.deps-watch.toml`). A Docker Compose stand in [`demo/stand/`](demo/stand/)
+  exercises the whole model.
+- 🆕 **MCP breadth** — three tools (`scan_dependencies`, `upgrade_package`,
+  `upgrade_plan`) plus package/spec resources, with policy, export and aging
+  parity with the CLI.
+
 ## Architecture
 
 ```mermaid
@@ -45,7 +85,7 @@ flowchart TD
     R ==> H
     S ==> H
     C ==> H
-    H["<b>http.rs</b><br/>rustls · HTTP/1.1 keep-alive pool<br/>proxy: socks5 / socks4a / http / https<br/>--ca-cert · redirects · 8 MiB body cap"]
+    H["<b>http.rs</b><br/>rustls · HTTP/1.1 keep-alive pool<br/>proxy: socks5 / socks4a / http / https<br/>--ca-cert · redirects · 32 MiB body cap"]
     H ==> NET[("crates.io · PyPI · npm · pub.dev · Go proxy<br/>Packagist · NuGet · RubyGems · Maven Central<br/>OSV.dev · GitHub · Nexus mirrors")]
 
     C --> OUT["<b>Report</b><br/>stdout: text / --json (JSON Schema)<br/>stderr: progress<br/>exit: 0 ok · 1 errors · 2 usage · 3 timed out"]
@@ -178,8 +218,8 @@ Then wire it into your agent, for example
 
 ## Demo
 
-[`demo/`](demo/) runs the tool against eight popular open-source projects — one
-per ecosystem, shallow-cloned (`--depth 1`, no history) from the
+[`demo/`](demo/) runs the tool against ten popular open-source projects spanning
+all nine ecosystems, shallow-cloned (`--depth 1`, no history) — most from the
 [Top-100 by stars](https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md)
 list — and stores the output of every mode in [`demo/reports/`](demo/reports/):
 

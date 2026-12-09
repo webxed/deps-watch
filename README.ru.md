@@ -25,6 +25,46 @@ Renovate/Dependabot ищут и обновляют зависимости чер
 читает манифесты проекта, спрашивает публичные реестры о последних версиях и
 отдаёт JSON. Дальше JSON скармливается агенту для дайджеста.
 
+## Новое по сравнению с 0.x
+
+> **🆕 линия v1.x** — всё ниже новое по сравнению с последним релизом `0.x`
+> (`v0.31.0`). В `0.x` уже были: CLI + MCP `scan_dependencies`, скан
+> манифестов/реестров по девяти экосистемам, `--security` / `--transitive`,
+> `--changelogs`, egress-прокси, зеркала Nexus, кэш на диске, карта
+> использования, портфельный режим, анализ влияния и инкрементальные прогоны.
+
+- 🆕 **Идентичность находок и CI-гейты** — каждая security-находка несёт стабильный,
+  не зависящий от версии `fingerprint`; `--baseline` сверяет текущий отчёт и
+  раскладывает на `new` / `fixed` / `still_open`; `--fail-on-new`,
+  `--fail-on-severity` и `--fail-on-audit` блокируют CI (код выхода `4`) и
+  учитывают `--waivers`.
+- 🆕 **Сводный аудит** — `--audit` объединяет OSV-адвизории, неподдерживаемые /
+  yanked / deprecated пакеты и проверки лицензий в один проход (подразумевает
+  `--security`; `--transitive` расширяет его на граф lock-файла); его находки
+  также попадают в экспорты SARIF / HTML / JUnit.
+- 🆕 **Новые форматы отчётов** — в `--format` добавлены `html` (inline SVG-графики),
+  `markdown` (комментарии к PR), `github` (аннотации Actions), `junit`
+  (CI-дашборды) и `cyclonedx` (SBOM), плюс версия-зависимый SBOM-diff.
+- 🆕 **Метрики и aging** — Prometheus-экспозиция через `--metrics-file`, пуш в
+  Pushgateway / VictoriaMetrics через `--metrics-push`; адаптивный aging по
+  severity (`--adaptive-aging`) с выученным time-to-fix и бюджетами мажорных
+  обновлений на экосистему.
+- 🆕 **Пакеты upgrade-знаний** — `deps-watch upgrade` рендерит нейтральный,
+  читаемый агентом пакет из спеки (шаги по релизам, breaking-изменения, ссылки),
+  с адаптерами для Rust, Python, Node, Go, OpenJDK, .NET, PHP и Ruby; авто-пин к
+  манифесту проекта, проверка целостности/дрейфа пакета и выдача агентам через
+  MCP-ресурсы.
+- 🆕 **Сетевая модель** — локальные ресурсы (Nexus, Go-proxy, Pushgateway,
+  loopback / private / `.local`-хосты) идут **мимо** egress-прокси через
+  авто-детекцию (`--proxy-all` гонит всё через прокси); direct-путь добавляет
+  переопределения `--resolve`, кастомный резолвер `--dns-server`, `--hosts-file`,
+  DNS-over-TLS и per-server транспорт; `deps-watch mcp` теперь учитывает всё это
+  (`HTTPS_PROXY` / `NO_PROXY` / `DEPS_WATCH_*` / ближайший `.deps-watch.toml`).
+  Docker Compose стенд в [`demo/stand/`](demo/stand/) прогоняет всю модель.
+- 🆕 **Ширина MCP** — три инструмента (`scan_dependencies`, `upgrade_package`,
+  `upgrade_plan`) плюс ресурсы пакетов/спеков, с паритетом policy, экспортов и
+  aging относительно CLI.
+
 ## Архитектура
 
 ```mermaid
@@ -45,7 +85,7 @@ flowchart TD
     R ==> H
     S ==> H
     C ==> H
-    H["<b>http.rs</b><br/>rustls · пул HTTP/1.1 keep-alive<br/>прокси: socks5 / socks4a / http / https<br/>--ca-cert · редиректы · лимит тела 8 MiB"]
+    H["<b>http.rs</b><br/>rustls · пул HTTP/1.1 keep-alive<br/>прокси: socks5 / socks4a / http / https<br/>--ca-cert · редиректы · лимит тела 32 MiB"]
     H ==> NET[("crates.io · PyPI · npm · pub.dev · Go proxy<br/>Packagist · NuGet · RubyGems · Maven Central<br/>OSV.dev · GitHub · мироры Nexus")]
 
     C --> OUT["<b>Отчёт</b><br/>stdout: текст / --json (JSON Schema)<br/>stderr: прогресс<br/>exit: 0 ок · 1 ошибки · 2 аргументы · 3 таймаут"]
@@ -178,9 +218,9 @@ deps-watch --help              # все флаги, коды выхода и ц�
 
 ## Демо
 
-[`demo/`](demo/) прогоняет инструмент по восьми популярным open-source проектам —
-по одному на экосистему, склонированным мелко (`--depth 1`, без истории) из
-списка
+[`demo/`](demo/) прогоняет инструмент по десяти популярным open-source проектам,
+покрывающим все девять экосистем, склонированным мелко (`--depth 1`, без истории)
+— большинство из списка
 [Top-100 по звёздам](https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md),
 и складывает вывод всех режимов в [`demo/reports/`](demo/reports/):
 
