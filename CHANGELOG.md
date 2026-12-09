@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.60.0 - 2026-12-09
+The crate ships from crates.io.
+
+- `deps-watch` is published on crates.io, so `cargo install deps-watch --locked`
+  works without cloning and docs.rs builds the API documentation. Previously the
+  README advertised the command but the crate was never uploaded.
+- The published package carries `keywords` and `categories` and an `exclude`
+  list: 48 files / 265 KiB instead of 282 files / 3.9 MiB. `demo/`, `tests/`,
+  fixtures, `testbed/`, `assets/` and the local skill sources stay in the
+  repository and out of the archive.
+- The release workflow gained a `publish-crate` job that publishes on a `v*`
+  tag, skips versions crates.io already has, and keeps failing crates.io from
+  blocking the binary release.
+- The CI MSRV job now installs the exact `1.100.1` toolchain instead of relying
+  on the runner default, so the minimum-version gate cannot silently drift.
+
 ## 1.59.0 - 2026-12-09
 A Docker Compose stand for the network model.
 
