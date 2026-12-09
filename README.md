@@ -309,6 +309,7 @@ deny_license = "GPL-3.0, AGPL-3.0"
 host_gap_ms = 50
 no_discover_mirrors = true
 no_proxy = "nexus.corp,10.0.0.0/8,.local"
+resolve = ["nexus.corp:443:10.0.0.5"]
 
 [ecosystem_max_major]
 cargo = 2
@@ -349,6 +350,7 @@ npm = 5
 | `--proxy URL` | Egress proxy: `socks5://`, `socks4a://`, `http://`, `https://`; credentials inline |
 | `--no-proxy LIST` | Hosts/CIDRs reached directly, bypassing the proxy (`nexus.corp,10.0.0.0/8,.local`) |
 | `--proxy-all` | Proxy every host; disable the automatic LAN detection |
+| `--resolve HOST:PORT:IP` | Static IP for a direct connect (like `curl --resolve`); repeatable |
 | `--ca-cert PEM` | Extra CA bundle for TLS (corporate CA) |
 | `--cargo-registry URL` | Cargo sparse registry (e.g. a Nexus Cargo proxy) |
 | `--nexus URL` | Discover mirrors from a Sonatype Nexus instance |
@@ -724,6 +726,10 @@ incremental: 12 reused, 0 scanned
   key from `.deps-watch.toml`; the CLI list wins over both.
 - `--proxy-all` proxies every host, disabling the automatic LAN detection;
   explicit `--no-proxy` rules still apply.
+- `--resolve HOST:PORT:IP` maps a name to a fixed address for the direct path
+  (like `curl --resolve`), e.g. `--resolve nexus.corp:443:10.0.0.5`; repeatable.
+  An IP-literal target ignores it. The override also applies when the proxy
+  endpoint itself is named. IPv6 literals may be bracketed (`[fd00::1]:443:…`).
 - `--cargo-registry URL` queries a cargo **sparse registry** (e.g. a Sonatype
   Nexus Cargo proxy, `sparse+https://…/repository/cargo-proxy/`) instead of the
   crates.io API.

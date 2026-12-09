@@ -292,6 +292,65 @@ pub fn set_proxy_all(on: bool) {
     PROXY_ALL.store(on, Ordering::Relaxed);
 }
 
+/// Static `host:port -> IP` overrides (`--resolve`), applied before the system
+/// resolver. IP-literal targets ignore it.
+static RESOLVE: std::sync::LazyLock<Mutex<HashMap<(String, u16), IpAddr>>> =
+    std::sync::LazyLock::new(|| Mutex::new(HashMap::new()));
+
+/// Register a `host:port -> ip` override.
+pub fn add_resolve(host: &str, port: u16, ip: IpAddr) {
+    RESOLVE
+        .lock()
+        .unwrap()
+        .insert((normalize_host(host), port), ip);
+}
+
+/// Parse a `host:port:ip` override (`--resolve`).
+///
+/// IPv6 literals may be bracketed on either side (`[fd00::1]:443:10.0.0.5`,
+/// `nexus.corp:8443:[fd00::5]`); a bare IPv6 address is accepted as the
+/// address part. An IPv6 *host* must be bracketed.
+pub fn parse_resolve(spec: &str) -> Result<(String, u16, IpAddr), String> {
+    let spec = spec.trim();
+    let (host, rest) = if let Some(inner) = spec.strip_prefix('[') {
+        let (host, after) = inner
+            .split_once(']')
+            .ok_or_else(|| format!("unterminated IPv6 host in {spec:?}"))?;
+        let rest = after
+            .strip_prefix(':')
+            .ok_or_else(|| format!("missing port in {spec:?}"))?;
+        (host, rest)
+    } else {
+        spec.split_once(':')
+            .ok_or_else(|| format!("expected host:port:ip, got {spec:?}"))?
+    };
+    let (port, ip) = rest
+        .split_once(':')
+        .ok_or_else(|| format!("expected host:port:ip, got {spec:?}"))?;
+    let host = normalize_host(host);
+    if host.is_empty() {
+        return Err(format!("empty host in {spec:?}"));
+    }
+    let port: u16 = port.parse().map_err(|_| format!("bad port in {spec:?}"))?;
+    let ip = ip.trim();
+    let ip = ip
+        .strip_prefix('[')
+        .and_then(|s| s.strip_suffix(']'))
+        .unwrap_or(ip);
+    let ip: IpAddr = ip
+        .parse()
+        .map_err(|_| format!("bad IP address in {spec:?}"))?;
+    Ok((host, port, ip))
+}
+
+fn resolve_override(host: &str, port: u16) -> Option<IpAddr> {
+    RESOLVE
+        .lock()
+        .unwrap()
+        .get(&(normalize_host(host), port))
+        .copied()
+}
+
 /// Choose the egress route for one request. Explicit rules always win; the
 /// automatic LAN rule can be turned off with `proxy_all`.
 fn route(
@@ -473,7 +532,16 @@ pub fn proxy_signature() -> String {
         "auto"
     };
     let bypass = BYPASS.lock().unwrap().signature();
-    format!("{base}|bypass:{bypass}|lane:{lane}")
+    let resolve = {
+        let map = RESOLVE.lock().unwrap();
+        let mut parts: Vec<String> = map
+            .iter()
+            .map(|((host, port), ip)| format!("{host}:{port}={ip}"))
+            .collect();
+        parts.sort();
+        parts.join(",")
+    };
+    format!("{base}|bypass:{bypass}|lane:{lane}|resolve:{resolve}")
 }
 /// Did this error come from the network layer rather than from the server's
 /// answer about a specific package?
@@ -645,7 +713,14 @@ fn base64(input: &str) -> String {
     out
 }
 
-fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
+fn resolve_target(host: &str, port: u16) -> Result<Vec<SocketAddr>, String> {
+    // An IP literal is used as-is; `--resolve` only maps names.
+    if let Ok(ip) = normalize_host(host).parse::<IpAddr>() {
+        return Ok(vec![SocketAddr::new(ip, port)]);
+    }
+    if let Some(ip) = resolve_override(host, port) {
+        return Ok(vec![SocketAddr::new(ip, port)]);
+    }
     let mut addresses: Vec<SocketAddr> = (host, port)
         .to_socket_addrs()
         .map_err(|e| format!("dns {host}: {e}"))?
@@ -656,6 +731,11 @@ fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
     // Prefer IPv4: a host whose AAAA entry is unreachable (a broken IPv6 route)
     // otherwise burns the whole connect timeout before the A record is tried.
     addresses.sort_by_key(|addr| !addr.is_ipv4());
+    Ok(addresses)
+}
+
+fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
+    let addresses = resolve_target(host, port)?;
     let mut last = format!("no usable address for {host}:{port}");
     for addr in addresses {
         match TcpStream::connect_timeout(&addr, timeout()) {
@@ -1815,6 +1895,7 @@ mod tests {
         set_proxy(None);
         set_bypass(Bypass::default());
         set_proxy_all(false);
+        RESOLVE.lock().unwrap().clear();
     }
 
     #[test]
@@ -1931,6 +2012,67 @@ mod tests {
         assert_ne!(base, bypassed);
         set_proxy_all(true);
         assert_ne!(bypassed, proxy_signature());
+        reset_http_globals();
+    }
+
+    #[test]
+    fn parse_resolve_accepts_hosts_ports_and_ips() {
+        assert_eq!(
+            parse_resolve("nexus.corp:443:10.0.0.5").unwrap(),
+            ("nexus.corp".to_string(), 443, "10.0.0.5".parse().unwrap())
+        );
+        let (host, port, ip) = parse_resolve("[fd00::1]:8443:10.0.0.5").unwrap();
+        assert_eq!(host, "fd00::1");
+        assert_eq!(port, 8443);
+        assert_eq!(ip, "10.0.0.5".parse::<IpAddr>().unwrap());
+
+        let (_, port, ip) = parse_resolve("nexus.corp:8443:[fd00::5]").unwrap();
+        assert_eq!(port, 8443);
+        assert_eq!(ip, "fd00::5".parse::<IpAddr>().unwrap());
+        let (_, _, ip) = parse_resolve("nexus.corp:443:fd00::5").unwrap();
+        assert_eq!(ip, "fd00::5".parse::<IpAddr>().unwrap());
+
+        assert!(parse_resolve("nexus.corp:443").is_err());
+        assert!(parse_resolve("nexus.corp:notaport:10.0.0.5").is_err());
+        assert!(parse_resolve("nexus.corp:443:not-an-ip").is_err());
+        assert!(parse_resolve(":443:10.0.0.5").is_err());
+    }
+
+    #[test]
+    fn resolve_override_applies_to_names_and_skips_ip_literals() {
+        let _guard = ROUTE_LOCK.lock().unwrap();
+        reset_http_globals();
+        add_resolve("nexus.corp", 443, "10.0.0.5".parse().unwrap());
+
+        let addrs = resolve_target("nexus.corp", 443).unwrap();
+        assert_eq!(
+            addrs,
+            vec![SocketAddr::new("10.0.0.5".parse().unwrap(), 443)]
+        );
+        // Lookup is case-insensitive and port-specific.
+        assert_eq!(
+            resolve_override("NEXUS.CORP", 443),
+            Some("10.0.0.5".parse::<IpAddr>().unwrap())
+        );
+        assert_eq!(resolve_override("nexus.corp", 8443), None);
+
+        // An IP literal is used as-is, ignoring any override keyed by it.
+        add_resolve("10.0.0.5", 443, "10.9.9.9".parse().unwrap());
+        let addrs = resolve_target("10.0.0.5", 443).unwrap();
+        assert_eq!(
+            addrs,
+            vec![SocketAddr::new("10.0.0.5".parse().unwrap(), 443)]
+        );
+        reset_http_globals();
+    }
+
+    #[test]
+    fn proxy_signature_tracks_resolve() {
+        let _guard = ROUTE_LOCK.lock().unwrap();
+        reset_http_globals();
+        let base = proxy_signature();
+        add_resolve("nexus.corp", 443, "10.0.0.5".parse().unwrap());
+        assert_ne!(base, proxy_signature());
         reset_http_globals();
     }
 }

@@ -113,6 +113,8 @@ OPTIONS
   --no-proxy LIST      hosts reached directly, bypassing the proxy:
                        nexus.corp,10.0.0.0/8,.local,*.example.com:8443
   --proxy-all          proxy every host; disable automatic LAN detection
+  --resolve HOST:PORT:IP  static IP for a direct connect (like curl --resolve);
+                       repeatable, e.g. nexus.corp:443:10.0.0.5
   --ca-cert PEM        extra CA bundle for TLS (corporate CA)
   --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
   --nexus URL          discover mirrors from a Sonatype Nexus instance
@@ -1227,6 +1229,7 @@ fn main() {
         "--cache-dir",
         "--proxy",
         "--no-proxy",
+        "--resolve",
         "--cargo-registry",
         "--nexus",
         "--ca-cert",
@@ -1274,6 +1277,7 @@ fn main() {
     let mut proxy: Option<deps_watch::http::Proxy> = None;
     let mut no_proxy_spec: Option<String> = None;
     let mut proxy_all = false;
+    let mut resolve_specs: Vec<(String, u16, std::net::IpAddr)> = Vec::new();
     let mut cargo_registry: Option<String> = None;
     let mut nexus: Option<String> = None;
     let mut ca_cert: Option<String> = None;
@@ -1358,6 +1362,13 @@ fn main() {
                 None => eprintln!("hint: --no-proxy expects a host list; ignoring"),
             },
             "--proxy-all" => proxy_all = true,
+            "--resolve" => match next_value(&args, &mut i) {
+                Some(v) => match deps_watch::http::parse_resolve(v) {
+                    Ok(entry) => resolve_specs.push(entry),
+                    Err(e) => eprintln!("hint: bad --resolve ({e}); ignoring"),
+                },
+                None => eprintln!("hint: --resolve expects host:port:ip; ignoring"),
+            },
             "--cargo-registry" => match next_value(&args, &mut i) {
                 Some(v) => cargo_registry = Some(v.to_string()),
                 None => eprintln!("hint: --cargo-registry expects a URL; ignoring"),
@@ -1583,6 +1594,16 @@ fn main() {
     deps_watch::http::set_proxy_all(proxy_all);
     if let Some(url) = metrics_push.as_deref() {
         deps_watch::http::add_bypass_url(url);
+    }
+    // Static host overrides: config first, then CLI so the CLI wins per key.
+    for spec in &cfg.resolve {
+        match deps_watch::http::parse_resolve(spec) {
+            Ok((host, port, ip)) => deps_watch::http::add_resolve(&host, port, ip),
+            Err(e) => eprintln!("hint: bad resolve in config ({e}); ignoring"),
+        }
+    }
+    for (host, port, ip) in &resolve_specs {
+        deps_watch::http::add_resolve(host, *port, *ip);
     }
 
     if proxy.is_none() {

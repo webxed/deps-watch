@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.54.0 - 2026-12-09
+Static `host:port -> IP` overrides for the direct path.
+
+- `--resolve HOST:PORT:IP` (repeatable) and `resolve = [...]` in
+  `.deps-watch.toml` pin a name to an address, like `curl --resolve`. The
+  override applies before the system resolver, to direct connects and to a
+  named proxy endpoint; an IP-literal target ignores it. IPv6 literals may be
+  bracketed (`[fd00::1]:443:10.0.0.5`).
+- The override table is part of the incremental-state signature.
+
 ## 1.53.0 - 2026-12-09
 Keep local resources off the egress proxy.
 
