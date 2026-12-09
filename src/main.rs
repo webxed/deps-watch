@@ -121,6 +121,7 @@ OPTIONS
                        e.g. corp.local
   --dns-tls            use DNS-over-TLS (port 853) for the servers above;
                        a server may also be given as tls://1.1.1.1
+  --no-dns-tls         force plain DNS even if dns_tls is set in the config
   --hosts-file PATH    hosts file for direct connects (default: OS hosts)
   --ca-cert PEM        extra CA bundle for TLS (corporate CA)
   --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
@@ -139,7 +140,8 @@ ENVIRONMENT
   NO_PROXY / no_proxy   hosts reached without the proxy (when --no-proxy is absent)
   DEPS_WATCH_DNS        DNS servers for direct connects (when --dns-server is absent)
   DEPS_WATCH_DNS_SEARCH search domains for short names (when --dns-search is absent)
-  DEPS_WATCH_DNS_TLS    set to 1/true to use DNS-over-TLS (when --dns-tls is absent)
+  DEPS_WATCH_DNS_TLS    1/true/on enables DNS-over-TLS, 0/false/off disables
+                       (when --dns-tls/--no-dns-tls is absent)
   DEPS_WATCH_HOSTS      hosts file for direct connects (when --hosts-file is absent)
 
 EXIT CODES
@@ -393,16 +395,18 @@ fn env_nonempty(name: &str) -> Option<String> {
     std::env::var(name).ok().filter(|v| !v.trim().is_empty())
 }
 
-/// A conventional boolean environment flag: `1`, `true`, `yes`, `on`.
-fn env_truthy(name: &str) -> bool {
-    matches!(
-        std::env::var(name)
-            .ok()
-            .as_deref()
-            .map(|v| v.trim().to_ascii_lowercase())
-            .as_deref(),
-        Some("1" | "true" | "yes" | "on")
-    )
+/// A tri-state boolean environment flag: `Some(true)` for `1/true/yes/on`,
+/// `Some(false)` for `0/false/no/off`, `None` when unset or unrecognised.
+fn env_flag(name: &str) -> Option<bool> {
+    match std::env::var(name)
+        .ok()
+        .map(|v| v.trim().to_ascii_lowercase())
+        .as_deref()
+    {
+        Some("1" | "true" | "yes" | "on") => Some(true),
+        Some("0" | "false" | "no" | "off") => Some(false),
+        _ => None,
+    }
 }
 
 /// `NO_PROXY`/`no_proxy` from the environment, if set and non-empty.
@@ -1312,7 +1316,7 @@ fn main() {
     let mut dns_server_specs: Vec<String> = Vec::new();
     let mut dns_search_specs: Vec<String> = Vec::new();
     let mut hosts_file: Option<String> = None;
-    let mut dns_tls = false;
+    let mut dns_tls: Option<bool> = None;
     let mut cargo_registry: Option<String> = None;
     let mut nexus: Option<String> = None;
     let mut ca_cert: Option<String> = None;
@@ -1423,7 +1427,8 @@ fn main() {
                 Some(v) => hosts_file = Some(v.to_string()),
                 None => eprintln!("hint: --hosts-file expects a path; ignoring"),
             },
-            "--dns-tls" => dns_tls = true,
+            "--dns-tls" => dns_tls = Some(true),
+            "--no-dns-tls" => dns_tls = Some(false),
             "--cargo-registry" => match next_value(&args, &mut i) {
                 Some(v) => cargo_registry = Some(v.to_string()),
                 None => eprintln!("hint: --cargo-registry expects a URL; ignoring"),
@@ -1680,17 +1685,19 @@ fn main() {
     } else {
         cfg.dns_search.clone()
     };
-    // DNS-over-TLS: CLI flag, then env, then config.
-    let dns_tls = dns_tls || env_truthy("DEPS_WATCH_DNS_TLS") || cfg.dns_tls;
-    let mut dns_cfg = deps_watch::dns::DnsConfig {
-        tls: dns_tls,
-        ..Default::default()
-    };
+    // DNS-over-TLS: CLI flag (`--dns-tls`/`--no-dns-tls`), then env, then
+    // config. Each server keeps the transport chosen here, so a plain and a
+    // TLS server can be mixed in one list.
+    let dns_tls = dns_tls
+        .or_else(|| env_flag("DEPS_WATCH_DNS_TLS"))
+        .unwrap_or(cfg.dns_tls);
+    let mut dns_cfg = deps_watch::dns::DnsConfig::default();
     for spec in &dns_servers {
         match deps_watch::dns::parse_dns_entry_with(spec, dns_tls) {
             Ok((addr, tls)) => {
-                dns_cfg.servers.push(addr);
-                dns_cfg.tls |= tls;
+                dns_cfg
+                    .servers
+                    .push(deps_watch::dns::DnsServer { addr, tls });
             }
             Err(e) => eprintln!("hint: bad DNS server ({e}); ignoring"),
         }

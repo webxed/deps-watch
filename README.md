@@ -353,9 +353,10 @@ npm = 5
 | `--no-proxy LIST` | Hosts/CIDRs reached directly, bypassing the proxy (`nexus.corp,10.0.0.0/8,.local`) |
 | `--proxy-all` | Proxy every host; disable the automatic LAN detection |
 | `--resolve HOST:PORT:IP` | Static IP for a direct connect (like `curl --resolve`); repeatable |
-| `--dns-server IP[:PORT]` | Custom DNS for direct connects; repeatable or comma separated (IPv6 in brackets, default port 53) |
+| `--dns-server IP[:PORT]` | Custom DNS for direct connects; repeatable or comma separated; a `tls://` prefix selects DoT per server (IPv6 in brackets, default port 53) |
 | `--dns-search DOMAIN` | Search suffix appended to short names on the direct path; comma separated |
 | `--dns-tls` | Resolve over DNS-over-TLS on port 853; a server may also be written `tls://1.1.1.1` |
+| `--no-dns-tls` | Force plain DNS even when `dns_tls = true` is set in the config |
 | `--hosts-file PATH` | Hosts file consulted on the direct path (default: the OS hosts file) |
 | `--ca-cert PEM` | Extra CA bundle for TLS (corporate CA) |
 | `--cargo-registry URL` | Cargo sparse registry (e.g. a Nexus Cargo proxy) |
@@ -763,6 +764,11 @@ incremental: 12 reused, 0 scanned
   `dns_tls = true` enable it for CI and config. DNS-over-HTTPS is intentionally
   not implemented — it needs binary HTTP responses, which the hand-rolled
   client does not carry.
+- Each server keeps its own transport, so a plain and a TLS server can be
+  mixed: `--dns-server 10.0.0.53,tls://1.1.1.1`. `--no-dns-tls` forces
+  plain DNS even when `dns_tls = true` is set; `DEPS_WATCH_DNS_TLS`
+  accepts `1/true/yes/on` and `0/false/no/off`, and the CLI wins over
+  both.
 - `--cargo-registry URL` queries a cargo **sparse registry** (e.g. a Sonatype
   Nexus Cargo proxy, `sparse+https://…/repository/cargo-proxy/`) instead of the
   crates.io API.

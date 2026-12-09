@@ -354,9 +354,10 @@ npm = 5
 | `--no-proxy LIST` | Хосты/CIDR напрямую, мимо прокси (`nexus.corp,10.0.0.0/8,.local`) |
 | `--proxy-all` | Проксировать всё; отключить авто-детект локальной сети |
 | `--resolve HOST:PORT:IP` | Статический IP для direct-соединения (как `curl --resolve`); повторяемо |
-| `--dns-server IP[:PORT]` | Свой DNS для direct-соединений; повторяемо или через запятую (IPv6 в скобках, порт по умолчанию 53) |
+| `--dns-server IP[:PORT]` | Свой DNS для direct-соединений; повторяемо или через запятую; префикс `tls://` включает DoT для конкретного сервера (IPv6 в скобках, порт по умолчанию 53) |
 | `--dns-search DOMAIN` | Суффикс поиска для коротких имён на direct-пути; через запятую |
 | `--dns-tls` | Резолвить по DNS-over-TLS на порту 853; сервер можно записать как `tls://1.1.1.1` |
+| `--no-dns-tls` | Принудительно обычный DNS, даже если в конфиге `dns_tls = true` |
 | `--hosts-file PATH` | Hosts-файл для direct-пути (по умолчанию — системный) |
 | `--ca-cert PEM` | Доп. CA-бандл для TLS (корпоративный CA) |
 | `--cargo-registry URL` | Cargo sparse-реестр (например, Nexus Cargo proxy) |
@@ -758,6 +759,11 @@ incremental: 12 reused, 0 scanned
   должен содержать IP SAN (у публичных resolver'ов есть); `DEPS_WATCH_DNS_TLS=1`
   или `dns_tls = true` включают его для CI и конфига. DNS-over-HTTPS намеренно
   не реализован: нужен бинарный HTTP-ответ, которого ручной клиент не отдаёт.
+- Каждый сервер хранит свой транспорт, поэтому plain- и TLS-сервер можно
+  смешивать: `--dns-server 10.0.0.53,tls://1.1.1.1`. `--no-dns-tls`
+  принудительно включает обычный DNS, даже если задан `dns_tls = true`;
+  `DEPS_WATCH_DNS_TLS` принимает `1/true/yes/on` и `0/false/no/off`, а CLI
+  важнее обоих.
 - `--cargo-registry URL` — cargo-**sparse**-мирор (например, Sonatype Nexus Cargo
   proxy, `sparse+https://…/repository/cargo-proxy/`) вместо API crates.io.
 - `--nexus URL` — читает REST API Nexus (`GET /service/rest/v1/repositories`) и

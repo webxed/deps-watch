@@ -754,7 +754,7 @@ fn resolve_target(host: &str, port: u16) -> Result<Vec<SocketAddr>, String> {
     }
     let dns = DNS.lock().unwrap().clone();
     if let Some(cfg) = dns {
-        match crate::dns::resolve(&name, &cfg.servers, &cfg.search, cfg.tls) {
+        match crate::dns::resolve(&name, &cfg.servers, &cfg.search) {
             Ok(addrs) => {
                 if addrs.is_empty() {
                     return Err(format!("dns {host}: no address"));
@@ -2176,9 +2176,11 @@ mod tests {
         add_resolve("db.internal", 5432, ip);
         // The custom server is unreachable; the override must short-circuit it.
         set_dns(crate::dns::DnsConfig {
-            servers: vec!["127.0.0.1:1".parse().unwrap()],
+            servers: vec![crate::dns::DnsServer {
+                addr: "127.0.0.1:1".parse().unwrap(),
+                tls: false,
+            }],
             search: Vec::new(),
-            tls: false,
         });
         let addrs = resolve_target("db.internal", 5432).unwrap();
         assert_eq!(addrs, vec![SocketAddr::new(ip, 5432)]);
@@ -2210,9 +2212,11 @@ mod tests {
         crate::hosts::set_file(Some(path.clone()));
         // The custom server is unreachable; the hosts entry must win first.
         set_dns(crate::dns::DnsConfig {
-            servers: vec!["127.0.0.1:1".parse().unwrap()],
+            servers: vec![crate::dns::DnsServer {
+                addr: "127.0.0.1:1".parse().unwrap(),
+                tls: false,
+            }],
             search: Vec::new(),
-            tls: false,
         });
         let addrs = resolve_target("goproxy.corp", 443).unwrap();
         assert_eq!(
@@ -2230,9 +2234,11 @@ mod tests {
         reset_http_globals();
         set_thread_timeout(Some(1));
         set_dns(crate::dns::DnsConfig {
-            servers: vec!["127.0.0.1:1".parse().unwrap()],
+            servers: vec![crate::dns::DnsServer {
+                addr: "127.0.0.1:1".parse().unwrap(),
+                tls: false,
+            }],
             search: Vec::new(),
-            tls: false,
         });
         let addrs = resolve_target("localhost", 80).unwrap();
         assert!(!addrs.is_empty());
@@ -2246,9 +2252,11 @@ mod tests {
         reset_http_globals();
         let base = proxy_signature();
         set_dns(crate::dns::DnsConfig {
-            servers: vec!["10.0.0.53:53".parse().unwrap()],
+            servers: vec![crate::dns::DnsServer {
+                addr: "10.0.0.53:53".parse().unwrap(),
+                tls: false,
+            }],
             search: vec!["corp.local".to_string()],
-            tls: false,
         });
         assert_ne!(base, proxy_signature());
         reset_http_globals();

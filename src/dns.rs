@@ -18,15 +18,23 @@ const QTYPE_AAAA: u16 = 28;
 const QCLASS_IN: u16 = 1;
 const RCODE_NXDOMAIN: u8 = 3;
 
+/// A single configured DNS server and how to reach it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DnsServer {
+    /// `IP:port` to send the query to.
+    pub addr: SocketAddr,
+    /// Query this server over DNS-over-TLS (port 853) instead of UDP/53.
+    pub tls: bool,
+}
+
 /// Custom resolver configuration (`--dns-server` / `--dns-search`).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct DnsConfig {
-    /// DNS servers tried in order (`IP:port`); empty disables the resolver.
-    pub servers: Vec<SocketAddr>,
+    /// DNS servers tried in order; empty disables the resolver. Each server
+    /// carries its own transport, so a plain and a TLS server may be mixed.
+    pub servers: Vec<DnsServer>,
     /// Search domains appended to short names, in order.
     pub search: Vec<String>,
-    /// Query the servers over DNS-over-TLS (port 853) instead of UDP/53.
-    pub tls: bool,
 }
 
 impl DnsConfig {
@@ -37,13 +45,18 @@ impl DnsConfig {
 
     /// Canonical form used to key the incremental state.
     pub fn signature(&self) -> String {
-        let servers: Vec<String> = self.servers.iter().map(ToString::to_string).collect();
-        let proto = if self.tls { "tls" } else { "udp" };
-        format!(
-            "{}|search:{}|proto:{proto}",
-            servers.join(","),
-            self.search.join(",")
-        )
+        let servers: Vec<String> = self
+            .servers
+            .iter()
+            .map(|s| {
+                if s.tls {
+                    format!("tls://{}", s.addr)
+                } else {
+                    s.addr.to_string()
+                }
+            })
+            .collect();
+        format!("{}|search:{}", servers.join(","), self.search.join(","))
     }
 }
 
@@ -169,9 +182,8 @@ pub fn parse_dns_search(spec: &str) -> Vec<String> {
 /// short names.
 pub fn resolve(
     host: &str,
-    servers: &[SocketAddr],
+    servers: &[DnsServer],
     search: &[String],
-    tls: bool,
 ) -> Result<Vec<IpAddr>, DnsError> {
     if servers.is_empty() {
         return Err(DnsError::Transport("no DNS server configured".to_string()));
@@ -182,7 +194,7 @@ pub fn resolve(
     }
     let mut saw_nodata = false;
     for name in candidates_for(&host, search) {
-        match resolve_name(&name, servers, tls) {
+        match resolve_name(&name, servers) {
             Ok(addrs) if !addrs.is_empty() => return Ok(addrs),
             Ok(_) => saw_nodata = true,
             Err(DnsError::NotFound) => {}
@@ -210,11 +222,11 @@ fn candidates_for(host: &str, search: &[String]) -> Vec<String> {
     names
 }
 
-fn resolve_name(name: &str, servers: &[SocketAddr], tls: bool) -> Result<Vec<IpAddr>, DnsError> {
+fn resolve_name(name: &str, servers: &[DnsServer]) -> Result<Vec<IpAddr>, DnsError> {
     if let Some(addrs) = cache_get(name) {
         return Ok(addrs);
     }
-    match query_servers(name, servers, tls)? {
+    match query_servers(name, servers)? {
         Some((addrs, ttl)) => {
             cache_put(name, &addrs, ttl);
             Ok(addrs)
@@ -225,12 +237,11 @@ fn resolve_name(name: &str, servers: &[SocketAddr], tls: bool) -> Result<Vec<IpA
 
 fn query_servers(
     name: &str,
-    servers: &[SocketAddr],
-    tls: bool,
+    servers: &[DnsServer],
 ) -> Result<Option<(Vec<IpAddr>, u32)>, DnsError> {
     let mut last = String::from("no DNS server answered");
     for server in servers {
-        match query_server(*server, name, tls) {
+        match query_server(server.addr, name, server.tls) {
             Ok((addrs, ttl)) => return Ok(Some((addrs, ttl))),
             Err(QueryError::Nodata) => return Ok(None),
             Err(QueryError::NotFound) => return Err(DnsError::NotFound),
@@ -775,9 +786,52 @@ mod tests {
     }
 
     #[test]
+    fn signature_keeps_per_server_transport() {
+        let plain = DnsServer {
+            addr: "10.0.0.53:53".parse().unwrap(),
+            tls: false,
+        };
+        let secure = DnsServer {
+            addr: "1.1.1.1:853".parse().unwrap(),
+            tls: true,
+        };
+        let mixed = DnsConfig {
+            servers: vec![plain, secure.clone()],
+            search: vec!["corp".to_string()],
+        };
+        let sig = mixed.signature();
+        assert!(sig.contains("10.0.0.53:53"), "{sig}");
+        assert!(sig.contains("tls://1.1.1.1:853"), "{sig}");
+        // A TLS server does not leak its transport onto a plain one.
+        let plain_only = DnsConfig {
+            servers: vec![DnsServer {
+                addr: "1.1.1.1:853".parse().unwrap(),
+                tls: false,
+            }],
+            search: Vec::new(),
+        };
+        assert_ne!(
+            plain_only.signature(),
+            DnsConfig {
+                servers: vec![secure],
+                search: Vec::new(),
+            }
+            .signature()
+        );
+    }
+
+    #[test]
     fn resolves_through_a_local_server_with_search() {
         let (server, handle) = spawn_server(0);
-        let addrs = resolve("goproxy", &[server], &["corp".to_string()], false).unwrap();
+        let addrs = resolve(
+            "goproxy",
+            &[DnsServer {
+                addr: server,
+                tls: false,
+            }],
+            &["corp".to_string()],
+        )
+        .unwrap();
         assert_eq!(addrs, vec!["10.0.0.7".parse::<IpAddr>().unwrap()]);
         drop(handle);
     }
@@ -785,7 +839,15 @@ mod tests {
     #[test]
     fn nxdomain_is_terminal() {
         let (server, handle) = spawn_server(RCODE_NXDOMAIN);
-        let err = resolve("missing", &[server], &["corp".to_string()], false).unwrap_err();
+        let err = resolve(
+            "missing",
+            &[DnsServer {
+                addr: server,
+                tls: false,
+            }],
+            &["corp".to_string()],
+        )
+        .unwrap_err();
         assert_eq!(err, DnsError::NotFound);
         drop(handle);
     }
@@ -795,9 +857,11 @@ mod tests {
         crate::http::set_thread_timeout(Some(1));
         let err = resolve(
             "example.invalid",
-            &["127.0.0.1:1".parse::<SocketAddr>().unwrap()],
+            &[DnsServer {
+                addr: "127.0.0.1:1".parse::<SocketAddr>().unwrap(),
+                tls: false,
+            }],
             &[],
-            false,
         )
         .unwrap_err();
         crate::http::set_thread_timeout(None);

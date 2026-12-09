@@ -12,7 +12,7 @@ use std::collections::HashMap;
 use std::net::IpAddr;
 use std::path::PathBuf;
 use std::sync::{LazyLock, Mutex};
-use std::time::SystemTime;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Explicit hosts file (`--hosts-file` / `DEPS_WATCH_HOSTS` / config).
 static CONFIGURED: Mutex<Option<PathBuf>> = Mutex::new(None);
@@ -37,12 +37,18 @@ pub fn set_file(path: Option<PathBuf>) {
     *CACHE.lock().unwrap() = None;
 }
 
-/// Canonical form used to key the incremental state.
+/// Canonical form used to key the incremental state: the resolved path plus
+/// its modification time, so editing the file (even the OS default) changes
+/// the key. A missing or unreadable file is marked as such.
 pub fn signature() -> String {
-    match CONFIGURED.lock().unwrap().as_ref() {
-        Some(path) => path.display().to_string(),
-        None => "auto".to_string(),
-    }
+    let path = path();
+    let stamp = std::fs::metadata(&path)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+        .map(|d| d.as_nanos().to_string())
+        .unwrap_or_else(|| "missing".to_string());
+    format!("{}@{stamp}", path.display())
 }
 
 /// The hosts file to read: the explicit override or the OS default.
@@ -204,6 +210,37 @@ mod tests {
         let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         set_file(Some(tmp("does-not-exist")));
         assert_eq!(lookup("anything"), None);
+        set_file(None);
+    }
+
+    #[test]
+    fn signature_tracks_path_and_mtime() {
+        let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let path = tmp("signature");
+        std::fs::write(&path, "10.0.0.1 svc.internal\n").unwrap();
+        set_file(Some(path.clone()));
+        let first = signature();
+        assert!(first.starts_with(&path.display().to_string()));
+        assert!(!first.ends_with("@missing"));
+        // Editing the file (and bumping its mtime) changes the key.
+        std::fs::write(&path, "10.0.0.2 svc.internal\n").unwrap();
+        let now = SystemTime::now();
+        std::fs::File::options()
+            .write(true)
+            .open(&path)
+            .unwrap()
+            .set_modified(now + std::time::Duration::from_secs(1))
+            .unwrap();
+        assert_ne!(first, signature());
+        let _ = std::fs::remove_file(&path);
+        set_file(None);
+    }
+
+    #[test]
+    fn signature_marks_a_missing_file() {
+        let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        set_file(Some(tmp("signature-missing")));
+        assert!(signature().ends_with("@missing"));
         set_file(None);
     }
 

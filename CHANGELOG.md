@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.57.0 - 2026-12-09
+Per-server DNS transport and a content-aware hosts signature.
+
+- DNS servers now keep their own transport, so a plain and a DNS-over-TLS
+  server can be mixed in one `--dns-server` list (for example
+  `--dns-server 10.0.0.53,tls://1.1.1.1`). A `--dns-tls` default still applies
+  to servers given without a `tls://` prefix.
+- `--no-dns-tls` forces plain DNS even when `dns_tls = true` is set in
+  `.deps-watch.toml`; `DEPS_WATCH_DNS_TLS` also accepts `0/false/off/no` to
+  disable it. The CLI still wins over the environment and the config.
+- The incremental-state signature for the hosts file now includes its
+  modification time, so editing the file invalidates cached results instead of
+  only changing the configured path.
+
 ## 1.56.0 - 2026-12-09
 Hosts-file lookups and DNS-over-TLS for the direct path.
 
