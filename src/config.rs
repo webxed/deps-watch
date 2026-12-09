@@ -13,6 +13,8 @@
 //! resolve = ["nexus.corp:443:10.0.0.5"]
 //! dns_servers = ["10.0.0.53", "[fd00::53]:5353"]
 //! dns_search = ["corp.local"]
+//! dns_tls = false
+//! hosts_file = "C:/etc/hosts"
 //!
 //! [ecosystem_max_major]
 //! cargo = 2
@@ -45,6 +47,10 @@ pub struct Config {
     pub dns_servers: Vec<String>,
     /// Search domains appended to short names on the direct path.
     pub dns_search: Vec<String>,
+    /// Query the custom DNS servers over DNS-over-TLS.
+    pub dns_tls: bool,
+    /// Custom hosts file for direct connects (`None` = OS default).
+    pub hosts_file: Option<String>,
 }
 
 #[derive(serde::Deserialize)]
@@ -67,6 +73,9 @@ struct Raw {
     dns_servers: Vec<String>,
     #[serde(default)]
     dns_search: Vec<String>,
+    #[serde(default)]
+    dns_tls: bool,
+    hosts_file: Option<String>,
 }
 
 impl Config {
@@ -91,6 +100,8 @@ impl Config {
             resolve: raw.resolve,
             dns_servers: raw.dns_servers,
             dns_search: raw.dns_search,
+            dns_tls: raw.dns_tls,
+            hosts_file: raw.hosts_file,
         })
     }
 }
@@ -132,12 +143,17 @@ mod tests {
     #[test]
     fn parses_dns_settings() {
         let cfg = Config::parse(
-            "dns_servers = [\"10.0.0.53\", \"[fd00::53]:5353\"]\ndns_search = [\"corp.local\"]\n",
+            "dns_servers = [\"10.0.0.53\", \"[fd00::53]:5353\"]\ndns_search = [\"corp.local\"]\ndns_tls = true\nhosts_file = \"C:/etc/hosts\"\n",
         )
         .unwrap();
         assert_eq!(cfg.dns_servers, vec!["10.0.0.53", "[fd00::53]:5353"]);
         assert_eq!(cfg.dns_search, vec!["corp.local"]);
-        assert!(Config::parse("").unwrap().dns_servers.is_empty());
+        assert!(cfg.dns_tls);
+        assert_eq!(cfg.hosts_file.as_deref(), Some("C:/etc/hosts"));
+        let empty = Config::parse("").unwrap();
+        assert!(empty.dns_servers.is_empty());
+        assert!(!empty.dns_tls);
+        assert_eq!(empty.hosts_file, None);
     }
 
     #[test]

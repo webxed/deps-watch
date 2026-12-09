@@ -25,6 +25,8 @@ pub struct DnsConfig {
     pub servers: Vec<SocketAddr>,
     /// Search domains appended to short names, in order.
     pub search: Vec<String>,
+    /// Query the servers over DNS-over-TLS (port 853) instead of UDP/53.
+    pub tls: bool,
 }
 
 impl DnsConfig {
@@ -36,7 +38,12 @@ impl DnsConfig {
     /// Canonical form used to key the incremental state.
     pub fn signature(&self) -> String {
         let servers: Vec<String> = self.servers.iter().map(ToString::to_string).collect();
-        format!("{}|search:{}", servers.join(","), self.search.join(","))
+        let proto = if self.tls { "tls" } else { "udp" };
+        format!(
+            "{}|search:{}|proto:{proto}",
+            servers.join(","),
+            self.search.join(",")
+        )
     }
 }
 
@@ -96,10 +103,30 @@ fn next_id() -> u16 {
 
 /// Parse `IP[:port]` (`[IPv6][:port]`) into a server address, port 53 default.
 pub fn parse_dns_server(spec: &str) -> Result<SocketAddr, String> {
+    parse_dns_entry_with(spec, false).map(|(addr, _)| addr)
+}
+
+/// Parse a DNS server spec and report whether it requested DNS-over-TLS
+/// (a `tls://` prefix).
+pub fn parse_dns_entry(spec: &str) -> Result<(SocketAddr, bool), String> {
+    parse_dns_entry_with(spec, false)
+}
+
+/// Parse a DNS server spec. `tls_default` applies when the spec itself carries
+/// no `tls://` prefix; a TLS server defaults to port 853, a plain one to 53.
+pub fn parse_dns_entry_with(spec: &str, tls_default: bool) -> Result<(SocketAddr, bool), String> {
     let spec = spec.trim();
     if spec.is_empty() {
         return Err("empty DNS server".to_string());
     }
+    let (spec, tls) = match spec.strip_prefix("tls://") {
+        Some(rest) => (rest, true),
+        None => (spec, tls_default),
+    };
+    if spec.is_empty() {
+        return Err("empty DNS server".to_string());
+    }
+    let default_port = if tls { 853 } else { 53 };
     let (host, port) = if let Some(inner) = spec.strip_prefix('[') {
         let (host, after) = inner
             .split_once(']')
@@ -109,12 +136,12 @@ pub fn parse_dns_server(spec: &str) -> Result<SocketAddr, String> {
                 .parse::<u16>()
                 .map_err(|_| format!("bad port in {spec:?}"))?,
             Some(_) => return Err(format!("bad port in {spec:?}")),
-            None if after.is_empty() => 53,
+            None if after.is_empty() => default_port,
             None => return Err(format!("bad DNS server {spec:?}")),
         };
         (host, port)
     } else if let Ok(ip) = spec.parse::<IpAddr>() {
-        return Ok(SocketAddr::new(ip, 53));
+        return Ok((SocketAddr::new(ip, default_port), tls));
     } else {
         let (host, port) = spec
             .rsplit_once(':')
@@ -127,7 +154,7 @@ pub fn parse_dns_server(spec: &str) -> Result<SocketAddr, String> {
     let ip: IpAddr = host
         .parse()
         .map_err(|_| format!("bad DNS server IP in {spec:?}"))?;
-    Ok(SocketAddr::new(ip, port))
+    Ok((SocketAddr::new(ip, port), tls))
 }
 
 /// Split a comma/whitespace separated search list, normalising each domain.
@@ -144,6 +171,7 @@ pub fn resolve(
     host: &str,
     servers: &[SocketAddr],
     search: &[String],
+    tls: bool,
 ) -> Result<Vec<IpAddr>, DnsError> {
     if servers.is_empty() {
         return Err(DnsError::Transport("no DNS server configured".to_string()));
@@ -154,7 +182,7 @@ pub fn resolve(
     }
     let mut saw_nodata = false;
     for name in candidates_for(&host, search) {
-        match resolve_name(&name, servers) {
+        match resolve_name(&name, servers, tls) {
             Ok(addrs) if !addrs.is_empty() => return Ok(addrs),
             Ok(_) => saw_nodata = true,
             Err(DnsError::NotFound) => {}
@@ -182,11 +210,11 @@ fn candidates_for(host: &str, search: &[String]) -> Vec<String> {
     names
 }
 
-fn resolve_name(name: &str, servers: &[SocketAddr]) -> Result<Vec<IpAddr>, DnsError> {
+fn resolve_name(name: &str, servers: &[SocketAddr], tls: bool) -> Result<Vec<IpAddr>, DnsError> {
     if let Some(addrs) = cache_get(name) {
         return Ok(addrs);
     }
-    match query_servers(name, servers)? {
+    match query_servers(name, servers, tls)? {
         Some((addrs, ttl)) => {
             cache_put(name, &addrs, ttl);
             Ok(addrs)
@@ -198,10 +226,11 @@ fn resolve_name(name: &str, servers: &[SocketAddr]) -> Result<Vec<IpAddr>, DnsEr
 fn query_servers(
     name: &str,
     servers: &[SocketAddr],
+    tls: bool,
 ) -> Result<Option<(Vec<IpAddr>, u32)>, DnsError> {
     let mut last = String::from("no DNS server answered");
     for server in servers {
-        match query_server(*server, name) {
+        match query_server(*server, name, tls) {
             Ok((addrs, ttl)) => return Ok(Some((addrs, ttl))),
             Err(QueryError::Nodata) => return Ok(None),
             Err(QueryError::NotFound) => return Err(DnsError::NotFound),
@@ -212,13 +241,17 @@ fn query_servers(
 }
 
 /// Query A then AAAA. Returns the addresses and the smallest TTL.
-fn query_server(server: SocketAddr, name: &str) -> Result<(Vec<IpAddr>, u32), QueryError> {
+fn query_server(
+    server: SocketAddr,
+    name: &str,
+    tls: bool,
+) -> Result<(Vec<IpAddr>, u32), QueryError> {
     let mut addrs = Vec::new();
     let mut min_ttl = u32::MAX;
     let mut transport: Option<String> = None;
     let mut answered = false;
     for qtype in [QTYPE_A, QTYPE_AAAA] {
-        match query_one(server, name, qtype) {
+        match query_one(server, name, qtype, tls) {
             Ok((mut found, ttl)) => {
                 answered = true;
                 addrs.append(&mut found);
@@ -247,16 +280,27 @@ fn query_server(server: SocketAddr, name: &str) -> Result<(Vec<IpAddr>, u32), Qu
     Err(QueryError::Transport(format!("no answer from {server}")))
 }
 
-fn query_one(server: SocketAddr, name: &str, qtype: u16) -> Result<(Vec<IpAddr>, u32), QueryError> {
+fn query_one(
+    server: SocketAddr,
+    name: &str,
+    qtype: u16,
+    tls: bool,
+) -> Result<(Vec<IpAddr>, u32), QueryError> {
     let id = next_id();
     let query = encode_query(id, name, qtype).map_err(QueryError::Transport)?;
-    let response = udp_exchange(server, &query).map_err(QueryError::Transport)?;
-    let parsed = parse_response(&response, id, name)?;
-    let parsed = if parsed.truncated {
-        let response = tcp_exchange(server, &query).map_err(QueryError::Transport)?;
+    let parsed = if tls {
+        // DNS-over-TLS carries the full message; no truncation fallback.
+        let response = tls_exchange(server, &query).map_err(QueryError::Transport)?;
         parse_response(&response, id, name)?
     } else {
-        parsed
+        let response = udp_exchange(server, &query).map_err(QueryError::Transport)?;
+        let parsed = parse_response(&response, id, name)?;
+        if parsed.truncated {
+            let response = tcp_exchange(server, &query).map_err(QueryError::Transport)?;
+            parse_response(&response, id, name)?
+        } else {
+            parsed
+        }
     };
     match parsed.rcode {
         0 => {
@@ -346,6 +390,37 @@ fn tcp_exchange(server: SocketAddr, query: &[u8]) -> Result<Vec<u8>, String> {
     let mut buf = vec![0u8; n];
     sock.read_exact(&mut buf)
         .map_err(|e| format!("tcp read {server}: {e}"))?;
+    Ok(buf)
+}
+
+/// DNS-over-TLS (RFC 7858): same length-prefixed framing as TCP, wrapped in a
+/// rustls session. The server is identified by IP, so the certificate must
+/// carry an IP SAN (Cloudflare/Google public resolvers do).
+fn tls_exchange(server: SocketAddr, query: &[u8]) -> Result<Vec<u8>, String> {
+    let config = crate::http::tls_client_config();
+    let server_name = rustls::pki_types::ServerName::try_from(server.ip().to_string())
+        .map_err(|e| format!("bad DNS server name {server}: {e:?}"))?;
+    let mut conn = rustls::ClientConnection::new(config, server_name)
+        .map_err(|e| format!("tls {server}: {e}"))?;
+    let mut sock = TcpStream::connect_timeout(&server, crate::http::timeout())
+        .map_err(|e| format!("tcp connect {server}: {e}"))?;
+    sock.set_read_timeout(Some(crate::http::timeout()))
+        .map_err(|e| format!("tls timeout: {e}"))?;
+    sock.set_write_timeout(Some(crate::http::timeout()))
+        .map_err(|e| format!("tls timeout: {e}"))?;
+    let mut tls = rustls::Stream::new(&mut conn, &mut sock);
+    let len = u16::try_from(query.len()).map_err(|_| "DNS query too long".to_string())?;
+    tls.write_all(&len.to_be_bytes())
+        .map_err(|e| format!("tls write {server}: {e}"))?;
+    tls.write_all(query)
+        .map_err(|e| format!("tls write {server}: {e}"))?;
+    let mut len_buf = [0u8; 2];
+    tls.read_exact(&mut len_buf)
+        .map_err(|e| format!("tls read {server}: {e}"))?;
+    let n = u16::from_be_bytes(len_buf) as usize;
+    let mut buf = vec![0u8; n];
+    tls.read_exact(&mut buf)
+        .map_err(|e| format!("tls read {server}: {e}"))?;
     Ok(buf)
 }
 
@@ -702,7 +777,7 @@ mod tests {
     #[test]
     fn resolves_through_a_local_server_with_search() {
         let (server, handle) = spawn_server(0);
-        let addrs = resolve("goproxy", &[server], &["corp".to_string()]).unwrap();
+        let addrs = resolve("goproxy", &[server], &["corp".to_string()], false).unwrap();
         assert_eq!(addrs, vec!["10.0.0.7".parse::<IpAddr>().unwrap()]);
         drop(handle);
     }
@@ -710,7 +785,7 @@ mod tests {
     #[test]
     fn nxdomain_is_terminal() {
         let (server, handle) = spawn_server(RCODE_NXDOMAIN);
-        let err = resolve("missing", &[server], &["corp".to_string()]).unwrap_err();
+        let err = resolve("missing", &[server], &["corp".to_string()], false).unwrap_err();
         assert_eq!(err, DnsError::NotFound);
         drop(handle);
     }
@@ -722,6 +797,7 @@ mod tests {
             "example.invalid",
             &["127.0.0.1:1".parse::<SocketAddr>().unwrap()],
             &[],
+            false,
         )
         .unwrap_err();
         crate::http::set_thread_timeout(None);
@@ -735,5 +811,65 @@ mod tests {
         assert_eq!(cache_get("cache.test"), Some(vec![ip]));
         cache_put("no-cache.test", &["10.9.9.8".parse().unwrap()], 0);
         assert_eq!(cache_get("no-cache.test"), None);
+    }
+
+    #[test]
+    fn parses_tls_server_specs() {
+        assert_eq!(
+            parse_dns_entry("tls://1.1.1.1").unwrap(),
+            ("1.1.1.1:853".parse().unwrap(), true)
+        );
+        assert_eq!(
+            parse_dns_entry("tls://9.9.9.9:853").unwrap(),
+            ("9.9.9.9:853".parse().unwrap(), true)
+        );
+        assert_eq!(
+            parse_dns_entry("10.0.0.1").unwrap(),
+            ("10.0.0.1:53".parse().unwrap(), false)
+        );
+        // A global `--dns-tls` default makes plain servers TLS on port 853.
+        assert_eq!(
+            parse_dns_entry_with("10.0.0.1", true).unwrap(),
+            ("10.0.0.1:853".parse().unwrap(), true)
+        );
+        assert_eq!(
+            parse_dns_entry("tls://[2606:4700:4700::1111]").unwrap(),
+            ("[2606:4700:4700::1111]:853".parse().unwrap(), true)
+        );
+    }
+
+    fn spawn_tcp_server(rcode: u8) -> (SocketAddr, thread::JoinHandle<()>) {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let handle = thread::spawn(move || {
+            let Ok((mut sock, _)) = listener.accept() else {
+                return;
+            };
+            let mut len_buf = [0u8; 2];
+            if sock.read_exact(&mut len_buf).is_err() {
+                return;
+            }
+            let n = u16::from_be_bytes(len_buf) as usize;
+            let mut query = vec![0u8; n];
+            if sock.read_exact(&mut query).is_err() {
+                return;
+            }
+            let (_, qtype, question) = build_question(&query);
+            let id = u16::from_be_bytes([query[0], query[1]]);
+            let response = build_response(id, rcode, qtype, &question);
+            let _ = sock.write_all(&(response.len() as u16).to_be_bytes());
+            let _ = sock.write_all(&response);
+        });
+        (addr, handle)
+    }
+
+    #[test]
+    fn tcp_exchange_uses_length_prefixed_frames() {
+        let (server, handle) = spawn_tcp_server(0);
+        let query = encode_query(0x2a2a, "goproxy.corp", QTYPE_A).unwrap();
+        let response = tcp_exchange(server, &query).unwrap();
+        let parsed = parse_response(&response, 0x2a2a, "goproxy.corp").unwrap();
+        assert_eq!(parsed.addrs, vec![("10.0.0.7".parse().unwrap(), 60)]);
+        drop(handle);
     }
 }

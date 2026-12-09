@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.56.0 - 2026-12-09
+Hosts-file lookups and DNS-over-TLS for the direct path.
+
+- The direct path now consults the OS `hosts` file between `--resolve` and the
+  custom DNS resolver, so local names (Nexus, goproxy, Pushgateway) keep working
+  even when a custom DNS server is configured. `--hosts-file PATH`, `hosts_file`
+  in `.deps-watch.toml` and `DEPS_WATCH_HOSTS` point it at another file; the
+  parsed map reloads when the file's modification time changes.
+- `--dns-tls` (or a `tls://` server prefix, e.g. `tls://1.1.1.1:853`) speaks
+  DNS-over-TLS on port 853 using the existing rustls stack, with the usual
+  length-prefixed framing. Servers are validated by IP, so their certificates
+  must carry an IP SAN (public resolvers do). `dns_tls` / `DEPS_WATCH_DNS_TLS`
+  set it for config and CI.
+- DNS-over-HTTPS is intentionally not implemented: it needs binary HTTP
+  responses, which the hand-rolled client does not carry.
+- The hosts path and the DNS transport are part of the incremental-state
+  signature.
+
 ## 1.55.0 - 2026-12-09
 Custom DNS resolver for the direct path.
 

@@ -14,6 +14,7 @@ pub mod config;
 pub mod delta;
 pub mod dns;
 pub mod export;
+pub mod hosts;
 pub mod html;
 pub mod http;
 pub mod manifest;

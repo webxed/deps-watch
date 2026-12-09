@@ -557,8 +557,10 @@ pub fn proxy_signature() -> String {
         .as_ref()
         .map(crate::dns::DnsConfig::signature)
         .unwrap_or_else(|| "none".to_string());
-    format!("{base}|bypass:{bypass}|lane:{lane}|resolve:{resolve}|dns:{dns}")
+    let hosts = crate::hosts::signature();
+    format!("{base}|bypass:{bypass}|lane:{lane}|resolve:{resolve}|hosts:{hosts}|dns:{dns}")
 }
+
 /// Did this error come from the network layer rather than from the server's
 /// answer about a specific package?
 ///
@@ -729,8 +731,9 @@ fn base64(input: &str) -> String {
     out
 }
 
-/// Resolve a **direct** target: IP literal, then `--resolve`, then the custom
-/// DNS resolver (when configured), then the system resolver.
+/// Resolve a **direct** target: IP literal, then `--resolve`, then the hosts
+/// file, then the custom DNS resolver (when configured), then the system
+/// resolver.
 fn resolve_target(host: &str, port: u16) -> Result<Vec<SocketAddr>, String> {
     let name = normalize_host(host);
     // An IP literal is used as-is; `--resolve` only maps names.
@@ -740,9 +743,18 @@ fn resolve_target(host: &str, port: u16) -> Result<Vec<SocketAddr>, String> {
     if let Some(ip) = resolve_override(&name, port) {
         return Ok(vec![SocketAddr::new(ip, port)]);
     }
+    if let Some(ips) = crate::hosts::lookup(&name)
+        && !ips.is_empty()
+    {
+        return Ok(sort_ipv4_first(
+            ips.into_iter()
+                .map(|ip| SocketAddr::new(ip, port))
+                .collect(),
+        ));
+    }
     let dns = DNS.lock().unwrap().clone();
     if let Some(cfg) = dns {
-        match crate::dns::resolve(&name, &cfg.servers, &cfg.search) {
+        match crate::dns::resolve(&name, &cfg.servers, &cfg.search, cfg.tls) {
             Ok(addrs) => {
                 if addrs.is_empty() {
                     return Err(format!("dns {host}: no address"));
@@ -822,7 +834,9 @@ fn tcp_connect_system(host: &str, port: u16) -> Result<TcpStream, String> {
     connect_addrs(host, port, addresses)
 }
 
-fn rustls_conn(host: &str) -> Result<rustls::ClientConnection, String> {
+/// A rustls client config trusting the bundled webpki roots plus any CA added
+/// via [`set_ca_cert`]. Shared by HTTPS and DNS-over-TLS.
+pub(crate) fn tls_client_config() -> Arc<rustls::ClientConfig> {
     let mut roots = rustls::RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
     if let Some(ders) = CA_CERTS.lock().unwrap().clone() {
@@ -830,12 +844,17 @@ fn rustls_conn(host: &str) -> Result<rustls::ClientConnection, String> {
             let _ = roots.add(rustls::pki_types::CertificateDer::from(der));
         }
     }
-    let config = rustls::ClientConfig::builder()
-        .with_root_certificates(roots)
-        .with_no_client_auth();
+    Arc::new(
+        rustls::ClientConfig::builder()
+            .with_root_certificates(roots)
+            .with_no_client_auth(),
+    )
+}
+
+fn rustls_conn(host: &str) -> Result<rustls::ClientConnection, String> {
     let server_name = rustls::pki_types::ServerName::try_from(host.to_string())
         .map_err(|e| format!("bad host {host}: {e:?}"))?;
-    rustls::ClientConnection::new(Arc::new(config), server_name).map_err(|e| format!("tls: {e}"))
+    rustls::ClientConnection::new(tls_client_config(), server_name).map_err(|e| format!("tls: {e}"))
 }
 
 /// The transport under the target TLS session.
@@ -2159,9 +2178,49 @@ mod tests {
         set_dns(crate::dns::DnsConfig {
             servers: vec!["127.0.0.1:1".parse().unwrap()],
             search: Vec::new(),
+            tls: false,
         });
         let addrs = resolve_target("db.internal", 5432).unwrap();
         assert_eq!(addrs, vec![SocketAddr::new(ip, 5432)]);
+        reset_http_globals();
+    }
+
+    #[test]
+    fn hosts_file_wins_over_custom_dns() {
+        // The hosts override is process-wide, so serialise with the hosts
+        // module's own tests as well as the other routing tests.
+        let _route = ROUTE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _hosts = crate::hosts::TEST_LOCK
+            .lock()
+            .unwrap_or_else(|e| e.into_inner());
+        reset_http_globals();
+        let dir = std::env::current_dir()
+            .unwrap()
+            .join(".deps-watch-test-tmp");
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join(format!(
+            "http-hosts-{}-{}.txt",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos())
+                .unwrap_or(0)
+        ));
+        std::fs::write(&path, "10.9.8.7 goproxy.corp\n").expect("write hosts file");
+        crate::hosts::set_file(Some(path.clone()));
+        // The custom server is unreachable; the hosts entry must win first.
+        set_dns(crate::dns::DnsConfig {
+            servers: vec!["127.0.0.1:1".parse().unwrap()],
+            search: Vec::new(),
+            tls: false,
+        });
+        let addrs = resolve_target("goproxy.corp", 443).unwrap();
+        assert_eq!(
+            addrs,
+            vec![SocketAddr::new("10.9.8.7".parse().unwrap(), 443)]
+        );
+        let _ = std::fs::remove_file(&path);
+        crate::hosts::set_file(None);
         reset_http_globals();
     }
 
@@ -2173,6 +2232,7 @@ mod tests {
         set_dns(crate::dns::DnsConfig {
             servers: vec!["127.0.0.1:1".parse().unwrap()],
             search: Vec::new(),
+            tls: false,
         });
         let addrs = resolve_target("localhost", 80).unwrap();
         assert!(!addrs.is_empty());
@@ -2188,6 +2248,7 @@ mod tests {
         set_dns(crate::dns::DnsConfig {
             servers: vec!["10.0.0.53:53".parse().unwrap()],
             search: vec!["corp.local".to_string()],
+            tls: false,
         });
         assert_ne!(base, proxy_signature());
         reset_http_globals();

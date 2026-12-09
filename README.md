@@ -355,6 +355,8 @@ npm = 5
 | `--resolve HOST:PORT:IP` | Static IP for a direct connect (like `curl --resolve`); repeatable |
 | `--dns-server IP[:PORT]` | Custom DNS for direct connects; repeatable or comma separated (IPv6 in brackets, default port 53) |
 | `--dns-search DOMAIN` | Search suffix appended to short names on the direct path; comma separated |
+| `--dns-tls` | Resolve over DNS-over-TLS on port 853; a server may also be written `tls://1.1.1.1` |
+| `--hosts-file PATH` | Hosts file consulted on the direct path (default: the OS hosts file) |
 | `--ca-cert PEM` | Extra CA bundle for TLS (corporate CA) |
 | `--cargo-registry URL` | Cargo sparse registry (e.g. a Nexus Cargo proxy) |
 | `--nexus URL` | Discover mirrors from a Sonatype Nexus instance |
@@ -749,7 +751,18 @@ incremental: 12 reused, 0 scanned
     resolver is used as a last resort.
   - The resolver speaks plain DNS over UDP (two attempts per server, then the
     next one), retries over TCP when the response is truncated, follows CNAMEs
-    and caches answers by TTL. A custom `hosts` file is bypassed.
+    and caches answers by TTL.
+- The direct path consults the OS `hosts` file **between** `--resolve` and the
+  custom resolver: IP literal → `--resolve` → hosts → custom DNS → system. So a
+  local name in `hosts` (Nexus, goproxy, Pushgateway) keeps working even when a
+  custom DNS server is configured. `--hosts-file PATH`, `DEPS_WATCH_HOSTS` or
+  `hosts_file` in `.deps-watch.toml` point it elsewhere; the CLI wins.
+- `--dns-tls` (or a `tls://` server prefix, e.g. `tls://1.1.1.1:853`) speaks
+  DNS-over-TLS on port 853. Servers are validated by IP, so the certificate
+  must carry an IP SAN (public resolvers do); `DEPS_WATCH_DNS_TLS=1` or
+  `dns_tls = true` enable it for CI and config. DNS-over-HTTPS is intentionally
+  not implemented — it needs binary HTTP responses, which the hand-rolled
+  client does not carry.
 - `--cargo-registry URL` queries a cargo **sparse registry** (e.g. a Sonatype
   Nexus Cargo proxy, `sparse+https://…/repository/cargo-proxy/`) instead of the
   crates.io API.

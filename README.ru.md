@@ -356,6 +356,8 @@ npm = 5
 | `--resolve HOST:PORT:IP` | Статический IP для direct-соединения (как `curl --resolve`); повторяемо |
 | `--dns-server IP[:PORT]` | Свой DNS для direct-соединений; повторяемо или через запятую (IPv6 в скобках, порт по умолчанию 53) |
 | `--dns-search DOMAIN` | Суффикс поиска для коротких имён на direct-пути; через запятую |
+| `--dns-tls` | Резолвить по DNS-over-TLS на порту 853; сервер можно записать как `tls://1.1.1.1` |
+| `--hosts-file PATH` | Hosts-файл для direct-пути (по умолчанию — системный) |
 | `--ca-cert PEM` | Доп. CA-бандл для TLS (корпоративный CA) |
 | `--cargo-registry URL` | Cargo sparse-реестр (например, Nexus Cargo proxy) |
 | `--nexus URL` | Автоподхват мироров из Nexus |
@@ -745,7 +747,17 @@ incremental: 12 reused, 0 scanned
     (transport/таймаут).
   - Протокол — обычный DNS поверх UDP (две попытки на сервер, затем следующий),
     при truncated-ответе повтор по TCP; CNAME разворачиваются, ответы кэшируются
-    по TTL. Свой `hosts`-файл такой резолвер обходит.
+    по TTL.
+- Direct-путь читает системный `hosts` **между** `--resolve` и своим resolver:
+  IP-литерал → `--resolve` → hosts → свой DNS → система. Поэтому локальное имя
+  из `hosts` (Nexus, goproxy, Pushgateway) продолжает работать даже со своим DNS.
+  `--hosts-file PATH`, `DEPS_WATCH_HOSTS` или `hosts_file` в `.deps-watch.toml`
+  укажут другой файл; CLI важнее всего.
+- `--dns-tls` (или префикс `tls://`, например `tls://1.1.1.1:853`) включает
+  DNS-over-TLS на порту 853. Сервер валидируется по IP, поэтому сертификат
+  должен содержать IP SAN (у публичных resolver'ов есть); `DEPS_WATCH_DNS_TLS=1`
+  или `dns_tls = true` включают его для CI и конфига. DNS-over-HTTPS намеренно
+  не реализован: нужен бинарный HTTP-ответ, которого ручной клиент не отдаёт.
 - `--cargo-registry URL` — cargo-**sparse**-мирор (например, Sonatype Nexus Cargo
   proxy, `sparse+https://…/repository/cargo-proxy/`) вместо API crates.io.
 - `--nexus URL` — читает REST API Nexus (`GET /service/rest/v1/repositories`) и

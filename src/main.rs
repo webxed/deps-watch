@@ -119,6 +119,9 @@ OPTIONS
                        separated; IPv6 in brackets; default port 53)
   --dns-search DOMAIN     search suffix for short names (comma separated),
                        e.g. corp.local
+  --dns-tls            use DNS-over-TLS (port 853) for the servers above;
+                       a server may also be given as tls://1.1.1.1
+  --hosts-file PATH    hosts file for direct connects (default: OS hosts)
   --ca-cert PEM        extra CA bundle for TLS (corporate CA)
   --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
   --nexus URL          discover mirrors from a Sonatype Nexus instance
@@ -136,6 +139,8 @@ ENVIRONMENT
   NO_PROXY / no_proxy   hosts reached without the proxy (when --no-proxy is absent)
   DEPS_WATCH_DNS        DNS servers for direct connects (when --dns-server is absent)
   DEPS_WATCH_DNS_SEARCH search domains for short names (when --dns-search is absent)
+  DEPS_WATCH_DNS_TLS    set to 1/true to use DNS-over-TLS (when --dns-tls is absent)
+  DEPS_WATCH_HOSTS      hosts file for direct connects (when --hosts-file is absent)
 
 EXIT CODES
   0  success
@@ -386,6 +391,18 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
 /// A non-empty environment variable, if set.
 fn env_nonempty(name: &str) -> Option<String> {
     std::env::var(name).ok().filter(|v| !v.trim().is_empty())
+}
+
+/// A conventional boolean environment flag: `1`, `true`, `yes`, `on`.
+fn env_truthy(name: &str) -> bool {
+    matches!(
+        std::env::var(name)
+            .ok()
+            .as_deref()
+            .map(|v| v.trim().to_ascii_lowercase())
+            .as_deref(),
+        Some("1" | "true" | "yes" | "on")
+    )
 }
 
 /// `NO_PROXY`/`no_proxy` from the environment, if set and non-empty.
@@ -1243,6 +1260,7 @@ fn main() {
         "--resolve",
         "--dns-server",
         "--dns-search",
+        "--hosts-file",
         "--cargo-registry",
         "--nexus",
         "--ca-cert",
@@ -1293,6 +1311,8 @@ fn main() {
     let mut resolve_specs: Vec<(String, u16, std::net::IpAddr)> = Vec::new();
     let mut dns_server_specs: Vec<String> = Vec::new();
     let mut dns_search_specs: Vec<String> = Vec::new();
+    let mut hosts_file: Option<String> = None;
+    let mut dns_tls = false;
     let mut cargo_registry: Option<String> = None;
     let mut nexus: Option<String> = None;
     let mut ca_cert: Option<String> = None;
@@ -1399,6 +1419,11 @@ fn main() {
                 Some(v) => dns_search_specs.extend(deps_watch::dns::parse_dns_search(v)),
                 None => eprintln!("hint: --dns-search expects a domain; ignoring"),
             },
+            "--hosts-file" => match next_value(&args, &mut i) {
+                Some(v) => hosts_file = Some(v.to_string()),
+                None => eprintln!("hint: --hosts-file expects a path; ignoring"),
+            },
+            "--dns-tls" => dns_tls = true,
             "--cargo-registry" => match next_value(&args, &mut i) {
                 Some(v) => cargo_registry = Some(v.to_string()),
                 None => eprintln!("hint: --cargo-registry expects a URL; ignoring"),
@@ -1655,10 +1680,18 @@ fn main() {
     } else {
         cfg.dns_search.clone()
     };
-    let mut dns_cfg = deps_watch::dns::DnsConfig::default();
+    // DNS-over-TLS: CLI flag, then env, then config.
+    let dns_tls = dns_tls || env_truthy("DEPS_WATCH_DNS_TLS") || cfg.dns_tls;
+    let mut dns_cfg = deps_watch::dns::DnsConfig {
+        tls: dns_tls,
+        ..Default::default()
+    };
     for spec in &dns_servers {
-        match deps_watch::dns::parse_dns_server(spec) {
-            Ok(addr) => dns_cfg.servers.push(addr),
+        match deps_watch::dns::parse_dns_entry_with(spec, dns_tls) {
+            Ok((addr, tls)) => {
+                dns_cfg.servers.push(addr);
+                dns_cfg.tls |= tls;
+            }
             Err(e) => eprintln!("hint: bad DNS server ({e}); ignoring"),
         }
     }
@@ -1668,6 +1701,13 @@ fn main() {
             .extend(deps_watch::dns::parse_dns_search(spec));
     }
     deps_watch::http::set_dns(dns_cfg);
+
+    // Hosts file for the direct path: CLI, then env, then config.
+    let hosts_path = hosts_file
+        .clone()
+        .or_else(|| env_nonempty("DEPS_WATCH_HOSTS"))
+        .or_else(|| cfg.hosts_file.clone());
+    deps_watch::hosts::set_file(hosts_path.map(std::path::PathBuf::from));
 
     if proxy.is_none() {
         proxy = proxy_from_env();
