@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.62.0 - 2026-12-09
+Named Gradle catalogs resolve under their real accessor.
+
+- `settings.gradle` / `settings.gradle.kts` is now read for
+  `create("<name>") { from(files("<path>")) }` pairs, so a catalog is named by
+  the accessor Gradle actually exposes instead of by its filename. A catalog
+  like `create("companyLibs") { from(files("gradle/shared.versions.toml")) }`
+  used to look for `sharedLibs.*` and lose every dependency; it now resolves
+  `companyLibs.*`. Without a matching `create(...)`, the filename-derived name
+  is still the fallback.
+
 ## 1.61.0 - 2026-12-09
 Gradle version catalogs are dependencies too.
 

@@ -1125,6 +1125,7 @@ fn catalog_root(file: &Path) -> &Path {
 }
 
 fn collect_catalogs(files: &[PathBuf]) -> Vec<(PathBuf, String, Catalog)> {
+    let named = settings_catalog_names(files);
     files
         .iter()
         .filter(|f| {
@@ -1132,13 +1133,141 @@ fn collect_catalogs(files: &[PathBuf]) -> Vec<(PathBuf, String, Catalog)> {
                 .is_some_and(|n| n.to_string_lossy().ends_with(".versions.toml"))
         })
         .filter_map(|f| {
-            parse_catalog(f).map(|c| (catalog_root(f).to_path_buf(), catalog_name(f), c))
+            let name = named
+                .get(&normalize_path(f))
+                .cloned()
+                .unwrap_or_else(|| catalog_name(f));
+            parse_catalog(f).map(|c| (catalog_root(f).to_path_buf(), name, c))
         })
         .collect()
 }
 
-/// Accessor prefix of a catalog file: `benchmark-libs` -> `benchmarkLibs`,
-/// which matches the name Gradle derives for `create("benchmarkLibs")`.
+/// Explicit accessor name Gradle gives each catalog in `settings.gradle(.kts)`:
+///
+/// ```kotlin
+/// versionCatalogs {
+///     create("companyLibs") { from(files("gradle/shared.versions.toml")) }
+/// }
+/// ```
+///
+/// Returns catalog path (normalized) -> accessor prefix. Anything not named here
+/// falls back to the filename-derived [`catalog_name`].
+fn settings_catalog_names(files: &[PathBuf]) -> HashMap<PathBuf, String> {
+    let mut out = HashMap::new();
+    for f in files {
+        let name = f
+            .file_name()
+            .map(|n| n.to_string_lossy())
+            .unwrap_or_default();
+        if name != "settings.gradle" && name != "settings.gradle.kts" {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let dir = f.parent().unwrap_or(Path::new(""));
+        for (path, catalog) in settings_catalogs(&text, dir) {
+            out.entry(path).or_insert(catalog);
+        }
+    }
+    out
+}
+
+/// Pair each `create("<name>")` block with the catalog file its `from(...)`
+/// points at, resolving the path relative to `settings_dir`.
+fn settings_catalogs(text: &str, settings_dir: &Path) -> Vec<(PathBuf, String)> {
+    let stripped = strip_block_comments(text);
+    let mut cleaned = String::with_capacity(stripped.len());
+    for line in stripped.lines() {
+        cleaned.push_str(cut_line_comment(line));
+        cleaned.push('\n');
+    }
+
+    let mut out = Vec::new();
+    let mut idx = 0;
+    while let Some(pos) = cleaned[idx..].find("create(") {
+        let at = idx + pos;
+        let after = &cleaned[at + "create(".len()..];
+        let trimmed = after.trim_start();
+        let Some((name, remainder)) = take_quoted(trimmed) else {
+            idx = at + "create(".len();
+            continue;
+        };
+        let remainder_off = at
+            + "create(".len()
+            + (after.len() - trimmed.len())
+            + (trimmed.len() - remainder.len());
+        let (start, stop) = balanced_block(remainder);
+        if let Some(path) = first_quoted_after(&remainder[start..stop], "from(") {
+            out.push((normalize_path(&settings_dir.join(path)), name.to_string()));
+        }
+        idx = (remainder_off + stop).max(at + "create(".len());
+    }
+    out
+}
+
+/// Bounds of the `{ ... }` block following a `create("name")`, or of the rest
+/// of the statement when the form is `create("name").from(...)`. Stops before
+/// the next `create(` so a later catalog is never paired with this one.
+fn balanced_block(s: &str) -> (usize, usize) {
+    let next_create = s.find("create(");
+    match s.find('{') {
+        Some(open) if next_create.is_none_or(|c| open < c) => {
+            let mut depth = 0i32;
+            for (i, c) in s[open..].char_indices() {
+                match c {
+                    '{' => depth += 1,
+                    '}' => {
+                        depth -= 1;
+                        if depth == 0 {
+                            return (open, open + i + 1);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            (open, s.len())
+        }
+        _ => {
+            let mut end = s.find([';', '\n']).unwrap_or(s.len());
+            if let Some(c) = next_create {
+                end = end.min(c);
+            }
+            (0, end)
+        }
+    }
+}
+
+/// First quoted string appearing after `needle` in `s`.
+fn first_quoted_after<'a>(s: &'a str, needle: &str) -> Option<&'a str> {
+    let after = &s[s.find(needle)? + needle.len()..];
+    let q = after.find(['"', '\''])?;
+    take_quoted(&after[q..]).map(|(v, _)| v)
+}
+
+/// Lexically resolve `.`/`..` so a settings-relative path compares equal to a
+/// path found by [`discover`].
+fn normalize_path(p: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for c in p.components() {
+        match c {
+            Component::CurDir => {}
+            Component::ParentDir => match out.components().next_back() {
+                Some(Component::Normal(_)) => {
+                    out.pop();
+                }
+                Some(_) => {}
+                None => out.push(".."),
+            },
+            other => out.push(other.as_os_str()),
+        }
+    }
+    out
+}
+
+/// Accessor prefix derived from a catalog filename: `benchmark-libs` ->
+/// `benchmarkLibs`. A fallback for catalogs whose `create("<name>")` in
+/// `settings.gradle(.kts)` is not found.
 fn catalog_name(file: &Path) -> String {
     let stem = file
         .file_name()
@@ -1675,8 +1804,15 @@ mod tests {
     }
 
     fn tree(files: &[(&str, &str)]) -> std::path::PathBuf {
-        // Not under `target/`: `scan` skips that tree.
-        let dir = std::env::temp_dir().join("deps-watch-test-gradle-catalog");
+        // Not under `target/`: `scan` skips that tree. A unique suffix keeps
+        // parallel tests from clobbering each other's fixtures.
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        static NEXT: AtomicUsize = AtomicUsize::new(0);
+        let id = NEXT.fetch_add(1, Ordering::Relaxed);
+        let dir = std::env::temp_dir().join(format!(
+            "deps-watch-test-gradle-catalog-{}-{id}",
+            std::process::id()
+        ));
         let _ = std::fs::remove_dir_all(&dir);
         for (name, content) in files {
             let p = dir.join(name);
@@ -1763,6 +1899,51 @@ android-application = { id = "com.android.application", version.ref = "android-g
             .unwrap();
         assert_eq!(appcompat.current, "1.7.1");
         assert_eq!(appcompat.ecosystem, "maven");
+    }
+
+    #[test]
+    fn settings_can_rename_a_catalog() {
+        let dir = tree(&[
+            (
+                "settings.gradle.kts",
+                "dependencyResolutionManagement {\n    versionCatalogs {\n        create(\"companyLibs\") {\n            from(files(\"gradle/shared.versions.toml\"))\n        }\n    }\n}\n",
+            ),
+            (
+                "gradle/shared.versions.toml",
+                "[versions]\nfoo = \"1.2.3\"\n\n[libraries]\nfoo = { module = \"com.example:foo\", version.ref = \"foo\" }\n",
+            ),
+            (
+                "app/build.gradle.kts",
+                "dependencies {\n    implementation(companyLibs.foo)\n}\n",
+            ),
+        ]);
+        let deps = scan(&dir);
+        let names: Vec<&str> = deps.iter().map(|d| d.name.as_str()).collect();
+        assert!(names.contains(&"com.example:foo"), "{names:?}");
+        let dep = deps.iter().find(|d| d.name == "com.example:foo").unwrap();
+        assert_eq!(dep.current, "1.2.3");
+    }
+
+    #[test]
+    fn settings_catalogs_parses_groovy_and_parent_paths() {
+        let groovy = "dependencyResolutionManagement {\n    versionCatalogs {\n        create('shared') {\n            from(files('../gradle/shared.versions.toml'))\n        }\n    }\n}\n";
+        assert_eq!(
+            settings_catalogs(groovy, Path::new("android")),
+            vec![(
+                PathBuf::from("gradle/shared.versions.toml"),
+                "shared".to_string()
+            )]
+        );
+
+        let same_line =
+            "versionCatalogs { create(\"tools\").from(files(\"gradle/tools.versions.toml\")) }";
+        assert_eq!(
+            settings_catalogs(same_line, Path::new("")),
+            vec![(
+                PathBuf::from("gradle/tools.versions.toml"),
+                "tools".to_string()
+            )]
+        );
     }
 
     #[test]
