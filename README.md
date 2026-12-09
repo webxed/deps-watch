@@ -310,6 +310,8 @@ host_gap_ms = 50
 no_discover_mirrors = true
 no_proxy = "nexus.corp,10.0.0.0/8,.local"
 resolve = ["nexus.corp:443:10.0.0.5"]
+dns_servers = ["10.0.0.53", "[fd00::53]:5353"]
+dns_search = ["corp.local"]
 
 [ecosystem_max_major]
 cargo = 2
@@ -351,6 +353,8 @@ npm = 5
 | `--no-proxy LIST` | Hosts/CIDRs reached directly, bypassing the proxy (`nexus.corp,10.0.0.0/8,.local`) |
 | `--proxy-all` | Proxy every host; disable the automatic LAN detection |
 | `--resolve HOST:PORT:IP` | Static IP for a direct connect (like `curl --resolve`); repeatable |
+| `--dns-server IP[:PORT]` | Custom DNS for direct connects; repeatable or comma separated (IPv6 in brackets, default port 53) |
+| `--dns-search DOMAIN` | Search suffix appended to short names on the direct path; comma separated |
 | `--ca-cert PEM` | Extra CA bundle for TLS (corporate CA) |
 | `--cargo-registry URL` | Cargo sparse registry (e.g. a Nexus Cargo proxy) |
 | `--nexus URL` | Discover mirrors from a Sonatype Nexus instance |
@@ -730,6 +734,22 @@ incremental: 12 reused, 0 scanned
   (like `curl --resolve`), e.g. `--resolve nexus.corp:443:10.0.0.5`; repeatable.
   An IP-literal target ignores it. The override also applies when the proxy
   endpoint itself is named. IPv6 literals may be bracketed (`[fd00::1]:443:…`).
+- `--dns-server IP[:PORT]` (repeatable or comma separated, IPv6 in brackets,
+  default port 53) sends lookups for **direct** targets to a custom resolver;
+  `--dns-search DOMAIN` appends suffixes to short names (`goproxy` →
+  `goproxy.corp.local`, then the bare name). `DEPS_WATCH_DNS` and
+  `DEPS_WATCH_DNS_SEARCH` fill the same slots when the flags are absent, then
+  `dns_servers`/`dns_search` from `.deps-watch.toml`; the CLI wins.
+  - The custom resolver applies only to the direct path. A proxied target is
+    resolved by the proxy (SOCKS5 domain / CONNECT), and the proxy endpoint
+    itself always uses the system resolver, so a broken DNS server can never
+    cut off egress.
+  - `NXDOMAIN` is terminal — there is no fallback to the system resolver. If no
+    configured server answers at all (transport failure/timeout), the system
+    resolver is used as a last resort.
+  - The resolver speaks plain DNS over UDP (two attempts per server, then the
+    next one), retries over TCP when the response is truncated, follows CNAMEs
+    and caches answers by TTL. A custom `hosts` file is bypassed.
 - `--cargo-registry URL` queries a cargo **sparse registry** (e.g. a Sonatype
   Nexus Cargo proxy, `sparse+https://…/repository/cargo-proxy/`) instead of the
   crates.io API.

@@ -11,6 +11,8 @@
 //! no_discover_mirrors = false
 //! no_proxy = "nexus.corp,10.0.0.0/8,.local"
 //! resolve = ["nexus.corp:443:10.0.0.5"]
+//! dns_servers = ["10.0.0.53", "[fd00::53]:5353"]
+//! dns_search = ["corp.local"]
 //!
 //! [ecosystem_max_major]
 //! cargo = 2
@@ -39,6 +41,10 @@ pub struct Config {
     pub no_proxy: Option<String>,
     /// Static `host:port -> ip` overrides, like `curl --resolve`.
     pub resolve: Vec<String>,
+    /// Custom DNS servers for direct connects (`IP[:port]`).
+    pub dns_servers: Vec<String>,
+    /// Search domains appended to short names on the direct path.
+    pub dns_search: Vec<String>,
 }
 
 #[derive(serde::Deserialize)]
@@ -57,6 +63,10 @@ struct Raw {
     no_proxy: Option<String>,
     #[serde(default)]
     resolve: Vec<String>,
+    #[serde(default)]
+    dns_servers: Vec<String>,
+    #[serde(default)]
+    dns_search: Vec<String>,
 }
 
 impl Config {
@@ -79,6 +89,8 @@ impl Config {
             no_discover_mirrors: raw.no_discover_mirrors,
             no_proxy: raw.no_proxy,
             resolve: raw.resolve,
+            dns_servers: raw.dns_servers,
+            dns_search: raw.dns_search,
         })
     }
 }
@@ -115,6 +127,17 @@ mod tests {
         assert_eq!(cfg.no_discover_mirrors, Some(true));
         assert_eq!(cfg.no_proxy.as_deref(), Some("nexus.corp,10.0.0.0/8"));
         assert_eq!(cfg.resolve, vec!["nexus.corp:443:10.0.0.5"]);
+    }
+
+    #[test]
+    fn parses_dns_settings() {
+        let cfg = Config::parse(
+            "dns_servers = [\"10.0.0.53\", \"[fd00::53]:5353\"]\ndns_search = [\"corp.local\"]\n",
+        )
+        .unwrap();
+        assert_eq!(cfg.dns_servers, vec!["10.0.0.53", "[fd00::53]:5353"]);
+        assert_eq!(cfg.dns_search, vec!["corp.local"]);
+        assert!(Config::parse("").unwrap().dns_servers.is_empty());
     }
 
     #[test]

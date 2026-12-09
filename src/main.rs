@@ -115,6 +115,10 @@ OPTIONS
   --proxy-all          proxy every host; disable automatic LAN detection
   --resolve HOST:PORT:IP  static IP for a direct connect (like curl --resolve);
                        repeatable, e.g. nexus.corp:443:10.0.0.5
+  --dns-server IP[:PORT]  custom DNS for direct connects (repeatable or comma
+                       separated; IPv6 in brackets; default port 53)
+  --dns-search DOMAIN     search suffix for short names (comma separated),
+                       e.g. corp.local
   --ca-cert PEM        extra CA bundle for TLS (corporate CA)
   --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
   --nexus URL          discover mirrors from a Sonatype Nexus instance
@@ -130,6 +134,8 @@ OPTIONS
 ENVIRONMENT
   HTTPS_PROXY / ALL_PROXY / HTTP_PROXY   proxy used when --proxy is absent
   NO_PROXY / no_proxy   hosts reached without the proxy (when --no-proxy is absent)
+  DEPS_WATCH_DNS        DNS servers for direct connects (when --dns-server is absent)
+  DEPS_WATCH_DNS_SEARCH search domains for short names (when --dns-search is absent)
 
 EXIT CODES
   0  success
@@ -375,6 +381,11 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
         }
     }
     None
+}
+
+/// A non-empty environment variable, if set.
+fn env_nonempty(name: &str) -> Option<String> {
+    std::env::var(name).ok().filter(|v| !v.trim().is_empty())
 }
 
 /// `NO_PROXY`/`no_proxy` from the environment, if set and non-empty.
@@ -1230,6 +1241,8 @@ fn main() {
         "--proxy",
         "--no-proxy",
         "--resolve",
+        "--dns-server",
+        "--dns-search",
         "--cargo-registry",
         "--nexus",
         "--ca-cert",
@@ -1278,6 +1291,8 @@ fn main() {
     let mut no_proxy_spec: Option<String> = None;
     let mut proxy_all = false;
     let mut resolve_specs: Vec<(String, u16, std::net::IpAddr)> = Vec::new();
+    let mut dns_server_specs: Vec<String> = Vec::new();
+    let mut dns_search_specs: Vec<String> = Vec::new();
     let mut cargo_registry: Option<String> = None;
     let mut nexus: Option<String> = None;
     let mut ca_cert: Option<String> = None;
@@ -1368,6 +1383,21 @@ fn main() {
                     Err(e) => eprintln!("hint: bad --resolve ({e}); ignoring"),
                 },
                 None => eprintln!("hint: --resolve expects host:port:ip; ignoring"),
+            },
+            "--dns-server" => match next_value(&args, &mut i) {
+                Some(v) => {
+                    for spec in v.split(',') {
+                        let spec = spec.trim();
+                        if !spec.is_empty() {
+                            dns_server_specs.push(spec.to_string());
+                        }
+                    }
+                }
+                None => eprintln!("hint: --dns-server expects IP[:port]; ignoring"),
+            },
+            "--dns-search" => match next_value(&args, &mut i) {
+                Some(v) => dns_search_specs.extend(deps_watch::dns::parse_dns_search(v)),
+                None => eprintln!("hint: --dns-search expects a domain; ignoring"),
             },
             "--cargo-registry" => match next_value(&args, &mut i) {
                 Some(v) => cargo_registry = Some(v.to_string()),
@@ -1605,6 +1635,39 @@ fn main() {
     for (host, port, ip) in &resolve_specs {
         deps_watch::http::add_resolve(host, *port, *ip);
     }
+
+    // Custom DNS for direct connects: CLI wins over the environment, which
+    // wins over the project config, per list.
+    let dns_servers = if !dns_server_specs.is_empty() {
+        dns_server_specs.clone()
+    } else if let Some(v) = env_nonempty("DEPS_WATCH_DNS") {
+        v.split(',')
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .collect()
+    } else {
+        cfg.dns_servers.clone()
+    };
+    let dns_search = if !dns_search_specs.is_empty() {
+        dns_search_specs.clone()
+    } else if let Some(v) = env_nonempty("DEPS_WATCH_DNS_SEARCH") {
+        deps_watch::dns::parse_dns_search(&v)
+    } else {
+        cfg.dns_search.clone()
+    };
+    let mut dns_cfg = deps_watch::dns::DnsConfig::default();
+    for spec in &dns_servers {
+        match deps_watch::dns::parse_dns_server(spec) {
+            Ok(addr) => dns_cfg.servers.push(addr),
+            Err(e) => eprintln!("hint: bad DNS server ({e}); ignoring"),
+        }
+    }
+    for spec in &dns_search {
+        dns_cfg
+            .search
+            .extend(deps_watch::dns::parse_dns_search(spec));
+    }
+    deps_watch::http::set_dns(dns_cfg);
 
     if proxy.is_none() {
         proxy = proxy_from_env();

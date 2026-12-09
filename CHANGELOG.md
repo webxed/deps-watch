@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.55.0 - 2026-12-09
+Custom DNS resolver for the direct path.
+
+- `--dns-server IP[:PORT]` (repeatable or comma separated; IPv6 in brackets,
+  default port 53) and `--dns-search DOMAIN` route lookups for **direct**
+  targets to a custom resolver, with `dns_servers`/`dns_search` in
+  `.deps-watch.toml` and `DEPS_WATCH_DNS`/`DEPS_WATCH_DNS_SEARCH` as fallbacks;
+  the CLI wins.
+- The resolver speaks DNS over UDP with a TCP retry on truncation, follows
+  CNAME chains, caches answers by TTL, and applies the search list to short
+  names (search domains first, then the bare name).
+- A proxied target is still resolved by the proxy, and the proxy endpoint always
+  uses the system resolver, so a broken DNS server cannot cut off egress.
+  `NXDOMAIN` is terminal; the system resolver is only a fallback when no
+  configured server answers at all.
+- The resolver configuration is part of the incremental-state signature.
+
 ## 1.54.0 - 2026-12-09
 Static `host:port -> IP` overrides for the direct path.
 

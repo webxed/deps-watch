@@ -311,6 +311,8 @@ host_gap_ms = 50
 no_discover_mirrors = true
 no_proxy = "nexus.corp,10.0.0.0/8,.local"
 resolve = ["nexus.corp:443:10.0.0.5"]
+dns_servers = ["10.0.0.53", "[fd00::53]:5353"]
+dns_search = ["corp.local"]
 
 [ecosystem_max_major]
 cargo = 2
@@ -352,6 +354,8 @@ npm = 5
 | `--no-proxy LIST` | Хосты/CIDR напрямую, мимо прокси (`nexus.corp,10.0.0.0/8,.local`) |
 | `--proxy-all` | Проксировать всё; отключить авто-детект локальной сети |
 | `--resolve HOST:PORT:IP` | Статический IP для direct-соединения (как `curl --resolve`); повторяемо |
+| `--dns-server IP[:PORT]` | Свой DNS для direct-соединений; повторяемо или через запятую (IPv6 в скобках, порт по умолчанию 53) |
+| `--dns-search DOMAIN` | Суффикс поиска для коротких имён на direct-пути; через запятую |
 | `--ca-cert PEM` | Доп. CA-бандл для TLS (корпоративный CA) |
 | `--cargo-registry URL` | Cargo sparse-реестр (например, Nexus Cargo proxy) |
 | `--nexus URL` | Автоподхват мироров из Nexus |
@@ -727,6 +731,21 @@ incremental: 12 reused, 0 scanned
   `curl --resolve`), например `--resolve nexus.corp:443:10.0.0.5`; повторяемо.
   Для цели-IP-литерала не применяется. Оверрайд действует и когда именем задан
   сам прокси-эндпоинт. IPv6-литералы можно брать в скобки (`[fd00::1]:443:…`).
+- `--dns-server IP[:PORT]` (повторяемо или через запятую, IPv6 в скобках, порт по
+  умолчанию 53) отправляет запросы для direct-целей в свой resolver;
+  `--dns-search DOMAIN` добавляет суффиксы к коротким именам (`goproxy` →
+  `goproxy.corp.local`, затем bare-имя). Если флагов нет — те же списки берутся
+  из `DEPS_WATCH_DNS`/`DEPS_WATCH_DNS_SEARCH`, затем из `dns_servers`/`dns_search`
+  в `.deps-watch.toml`; CLI важнее всего.
+  - Свой resolver действует только на direct-путь. Цель за прокси резолвит сам
+    прокси (SOCKS5 domain / CONNECT), а адрес прокси-эндпоинта всегда ищется
+    системным resolver — сломанный DNS не может отрезать egress.
+  - `NXDOMAIN` терминален: фолбэка на системный resolver нет. Фолбэк включается
+    только если ни один из заданных серверов вообще не ответил
+    (transport/таймаут).
+  - Протокол — обычный DNS поверх UDP (две попытки на сервер, затем следующий),
+    при truncated-ответе повтор по TCP; CNAME разворачиваются, ответы кэшируются
+    по TTL. Свой `hosts`-файл такой резолвер обходит.
 - `--cargo-registry URL` — cargo-**sparse**-мирор (например, Sonatype Nexus Cargo
   proxy, `sparse+https://…/repository/cargo-proxy/`) вместо API crates.io.
 - `--nexus URL` — читает REST API Nexus (`GET /service/rest/v1/repositories`) и

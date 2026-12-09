@@ -12,6 +12,7 @@ pub mod cargo_config;
 pub mod changelog;
 pub mod config;
 pub mod delta;
+pub mod dns;
 pub mod export;
 pub mod html;
 pub mod http;

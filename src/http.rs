@@ -292,6 +292,16 @@ pub fn set_proxy_all(on: bool) {
     PROXY_ALL.store(on, Ordering::Relaxed);
 }
 
+/// Custom resolver for the direct path (`--dns-server` / `--dns-search`).
+/// `None` means "use the system resolver".
+static DNS: Mutex<Option<crate::dns::DnsConfig>> = Mutex::new(None);
+
+/// Replace the custom DNS resolver. A config without servers disables it.
+pub fn set_dns(cfg: crate::dns::DnsConfig) {
+    let mut slot = DNS.lock().unwrap();
+    *slot = cfg.is_active().then_some(cfg);
+}
+
 /// Static `host:port -> IP` overrides (`--resolve`), applied before the system
 /// resolver. IP-literal targets ignore it.
 static RESOLVE: std::sync::LazyLock<Mutex<HashMap<(String, u16), IpAddr>>> =
@@ -541,7 +551,13 @@ pub fn proxy_signature() -> String {
         parts.sort();
         parts.join(",")
     };
-    format!("{base}|bypass:{bypass}|lane:{lane}|resolve:{resolve}")
+    let dns = DNS
+        .lock()
+        .unwrap()
+        .as_ref()
+        .map(crate::dns::DnsConfig::signature)
+        .unwrap_or_else(|| "none".to_string());
+    format!("{base}|bypass:{bypass}|lane:{lane}|resolve:{resolve}|dns:{dns}")
 }
 /// Did this error come from the network layer rather than from the server's
 /// answer about a specific package?
@@ -602,7 +618,7 @@ pub fn set_timeout_secs(secs: u64) {
     TIMEOUT_SECS.store(secs.max(1), Ordering::Relaxed);
 }
 
-fn timeout() -> Duration {
+pub(crate) fn timeout() -> Duration {
     let secs = TL_TIMEOUT
         .with(|t| t.get())
         .unwrap_or_else(|| TIMEOUT_SECS.load(Ordering::Relaxed));
@@ -713,29 +729,75 @@ fn base64(input: &str) -> String {
     out
 }
 
+/// Resolve a **direct** target: IP literal, then `--resolve`, then the custom
+/// DNS resolver (when configured), then the system resolver.
 fn resolve_target(host: &str, port: u16) -> Result<Vec<SocketAddr>, String> {
+    let name = normalize_host(host);
     // An IP literal is used as-is; `--resolve` only maps names.
-    if let Ok(ip) = normalize_host(host).parse::<IpAddr>() {
+    if let Ok(ip) = name.parse::<IpAddr>() {
         return Ok(vec![SocketAddr::new(ip, port)]);
     }
-    if let Some(ip) = resolve_override(host, port) {
+    if let Some(ip) = resolve_override(&name, port) {
         return Ok(vec![SocketAddr::new(ip, port)]);
     }
-    let mut addresses: Vec<SocketAddr> = (host, port)
+    let dns = DNS.lock().unwrap().clone();
+    if let Some(cfg) = dns {
+        match crate::dns::resolve(&name, &cfg.servers, &cfg.search) {
+            Ok(addrs) => {
+                if addrs.is_empty() {
+                    return Err(format!("dns {host}: no address"));
+                }
+                return Ok(sort_ipv4_first(
+                    addrs
+                        .into_iter()
+                        .map(|ip| SocketAddr::new(ip, port))
+                        .collect(),
+                ));
+            }
+            // The name does not exist at the custom server: terminal, no
+            // fallback to the system resolver.
+            Err(crate::dns::DnsError::NotFound) => {
+                return Err(format!("dns {host}: name not found"));
+            }
+            // The server was unreachable: fall back to the system resolver.
+            Err(crate::dns::DnsError::Transport(_)) => {}
+        }
+    }
+    system_resolve(host, port)
+}
+
+/// Resolve a **proxy endpoint**: system resolver only, so a custom DNS server
+/// can never break the egress path.
+fn resolve_target_system(host: &str, port: u16) -> Result<Vec<SocketAddr>, String> {
+    let name = normalize_host(host);
+    if let Ok(ip) = name.parse::<IpAddr>() {
+        return Ok(vec![SocketAddr::new(ip, port)]);
+    }
+    if let Some(ip) = resolve_override(&name, port) {
+        return Ok(vec![SocketAddr::new(ip, port)]);
+    }
+    system_resolve(host, port)
+}
+
+fn system_resolve(host: &str, port: u16) -> Result<Vec<SocketAddr>, String> {
+    let addresses: Vec<SocketAddr> = (host, port)
         .to_socket_addrs()
         .map_err(|e| format!("dns {host}: {e}"))?
         .collect();
     if addresses.is_empty() {
         return Err(format!("no address for {host}"));
     }
-    // Prefer IPv4: a host whose AAAA entry is unreachable (a broken IPv6 route)
-    // otherwise burns the whole connect timeout before the A record is tried.
-    addresses.sort_by_key(|addr| !addr.is_ipv4());
-    Ok(addresses)
+    Ok(sort_ipv4_first(addresses))
 }
 
-fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
-    let addresses = resolve_target(host, port)?;
+/// Prefer IPv4: a host whose AAAA entry is unreachable (a broken IPv6 route)
+/// otherwise burns the whole connect timeout before the A record is tried.
+fn sort_ipv4_first(mut addresses: Vec<SocketAddr>) -> Vec<SocketAddr> {
+    addresses.sort_by_key(|addr| !addr.is_ipv4());
+    addresses
+}
+
+fn connect_addrs(host: &str, port: u16, addresses: Vec<SocketAddr>) -> Result<TcpStream, String> {
     let mut last = format!("no usable address for {host}:{port}");
     for addr in addresses {
         match TcpStream::connect_timeout(&addr, timeout()) {
@@ -748,6 +810,16 @@ fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
         }
     }
     Err(last)
+}
+
+fn tcp_connect(host: &str, port: u16) -> Result<TcpStream, String> {
+    let addresses = resolve_target(host, port)?;
+    connect_addrs(host, port, addresses)
+}
+
+fn tcp_connect_system(host: &str, port: u16) -> Result<TcpStream, String> {
+    let addresses = resolve_target_system(host, port)?;
+    connect_addrs(host, port, addresses)
 }
 
 fn rustls_conn(host: &str) -> Result<rustls::ClientConnection, String> {
@@ -830,13 +902,13 @@ fn connect_via_proxy(
 ) -> Result<Underlying, String> {
     match proxy {
         Proxy::Http { host, port, auth } => {
-            let mut sock = tcp_connect(host, *port)?;
+            let mut sock = tcp_connect_system(host, *port)?;
             http_connect(&mut sock, auth.as_ref(), target_host, target_port)?;
             read_connect_ok(&mut sock)?;
             Ok(Underlying::Direct(sock))
         }
         Proxy::Https { host, port, auth } => {
-            let mut sock = tcp_connect(host, *port)?;
+            let mut sock = tcp_connect_system(host, *port)?;
             let mut conn = rustls_conn(host)?;
             {
                 let mut tls = rustls::Stream::new(&mut conn, &mut sock);
@@ -849,12 +921,12 @@ fn connect_via_proxy(
             })
         }
         Proxy::Socks5 { host, port, auth } => {
-            let mut sock = tcp_connect(host, *port)?;
+            let mut sock = tcp_connect_system(host, *port)?;
             socks5(&mut sock, auth.as_ref(), target_host, target_port)?;
             Ok(Underlying::Direct(sock))
         }
         Proxy::Socks4 { host, port } => {
-            let mut sock = tcp_connect(host, *port)?;
+            let mut sock = tcp_connect_system(host, *port)?;
             socks4a(&mut sock, target_host, target_port)?;
             Ok(Underlying::Direct(sock))
         }
@@ -1895,6 +1967,7 @@ mod tests {
         set_proxy(None);
         set_bypass(Bypass::default());
         set_proxy_all(false);
+        set_dns(crate::dns::DnsConfig::default());
         RESOLVE.lock().unwrap().clear();
     }
 
@@ -2072,6 +2145,50 @@ mod tests {
         reset_http_globals();
         let base = proxy_signature();
         add_resolve("nexus.corp", 443, "10.0.0.5".parse().unwrap());
+        assert_ne!(base, proxy_signature());
+        reset_http_globals();
+    }
+
+    #[test]
+    fn static_resolve_wins_over_custom_dns() {
+        let _guard = ROUTE_LOCK.lock().unwrap();
+        reset_http_globals();
+        let ip: IpAddr = "10.5.5.5".parse().unwrap();
+        add_resolve("db.internal", 5432, ip);
+        // The custom server is unreachable; the override must short-circuit it.
+        set_dns(crate::dns::DnsConfig {
+            servers: vec!["127.0.0.1:1".parse().unwrap()],
+            search: Vec::new(),
+        });
+        let addrs = resolve_target("db.internal", 5432).unwrap();
+        assert_eq!(addrs, vec![SocketAddr::new(ip, 5432)]);
+        reset_http_globals();
+    }
+
+    #[test]
+    fn custom_dns_transport_failure_falls_back_to_system() {
+        let _guard = ROUTE_LOCK.lock().unwrap();
+        reset_http_globals();
+        set_thread_timeout(Some(1));
+        set_dns(crate::dns::DnsConfig {
+            servers: vec!["127.0.0.1:1".parse().unwrap()],
+            search: Vec::new(),
+        });
+        let addrs = resolve_target("localhost", 80).unwrap();
+        assert!(!addrs.is_empty());
+        set_thread_timeout(None);
+        reset_http_globals();
+    }
+
+    #[test]
+    fn proxy_signature_tracks_dns() {
+        let _guard = ROUTE_LOCK.lock().unwrap();
+        reset_http_globals();
+        let base = proxy_signature();
+        set_dns(crate::dns::DnsConfig {
+            servers: vec!["10.0.0.53:53".parse().unwrap()],
+            search: vec!["corp.local".to_string()],
+        });
         assert_ne!(base, proxy_signature());
         reset_http_globals();
     }
