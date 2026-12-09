@@ -309,6 +309,7 @@ max_major = 10
 deny_license = "GPL-3.0, AGPL-3.0"
 host_gap_ms = 50
 no_discover_mirrors = true
+no_proxy = "nexus.corp,10.0.0.0/8,.local"
 
 [ecosystem_max_major]
 cargo = 2
@@ -347,6 +348,8 @@ npm = 5
 | `--timeout SECS` | Таймаут одного запроса, connect+read+write (по умолчанию 20) |
 | `--max-time SECS` | Мягкий общий дедлайн (проверяется между задачами); остаток работы обрезается (exit 3) |
 | `--proxy URL` | Прокси: `socks5://`, `socks4a://`, `http://`, `https://`; логин/пароль в URL |
+| `--no-proxy LIST` | Хосты/CIDR напрямую, мимо прокси (`nexus.corp,10.0.0.0/8,.local`) |
+| `--proxy-all` | Проксировать всё; отключить авто-детект локальной сети |
 | `--ca-cert PEM` | Доп. CA-бандл для TLS (корпоративный CA) |
 | `--cargo-registry URL` | Cargo sparse-реестр (например, Nexus Cargo proxy) |
 | `--nexus URL` | Автоподхват мироров из Nexus |
@@ -707,6 +710,17 @@ incremental: 12 reused, 0 scanned
 - `--proxy URL` — исходящий прокси SOCKS5 / SOCKS4a / HTTP / HTTPS (CONNECT) для
   всех HTTPS-запросов; логин/пароль в URL (`socks5://user:pass@host:1080`). Без
   `--proxy` берутся `HTTPS_PROXY`, `ALL_PROXY`, `HTTP_PROXY`.
+- Локальные ресурсы идут **мимо** прокси. Авто-детект оставляет напрямую
+  односегментные хосты (`nexus`, `goproxy`), имена с суффиксами
+  `.local`/`.internal`/`.intranet`/`.lan`/`.corp`/`.home` и loopback/частные/
+  link-local адреса. База `--cargo-registry`, все мироры из `--nexus` и приёмник
+  `--metrics-push` регистрируются автоматически.
+- `--no-proxy LIST` — явные правила bypass (`nexus.corp`, `10.0.0.0/8`, `.local`,
+  `*.example.com`, `registry.local:8443` или `*` для всего). Если `--no-proxy` нет,
+  берутся `NO_PROXY`/`no_proxy`, затем ключ `no_proxy` из `.deps-watch.toml`;
+  список из CLI побеждает оба.
+- `--proxy-all` — проксировать всё, отключив авто-детект локальной сети; явные
+  правила `--no-proxy` продолжают действовать.
 - `--cargo-registry URL` — cargo-**sparse**-мирор (например, Sonatype Nexus Cargo
   proxy, `sparse+https://…/repository/cargo-proxy/`) вместо API crates.io.
 - `--nexus URL` — читает REST API Nexus (`GET /service/rest/v1/repositories`) и

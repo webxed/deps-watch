@@ -34,11 +34,19 @@ fn breaks_mirror(err: &str) -> bool {
 
 /// Use a cargo sparse registry (e.g. a Nexus Cargo proxy) instead of crates.io.
 pub fn set_cargo_registry(url: Option<String>) {
-    *CARGO_REGISTRY.lock().unwrap() = url.map(|u| u.trim_end_matches('/').to_string());
+    let url = url.map(|u| u.trim_end_matches('/').to_string());
+    if let Some(base) = &url {
+        // A configured registry is in-contour infra: keep it off the proxy.
+        crate::http::add_bypass_url(base);
+    }
+    *CARGO_REGISTRY.lock().unwrap() = url;
 }
 
 /// Install per-ecosystem mirror base URLs (e.g. from Nexus discovery).
 pub fn set_mirrors(map: HashMap<String, String>) {
+    for base in map.values() {
+        crate::http::add_bypass_url(base);
+    }
     *MIRRORS.lock().unwrap() = map;
 }
 

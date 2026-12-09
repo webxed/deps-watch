@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.53.0 - 2026-12-09
+Keep local resources off the egress proxy.
+
+- `--no-proxy LIST` bypasses the proxy for matching hosts and CIDRs
+  (`nexus.corp`, `10.0.0.0/8`, `.local`, `*.example.com`, `registry.local:8443`,
+  `*` for everything). `NO_PROXY`/`no_proxy` are honoured when the flag is
+  absent, then `no_proxy` from the config file; the CLI list wins.
+- Zero-config detection keeps single-label hosts, `.local`/`.internal`/`.lan`/
+  `.corp`/`.home` names and loopback/private/link-local addresses on the direct
+  path. The `--cargo-registry` base, adopted Nexus mirrors and the
+  `--metrics-push` sink are registered automatically.
+- `--proxy-all` disables the automatic detection while explicit rules still
+  apply.
+- The connection-pool key now includes the chosen route (direct vs proxy), and
+  the incremental-state signature includes the bypass rules and lane.
+
 ## 1.52.1 - 2026-12-09
 HTTPS URLs keep their explicit port.
 

@@ -110,6 +110,9 @@ OPTIONS
                        remaining work is truncated (exit 3)
   --proxy URL          egress proxy: socks5://, socks4a://, http://, https://
                        credentials inline: socks5://user:pass@host:1080
+  --no-proxy LIST      hosts reached directly, bypassing the proxy:
+                       nexus.corp,10.0.0.0/8,.local,*.example.com:8443
+  --proxy-all          proxy every host; disable automatic LAN detection
   --ca-cert PEM        extra CA bundle for TLS (corporate CA)
   --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
   --nexus URL          discover mirrors from a Sonatype Nexus instance
@@ -124,6 +127,7 @@ OPTIONS
 
 ENVIRONMENT
   HTTPS_PROXY / ALL_PROXY / HTTP_PROXY   proxy used when --proxy is absent
+  NO_PROXY / no_proxy   hosts reached without the proxy (when --no-proxy is absent)
 
 EXIT CODES
   0  success
@@ -366,6 +370,18 @@ fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
             && let Ok(p) = deps_watch::http::parse_proxy(&v)
         {
             return Some(p);
+        }
+    }
+    None
+}
+
+/// `NO_PROXY`/`no_proxy` from the environment, if set and non-empty.
+fn no_proxy_from_env() -> Option<String> {
+    for var in ["NO_PROXY", "no_proxy"] {
+        if let Ok(v) = std::env::var(var)
+            && !v.trim().is_empty()
+        {
+            return Some(v);
         }
     }
     None
@@ -1210,6 +1226,7 @@ fn main() {
         "--cache-ttl",
         "--cache-dir",
         "--proxy",
+        "--no-proxy",
         "--cargo-registry",
         "--nexus",
         "--ca-cert",
@@ -1255,6 +1272,8 @@ fn main() {
     let mut timeout_secs = 20u64;
     let mut max_time_secs = 0u64;
     let mut proxy: Option<deps_watch::http::Proxy> = None;
+    let mut no_proxy_spec: Option<String> = None;
+    let mut proxy_all = false;
     let mut cargo_registry: Option<String> = None;
     let mut nexus: Option<String> = None;
     let mut ca_cert: Option<String> = None;
@@ -1334,6 +1353,11 @@ fn main() {
                     "hint: --proxy expects a URL (socks5://, socks4a://, http://, https://); ignoring"
                 ),
             },
+            "--no-proxy" => match next_value(&args, &mut i) {
+                Some(v) => no_proxy_spec = Some(v.to_string()),
+                None => eprintln!("hint: --no-proxy expects a host list; ignoring"),
+            },
+            "--proxy-all" => proxy_all = true,
             "--cargo-registry" => match next_value(&args, &mut i) {
                 Some(v) => cargo_registry = Some(v.to_string()),
                 None => eprintln!("hint: --cargo-registry expects a URL; ignoring"),
@@ -1545,6 +1569,22 @@ fn main() {
         std::process::exit(2);
     }
 
+    // Resolve the bypass list: CLI wins over the environment, which wins over
+    // the project config. Automatic LAN detection stays on unless --proxy-all.
+    let bypass_spec = no_proxy_spec
+        .or_else(no_proxy_from_env)
+        .or_else(|| cfg.no_proxy.clone().filter(|s| !s.is_empty()));
+    if let Some(spec) = bypass_spec {
+        match deps_watch::http::Bypass::parse(&spec) {
+            Ok(bypass) => deps_watch::http::set_bypass(bypass),
+            Err(e) => eprintln!("hint: bad no-proxy list ({e}); using automatic LAN detection"),
+        }
+    }
+    deps_watch::http::set_proxy_all(proxy_all);
+    if let Some(url) = metrics_push.as_deref() {
+        deps_watch::http::add_bypass_url(url);
+    }
+
     if proxy.is_none() {
         proxy = proxy_from_env();
     }
@@ -1559,6 +1599,8 @@ fn main() {
     }
     deps_watch::registry::set_cargo_registry(cargo_registry);
     if let Some(url) = nexus {
+        // Reach the Nexus endpoint directly; its mirrors are registered below.
+        deps_watch::http::add_bypass_url(&url);
         match deps_watch::nexus::discover(&url) {
             Ok(repos) => {
                 let mirrors = deps_watch::nexus::mirrors(&repos);

@@ -6,8 +6,8 @@
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::io::{Read, Write};
-use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::net::{IpAddr, SocketAddr, TcpStream, ToSocketAddrs};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread;
 use std::time::Duration;
@@ -139,16 +139,341 @@ pub enum Proxy {
 
 static PROXY: Mutex<Option<Proxy>> = Mutex::new(None);
 
-/// Signature of the configured egress proxy (scheme/host/port only — never the
-/// credentials), used to key the incremental state cache by egress path.
+/// Hosts that stay off the egress proxy (LAN mirrors, metrics sinks).
+///
+/// Rules follow `NO_PROXY`: `example.com` also matches `*.example.com`, a
+/// leading dot or `*.` is accepted, `host:port` pins the port, and IP literals
+/// or CIDR blocks match by address. `*` bypasses the proxy entirely.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Bypass {
+    all: bool,
+    rules: Vec<BypassRule>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum BypassRule {
+    /// Host and every subdomain.
+    Suffix(String),
+    /// Host and every subdomain on one port.
+    SuffixPort(String, u16),
+    /// IP literal or CIDR block.
+    Cidr(IpAddr, u8),
+}
+
+impl Bypass {
+    /// Parse a comma/whitespace separated bypass list.
+    pub fn parse(spec: &str) -> Result<Self, String> {
+        let mut bypass = Self::default();
+        for token in spec.split(|c: char| c == ',' || c.is_whitespace()) {
+            if !token.is_empty() {
+                bypass.push_token(token)?;
+            }
+        }
+        Ok(bypass)
+    }
+
+    /// Register a host (and any subdomain) discovered from a configured source.
+    pub fn add_host(&mut self, host: &str) {
+        let host = normalize_host(host);
+        if host.is_empty() {
+            return;
+        }
+        let rule = cidr(&host)
+            .ok()
+            .flatten()
+            .unwrap_or(BypassRule::Suffix(host));
+        if !self.rules.contains(&rule) {
+            self.rules.push(rule);
+        }
+    }
+
+    /// Register the host of an absolute URL, ignoring scheme, userinfo and path.
+    pub fn add_url(&mut self, url: &str) {
+        let Some((_, rest)) = url.split_once("://") else {
+            return;
+        };
+        let authority = rest.split('/').next().unwrap_or(rest);
+        let authority = authority
+            .rsplit_once('@')
+            .map(|(_, host)| host)
+            .unwrap_or(authority);
+        let host = match authority.rsplit_once(':') {
+            Some((host, port)) if port.parse::<u16>().is_ok() => host,
+            _ => authority,
+        };
+        self.add_host(host);
+    }
+
+    fn push_token(&mut self, token: &str) -> Result<(), String> {
+        if token == "*" {
+            self.all = true;
+            return Ok(());
+        }
+        let (host, port) = split_bypass_port(token)?;
+        let host = normalize_host(&host);
+        if host.is_empty() {
+            return Err(format!("empty host in {token:?}"));
+        }
+        let block = cidr(&host)?;
+        let rule = match (block, port) {
+            (Some(_), Some(_)) => {
+                return Err(format!("CIDR with a port is not supported: {token}"));
+            }
+            (Some(rule), None) => rule,
+            (None, Some(port)) => BypassRule::SuffixPort(host, port),
+            (None, None) => BypassRule::Suffix(host),
+        };
+        if !self.rules.contains(&rule) {
+            self.rules.push(rule);
+        }
+        Ok(())
+    }
+
+    fn matches(&self, host: &str, port: u16) -> bool {
+        if self.all {
+            return true;
+        }
+        let host = normalize_host(host);
+        let ip = host.parse::<IpAddr>().ok();
+        self.rules.iter().any(|rule| match rule {
+            BypassRule::Suffix(suffix) => host_matches(&host, suffix),
+            BypassRule::SuffixPort(suffix, rule_port) => {
+                *rule_port == port && host_matches(&host, suffix)
+            }
+            BypassRule::Cidr(net, prefix) => ip.is_some_and(|ip| cidr_contains(*net, *prefix, ip)),
+        })
+    }
+
+    /// Canonical, order-independent form used to key the incremental state.
+    pub fn signature(&self) -> String {
+        if self.all {
+            return "*".to_string();
+        }
+        let mut parts: Vec<String> = self
+            .rules
+            .iter()
+            .map(|rule| match rule {
+                BypassRule::Suffix(host) => format!("d:{host}"),
+                BypassRule::SuffixPort(host, port) => format!("p:{host}:{port}"),
+                BypassRule::Cidr(ip, prefix) => format!("n:{ip}/{prefix}"),
+            })
+            .collect();
+        parts.sort();
+        parts.join(",")
+    }
+}
+
+/// The explicit bypass list, plus hosts learned from configured local sources.
+static BYPASS: Mutex<Bypass> = Mutex::new(Bypass {
+    all: false,
+    rules: Vec::new(),
+});
+/// When set (`--proxy-all`), skip the automatic LAN detection; explicit rules
+/// still apply.
+static PROXY_ALL: AtomicBool = AtomicBool::new(false);
+
+/// Replace the bypass list.
+pub fn set_bypass(bypass: Bypass) {
+    *BYPASS.lock().unwrap() = bypass;
+}
+
+/// Add a host that must be reached directly.
+pub fn add_bypass_host(host: &str) {
+    BYPASS.lock().unwrap().add_host(host);
+}
+
+/// Add the host of a configured source URL (Nexus, cargo registry, metrics sink).
+pub fn add_bypass_url(url: &str) {
+    BYPASS.lock().unwrap().add_url(url);
+}
+
+/// Disable the automatic LAN detection (`--proxy-all`).
+pub fn set_proxy_all(on: bool) {
+    PROXY_ALL.store(on, Ordering::Relaxed);
+}
+
+/// Choose the egress route for one request. Explicit rules always win; the
+/// automatic LAN rule can be turned off with `proxy_all`.
+fn route(
+    proxy: Option<Proxy>,
+    bypass: &Bypass,
+    proxy_all: bool,
+    host: &str,
+    port: u16,
+) -> Option<Proxy> {
+    if bypass.all || bypass.matches(host, port) || (!proxy_all && is_local_host(host)) {
+        None
+    } else {
+        proxy
+    }
+}
+
+fn proxy_for(host: &str, port: u16) -> Option<Proxy> {
+    // Lock order is PROXY then BYPASS, matching `proxy_signature`.
+    let proxy = proxy();
+    let bypass = BYPASS.lock().unwrap();
+    route(
+        proxy,
+        &bypass,
+        PROXY_ALL.load(Ordering::Relaxed),
+        host,
+        port,
+    )
+}
+
+/// Strip `*.`, a leading dot, IPv6 brackets and a trailing root dot; fold case.
+fn normalize_host(host: &str) -> String {
+    let host = host.trim();
+    let host = host.strip_prefix("*.").unwrap_or(host);
+    let host = host.strip_prefix('.').unwrap_or(host);
+    let host = host.strip_prefix('[').unwrap_or(host);
+    let host = host.strip_suffix(']').unwrap_or(host);
+    host.trim_end_matches('.').to_ascii_lowercase()
+}
+
+fn host_matches(host: &str, suffix: &str) -> bool {
+    host == suffix || host.ends_with(&format!(".{suffix}"))
+}
+
+/// Split an optional `:port` from a bypass token. A bare IPv6 literal carries
+/// no port; with one it must be bracketed (`[::1]:8443`).
+fn split_bypass_port(token: &str) -> Result<(String, Option<u16>), String> {
+    if let Some(rest) = token.strip_prefix('[') {
+        let Some((inner, tail)) = rest.split_once(']') else {
+            return Err(format!("bad IPv6 literal: {token}"));
+        };
+        if inner.parse::<IpAddr>().is_err() {
+            return Err(format!("bad IPv6 literal: {token}"));
+        }
+        return match tail {
+            "" => Ok((inner.to_string(), None)),
+            tail => match tail.strip_prefix(':').and_then(|p| p.parse::<u16>().ok()) {
+                Some(port) => Ok((inner.to_string(), Some(port))),
+                None => Err(format!("bad port in {token:?}")),
+            },
+        };
+    }
+    if token.parse::<IpAddr>().is_ok() {
+        return Ok((token.to_string(), None));
+    }
+    match token.rsplit_once(':') {
+        Some((host, port)) => {
+            if host.contains(':') {
+                // IPv6 CIDR such as `fd00::/8`.
+                return Ok((token.to_string(), None));
+            }
+            match port.parse::<u16>() {
+                Ok(port) => Ok((host.to_string(), Some(port))),
+                Err(_) => Err(format!("bad port in {token:?}")),
+            }
+        }
+        None => Ok((token.to_string(), None)),
+    }
+}
+
+/// Parse an IP literal or CIDR block.
+fn cidr(token: &str) -> Result<Option<BypassRule>, String> {
+    if let Some((addr, prefix)) = token.split_once('/') {
+        let ip: IpAddr = addr.parse().map_err(|_| format!("bad CIDR: {token}"))?;
+        let prefix: u8 = prefix
+            .parse()
+            .map_err(|_| format!("bad CIDR prefix: {token}"))?;
+        let max = if ip.is_ipv4() { 32 } else { 128 };
+        if prefix > max {
+            return Err(format!("CIDR prefix out of range: {token}"));
+        }
+        return Ok(Some(BypassRule::Cidr(ip, prefix)));
+    }
+    Ok(token
+        .parse::<IpAddr>()
+        .ok()
+        .map(|ip| BypassRule::Cidr(ip, if ip.is_ipv4() { 32 } else { 128 })))
+}
+
+fn cidr_contains(net: IpAddr, prefix: u8, ip: IpAddr) -> bool {
+    match (net, ip) {
+        (IpAddr::V4(net), IpAddr::V4(ip)) => {
+            let mask = if prefix == 0 {
+                0
+            } else {
+                u32::MAX << (32 - u32::from(prefix))
+            };
+            (u32::from(net) & mask) == (u32::from(ip) & mask)
+        }
+        (IpAddr::V6(net), IpAddr::V6(ip)) => {
+            let mask = if prefix == 0 {
+                0
+            } else {
+                u128::MAX << (128 - u32::from(prefix))
+            };
+            (u128::from(net) & mask) == (u128::from(ip) & mask)
+        }
+        _ => false,
+    }
+}
+
+/// Zero-config LAN detection: loopback/RFC1918/link-local addresses, single
+/// label hosts (`nexus`, `goproxy`) and common internal suffixes.
+fn is_local_host(host: &str) -> bool {
+    let host = normalize_host(host);
+    if host.is_empty() {
+        return false;
+    }
+    if let Ok(ip) = host.parse::<IpAddr>() {
+        return is_local_ip(ip);
+    }
+    if host == "localhost" || !host.contains('.') {
+        return true;
+    }
+    const SUFFIXES: &[&str] = &[
+        ".local",
+        ".internal",
+        ".intranet",
+        ".lan",
+        ".corp",
+        ".home",
+        ".localdomain",
+    ];
+    SUFFIXES.iter().any(|suffix| host.ends_with(suffix))
+}
+
+fn is_local_ip(ip: IpAddr) -> bool {
+    match ip {
+        IpAddr::V4(v4) => {
+            let octets = v4.octets();
+            v4.is_loopback()
+                || v4.is_private()
+                || v4.is_link_local()
+                || v4.is_unspecified()
+                || v4.is_broadcast()
+                || (octets[0] == 100 && (64..=127).contains(&octets[1]))
+        }
+        IpAddr::V6(v6) => {
+            v6.is_loopback()
+                || v6.is_unspecified()
+                || v6.is_unique_local()
+                || v6.is_unicast_link_local()
+        }
+    }
+}
+
+/// Signature of the configured egress path (scheme/host/port plus bypass rules,
+/// never the credentials), used to key the incremental state cache.
 pub fn proxy_signature() -> String {
-    match PROXY.lock().unwrap().as_ref() {
+    let base = match PROXY.lock().unwrap().as_ref() {
         None => "none".to_string(),
         Some(Proxy::Http { host, port, .. }) => format!("http://{host}:{port}"),
         Some(Proxy::Https { host, port, .. }) => format!("https://{host}:{port}"),
         Some(Proxy::Socks5 { host, port, .. }) => format!("socks5://{host}:{port}"),
         Some(Proxy::Socks4 { host, port }) => format!("socks4://{host}:{port}"),
-    }
+    };
+    let lane = if PROXY_ALL.load(Ordering::Relaxed) {
+        "explicit"
+    } else {
+        "auto"
+    };
+    let bypass = BYPASS.lock().unwrap().signature();
+    format!("{base}|bypass:{bypass}|lane:{lane}")
 }
 /// Did this error come from the network layer rather than from the server's
 /// answer about a specific package?
@@ -379,7 +704,7 @@ struct Connection {
 
 impl Connection {
     fn connect(host: &str, port: u16) -> Result<Self, String> {
-        let underlying = match proxy() {
+        let underlying = match proxy_for(host, port) {
             Some(p) => connect_via_proxy(&p, host, port)?,
             None => Underlying::Direct(tcp_connect(host, port)?),
         };
@@ -632,8 +957,14 @@ impl Pool {
 
     fn request(&self, host: &str, port: u16, request: &str) -> Result<Response, String> {
         // The same host on different ports (443 vs a metrics endpoint on :8428)
-        // is a different endpoint, so the pool key carries the port.
-        let key = format!("{host}:{port}");
+        // is a different endpoint, so the pool key carries the port. The route
+        // is part of the key too: bypass settings can change between MCP calls.
+        let route = if proxy_for(host, port).is_some() {
+            "proxy"
+        } else {
+            "direct"
+        };
+        let key = format!("{host}:{port}:{route}");
         if let Some(mut conn) = self.take(&key)
             && let Ok(resp) = conn.request(request)
         {
@@ -1467,5 +1798,139 @@ mod tests {
             try_dechunk(b"0\r\nX-Trailer: 1\r\n\r\n").unwrap(),
             Some(Vec::new())
         );
+    }
+
+    // Routing tests mutate process-wide statics, so they take this lock.
+    static ROUTE_LOCK: Mutex<()> = Mutex::new(());
+
+    fn dead_proxy() -> Proxy {
+        Proxy::Http {
+            host: "127.0.0.1".to_string(),
+            port: 1,
+            auth: None,
+        }
+    }
+
+    fn reset_http_globals() {
+        set_proxy(None);
+        set_bypass(Bypass::default());
+        set_proxy_all(false);
+    }
+
+    #[test]
+    fn bypass_matches_hosts_and_subdomains() {
+        let bypass = Bypass::parse("example.com,.dot.test,*.star.test").unwrap();
+        assert!(bypass.matches("example.com", 443));
+        assert!(bypass.matches("api.example.com", 443));
+        assert!(bypass.matches("EXAMPLE.COM", 443));
+        assert!(bypass.matches("example.com.", 443));
+        assert!(!bypass.matches("notexample.com", 443));
+        assert!(!bypass.matches("example.com.evil", 443));
+        assert!(bypass.matches("dot.test", 443));
+        assert!(bypass.matches("a.dot.test", 443));
+        assert!(bypass.matches("star.test", 443));
+        assert!(bypass.matches("a.b.star.test", 443));
+    }
+
+    #[test]
+    fn bypass_matches_ports_and_cidrs() {
+        let bypass = Bypass::parse("registry.local:8443,10.0.0.0/8,fd00::/8,[::1]").unwrap();
+        assert!(bypass.matches("registry.local", 8443));
+        assert!(bypass.matches("sub.registry.local", 8443));
+        assert!(!bypass.matches("registry.local", 443));
+        assert!(bypass.matches("10.1.2.3", 80));
+        assert!(!bypass.matches("11.1.2.3", 80));
+        assert!(bypass.matches("fd00::1", 80));
+        assert!(bypass.matches("::1", 80));
+        assert!(!bypass.matches("crates.io", 443));
+    }
+
+    #[test]
+    fn bypass_any_and_garbage() {
+        let any = Bypass::parse("*").unwrap();
+        assert!(any.matches("crates.io", 443));
+        assert!(any.matches("anything", 1));
+        assert_eq!(any.signature(), "*");
+
+        // Empty tokens are ignored; malformed ones are rejected.
+        let empty = Bypass::parse(" ,\t ").unwrap();
+        assert!(!empty.matches("crates.io", 443));
+        assert!(Bypass::parse("host:notaport").is_err());
+        assert!(Bypass::parse("10.0.0.0/99").is_err());
+    }
+
+    #[test]
+    fn bypass_signature_is_order_independent() {
+        let a = Bypass::parse("a.com,b.com,10.0.0.0/8").unwrap();
+        let b = Bypass::parse("10.0.0.0/8, b.com ,a.com").unwrap();
+        assert_eq!(a.signature(), b.signature());
+        assert_ne!(a.signature(), Bypass::default().signature());
+    }
+
+    #[test]
+    fn local_hosts_are_detected() {
+        for host in [
+            "localhost",
+            "nexus",
+            "goproxy",
+            "registry.local",
+            "svc.internal",
+            "box.lan",
+            "host.corp",
+            "127.0.0.1",
+            "10.0.0.5",
+            "192.168.1.10",
+            "169.254.1.1",
+            "::1",
+            "fd00::1",
+            "fe80::1",
+        ] {
+            assert!(is_local_host(host), "{host} should be local");
+        }
+        for host in ["crates.io", "api.github.com", "8.8.8.8", "proxy.golang.org"] {
+            assert!(!is_local_host(host), "{host} should be public");
+        }
+    }
+
+    #[test]
+    fn routing_respects_bypass_lane_and_proxy_all() {
+        let _guard = ROUTE_LOCK.lock().unwrap();
+        reset_http_globals();
+        set_proxy(Some(dead_proxy()));
+
+        // Public hosts take the proxy; the automatic LAN rule keeps local ones direct.
+        assert!(proxy_for("crates.io", 443).is_some());
+        assert!(proxy_for("127.0.0.1", 9091).is_none());
+        assert!(proxy_for("nexus", 8081).is_none());
+        assert!(proxy_for("registry.corp", 443).is_none());
+
+        // Explicit rules are honoured.
+        set_bypass(Bypass::parse("*.example.com").unwrap());
+        assert!(proxy_for("api.example.com", 443).is_none());
+        assert!(proxy_for("crates.io", 443).is_some());
+
+        // --proxy-all disables the automatic rule but not explicit rules.
+        set_proxy_all(true);
+        assert!(proxy_for("nexus", 8081).is_some());
+        assert!(proxy_for("api.example.com", 443).is_none());
+
+        // `*` sends everything direct.
+        set_bypass(Bypass::parse("*").unwrap());
+        assert!(proxy_for("crates.io", 443).is_none());
+
+        reset_http_globals();
+    }
+
+    #[test]
+    fn proxy_signature_tracks_bypass_and_lane() {
+        let _guard = ROUTE_LOCK.lock().unwrap();
+        reset_http_globals();
+        let base = proxy_signature();
+        set_bypass(Bypass::parse("nexus.corp").unwrap());
+        let bypassed = proxy_signature();
+        assert_ne!(base, bypassed);
+        set_proxy_all(true);
+        assert_ne!(bypassed, proxy_signature());
+        reset_http_globals();
     }
 }

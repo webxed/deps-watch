@@ -308,6 +308,7 @@ max_major = 10
 deny_license = "GPL-3.0, AGPL-3.0"
 host_gap_ms = 50
 no_discover_mirrors = true
+no_proxy = "nexus.corp,10.0.0.0/8,.local"
 
 [ecosystem_max_major]
 cargo = 2
@@ -346,6 +347,8 @@ npm = 5
 | `--timeout SECS` | Per-request timeout, connect+read+write (default 20) |
 | `--max-time SECS` | Soft overall deadline, checked between work items; remaining work is truncated (exit 3) |
 | `--proxy URL` | Egress proxy: `socks5://`, `socks4a://`, `http://`, `https://`; credentials inline |
+| `--no-proxy LIST` | Hosts/CIDRs reached directly, bypassing the proxy (`nexus.corp,10.0.0.0/8,.local`) |
+| `--proxy-all` | Proxy every host; disable the automatic LAN detection |
 | `--ca-cert PEM` | Extra CA bundle for TLS (corporate CA) |
 | `--cargo-registry URL` | Cargo sparse registry (e.g. a Nexus Cargo proxy) |
 | `--nexus URL` | Discover mirrors from a Sonatype Nexus instance |
@@ -710,6 +713,17 @@ incremental: 12 reused, 0 scanned
   HTTPS (CONNECT) egress proxy; credentials go in the URL
   (`socks5://user:pass@host:1080`). When `--proxy` is absent, `HTTPS_PROXY`,
   `ALL_PROXY` and `HTTP_PROXY` are used.
+- Local resources stay **off** the proxy. Zero-config detection keeps
+  single-label hosts (`nexus`, `goproxy`), `.local`/`.internal`/`.intranet`/
+  `.lan`/`.corp`/`.home` names, and loopback/private/link-local addresses on the
+  direct path. The `--cargo-registry` base, every mirror adopted from `--nexus`,
+  and the `--metrics-push` sink are registered automatically.
+- `--no-proxy LIST` adds explicit bypass rules (`nexus.corp`, `10.0.0.0/8`,
+  `.local`, `*.example.com`, `registry.local:8443`, or `*` for everything).
+  `NO_PROXY`/`no_proxy` are used when `--no-proxy` is absent, then the `no_proxy`
+  key from `.deps-watch.toml`; the CLI list wins over both.
+- `--proxy-all` proxies every host, disabling the automatic LAN detection;
+  explicit `--no-proxy` rules still apply.
 - `--cargo-registry URL` queries a cargo **sparse registry** (e.g. a Sonatype
   Nexus Cargo proxy, `sparse+https://…/repository/cargo-proxy/`) instead of the
   crates.io API.

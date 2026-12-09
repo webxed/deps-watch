@@ -9,6 +9,7 @@
 //! deny_license = "GPL-3.0, AGPL-3.0"
 //! host_gap_ms = 50
 //! no_discover_mirrors = false
+//! no_proxy = "nexus.corp,10.0.0.0/8,.local"
 //!
 //! [ecosystem_max_major]
 //! cargo = 2
@@ -33,6 +34,8 @@ pub struct Config {
     pub deny_license: Option<String>,
     pub host_gap_ms: Option<u64>,
     pub no_discover_mirrors: Option<bool>,
+    /// Hosts that must stay off the egress proxy (comma/space separated).
+    pub no_proxy: Option<String>,
 }
 
 #[derive(serde::Deserialize)]
@@ -48,6 +51,7 @@ struct Raw {
     deny_license: Option<String>,
     host_gap_ms: Option<u64>,
     no_discover_mirrors: Option<bool>,
+    no_proxy: Option<String>,
 }
 
 impl Config {
@@ -68,6 +72,7 @@ impl Config {
             deny_license: raw.deny_license,
             host_gap_ms: raw.host_gap_ms,
             no_discover_mirrors: raw.no_discover_mirrors,
+            no_proxy: raw.no_proxy,
         })
     }
 }
@@ -89,7 +94,7 @@ mod tests {
     #[test]
     fn parses_known_fields() {
         let cfg = Config::parse(
-           "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nhost_gap_ms = 50\nno_discover_mirrors = true\n[ecosystem_max_major]\ncargo = 2\nnpm = 5\n",
+           "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nhost_gap_ms = 50\nno_discover_mirrors = true\nno_proxy = \"nexus.corp,10.0.0.0/8\"\n[ecosystem_max_major]\ncargo = 2\nnpm = 5\n",
         )
         .unwrap();
         assert_eq!(cfg.waivers.as_deref(), Some("w.toml"));
@@ -102,6 +107,7 @@ mod tests {
         assert_eq!(cfg.deny_license.as_deref(), Some("GPL-3.0"));
         assert_eq!(cfg.host_gap_ms, Some(50));
         assert_eq!(cfg.no_discover_mirrors, Some(true));
+        assert_eq!(cfg.no_proxy.as_deref(), Some("nexus.corp,10.0.0.0/8"));
     }
 
     #[test]
