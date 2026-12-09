@@ -512,6 +512,15 @@ MCP-сервер использует тот же дисковый кэш рее
 `DEPS_WATCH_CACHE_DIR` (по умолчанию — системный каталог кэша),
 `DEPS_WATCH_NO_CACHE=1` (отключить).
 
+MCP-сервер применяет те же сетевые настройки, что и скан из CLI: читает
+`HTTPS_PROXY`/`ALL_PROXY`/`HTTP_PROXY`, список bypass из `NO_PROXY`
+(`DEPS_WATCH_PROXY_ALL=1` отключает bypass), `DEPS_WATCH_DNS`,
+`DEPS_WATCH_DNS_SEARCH`, `DEPS_WATCH_DNS_TLS` и `DEPS_WATCH_HOSTS`, а также
+находит ближайший `.deps-watch.toml` от рабочего каталога для `no_proxy`,
+`resolve`, `dns_servers`, `dns_search`, `dns_tls` и `hosts_file`. Приоритет
+тот же, что и в командной строке: флаги, затем окружение, затем конфиг
+(у MCP флагов нет, поэтому окружение важнее конфига).
+
 Быстрая установка: `deps-watch mcp-config --target T` печатает готовый конфиг с
 абсолютным путём к текущему бинарнику:
 

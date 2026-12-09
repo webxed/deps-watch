@@ -513,6 +513,15 @@ controlled by environment variables: `DEPS_WATCH_CACHE_TTL` (seconds, `0`
 disables), `DEPS_WATCH_CACHE_DIR` (default: OS cache dir), `DEPS_WATCH_NO_CACHE=1`
 (disables).
 
+The MCP server applies the same network settings as a CLI scan. It reads
+`HTTPS_PROXY`/`ALL_PROXY`/`HTTP_PROXY`, the bypass list from `NO_PROXY`
+(`DEPS_WATCH_PROXY_ALL=1` turns the bypass off), `DEPS_WATCH_DNS`,
+`DEPS_WATCH_DNS_SEARCH`, `DEPS_WATCH_DNS_TLS` and `DEPS_WATCH_HOSTS`, and it also
+discovers the nearest `.deps-watch.toml` from the working directory for
+`no_proxy`, `resolve`, `dns_servers`, `dns_search`, `dns_tls` and `hosts_file`.
+Precedence is the same as on the command line: flags, then environment, then
+config (MCP has no flags, so environment wins over the config).
+
 Quick install — `deps-watch mcp-config --target T` prints a ready-to-paste config
 with the absolute path of the running binary:
 

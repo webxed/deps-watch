@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.58.0 - 2026-12-09
+The MCP server applies the same network settings as a CLI scan.
+
+- `deps-watch mcp` now honors the egress proxy from `HTTPS_PROXY`, `ALL_PROXY`
+  or `HTTP_PROXY`; previously it always connected directly, silently ignoring a
+  configured proxy.
+- The bypass list comes from `NO_PROXY` (or `no_proxy`) and can be disabled with
+  `DEPS_WATCH_PROXY_ALL=1`, so local mirrors and the automatic LAN contour keep
+  the same routing under MCP.
+- The nearest `.deps-watch.toml` is discovered from the working directory, and
+  `no_proxy`, `resolve`, `dns_servers`, `dns_search`, `dns_tls` and `hosts_file`
+  apply to MCP tool calls; `DEPS_WATCH_DNS`, `DEPS_WATCH_DNS_SEARCH`,
+  `DEPS_WATCH_DNS_TLS` and `DEPS_WATCH_HOSTS` are read as well.
+- Precedence stays CLI flag > environment > config. All of it goes through one
+  shared `net` module, so the CLI and the MCP server cannot drift apart again.
+
 ## 1.57.1 - 2026-12-09
 DNS answer hardening and test cleanup.
 

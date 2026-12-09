@@ -42,6 +42,7 @@ static STATE_LOCK: Mutex<()> = Mutex::new(());
 /// `ping`, yet the server cannot accumulate unbounded threads on a flood of
 /// requests; finished work leaves no state behind.
 pub fn serve() {
+    init_network_from_env();
     init_cache_from_env();
     init_upgrade_dirs_from_env();
 
@@ -157,6 +158,26 @@ pub fn serve() {
 ///   DEPS_WATCH_CACHE_TTL=<secs>   (default 3600, 0 disables)
 ///   DEPS_WATCH_CACHE_DIR=<dir>    (default: OS cache dir)
 ///   DEPS_WATCH_NO_CACHE=1         (disable; `0`/`false`/empty do NOT disable)
+/// Apply the proxy, bypass, resolve, DNS and hosts settings that the CLI reads
+/// from flags, the environment and the project config.
+///
+/// The MCP server has no command line, so it discovers `.deps-watch.toml` from
+/// the working directory and then falls back to `HTTPS_PROXY`, `NO_PROXY`,
+/// `DEPS_WATCH_PROXY_ALL`, `DEPS_WATCH_DNS*` and `DEPS_WATCH_HOSTS`.
+fn init_network_from_env() {
+    let cfg = std::env::current_dir()
+        .ok()
+        .and_then(|dir| crate::config::discover(&dir))
+        .and_then(|path| match crate::config::Config::load(&path) {
+            Ok(cfg) => Some(cfg),
+            Err(e) => {
+                eprintln!("hint: config ignored ({e})");
+                None
+            }
+        });
+    crate::net::apply(cfg.as_ref(), &crate::net::Options::default());
+}
+
 fn init_cache_from_env() {
     let ttl: u64 = match std::env::var("DEPS_WATCH_CACHE_TTL") {
         Ok(s) if !s.trim().is_empty() => s.trim().parse().unwrap_or_else(|_| {

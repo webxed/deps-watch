@@ -371,56 +371,6 @@ fn next_value<'a>(args: &'a [String], i: &mut usize) -> Option<&'a str> {
     }
 }
 
-fn proxy_from_env() -> Option<deps_watch::http::Proxy> {
-    for var in [
-        "HTTPS_PROXY",
-        "https_proxy",
-        "ALL_PROXY",
-        "all_proxy",
-        "HTTP_PROXY",
-        "http_proxy",
-    ] {
-        if let Ok(v) = std::env::var(var)
-            && !v.is_empty()
-            && let Ok(p) = deps_watch::http::parse_proxy(&v)
-        {
-            return Some(p);
-        }
-    }
-    None
-}
-
-/// A non-empty environment variable, if set.
-fn env_nonempty(name: &str) -> Option<String> {
-    std::env::var(name).ok().filter(|v| !v.trim().is_empty())
-}
-
-/// A tri-state boolean environment flag: `Some(true)` for `1/true/yes/on`,
-/// `Some(false)` for `0/false/no/off`, `None` when unset or unrecognised.
-fn env_flag(name: &str) -> Option<bool> {
-    match std::env::var(name)
-        .ok()
-        .map(|v| v.trim().to_ascii_lowercase())
-        .as_deref()
-    {
-        Some("1" | "true" | "yes" | "on") => Some(true),
-        Some("0" | "false" | "no" | "off") => Some(false),
-        _ => None,
-    }
-}
-
-/// `NO_PROXY`/`no_proxy` from the environment, if set and non-empty.
-fn no_proxy_from_env() -> Option<String> {
-    for var in ["NO_PROXY", "no_proxy"] {
-        if let Ok(v) = std::env::var(var)
-            && !v.trim().is_empty()
-        {
-            return Some(v);
-        }
-    }
-    None
-}
-
 /// `deps-watch upgrade <spec.json> [--out DIR] [--json]` or
 /// `deps-watch upgrade rust [--from V] [--to V|latest] [--out DIR] [--json]`.
 /// Returns the process exit code: 0 ok, 1 render failure, 2 bad usage.
@@ -1640,86 +1590,23 @@ fn main() {
         std::process::exit(2);
     }
 
-    // Resolve the bypass list: CLI wins over the environment, which wins over
-    // the project config. Automatic LAN detection stays on unless --proxy-all.
-    let bypass_spec = no_proxy_spec
-        .or_else(no_proxy_from_env)
-        .or_else(|| cfg.no_proxy.clone().filter(|s| !s.is_empty()));
-    if let Some(spec) = bypass_spec {
-        match deps_watch::http::Bypass::parse(&spec) {
-            Ok(bypass) => deps_watch::http::set_bypass(bypass),
-            Err(e) => eprintln!("hint: bad no-proxy list ({e}); using automatic LAN detection"),
-        }
-    }
-    deps_watch::http::set_proxy_all(proxy_all);
-    if let Some(url) = metrics_push.as_deref() {
-        deps_watch::http::add_bypass_url(url);
-    }
-    // Static host overrides: config first, then CLI so the CLI wins per key.
-    for spec in &cfg.resolve {
-        match deps_watch::http::parse_resolve(spec) {
-            Ok((host, port, ip)) => deps_watch::http::add_resolve(&host, port, ip),
-            Err(e) => eprintln!("hint: bad resolve in config ({e}); ignoring"),
-        }
-    }
-    for (host, port, ip) in &resolve_specs {
-        deps_watch::http::add_resolve(host, *port, *ip);
-    }
-
-    // Custom DNS for direct connects: CLI wins over the environment, which
-    // wins over the project config, per list.
-    let dns_servers = if !dns_server_specs.is_empty() {
-        dns_server_specs.clone()
-    } else if let Some(v) = env_nonempty("DEPS_WATCH_DNS") {
-        v.split(',')
-            .map(|s| s.trim().to_string())
-            .filter(|s| !s.is_empty())
-            .collect()
-    } else {
-        cfg.dns_servers.clone()
-    };
-    let dns_search = if !dns_search_specs.is_empty() {
-        dns_search_specs.clone()
-    } else if let Some(v) = env_nonempty("DEPS_WATCH_DNS_SEARCH") {
-        deps_watch::dns::parse_dns_search(&v)
-    } else {
-        cfg.dns_search.clone()
-    };
-    // DNS-over-TLS: CLI flag (`--dns-tls`/`--no-dns-tls`), then env, then
-    // config. Each server keeps the transport chosen here, so a plain and a
-    // TLS server can be mixed in one list.
-    let dns_tls = dns_tls
-        .or_else(|| env_flag("DEPS_WATCH_DNS_TLS"))
-        .unwrap_or(cfg.dns_tls);
-    let mut dns_cfg = deps_watch::dns::DnsConfig::default();
-    for spec in &dns_servers {
-        match deps_watch::dns::parse_dns_entry_with(spec, dns_tls) {
-            Ok((addr, tls)) => {
-                dns_cfg
-                    .servers
-                    .push(deps_watch::dns::DnsServer { addr, tls });
-            }
-            Err(e) => eprintln!("hint: bad DNS server ({e}); ignoring"),
-        }
-    }
-    for spec in &dns_search {
-        dns_cfg
-            .search
-            .extend(deps_watch::dns::parse_dns_search(spec));
-    }
-    deps_watch::http::set_dns(dns_cfg);
-
-    // Hosts file for the direct path: CLI, then env, then config.
-    let hosts_path = hosts_file
-        .clone()
-        .or_else(|| env_nonempty("DEPS_WATCH_HOSTS"))
-        .or_else(|| cfg.hosts_file.clone());
-    deps_watch::hosts::set_file(hosts_path.map(std::path::PathBuf::from));
-
-    if proxy.is_none() {
-        proxy = proxy_from_env();
-    }
-    deps_watch::http::set_proxy(proxy);
+    // Resolve the bypass list, proxy, static overrides, DNS and hosts file:
+    // CLI wins over the environment, which wins over the project config.
+    let bypass_urls: Vec<String> = metrics_push.iter().cloned().collect();
+    deps_watch::net::apply(
+        Some(&cfg),
+        &deps_watch::net::Options {
+            no_proxy: no_proxy_spec.as_deref(),
+            proxy,
+            proxy_all: proxy_all.then_some(true),
+            resolve: &resolve_specs,
+            bypass_urls: &bypass_urls,
+            dns_servers: &dns_server_specs,
+            dns_search: &dns_search_specs,
+            dns_tls,
+            hosts_file: hosts_file.as_deref(),
+        },
+    );
     if let Some(path) = ca_cert
         && let Err(e) = deps_watch::http::set_ca_cert(std::path::Path::new(&path))
     {

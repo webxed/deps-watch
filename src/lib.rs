@@ -21,6 +21,7 @@ pub mod manifest;
 pub mod mcp;
 pub mod metrics;
 pub mod model;
+pub mod net;
 pub mod nexus;
 pub mod pin;
 pub mod policy;
