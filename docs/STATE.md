@@ -5,11 +5,13 @@
 CLI+MCP. Линия 1.63.0: встроенный agent skill, чтобы CLI работал без MCP-клиента.
 
 ## Текущая фаза
-HEAD `ba39ffe` feat: add the deps-watch skill command, ветка `main` (ahead 1), версия 1.63.0.
+HEAD `c340321` docs: update STATE (тег `v1.63.0` на нём же), ветка `main`, версия 1.63.0.
 - `deps-watch skill` печатает вкомпилированный `skill/SKILL.md` (`src/skill.rs`,
   `include_str!`), вывод нормализован к LF; `--help`/`EXAMPLES` обновлены.
 - Артефакты релиза кладут `skill/` рядом с бинарём (обе секции `release.yml`).
 - README (en/ru): раздел «Agent skill»; CHANGELOG 1.63.0; `Cargo.toml`/lock → 1.63.0.
+- Релиз `v1.63.0` выпущен: GitHub Release (6 ассетов) + crates.io; обе системные
+  копии (`~/.cargo/bin`, `~/bin/deps-watch`) обновлены до 1.63.0.
 
 ## Принятые решения
 - SKILL.md вкомпилирован в бинарь — документ всегда совпадает с версией.
@@ -24,11 +26,14 @@ HEAD `ba39ffe` feat: add the deps-watch skill command, ветка `main` (ahead 
 - `cargo run -- skill | head` → YAML-frontmatter, `name: deps-watch`.
 - `cargo run -- --help | grep skill` → подкоманда в USAGE и EXAMPLES.
 - Ключи отчёта, коды выхода 0/1/2/3/4 и форматы сверены с `src/main.rs`.
+- Релизный workflow `run 48300644773` → success (4 билда, crates.io, GitHub Release).
+- `cargo install deps-watch --locked --force` → installed 1.63.0 (ring через clang-cl).
+- `deps-watch --version` из PATH и `~/.cargo/bin` → 1.63.0; `deps-watch skill` работает.
 
 ## Следующий шаг
-1. `git push origin main` (ahead 1: `ba39ffe`) — по команде.
-2. Релиз 1.63.0: `git tag -a v1.63.0 -m v1.63.0` + push тега — по команде.
-3. Полный демо-снапшот: `bash demo/demo.sh --no-clone`.
+1. При желании почистить старые бэкапы `deps-watch.exe.old-1.60.0` в `~/.cargo/bin`.
+2. Полный демо-снапшот: `bash demo/demo.sh --no-clone`.
+3. Дальнейшие доработки — новая фича-ветка; `1.63.0` закрыта.
 
 ## Ловушки
 - Windows/MSVC: `cargo` запускать с `CARGO_TARGET_DIR=<repo>/target`, иначе
