@@ -87,10 +87,27 @@ enum QueryError {
     Transport(String),
 }
 
+#[derive(Debug)]
 struct Response {
     rcode: u8,
     truncated: bool,
     addrs: Vec<(IpAddr, u32)>,
+    /// Smallest TTL seen along the followed CNAME chain, if any.
+    cname_ttl: Option<u32>,
+}
+
+impl Response {
+    /// The smallest TTL among the followed answers and the CNAME links,
+    /// defaulting to 60 when nothing carries one and never below 1.
+    fn min_ttl(&self) -> u32 {
+        self.addrs
+            .iter()
+            .map(|(_, ttl)| *ttl)
+            .chain(self.cname_ttl)
+            .min()
+            .unwrap_or(60)
+            .max(1)
+    }
 }
 
 struct CacheEntry {
@@ -315,9 +332,9 @@ fn query_one(
     };
     match parsed.rcode {
         0 => {
-            let ttl = parsed.addrs.iter().map(|(_, ttl)| *ttl).min().unwrap_or(60);
+            let ttl = parsed.min_ttl();
             let addrs: Vec<IpAddr> = parsed.addrs.into_iter().map(|(ip, _)| ip).collect();
-            Ok((addrs, ttl.max(1)))
+            Ok((addrs, ttl))
         }
         RCODE_NXDOMAIN => Err(QueryError::NotFound),
         other => Err(QueryError::Transport(format!(
@@ -457,15 +474,23 @@ fn parse_response(buf: &[u8], id: u16, qname: &str) -> Result<Response, QueryErr
     let ar = u16::from_be_bytes([buf[10], buf[11]]) as usize;
 
     let mut pos = 12;
-    for _ in 0..qd {
-        read_name(buf, &mut pos)?;
-        pos += 4;
-        if pos > buf.len() {
+    let wanted = qname.trim_end_matches('.').to_ascii_lowercase();
+    for i in 0..qd {
+        let got = read_name(buf, &mut pos)?.to_ascii_lowercase();
+        if pos + 4 > buf.len() {
             return Err(QueryError::Transport("truncated question".to_string()));
         }
+        // The server must echo the question we asked; a mismatch is a spoofed
+        // or misrouted answer even when the id lines up.
+        if i == 0 && got != wanted {
+            return Err(QueryError::Transport(format!(
+                "question mismatch: got {got:?}, want {qname:?}"
+            )));
+        }
+        pos += 4;
     }
 
-    let mut cnames: HashMap<String, String> = HashMap::new();
+    let mut cnames: HashMap<String, (String, u32)> = HashMap::new();
     let mut by_name: HashMap<String, Vec<(IpAddr, u32)>> = HashMap::new();
     for _ in 0..an + ns + ar {
         let owner = read_name(buf, &mut pos)?.to_ascii_lowercase();
@@ -505,7 +530,7 @@ fn parse_response(buf: &[u8], id: u16, qname: &str) -> Result<Response, QueryErr
                 5 => {
                     let mut p = rdata;
                     let target = read_name(buf, &mut p)?.to_ascii_lowercase();
-                    cnames.insert(owner, target);
+                    cnames.insert(owner, (target, ttl));
                 }
                 _ => {}
             }
@@ -515,6 +540,7 @@ fn parse_response(buf: &[u8], id: u16, qname: &str) -> Result<Response, QueryErr
 
     // Follow the CNAME chain from the queried name.
     let mut addrs = Vec::new();
+    let mut cname_ttl: Option<u32> = None;
     let mut name = qname.trim_end_matches('.').to_ascii_lowercase();
     let mut seen = HashSet::new();
     for _ in 0..16 {
@@ -525,7 +551,10 @@ fn parse_response(buf: &[u8], id: u16, qname: &str) -> Result<Response, QueryErr
             addrs.extend(list.iter().copied());
         }
         match cnames.get(&name) {
-            Some(next) => name = next.clone(),
+            Some((next, ttl)) => {
+                cname_ttl = Some(cname_ttl.map_or(*ttl, |m| m.min(*ttl)));
+                name = next.clone();
+            }
             None => break,
         }
     }
@@ -534,6 +563,7 @@ fn parse_response(buf: &[u8], id: u16, qname: &str) -> Result<Response, QueryErr
         rcode,
         truncated,
         addrs,
+        cname_ttl,
     })
 }
 
@@ -759,7 +789,7 @@ mod tests {
         buf.extend_from_slice(&[0xC0, 0x0C]);
         buf.extend_from_slice(&5u16.to_be_bytes());
         buf.extend_from_slice(&QCLASS_IN.to_be_bytes());
-        buf.extend_from_slice(&60u32.to_be_bytes());
+        buf.extend_from_slice(&5u32.to_be_bytes());
         buf.extend_from_slice(&13u16.to_be_bytes());
         buf.extend_from_slice(b"\x06target\x04corp\x00");
         // A target.corp -> 10.1.2.3: the owner name is a compression pointer to
@@ -774,6 +804,18 @@ mod tests {
 
         let parsed = parse_response(&buf, 0x1234, "alias.corp").unwrap();
         assert_eq!(parsed.addrs, vec![("10.1.2.3".parse().unwrap(), 60)]);
+        // The CNAME's short TTL must cap the result, not the A record's 60.
+        assert_eq!(parsed.cname_ttl, Some(5));
+        assert_eq!(parsed.min_ttl(), 5);
+    }
+
+    #[test]
+    fn mismatched_question_name_is_rejected() {
+        let question = b"\x07goproxy\x04corp\x00\x00\x01\x00\x01";
+        let response = build_response(0x1234, 0, QTYPE_A, question);
+        // Same id, but the echoed question is a different name.
+        let err = parse_response(&response, 0x1234, "other.corp").unwrap_err();
+        assert!(matches!(err, QueryError::Transport(_)), "{err:?}");
     }
 
     #[test]

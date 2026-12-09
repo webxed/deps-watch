@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.57.1 - 2026-12-09
+DNS answer hardening and test cleanup.
+
+- DNS responses are rejected when the echoed question name does not match the
+  query, not only when the transaction id differs.
+- The resolver's TTL is capped by the shortest TTL on the followed CNAME chain,
+  not only by the A/AAAA records.
+- A `hosts` lookup no longer stores its cache entry if the configured path
+  changed while the file was being read.
+- The hosts unit tests remove their temporary directory when they finish.
+
 ## 1.57.0 - 2026-12-09
 Per-server DNS transport and a content-aware hosts signature.
 

@@ -81,23 +81,34 @@ pub fn lookup(host: &str) -> Option<Vec<IpAddr>> {
     if key.is_empty() {
         return None;
     }
-    let path = path();
-    let mtime = std::fs::metadata(&path).and_then(|m| m.modified()).ok();
+    let file = path();
+    let mtime = std::fs::metadata(&file).and_then(|m| m.modified()).ok();
     {
         let cache = CACHE.lock().unwrap();
         if let Some(cache) = cache.as_ref()
-            && cache.path == path
+            && cache.path == file
             && cache.mtime == mtime
         {
             return cache.map.get(&key).cloned();
         }
     }
-    let map = match std::fs::read_to_string(&path) {
+    let map = match std::fs::read_to_string(&file) {
         Ok(text) => parse(&text),
         Err(_) => HashMap::new(),
     };
     let result = map.get(&key).cloned();
-    *CACHE.lock().unwrap() = Some(Cache { path, mtime, map });
+    {
+        let mut cache = CACHE.lock().unwrap();
+        // Only store the entry if the configured path did not change while we
+        // read the file; a concurrent `set_file` must not be masked.
+        if path() == file {
+            *cache = Some(Cache {
+                path: file,
+                mtime,
+                map,
+            });
+        }
+    }
     result
 }
 
@@ -139,12 +150,16 @@ fn parse(text: &str) -> HashMap<String, Vec<IpAddr>> {
 mod tests {
     use super::*;
 
-    fn tmp(tag: &str) -> PathBuf {
+    fn dir() -> PathBuf {
         // `std::env::temp_dir()` may point outside the sandbox on Windows
         // (`TEMP=/tmp`), so keep test files inside the crate.
-        let dir = std::env::current_dir()
+        std::env::current_dir()
             .unwrap()
-            .join(".deps-watch-test-tmp");
+            .join(".deps-watch-test-tmp")
+    }
+
+    fn tmp(tag: &str) -> PathBuf {
+        let dir = dir();
         std::fs::create_dir_all(&dir).unwrap();
         dir.join(format!(
             "hosts-{tag}-{}-{}.txt",
@@ -154,6 +169,17 @@ mod tests {
                 .map(|d| d.as_nanos())
                 .unwrap_or(0)
         ))
+    }
+
+    /// Removes the shared test directory on drop. Every hosts test that touches
+    /// it holds `TEST_LOCK`, and this guard is declared after the lock guard, so
+    /// it drops (and cleans up) before the lock is released.
+    struct TestDir;
+
+    impl Drop for TestDir {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(dir());
+        }
     }
 
     #[test]
@@ -192,6 +218,7 @@ mod tests {
     #[test]
     fn lookup_reads_the_configured_file() {
         let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _dir = TestDir;
         let path = tmp("read");
         std::fs::write(&path, "10.1.2.3 dev.internal\n").unwrap();
         set_file(Some(path.clone()));
@@ -208,6 +235,7 @@ mod tests {
     #[test]
     fn missing_file_yields_none() {
         let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _dir = TestDir;
         set_file(Some(tmp("does-not-exist")));
         assert_eq!(lookup("anything"), None);
         set_file(None);
@@ -216,6 +244,7 @@ mod tests {
     #[test]
     fn signature_tracks_path_and_mtime() {
         let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _dir = TestDir;
         let path = tmp("signature");
         std::fs::write(&path, "10.0.0.1 svc.internal\n").unwrap();
         set_file(Some(path.clone()));
@@ -239,6 +268,7 @@ mod tests {
     #[test]
     fn signature_marks_a_missing_file() {
         let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _dir = TestDir;
         set_file(Some(tmp("signature-missing")));
         assert!(signature().ends_with("@missing"));
         set_file(None);
@@ -247,6 +277,7 @@ mod tests {
     #[test]
     fn reloads_when_the_file_changes() {
         let _guard = TEST_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let _dir = TestDir;
         let path = tmp("reload");
         std::fs::write(&path, "10.0.0.1 svc.internal\n").unwrap();
         set_file(Some(path.clone()));
