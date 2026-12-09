@@ -10,6 +10,9 @@
 Find available dependency updates for a project — **without touching git**.
 One static binary, usable as a CLI **and** as an MCP server.
 
+Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
+`cargo install deps-watch --locked`.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">
@@ -137,6 +140,20 @@ The same picture in ASCII (renders everywhere):
 ```
 
 ## Install
+
+The crate lives on crates.io: [`deps-watch`](https://crates.io/crates/deps-watch).
+
+### Cargo (needs a Rust toolchain)
+
+Requires Rust 1.100.1+. The binary lands in `~/.cargo/bin`, which Cargo keeps on
+`PATH`:
+
+```bash
+cargo install deps-watch --locked
+deps-watch --version
+```
+
+Re-run the same command with `--force` to upgrade an existing install.
 
 ### Prebuilt binary (no Rust toolchain needed)
 

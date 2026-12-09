@@ -10,6 +10,9 @@
 Поиск доступных обновлений зависимостей проекта — **без git-операций**.
 Один статический бинарник, работает как CLI **и** как MCP-сервер.
 
+Опубликован на crates.io как [`deps-watch`](https://crates.io/crates/deps-watch):
+`cargo install deps-watch --locked`.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">
@@ -137,6 +140,20 @@ flowchart TD
 ```
 
 ## Установка
+
+Крейт опубликован на crates.io: [`deps-watch`](https://crates.io/crates/deps-watch).
+
+### Cargo (нужен Rust-тулчейн)
+
+Нужен Rust 1.100.1+. Бинарник ставится в `~/.cargo/bin`, который Cargo держит в
+`PATH`:
+
+```bash
+cargo install deps-watch --locked
+deps-watch --version
+```
+
+Обновить уже установленную версию — та же команда с `--force`.
 
 ### Готовый бинарник (Rust-тулчейн не нужен)
 
