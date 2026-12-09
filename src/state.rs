@@ -181,6 +181,7 @@ fn is_manifest(name: &str) -> bool {
         || name.ends_with(".csproj")
         || name.ends_with(".fsproj")
         || name.ends_with(".vbproj")
+        || name.ends_with(".versions.toml")
         || (name.starts_with("requirements") && name.ends_with(".txt"))
 }
 

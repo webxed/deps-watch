@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.61.0 - 2026-12-09
+Gradle version catalogs are dependencies too.
+
+- `gradle/libs.versions.toml` is parsed now (`[versions]`, `[libraries]`,
+  `[plugins]`, `[bundles]`), and `libs.*` accessors in `build.gradle(.kts)` are
+  resolved to real `group:artifact:version` coordinates. Every `*.versions.toml`
+  found in `gradle/` gets the accessor name Gradle derives from it
+  (`benchmark-libs` -> `benchmarkLibs`), so named catalogs resolve as well.
+  On Signal-Android this replaced the four literal coordinates that used to be
+  found with 173 dependencies from its four catalogs.
+- `libs.plugins.*` resolves to the plugin marker artifact, and
+  `libs.bundles.*` expands to its member libraries. Version-less (BOM-managed)
+  and dynamic (`1.+`, ranges, `${...}`) entries are skipped because there is no
+  exact version to compare with a registry.
+- Maven lookups fall back to Google Maven for `androidx.*`, `com.android.*`,
+  `com.google.android.*`, Firebase and GMS artifacts, and to the Gradle Plugin
+  Portal for `*.gradle.plugin` markers and `*.gradle` groups, so those no longer
+  fail with 404.
+- Maven versions semver rejects (`4.12`, `3.51.3.0`, `1.9.kotlin12`) are compared
+  segment by segment instead of as strings: the old fallback ranked `4.9` above
+  `4.12` and `3.8.9.1` above `3.51.3.0`.
+- The incremental-state fingerprint now covers `*.versions.toml`.
+
 ## 1.60.0 - 2026-12-09
 The crate ships from crates.io.
 

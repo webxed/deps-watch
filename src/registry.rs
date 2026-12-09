@@ -158,12 +158,41 @@ fn sparse_path(name: &str) -> String {
 }
 
 pub(crate) fn version_gt(a: &str, b: &str) -> bool {
-    let pa = semver::Version::parse(a.trim_start_matches('v'));
-    let pb = semver::Version::parse(b.trim_start_matches('v'));
-    match (pa, pb) {
+    let (a, b) = (
+        a.trim().trim_start_matches('v'),
+        b.trim().trim_start_matches('v'),
+    );
+    match (semver::Version::parse(a), semver::Version::parse(b)) {
         (Ok(x), Ok(y)) => x > y,
-        _ => a > b,
+        _ => segments_gt(a, b),
     }
+}
+
+/// Compare Maven-style versions that `semver` rejects (`4.12`, `3.8.9.1`,
+/// `1.9.kotlin12`) segment by segment: numeric parts compare numerically,
+/// anything else lexically. A plain string compare would rank `4.9` above
+/// `4.12` and `3.8.9.1` above `3.51.3.0`.
+fn segments_gt(a: &str, b: &str) -> bool {
+    let pa: Vec<&str> = a
+        .split(['.', '-', '_', '+'])
+        .filter(|s| !s.is_empty())
+        .collect();
+    let pb: Vec<&str> = b
+        .split(['.', '-', '_', '+'])
+        .filter(|s| !s.is_empty())
+        .collect();
+    for i in 0..pa.len().max(pb.len()) {
+        let x = pa.get(i).copied().unwrap_or("0");
+        let y = pb.get(i).copied().unwrap_or("0");
+        let ord = match (x.parse::<u64>(), y.parse::<u64>()) {
+            (Ok(nx), Ok(ny)) => nx.cmp(&ny),
+            _ => x.cmp(y),
+        };
+        if ord.is_ne() {
+            return ord.is_gt();
+        }
+    }
+    false
 }
 
 fn latest_of(versions: &[String]) -> Option<String> {
@@ -521,6 +550,30 @@ fn maven_latest(body: &str) -> Option<String> {
         .or_else(|| max_version(all.iter()))
 }
 
+/// Public Maven repositories to try, in order, for a coordinate.
+///
+/// Maven Central is the default. AndroidX and Google's Android artifacts are
+/// published to Google's repository only, and Gradle plugin markers live in the
+/// plugin portal.
+fn maven_public_repos(group: &str, artifact: &str) -> Vec<&'static str> {
+    let mut repos = vec!["https://repo1.maven.org/maven2"];
+    if group.starts_with("androidx.")
+        || group.starts_with("com.android.")
+        || group.starts_with("com.google.android.")
+        || group.starts_with("com.google.firebase")
+        || group.starts_with("com.google.gms")
+    {
+        repos.push("https://dl.google.com/dl/android/maven2");
+    }
+    if artifact.ends_with(".gradle.plugin")
+        || group.ends_with(".gradle")
+        || group.ends_with(".gradle.plugin")
+    {
+        repos.push("https://plugins.gradle.org/m2");
+    }
+    repos
+}
+
 fn maven(name: &str) -> Result<Hit, String> {
     let Some((group, artifact)) = name.split_once(':') else {
         return Err(format!("maven: bad coordinate {name}"));
@@ -545,9 +598,18 @@ fn maven(name: &str) -> Result<Hit, String> {
             }
         }
     }
-    let body = get_url(&format!("https://repo1.maven.org/maven2{path}"))?;
-    let latest = maven_latest(&body).ok_or_else(|| format!("maven: no version for {name}"))?;
-    Ok((latest, None, "public".to_string()))
+    let mut last_error = format!("maven: no version for {name}");
+    for base in maven_public_repos(group, artifact) {
+        match get_url(&format!("{base}{path}")) {
+            Ok(body) => {
+                if let Some(latest) = maven_latest(&body) {
+                    return Ok((latest, None, "public".to_string()));
+                }
+            }
+            Err(e) => last_error = e,
+        }
+    }
+    Err(last_error)
 }
 
 fn composer(name: &str) -> Result<Hit, String> {
@@ -660,6 +722,44 @@ mod tests {
     use super::*;
 
     #[test]
+    fn maven_repos_add_google_for_android_artifacts() {
+        assert_eq!(
+            maven_public_repos("androidx.appcompat", "appcompat"),
+            vec![
+                "https://repo1.maven.org/maven2",
+                "https://dl.google.com/dl/android/maven2"
+            ]
+        );
+        assert!(
+            maven_public_repos(
+                "com.android.application",
+                "com.android.application.gradle.plugin"
+            )
+            .contains(&"https://dl.google.com/dl/android/maven2")
+        );
+    }
+
+    #[test]
+    fn maven_repos_add_the_plugin_portal_for_markers() {
+        let repos = maven_public_repos(
+            "org.jlleitschuh.gradle",
+            "org.jlleitschuh.gradle.ktlint.gradle.plugin",
+        );
+        assert_eq!(repos.last(), Some(&"https://plugins.gradle.org/m2"));
+        // The ktlint classpath artifact lives in the portal, not Central.
+        let repos = maven_public_repos("org.jlleitschuh.gradle", "ktlint-gradle");
+        assert_eq!(repos.last(), Some(&"https://plugins.gradle.org/m2"));
+    }
+
+    #[test]
+    fn maven_repos_stay_on_central_for_plain_coordinates() {
+        assert_eq!(
+            maven_public_repos("com.google.guava", "guava"),
+            vec!["https://repo1.maven.org/maven2"]
+        );
+    }
+
+    #[test]
     fn pep503_normalizes_separators() {
         assert_eq!(pep503("typing_extensions"), "typing-extensions");
         assert_eq!(pep503("Zope.Interface"), "zope-interface");
@@ -713,8 +813,13 @@ mod tests {
         assert!(version_gt("1.0.1", "1.0.0"));
         assert!(!version_gt("1.0.0", "1.0.0"));
         assert!(!version_gt("0.9.0", "1.0.0"));
-        // non-semver falls back to string comparison
+        // non-semver falls back to a segment compare
         assert!(version_gt("b", "a"));
+        // Maven versions semver rejects still order numerically
+        assert!(version_gt("4.12", "4.9"));
+        assert!(version_gt("3.51.3.0", "3.8.9.1"));
+        assert!(!version_gt("1.9.kotlin12", "1.13.17"));
+        assert!(version_gt("1.13.17", "1.9.kotlin12"));
         // a prerelease pin must not look like a downgrade target
         assert!(!version_gt("1.9.0", "2.0.0-rc.1"));
         assert!(version_gt("2.0.0", "2.0.0-rc.1"));

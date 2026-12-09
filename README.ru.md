@@ -654,7 +654,7 @@ DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` �
 | PHP | `composer.json` (+ `composer.lock`) | Packagist |
 | C# / .NET | `*.csproj` (+ `Directory.Packages.props`, `packages.lock.json`) | NuGet |
 | Ruby | `Gemfile` (+ `Gemfile.lock`) | RubyGems |
-| Java | `pom.xml`, `build.gradle` / `build.gradle.kts` | Maven Central |
+| Java / Kotlin | `pom.xml`, `build.gradle` / `build.gradle.kts`, `gradle/libs.versions.toml` | Maven Central, Google Maven, Gradle Plugin Portal |
 
 ## Безопасность
 

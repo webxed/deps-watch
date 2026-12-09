@@ -969,6 +969,325 @@ fn gradle_deps(build: &Path) -> Vec<Dep> {
     deps
 }
 
+/// A resolved Gradle version catalog (`gradle/libs.versions.toml`).
+///
+/// Aliases are stored the way accessors spell them: dashes, underscores and
+/// dots all collapse to dots (`androidx-appcompat` -> `androidx.appcompat`), so
+/// a reference such as `libs.androidx.appcompat` can be looked up verbatim.
+#[derive(Debug, Default)]
+struct Catalog {
+    /// Accessor -> `(group, artifact, version)`.
+    libs: HashMap<String, (String, String, String)>,
+    /// Accessor -> `(plugin id, version)`.
+    plugins: HashMap<String, (String, String)>,
+    /// Bundle accessor -> member accessors.
+    bundles: HashMap<String, Vec<String>>,
+}
+
+/// Accessor spelling of a catalog alias.
+fn accessor(alias: &str) -> String {
+    alias.replace(['-', '_'], ".")
+}
+
+/// An exact version: dynamic (`1.+`), templated (`${...}`) and range (`[1,2)`)
+/// forms cannot be compared with a registry, so they are dropped.
+fn plain_version(v: &str) -> Option<String> {
+    let v = v.trim();
+    if !v.chars().next().is_some_and(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    if v.contains(['+', '$', '[', ']', '(', ')', ',', '*']) || v.contains(char::is_whitespace) {
+        return None;
+    }
+    Some(v.to_string())
+}
+
+/// Exact version of a catalog entry (`version`, `version.ref`, `strictly`).
+fn catalog_version(entry: &toml::Value, versions: Option<&toml::Table>) -> Option<String> {
+    let t = entry.as_table()?;
+    let v = t.get("version")?;
+    if let Some(s) = v.as_str() {
+        return plain_version(s);
+    }
+    let vt = v.as_table()?;
+    if let Some(r) = vt.get("ref").and_then(|x| x.as_str()) {
+        return versions
+            .and_then(|m| m.get(r))
+            .and_then(|x| x.as_str())
+            .and_then(plain_version);
+    }
+    vt.get("strictly")
+        .and_then(|x| x.as_str())
+        .and_then(plain_version)
+}
+
+/// `(group, artifact, version)` of a `[libraries]` entry. A version-less entry
+/// is BOM-managed, so it yields no comparable version.
+fn catalog_lib(
+    entry: &toml::Value,
+    versions: Option<&toml::Table>,
+) -> Option<(String, String, Option<String>)> {
+    if let Some(s) = entry.as_str() {
+        let parts: Vec<&str> = s.split(':').collect();
+        return match parts.as_slice() {
+            [g, a] => Some((g.to_string(), a.to_string(), None)),
+            [g, a, v] => Some((g.to_string(), a.to_string(), plain_version(v))),
+            _ => None,
+        };
+    }
+    let t = entry.as_table()?;
+    let (g, a) = if let Some(m) = t.get("module").and_then(|v| v.as_str()) {
+        let (g, a) = m.split_once(':')?;
+        (g.to_string(), a.to_string())
+    } else {
+        (
+            t.get("group").and_then(|v| v.as_str())?.to_string(),
+            t.get("name").and_then(|v| v.as_str())?.to_string(),
+        )
+    };
+    Some((g, a, catalog_version(entry, versions)))
+}
+
+/// Walk `[libraries]`, descending into nested alias tables (`[libraries.foo]`).
+fn walk_catalog_libs(
+    prefix: &str,
+    table: &toml::Table,
+    versions: Option<&toml::Table>,
+    out: &mut HashMap<String, (String, String, String)>,
+) {
+    for (key, value) in table {
+        let alias = if prefix.is_empty() {
+            key.clone()
+        } else {
+            format!("{prefix}.{key}")
+        };
+        match catalog_lib(value, versions) {
+            Some((g, a, Some(v))) => {
+                out.insert(accessor(&alias), (g, a, v));
+            }
+            Some((_, _, None)) => {}
+            None => {
+                if let Some(t) = value.as_table() {
+                    walk_catalog_libs(&alias, t, versions, out);
+                }
+            }
+        }
+    }
+}
+
+fn parse_catalog(file: &Path) -> Option<Catalog> {
+    let text = std::fs::read_to_string(file).ok()?;
+    let doc: toml::Value = toml::from_str(&text).ok()?;
+    let versions = doc.get("versions").and_then(|v| v.as_table());
+    let mut cat = Catalog::default();
+
+    if let Some(libs) = doc.get("libraries").and_then(|v| v.as_table()) {
+        walk_catalog_libs("", libs, versions, &mut cat.libs);
+    }
+    if let Some(plugins) = doc.get("plugins").and_then(|v| v.as_table()) {
+        for (alias, entry) in plugins {
+            let Some(id) = entry.get("id").and_then(|v| v.as_str()) else {
+                continue;
+            };
+            let Some(v) = catalog_version(entry, versions) else {
+                continue;
+            };
+            cat.plugins.insert(accessor(alias), (id.to_string(), v));
+        }
+    }
+    if let Some(bundles) = doc.get("bundles").and_then(|v| v.as_table()) {
+        for (alias, entry) in bundles {
+            let Some(items) = entry.as_array() else {
+                continue;
+            };
+            let members = items
+                .iter()
+                .filter_map(|v| v.as_str())
+                .map(accessor)
+                .collect();
+            cat.bundles.insert(accessor(alias), members);
+        }
+    }
+    Some(cat)
+}
+
+/// Directory a catalog applies to: the project root holding `gradle/`.
+fn catalog_root(file: &Path) -> &Path {
+    let dir = file.parent().unwrap_or(Path::new(""));
+    if dir
+        .file_name()
+        .is_some_and(|n| n.to_string_lossy() == "gradle")
+    {
+        dir.parent().unwrap_or(Path::new(""))
+    } else {
+        dir
+    }
+}
+
+fn collect_catalogs(files: &[PathBuf]) -> Vec<(PathBuf, String, Catalog)> {
+    files
+        .iter()
+        .filter(|f| {
+            f.file_name()
+                .is_some_and(|n| n.to_string_lossy().ends_with(".versions.toml"))
+        })
+        .filter_map(|f| {
+            parse_catalog(f).map(|c| (catalog_root(f).to_path_buf(), catalog_name(f), c))
+        })
+        .collect()
+}
+
+/// Accessor prefix of a catalog file: `benchmark-libs` -> `benchmarkLibs`,
+/// which matches the name Gradle derives for `create("benchmarkLibs")`.
+fn catalog_name(file: &Path) -> String {
+    let stem = file
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_default();
+    let stem = stem.strip_suffix(".versions.toml").unwrap_or(&stem);
+    let mut out = String::with_capacity(stem.len());
+    let mut upper = false;
+    for c in stem.chars() {
+        if c == '-' || c == '_' || c == '.' {
+            upper = true;
+            continue;
+        }
+        if upper {
+            out.extend(c.to_uppercase());
+            upper = false;
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// Catalogs that apply to `build`, nearest project first.
+fn catalogs_for<'a>(
+    build: &Path,
+    catalogs: &'a [(PathBuf, String, Catalog)],
+) -> Vec<(&'a str, &'a Catalog)> {
+    let mut scoped: Vec<(usize, &str, &Catalog)> = catalogs
+        .iter()
+        .filter(|(root, _, _)| build.starts_with(root))
+        .map(|(root, name, cat)| (root.components().count(), name.as_str(), cat))
+        .collect();
+    if scoped.is_empty() {
+        // Unusual layout: fall back to every catalog found in the project.
+        scoped = catalogs
+            .iter()
+            .map(|(root, name, cat)| (root.components().count(), name.as_str(), cat))
+            .collect();
+    }
+    scoped.sort_by_key(|a| std::cmp::Reverse(a.0));
+    scoped.into_iter().map(|(_, n, c)| (n, c)).collect()
+}
+
+/// Strip a trailing `//` comment, ignoring `//` inside a quoted string.
+fn cut_line_comment(line: &str) -> &str {
+    let mut quote: Option<char> = None;
+    let mut escaped = false;
+    for (i, c) in line.char_indices() {
+        match quote {
+            Some(q) => {
+                if escaped {
+                    escaped = false;
+                } else if c == '\\' {
+                    escaped = true;
+                } else if c == q {
+                    quote = None;
+                }
+            }
+            None => {
+                if c == '"' || c == '\'' {
+                    quote = Some(c);
+                } else if c == '/' && line[i..].starts_with("//") {
+                    return &line[..i];
+                }
+            }
+        }
+    }
+    line
+}
+
+/// Dotted identifiers on a build-script line (`libs.foo`, `benchmarkLibs.bar`).
+fn dotted_refs(line: &str) -> Vec<&str> {
+    let bytes = line.as_bytes();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < bytes.len() {
+        if !(bytes[i].is_ascii_alphabetic() || bytes[i] == b'_') {
+            i += 1;
+            continue;
+        }
+        let mut end = i;
+        while end < bytes.len()
+            && (bytes[end].is_ascii_alphanumeric() || bytes[end] == b'_' || bytes[end] == b'.')
+        {
+            end += 1;
+        }
+        let mut token = &line[i..end];
+        while let Some(s) = token.strip_suffix('.') {
+            token = s;
+        }
+        if token.contains('.') {
+            out.push(token);
+        }
+        i = end;
+    }
+    out
+}
+
+/// Dependencies a build script asks for through catalog accessors.
+fn gradle_catalog_deps(build: &Path, cats: &[(&str, &Catalog)]) -> Vec<Dep> {
+    let Ok(text) = std::fs::read_to_string(build) else {
+        return vec![];
+    };
+    let text = strip_block_comments(&text);
+    let mut deps = Vec::new();
+    let mut push = |name: String, version: &str| {
+        deps.push(Dep {
+            ecosystem: "maven",
+            name,
+            current: version.to_string(),
+            file: build.display().to_string(),
+            indirect: false,
+        });
+    };
+    for line in text.lines() {
+        for token in dotted_refs(cut_line_comment(line)) {
+            for (prefix, cat) in cats {
+                let Some(alias) = token
+                    .strip_prefix(*prefix)
+                    .and_then(|r| r.strip_prefix('.'))
+                else {
+                    continue;
+                };
+                if let Some(plugin) = alias.strip_prefix("plugins.") {
+                    if let Some((id, v)) = cat.plugins.get(plugin) {
+                        // A plugin is requested through its marker artifact.
+                        push(format!("{id}:{id}.gradle.plugin"), v);
+                        break;
+                    }
+                } else if let Some(bundle) = alias.strip_prefix("bundles.") {
+                    if let Some(members) = cat.bundles.get(bundle) {
+                        for m in members {
+                            if let Some((g, a, v)) = cat.libs.get(m) {
+                                push(format!("{g}:{a}"), v);
+                            }
+                        }
+                        break;
+                    }
+                } else if let Some((g, a, v)) = cat.libs.get(alias) {
+                    push(format!("{g}:{a}"), v);
+                    break;
+                }
+            }
+        }
+    }
+    deps
+}
+
 // ---- entry point ----------------------------------------------------------
 
 /// Does `dir` look like a project root (one of the supported manifests)?
@@ -1006,6 +1325,7 @@ pub fn scan(root: &Path) -> Vec<Dep> {
     let composer_locks = collect_composer_locks(&files);
     let nuget_locks = collect_nuget_locks(&files);
     let gem_locks = collect_gem_locks(&files);
+    let catalogs = collect_catalogs(&files);
     let props = collect_props(&files);
 
     let mut deps = Vec::new();
@@ -1036,6 +1356,10 @@ pub fn scan(root: &Path) -> Vec<Dep> {
             deps.extend(maven_deps(f));
         } else if name == "build.gradle" || name == "build.gradle.kts" {
             deps.extend(gradle_deps(f));
+            let cats = catalogs_for(f, &catalogs);
+            if !cats.is_empty() {
+                deps.extend(gradle_catalog_deps(f, &cats));
+            }
         }
     }
 
@@ -1348,5 +1672,129 @@ mod tests {
         assert_eq!(parse_ga_v("g:a:1.0+"), None);
         assert_eq!(parse_ga_v("g:a:latest.release"), None);
         assert_eq!(parse_ga_v("g:a"), None);
+    }
+
+    fn tree(files: &[(&str, &str)]) -> std::path::PathBuf {
+        // Not under `target/`: `scan` skips that tree.
+        let dir = std::env::temp_dir().join("deps-watch-test-gradle-catalog");
+        let _ = std::fs::remove_dir_all(&dir);
+        for (name, content) in files {
+            let p = dir.join(name);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(&p, content).unwrap();
+        }
+        dir
+    }
+
+    const CATALOG: &str = r#"
+[versions]
+androidx-appcompat = "1.7.1"
+android-gradle-plugin = "8.5.0"
+
+[libraries]
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
+guava = "com.google.guava:guava:33.0.0-jre"
+compose-ui = { module = "androidx.compose.ui:ui" }
+bom = { group = "androidx.compose", name = "compose-bom", version = "2024.06.00" }
+dynamic = { module = "g:a", version = "1.+" }
+
+[libraries.kotlinx]
+coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version = "1.8.0" }
+
+[bundles]
+core = ["guava", "androidx-appcompat"]
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "android-gradle-plugin" }
+"#;
+
+    #[test]
+    fn gradle_catalog_resolves_accessors() {
+        let dir = tree(&[
+            ("gradle/libs.versions.toml", CATALOG),
+            (
+                "gradle/benchmark-libs.versions.toml",
+                "[versions]\nbench = \"1.2.3\"\n\n[libraries]\nbaseline = { module = \"androidx.benchmark:benchmark-macro-junit4\", version.ref = \"bench\" }\n",
+            ),
+            (
+                "app/build.gradle.kts",
+                "plugins {\n  alias(libs.plugins.android.application)\n}\n\
+                 dependencies {\n\
+                 \x20 implementation(libs.androidx.appcompat)\n\
+                 \x20 implementation(libs.guava)\n\
+                 \x20 implementation(platform(libs.bom))\n\
+                 \x20 implementation(libs.bundles.core)\n\
+                 \x20 implementation(libs.kotlinx.coroutines)\n\
+                 \x20 implementation(libs.compose.ui)\n\
+                 \x20 implementation(libs.dynamic)\n\
+                 \x20 implementation(libs.versions.buildTools.get)\n\
+                 // implementation(libs.commented.out)\n\
+                 }\n",
+            ),
+            (
+                "benchmark/build.gradle.kts",
+                "dependencies {\n  implementation(benchmarkLibs.baseline)\n}\n",
+            ),
+        ]);
+        let deps = scan(&dir);
+        let names: Vec<&str> = deps.iter().map(|d| d.name.as_str()).collect();
+        assert!(
+            names.contains(&"com.android.application:com.android.application.gradle.plugin"),
+            "{names:?}"
+        );
+        assert!(names.contains(&"androidx.appcompat:appcompat"), "{names:?}");
+        assert!(names.contains(&"com.google.guava:guava"), "{names:?}");
+        assert!(names.contains(&"androidx.compose:compose-bom"), "{names:?}");
+        assert!(
+            names.contains(&"org.jetbrains.kotlinx:kotlinx-coroutines-core"),
+            "{names:?}"
+        );
+        assert!(
+            names.contains(&"androidx.benchmark:benchmark-macro-junit4"),
+            "{names:?}"
+        );
+        // Version-less (BOM-managed) and dynamic entries have nothing to compare.
+        assert!(!names.contains(&"androidx.compose.ui:ui"), "{names:?}");
+        assert!(!names.contains(&"g:a"), "{names:?}");
+        assert_eq!(deps.len(), 6, "deps: {deps:?}");
+        let appcompat = deps
+            .iter()
+            .find(|d| d.name == "androidx.appcompat:appcompat")
+            .unwrap();
+        assert_eq!(appcompat.current, "1.7.1");
+        assert_eq!(appcompat.ecosystem, "maven");
+    }
+
+    #[test]
+    fn dotted_refs_split_on_boundaries() {
+        assert_eq!(
+            dotted_refs("implementation(libs.foo.bar)"),
+            vec!["libs.foo.bar"]
+        );
+        assert_eq!(dotted_refs("mylibs.nope"), vec!["mylibs.nope"]);
+        assert_eq!(dotted_refs("libs."), Vec::<&str>::new());
+        assert_eq!(dotted_refs("libs.a. + libs.b"), vec!["libs.a", "libs.b"]);
+    }
+
+    #[test]
+    fn catalog_name_matches_the_gradle_accessor() {
+        assert_eq!(catalog_name(Path::new("gradle/libs.versions.toml")), "libs");
+        assert_eq!(
+            catalog_name(Path::new("gradle/benchmark-libs.versions.toml")),
+            "benchmarkLibs"
+        );
+        assert_eq!(
+            catalog_name(Path::new("gradle/test_libs.versions.toml")),
+            "testLibs"
+        );
+    }
+
+    #[test]
+    fn line_comments_are_cut_outside_strings() {
+        assert_eq!(cut_line_comment("x // libs.foo"), "x ");
+        assert_eq!(
+            cut_line_comment("url = \"https://x\""),
+            "url = \"https://x\""
+        );
     }
 }
