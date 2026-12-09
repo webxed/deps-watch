@@ -59,6 +59,7 @@ USAGE
   deps-watch mcp                                start the MCP server on stdin/stdout
   deps-watch mcp-config [--target T]            print a ready-to-paste client config
   deps-watch schema                             print the report JSON Schema
+  deps-watch skill                              print this binary's agent SKILL.md
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
   deps-watch --help | -h
   deps-watch --version | -V
@@ -88,8 +89,6 @@ OPTIONS
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
   --fail-on-new        exit 4 when --baseline reports new findings
   --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
-  --fail-on-new         exit 4 when the --baseline delta has new findings
-  --fail-on-severity L  exit 4 when any finding is at or above L
   --config FILE        read defaults from .deps-watch.toml
   --max-major N        exit 4 when more than N major updates are pending
   --host-gap-ms N      minimum gap between requests to one host (default 20)
@@ -126,7 +125,7 @@ OPTIONS
   --ca-cert PEM        extra CA bundle for TLS (corporate CA)
   --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
   --nexus URL          discover mirrors from a Sonatype Nexus instance
-  --no-cache           disable the on-disk registry cache
+  --no-cache           disable the on-disk registry and changelog caches
   --cache-ttl SECS     cache TTL in seconds, 0 disables (default 3600)
   --cache-dir DIR      cache directory (default: OS cache dir)
   --quiet, -q          suppress progress output
@@ -240,6 +239,7 @@ EXAMPLES
   deps-watch . --nexus https://nexus.corp --ca-cert /etc/ssl/corp.pem
   deps-watch . --proxy socks5://user:pass@proxy:1080
   deps-watch mcp-config --target zed
+  deps-watch skill
   deps-watch upgrade rust.json --out ./upgrade-skill
 ";
 
@@ -1191,6 +1191,10 @@ fn main() {
         }
         "mcp-config" => {
             print_mcp_config(&args[1..]);
+            return;
+        }
+        "skill" => {
+            deps_watch::skill::print();
             return;
         }
         "upgrade" => {

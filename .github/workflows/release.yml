@@ -56,6 +56,7 @@ jobs:
           mkdir -p "$name"
           cp "$bin" "$name/"
           cp README.md README.ru.md LICENSE "$name/"
+          cp -r skill "$name/"
           if [[ "${{ matrix.target }}" == *windows* ]]; then
             (cd "$name" && 7z a "../$name.zip" . >/dev/null)
             echo "ASSET=$name.zip" >> "$GITHUB_ENV"
@@ -155,6 +156,7 @@ jobs:
           mkdir -p "$name"
           cp "$bin" "$name/"
           cp README.md README.ru.md LICENSE "$name/"
+          cp -r skill "$name/"
           tar czf "$name.tar.gz" "$name"
           echo "ASSET=$name.tar.gz" >> "$GITHUB_ENV"
 

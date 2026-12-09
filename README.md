@@ -660,6 +660,13 @@ DSH takes a Cordis patch (YAML), not JSON — `--target dsh` prints it:
 
 Apply it with `dsh web --patch FILE` or merge it into `$DSH_HOME/cordis.patch.yml`.
 
+### Agent skill
+
+`deps-watch skill` prints an embedded `SKILL.md`: when to use the tool, the
+recipe commands, the JSON contract and the exit codes. Point an agent at that
+output to use the CLI without an MCP client — the document is compiled into the
+binary, so it always matches the version that printed it.
+
 ## Ecosystems
 
 | Ecosystem | Manifest | Registry |

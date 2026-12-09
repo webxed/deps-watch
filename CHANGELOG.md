@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.63.0 - 2026-12-09
+The CLI ships its own agent skill.
+
+- `deps-watch skill` prints an embedded `SKILL.md` — when to use the tool, the
+  recipe commands, the `--json` contract and the exit codes — so an agent can
+  drive the CLI without an MCP client. The document is compiled into the binary
+  (`src/skill.rs` + `skill/SKILL.md`), so it always matches the shipped version.
+- `--help` lists the new subcommand; `--no-cache` now says it disables the
+  changelog cache too, and the duplicated `--fail-on-new` / `--fail-on-severity`
+  lines are gone.
+
 ## 1.62.0 - 2026-12-09
 Named Gradle catalogs resolve under their real accessor.
 

@@ -29,6 +29,7 @@ pub mod portfolio;
 pub mod registry;
 pub mod scan;
 pub mod security;
+pub mod skill;
 pub mod state;
 pub mod upgrade;
 pub mod upgrade_dotnet;

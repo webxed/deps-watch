@@ -38,6 +38,7 @@ fn help_and_version() {
     let stdout = String::from_utf8_lossy(&out.stdout);
     assert!(stdout.contains("USAGE"));
     assert!(stdout.contains("mcp-config"));
+    assert!(stdout.contains("deps-watch skill"));
     assert!(stdout.contains("Config docs"));
 
     let out = run(&["--version"]);
@@ -423,6 +424,26 @@ fn exit_code_1_on_registry_errors() {
     let stderr = String::from_utf8_lossy(&out.stderr);
     assert!(stderr.contains("ERROR"), "stderr: {stderr}");
     assert!(stderr.contains("1 errors"), "stderr: {stderr}");
+}
+
+#[test]
+fn skill_prints_the_embedded_document() {
+    let out = run(&["skill"]);
+    assert!(out.status.success());
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(
+        stdout.starts_with("---\n"),
+        "skill starts with YAML frontmatter: {}",
+        &stdout[..stdout.len().min(40)]
+    );
+    assert!(stdout.contains("name: deps-watch"));
+    assert!(stdout.contains("description:"));
+    assert!(stdout.contains("whenToUse:"));
+    // The document promises the flags an agent will actually call.
+    assert!(stdout.contains("--json"));
+    assert!(stdout.contains("--audit"));
+    assert!(stdout.contains("--fail-on-new"));
+    assert!(stdout.contains("scan_dependencies"));
 }
 
 #[test]
