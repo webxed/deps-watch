@@ -12,6 +12,21 @@ authors = [
     "DeepSeek Harness & Brothers",
 ]
 
+keywords = ["dependencies", "security", "audit", "mcp", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = [
+    "/.agents",
+    "/.github",
+    "/.codegraph",
+    "/.zed",
+    "/AGENTS.md",
+    "/assets",
+    "/demo",
+    "/scripts",
+    "/testbed",
+    "/tests",
+]
+
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
