@@ -1,0 +1,8 @@
+report-json                15 s   exit 1
+report-text                19 s   exit 1
+report-html                17 s   exit 1
+usage-json                  7 s   exit 1
+transitive                  -      skipped (no recognised lockfile)
+incremental-cold           17 s   exit 1
+incremental-warm           15 s   exit 1
+total                      90 s   total

@@ -82,7 +82,8 @@ $versionShort = ($versionLine -split '\s+')[1]
 Write-Host "binary: $Bin"
 Write-Host $versionLine
 
-# One project per ecosystem, taken from the Top-100-by-stars ranking.
+# One project per ecosystem, taken from the Top-100-by-stars ranking;
+# Signal-Android adds Gradle version-catalog coverage.
 $projects = @(
     [pscustomobject]@{ Slug='rust-codex';            Name='openai/codex';          Ecosystem='Rust';       Url='https://github.com/openai/codex' }
     [pscustomobject]@{ Slug='python-yt-dlp';         Name='yt-dlp/yt-dlp';         Ecosystem='Python';     Url='https://github.com/yt-dlp/yt-dlp' }
@@ -92,6 +93,7 @@ $projects = @(
     [pscustomobject]@{ Slug='dart-flutter';          Name='flutter/flutter';       Ecosystem='Dart';       Url='https://github.com/flutter/flutter' }
     [pscustomobject]@{ Slug='csharp-powertoys';      Name='microsoft/PowerToys';   Ecosystem='C#';         Url='https://github.com/microsoft/PowerToys' }
     [pscustomobject]@{ Slug='java-hello-algo';       Name='krahets/hello-algo';    Ecosystem='Java';       Url='https://github.com/krahets/hello-algo' }
+    [pscustomobject]@{ Slug='kotlin-signal-android'; Name='signalapp/Signal-Android'; Ecosystem='Kotlin';    Url='https://github.com/signalapp/Signal-Android' }
     [pscustomobject]@{ Slug='php-composer';          Name='composer/composer';     Ecosystem='PHP';        Url='https://github.com/composer/composer' }
     [pscustomobject]@{ Slug='ruby-sinatra';          Name='sinatra/sinatra';       Ecosystem='Ruby';       Url='https://github.com/sinatra/sinatra' }
 )

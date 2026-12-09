@@ -67,12 +67,14 @@ used, so a later run can be compared against it.
 | Dart | [flutter/flutter](https://github.com/flutter/flutter) | `pubspec.yaml` |
 | C# | [microsoft/PowerToys](https://github.com/microsoft/PowerToys) | many `.csproj` files |
 | Java | [krahets/hello-algo](https://github.com/krahets/hello-algo) | `pom.xml` under `codes/java` |
+| Kotlin | [signalapp/Signal-Android](https://github.com/signalapp/Signal-Android) | multi-module `build.gradle.kts` with Gradle version catalogs |
 | PHP | [composer/composer](https://github.com/composer/composer) | `composer.json` |
 | Ruby | [sinatra/sinatra](https://github.com/sinatra/sinatra) | `Gemfile` + gemspec |
 
 PHP and Ruby do not appear near the top of the ranking, so they use the same
 standard repositories as the testbed. Together with C# this makes the demo span
-every ecosystem the tool scans.
+every ecosystem the tool scans. Signal-Android is the only Gradle project, added
+to exercise version catalogs (`settings.gradle.kts` + `*.versions.toml`).
 
 ## Notes and limits
 
@@ -88,6 +90,9 @@ every ecosystem the tool scans.
 - A manifest without a lockfile (`sinatra`'s `Gemfile`) yields *constraint
   floors*, not installed versions, so its `outdated` rows and advisories read as
   if the floor were installed. That is the whole signal such a project has.
+- Signal-Android's `com.mobilecoin:android-sdk` lives in a private Signal Maven
+  repository, not in Google Maven or Maven Central, so its one `errors` row is
+  expected rather than a missing lookup.
 - Numbers move over time: a version bump upstream changes `outdated`. The
   reports are a snapshot, dated in `summary.txt`.
 

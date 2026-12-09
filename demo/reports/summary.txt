@@ -12,3 +12,6 @@ csharp-powertoys       C#            fbf32347    99        84       1       0   
 java-hello-algo        Java          e6bd76fb     7         7       1       0       0       no       26
 php-composer           PHP           591c7d86    36        12       1       0       8       no       17
 ruby-sinatra           Ruby          2e3f7913    11        10       1       0       0       no       75
+kotlin-signal-android  Kotlin        a9e65a59   174       116       6       0       1       no       90
+
+note: kotlin-signal-android generated with deps-watch 1.62.0; other rows are the 1.52.0 snapshot.

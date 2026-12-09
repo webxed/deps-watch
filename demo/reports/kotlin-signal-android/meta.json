@@ -1,0 +1,8 @@
+{
+  "project": "signalapp/Signal-Android@a9e65a59",
+  "repository": "https://github.com/signalapp/Signal-Android",
+  "ecosystem": "Kotlin",
+  "commit": "a9e65a59fbe7780966d2d3cf15623e9d2a0c2541",
+  "commit_date": "2026-12-03",
+  "deps_watch": "deps-watch"
+}

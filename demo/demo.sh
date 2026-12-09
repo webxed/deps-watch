@@ -100,7 +100,8 @@ VERSION_LINE="$("$BIN" --version | head -1)"
 VERSION_SHORT="$(echo "$VERSION_LINE" | awk '{print $2}')"
 echo "$VERSION_LINE"
 
-# slug|name|ecosystem|url — one project per ecosystem, from the Top-100 by stars
+# slug|name|ecosystem|url — one project per ecosystem, from the Top-100 by
+# stars; Signal-Android adds Gradle version-catalog coverage.
 PROJECTS=(
   "rust-codex|openai/codex|Rust|https://github.com/openai/codex"
   "python-yt-dlp|yt-dlp/yt-dlp|Python|https://github.com/yt-dlp/yt-dlp"
@@ -110,6 +111,7 @@ PROJECTS=(
   "dart-flutter|flutter/flutter|Dart|https://github.com/flutter/flutter"
   "csharp-powertoys|microsoft/PowerToys|C#|https://github.com/microsoft/PowerToys"
   "java-hello-algo|krahets/hello-algo|Java|https://github.com/krahets/hello-algo"
+  "kotlin-signal-android|signalapp/Signal-Android|Kotlin|https://github.com/signalapp/Signal-Android"
   "php-composer|composer/composer|PHP|https://github.com/composer/composer"
   "ruby-sinatra|sinatra/sinatra|Ruby|https://github.com/sinatra/sinatra"
 )
