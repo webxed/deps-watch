@@ -37,6 +37,10 @@ WORK="${DEMO_WORK:-$REPO_ROOT/.demo-work}"
 # actually matches; on POSIX hosts cygpath is absent and nothing changes.
 if command -v cygpath >/dev/null 2>&1; then
   WORK="$(cygpath -m "$WORK")"
+elif printf '%s' "$WORK" | grep -Eq '^/[A-Za-z]/'; then
+  # Git Bash drive path (/c/...) but no cygpath: the sanitizer would match the
+  # POSIX spelling while reports carry the native one, leaking machine paths.
+  echo "warning: cygpath not found and WORK looks like a Git Bash path ($WORK); reports may keep machine paths" >&2
 fi
 TIMEOUT="${DEMO_TIMEOUT:-90}"
 PORTFOLIO_TIMEOUT="${DEMO_PORTFOLIO_TIMEOUT:-300}"
@@ -138,7 +142,19 @@ SUMMARY="$REPORTS/summary.txt"
 
 jnum() { grep -o "\"$2\": [0-9]*" "$1" 2>/dev/null | head -1 | grep -o '[0-9]*$'; }
 jcount() { grep -o "$2" "$1" 2>/dev/null | wc -l | tr -d ' '; }
-jtrunc() { if grep -q '"timed_out": true' "$1" 2>/dev/null; then echo yes; else echo no; fi; }
+# Truncation is per-stage: usage/transitive/incremental passes can hit the
+# budget while report.json stays complete. Any artifact carrying
+# `"timed_out": true` (JSON) or the text `TIMED OUT` marker counts.
+jtrunc() {
+  local dir="$1" f
+  for f in report.json usage.json transitive.txt incremental-cold.txt incremental-warm.txt; do
+    if grep -qE '"timed_out": true|TIMED OUT' "$dir/$f" 2>/dev/null; then
+      echo yes
+      return
+    fi
+  done
+  echo no
+}
 
 # Count the elements of a top-level JSON array by key (`"outdated": [` -> N), or
 # return the number if the key holds a scalar (portfolio.json). String values are
@@ -187,6 +203,12 @@ jarrlen() {
 # POSIX paths use forward slashes. The ERE stops right after the slug, so a
 # relative tail survives: `.../<slug>/Cargo.lock` -> `owner/repo@commit/Cargo.lock`.
 # The `I` flag covers case-insensitive hits on case-insensitive filesystems.
+# Mirror export::html esc(): & < > " ' become HTML entities. Used to build a
+# second sanitizer regex for report.html, where paths are entity-escaped.
+html_escape() {
+  printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g' -e "s/'/\&#39;/g"
+}
+
 sanitize_file() {
   local file="$1" work_dir="$2" slug="$3" label="$4"
   [ -f "$file" ] || return 0
@@ -196,6 +218,20 @@ sanitize_file() {
   rx="${wk}[\\/]+${sl}"
   sed -i.bak -E "s|${rx}|${label}|gI" "$file" 2>/dev/null || { rm -f "${file}.bak"; return 0; }
   rm -f "${file}.bak"
+  # HTML export escapes paths through esc() (& -> &amp;, < -> &lt;, ...), so
+  # the raw-work regex above misses them. Repeat with the escaped spelling.
+  case "$file" in
+    *.html)
+      local hw hs
+      hw=$(html_escape "$work_dir")
+      hs=$(html_escape "$slug")
+      wk=$(printf '%s' "$hw" | sed -e 's/[][\\.^$*+?(){}|]/\\&/g' -e 's@/@([\\/]+)@g')
+      sl=$(printf '%s' "$hs" | sed -e 's/[][\\.^$*+?(){}|]/\\&/g')
+      rx="${wk}[\\/]+${sl}"
+      sed -i.bak -E "s|${rx}|${label}|gI" "$file" 2>/dev/null || { rm -f "${file}.bak"; return 0; }
+      rm -f "${file}.bak"
+      ;;
+  esac
 }
 
 # Same separator-flexible matching, but for the bare work dir (no slug): any
@@ -363,7 +399,7 @@ EOF
     "$(jarrlen "$out/report.json" security)" \
     "$(jarrlen "$out/usage.json" unused)" \
     "$(jnum "$out/report.json" errors)" \
-    "$(jtrunc "$out/report.json")" \
+    "$(jtrunc "$out")" \
     "$total" >> "$SUMMARY"
 done
 

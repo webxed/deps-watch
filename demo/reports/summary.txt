@@ -2,7 +2,7 @@ deps-watch demo - 2026-12-08T17:15:23Z
 ●→ deps-watch 1.52.0
 
 project                ecosystem       commit  deps  outdated   vulns  unused  errors truncated     secs
-rust-codex             Rust          5a118783   269       202      12       0       0       no      773
+rust-codex             Rust          5a118783   269       202      12       0       0      yes      773
 python-yt-dlp          Python        2cae166f     5         5       2       0       0       no      122
 javascript-react       JavaScript    65cb72f3   362       278      33       0       9       no      489
 typescript-excalidraw  TypeScript    6515c7d2   116        91       6       0       1       no      234

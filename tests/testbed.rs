@@ -847,8 +847,9 @@ fn one_below(stable: &str) -> Option<String> {
 
 /// Numeric components of a version-like string (`1.100.1`, `3.15`, `26`).
 ///
-/// A component too large for `u64` saturates instead of being dropped, so
-/// ordering stays total and two versions never compare equal by accident.
+/// A component too large for `u64` saturates to `u64::MAX` instead of being
+/// dropped, so ordering stays total. Two *distinct* oversized components both
+/// saturate and compare equal; real registry versions never get that large.
 fn version_parts(s: &str) -> Vec<u64> {
     s.split(|c: char| !c.is_ascii_digit())
         .filter(|p| !p.is_empty())
@@ -890,6 +891,11 @@ fn version_cmp_ignores_zero_padding_and_compares_numerically() {
     assert_eq!(version_cmp("1.100.1", "1.99"), Greater);
     assert_eq!(version_cmp("4.0.10", "4.0.9"), Greater);
     assert_eq!(version_cmp("3.14", "3.15"), Less);
+    // Documented saturation: distinct components beyond u64 collapse to MAX.
+    assert_eq!(
+        version_cmp("1.99999999999999999999", "1.99999999999999999998"),
+        Equal
+    );
     assert!(is_prefix_or_equal("1.100", "1.100.1"));
     assert!(is_prefix_or_equal("4.0", "4.0"));
     assert!(!is_prefix_or_equal("3.14", "3.15"));

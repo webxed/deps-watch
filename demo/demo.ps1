@@ -125,6 +125,19 @@ function Clear-PathLeak {
     $rx = '(?i)[^\n"]*?' + $wkRx + '[\\/]+' + $slRx
     $new = [regex]::Replace($text, $rx, $Label)
     if ($new -ne $text) { Set-Content -Path $Path -Value $new -NoNewline -Encoding utf8 }
+    # HTML export escapes paths through esc() (& -> &amp;, < -> &lt;, ...), so
+    # the raw-work regex above misses them. Repeat with the escaped spelling.
+    if ($Path -like '*.html') {
+        $text = Get-Content -Path $Path -Raw -ErrorAction SilentlyContinue
+        if ([string]::IsNullOrEmpty($text)) { return }
+        $hWork = $Work.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;').Replace("'", '&#39;')
+        $hSlug = $Slug.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;').Replace("'", '&#39;')
+        $wkRx = (([regex]::Split($hWork, '[\\/]+') | Where-Object { $_ }) |
+            ForEach-Object { [regex]::Escape($_) }) -join '[\\/]+'
+        $rx = '(?i)[^\n"]*?' + $wkRx + '[\\/]+' + [regex]::Escape($hSlug)
+        $new = [regex]::Replace($text, $rx, $Label)
+        if ($new -ne $text) { Set-Content -Path $Path -Value $new -NoNewline -Encoding utf8 }
+    }
 }
 
 function Get-Num {
@@ -179,9 +192,14 @@ function Get-Count {
 }
 
 function Get-Truncated {
-    param([string]$Path)
-    $text = Get-Content -Path $Path -Raw -ErrorAction SilentlyContinue
-    if ($text -match '"timed_out":\s*true') { return 'yes' }
+    # Truncation is per-stage: usage/transitive/incremental passes can hit the
+    # budget while report.json stays complete. Any artifact carrying
+    # `"timed_out": true` (JSON) or the text `TIMED OUT` marker counts.
+    param([string]$Dir)
+    foreach ($file in 'report.json','usage.json','transitive.txt','incremental-cold.txt','incremental-warm.txt') {
+        $text = Get-Content -Path (Join-Path $Dir $file) -Raw -ErrorAction SilentlyContinue
+        if ($text -match '"timed_out":\s*true|TIMED OUT') { return 'yes' }
+    }
     return 'no'
 }
 
@@ -326,7 +344,7 @@ foreach ($p in $projects) {
         (Get-ArrLen (Join-Path $out 'report.json') 'security'),
         (Get-ArrLen (Join-Path $out 'usage.json') 'unused'),
         (Get-Num (Join-Path $out 'report.json') 'errors'),
-        (Get-Truncated (Join-Path $out 'report.json')),
+        (Get-Truncated $out),
         $totalSecs))
 }
 
