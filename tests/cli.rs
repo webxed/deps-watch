@@ -14,8 +14,10 @@ fn run(args: &[&str]) -> std::process::Output {
 }
 
 /// A project with a manifest but no dependencies, so scans stay offline.
-fn tmp_project() -> std::path::PathBuf {
-    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/proj");
+fn project_in(name: &str) -> std::path::PathBuf {
+    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("target/cli-test")
+        .join(name);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(
         dir.join("Cargo.toml"),
@@ -23,6 +25,10 @@ fn tmp_project() -> std::path::PathBuf {
     )
     .unwrap();
     dir
+}
+
+fn tmp_project() -> std::path::PathBuf {
+    project_in("proj")
 }
 
 #[test]
@@ -316,7 +322,9 @@ fn portfolio_mode_aggregates_projects() {
 
 #[test]
 fn incremental_state_reuses_and_invalidates() {
-    let dir = tmp_project();
+    // Dedicated project: the manifest mutation below must not race with the
+    // many tests that rewrite the shared `target/cli-test/proj` manifest.
+    let dir = project_in("proj-incremental");
     let state =
         std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("target/cli-test/inc-state.json");
     let _ = std::fs::remove_file(&state);
