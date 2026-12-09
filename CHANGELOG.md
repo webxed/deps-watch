@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.52.1 - 2026-12-09
+HTTPS URLs keep their explicit port.
+
+- `get_url` no longer drops the port from `https://host:port/...`: it now
+  routes through `https_get_addr`, so LAN mirrors on custom TLS ports (Nexus,
+  goproxy) work.
+- Redirects in `https_get` keep the port for relative targets and take it from
+  `Location` for absolute ones; a port-less absolute redirect uses 443.
+- `upgrade` HTTP fetches pass the URL port through the same helper.
+
 ## 1.52.0 - 2026-12-08
 Ruby upgrade adapter.
 

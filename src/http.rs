@@ -692,27 +692,29 @@ fn header_value(head: &str, name: &str) -> Option<String> {
 /// Resolve a redirect `Location` against the request host.
 fn redirect_target(
     base_host: &str,
+    base_port: u16,
     location: &str,
     scheme: &str,
-) -> Result<(String, String), String> {
+) -> Result<(String, u16, String), String> {
     let loc = location.trim();
+    let default_port = if scheme.eq_ignore_ascii_case("https") {
+        443
+    } else {
+        80
+    };
     if let Some((sch, rest)) = loc.split_once("://") {
         if !sch.eq_ignore_ascii_case(scheme) {
             return Err(format!("redirect to unsupported scheme: {loc}"));
         }
-        let (host, path) = match rest.split_once('/') {
+        let (authority, path) = match rest.split_once('/') {
             Some((h, p)) => (h, format!("/{p}")),
             None => (rest, "/".to_string()),
         };
-        if host.contains(':') {
-            return Err(format!(
-                "redirect with explicit port is not supported: {loc}"
-            ));
-        }
-        return Ok((host.to_string(), path));
+        let (host, port) = split_host_port(authority, default_port)?;
+        return Ok((host, port, path));
     }
     if loc.starts_with('/') {
-        return Ok((base_host.to_string(), loc.to_string()));
+        return Ok((base_host.to_string(), base_port, loc.to_string()));
     }
     Err(format!("unsupported redirect Location: {loc}"))
 }
@@ -746,16 +748,30 @@ fn retry_delays(retry_after: Option<&str>) -> Vec<Duration> {
     }
 }
 
-/// Perform one HTTPS GET (following up to 5 redirects) and return the body.
+/// Perform one HTTPS GET on the default port (following up to 5 redirects).
 pub fn https_get(host: &str, path: &str) -> Result<String, String> {
+    https_get_addr(host, 443, path)
+}
+
+/// Perform one HTTPS GET on an explicit port (following up to 5 redirects).
+/// A relative (same-host) redirect keeps the request port; an absolute redirect
+/// uses the port from `Location`, or the scheme default when it omits one.
+pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, String> {
     let mut host = host.to_string();
+    let mut port = port;
     let mut path = path.to_string();
     for _ in 0..5 {
         pace(&host);
+        // HTTP/1.1 requires the port in Host when it is not the scheme default.
+        let host_header = if port == 443 {
+            host.clone()
+        } else {
+            format!("{host}:{port}")
+        };
         let req = format!(
-            "GET {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
+            "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
         );
-        let mut resp = pool().request(&host, 443, &req)?;
+        let mut resp = pool().request(&host, port, &req)?;
         note_status(&host, resp.status);
         // crates.io answers 429 when the worker pool bursts at it; waiting
         // turns rate limits into slow successes. `Retry-After` is honoured when
@@ -765,7 +781,7 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
         if resp.status == 429 {
             for delay in retry_delays(resp.retry_after.as_deref()) {
                 thread::sleep(delay);
-                resp = pool().request(&host, 443, &req)?;
+                resp = pool().request(&host, port, &req)?;
                 note_status(&host, resp.status);
                 if resp.status != 429 {
                     break;
@@ -779,9 +795,10 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
             let Some(loc) = resp.location else {
                 return Err(format!("http {} without Location", resp.status));
             };
-            let (h, p) = redirect_target(&host, &loc, "https")?;
+            let (h, p, target_path) = redirect_target(&host, port, &loc, "https")?;
             host = h;
-            path = p;
+            port = p;
+            path = target_path;
             continue;
         }
         return Err(format!("http error: {}", resp.status));
@@ -841,7 +858,7 @@ fn push_method(path: &str) -> &'static str {
 }
 
 /// Split `host[:port]` into its parts, defaulting the port when absent.
-fn split_host_port(authority: &str, default_port: u16) -> Result<(String, u16), String> {
+pub(crate) fn split_host_port(authority: &str, default_port: u16) -> Result<(String, u16), String> {
     match authority.rsplit_once(':') {
         Some((host, port)) => match port.parse::<u16>() {
             Ok(port) => Ok((host.to_string(), port)),
@@ -892,8 +909,9 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
     }
 }
 
-/// GET an absolute URL (`http://` or `https://`). Plain HTTP is direct (no proxy,
-/// no keep-alive) and is meant for LAN registry mirrors.
+/// GET an absolute URL (`http://` or `https://`). The explicit port is kept for
+/// both schemes, so LAN registry mirrors on custom HTTPS ports work. Plain HTTP
+/// is direct (no proxy, no keep-alive).
 pub fn get_url(url: &str) -> Result<String, String> {
     let (scheme, rest) = url
         .split_once("://")
@@ -907,12 +925,9 @@ pub fn get_url(url: &str) -> Result<String, String> {
     } else {
         443
     };
-    let (mut host, mut port) = match host.rsplit_once(':') {
-        Some((h, p)) => (h.to_string(), p.parse().unwrap_or(default_port)),
-        None => (host.to_string(), default_port),
-    };
+    let (mut host, mut port) = split_host_port(host, default_port)?;
     if !scheme.eq_ignore_ascii_case("http") {
-        return https_get(&host, &path);
+        return https_get_addr(&host, port, &path);
     }
     let mut path = path;
     for _ in 0..5 {
@@ -938,14 +953,9 @@ pub fn get_url(url: &str) -> Result<String, String> {
             let Some(loc) = resp.location else {
                 return Err(format!("http {} without Location", resp.status));
             };
-            let (h, p) = redirect_target(&host, &loc, "http")?;
-            // A redirect can point at a different host, which then uses the
-            // scheme default port; a same-host (relative) redirect keeps the
-            // original port so LAN mirrors on custom ports keep working.
-            if h != host {
-                port = 80;
-            }
+            let (h, new_port, p) = redirect_target(&host, port, &loc, "http")?;
             host = h;
+            port = new_port;
             path = p;
             continue;
         }
@@ -1279,16 +1289,32 @@ mod tests {
     #[test]
     fn redirect_target_resolution() {
         assert_eq!(
-            redirect_target("a.example", "/next", "https").unwrap(),
-            ("a.example".to_string(), "/next".to_string())
+            redirect_target("a.example", 443, "/next", "https").unwrap(),
+            ("a.example".to_string(), 443, "/next".to_string())
         );
         assert_eq!(
-            redirect_target("a.example", "https://b.example/x?y=1", "https").unwrap(),
-            ("b.example".to_string(), "/x?y=1".to_string())
+            redirect_target("a.example", 443, "https://b.example/x?y=1", "https").unwrap(),
+            ("b.example".to_string(), 443, "/x?y=1".to_string())
         );
-        assert!(redirect_target("a.example", "http://b.example/x", "https").is_err());
-        assert!(redirect_target("a.example", "next", "https").is_err());
-        assert!(redirect_target("a.example", "https://b.example:8443/x", "https").is_err());
+        assert!(redirect_target("a.example", 443, "http://b.example/x", "https").is_err());
+        assert!(redirect_target("a.example", 443, "next", "https").is_err());
+    }
+
+    #[test]
+    fn redirect_target_keeps_explicit_port() {
+        assert_eq!(
+            redirect_target("a.example", 8443, "https://b.example:8444/x", "https").unwrap(),
+            ("b.example".to_string(), 8444, "/x".to_string())
+        );
+        assert_eq!(
+            redirect_target("a.example", 8443, "/next", "https").unwrap(),
+            ("a.example".to_string(), 8443, "/next".to_string())
+        );
+        assert_eq!(
+            redirect_target("a.example", 80, "http://b.example/x", "http").unwrap(),
+            ("b.example".to_string(), 80, "/x".to_string())
+        );
+        assert!(redirect_target("a.example", 80, "http://b.example:bad/x", "http").is_err());
     }
 
     #[test]

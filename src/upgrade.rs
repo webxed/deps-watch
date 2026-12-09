@@ -600,11 +600,12 @@ fn fetch_http(url: &str, quiet: bool) -> Result<String, String> {
     let rest = url
         .strip_prefix("https://")
         .ok_or_else(|| format!("unsupported URL: {url}"))?;
-    let (host, path) = match rest.split_once('/') {
+    let (authority, path) = match rest.split_once('/') {
         Some((host, path)) => (host, format!("/{path}")),
         None => (rest, "/".to_string()),
     };
-    crate::http::https_get(host, &path)
+    let (host, port) = crate::http::split_host_port(authority, 443)?;
+    crate::http::https_get_addr(&host, port, &path)
 }
 
 /// Remove `references/versions/*.md` files that are not part of this render, so
