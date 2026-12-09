@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.59.0 - 2026-12-09
+A Docker Compose stand for the network model.
+
+- `demo/stand/` brings up an egress proxy (squid), Nexus, a static Go proxy and
+  Pushgateway on loopback ports. A one-shot provisioner accepts the Nexus CE
+  EULA, enables anonymous mirror discovery and creates the `go-proxy` repository.
+- The stand verifies that external requests are proxied while the local contour
+  (Nexus, Go proxy, Pushgateway) is reached directly, and that `--nexus` mirror
+  discovery and `--metrics-push` work end to end.
+
 ## 1.58.0 - 2026-12-09
 The MCP server applies the same network settings as a CLI scan.
 

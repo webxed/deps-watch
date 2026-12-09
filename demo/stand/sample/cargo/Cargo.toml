@@ -1,0 +1,7 @@
+[package]
+name = "stand-sample"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+stan = "0.1.0"

@@ -1,0 +1,69 @@
+name: deps-watch-stand
+
+# Local stand for verifying the network model from docs/STATE.md ("live stand"):
+#
+#        host                       containers
+#        deps-watch scan
+#            |  3128 (HTTPS_PROXY)
+#            +------------------> squid  ---------------------> external registries, OSV
+#            |                                                 (must show up in squid log)
+#            |  8081 (direct, bypass)
+#            +------------------> nexus  --- HTTP ---> goproxy:80  (Go proxy upstream)
+#            |  9091 (direct, bypass)
+#            +------------------> pushgateway   (--metrics-push target)
+#
+# deps-watch bypasses loopback/local hosts and, via `--nexus`, adds the Nexus
+# endpoint to the bypass list, so only external traffic leaves through squid.
+# All published ports bind to 127.0.0.1 so the stand is not an open proxy.
+
+services:
+  squid:
+    image: ubuntu/squid:latest
+    ports:
+      - "127.0.0.1:3128:3128"
+    volumes:
+      - ./squid/squid.conf:/etc/squid/squid.conf:ro
+    restart: unless-stopped
+
+  goproxy:
+    image: nginx:alpine
+    ports:
+      - "127.0.0.1:18080:80"
+    volumes:
+      - ./goproxy/root:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost/example.com/stand/@latest"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  nexus:
+    image: sonatype/nexus3:latest
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - nexus-data:/nexus-data
+    restart: unless-stopped
+
+  # One-shot: waits for Nexus, enables anonymous read and creates the "go"
+  # proxy repository that points at the static goproxy service.
+  nexus-provision:
+    image: curlimages/curl:latest
+    depends_on:
+      - nexus
+      - goproxy
+    volumes:
+      - nexus-data:/nexus-data:ro
+      - ./nexus-provision.sh:/scripts/nexus-provision.sh:ro
+    entrypoint: ["sh", "/scripts/nexus-provision.sh"]
+    restart: "no"
+
+  pushgateway:
+    image: prom/pushgateway:latest
+    ports:
+      - "127.0.0.1:9091:9091"
+    restart: unless-stopped
+
+volumes:
+  nexus-data:

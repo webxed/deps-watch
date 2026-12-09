@@ -89,3 +89,10 @@ every ecosystem the tool scans.
   if the floor were installed. That is the whole signal such a project has.
 - Numbers move over time: a version bump upstream changes `outdated`. The
   reports are a snapshot, dated in `summary.txt`.
+
+## Network stand
+
+`demo/stand/` is a Docker Compose stand for the network model: external
+registries go through an egress proxy while the local contour (Nexus, a Go
+proxy, Pushgateway) is reached directly. It also checks `--nexus` mirror
+discovery and `--metrics-push`. See [`stand/README.md`](stand/README.md).
