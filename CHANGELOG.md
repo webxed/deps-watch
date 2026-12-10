@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.91.0 - 2026-12-10
+Repeat scans remember definitive "not here" answers for a short TTL.
+
+- A registry `404`/`410` is cached process-locally, so a repeated portfolio scan
+  does not re-ask a host about a package it already found missing.
+- An OSV query that authoritatively returns no advisories is cached the same
+  way, and those targets are skipped from the next batched request.
+- Only definitive missing answers are cached; transport failures and server
+  errors are never remembered, so an outage cannot become a false "missing".
+- `deps_watch_lookup_negative_cache_hits_total` counts the answers served from
+  the negative cache in both the Prometheus and OTel encodings.
+
 ## 1.90.0 - 2026-12-10
 Per-host request pacing is a token bucket and retries use full jitter.
 

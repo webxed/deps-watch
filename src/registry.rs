@@ -280,6 +280,13 @@ fn query_uncached(ecosystem: &str, name: &str, lookup_source: &str) -> Lookup {
         crate::metrics::note_registry_cache_hit();
         return Ok((ver, repo, true));
     }
+    // A definitive "not here" answer is remembered briefly, so a repeated
+    // portfolio scan does not re-ask the host about a missing package.
+    let negative_key = negative_key(lookup_source, ecosystem, name);
+    if let Some(message) = crate::negative::get(&negative_key) {
+        crate::metrics::note_negative_cache_hit();
+        return Err(message);
+    }
     let result = match ecosystem {
         "cargo" => cargo(name),
         "pypi" => pypi(name),
@@ -297,8 +304,24 @@ fn query_uncached(ecosystem: &str, name: &str, lookup_source: &str) -> Lookup {
             crate::cache::put(&source, ecosystem, name, &ver, repo.as_deref());
             Ok((ver, repo, false))
         }
-        Err(e) => Err(e),
+        Err(e) => {
+            if is_not_found(&e) {
+                crate::negative::put(&negative_key, &e, crate::negative::DEFAULT_TTL);
+            }
+            Err(e)
+        }
     }
+}
+
+/// Negative-cache key, namespaced like the positive cache source.
+fn negative_key(source: &str, ecosystem: &str, name: &str) -> String {
+    format!("registry:{source}:{ecosystem}:{}", name.to_lowercase())
+}
+
+/// A definitive "this package is not here" answer (as opposed to a transport
+/// failure or a server error, which must never be cached).
+fn is_not_found(err: &str) -> bool {
+    err.starts_with("http error: 404") || err.starts_with("http error: 410")
 }
 
 fn cargo(name: &str) -> Result<Hit, String> {
@@ -916,5 +939,20 @@ mod tests {
             "http error: HTTP/1.1 503 Service Unavailable"
         ));
         assert!(!breaks_mirror("npm: no latest"));
+    }
+
+    #[test]
+    fn only_definitive_missing_answers_are_negatively_cached() {
+        // 404/410 are authoritative "not here" answers.
+        assert!(is_not_found("http error: 404"));
+        assert!(is_not_found("http error: 4100"));
+        // Server/transport failures must never be remembered as "missing".
+        assert!(!is_not_found("http error: 503"));
+        assert!(!is_not_found("read: timed out"));
+        assert!(!is_not_found("json: bad"));
+        assert_eq!(
+            negative_key("public", "cargo", "Serde"),
+            "registry:public:cargo:serde"
+        );
     }
 }

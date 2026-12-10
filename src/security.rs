@@ -239,6 +239,11 @@ pub fn query_many(
     let mut queries: Vec<Value> = Vec::new();
     for (i, (eco, name, ver)) in targets.iter().enumerate() {
         if let Some(osv) = osv_ecosystem(eco) {
+            if crate::negative::get(&negative_key(osv, name, ver)).is_some() {
+                // Known to have no advisories (recently): skip the request.
+                crate::metrics::note_negative_cache_hit();
+                continue;
+            }
             index.push(i);
             queries.push(serde_json::json!({
                 "package": { "name": name, "ecosystem": osv },
@@ -355,7 +360,30 @@ pub fn query_many(
         }
     }
 
+    // Remember authoritative "no advisories" answers so a repeat scan can skip
+    // these targets entirely. Skipped and errored lookups stay uncached.
+    for (i, (eco, name, ver)) in targets.iter().enumerate() {
+        if let Some(osv) = osv_ecosystem(eco)
+            && matches!(&outcomes[i], Outcome::Vulns(v) if v.is_empty())
+        {
+            crate::negative::put(
+                &negative_key(osv, name, ver),
+                "no advisories",
+                crate::negative::DEFAULT_TTL,
+            );
+        }
+    }
+
     outcomes
+}
+
+/// Negative-cache key for an OSV target.
+fn negative_key(osv: &str, name: &str, version: &str) -> String {
+    format!(
+        "osv:{osv}:{}:{}",
+        name.to_lowercase(),
+        norm_version(version)
+    )
 }
 
 fn norm_version(v: &str) -> String {
@@ -518,5 +546,13 @@ mod tests {
                 _ => panic!("unmatched target must fail closed"),
             }
         }
+    }
+
+    #[test]
+    fn negative_key_normalises_version_and_name() {
+        assert_eq!(
+            negative_key("crates.io", "Serde", "v1.2"),
+            "osv:crates.io:serde:1.2.0"
+        );
     }
 }
