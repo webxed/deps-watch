@@ -149,7 +149,7 @@
 - [x] Добавить `--fail-on-unknown` и понятную политику для частично завершённых проверок.
   → `--fail-on-unknown` (exit 4), 1.69.0.
 - [x] Показывать usage-контекст для advisory (прямые deps, `--usage`) → 1.70.0.
-- [ ] Показывать dependency path (цепочку direct → transitive) для advisory.
+- [x] Показывать dependency path (цепочку direct → transitive) для advisory → 1.71.0.
 - [ ] Добавить объяснимый risk score: severity, direct/transitive, usage, наличие fix,
   возраст finding и доступность production-кода.
 - [ ] Добавить provenance: registry/source, смена источника относительно baseline и
@@ -217,8 +217,8 @@ JSON/CLI/MCP, поэтому остаётся в 1.x.
   размеру/типу до того, как оно целиком окажется в памяти; снижает пиковую память
   на больших mirrors.
 - [ ] **Дедупликация по всему отчёту.** Один advisory по нескольким путям
-  dependency graph схлопывается в одну находку с несколькими путями (готовит
-  этап 2 «dependency path»).
+  dependency graph схлопывается в одну находку с несколькими путями (расширяет
+  dependency path из 1.71.0).
 - [ ] **Инкрементальный scan по хешу входа.** Fingerprint манифестов + версии
   инструмента; неизменённый проект переиспользует прошлый отчёт и лишь
   ревалидирует истёкший кэш.

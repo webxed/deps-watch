@@ -1,15 +1,22 @@
 # STATE: deps-watch-rs (2026-12-10)
 
+## Сводка
+- Сделано: 1.71.0 — dependency path для транзитивных advisory (`SecurityFinding.path` + ` via chain`).
+- Версия 1.71.0; `fmt`/`clippy`/365 тестов/`doc` — зелёные, дерево чистое.
+- HEAD: `89e5381` (`feat: explain transitive advisory paths`).
+- Следующий шаг: объяснимый risk score (severity, direct/transitive, usage, fix, age, prod-code).
+
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.70.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+CLI+MCP. Линия 1.71.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
 условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
 (1.66.0), per-host AIMD-конкурентность (1.67.0), метрики (1.68.0), затем
-багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Первый пункт этапа 2 закрыт
-явными security-состояниями (1.69.0) и usage-контекстом для advisory (1.70.0).
+багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Этап 2 «надёжность security»:
+явные security-состояния (1.69.0), usage-контекст (1.70.0) и dependency path
+(1.71.0).
 
 ## Текущая фаза
-Версия 1.70.0, всё закоммичено (1.64.0 → 1.70.0).
+Версия 1.71.0, всё закоммичено (1.64.0 → 1.71.0).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -38,12 +45,16 @@ CLI+MCP. Линия 1.70.0: этап 1 плана «ускорение» зак�
   == targets`. `to_json` всегда эмитит ключ (`null` без `--security`), схема
   допускает `anyOf:[object,null]`. `main` гейт `--fail-on-unknown` (exit 4) валит
   CI, если остался хоть один `unknown`/`skipped`.
-- `Cargo.toml`/lock → 1.70.0; CHANGELOG 1.68.1–1.70.0.
+- `SecurityFinding.path` (1.71.0) — `Vec<String>` на транзитивных advisory
+  (`--security --transitive`): кратчайшая цепочка от прямой зависимости до
+  пакета (ключ `(name, version)`), multi-source BFS по рёбрам `Cargo.lock`.
+  Cargo-only, best-effort; прямые/прочие экосистемы — пусто. Текст: ` via a → b`.
+- `Cargo.toml`/lock → 1.71.0; CHANGELOG 1.68.1–1.71.0.
 - Аудит 2026-12-10 закрыт: `0d1304c` (AUD-002, AIMD на transport errors),
   `5edff1b` (AUD-003, нет пустых воркеров), `085a192` (AUD-004, trim summary +
   6 demo-строк).
 - `docs/PLAN.md`: этап 1 закрыт полностью; в этапе 2 закрыты пункты
-  «явные security-состояния» и `--fail-on-unknown`.
+  «явные security-состояния», `--fail-on-unknown`, usage-контекст и dependency path.
 
 ## Принятые решения
 - Условный кэш не имеет собственного окна свежести: тело всегда перепроверяется,
@@ -60,7 +71,7 @@ CLI+MCP. Линия 1.70.0: этап 1 плана «ускорение» зак�
 - `--fail-on-severity`: `low|moderate|high|critical`; waived findings гейт не валят.
 
 ## Проверено
-- `cargo test --all-targets --all-features --locked` → 364 lib-теста + integration,
+- `cargo test --all-targets --all-features --locked` → 365 lib-тестов + integration,
   exit 0; `cargo clippy --all-targets --all-features --locked -- -D warnings` → exit 0;
   `cargo fmt --all -- --check` → exit 0; `cargo doc --no-deps` → exit 0.
 - 1.68.1: `transport_failure_halves_the_gate_to_one_and_recovers` — лимит делится
@@ -75,6 +86,10 @@ CLI+MCP. Линия 1.70.0: этап 1 плана «ускорение» зак�
 - 1.70.0: `advisory_usage_context_is_rendered_and_roundtrips` — `usage` на
   прямом advisory проходит JSON roundtrip, текст даёт `(used in N file(s))` /
   `(unused)`; схема security-элемента и demo-копия обновлены.
+- 1.71.0: `cargo_paths_follow_the_shortest_chain` — BFS myapp→reqwest→h2 даёт
+  `reqwest → [reqwest]`, `h2 → [reqwest, h2]`, недостижимый `deep` отсутствует.
+  `advisory_usage_context_is_rendered_and_roundtrips` расширен: `path` проходит
+  JSON roundtrip и текст печатает ` via reqwest`.
 - 1.67.0: юнит-тесты AIMD-гейта (halving/growth, полный гейт блокирует до
   освобождения слота, рост ограничен сверху) — зелёные.
 - 1.66.0: юнит-тесты `plan_batches` (покрытие без потерь/дублей, одна экосистема
@@ -87,10 +102,9 @@ CLI+MCP. Линия 1.70.0: этап 1 плана «ускорение» зак�
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
 
 ## Следующий шаг
-1. Этап 2 плана: dependency path (цепочка direct → transitive) для advisory.
-2. Затем объяснимый risk score (severity, direct/transitive, usage, fix, age, prod-code).
-3. Затем provenance: registry/source, смена источника относительно baseline, checksum.
-4. Затем `--offline` из этапа 4.
+1. Этап 2 плана: объяснимый risk score (severity, direct/transitive, usage, fix, age, prod-code).
+2. Затем provenance: registry/source, смена источника относительно baseline, checksum.
+3. Затем `--offline` из этапа 4.
 
 ## Ловушки
 - Windows/MSVC: `cargo` запускать с `CARGO_TARGET_DIR=<repo>/target`, иначе
