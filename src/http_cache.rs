@@ -230,9 +230,15 @@ fn load(path: &Path) -> HashMap<String, Entry> {
                         .map(String::from),
                     body,
                     derived: entry.get("derived").and_then(|d| {
+                        let json = d.get("json")?.as_str()?.to_string();
+                        // A payload that grew past the cap on disk is no better
+                        // than one that was too big to store.
+                        if json.len() > MAX_DERIVED_BYTES {
+                            return None;
+                        }
                         Some(Derived {
                             shape: d.get("shape")?.as_str()?.to_string(),
-                            json: d.get("json")?.as_str()?.to_string(),
+                            json,
                         })
                     }),
                     ts,
@@ -360,5 +366,32 @@ mod tests {
         assert_eq!(map.len(), MAX_ENTRIES);
         assert!(!map.contains_key("url-0"));
         assert!(map.contains_key(&format!("url-{}", count - 1)));
+    }
+
+    #[test]
+    fn load_drops_oversized_derived_but_keeps_body() {
+        let dir =
+            std::env::temp_dir().join(format!("deps-watch-http-cache-load-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("http-cache.json");
+        let huge = "x".repeat(MAX_DERIVED_BYTES + 1);
+        let file = serde_json::json!({
+            "https://example.test/a": {
+                "etag": "\"v1\"",
+                "last_modified": null,
+                "body": "payload",
+                "derived": { "shape": "s", "json": huge },
+                "ts": now_secs(),
+            }
+        });
+        std::fs::write(&path, file.to_string()).unwrap();
+
+        let map = load(&path);
+        let entry = map.get("https://example.test/a").unwrap();
+        assert_eq!(entry.body, "payload");
+        assert!(entry.derived.is_none());
+
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

@@ -122,6 +122,26 @@ fn parse_vuln(v: &Value) -> Option<Vuln> {
     })
 }
 
+/// Resolve one advisory from a revalidated body and an optional cached derived
+/// view.
+///
+/// Returns the advisory and whether it came from the derived view. A derived
+/// value that no longer deserialises (corrupted, or written by an older model)
+/// is ignored so the raw body is parsed instead: only a body that cannot be
+/// parsed at all is an error.
+fn resolve_vuln(body: &str, derived: Option<String>) -> Result<(Vuln, bool), String> {
+    if let Some(json) = derived
+        && let Ok(vuln) = serde_json::from_str::<Vuln>(&json)
+    {
+        crate::metrics::note_structural_cache_hit();
+        return Ok((vuln, true));
+    }
+    let vuln = serde_json::from_str::<Value>(body)
+        .map_err(|e| format!("json: {e}"))
+        .and_then(|v| parse_vuln(&v).ok_or_else(|| "bad shape".to_string()))?;
+    Ok((vuln, false))
+}
+
 /// Per-target result of a batched OSV lookup.
 pub enum Outcome {
     /// Looked up successfully (possibly with zero advisories).
@@ -330,21 +350,17 @@ pub fn query_many(
                 let key = crate::http::https_cache_key("api.osv.dev", &path);
                 // A warm `304` reuses the parsed advisory; a fresh `200` body
                 // (which cleared the derived view) is parsed and remembered.
-                if let Some(json) = crate::http_cache::derived(&key, OSV_VULN_SHAPE) {
-                    crate::metrics::note_structural_cache_hit();
-                    serde_json::from_str::<Vuln>(&json)
-                        .map_err(|e| format!("osv vuln {id}: structural: {e}"))
-                } else {
-                    serde_json::from_str::<Value>(&body)
-                        .map_err(|e| format!("osv vuln {id}: json: {e}"))
-                        .and_then(|v| {
-                            parse_vuln(&v).ok_or_else(|| format!("osv vuln {id}: bad shape"))
-                        })
-                        .inspect(|vuln| {
-                            if let Ok(json) = serde_json::to_string(vuln) {
-                                crate::http_cache::remember_derived(&key, OSV_VULN_SHAPE, json);
-                            }
-                        })
+                let derived = crate::http_cache::derived(&key, OSV_VULN_SHAPE);
+                match resolve_vuln(&body, derived) {
+                    Ok((vuln, from_derived)) => {
+                        // Re-parse and re-store when the derived view was absent
+                        // or unusable, so a corrupted entry heals itself.
+                        if !from_derived && let Ok(json) = serde_json::to_string(&vuln) {
+                            crate::http_cache::remember_derived(&key, OSV_VULN_SHAPE, json);
+                        }
+                        Ok(vuln)
+                    }
+                    Err(e) => Err(format!("osv vuln {id}: {e}")),
                 }
             }
             Err(e) => Err(format!("osv vuln {id}: {e}")),
@@ -457,6 +473,36 @@ mod tests {
         let plain = serde_json::json!({ "id": "GHSA-z" });
         assert_eq!(canonical_key(&plain).as_deref(), Some("GHSA-z"));
         assert_eq!(canonical_key(&serde_json::json!({})), None);
+    }
+
+    #[test]
+    fn resolve_vuln_falls_back_to_body_when_derived_is_bad() {
+        let body = serde_json::json!({
+            "id": "GHSA-b",
+            "summary": "from body",
+            "database_specific": { "severity": "HIGH" }
+        })
+        .to_string();
+
+        // Corrupted derived view: parse the body instead of failing.
+        let (vuln, from_derived) = resolve_vuln(&body, Some("not json".to_string())).unwrap();
+        assert!(!from_derived);
+        assert_eq!(vuln.id, "GHSA-b");
+        assert_eq!(vuln.summary, "from body");
+
+        // Valid derived view: reuse it and skip the body.
+        let derived = serde_json::to_string(&vuln).unwrap();
+        let (again, from_derived) = resolve_vuln("ignored", Some(derived)).unwrap();
+        assert!(from_derived);
+        assert_eq!(again.id, "GHSA-b");
+
+        // No derived view: parse the body.
+        let (plain, from_derived) = resolve_vuln(&body, None).unwrap();
+        assert!(!from_derived);
+        assert_eq!(plain.id, "GHSA-b");
+
+        // Neither usable: an error.
+        assert!(resolve_vuln("not json", Some("also not json".to_string())).is_err());
     }
 
     #[test]

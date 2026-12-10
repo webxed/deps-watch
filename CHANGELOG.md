@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.94.1 - 2026-12-10
+A corrupted or stale parsed advisory no longer fails a warm OSV lookup.
+
+- The structural cache now ignores a `derived` value that does not deserialise
+  (hand-edited, written by an older model) and re-parses the raw body instead,
+  so only an unparseable body is an error. The freshly parsed value is stored
+  back, healing the entry.
+- `derived` payloads read back from disk are held to the same `MAX_DERIVED_BYTES`
+  cap as ones written in-process.
+
 ## 1.94.0 - 2026-12-10
 Warm scans reuse the parsed advisory instead of re-parsing the cached OSV body.
 
