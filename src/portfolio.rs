@@ -639,6 +639,7 @@ mod tests {
                     name: pkg.to_string(),
                     current: "1.0.0".to_string(),
                     indirect: false,
+                    usage: None,
                     vulns: vec![crate::model::Vuln {
                         id: id.to_string(),
                         summary: "s".to_string(),

@@ -1172,6 +1172,7 @@ mod tests {
                 name: "demo".to_string(),
                 current: "1.0.0".to_string(),
                 indirect: false,
+                usage: None,
                 vulns: vec![Vuln {
                     id: "GHSA-a".to_string(),
                     summary: "bad thing".to_string(),
@@ -1619,6 +1620,7 @@ mod tests {
             name: "u".to_string(),
             current: "1.0.0".to_string(),
             indirect: false,
+            usage: None,
             vulns: vec![crate::model::Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "`u` is unmaintained".to_string(),

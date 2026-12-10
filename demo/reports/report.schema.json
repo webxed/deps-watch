@@ -107,6 +107,16 @@
           "name": { "type": "string" },
           "current": { "type": "string" },
           "indirect": { "type": "boolean", "description": "Lockfile transitive dep (--transitive)" },
+          "usage": {
+            "type": ["object", "null"],
+            "description": "Source references for a direct dep (--usage). null for a transitive dep or when usage was not requested.",
+            "additionalProperties": false,
+            "required": ["references", "files"],
+            "properties": {
+              "references": { "type": "integer", "minimum": 0 },
+              "files": { "type": "array", "items": { "type": "string" } }
+            }
+          },
           "waived": { "type": "boolean", "description": "Present and true when every advisory on this package is under an active waiver" },
           "waiver_reason": { "type": ["string", "null"], "description": "Reason from the first active waiver" },
           "vulns": {

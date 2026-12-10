@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.70.0 - 2026-12-10
+Advisories explain how reachable the vulnerable package is.
+
+- Each *direct* security finding now carries a `usage` block (`references`,
+  `files`) when `--security` runs with `--usage`, reusing the source-reference
+  scan. An advisory on a package nothing imports is an easy removal; transitive
+  findings stay `usage: null` (not named in source) and keep the
+  `(transitive)` tag. Text output gains `(used in N file(s))` / `(unused)`.
+
 ## 1.69.0 - 2026-12-10
 Security checks now say what they actually established.
 

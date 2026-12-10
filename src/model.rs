@@ -66,6 +66,9 @@ pub struct SecurityFinding {
     pub current: String,
     pub indirect: bool,
     pub vulns: Vec<Vuln>,
+    /// Source references for a direct dependency (`--usage`). `None` for a
+    /// transitive dep (not named in source) or when usage was not requested.
+    pub usage: Option<crate::usage::Usage>,
 }
 
 #[cfg(test)]

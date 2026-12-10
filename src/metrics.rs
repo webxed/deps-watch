@@ -473,6 +473,7 @@ mod tests {
                 name: "a".to_string(),
                 current: "1.0.0".to_string(),
                 indirect: false,
+                usage: None,
                 vulns: vec![Vuln {
                     id: "GHSA-a".to_string(),
                     summary: "bad".to_string(),

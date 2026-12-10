@@ -426,12 +426,20 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                             vulns.len()
                         );
                     }
+                    let usage = if indirect {
+                        None
+                    } else {
+                        deps.iter()
+                            .find(|d| d.ecosystem == eco && d.name == name)
+                            .and_then(|d| usage_for(usage_ref, want_usage, d))
+                    };
                     findings.push(SecurityFinding {
                         ecosystem: eco,
                         name,
                         current: ver,
                         indirect,
                         vulns,
+                        usage,
                     });
                 }
                 security::Outcome::Vulns(_) => {
@@ -685,12 +693,28 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                     })
                 })
                 .collect::<Option<Vec<_>>>()?;
+            let usage = f
+                .get("usage")
+                .filter(|u| !u.is_null())
+                .map(|u| crate::usage::Usage {
+                    references: u.get("references").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                    files: u
+                        .get("files")
+                        .and_then(|a| a.as_array())
+                        .map(|a| {
+                            a.iter()
+                                .filter_map(|y| y.as_str().map(String::from))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                });
             Some(SecurityFinding {
                 ecosystem: eco(f.get("ecosystem")?)?,
                 name: f.get("name")?.as_str()?.to_string(),
                 current: f.get("current")?.as_str()?.to_string(),
                 indirect: f.get("indirect").and_then(|i| i.as_bool()).unwrap_or(false),
                 vulns,
+                usage,
             })
         })
         .collect::<Option<Vec<_>>>()?;
@@ -795,6 +819,10 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "name": f.name,
             "current": f.current,
             "indirect": f.indirect,
+            "usage": f.usage.as_ref().map(|u| serde_json::json!({
+                "references": u.references,
+                "files": u.files,
+            })),
             "vulns": f.vulns.iter().map(|v| serde_json::json!({
                 "fingerprint": crate::delta::vuln_fingerprint(f.ecosystem, &f.name, v),
                 "id": v.id,
@@ -909,9 +937,14 @@ pub fn to_text(report: &Report) -> String {
     }
     for f in &report.security {
         let tag = if f.indirect { " (transitive)" } else { "" };
+        let usage = match &f.usage {
+            Some(u) if u.is_unused() => " (unused)".to_string(),
+            Some(u) => format!(" (used in {} file(s))", u.files.len()),
+            None => String::new(),
+        };
         out.push_str(&format!(
-            "  SECURITY [{}] {} {}{}\n",
-            f.ecosystem, f.name, f.current, tag
+            "  SECURITY [{}] {} {}{}{}\n",
+            f.ecosystem, f.name, f.current, tag, usage
         ));
         for v in &f.vulns {
             let sev = v.severity.as_deref().unwrap_or("");
@@ -1054,6 +1087,7 @@ mod tests {
             name: "demo".to_string(),
             current: "1.0.0".to_string(),
             indirect: false,
+            usage: None,
             vulns: vec![Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "`demo` is unmaintained".to_string(),
@@ -1114,6 +1148,7 @@ mod tests {
                 name: "y".to_string(),
                 current: "1.0.0".to_string(),
                 indirect: true,
+                usage: None,
                 vulns: vec![Vuln {
                     id: "RUSTSEC-1".to_string(),
                     summary: "bad".to_string(),
@@ -1143,6 +1178,7 @@ mod tests {
         // Breaking bump but a single file: medium, not high.
         assert_eq!(j["outdated"][0]["impact"]["risk"], "medium");
         assert_eq!(j["security"][0]["indirect"], true);
+        assert_eq!(j["security"][0]["usage"], serde_json::Value::Null);
         assert_eq!(j["security"][0]["vulns"][0]["id"], "RUSTSEC-1");
 
         let t = to_text(&report);
@@ -1153,6 +1189,63 @@ mod tests {
         assert!(t.contains("| unused: 1"));
         assert!(t.contains("NOT REFERENCED [cargo] gone 0.1.0"));
         assert_eq!(j["unused"][0]["name"], "gone");
+    }
+
+    #[test]
+    fn advisory_usage_context_is_rendered_and_roundtrips() {
+        let finding = |name: &str, usage: Option<crate::usage::Usage>| SecurityFinding {
+            ecosystem: "cargo",
+            name: name.to_string(),
+            current: "1.0.0".to_string(),
+            indirect: false,
+            usage,
+            vulns: vec![Vuln {
+                id: "RUSTSEC-1".to_string(),
+                summary: "bad".to_string(),
+                aliases: vec![],
+                severity: Some("HIGH".to_string()),
+            }],
+        };
+        let report = Report {
+            project: ".".to_string(),
+            total: 2,
+            outdated: Vec::new(),
+            security: vec![
+                finding(
+                    "used",
+                    Some(crate::usage::Usage {
+                        references: 3,
+                        files: vec!["src/a.rs".to_string()],
+                    }),
+                ),
+                finding("dead", Some(crate::usage::Usage::default())),
+            ],
+            errors: 0,
+            security_errors: 0,
+            security_summary: None,
+            timed_out: false,
+            unused: Vec::new(),
+            usage_complete: true,
+            audit: None,
+        };
+        let j = to_json(&report);
+        assert_eq!(j["security"][0]["usage"]["references"], 3);
+        assert_eq!(j["security"][0]["usage"]["files"][0], "src/a.rs");
+        assert_eq!(j["security"][1]["usage"]["references"], 0);
+
+        let back = report_from_json(&j).unwrap();
+        assert_eq!(
+            back.security[0].usage.as_ref().unwrap().files,
+            vec!["src/a.rs".to_string()]
+        );
+        assert!(back.security[1].usage.as_ref().unwrap().is_unused());
+
+        let t = to_text(&report);
+        assert!(
+            t.contains("SECURITY [cargo] used 1.0.0 (used in 1 file(s))"),
+            "{t}"
+        );
+        assert!(t.contains("SECURITY [cargo] dead 1.0.0 (unused)"), "{t}");
     }
 
     #[test]

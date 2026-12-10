@@ -40,6 +40,9 @@ direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
   version-independent `fingerprint`; `--baseline` diffs the current report into
   `new` / `fixed` / `still_open`; `--fail-on-new`, `--fail-on-severity` and
   `--fail-on-audit` gate CI (exit `4`) and honor `--waivers`.
+- 🆕 **Advisory context** — with `--security --usage`, every *direct* vulnerable
+  dependency is annotated with how many source files reference it (an `unused`
+  advisory is safe to remove); transitive advisories stay marked `(transitive)`.
 - 🆕 **Consolidated audit** — `--audit` folds OSV advisories, unmaintained /
   yanked / deprecated packages and license checks into one pass (implies
   `--security`; `--transitive` extends it to the lockfile graph), and its
