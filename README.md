@@ -570,11 +570,17 @@ listed too (`deps-watch://upgrade/<package>/spec.json`, `application/json`), so
 an agent can read it and feed it straight back to `upgrade_plan` with `dir`.
 Package directories are read from `DEPS_WATCH_UPGRADE_DIRS` (an OS path list)
 and, when unset, from `./upgrade-skill` if it exists.
-Requests are served on a bounded worker pool; `ping`, `initialize` and
-`tools/list` are answered on the reader thread, so they stay responsive even
-while every worker is busy scanning. The queue holds 64 pending requests, after
-which the server answers `-32000` ("server busy") instead of growing memory.
-Unknown methods get a proper `-32601` error.
+
+A **`deps_digest` prompt** is advertised via `prompts/list` and rendered with
+`prompts/get` (`name: "deps_digest"`, required `project`, optional `focus` of
+`all`/`security`/`updates`). It hands the agent a ready-to-run scenario: call
+`scan_dependencies` with security, transitive, usage and changelogs enabled, then
+summarize updates by bump and findings by `risk`, and propose an upgrade order.
+Requests are served on a bounded worker pool; `ping`, `initialize`,
+`tools/list`, `prompts/list` and `prompts/get` are answered on the reader thread,
+so they stay responsive even while every worker is busy scanning. The queue holds
+64 pending requests, after which the server answers `-32000` ("server busy")
+instead of growing memory. Unknown methods get a proper `-32601` error.
 
 The MCP server uses the same on-disk registry cache as the CLI — **on by
 default, 1-hour TTL**. Since `deps-watch mcp` takes no scan flags, the cache is

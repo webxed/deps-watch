@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.74.0 - 2026-12-10
+The MCP server ships a ready-made dependency-digest prompt.
+
+- `prompts/list` advertises `deps_digest`; `prompts//get` renders a scenario that
+  tells the agent which `scan_dependencies` call to run (security, transitive,
+  usage, changelogs) and how to summarize updates and risk.
+- Takes a required `project` argument and an optional `focus` (`all`,
+  `security`, `updates`); missing `project` or an unknown prompt is a `-32602`
+  usage error. The `initialize` capabilities now advertise `prompts`.
+
 ## 1.73.0 - 2026-12-10
 Security findings can say where a Cargo package came from.
 

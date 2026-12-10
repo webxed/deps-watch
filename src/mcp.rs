@@ -1,9 +1,10 @@
 //! MCP server (JSON-RPC 2.0 over stdio).
 //!
-//! Exposes three tools (`scan_dependencies`, `upgrade_package`, `upgrade_plan`)
-//! and, for rendered upgrade packages, their documents as MCP resources, so any
-//! MCP client (DSH, Zed, Claude…) can read `SKILL.md` and `references/*` natively.
-//! Requests are handled on worker threads, so a long scan never blocks `ping`.
+//! Exposes three tools (`scan_dependencies`, `upgrade_package`, `upgrade_plan`),
+//! their documents as MCP resources, and a `deps_digest` prompt, so any MCP
+//! client (DSH, Zed, Claude…) can read `SKILL.md` and `references/*` natively and
+//! run a ready-made digest scenario. Requests are handled on worker threads, so a
+//! long scan never blocks `ping`.
 
 use crate::scan;
 use serde_json::{Value, json};
@@ -21,7 +22,14 @@ const QUEUE_CAPACITY: usize = 64;
 
 /// Methods that are answered on the reader thread: they touch no network and no
 /// shared scan state, so a busy pool must not delay them.
-const FAST_METHODS: &[&str] = &["ping", "initialize", "tools/list", "resources/list"];
+const FAST_METHODS: &[&str] = &[
+    "ping",
+    "initialize",
+    "tools/list",
+    "resources/list",
+    "prompts/list",
+    "prompts/get",
+];
 
 /// Package directories whose documents are served as MCP resources. Filled
 /// from `DEPS_WATCH_UPGRADE_DIRS` at startup (see [`init_upgrade_dirs_from_env`]).
@@ -206,7 +214,7 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
     let result: Result<Value, (i64, String)> = match method {
         "initialize" => Ok(json!({
             "protocolVersion": "2024-11-05",
-             "capabilities": { "tools": {}, "resources": {} },
+             "capabilities": { "tools": {}, "resources": {}, "prompts": {} },
             "serverInfo": { "name": "deps-watch", "version": env!("CARGO_PKG_VERSION") }
         })),
         "tools/list" => Ok(json!({
@@ -272,6 +280,18 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                 None => Err((-32602, "resources/read needs a `uri`".to_string())),
             }
         }
+        "prompts/list" => Ok(json!({
+            "prompts": [{
+                "name": "deps_digest",
+                "title": "Dependency digest",
+                "description": "Scan a project and produce a prioritized digest of available updates and security risk.",
+                "arguments": [
+                    { "name": "project", "title": "Project root", "description": "Path to the project root to scan", "required": true },
+                    { "name": "focus", "title": "Focus", "description": "Optional focus: all (default), security, or updates", "required": false }
+                ]
+            }]
+        })),
+        "prompts/get" => deps_digest_prompt(params),
         "ping" => Ok(json!({})),
         _ => Err((-32601, format!("method not found: {method}"))),
     };
@@ -725,6 +745,58 @@ fn call_tool(params: Option<&Value>) -> Value {
             json!({ "content": [{ "type": "text", "text": format!("unknown tool: {name}") }], "isError": true })
         }
     }
+}
+
+/// Render the `deps_digest` prompt: a ready-to-run scenario that tells the
+/// agent which scan to run and how to summarize the result.
+fn deps_digest_prompt(params: Option<&Value>) -> Result<Value, (i64, String)> {
+    let params = params.cloned().unwrap_or_else(|| json!({}));
+    match params.get("name").and_then(|n| n.as_str()) {
+        Some("deps_digest") => {}
+        Some(other) => return Err((-32602, format!("unknown prompt: {other}"))),
+        None => return Err((-32602, "prompts/get needs a `name`".to_string())),
+    }
+    let args = params
+        .get("arguments")
+        .cloned()
+        .unwrap_or_else(|| json!({}));
+    let Some(project) = args.get("project").and_then(|p| p.as_str()) else {
+        return Err((-32602, "deps_digest needs a `project` argument".to_string()));
+    };
+    let project = project.trim();
+    let focus = args
+        .get("focus")
+        .and_then(|f| f.as_str())
+        .map(str::trim)
+        .unwrap_or("");
+    let focus_line = match focus {
+        "security" => {
+            "Focus on security: rank advisories by risk and name the safest fix for each."
+        }
+        "updates" => {
+            "Focus on updates: rank version bumps and note breaking changes; touch security only when it blocks an upgrade."
+        }
+        _ => "Cover both available updates and security risk.",
+    };
+    let text = format!(
+        "Produce a dependency digest for `{project}`.\n\n\
+         1. Call the `scan_dependencies` tool with project = \"{project}\", include_security = true, \
+         include_transitive = true, include_usage = true and include_changelogs = true.\n\
+         2. Available updates: group outdated dependencies by bump (patch / minor / major) and \
+         distinguish direct from transitive.\n\
+         3. Security: list findings ordered by `risk.level` then `risk.score`; show the dependency \
+         path, usage and provenance, and mark advisories that have a known fix.\n\
+         4. Propose an upgrade order: security-critical fixes first, then low-risk patch/minor bumps, \
+         major bumps last with short breaking-change notes.\n\
+         5. End with the three most important actions.\n\n{focus_line}"
+    );
+    Ok(json!({
+        "description": "Dependency digest: scan a project and summarize updates and security risk.",
+        "messages": [{
+            "role": "user",
+            "content": { "type": "text", "text": text }
+        }]
+    }))
 }
 
 /// Longest document `upgrade_package` will return in one response.
@@ -1264,6 +1336,7 @@ mod tests {
         let reply = handle_request("initialize", json!(1), None);
         assert_eq!(reply["result"]["capabilities"]["tools"], json!({}));
         assert_eq!(reply["result"]["capabilities"]["resources"], json!({}));
+        assert_eq!(reply["result"]["capabilities"]["prompts"], json!({}));
 
         // No packages configured: an empty list, not an error.
         let listed = handle_request("resources/list", json!(2), None);
@@ -1271,6 +1344,38 @@ mod tests {
 
         let missing = handle_request("resources/read", json!(3), None);
         assert_eq!(missing["error"]["code"], -32602);
+    }
+
+    #[test]
+    fn deps_digest_prompt_lists_and_renders() {
+        let listed = handle_request("prompts/list", json!(1), None);
+        let prompts = listed["result"]["prompts"].as_array().unwrap();
+        assert_eq!(prompts.len(), 1);
+        assert_eq!(prompts[0]["name"], "deps_digest");
+        assert_eq!(prompts[0]["arguments"][0]["name"], "project");
+
+        let get = handle_request(
+            "prompts/get",
+            json!(2),
+            Some(&json!({
+                "name": "deps_digest",
+                "arguments": { "project": "/tmp/demo", "focus": "security" }
+            })),
+        );
+        let text = get["result"]["messages"][0]["content"]["text"]
+            .as_str()
+            .unwrap();
+        assert!(text.contains("/tmp/demo"), "{text}");
+        assert!(text.contains("Focus on security"), "{text}");
+
+        let no_project = handle_request(
+            "prompts/get",
+            json!(3),
+            Some(&json!({ "name": "deps_digest", "arguments": {} })),
+        );
+        assert_eq!(no_project["error"]["code"], -32602);
+        let unknown = handle_request("prompts/get", json!(4), Some(&json!({ "name": "nope" })));
+        assert_eq!(unknown["error"]["code"], -32602);
     }
 
     #[test]

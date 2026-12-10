@@ -168,7 +168,7 @@
   `deps-watch://scan/{id}/report`, `/findings` и `/dependency/...`.
 - [ ] Tools `portfolio_scan`, `dependency_impact`, `compare_baseline` и
   `explain_finding`.
-- [ ] MCP prompt `deps_digest` для готового сценария дайджеста.
+- [x] MCP prompt `deps_digest` для готового сценария дайджеста. → 1.74.0
 
 **Критерий готовности:** агент может запустить большой scan, наблюдать прогресс,
 отменить его и читать только нужную часть результата.
