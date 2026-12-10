@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.79.0 - 2026-12-10
+Two MCP tools cover portfolio scanning and upgrade impact.
+
+- `portfolio_scan` (`root`) wraps portfolio mode: it discovers every project
+  under a directory and returns the aggregate (per-project counts, shared
+  dependencies, outdated union) as text and `structuredContent`. It accepts the
+  same security/usage/timeout flags as `scan_dependencies` and honours
+  cancellation.
+- `dependency_impact` (`project`, `package`, optional `ecosystem`, `bump`,
+  `breaking`) reuses the usage map and returns references, touched files,
+  top-level modules and a coarse `low`/`medium`/`high` risk for upgrading one
+  direct dependency. `unused` is `null` when the ecosystem is unmatchable or the
+  tree was only partially read.
+
 ## 1.78.0 - 2026-12-10
 Scan results stay addressable as MCP resources.
 

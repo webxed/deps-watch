@@ -1,9 +1,10 @@
 //! MCP server (JSON-RPC 2.0 over stdio).
 //!
-//! Exposes five tools (`scan_dependencies`, `upgrade_package`, `upgrade_plan`,
-//! `compare_baseline`, `explain_finding`), their documents as MCP resources, and a
-//! `deps_digest` prompt, so any MCP client (DSH, Zed, Claude…) can read `SKILL.md`
-//! and `references/*` natively and run a ready-made digest scenario. Requests are
+//! Exposes seven tools (`scan_dependencies`, `portfolio_scan`,
+//! `dependency_impact`, `upgrade_package`, `upgrade_plan`, `compare_baseline`,
+//! `explain_finding`), their documents as MCP resources, and a `deps_digest`
+//! prompt, so any MCP client (DSH, Zed, Claude…) can read `SKILL.md` and
+//! `references/*` natively and run a ready-made digest scenario. Requests are
 //! handled on worker threads, so a long scan never blocks `ping`.
 
 use crate::scan;
@@ -407,6 +408,36 @@ fn handle_request_with(
                         "dir": { "type": "string", "description": "Package directory; uses <dir>/spec.json when present, else a manifest-only skeleton" },
                         "project": { "type": "string", "description": "Project root; reports the version the project currently pins (rust-toolchain, go.mod, .nvmrc, .python-version, pom.xml) and whether it matches the plan's range.from" }
                     }
+                }
+            }, {
+                "name": "portfolio_scan",
+                "description": "Scan every project under a directory in one run and aggregate the results: per-project counts, dependencies shared across projects, and the union of outdated versions. Returns JSON.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "root": { "type": "string", "description": "Path to the portfolio root; project roots are discovered up to 5 levels deep" },
+                        "include_changelogs": { "type": "boolean", "description": "Fetch changelogs for outdated deps in every project" },
+                        "include_security": { "type": "boolean", "description": "Check security advisories for current versions in every project" },
+                        "include_transitive": { "type": "boolean", "description": "Also check each project's whole lockfile dependency graph" },
+                        "include_usage": { "type": "boolean", "description": "Report source references per dependency in every project" },
+                        "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds for this call only (default 20)" },
+                        "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items" }
+                    },
+                    "required": ["root"]
+                }
+            }, {
+                "name": "dependency_impact",
+                "description": "Estimate how upgrading one direct dependency ripples through the code: which top-level modules reference it, how many files are touched, and a coarse low/medium/high risk (bump x fan-in).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "project": { "type": "string", "description": "Path to the project root" },
+                        "package": { "type": "string", "description": "Dependency name (case-insensitive)" },
+                        "ecosystem": { "type": "string", "description": "Optional ecosystem filter (cargo, pypi, npm, pub, go, composer, nuget, ruby)" },
+                        "bump": { "type": "string", "description": "Optional bump classification; \"major\" (or breaking: true) raises the risk estimate" },
+                        "breaking": { "type": "boolean", "description": "Treat the upgrade as a breaking change when scoring risk" }
+                    },
+                    "required": ["project", "package"]
                 }
             }, {
                 "name": "compare_baseline",
@@ -815,6 +846,57 @@ fn call_tool(params: Option<&Value>) -> Value {
     call_tool_with(params, None)
 }
 
+/// Build `scan::Options` from `tools/call` arguments, sharing the flag parsing
+/// between `scan_dependencies` and `portfolio_scan`.
+fn scan_options_from_args(
+    args: &Value,
+    params: &Value,
+    control: Option<&Control>,
+) -> scan::Options {
+    let flag = |name: &str| args.get(name).and_then(|x| x.as_bool()).unwrap_or(false);
+    let deny_license: Vec<String> = args
+        .get("deny_license")
+        .and_then(|x| x.as_str())
+        .map(|list| {
+            list.split(',')
+                .map(str::trim)
+                .filter(|token| !token.is_empty())
+                .map(String::from)
+                .collect()
+        })
+        .unwrap_or_default();
+    // Per-call timeout: applied to this scan's worker threads only, so concurrent
+    // calls never overwrite each other's network settings.
+    let timeout_secs = args.get("timeout_secs").and_then(|x| x.as_u64());
+    let deadline = args
+        .get("max_time_secs")
+        .and_then(|x| x.as_u64())
+        .filter(|s| *s > 0)
+        .map(|s| Instant::now() + Duration::from_secs(s));
+    // Progress token, when the client asked for progress on this call.
+    let progress_token = params
+        .get("_meta")
+        .and_then(|m| m.get("progressToken"))
+        .cloned();
+    scan::Options {
+        changelogs: flag("include_changelogs"),
+        security: flag("include_security"),
+        transitive: flag("include_transitive"),
+        quiet: true,
+        deadline,
+        timeout_secs,
+        usage: flag("include_usage"),
+        audit: flag("include_audit"),
+        deny_license,
+        cancel: control.map(|c| Arc::clone(&c.cancel)),
+        progress: control.and_then(|c| {
+            progress_token
+                .as_ref()
+                .map(|token| progress_reporter(Arc::clone(&c.out), token.clone()))
+        }),
+    }
+}
+
 fn call_tool_with(params: Option<&Value>, control: Option<&Control>) -> Value {
     let params = params.cloned().unwrap_or_else(|| json!({}));
     let Some(name) = params.get("name").and_then(|n| n.as_str()) else {
@@ -829,67 +911,7 @@ fn call_tool_with(params: Option<&Value>, control: Option<&Control>) -> Value {
             let Some(project) = args.get("project").and_then(|p| p.as_str()) else {
                 return json!({ "content": [{ "type": "text", "text": "missing project argument" }], "isError": true });
             };
-            let with_changelogs = args
-                .get("include_changelogs")
-                .and_then(|x| x.as_bool())
-                .unwrap_or(false);
-            let with_security = args
-                .get("include_security")
-                .and_then(|x| x.as_bool())
-                .unwrap_or(false);
-            let with_audit = args
-                .get("include_audit")
-                .and_then(|x| x.as_bool())
-                .unwrap_or(false);
-            let deny_license: Vec<String> = args
-                .get("deny_license")
-                .and_then(|x| x.as_str())
-                .map(|list| {
-                    list.split(',')
-                        .map(str::trim)
-                        .filter(|token| !token.is_empty())
-                        .map(String::from)
-                        .collect()
-                })
-                .unwrap_or_default();
-            let with_transitive = args
-                .get("include_transitive")
-                .and_then(|x| x.as_bool())
-                .unwrap_or(false);
-            let with_usage = args
-                .get("include_usage")
-                .and_then(|x| x.as_bool())
-                .unwrap_or(false);
-            // Per-call timeout: applied to this scan's worker threads only, so
-            // concurrent calls never overwrite each other's network settings.
-            let timeout_secs = args.get("timeout_secs").and_then(|x| x.as_u64());
-            let deadline = args
-                .get("max_time_secs")
-                .and_then(|x| x.as_u64())
-                .filter(|s| *s > 0)
-                .map(|s| Instant::now() + Duration::from_secs(s));
-            // Progress token, when the client asked for progress on this call.
-            let progress_token = params
-                .get("_meta")
-                .and_then(|m| m.get("progressToken"))
-                .cloned();
-            let opts = scan::Options {
-                changelogs: with_changelogs,
-                security: with_security,
-                transitive: with_transitive,
-                quiet: true,
-                deadline,
-                timeout_secs,
-                usage: with_usage,
-                audit: with_audit,
-                deny_license,
-                cancel: control.map(|c| Arc::clone(&c.cancel)),
-                progress: control.and_then(|c| {
-                    progress_token
-                        .as_ref()
-                        .map(|token| progress_reporter(Arc::clone(&c.out), token.clone()))
-                }),
-            };
+            let opts = scan_options_from_args(&args, &params, control);
             // Same invariant as the CLI: `--audit` implies OSV advisories.
             let with_security = opts.security_enabled();
             let report = scan::run(Path::new(project), &opts);
@@ -1079,6 +1101,8 @@ fn call_tool_with(params: Option<&Value>, control: Option<&Control>) -> Value {
             // text block; the text stays for clients that ignore the new field.
             json!({ "content": [{ "type": "text", "text": text }], "structuredContent": value })
         }
+        "portfolio_scan" => portfolio_scan_tool(&args, &params, control),
+        "dependency_impact" => dependency_impact_tool(&args),
         "upgrade_package" => upgrade_package_tool(&args),
         "upgrade_plan" => upgrade_plan_tool(&args),
         "compare_baseline" => compare_baseline_tool(&args),
@@ -1094,6 +1118,109 @@ fn read_report(path: &str) -> Result<Value, Value> {
     let text = std::fs::read_to_string(path)
         .map_err(|e| tool_error(format!("cannot read {path}: {e}")))?;
     serde_json::from_str(&text).map_err(|e| tool_error(format!("invalid JSON in {path}: {e}")))
+}
+
+/// `portfolio_scan`: scan every project under a directory and aggregate the
+/// results (per-project counts, shared deps, outdated union).
+fn portfolio_scan_tool(args: &Value, params: &Value, control: Option<&Control>) -> Value {
+    let Some(root) = args.get("root").and_then(|p| p.as_str()) else {
+        return tool_error("portfolio_scan needs a `root` path".into());
+    };
+    let root = Path::new(root);
+    if let Err(e) = crate::portfolio::validate(root) {
+        return tool_error(format!("portfolio_scan: {e}"));
+    }
+    let opts = scan_options_from_args(args, params, control);
+    // `--portfolio` and `--audit` are mutually exclusive in the CLI; keep the same
+    // contract here so an aggregate is never presented as a consolidated audit.
+    if opts.audit {
+        return tool_error("portfolio_scan does not support include_audit".into());
+    }
+    let entries = crate::portfolio::run(root, &opts, None);
+    crate::cache::save();
+    crate::changelog::save();
+    crate::http_cache::save();
+    let mut value = crate::portfolio::to_json(&entries);
+    let was_cancelled = control
+        .map(|c| c.cancel.load(Ordering::Relaxed))
+        .unwrap_or(false);
+    if was_cancelled && let Some(obj) = value.as_object_mut() {
+        obj.insert("cancelled".to_string(), Value::Bool(true));
+    }
+    let text = crate::portfolio::to_text(&entries);
+    json!({ "content": [{ "type": "text", "text": text }], "structuredContent": value })
+}
+
+/// `dependency_impact`: how an upgrade of one dependency ripples through the
+/// code — references, touched files, top-level modules and a coarse risk.
+fn dependency_impact_tool(args: &Value) -> Value {
+    let Some(project) = args.get("project").and_then(|v| v.as_str()) else {
+        return tool_error("dependency_impact needs a `project` path".into());
+    };
+    let Some(package) = args.get("package").and_then(|v| v.as_str()) else {
+        return tool_error("dependency_impact needs a `package` name".into());
+    };
+    let ecosystem = args.get("ecosystem").and_then(|v| v.as_str());
+    let bump = args
+        .get("bump")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    let breaking = args
+        .get("breaking")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false)
+        || bump == "major";
+
+    let project_path = Path::new(project);
+    let deps = crate::manifest::scan(project_path);
+    let dep = deps.iter().find(|d| {
+        d.name.eq_ignore_ascii_case(package)
+            && ecosystem
+                .map(|e| d.ecosystem.eq_ignore_ascii_case(e))
+                .unwrap_or(true)
+    });
+    let Some(dep) = dep else {
+        return tool_error(format!(
+            "dependency_impact: `{package}` is not a direct dependency of {project}"
+        ));
+    };
+
+    let supported = crate::usage::supported(dep.ecosystem);
+    let scan = crate::usage::scan(project_path, std::slice::from_ref(dep));
+    let usage = scan
+        .map
+        .get(&(dep.ecosystem.to_string(), dep.name.clone()))
+        .cloned()
+        .unwrap_or_default();
+    let impact = crate::usage::Impact::new(&usage, breaking);
+    // "Unused" is a verdict only when the ecosystem is matchable and the whole
+    // tree was read; otherwise the absence of references proves nothing.
+    let unused = if supported && scan.complete {
+        Value::Bool(usage.is_unused())
+    } else {
+        Value::Null
+    };
+    let value = json!({
+        "project": project,
+        "ecosystem": dep.ecosystem,
+        "package": dep.name,
+        "current": dep.current,
+        "supported": supported,
+        "complete": scan.complete,
+        "skipped_files": scan.skipped,
+        "references": usage.references,
+        "files": usage.files,
+        "modules": impact.modules,
+        "risk": impact.risk,
+        "unused": unused,
+    });
+    match serde_json::to_string_pretty(&value) {
+        Ok(text) => {
+            json!({ "content": [{ "type": "text", "text": text }], "structuredContent": value })
+        }
+        Err(e) => tool_error(format!("cannot render impact: {e}")),
+    }
 }
 
 /// `compare_baseline`: diff two saved reports and return new/fixed/still-open.
@@ -2297,5 +2424,114 @@ mod tests {
         std::fs::write(base.join("escape.txt"), b"x").unwrap();
         assert!(read_document(&dir, std::path::Path::new("../escape.txt"), 100).is_err());
         let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn tools_list_declares_portfolio_and_impact() {
+        let listed = handle_request("tools/list", json!(0), None);
+        let names: Vec<&str> = listed["result"]["tools"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|t| t["name"].as_str())
+            .collect();
+        assert!(
+            names.contains(&"portfolio_scan") && names.contains(&"dependency_impact"),
+            "{names:?}"
+        );
+    }
+
+    #[test]
+    fn dependency_impact_reports_references_and_risk() {
+        let dir = temp_project("impact");
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n\
+             [dependencies]\nserde = \"1\"\n",
+        )
+        .unwrap();
+        std::fs::create_dir_all(dir.join("src")).unwrap();
+        std::fs::write(
+            dir.join("src/main.rs"),
+            "use serde::Serialize;\n\n#[derive(Serialize)]\nstruct Demo;\n",
+        )
+        .unwrap();
+        // The package is matched case-insensitively, like `explain_finding`.
+        let params = json!({
+            "name": "dependency_impact",
+            "arguments": { "project": dir.to_str().unwrap(), "package": "Serde", "bump": "major" }
+        });
+        let out = call_tool(Some(&params));
+        assert!(out.get("isError").is_none(), "{out}");
+        let value = &out["structuredContent"];
+        assert_eq!(value["package"], "serde");
+        assert_eq!(value["ecosystem"], "cargo");
+        assert_eq!(value["supported"], true);
+        assert_eq!(value["complete"], true);
+        assert_eq!(value["unused"], false);
+        assert!(value["references"].as_u64().unwrap() >= 1, "{value}");
+        assert!(
+            value["modules"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|m| m == "src"),
+            "{value}"
+        );
+        // A breaking bump touching real code is not the lowest risk.
+        assert_eq!(value["risk"], "medium");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn dependency_impact_flags_an_unknown_package() {
+        let dir = temp_project("impact-missing");
+        let params = json!({
+            "name": "dependency_impact",
+            "arguments": { "project": dir.to_str().unwrap(), "package": "nope" }
+        });
+        let out = call_tool(Some(&params));
+        assert_eq!(out["isError"], true, "{out}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn portfolio_scan_aggregates_projects() {
+        let root = temp_project("portfolio");
+        // `temp_project` writes a Cargo.toml; remove it so `root` is a plain
+        // directory and discovery walks into the two subprojects.
+        std::fs::remove_file(root.join("Cargo.toml")).unwrap();
+        for name in ["a", "b"] {
+            let project = root.join(name);
+            std::fs::create_dir_all(&project).unwrap();
+            std::fs::write(
+                project.join("Cargo.toml"),
+                format!(
+                    "[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n\
+                     [dependencies]\nserde = \"1\"\n"
+                ),
+            )
+            .unwrap();
+        }
+        // Cancel immediately so the test never touches the network; the aggregate
+        // still enumerates both projects.
+        let control = Control {
+            cancel: Arc::new(AtomicBool::new(true)),
+            out: Arc::new(Mutex::new(std::io::stdout())),
+        };
+        let params = json!({
+            "name": "portfolio_scan",
+            "arguments": { "root": root.to_str().unwrap() }
+        });
+        let out = call_tool_with(Some(&params), Some(&control));
+        assert!(out.get("isError").is_none(), "{out}");
+        let value = &out["structuredContent"];
+        assert_eq!(value["cancelled"], true);
+        assert_eq!(
+            value["projects"].as_array().map(Vec::len),
+            Some(2),
+            "{value}"
+        );
+        let _ = std::fs::remove_dir_all(&root);
     }
 }
