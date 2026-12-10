@@ -165,6 +165,8 @@ deps-watch --version
 ```
 
 Re-run the same command with `--force` to upgrade an existing install.
+`deps-watch --update` checks crates.io and GitHub for a newer release and prints
+the Cargo and Git update steps without changing anything.
 
 ### Prebuilt binary (no Rust toolchain needed)
 
@@ -344,6 +346,9 @@ deps-watch upgrade upgrade-spec.json --out ./upgrade-skill
 deps-watch --help
 deps-watch --version
 
+# check for a newer release and print update steps
+deps-watch --update
+
 # MCP server over stdio (tool: scan_dependencies)
 deps-watch mcp
 
@@ -390,6 +395,7 @@ deps-watch
 │   ├── <spec.json> [--out DIR] [--json]
 │   ├── rust|python|node|go|jdk|dotnet|php|ruby …
 │   └── check [--dir DIR] [--local] [--offline] [--json]
+└── --update [--json]
 ```
 
 | Option | Requires | Why |

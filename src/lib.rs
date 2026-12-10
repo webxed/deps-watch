@@ -40,6 +40,7 @@ pub mod scan;
 pub mod security;
 pub mod skill;
 pub mod state;
+pub mod update;
 pub mod upgrade;
 pub mod upgrade_dotnet;
 pub mod upgrade_go;

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.99.0 - 2026-12-10
+`--update` checks for a newer release and prints Cargo and Git update steps.
+
+- `deps-watch --update` asks crates.io  and the GitHub releases API for the latest
+  version, compares it with the running binary, and prints instructions for
+  `cargo install deps-watch --locked --force` and for a Git checkout.
+- `--update --json` emits the same report as JSON; `--update --offline` prints
+  the instructions without network access. The command never changes the
+  installed binary.
+- `--help`, the README install and usage sections document the flag.
+
 ## 1.98.0 - 2026-12-10
 Options that need another option now say so, and missing arguments print usage.
 

@@ -65,6 +65,7 @@ USAGE
   deps-watch plan REPORT.json [--json]          recommend an update order from a scan report
   deps-watch watch <project> [--interval S]      scan periodically and emit JSONL deltas
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
+  deps-watch --update [--json]                  check for a newer release and print update steps
   deps-watch --help | -h
   deps-watch --version | -V
 
@@ -148,6 +149,9 @@ OPTIONS
   --quiet, -q          suppress progress output
   --help, -h           show this help
   --version, -V        show the version
+  --update             check crates.io and GitHub for a newer release, then
+                       print cargo and git update instructions (--json for a
+                       machine-readable report; --offline skips the network)
   --schema             alias for the `schema` subcommand
   --                   treat all following tokens as positional (project path)
 
@@ -285,6 +289,7 @@ EXAMPLES
   deps-watch . --proxy socks5://user:pass@proxy:1080
   deps-watch mcp-config --target zed
   deps-watch skill
+  deps-watch --update
   deps-watch upgrade rust.json --out ./upgrade-skill
 ";
 
@@ -1762,10 +1767,20 @@ fn read_changed_files(path: &str) -> std::io::Result<Vec<String>> {
     Ok(deps_watch::manifest::parse_changed_files(&text))
 }
 
+/// True when the command line asks for JSON, either `--json` or `--format json`
+/// (space or `=` form). Used by `--update`, which runs before the scan parser.
+fn requests_json(zone: &[String]) -> bool {
+    zone.iter().enumerate().any(|(i, arg)| {
+        arg == "--json"
+            || arg == "--format=json"
+            || (arg == "--format" && zone.get(i + 1).map(String::as_str) == Some("json"))
+    })
+}
+
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
 
-    // Fast paths that never touch the network. Global flags are only recognized
+    // Fast paths that do not need the scan parser. Global flags are only
     // before a `--` separator; after it every token is positional, so a project
     // directory may literally be named `--help`.
     if args.is_empty() {
@@ -1781,6 +1796,11 @@ fn main() {
     if zone.iter().any(|a| a == "--version" || a == "-V") {
         print_banner();
         return;
+    }
+    if zone.iter().any(|a| a == "--update") {
+        let json = requests_json(zone);
+        let offline = zone.iter().any(|a| a == "--offline");
+        std::process::exit(deps_watch::update::run(json, offline));
     }
     if zone.iter().any(|a| a == "--schema") || args[0] == "schema" {
         print!("{}", include_str!("report.schema.json"));

@@ -775,3 +775,32 @@ fn upgrade_without_spec_prints_usage() {
     assert!(stderr.contains("upgrade <spec.json>"), "stderr: {stderr}");
     assert!(stderr.contains("upgrade check"), "stderr: {stderr}");
 }
+
+#[test]
+fn update_offline_prints_instructions() {
+    let out = run(&["--update", "--offline"]);
+    assert_eq!(out.status.code(), Some(0));
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("cargo install deps-watch"), "{stdout}");
+    assert!(
+        stdout.contains("git clone https://github.com/webxed/deps-watch"),
+        "{stdout}"
+    );
+    assert!(stdout.contains("skipped (--offline)"), "{stdout}");
+}
+
+#[test]
+fn update_json_reports_versions_and_instructions() {
+    let out = run(&["--update", "--json", "--offline"]);
+    assert_eq!(out.status.code(), Some(0));
+    let value: serde_json::Value =
+        serde_json::from_slice(&out.stdout).expect("update --json is valid JSON");
+    assert_eq!(value["current"], env!("CARGO_PKG_VERSION"));
+    assert_eq!(value["cargo"]["status"], "unknown");
+    assert!(
+        value["instructions"]["cargo"]
+            .as_str()
+            .unwrap()
+            .contains("cargo install")
+    );
+}
