@@ -1,24 +1,27 @@
 # STATE: deps-watch-rs (2026-12-10)
 
 ## Сводка
-- Сделано: 1.76.0 — MCP tools возвращают `structuredContent` (готовый JSON рядом с текстом).
-- Версия 1.76.0; `fmt`/`clippy`/374 теста/`doc` — зелёные, дерево чистое.
-- HEAD: `60b95aa` (`feat: return structured content from MCP tools`).
-- Следующий шаг: этап 3 — cancellation/progress notifications, scan-resources, `portfolio_scan`/`dependency_impact`.
+- Сделано: 1.77.0 — MCP cancellation (`notifications/cancelled`) и progress
+  (`params._meta.progressToken`); `scan::Options` получил `cancel`/`progress`.
+- Версия 1.77.0; `fmt`/`clippy`/377 тестов/`doc` — зелёные, дерево чистое.
+- HEAD: `54cd693` (`feat: support MCP cancellation and progress`).
+- Отменённый scan возвращает партиальный отчёт с `cancelled: true`.
+- Следующий шаг: этап 3 — MCP-resources для scan-результатов, `portfolio_scan`/`dependency_impact`.
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.76.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+CLI+MCP. Линия 1.77.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
 условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
 (1.66.0), per-host AIMD-конкурентность (1.67.0), метрики (1.68.0), затем
 багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Этап 2 «надёжность security»
 закрыт полностью: явные security-состояния (1.69.0), usage-контекст (1.70.0),
 dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (1.73.0).
-Этап 3 начат: MCP prompt `deps_digest` (1.74.0), tools `compare_baseline`/
-`explain_finding` (1.75.0), `structuredContent` (1.76.0).
+Этап 3 продолжен: MCP prompt `deps_digest` (1.74.0), tools `compare_baseline`/
+`explain_finding` (1.75.0), `structuredContent` (1.76.0), cancellation и progress
+notifications (1.77.0).
 
 ## Текущая фаза
-Версия 1.76.0, всё закоммичено (1.64.0 → 1.76.0).
+Версия 1.77.0, всё закоммичено (1.64.0 → 1.77.0).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -79,7 +82,12 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
 - `mcp` structured content (1.76.0) — `scan_dependencies`, `compare_baseline` и
   `explain_finding` добавляют в результат `structuredContent` (тот же JSON, что и
   текстовый блок); текст сохранён для клиентов, игнорирующих поле.
-- `Cargo.toml`/lock → 1.76.0; CHANGELOG 1.68.1–1.76.0.
+- `mcp` cancellation/progress (1.77.0) — `tools/call` с `_meta.progressToken`
+  получает `notifications/progress` (стадии `lookups`/`security`/`changelogs`,
+  throttle ~5%); `notifications/cancelled` с `requestId` ставит флаг, scan
+  останавливается до следующего сетевого элемента и возвращает `cancelled: true`.
+  `scan::Options::{cancel, progress}` доступны и библиотечным вызовам.
+- `Cargo.toml`/lock → 1.77.0; CHANGELOG 1.68.1–1.77.0.
 - Аудит 2026-12-10 закрыт: `0d1304c` (AUD-002, AIMD на transport errors),
   `5edff1b` (AUD-003, нет пустых воркеров), `085a192` (AUD-004, trim summary +
   6 demo-строк).
@@ -102,7 +110,7 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
 - `--fail-on-severity`: `low|moderate|high|critical`; waived findings гейт не валят.
 
 ## Проверено
-- `cargo test --all-targets --all-features --locked` → 374 lib-теста + integration,
+- `cargo test --all-targets --all-features --locked` → 377 lib-тестов + integration,
   exit 0; `cargo clippy --all-targets --all-features --locked -- -D warnings` → exit 0;
   `cargo fmt --all -- --check` → exit 0; `cargo doc --no-deps` → exit 0.
 - 1.68.1: `transport_failure_halves_the_gate_to_one_and_recovers` — лимит делится
@@ -140,6 +148,10 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
   неизвестный пакет — `matched=false`, без аргументов — `isError`.
 - 1.76.0: тот же тест проверяет `structuredContent` у `compare_baseline` и
   `explain_finding`; `tool_reports_waivers_delta_and_aging` — у `scan_dependencies`.
+- 1.77.0: `progress_notification_has_the_mcp_shape` (поля `progressToken`/
+  `progress`/`total`/`message`), `cancelled_scan_returns_a_partial_report`
+  (cancel-флаг → `cancelled: true`, пустой `outdated`, `total` сохранён),
+  `cancel_flag_is_read`.
 - 1.67.0: юнит-тесты AIMD-гейта (halving/growth, полный гейт блокирует до
   освобождения слота, рост ограничен сверху) — зелёные.
 - 1.66.0: юнит-тесты `plan_batches` (покрытие без потерь/дублей, одна экосистема
@@ -152,8 +164,8 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
 
 ## Следующий шаг
-1. Этап 3 плана — MCP: cancellation/progress notifications, MCP-resources для
-   scan-результатов, tools `portfolio_scan`/`dependency_impact`.
+1. Этап 3 плана — MCP: resources для scan-результатов,
+   tools `portfolio_scan`/`dependency_impact`.
 2. Затем этап 4 — `--offline` (сеть опциональна).
 3. Кандидаты 2.0 — из `docs/PLAN.md` (раздел «Кандидаты к 2.0»).
 
