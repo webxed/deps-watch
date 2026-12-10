@@ -162,8 +162,8 @@
 #### Этап 3. Agent-first MCP workflow
 
 - [ ] MCP cancellation и progress notifications для долгих scan.
-- [ ] Structured content: краткий текст плюс структурированный JSON без необходимости
-  парсить текстовый ответ.
+- [x] Structured content: краткий текст плюс структурированный JSON без необходимости
+  парсить текстовый ответ. → 1.76.0
 - [ ] Временные MCP resources для результатов scan:
   `deps-watch://scan/{id}/report`, `/findings` и `/dependency/...`.
 - [x] Tools `compare_baseline` и `explain_finding` → 1.75.0.

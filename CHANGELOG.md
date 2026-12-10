@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.76.0 - 2026-12-10
+MCP tool results carry structured content alongside the text block.
+
+- `scan_dependencies`, `compare_baseline` and `explain_finding` now also return a
+  `structuredContent` object (the same JSON the text block prints), so an MCP
+  client can read the result without parsing the text. The text block is still
+  present, so clients that ignore the new field are unaffected.
+
 ## 1.75.0 - 2026-12-10
 Two local MCP tools work on saved JSON reports, no network.
 

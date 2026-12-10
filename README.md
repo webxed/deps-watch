@@ -570,6 +570,11 @@ wrapper around the report, and its token comes from the CI secret store.
   advisories (severity, `fixed`, published), usage, dependency `path`,
   `provenance` and its `outdated` upgrade entry. Local, no network.
 
+JSON tool results (`scan_dependencies`, `compare_baseline`,
+`explain_finding`) also carry a `structuredContent` object — the same JSON the
+text block prints — so a client can read the result without parsing text. The
+text block stays, so clients that ignore the new field are unaffected.
+
 Rendered upgrade packages are also served as **MCP resources**: each document
 becomes `deps-watch://upgrade/<package>/<path>` and is read with
 `resources/read`, so a client can list `SKILL.md` and `references/*` natively.

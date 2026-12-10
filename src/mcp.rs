@@ -760,7 +760,9 @@ fn call_tool(params: Option<&Value>) -> Value {
                 ),
                 _ => serde_json::to_string_pretty(&value).unwrap_or_default(),
             };
-            json!({ "content": [{ "type": "text", "text": text }] })
+            // Structured content lets a client read the report without parsing the
+            // text block; the text stays for clients that ignore the new field.
+            json!({ "content": [{ "type": "text", "text": text }], "structuredContent": value })
         }
         "upgrade_package" => upgrade_package_tool(&args),
         "upgrade_plan" => upgrade_plan_tool(&args),
@@ -802,8 +804,11 @@ fn compare_baseline_tool(args: &Value) -> Value {
         return tool_error("report JSON is missing required fields".into());
     };
     let delta = crate::delta::diff(&baseline_report, &current_report);
-    match serde_json::to_string_pretty(&delta.to_json()) {
-        Ok(text) => json!({ "content": [{ "type": "text", "text": text }] }),
+    let value = delta.to_json();
+    match serde_json::to_string_pretty(&value) {
+        Ok(text) => {
+            json!({ "content": [{ "type": "text", "text": text }], "structuredContent": value })
+        }
         Err(e) => tool_error(format!("cannot render delta: {e}")),
     }
 }
@@ -882,7 +887,7 @@ fn explain_finding_tool(args: &Value) -> Value {
         "findings": findings,
         "outdated": outdated,
     });
-    json!({ "content": [{ "type": "text", "text": serde_json::to_string_pretty(&out).unwrap_or_default() }] })
+    json!({ "content": [{ "type": "text", "text": serde_json::to_string_pretty(&out).unwrap_or_default() }], "structuredContent": out })
 }
 
 /// Render the `deps_digest` prompt: a ready-to-run scenario that tells the
@@ -1193,6 +1198,10 @@ mod tests {
         let text = out["content"][0]["text"].as_str().unwrap();
         let value: Value = serde_json::from_str(text).unwrap();
         assert!(value.get("delta").is_some());
+        assert!(
+            out.get("structuredContent").is_some(),
+            "scan result should carry structuredContent"
+        );
         assert_eq!(value["waivers"]["active"].as_array().unwrap().len(), 1);
         assert!(value.get("aging").is_some());
         let _ = std::fs::remove_dir_all(&dir);
@@ -1587,6 +1596,11 @@ mod tests {
         let value: Value = serde_json::from_str(text).unwrap();
         assert_eq!(value["new"].as_array().unwrap().len(), 1, "{value}");
         assert_eq!(value["still_open"].as_array().unwrap().len(), 0, "{value}");
+        assert_eq!(
+            delta["structuredContent"]["new"].as_array().unwrap().len(),
+            1,
+            "{delta}"
+        );
 
         let explained = call_tool(Some(&json!({
             "name": "explain_finding",
@@ -1599,6 +1613,10 @@ mod tests {
         assert_eq!(value["findings"][0]["vulns"][0]["fixed"], "0.3.1");
         assert_eq!(value["findings"][0]["path"][1], "h2");
         assert_eq!(value["outdated"][0]["latest"], "0.4.0");
+        assert_eq!(
+            explained["structuredContent"]["matched"], true,
+            "{explained}"
+        );
 
         // Unknown package: a clean, non-error answer with matched=false.
         let none = call_tool(Some(&json!({
