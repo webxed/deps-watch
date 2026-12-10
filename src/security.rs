@@ -80,6 +80,7 @@ fn parse_vuln(v: &Value) -> Option<Vuln> {
         .get("summary")
         .and_then(|x| x.as_str())
         .unwrap_or("")
+        .trim_end()
         .to_string();
     let aliases = v
         .get("aliases")
@@ -403,6 +404,16 @@ mod tests {
         assert_eq!(parsed.aliases, vec!["CVE-1".to_string()]);
         assert_eq!(parsed.severity.as_deref(), Some("HIGH"));
         assert!(parse_vuln(&serde_json::json!({})).is_none());
+    }
+
+    #[test]
+    fn advisory_summary_drops_trailing_space() {
+        let v = serde_json::json!({
+            "id": "GHSA-t",
+            "summary": "incomplete fix "
+        });
+        let parsed = parse_vuln(&v).unwrap();
+        assert_eq!(parsed.summary, "incomplete fix");
     }
 
     #[test]
