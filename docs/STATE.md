@@ -1,17 +1,18 @@
-# STATE: deps-watch-rs (2026-12-09)
+# STATE: deps-watch-rs (2026-12-10)
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
 CLI+MCP. Линия 1.63.0: встроенный agent skill, чтобы CLI работал без MCP-клиента.
 
 ## Текущая фаза
-HEAD `c340321` docs: update STATE (тег `v1.63.0` на нём же), ветка `main`, версия 1.63.0.
+HEAD `f86283d` docs: update STATE, ветка `main` синхронизирована с `origin/main`, версия 1.63.0.
 - `deps-watch skill` печатает вкомпилированный `skill/SKILL.md` (`src/skill.rs`,
   `include_str!`), вывод нормализован к LF; `--help`/`EXAMPLES` обновлены.
 - Артефакты релиза кладут `skill/` рядом с бинарём (обе секции `release.yml`).
 - README (en/ru): раздел «Agent skill»; CHANGELOG 1.63.0; `Cargo.toml`/lock → 1.63.0.
 - Релиз `v1.63.0` выпущен: GitHub Release (6 ассетов) + crates.io; обе системные
   копии (`~/.cargo/bin`, `~/bin/deps-watch`) обновлены до 1.63.0.
+- `main` запушен в origin после обновления STATE; рабочее дерево чистое.
 
 ## Принятые решения
 - SKILL.md вкомпилирован в бинарь — документ всегда совпадает с версией.
