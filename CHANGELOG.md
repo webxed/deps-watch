@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.86.0 - 2026-12-10
+Export a scan report as VEX to record advisory status.
+
+- `--format openvex` emits an OpenVEX 0.2.0 document: each advisory is one
+  statement keyed by its canonical id and the package's purl.
+- An advisory covered by an active waiver becomes `not_affected` (risk
+  accepted) with the waiver reason, so accepted risk is auditable; everything
+  else is `affected`, and a known fix becomes an `action_statement`.
+- The document timestamp honours `SOURCE_DATE_EPOCH` for reproducible output.
+
 ## 1.85.0 - 2026-12-10
 A scan report can be turned into a recommended update order.
 

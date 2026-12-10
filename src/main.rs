@@ -77,7 +77,7 @@ OPTIONS
                        (TOML: fingerprint, reason, owner, expires)
   --format FMT         output format: text (default), json, sarif, cyclonedx,
                        html, markdown (PR comment / CI step summary), github
-                       (Actions annotations), junit (JUnit XML)
+                       (Actions annotations), junit (JUnit XML), openvex (VEX)
   --max-age-days N     flag findings older than N days (needs --state)
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
   --audit              consolidated audit: advisories, yanked/deprecated versions,
@@ -2026,10 +2026,18 @@ fn main() {
     };
     if !matches!(
         output.as_str(),
-        "text" | "json" | "sarif" | "cyclonedx" | "html" | "markdown" | "github" | "junit"
+        "text"
+            | "json"
+            | "sarif"
+            | "cyclonedx"
+            | "html"
+            | "markdown"
+            | "github"
+            | "junit"
+            | "openvex"
     ) {
         eprintln!(
-            "hint: unknown --format `{output}`; use text, json, sarif, cyclonedx, html, markdown, github or junit"
+            "hint: unknown --format `{output}`; use text, json, sarif, cyclonedx, html, markdown, github, junit or openvex"
         );
         std::process::exit(2);
     }
@@ -2608,6 +2616,18 @@ fn main() {
         print!(
             "{}",
             deps_watch::export::junit(&report, &project, &active_waivers)
+        );
+    } else if output == "openvex" {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&deps_watch::export::openvex(
+                &report,
+                &project,
+                &active_waivers,
+                &waiver_reasons,
+                &deps_watch::export::vex_timestamp(),
+            ))
+            .unwrap_or_default()
         );
     } else if output == "html" {
         print!(

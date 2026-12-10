@@ -696,6 +696,116 @@ fn waived_hint(
     ))
 }
 
+/// OpenVEX 0.2.0 document that records each advisory's status for `report`.
+///
+/// Every advisory becomes one statement, keyed by its canonical advisory id and
+/// the package's purl. An advisory covered by an active waiver is reported as
+/// `not_affected` (risk acceptance) with the waiver reason in `status_notes`;
+/// every other advisory is `affected`, and a known fixed version becomes an
+/// `action_statement` telling the reader what to upgrade to.
+///
+/// The supplied `timestamp` is copied verbatim into the document so callers can
+/// make output reproducible (see [`vex_timestamp`]).
+pub fn openvex(
+    report: &Report,
+    project: &str,
+    waived: &std::collections::BTreeSet<String>,
+    reasons: &std::collections::HashMap<String, String>,
+    timestamp: &str,
+) -> Value {
+    let mut statements = Vec::new();
+    for finding in &report.security {
+        for vuln in &finding.vulns {
+            let fingerprint =
+                crate::delta::vuln_fingerprint(finding.ecosystem, &finding.name, vuln);
+            let product = json!({
+                "@id": purl(finding.ecosystem, &finding.name, &finding.current)
+            });
+            let mut statement = serde_json::Map::new();
+            statement.insert(
+                "vulnerability".to_string(),
+                json!({ "name": crate::security::canonical_key_of(vuln) }),
+            );
+            statement.insert("products".to_string(), json!([product]));
+            if waived.contains(&fingerprint) {
+                statement.insert("status".to_string(), Value::from("not_affected"));
+                statement.insert(
+                    "justification".to_string(),
+                    Value::from("vulnerable_code_not_in_execute_path"),
+                );
+                let note = reasons
+                    .get(&fingerprint)
+                    .map(|reason| format!("risk accepted: {reason}"))
+                    .unwrap_or_else(|| "risk accepted".to_string());
+                statement.insert("status_notes".to_string(), Value::from(note));
+            } else {
+                statement.insert("status".to_string(), Value::from("affected"));
+                if let Some(fixed) = &vuln.fixed {
+                    statement.insert(
+                        "action_statement".to_string(),
+                        Value::from(format!("Update {} to {fixed} or later", finding.name)),
+                    );
+                }
+            }
+            statements.push(Value::Object(statement));
+        }
+    }
+    json!({
+        "@context": "https://openvex.dev/ns/v0.2.0",
+        "@id": format!("https://deps-watch.dev/vex/{project}"),
+        "author": "deps-watch",
+        "timestamp": timestamp,
+        "version": 1,
+        "tooling": concat!("deps-watch ", env!("CARGO_PKG_VERSION")),
+        "statements": statements,
+    })
+}
+
+/// Timestamp for a VEX document as RFC 3339 / ISO 8601 in UTC.
+///
+/// Honours `SOURCE_DATE_EPOCH` so the output can be reproducible build by build;
+/// otherwise it is the current wall-clock time.
+pub fn vex_timestamp() -> String {
+    let secs = std::env::var("SOURCE_DATE_EPOCH")
+        .ok()
+        .and_then(|value| value.trim().parse::<u64>().ok())
+        .unwrap_or_else(|| {
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(0)
+        });
+    iso8601(secs)
+}
+
+/// Format Unix seconds as `YYYY-MM-DDThh:mm:ssZ`.
+fn iso8601(epoch_secs: u64) -> String {
+    let days = (epoch_secs / 86_400) as i64;
+    let secs_of_day = epoch_secs % 86_400;
+    let (year, month, day) = civil_from_days(days);
+    let hour = secs_of_day / 3600;
+    let minute = (secs_of_day % 3600) / 60;
+    let second = secs_of_day % 60;
+    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}Z")
+}
+
+/// Days since 1970-01-01 to a civil `(year, month, day)`.
+///
+/// Howard Hinnant's `civil_from_days`, which is valid for any Gregorian date
+/// this tool will ever see.
+fn civil_from_days(days: i64) -> (i64, u32, u32) {
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let year = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 } as u32;
+    (if month <= 2 { year + 1 } else { year }, month, day)
+}
+
 /// Escape a value for a Markdown table cell or a single line.
 ///
 /// Escapes HTML and table metacharacters so external text (package names,
@@ -1193,6 +1303,49 @@ mod tests {
             usage_complete: true,
             audit: None,
         }
+    }
+
+    #[test]
+    fn openvex_reports_affected_and_waived() {
+        let mut report = report();
+        report.security[0].vulns[0].fixed = Some("1.0.1".to_string());
+        let fingerprint = crate::delta::vuln_fingerprint(
+            report.security[0].ecosystem,
+            &report.security[0].name,
+            &report.security[0].vulns[0],
+        );
+
+        let empty = std::collections::BTreeSet::new();
+        let no_reasons = std::collections::HashMap::new();
+        let doc = openvex(&report, "demo", &empty, &no_reasons, "2020-01-01T00:00:00Z");
+        assert_eq!(doc["@context"], "https://openvex.dev/ns/v0.2.0");
+        let statements = doc["statements"].as_array().unwrap();
+        assert_eq!(statements.len(), 1);
+        assert_eq!(statements[0]["status"], "affected");
+        assert_eq!(
+            statements[0]["action_statement"],
+            "Update demo to 1.0.1 or later"
+        );
+        assert_eq!(statements[0]["products"][0]["@id"], "pkg:cargo/demo@1.0.0");
+
+        let mut waived = std::collections::BTreeSet::new();
+        waived.insert(fingerprint.clone());
+        let mut reasons = std::collections::HashMap::new();
+        reasons.insert(fingerprint, "not exploited".to_string());
+        let doc = openvex(&report, "demo", &waived, &reasons, "2020-01-01T00:00:00Z");
+        let statements = doc["statements"].as_array().unwrap();
+        assert_eq!(statements[0]["status"], "not_affected");
+        assert_eq!(
+            statements[0]["status_notes"],
+            "risk accepted: not exploited"
+        );
+    }
+
+    #[test]
+    fn iso8601_formats_known_epochs() {
+        assert_eq!(iso8601(0), "1970-01-01T00:00:00Z");
+        assert_eq!(iso8601(1_600_000_000), "2020-09-13T12:26:40Z");
+        assert_eq!(iso8601(1_704_067_199), "2023-12-31T23:59:59Z");
     }
 
     #[test]

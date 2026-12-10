@@ -256,6 +256,26 @@ fn plan_rejects_input_that_is_not_a_report() {
 }
 
 #[test]
+fn openvex_format_emits_a_vex_document() {
+    let dir = project_in("openvex-empty");
+    let out = run(&[dir.to_str().unwrap(), "--format", "openvex"]);
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let value: serde_json::Value = serde_json::from_slice(&out.stdout).expect("VEX JSON");
+    assert_eq!(value["@context"], "https://openvex.dev/ns/v0.2.0");
+    assert!(value["statements"].is_array(), "{value}");
+    assert!(
+        value["tooling"]
+            .as_str()
+            .unwrap()
+            .starts_with("deps-watch ")
+    );
+}
+
+#[test]
 fn help_and_version() {
     let out = run(&["--help"]);
     assert!(out.status.success());
