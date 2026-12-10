@@ -59,7 +59,7 @@ deps-watch . --security --json --baseline prev.json --waivers waivers.toml --fai
 # several projects at once
 deps-watch . --portfolio ~/src --json
 
-# other outputs: sarif, cyclonedx, html, markdown, github, junit
+# other outputs: sarif, cyclonedx, html, markdown, github, junit, openvex
 deps-watch . --audit --format markdown
 ```
 

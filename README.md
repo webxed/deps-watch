@@ -75,6 +75,13 @@ direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
   honors all of it (`HTTPS_PROXY` / `NO_PROXY` / `DEPS_WATCH_*` / the nearest
   `.deps-watch.toml`). A Docker Compose stand in [`demo/stand/`](demo/stand/)
   exercises the whole model.
+- 🆕 **Option dependency hints** — flags that only work with another flag now
+  say so before the scan (`--changelogs` needs JSON, `--transitive`/`--baseline`/
+  `--waivers`/`--fail-on-*` need `--security` or `--audit`, aging needs `--state`,
+  and more); a missing command argument prints focused usage.
+- 🆕 **Self-update check** — `deps-watch --update` asks crates.io and GitHub for
+  the latest release and prints the Cargo and Git update steps (`--json` for
+  scripting, `--offline` to skip the network).
 - 🆕 **MCP breadth** — three tools (`scan_dependencies`, `upgrade_package`,
   `upgrade_plan`) plus package/spec resources, with policy, export and aging
   parity with the CLI.
@@ -148,7 +155,11 @@ The same picture in ASCII (renders everywhere):
  REPORT        stdout: text | --json (validated by JSON Schema)
                stderr: progress
                exit:   0 ok · 1 lookup errors · 2 usage · 3 timed out
+                       · 4 policy violation
 ```
+
+`--update` bypasses this pipeline: it only asks crates.io and the GitHub
+releases API for the latest version and prints the Cargo/Git update steps.
 
 ## Install
 
@@ -185,9 +196,9 @@ Grab the archive for your platform from the
 **Linux / macOS**
 
 ```bash
-tar xzf deps-watch-v0.30.0-x86_64-unknown-linux-gnu.tar.gz
+tar xzf deps-watch-v1.99.0-x86_64-unknown-linux-gnu.tar.gz
 mkdir -p ~/.local/bin
-install -m 755 deps-watch-v0.30.0-x86_64-unknown-linux-gnu/deps-watch ~/.local/bin/
+install -m 755 deps-watch-v1.99.0-x86_64-unknown-linux-gnu/deps-watch ~/.local/bin/
 export PATH="$HOME/.local/bin:$PATH"        # add to ~/.profile to keep it
 deps-watch --version
 ```
@@ -195,7 +206,7 @@ deps-watch --version
 **Windows (PowerShell)**
 
 ```powershell
-Expand-Archive deps-watch-v0.30.0-x86_64-pc-windows-msvc.zip -DestinationPath $env:USERPROFILE\bin\deps-watch
+Expand-Archive deps-watch-v1.99.0-x86_64-pc-windows-msvc.zip -DestinationPath $env:USERPROFILE\bin\deps-watch
 $env:PATH = "$env:USERPROFILE\bin\deps-watch;$env:PATH"
 setx PATH "$env:USERPROFILE\bin\deps-watch;$env:PATH"   # persist for new shells
 deps-watch.exe --version
@@ -459,7 +470,7 @@ npm = 5
 | `--metrics-label NAME` | Value of the `project` metric label (default: project basename) |
 | `--baseline FILE` | Diff findings against a previous `--json` report |
 | `--waivers FILE` | Suppress waived fingerprints from the delta and `--fail-on-*` gates; reports expired entries |
-| `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit` |
+| `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--changed-files FILE` | Manifests changed in this PR (newline- or NUL-separated, as from `git diff --name-only`); named in `markdown`, `github` and `json`. `-` reads stdin |
@@ -496,9 +507,11 @@ npm = 5
 | `--quiet`, `-q` | Suppress progress output |
 | `--help`, `-h` | Show the full help |
 | `--version`, `-V` | Show the version |
+| `--update [--json]` | Check crates.io and GitHub for a newer release and print the Cargo/Git update steps; `--offline` skips the network |
 
-A bare `deps-watch` prints the help. Unknown options and missing values print a
-hint instead of failing hard.
+A bare `deps-watch` prints the help. An unknown option prints a hint and exits 2;
+a missing option value prints a hint and keeps the default, so the rest of the
+command still runs.
 
 ## Exit codes
 

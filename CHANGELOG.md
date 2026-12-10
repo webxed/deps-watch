@@ -3,7 +3,7 @@
 ## 1.99.0 - 2026-12-10
 `--update` checks for a newer release and prints Cargo and Git update steps.
 
-- `deps-watch --update` asks crates.io  and the GitHub releases API for the latest
+- `deps-watch --update` asks crates.io and the GitHub releases API for the latest
   version, compares it with the running binary, and prints instructions for
   `cargo install deps-watch --locked --force` and for a Git checkout.
 - `--update --json` emits the same report as JSON; `--update --offline` prints
@@ -21,21 +21,6 @@ Options that need another option now say so, and missing arguments print usage.
   `--changed-files` needs a json, markdown or github report.
 - Hints that already existed now accept `--audit` as equivalent to `--security`,
   so `--audit --baseline` or `--audit --waivers` no longer warns incorrectly.
-- `--help` gains an `OPTION DEPENDENCIES` section, a missing `<project>` prints
-  focused usage, and `cache`, `config` and `upgrade` print their help instead of
-  a bare error when the action or argument is missing.
-- README documents the command and option tree.
-
-## 1.98.0 - 2026-12-10
-Options that need another option now say so, and missing arguments print usage.
-
-- The scan prints a hint before it starts when an option cannot take effect on
-  its own: `--changelogs` needs JSON output, `--transitive`, `--baseline`,
-  `--waivers` and the `--fail-on-*` gates need `--security` or `--audit`, aging
-  needs `--state`/`--incremental`, metrics sub-flags need a sink, and
-  `--changed-files` needs a json, markdown  or github report.
-- Hints that already existed now accept `--audit` as equivalent to `--security`,
-  so `--audit --baseline`/`--waivers` no longer warns incorrectly.
 - `--help` gains an `OPTION DEPENDENCIES` section, a missing `<project>` prints
   focused usage, and `cache`, `config` and `upgrade` print their help instead of
   a bare error when the action or argument is missing.

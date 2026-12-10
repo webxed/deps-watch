@@ -52,6 +52,14 @@ Renovate/Dependabot ищут и обновляют зависимости чер
   Pushgateway / VictoriaMetrics через `--metrics-push`; адаптивный aging по
   severity (`--adaptive-aging`) с выученным time-to-fix и бюджетами мажорных
   обновлений на экосистему.
+- 🆕 **Подсказки зависимостей опций** — флаги, которые работают только вместе с
+  другим флагом, сообщают об этом до скана (`--changelogs` нужен JSON,
+  `--transitive`/`--baseline`/`--waivers`/`--fail-on-*` — `--security` или
+  `--audit`, aging — `--state` и т. д.); отсутствующий аргумент команды печатает
+  справку.
+- 🆕 **Проверка обновлений** — `deps-watch --update` спрашивает crates.io и GitHub
+  о последнем релизе и печатает шаги обновления через Cargo и Git (`--json` для
+  скриптов, `--offline` — без сети).
 - 🆕 **Пакеты upgrade-знаний** — `deps-watch upgrade` рендерит нейтральный,
   читаемый агентом пакет из спеки (шаги по релизам, breaking-изменения, ссылки),
   с адаптерами для Rust, Python, Node, Go, OpenJDK, .NET, PHP и Ruby; авто-пин к
@@ -137,7 +145,11 @@ flowchart TD
  ОТЧЁТ         stdout: текст | --json (валидируется JSON Schema)
                stderr: прогресс
                exit:   0 ок · 1 ошибки запросов · 2 аргументы · 3 таймаут
+                       · 4 нарушение политики
 ```
+
+`--update` идёт в обход этого конвейера: он только спрашивает crates.io и GitHub
+releases о последней версии и печатает шаги обновления через Cargo и Git.
 
 ## Установка
 
@@ -154,6 +166,8 @@ deps-watch --version
 ```
 
 Обновить уже установленную версию — та же команда с `--force`.
+`deps-watch --update` проверяет crates.io и GitHub на наличие новой версии и печатает
+шаги обновления через Cargo и Git, ничего не меняя самостоятельно.
 
 ### Готовый бинарник (Rust-тулчейн не нужен)
 
@@ -172,9 +186,9 @@ deps-watch --version
 **Linux / macOS**
 
 ```bash
-tar xzf deps-watch-v0.30.0-x86_64-unknown-linux-gnu.tar.gz
+tar xzf deps-watch-v1.99.0-x86_64-unknown-linux-gnu.tar.gz
 mkdir -p ~/.local/bin
-install -m 755 deps-watch-v0.30.0-x86_64-unknown-linux-gnu/deps-watch ~/.local/bin/
+install -m 755 deps-watch-v1.99.0-x86_64-unknown-linux-gnu/deps-watch ~/.local/bin/
 export PATH="$HOME/.local/bin:$PATH"        # допишите в ~/.profile, чтобы закрепить
 deps-watch --version
 ```
@@ -182,7 +196,7 @@ deps-watch --version
 **Windows (PowerShell)**
 
 ```powershell
-Expand-Archive deps-watch-v0.30.0-x86_64-pc-windows-msvc.zip -DestinationPath $env:USERPROFILE\bin\deps-watch
+Expand-Archive deps-watch-v1.99.0-x86_64-pc-windows-msvc.zip -DestinationPath $env:USERPROFILE\bin\deps-watch
 $env:PATH = "$env:USERPROFILE\bin\deps-watch;$env:PATH"
 setx PATH "$env:USERPROFILE\bin\deps-watch;$env:PATH"   # закрепить для новых оболочек
 deps-watch.exe --version
@@ -267,8 +281,8 @@ deps-watch /path/to/project
 # машиночитаемый JSON (для агента)
 deps-watch /path/to/project --json
 
-# + ченджлоги для устаревших зависимостей
-deps-watch /path/to/project --changelogs
+# + ченджлоги для устаревших зависимостей (только JSON-вывод)
+deps-watch /path/to/project --json --changelogs
 
 # + уязвимости (OSV.dev / RustSec) для текущих версий
 deps-watch /path/to/project --security
@@ -330,6 +344,9 @@ deps-watch upgrade upgrade-spec.json --out ./upgrade-skill
 deps-watch --help
 deps-watch --version
 
+# проверить новую версию и вывести шаги обновления
+deps-watch --update
+
 # MCP-сервер по stdio (инструмент scan_dependencies)
 deps-watch mcp
 
@@ -380,7 +397,7 @@ npm = 5
 |---|---|
 | `<project>` | Корень проекта (обязателен) |
 | `--json` | Машиночитаемый отчёт в stdout; прогресс — в stderr |
-| `--changelogs` | Подтянуть ченджлоги для устаревших зависимостей |
+| `--changelogs` | Подтянуть ченджлоги для устаревших зависимостей (только JSON-вывод) |
 | `--security` | Проверить уязвимости OSV.dev для текущих версий |
 | `--audit` | Сводный аудит: advisories, unmaintained/yanked/deprecated, лицензии (включает `--security`; `--transitive` — по всему графу) |
 | `--deny-license LIST` | С `--audit`: помечать лицензии по списку SPDX-идентификаторов через запятую |
@@ -388,13 +405,16 @@ npm = 5
 | `--metrics-file FILE` | Записать Prometheus-exposition файл (textfile collector) |
 | `--metrics-push URL` | POST exposition в Pushgateway / VictoriaMetrics |
 | `--metrics-label NAME` | Значение метки `project` (по умолчанию — basename проекта) |
+| `--metrics-format FMT` | Кодировка метрик для `--metrics-file`/`--metrics-push`: `prometheus` (по умолчанию) или `otel` (OTLP/JSON) |
 | `--baseline FILE` | Дельта находок относительно прошлого `--json` отчёта |
 | `--waivers FILE` | Исключить waiver-находки из дельты и fail-гейтов; показать просроченные |
-| `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit` |
+| `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--max-age-days N` | Находки старше N дней (нужен `--state`) |
 | `--sbom-diff FILE` | Сравнить зависимости с прошлым CycloneDX |
+| `--changed-files FILE` | Манифесты, изменённые в PR (список из `git diff --name-only`, через перевод строки или NUL); показываются в `markdown`, `github` и `json`. `-` — stdin |
 | `--fail-on-new` | Выход 4, если `--baseline` даёт новые находки |
 | `--fail-on-severity L` | Выход 4, если находка не ниже `low`/`moderate`/`high`/`critical` |
+| `--fail-on-unknown` | Выход 4, если `--security` оставил проверку unknown или skipped (сбой, таймаут, усечение) |
 | `--max-major N` | Выход 4, если ожидается больше N major-обновлений (по экосистемам — `[ecosystem_max_major]`) |
 | `--config FILE` | Значения по умолчанию из `.deps-watch.toml` |
 | `--host-gap-ms N` | Минимальный интервал между запросами к одному хосту (20; 0 — выкл.) |
@@ -425,9 +445,11 @@ npm = 5
 | `--quiet`, `-q` | Не печатать прогресс |
 | `--help`, `-h` | Полная справка |
 | `--version`, `-V` | Версия |
+| `--update [--json]` | Проверить crates.io и GitHub на новую версию и вывести шаги обновления через Cargo/Git; `--offline` — без сети |
 
-`deps-watch` без аргументов печатает справку; неизвестные флаги и пропущенные
-значения выводят подсказку, а не падают.
+`deps-watch` без аргументов печатает справку; неизвестный флаг печатает подсказку
+и выходит с кодом 2, а пропущенное значение флага — подсказку и оставляет
+значение по умолчанию, поэтому остальная команда всё равно выполняется.
 
 ## Коды выхода
 
