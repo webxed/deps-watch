@@ -1,22 +1,23 @@
 # STATE: deps-watch-rs (2026-12-10)
 
 ## Сводка
-- Сделано: 1.73.0 — provenance пакета (`source`/`checksum` из `Cargo.lock`, флаг смены источника к baseline); этап 2 «надёжность security» закрыт.
-- Версия 1.73.0; `fmt`/`clippy`/372 теста/`doc` — зелёные, дерево чистое.
-- HEAD: `ca9c8e8` (`feat: record package provenance`).
-- Следующий шаг: этап 3 — MCP (cancellation/progress, structured content, resources, tools, prompt).
+- Сделано: 1.74.0 — MCP prompt `deps_digest` (`prompts/list` + `prompts/get`) для готового сценария дайджеста.
+- Версия 1.74.0; `fmt`/`clippy`/373 теста/`doc` — зелёные, дерево чистое.
+- HEAD: `5b77a66` (`feat: add deps_digest MCP prompt`).
+- Следующий шаг: этап 3 — cancellation/progress, structured content, scan-resources, tools.
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.73.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+CLI+MCP. Линия 1.74.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
 условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
 (1.66.0), per-host AIMD-конкурентность (1.67.0), метрики (1.68.0), затем
 багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Этап 2 «надёжность security»
 закрыт полностью: явные security-состояния (1.69.0), usage-контекст (1.70.0),
 dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (1.73.0).
+Этап 3 начат: MCP prompt `deps_digest` (1.74.0).
 
 ## Текущая фаза
-Версия 1.73.0, всё закоммичено (1.64.0 → 1.73.0).
+Версия 1.74.0, всё закоммичено (1.64.0 → 1.74.0).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -63,7 +64,12 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
   из lock, `changed` — флаг смены `(ecosystem,name,version)` источника против baseline
   (`delta::mark_source_changes`). Cargo-only, `null` без lock или не-cargo. Текст:
   ` (source changed)`.
-- `Cargo.toml`/lock → 1.73.0; CHANGELOG 1.68.1–1.73.0.
+- `mcp` prompt `deps_digest` (1.74.0) — `prompts/list` отдаёт один prompt с
+  аргументами `project` (обязателен) и `focus` (`all`/`security`/`updates`);
+  `prompts/get` рендерит сценарий: вызвать `scan_dependencies` с security/transitive/
+  usage/changelogs, сгруппировать обновления по bump и находки по `risk`, предложить
+  порядок обновлений. Неизвестный prompt/без `project` — ошибка `-32602`;
+  `initialize` объявляет capability `prompts`.
 - Аудит 2026-12-10 закрыт: `0d1304c` (AUD-002, AIMD на transport errors),
   `5edff1b` (AUD-003, нет пустых воркеров), `085a192` (AUD-004, trim summary +
   6 demo-строк).
@@ -86,7 +92,7 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
 - `--fail-on-severity`: `low|moderate|high|critical`; waived findings гейт не валят.
 
 ## Проверено
-- `cargo test --all-targets --all-features --locked` → 372 lib-теста + integration,
+- `cargo test --all-targets --all-features --locked` → 373 lib-теста + integration,
   exit 0; `cargo clippy --all-targets --all-features --locked -- -D warnings` → exit 0;
   `cargo fmt --all -- --check` → exit 0; `cargo doc --no-deps` → exit 0.
 - 1.68.1: `transport_failure_halves_the_gate_to_one_and_recovers` — лимит делится
@@ -114,6 +120,10 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
   `Cargo.lock`, git-источник), `source_change_is_flagged_against_baseline` (флаг
   `changed` при смене источника того же `(eco,name,version)`); scan-тест проверяет
   `provenance` в JSON/roundtrip и ` (source changed)` в тексте.
+- 1.74.0: `deps_digest_prompt_lists_and_renders` — `prompts/list` объявляет
+  `deps_digest` (аргументы `project`/`focus`), `prompts/get` рендерит проект и focus;
+  без `project` и неизвестный prompt — `-32602`;
+  `initialize_advertises_tools_and_resources` проверяет capability `prompts`.
 - 1.67.0: юнит-тесты AIMD-гейта (halving/growth, полный гейт блокирует до
   освобождения слота, рост ограничен сверху) — зелёные.
 - 1.66.0: юнит-тесты `plan_batches` (покрытие без потерь/дублей, одна экосистема
@@ -126,9 +136,9 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
 
 ## Следующий шаг
-1. Этап 3 плана — MCP: cancellation/progress, structured content в ответах,
-   MCP-resources, tools `portfolio_scan`/`dependency_impact`/`compare_baseline`/
-   `explain_finding`, prompt `deps_digest`.
+1. Этап 3 плана — MCP: cancellation/progress notifications, structured content в
+   ответах, MCP-resources для scan-результатов, tools
+   `portfolio_scan`/`dependency_impact`/`compare_baseline`/`explain_finding`.
 2. Затем этап 4 — `--offline` (сеть опциональна).
 3. Кандидаты 2.0 — из `docs/PLAN.md` (раздел «Кандидаты к 2.0»).
 
