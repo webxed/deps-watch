@@ -150,8 +150,8 @@
   → `--fail-on-unknown` (exit 4), 1.69.0.
 - [x] Показывать usage-контекст для advisory (прямые deps, `--usage`) → 1.70.0.
 - [x] Показывать dependency path (цепочку direct → transitive) для advisory → 1.71.0.
-- [ ] Добавить объяснимый risk score: severity, direct/transitive, usage, наличие fix,
-  возраст finding и доступность production-кода.
+- [x] Добавить объяснимый risk score: severity, direct/transitive, usage, наличие fix,
+  возраст finding и доступность production-кода → `risk` на каждой находке, 1.72.0.
 - [ ] Добавить provenance: registry/source, смена источника относительно baseline и
   checksum/идентификатор пакета, где он доступен.
 
