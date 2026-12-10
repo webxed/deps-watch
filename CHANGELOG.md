@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.88.0 - 2026-12-10
+Policy gates can be set in `.deps-watch.toml`.
+
+- `fail_on_severity`, `fail_on_new`, `fail_on_audit` and `fail_on_unknown` join
+  `max_major`/`deny_license` as config defaults for the existing `--fail-on-*`
+  gates, so a project's CI policy lives with the project.
+- A command-line flag still wins; `config explain` now lists all four gates and
+  whether they came from config or the default.
+
 ## 1.87.0 - 2026-12-10
 A project can be watched on an interval with change notifications.
 

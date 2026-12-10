@@ -2139,6 +2139,18 @@ fn main() {
             .map(String::from)
             .collect();
     }
+    if fail_on_severity.is_none() {
+        fail_on_severity = cfg.fail_on_severity.clone();
+    }
+    if !fail_on_new {
+        fail_on_new = cfg.fail_on_new.unwrap_or(false);
+    }
+    if !fail_on_audit {
+        fail_on_audit = cfg.fail_on_audit.unwrap_or(false);
+    }
+    if !fail_on_unknown {
+        fail_on_unknown = cfg.fail_on_unknown.unwrap_or(false);
+    }
     if fail_on_audit && !audit {
         eprintln!("hint: --fail-on-audit has no effect without --audit");
     }

@@ -134,6 +134,45 @@ pub fn rows(cfg: &Config) -> Vec<Row> {
         },
     });
     rows.push(Row {
+        key: "fail_on_severity",
+        value: cfg
+            .fail_on_severity
+            .clone()
+            .unwrap_or_else(|| "(off)".to_string()),
+        source: if cfg.fail_on_severity.is_some() {
+            "config"
+        } else {
+            "default"
+        },
+    });
+    rows.push(Row {
+        key: "fail_on_new",
+        value: format_bool(cfg.fail_on_new.unwrap_or(false)),
+        source: if cfg.fail_on_new.is_some() {
+            "config"
+        } else {
+            "default"
+        },
+    });
+    rows.push(Row {
+        key: "fail_on_audit",
+        value: format_bool(cfg.fail_on_audit.unwrap_or(false)),
+        source: if cfg.fail_on_audit.is_some() {
+            "config"
+        } else {
+            "default"
+        },
+    });
+    rows.push(Row {
+        key: "fail_on_unknown",
+        value: format_bool(cfg.fail_on_unknown.unwrap_or(false)),
+        source: if cfg.fail_on_unknown.is_some() {
+            "config"
+        } else {
+            "default"
+        },
+    });
+    rows.push(Row {
         key: "host_gap_ms",
         value: cfg
             .host_gap_ms
