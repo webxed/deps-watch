@@ -259,10 +259,16 @@ Then wire it into your agent, for example
 
 ## Demo
 
-[`demo/`](demo/) runs the tool against ten popular open-source projects spanning
-all nine ecosystems, shallow-cloned (`--depth 1`, no history) — most from the
+[`demo/`](demo/) runs the tool against twelve popular open-source projects
+spanning all nine ecosystems, shallow-cloned (`--depth 1`, no history) — most
+from the
 [Top-100 by stars](https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md)
 list — and stores the output of every mode in [`demo/reports/`](demo/reports/):
+openai/codex (Rust), yt-dlp/yt-dlp (Python), react/react and
+cheaper-inference/OmniRoute (JavaScript), excalidraw/excalidraw (TypeScript),
+ollama/ollama (Go), flutter/flutter (Dart), microsoft/PowerToys (C#),
+krahets/hello-algo (Java), signalapp/Signal-Android (Kotlin), composer/composer
+(PHP) and sinatra/sinatra (Ruby).
 
 ```bash
 ./demo/demo.sh              # Linux / macOS
@@ -274,13 +280,15 @@ pwsh -File demo\demo.ps1 -Only rust-codex   # one project
 
 Per project it runs `--json` + `--security`, the same report as text, a separate
 `--usage` run, `--transitive` where a lockfile exists, and a cold/warm pair for
-`--state` — plus a portfolio pass over all clones, `schema`, `--help`,
-`--version` and `mcp-config` samples. Reports are sanitized: each one names the
-project as `owner/repo@<commit>` instead of a local path, and `timings.txt` next
-to it gives per-step seconds. `summary.txt` collects one row per project
-(commit, deps, outdated, vulnerabilities, unused, errors, truncated, total
-seconds). See [`demo/README.md`](demo/README.md) for what each mode costs and
-why the runs are split.
+`--state`. OmniRoute adds the `full` profile: `--audit` with `--metrics-file`,
+the `openvex`, `cyclonedx`, `junit`, `markdown` and `github` exports, and
+`--changelogs`. The extras also run a portfolio pass over all clones, `schema`,
+`--help`, `--version`, `mcp-config` samples and `--update --json`. Reports are
+sanitized: each one names the project as `owner/repo@<commit>` instead of a
+local path, and `timings.txt` next to it gives per-step seconds. `summary.txt`
+collects one row per project (commit, deps, outdated, vulnerabilities, unused,
+errors, truncated, total seconds). See [`demo/README.md`](demo/README.md) for
+what each mode costs and why the runs are split.
 
 For a reproducible, SHA-pinned regression corpus covering all nine ecosystems
 (including offline parsing checks), see [`testbed/`](testbed/).

@@ -249,11 +249,16 @@ deps-watch --help              # все флаги, коды выхода и ц�
 
 ## Демо
 
-[`demo/`](demo/) прогоняет инструмент по десяти популярным open-source проектам,
+[`demo/`](demo/) прогоняет инструмент по двенадцати популярным open-source проектам,
 покрывающим все девять экосистем, склонированным мелко (`--depth 1`, без истории)
 — большинство из списка
 [Top-100 по звёздам](https://github.com/EvanLi/Github-Ranking/blob/master/Top100/Top-100-stars.md),
 и складывает вывод всех режимов в [`demo/reports/`](demo/reports/):
+openai/codex (Rust), yt-dlp/yt-dlp (Python), react/react и
+cheaper-inference/OmniRoute (JavaScript), excalidraw/excalidraw (TypeScript),
+ollama/ollama (Go), flutter/flutter (Dart), microsoft/PowerToys (C#),
+krahets/hello-algo (Java), signalapp/Signal-Android (Kotlin), composer/composer
+(PHP) и sinatra/sinatra (Ruby).
 
 ```bash
 ./demo/demo.sh              # Linux / macOS
@@ -265,11 +270,13 @@ pwsh -File demo\demo.ps1 -Only rust-codex   # один проект
 
 По каждому проекту запускаются `--json` + `--security`, такой же отчёт текстом,
 отдельный проход `--usage`, `--transitive` там, где есть lock-файл, и пара
-холодный/тёплый прогоны `--state`; сверху — агрегат по портфелю, `schema`,
-`--help`, `--version` и примеры `mcp-config`. Отчёты обезличены: вместо
-локального пути проект указан как `owner/repo@<commit>`, а рядом лежит
-`timings.txt` с секундами на каждый шаг. `summary.txt` — строка на проект
-(коммит, зависимости, устаревшие, уязвимости, неиспользуемые, ошибки,
+холодный/тёплый прогоны `--state`. OmniRoute добавляет профиль `full`: `--audit`
+с `--metrics-file`, экспорты `openvex`, `cyclonedx`, `junit`, `markdown` и
+`github`, а также `--changelogs`. Сверху — агрегат по портфелю, `schema`,
+`--help`, `--version`, примеры `mcp-config` и `--update --json`. Отчёты
+обезличены: вместо локального пути проект указан как `owner/repo@<commit>`, а
+рядом лежит `timings.txt` с секундами на каждый шаг. `summary.txt` — строка на
+проект (коммит, зависимости, устаревшие, уязвимости, неиспользуемые, ошибки,
 усечение, всего секунд). Подробности — в [`demo/README.md`](demo/README.md).
 
 ## Использование
