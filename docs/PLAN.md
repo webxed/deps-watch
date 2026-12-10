@@ -195,7 +195,7 @@
 - [ ] CI/PR metadata без изменения git: changed manifests, annotations и Markdown summary.
 - [x] OpenVEX/CSAF экспорт для фиксации `not_affected` и risk acceptance. → 1.86.0 (`--format openvex`, OpenVEX 0.2.0; waiver → `not_affected`).
 - [x] Официальная policy-конфигурация в `.deps-watch.toml`. → 1.88.0 (`fail_on_severity`/`fail_on_new`/`fail_on_audit`/`fail_on_unknown` как дефолты гейтов).
-- [ ] OpenTelemetry-метрики поверх уже существующего Prometheus exposition.
+- [x] OpenTelemetry-метрики поверх уже существующего Prometheus exposition. → 1.89.0 (`--metrics-format otel` → OTLP/JSON с теми же series).
 
 #### Алгоритмы ускорения и качества (кандидаты 1.x)
 
