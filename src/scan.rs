@@ -78,6 +78,16 @@ impl SecuritySummary {
 }
 
 /// Result of scanning one project.
+/// A registry lookup that failed, so the dependency is missing from `outdated`
+/// (and from the security targets built from registry data). `errors` counts
+/// these; this list says which ones and why.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LookupError {
+    pub ecosystem: String,
+    pub name: String,
+    pub reason: String,
+}
+
 #[derive(Clone)]
 pub struct Report {
     pub project: String,
@@ -85,6 +95,9 @@ pub struct Report {
     pub outdated: Vec<Outdated>,
     pub security: Vec<SecurityFinding>,
     pub errors: usize,
+    /// One entry per failed registry lookup (`errors` is its length), so a
+    /// partial scan says which packages are missing instead of only a count.
+    pub lookup_errors: Vec<LookupError>,
     pub security_errors: usize,
     /// Per-target breakdown of the security stage (`None` when it did not run).
     pub security_summary: Option<SecuritySummary>,
@@ -528,8 +541,10 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     ));
     let done = AtomicUsize::new(0);
     let errors = AtomicUsize::new(0);
+    let lookup_errors: Mutex<Vec<LookupError>> = Mutex::new(Vec::new());
     let done_ref = &done;
     let errors_ref = &errors;
+    let lookup_ref = &lookup_errors;
     let truncated_ref = &truncated;
     // Workers that run out of queue wait on this condvar until the last in-flight
     // request finishes; the wait time is accumulated as idle time.
@@ -624,6 +639,11 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                             }
                             Err(e) => {
                                 errors_ref.fetch_add(1, Ordering::Relaxed);
+                                lookup_ref.lock().unwrap().push(LookupError {
+                                    ecosystem: d.ecosystem.to_string(),
+                                    name: d.name.clone(),
+                                    reason: e.clone(),
+                                });
                                 if !quiet {
                                     eprintln!(
                                         "  [{k}/{total}] [{}] {}: ERROR {e}",
@@ -649,6 +669,12 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         v
     };
     crate::metrics::note_idle_micros(idle_micros.load(Ordering::Relaxed));
+    let mut lookup_errors = lookup_errors.into_inner().unwrap();
+    lookup_errors.sort_by(|a, b| {
+        a.ecosystem
+            .cmp(&b.ecosystem)
+            .then_with(|| a.name.cmp(&b.name))
+    });
     log(format!(
         "      done: {} outdated, {} errors in {:.2}s",
         outdated.len(),
@@ -753,6 +779,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         outdated,
         security: security_findings,
         errors: errors.load(Ordering::Relaxed),
+        lookup_errors,
         security_errors: sec_errors.load(Ordering::Relaxed),
         security_summary: sec_summary,
         timed_out,
@@ -1016,6 +1043,21 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
         outdated,
         security,
         errors: v.get("errors")?.as_u64()? as usize,
+        lookup_errors: v
+            .get("lookup_errors")
+            .and_then(|x| x.as_array())
+            .map(|a| {
+                a.iter()
+                    .filter_map(|e| {
+                        Some(LookupError {
+                            ecosystem: e.get("ecosystem")?.as_str()?.to_string(),
+                            name: e.get("name")?.as_str()?.to_string(),
+                            reason: e.get("reason")?.as_str()?.to_string(),
+                        })
+                    })
+                    .collect()
+            })
+            .unwrap_or_default(),
         security_errors: v.get("security_errors")?.as_u64()? as usize,
         security_summary,
         timed_out: v
@@ -1037,6 +1079,11 @@ pub fn to_json(report: &Report) -> serde_json::Value {
         "project": report.project,
         "total": report.total,
         "errors": report.errors,
+        "lookup_errors": report.lookup_errors.iter().map(|e| serde_json::json!({
+            "ecosystem": e.ecosystem,
+            "name": e.name,
+            "reason": e.reason,
+        })).collect::<Vec<_>>(),
         "security_errors": report.security_errors,
         "security_summary": report.security_summary.as_ref().map(|s| serde_json::json!({
             "targets": s.targets,
@@ -1130,6 +1177,14 @@ pub fn to_text(report: &Report) -> String {
         },
         if report.timed_out { " | TIMED OUT" } else { "" }
     );
+    // A failed lookup removes the package from every later stage, so name the
+    // packages instead of leaving only the `errors` count.
+    if !report.lookup_errors.is_empty() {
+        out.push_str("skipped lookups (absent from `outdated` and security targets):\n");
+        for e in &report.lookup_errors {
+            out.push_str(&format!("  [{}] {}: {}\n", e.ecosystem, e.name, e.reason));
+        }
+    }
     // Human-oriented breakdown so the shape of the problem is visible at a glance.
     if !report.outdated.is_empty() {
         let mut by_bump: BTreeMap<&str, usize> = BTreeMap::new();
@@ -1360,6 +1415,7 @@ mod tests {
             outdated: Vec::new(),
             security: Vec::new(),
             errors: 0,
+            lookup_errors: Vec::new(),
             security_errors: 0,
             security_summary: None,
             timed_out: false,
@@ -1490,6 +1546,7 @@ mod tests {
                 }],
             }],
             errors: 0,
+            lookup_errors: Vec::new(),
             security_errors: 1,
             security_summary: None,
             timed_out: false,
@@ -1560,6 +1617,7 @@ mod tests {
                 finding("dead", Some(crate::usage::Usage::default())),
             ],
             errors: 0,
+            lookup_errors: Vec::new(),
             security_errors: 0,
             security_summary: None,
             timed_out: false,
@@ -1625,6 +1683,7 @@ mod tests {
             outdated: Vec::new(),
             security: Vec::new(),
             errors: 0,
+            lookup_errors: Vec::new(),
             security_errors: 1,
             security_summary: Some(SecuritySummary {
                 targets: 5,
@@ -1804,6 +1863,7 @@ mod tests {
                 }],
             }],
             errors: 0,
+            lookup_errors: Vec::new(),
             security_errors: 0,
             security_summary: None,
             timed_out: false,

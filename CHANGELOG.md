@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.100.0 - 2026-12-11
+Packages with huge registry documents are no longer dropped, and a failed lookup names itself.
+
+- npm resolves the latest version from `/{name}/latest` — a few KB even for
+  packages whose full packument is tens of megabytes (`vite` is 39 MB). The
+  packument is still the fallback for registries without that route.
+- `DEPS_WATCH_MAX_BODY_BYTES` raises the 32 MiB response cap (clamped to
+  1 MiB–512 MiB) for registries that genuinely need a larger document.
+- The JSON report gains `lookup_errors`: every failed registry lookup with
+  ecosystem, package and reason. `errors` stays the count, so a partial scan
+  can no longer hide *which* packages were skipped; the text report lists them
+  too.
+
 ## 1.99.0 - 2026-12-10
 `--update` checks for a newer release and prints Cargo and Git update steps.
 

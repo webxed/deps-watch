@@ -2079,8 +2079,7 @@ mod tests {
         let current = json!({
             "project": "/demo",
             "total": 1,
-            "errors": 0,
-            "security_errors": 0,
+            "errors": 0, "lookup_errors": [], "security_errors": 0,
             "unused": [],
             "outdated": [{
                 "ecosystem": "cargo",
@@ -2111,8 +2110,7 @@ mod tests {
         let baseline = json!({
             "project": "/demo",
             "total": 0,
-            "errors": 0,
-            "security_errors": 0,
+            "errors": 0, "lookup_errors": [], "security_errors": 0,
             "unused": [],
             "outdated": [],
             "security": []

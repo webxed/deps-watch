@@ -1359,6 +1359,7 @@ mod tests {
                 }],
             }],
             errors: 0,
+            lookup_errors: Vec::new(),
             security_errors: 0,
             security_summary: None,
             timed_out: false,

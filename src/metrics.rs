@@ -850,6 +850,7 @@ mod tests {
                 }],
             }],
             errors: 1,
+            lookup_errors: Vec::new(),
             security_errors: 2,
             security_summary: None,
             timed_out: false,

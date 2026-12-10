@@ -1317,10 +1317,31 @@ fn pool() -> &'static Pool {
     POOL.get_or_init(Pool::new)
 }
 
-/// Maximum response body we are willing to buffer (guards against hostile servers).
-/// 32 MiB covers the largest real registry documents with headroom (measured:
-/// npm `aws-sdk` full packument ~10 MiB, PyPI `botocore` ~4 MiB).
-const MAX_BODY: usize = 32 * 1024 * 1024;
+/// Default maximum response body we are willing to buffer (guards against
+/// hostile servers). 32 MiB covers the largest real registry documents with
+/// headroom (measured: PyPI `botocore` ~4 MiB). A package whose document is
+/// larger — npm `vite`'s full packument is 39 MB — is refused; the npm lookup
+/// avoids that by reading `/{name}/latest` instead, and other registries can
+/// raise the limit with `DEPS_WATCH_MAX_BODY_BYTES`.
+const DEFAULT_MAX_BODY: usize = 32 * 1024 * 1024;
+
+/// Upper bound for `DEPS_WATCH_MAX_BODY_BYTES`, so a stray value cannot turn the
+/// guard off or exhaust memory.
+const MAX_BODY_CEILING: usize = 512 * 1024 * 1024;
+
+/// Buffer limit for one response body. `DEPS_WATCH_MAX_BODY_BYTES` overrides the
+/// default; values below 1 MiB or above [`MAX_BODY_CEILING`] are clamped.
+fn max_body() -> usize {
+    static LIMIT: OnceLock<usize> = OnceLock::new();
+    *LIMIT
+        .get_or_init(|| parse_max_body(std::env::var("DEPS_WATCH_MAX_BODY_BYTES").ok().as_deref()))
+}
+
+fn parse_max_body(raw: Option<&str>) -> usize {
+    raw.and_then(|v| v.trim().parse::<usize>().ok())
+        .map(|v| v.clamp(1024 * 1024, MAX_BODY_CEILING))
+        .unwrap_or(DEFAULT_MAX_BODY)
+}
 
 /// A parsed HTTP response.
 struct Response {
@@ -1840,6 +1861,7 @@ fn get_url_plain(mut host: String, mut port: u16, path: String) -> Result<String
 }
 
 fn read_response(stream: &mut impl Read) -> Result<Response, String> {
+    let cap = max_body();
     let mut buf = Vec::new();
     let mut chunk = [0u8; 8192];
     let header_end = loop {
@@ -1883,9 +1905,9 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
             prefix: &body,
             rest: stream,
         };
-        (read_chunked(&mut reader, MAX_BODY)?, false)
+        (read_chunked(&mut reader, cap)?, false)
     } else if let Some(len) = content_length(&headers) {
-        if len > MAX_BODY {
+        if len > cap {
             return Err(format!("body too large ({len} bytes)"));
         }
         let reusable = body.len() <= len;
@@ -1911,8 +1933,8 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
                 break;
             }
             body.extend_from_slice(&chunk[..n]);
-            if body.len() > MAX_BODY {
-                return Err(format!("body too large (> {MAX_BODY} bytes)"));
+            if body.len() > cap {
+                return Err(format!("body too large (> {cap} bytes)"));
             }
         }
         (body, false)
@@ -2153,6 +2175,15 @@ mod tests {
     fn content_length_parsed() {
         assert_eq!(content_length("content-length: 42\r\nx: y"), Some(42));
         assert_eq!(content_length("x: y"), None);
+    }
+
+    #[test]
+    fn body_limit_env_is_clamped() {
+        assert_eq!(parse_max_body(None), DEFAULT_MAX_BODY);
+        assert_eq!(parse_max_body(Some("nope")), DEFAULT_MAX_BODY);
+        assert_eq!(parse_max_body(Some("0")), 1024 * 1024);
+        assert_eq!(parse_max_body(Some(" 8388608 ")), 8 * 1024 * 1024);
+        assert_eq!(parse_max_body(Some("999999999999")), MAX_BODY_CEILING);
     }
 
     #[test]
@@ -2495,7 +2526,7 @@ mod tests {
     }
 
     fn dechunk_all(bytes: &[u8]) -> Result<Vec<u8>, String> {
-        read_chunked(&mut Cursor::new(bytes.to_vec()), MAX_BODY)
+        read_chunked(&mut Cursor::new(bytes.to_vec()), DEFAULT_MAX_BODY)
     }
 
     // Routing tests mutate process-wide statics, so they take this lock.

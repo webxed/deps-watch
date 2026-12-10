@@ -5,11 +5,25 @@
   "description": "Report printed by `deps-watch <project> --json`. Progress goes to stderr; this document is on stdout.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["project", "total", "errors", "security_errors", "security_summary", "timed_out", "outdated", "security", "unused", "usage_complete", "audit"],
+  "required": ["project", "total", "errors", "lookup_errors", "security_errors", "security_summary", "timed_out", "outdated", "security", "unused", "usage_complete", "audit"],
   "properties": {
     "project": { "type": "string", "description": "Absolute project path" },
     "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
-    "errors": { "type": "integer", "minimum": 0, "description": "Registry lookups that failed" },
+    "errors": { "type": "integer", "minimum": 0, "description": "Registry lookups that failed; equal to the length of `lookup_errors`" },
+    "lookup_errors": {
+      "type": "array",
+      "description": "One entry per failed registry lookup, naming the package. A listed dependency is absent from `outdated` and from registry-derived security targets, so a non-empty list means the report is partial.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ecosystem", "name", "reason"],
+        "properties": {
+          "ecosystem": { "type": "string" },
+          "name": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
     "security_errors": { "type": "integer", "minimum": 0, "description": "OSV advisory lookups that failed (an OSV outage is never 'zero vulns')" },
     "security_summary": {
       "description": "Per-target classification of the security stage; null when --security did not run. safe+vulnerable+unknown+skipped == targets, and `unknown`/`skipped` are never read as 'safe'.",

@@ -204,7 +204,7 @@ fn emitted_report_matches_schema() {
 fn unknown_root_key_is_rejected() {
     let root = schema();
     let value = json!({
-        "project": "p", "total": 0, "errors": 0, "security_errors": 0,
+        "project": "p", "total": 0, "errors": 0, "lookup_errors": [], "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
         "usage_complete": true, "security_summary": null, "audit": null, "surprise": 1
     });
@@ -218,7 +218,7 @@ fn unknown_root_key_is_rejected() {
 fn wrong_type_is_rejected() {
     let root = schema();
     let value = json!({
-        "project": "p", "total": "many", "errors": 0, "security_errors": 0,
+        "project": "p", "total": "many", "errors": 0, "lookup_errors": [], "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
         "usage_complete": true, "security_summary": null, "audit": null
     });
@@ -232,7 +232,7 @@ fn wrong_type_is_rejected() {
 fn audit_block_matches_schema() {
     let root = schema();
     let mut value = json!({
-        "project": "p", "total": 0, "errors": 0, "security_errors": 0,
+        "project": "p", "total": 0, "errors": 0, "lookup_errors": [], "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
         "usage_complete": true,
         "security_summary": null,

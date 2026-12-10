@@ -704,6 +704,11 @@ controlled by environment variables: `DEPS_WATCH_CACHE_TTL` (seconds, `0`
 disables), `DEPS_WATCH_CACHE_DIR` (default: OS cache dir), `DEPS_WATCH_NO_CACHE=1`
 (disables).
 
+A response body is capped at 32 MiB. `DEPS_WATCH_MAX_BODY_BYTES` raises (or
+lowers) that cap for one run, clamped to 1 MiB–512 MiB; a failed registry
+lookup is named in the report's `lookup_errors` instead of being dropped
+silently.
+
 The MCP server applies the same network settings as a CLI scan. It reads
 `HTTPS_PROXY`/`ALL_PROXY`/`HTTP_PROXY`, the bypass list from `NO_PROXY`
 (`DEPS_WATCH_PROXY_ALL=1` turns the bypass off), `DEPS_WATCH_DNS`,

@@ -456,21 +456,47 @@ fn parse_npm(v: &Value) -> Result<(String, Option<String>), String> {
         .and_then(|x| x.as_str())
         .ok_or("npm: no latest")?
         .to_string();
-    let repo = match v.get("repository") {
+    Ok((ver, npm_repo(v)))
+}
+
+/// `repository` from a manifest or packument: a plain string or `{ url }`.
+fn npm_repo(v: &Value) -> Option<String> {
+    match v.get("repository") {
         Some(Value::String(s)) => Some(s.clone()),
         Some(Value::Object(o)) => o.get("url").and_then(|x| x.as_str()).map(String::from),
         _ => None,
-    };
-    Ok((ver, repo))
+    }
+}
+
+/// The version manifest from `/{name}/latest`: `version` plus `repository`.
+fn parse_npm_manifest(v: &Value) -> Result<(String, Option<String>), String> {
+    let ver = v
+        .get("version")
+        .and_then(|x| x.as_str())
+        .ok_or("npm: no version")?
+        .to_string();
+    Ok((ver, npm_repo(v)))
+}
+
+/// Latest version and repository for one npm package.
+///
+/// `/{name}/latest` is the single-version manifest — a few KB even for a package
+/// whose full packument (`/{name}`) is tens of megabytes. `vite`'s packument is
+/// 39 MB, which used to exceed the response cap and drop the package from the
+/// scan. A registry that does not serve the `/latest` route (some proxies) falls
+/// back to the packument.
+fn npm_at(base: &str, name: &str) -> Result<(String, Option<String>), String> {
+    if let Ok(v) = json_url(&format!("{base}/{name}/latest")) {
+        return parse_npm_manifest(&v);
+    }
+    let v = json_url(&format!("{base}/{name}"))?;
+    parse_npm(&v)
 }
 
 fn npm(name: &str) -> Result<Hit, String> {
     if let Some(base) = live_mirror("npm") {
-        match json_url(&format!("{}/{}", base.trim_end_matches('/'), name)) {
-            Ok(v) => {
-                let (ver, repo) = parse_npm(&v)?;
-                return Ok((ver, repo, format!("mirror:{base}")));
-            }
+        match npm_at(base.trim_end_matches('/'), name) {
+            Ok((ver, repo)) => return Ok((ver, repo, format!("mirror:{base}"))),
             Err(e) => {
                 if breaks_mirror(&e) {
                     mark_mirror_dead("npm");
@@ -478,8 +504,7 @@ fn npm(name: &str) -> Result<Hit, String> {
             }
         }
     }
-    let v = json("registry.npmjs.org", &format!("/{name}"))?;
-    let (ver, repo) = parse_npm(&v)?;
+    let (ver, repo) = npm_at("https://registry.npmjs.org", name)?;
     Ok((ver, repo, "public".to_string()))
 }
 
@@ -757,6 +782,46 @@ fn rubygems(name: &str) -> Result<Hit, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn json(v: &str) -> Value {
+        serde_json::from_str(v).unwrap()
+    }
+
+    #[test]
+    fn npm_manifest_gives_version_and_repository() {
+        let v = json(
+            r#"{"version":"8.4.2","repository":{"type":"git","url":"git+https://github.com/vitejs/vite.git"}}"#,
+        );
+        assert_eq!(
+            parse_npm_manifest(&v).unwrap(),
+            (
+                "8.4.2".to_string(),
+                Some("git+https://github.com/vitejs/vite.git".to_string())
+            )
+        );
+    }
+
+    #[test]
+    fn npm_manifest_accepts_a_string_repository_and_rejects_no_version() {
+        let v = json(r#"{"version":"1.0.0","repository":"github.com/a/b"}"#);
+        assert_eq!(
+            parse_npm_manifest(&v).unwrap(),
+            ("1.0.0".to_string(), Some("github.com/a/b".to_string()))
+        );
+        assert!(parse_npm_manifest(&json(r#"{"name":"x"}"#)).is_err());
+    }
+
+    #[test]
+    fn packument_fallback_still_parses_dist_tags() {
+        let v = json(r#"{"dist-tags":{"latest":"2.0.0"},"repository":"https://github.com/a/b"}"#);
+        assert_eq!(
+            parse_npm(&v).unwrap(),
+            (
+                "2.0.0".to_string(),
+                Some("https://github.com/a/b".to_string())
+            )
+        );
+    }
 
     #[test]
     fn maven_repos_add_google_for_android_artifacts() {
