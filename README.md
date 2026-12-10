@@ -281,8 +281,8 @@ deps-watch /path/to/project
 # machine-readable JSON
 deps-watch /path/to/project --json
 
-# + changelogs for outdated deps
-deps-watch /path/to/project --changelogs
+# + changelogs for outdated deps (JSON output only)
+deps-watch /path/to/project --json --changelogs
 
 # + security advisories (OSV.dev / RustSec)
 deps-watch /path/to/project --security
@@ -352,6 +352,59 @@ deps-watch mcp-config                 # Zed (context_servers)
 deps-watch mcp-config --target claude # Claude-style clients (mcpServers)
 ```
 
+### Command and option dependencies
+
+Commands nest, and some options only take effect together with another option or
+a report format. When such an option is used alone, `deps-watch` prints a hint
+instead of ignoring it; a missing required argument prints the relevant usage.
+The same list is in `deps-watch --help` under `OPTION DEPENDENCIES`.
+
+```text
+deps-watch
+├── [scan] <project>
+│   ├── --json ───────────────── required for --changelogs
+│   ├── --security ─────────────┬─ --transitive
+│   │                           ├─ --baseline, --waivers
+│   │                           └─ --fail-on-severity, --fail-on-unknown
+│   ├── --audit (implies --security)
+│   │   ├────────────────────── ─ --transitive
+│   │   ├────────────────────── ─ --deny-license, --fail-on-audit
+│   │   └────────────────────── ─ --baseline, --waivers
+│   ├── --state / --incremental ── --max-age-days, --adaptive-aging
+│   ├── --baseline ────────────── --fail-on-new
+│   ├── --metrics-file / --metrics-push ── --metrics-label, --metrics-format
+│   ├── --record ───────────────── --metadata-only
+│   └── --format json|markdown|github ── --changed-files
+├── mcp
+├── mcp-config [--target T]
+├── schema
+├── skill
+├── cache
+│   ├── export [--cache-dir DIR] [--out FILE]
+│   └── import FILE [--cache-dir DIR]
+├── config
+│   └── explain [--config FILE] [--project DIR] [--json]
+├── plan REPORT.json [--json]
+├── watch <project> [--interval S] [--once] [--max-runs N] …
+├── upgrade
+│   ├── <spec.json> [--out DIR] [--json]
+│   ├── rust|python|node|go|jdk|dotnet|php|ruby …
+│   └── check [--dir DIR] [--local] [--offline] [--json]
+```
+
+| Option | Requires | Why |
+|---|---|---|
+| `--changelogs` | `--json` (or `--format json`) | Changelog text is a JSON report field |
+| `--transitive` | `--security` or `--audit` | It extends the advisory graph walk |
+| `--baseline`, `--waivers` | `--security` or `--audit` | They filter security findings |
+| `--fail-on-severity`, `--fail-on-unknown` | `--security` or `--audit` | They gate security findings |
+| `--fail-on-new` | `--baseline` | It gates new findings in the delta |
+| `--max-age-days`, `--adaptive-aging` | `--state` or `--incremental` | Aging needs stored finding history |
+| `--deny-license`, `--fail-on-audit` | `--audit` | License findings come from the audit |
+| `--changed-files` | `--json`, `--format markdown` or `--format github` | Other formats do not show it |
+| `--metrics-label`, `--metrics-format` | `--metrics-file` or `--metrics-push` | They configure a metrics sink |
+| `--metadata-only` | `--record` | It changes what the recording stores |
+
 ## Options
 
 `--waivers` reads:
@@ -390,7 +443,7 @@ npm = 5
 |---|---|
 | `<project>` | Project root to scan (required) |
 | `--json` | Machine-readable report on stdout; progress stays on stderr |
-| `--changelogs` | Fetch changelogs for outdated dependencies |
+| `--changelogs` | Fetch changelogs for outdated dependencies (JSON output only) |
 | `--security` | Check OSV.dev advisories for the current versions |
 | `--audit` | Consolidated audit: advisories, unmaintained/yanked/deprecated deps, licenses (implies `--security`; add `--transitive` for the lockfile graph) |
 | `--deny-license LIST` | With `--audit`: flag licenses matching the comma-separated SPDX ids |
@@ -411,7 +464,7 @@ npm = 5
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
 | `--no-discover-mirrors` | Ignore `.cargo/config.toml` registry redirects |
-| `--transitive` | Also check the whole lockfile graph (slower) |
+| `--transitive` | Check the whole lockfile graph (requires `--security` or `--audit`; slower) |
 | `--usage` | Map where each dependency is imported/used; zero-reference deps are flagged `unused` |
 | `--portfolio DIR` | Scan every project under DIR and aggregate (shared deps, outdated union) |
 | `--state FILE` | Incremental mode: skip projects whose inputs are unchanged (bounded by `--state-ttl`) |

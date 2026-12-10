@@ -158,6 +158,10 @@ fn cache_help_and_bad_action() {
     let out = run(&["cache", "frobnicate"]);
     assert_eq!(out.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&out.stderr).contains("unknown cache action"));
+    assert!(
+        String::from_utf8_lossy(&out.stdout).contains("CACHE SNAPSHOTS"),
+        "unknown action also prints the help"
+    );
 }
 
 #[test]
@@ -725,4 +729,49 @@ fn audit_with_portfolio_is_rejected() {
         stderr.contains("--audit is not supported with --portfolio"),
         "stderr: {stderr}"
     );
+}
+
+#[test]
+fn changelogs_without_json_hints() {
+    let dir = tmp_project();
+    let out = run(&[dir.to_str().unwrap(), "--changelogs", "--no-cache"]);
+    assert_eq!(out.status.code(), Some(0));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        stderr.contains("--changelogs only appears in JSON output"),
+        "stderr: {stderr}"
+    );
+}
+
+#[test]
+fn transitive_without_security_hints() {
+    let dir = tmp_project();
+    let out = run(&[dir.to_str().unwrap(), "--transitive", "--no-cache"]);
+    assert_eq!(out.status.code(), Some(0));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        stderr.contains("--transitive has no effect without --security or --audit"),
+        "stderr: {stderr}"
+    );
+}
+
+#[test]
+fn missing_project_prints_usage() {
+    let out = run(&["--json"]);
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("missing <project>"), "stderr: {stderr}");
+    assert!(
+        stderr.contains("usage: deps-watch [scan] <project> [options]"),
+        "stderr: {stderr}"
+    );
+}
+
+#[test]
+fn upgrade_without_spec_prints_usage() {
+    let out = run(&["upgrade"]);
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("upgrade <spec.json>"), "stderr: {stderr}");
+    assert!(stderr.contains("upgrade check"), "stderr: {stderr}");
 }

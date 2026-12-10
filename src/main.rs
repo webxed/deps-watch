@@ -70,7 +70,7 @@ USAGE
 
 OPTIONS
   --json               machine-readable report on stdout (progress stays on stderr)
-  --changelogs         fetch changelogs for outdated dependencies
+  --changelogs         fetch changelogs for outdated dependencies (JSON output)
   --security           check OSV.dev advisories for the current versions
   --baseline FILE      diff security findings against a previous --json report
   --waivers FILE       suppress waived fingerprints from the delta and the
@@ -103,7 +103,8 @@ OPTIONS
   --max-major N        exit 4 when more than N major updates are pending
   --host-gap-ms N      minimum gap between requests to one host (default 20)
   --no-discover-mirrors  ignore .cargo/config.toml registry redirects
-  --transitive         also check the whole lockfile graph (slower)
+  --transitive         also check the whole lockfile graph (needs --security or
+                       --audit; slower)
   --usage              map where each dependency is imported/used in the code;
                        deps with zero references are flagged `unused`
                        (Rust/Python/Node/Dart/Go/PHP/C#/Ruby; Java is skipped)
@@ -149,6 +150,25 @@ OPTIONS
   --version, -V        show the version
   --schema             alias for the `schema` subcommand
   --                   treat all following tokens as positional (project path)
+
+OPTION DEPENDENCIES
+  Some options only take effect together with another option or a report format.
+  The tool prints a hint when one is used alone instead of ignoring it silently:
+  --changelogs            needs --json (or --format json)
+  --transitive            needs --security or --audit
+  --fail-on-severity L    needs --security or --audit
+  --fail-on-unknown       needs --security or --audit
+  --fail-on-new           needs --baseline
+  --baseline FILE         needs --security or --audit
+  --waivers FILE          needs --security or --audit
+  --max-age-days N        needs --state or --incremental
+  --adaptive-aging        needs --state or --incremental
+  --deny-license LIST     needs --audit
+  --fail-on-audit         needs --audit
+  --changed-files FILE    reported by json, markdown and github formats
+  --metrics-label NAME    needs --metrics-file or --metrics-push
+  --metrics-format FMT    needs --metrics-file or --metrics-push
+  --metadata-only         needs --record
 
 ENVIRONMENT
   HTTPS_PROXY / ALL_PROXY / HTTP_PROXY   proxy used when --proxy is absent
@@ -464,9 +484,13 @@ fn run_upgrade(args: &[String]) -> i32 {
     }
 
     let Some(spec_path) = spec_path else {
+        eprintln!("error: `upgrade` needs a spec file\n");
+        eprintln!("usage: deps-watch upgrade <spec.json> [--out DIR] [--json]");
         eprintln!(
-            "error: `upgrade` needs a spec file\n\n  deps-watch upgrade <spec.json> [--out DIR] [--json]"
+            "       deps-watch upgrade rust|python|node|go|jdk|dotnet|php|ruby [adapter flags]"
         );
+        eprintln!("       deps-watch upgrade check [--dir DIR] [--local] [--offline] [--json]");
+        eprintln!("       deps-watch --help    full option list");
         return 2;
     };
 
@@ -644,6 +668,7 @@ fn run_cache(args: &[String]) -> i32 {
         }
         Some(other) => {
             eprintln!("error: unknown cache action `{other}` (export|import)");
+            print_cache_help();
             2
         }
     }
@@ -695,6 +720,7 @@ fn run_config(args: &[String]) -> i32 {
         Some(other) => {
             eprintln!("error: unknown config action {other:?}");
             eprintln!("hint: try `deps-watch config explain`");
+            print_config_help();
             2
         }
     }
@@ -1126,6 +1152,7 @@ fn run_cache_import(args: &[String]) -> i32 {
     }
     let Some(source) = source else {
         eprintln!("error: `cache import` needs a bundle file (or `-` for stdin)");
+        eprintln!("usage: deps-watch cache import FILE [--cache-dir DIR]");
         return 2;
     };
     let text = if source == "-" {
@@ -2122,7 +2149,13 @@ fn main() {
         (_, Some(dir)) => dir.clone(),
         (Some(p), None) => p.clone(),
         (None, None) => {
-            eprintln!("hint: missing <project> path. Run `deps-watch --help` for usage.");
+            eprintln!("hint: missing <project> path\n");
+            eprintln!("usage: deps-watch [scan] <project> [options]");
+            eprintln!("       deps-watch mcp | mcp-config | schema | skill | --update");
+            eprintln!(
+                "       deps-watch cache export|import | config explain | plan | watch | upgrade"
+            );
+            eprintln!("       deps-watch --help    full option list");
             std::process::exit(2);
         }
     };
@@ -2241,6 +2274,37 @@ fn main() {
     }
     if portfolio.is_some() && changed_files.is_some() {
         eprintln!("hint: --changed-files is ignored with --portfolio");
+    }
+
+    // Options that only take effect together with another option or a report
+    // format. Say so before the scan starts, so a flag is never ignored silently.
+    let machine_output = output == "json";
+    let security_on = security || audit;
+    if changelogs && !machine_output {
+        eprintln!("hint: --changelogs only appears in JSON output; add --json or --format json");
+    }
+    if transitive && !security_on {
+        eprintln!("hint: --transitive has no effect without --security or --audit");
+    }
+    if portfolio.is_none()
+        && changed_files.is_some()
+        && !matches!(output.as_str(), "json" | "markdown" | "github")
+    {
+        eprintln!(
+            "hint: --changed-files is only reported with --json, --format markdown or --format github"
+        );
+    }
+    if metrics_file.is_none() && metrics_push.is_none() {
+        if metrics_label.is_some() {
+            eprintln!(
+                "hint: --metrics-label has no effect without --metrics-file or --metrics-push"
+            );
+        }
+        if metrics_format.is_some() {
+            eprintln!(
+                "hint: --metrics-format has no effect without --metrics-file or --metrics-push"
+            );
+        }
     }
 
     // Offline is a process-wide switch: every later HTTP call is refused and the
@@ -2512,8 +2576,8 @@ fn main() {
     let waivers_loaded = match waivers_file.as_deref() {
         Some(path) => match deps_watch::waivers::Waivers::load(std::path::Path::new(path)) {
             Ok(w) => {
-                if !security {
-                    eprintln!("hint: --waivers has no effect without --security");
+                if !security && !audit {
+                    eprintln!("hint: --waivers has no effect without --security or --audit");
                 }
                 Some(w)
             }
@@ -2549,8 +2613,8 @@ fn main() {
 
     // Baseline: load it before the delta so provenance can flag source changes.
     let baseline_report = baseline_file.as_deref().and_then(|path| {
-        if !security {
-            eprintln!("hint: --baseline has no effect without --security");
+        if !security && !audit {
+            eprintln!("hint: --baseline has no effect without --security or --audit");
         }
         let text = match std::fs::read_to_string(path) {
             Ok(t) => t,
@@ -2588,8 +2652,8 @@ fn main() {
     // learned from findings this project has already resolved.
     let mut aging: Option<serde_json::Value> = None;
     if max_age_days.is_some() || adaptive_aging {
-        if !security {
-            eprintln!("hint: aging flags have no effect without --security");
+        if !security && !audit {
+            eprintln!("hint: aging flags have no effect without --security or --audit");
         }
         match state.as_ref() {
             Some(st) => {
@@ -2732,8 +2796,8 @@ fn main() {
             }
         }
         if let Some(level) = &fail_on_severity {
-            if !security {
-                eprintln!("hint: --fail-on-severity has no effect without --security");
+            if !security && !audit {
+                eprintln!("hint: --fail-on-severity has no effect without --security or --audit");
             }
             // Waived findings are accepted risk: they must not fail the gate.
             let findings = deps_watch::delta::findings(&delta_report);
@@ -2752,8 +2816,8 @@ fn main() {
             }
         }
         if fail_on_unknown {
-            if !security {
-                eprintln!("hint: --fail-on-unknown has no effect without --security");
+            if !security && !audit {
+                eprintln!("hint: --fail-on-unknown has no effect without --security or --audit");
             }
             if let Some(s) = &report.security_summary {
                 let unchecked = s.unchecked();

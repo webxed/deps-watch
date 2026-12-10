@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.98.0 - 2026-12-10
+Options that need another option now say so, and missing arguments print usage.
+
+- The scan prints a hint before it starts when an option cannot take effect on
+  its own: `--changelogs` needs JSON output, `--transitive`, `--baseline`,
+  `--waivers` and the `--fail-on-*` gates need `--security` or `--audit`, aging
+  needs `--state`/`--incremental`, metrics sub-flags need a sink, and
+  `--changed-files` needs a json, markdown or github report.
+- Hints that already existed now accept `--audit` as equivalent to `--security`,
+  so `--audit --baseline` or `--audit --waivers` no longer warns incorrectly.
+- `--help` gains an `OPTION DEPENDENCIES` section, a missing `<project>` prints
+  focused usage, and `cache`, `config` and `upgrade` print their help instead of
+  a bare error when the action or argument is missing.
+- README documents the command and option tree.
+
+## 1.98.0 - 2026-12-10
+Options that need another option now say so, and missing arguments print usage.
+
+- The scan prints a hint before it starts when an option cannot take effect on
+  its own: `--changelogs` needs JSON output, `--transitive`, `--baseline`,
+  `--waivers` and the `--fail-on-*` gates need `--security` or `--audit`, aging
+  needs `--state`/`--incremental`, metrics sub-flags need a sink, and
+  `--changed-files` needs a json, markdown  or github report.
+- Hints that already existed now accept `--audit` as equivalent to `--security`,
+  so `--audit --baseline`/`--waivers` no longer warns incorrectly.
+- `--help` gains an `OPTION DEPENDENCIES` section, a missing `<project>` prints
+  focused usage, and `cache`, `config` and `upgrade` print their help instead of
+  a bare error when the action or argument is missing.
+- README documents the command and option tree.
+
 ## 1.97.1 - 2026-12-10
 Keep-alive connections preserve bytes between consecutive HTTP responses.
 
