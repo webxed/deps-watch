@@ -203,6 +203,21 @@ fn note_gate(host: &str, status: u16) {
     }
 }
 
+/// Feed a transport failure into the per-host cap. A timeout or a broken
+/// connection says the host is at least as overloaded as a `429`, so halve the
+/// cap the same way and reset the success streak. The result is passed through
+/// unchanged so callers keep their `?`.
+fn note_failure<T>(host: &str, result: Result<T, String>) -> Result<T, String> {
+    if result.is_err() {
+        let mut gates = HOST_GATES.lock().unwrap();
+        if let Some(gate) = gates.get_mut(host) {
+            gate.limit = (gate.limit / 2).max(1);
+            gate.ok_streak = 0;
+        }
+    }
+    result
+}
+
 /// Pure planner: when the next slot opens and how long to wait for it.
 fn plan_slot(
     previous: Option<std::time::Instant>,
@@ -1384,7 +1399,7 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
             let _slot = acquire_slot(&host);
             pace(&host);
             let started = std::time::Instant::now();
-            let r = pool().request(&host, port, &req)?;
+            let r = note_failure(&host, pool().request(&host, port, &req))?;
             crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
             crate::metrics::note_body_bytes(r.body.len());
             note_status(&host, r.status);
@@ -1402,7 +1417,7 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
                     let _slot = acquire_slot(&host);
                     pace(&host);
                     let started = std::time::Instant::now();
-                    let r = pool().request(&host, port, &req)?;
+                    let r = note_failure(&host, pool().request(&host, port, &req))?;
                     crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
                     crate::metrics::note_body_bytes(r.body.len());
                     note_status(&host, r.status);
@@ -1481,7 +1496,7 @@ fn https_request(
         let _slot = acquire_slot(host);
         pace(host);
         let started = std::time::Instant::now();
-        let r = pool().request(host, port, &req)?;
+        let r = note_failure(host, pool().request(host, port, &req))?;
         crate::metrics::note_request(host, started.elapsed().as_micros() as u64);
         crate::metrics::note_body_bytes(r.body.len());
         note_status(host, r.status);
@@ -1544,14 +1559,17 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
     let _slot = acquire_slot(&host);
     pace(&host);
     let started = std::time::Instant::now();
-    let mut sock = tcp_connect(&host, port)?;
+    let mut sock = note_failure(&host, tcp_connect(&host, port))?;
     let req = format!(
         "{method} {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: close\r\n\r\n{body}",
         body.len()
     );
-    sock.write_all(req.as_bytes())
-        .map_err(|e| format!("write: {e}"))?;
-    let resp = read_response(&mut sock)?;
+    note_failure(
+        &host,
+        sock.write_all(req.as_bytes())
+            .map_err(|e| format!("write: {e}")),
+    )?;
+    let resp = note_failure(&host, read_response(&mut sock))?;
     crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
     crate::metrics::note_body_bytes(resp.body.len());
     note_status(&host, resp.status);
@@ -1587,7 +1605,7 @@ pub fn get_url(url: &str) -> Result<String, String> {
         let _slot = acquire_slot(&host);
         pace(&host);
         let started = std::time::Instant::now();
-        let mut sock = tcp_connect(&host, port)?;
+        let mut sock = note_failure(&host, tcp_connect(&host, port))?;
         // HTTP/1.1 requires the port in Host when it is not the scheme default.
         let host_header = if port == 80 {
             host.clone()
@@ -1599,9 +1617,12 @@ pub fn get_url(url: &str) -> Result<String, String> {
         let req = format!(
             "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nAccept: */*\r\n{conditional}Connection: close\r\n\r\n"
         );
-        sock.write_all(req.as_bytes())
-            .map_err(|e| format!("write: {e}"))?;
-        let resp = read_response(&mut sock)?;
+        note_failure(
+            &host,
+            sock.write_all(req.as_bytes())
+                .map_err(|e| format!("write: {e}")),
+        )?;
+        let resp = note_failure(&host, read_response(&mut sock))?;
         crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
         crate::metrics::note_body_bytes(resp.body.len());
         note_status(&host, resp.status);
@@ -2458,6 +2479,29 @@ mod tests {
             note_gate(host, 200);
         }
         assert_eq!(gate_limit(host), Some(start / 2 + 1));
+    }
+
+    #[test]
+    fn transport_failure_halves_the_gate_to_one_and_recovers() {
+        let host = "gate-failure.invalid";
+        drop(acquire_slot(host));
+        let start = gate_limit(host).expect("acquire creates the gate");
+        assert_eq!(start, HOST_CONCURRENCY_START);
+
+        let err: Result<(), String> = note_failure(host, Err("timeout".into()));
+        assert!(err.is_err(), "note_failure must pass the error through");
+        assert_eq!(gate_limit(host), Some(start / 2));
+
+        // Repeated failures bottom out at one, never zero.
+        let _ = note_failure::<()>(host, Err("timeout".into()));
+        let _ = note_failure::<()>(host, Err("timeout".into()));
+        assert_eq!(gate_limit(host), Some(1));
+
+        // Recovery still works after a failure.
+        for _ in 0..HOST_CONCURRENCY_GROW_AFTER {
+            note_gate(host, 200);
+        }
+        assert_eq!(gate_limit(host), Some(2));
     }
 
     #[test]

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.68.1 - 2026-12-10
+Timeouts also back off the per-host concurrency cap.
+
+- A transport failure (connect error, read timeout, broken connection) now
+  halves the per-host cap just like a `429`/`503`, instead of freeing the slot
+  with no feedback to the AIMD gate. The cap still bottoms out at one and grows
+  back on consecutive `2xx`, so an overloaded or unreachable host stops
+  accumulating in-flight requests.
+
 ## 1.68.0 - 2026-12-10
 Lookup counters show where the scan spends its requests.
 
