@@ -279,6 +279,50 @@ pwsh -File demo\demo.ps1 -Only rust-codex   # один проект
 проект (коммит, зависимости, устаревшие, уязвимости, неиспользуемые, ошибки,
 усечение, всего секунд). Подробности — в [`demo/README.md`](demo/README.md).
 
+## Снимок безопасности по демо-портфелю (2026-12-11)
+
+Один прогон по семи проектам из демо: каждый склонирован мелко на актуальном на
+тот день коммите и просканирован `--security --transitive` (весь граф lockfile, а
+не только прямые зависимости). Один и тот же бинарник (`1.99.0`), одни и те же
+данные OSV.dev, один день:
+
+| Проект | завис. | устарело | пакетов с advisory | critical | high | moderate | low | прямых crit/high |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| react/react | 364 | 279 | 73 | 16 | 79 | 60 | 30 | 23 |
+| ollama/ollama | 138 | 84 | 38 | 11 | 69 | 55 | 15 | 6 |
+| excalidraw/excalidraw | 116 | 91 | 6 | 5 | 17 | 25 | 5 | 4 |
+| openai/codex | 270 | 194 | 33 | 0 | 8 | 13 | 0 | 2 |
+| sinatra/sinatra | 11 | 11 | 1 | 4 | 23 | 14 | 12 | 1 |
+| yt-dlp/yt-dlp | 5 | 4 | 2 | 0 | 7 | 5 | 0 | 1 |
+| composer/composer | 36 | 13 | 1 | 0 | 1 | 0 | 0 | 1 |
+| *cheaper-inference/OmniRoute* | 176 | 109 | **1** | 0 | 0 | 1 | 0 | 0 |
+
+Несколько находок, которые выходят за пределы списка зависимостей и попадают в
+поставляемый код:
+
+- `excalidraw/excalidraw` — `next@14.1`, **critical**:
+  [GHSA-2464-fhr4-w9xw](https://github.com/advisories/GHSA-2464-fhr4-w9xw),
+  неаутентифицированный RCE в Image Optimization API.
+- `yt-dlp/yt-dlp` — `urllib3@2.0.2`, **high**:
+  [GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37),
+  обход защиты от decompression-bomb при редиректах (плюс ещё пять advisory на
+  той же версии, включая утечку `.netrc` через `requests`).
+- `sinatra/sinatra` — `nokogiri@1.5.0`, **critical**: вендоренный `libxml2` с
+  пачкой CVE, XXE и use-after-free; 53 advisory на 11 зависимостей.
+- `openai/codex` — `@modelcontextprotocol/sdk@1.24.0`, **high**: утечка данных
+  между клиентами через общий transport, среди прочих MCP-advisory.
+
+`cheaper-inference/OmniRoute` — контрольный пример: 176 прямых зависимостей, ни
+одного critical или high, единственная moderate-находка
+(`glob@7.2.3`, `GHSA-c6wh-w8c3-cv3g`) лежит в `electron/package-lock.json`, то
+есть в тулинге сборки десктопа, а не в рантайме роутера.
+
+**К цифрам стоит относиться осторожно.** Отчёт различает прямые и транзитивные
+зависимости (`indirect`), но не различает production и development, поэтому
+большая часть чисел у react и ollama — это фикстуры, тулинг Babel и тестовые
+раннеры (Storybook, Vitest browser, Playwright). Три примера выше — рантайм
+зависимости, поэтому они вынесены отдельно.
+
 ## Использование
 
 ```bash

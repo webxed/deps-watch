@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.100.1 - 2026-12-11
+Documentation: a security snapshot of the demo portfolio.
+
+- README and README.ru gain a table of the advisories found across seven demo
+  projects with `--security --transitive`, plus the runtime findings it
+  surfaces (excalidraw's critical `next`, yt-dlp's `urllib3`, sinatra's
+  `nokogiri`, codex's MCP SDK) and the OmniRoute control case.
+
 ## 1.100.0 - 2026-12-11
 Packages with huge registry documents are no longer dropped, and a failed lookup names itself.
 

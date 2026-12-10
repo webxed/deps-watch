@@ -293,6 +293,49 @@ what each mode costs and why the runs are split.
 For a reproducible, SHA-pinned regression corpus covering all nine ecosystems
 (including offline parsing checks), see [`testbed/`](testbed/).
 
+## Security snapshot of the demo portfolio (2026-12-11)
+
+One run over seven of the demo projects, each shallow-cloned at its then-current
+commit and scanned with `--security --transitive` (the whole lockfile graph, not
+just direct dependencies). Same binary (`1.99.0`), same OSV.dev data, same day:
+
+| Project | deps | outdated | packages with advisories | critical | high | moderate | low | direct crit/high |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| react/react | 364 | 279 | 73 | 16 | 79 | 60 | 30 | 23 |
+| ollama/ollama | 138 | 84 | 38 | 11 | 69 | 55 | 15 | 6 |
+| excalidraw/excalidraw | 116 | 91 | 6 | 5 | 17 | 25 | 5 | 4 |
+| openai/codex | 270 | 194 | 33 | 0 | 8 | 13 | 0 | 2 |
+| sinatra/sinatra | 11 | 11 | 1 | 4 | 23 | 14 | 12 | 1 |
+| yt-dlp/yt-dlp | 5 | 4 | 2 | 0 | 7 | 5 | 0 | 1 |
+| composer/composer | 36 | 13 | 1 | 0 | 1 | 0 | 0 | 1 |
+| *cheaper-inference/OmniRoute* | 176 | 109 | **1** | 0 | 0 | 1 | 0 | 0 |
+
+A handful of the findings that leave the dependency list and reach shipped code:
+
+- `excalidraw/excalidraw` — `next@14.1`, **critical**:
+  [GHSA-2464-fhr4-w9xw](https://github.com/advisories/GHSA-2464-fhr4-w9xw),
+  unauthenticated RCE in the Image Optimization API.
+- `yt-dlp/yt-dlp` — `urllib3@2.0.2`, **high**:
+  [GHSA-2xpw-w6gg-jr37](https://github.com/advisories/GHSA-2xpw-w6gg-jr37),
+  decompression-bomb safeguards bypassed on redirects (five more advisories on
+  the same version, including a `.netrc` leak through `requests`).
+- `sinatra/sinatra` — `nokogiri@1.5.0`, **critical**: vendored `libxml2` with a
+  batch of CVEs, plus XXE and a use-after-free; 53 advisories across 11
+  dependencies.
+- `openai/codex` — `@modelcontextprotocol/sdk@1.24.0`, **high**: cross-client
+  data leak via a shared transport, among other MCP advisories.
+
+`cheaper-inference/OmniRoute` is the control: 176 direct dependencies, no
+critical or high advisory, and the single moderate finding
+(`glob@7.2.3`, `GHSA-c6wh-w8c3-cv3g`) sits in `electron/package-lock.json`, i.e.
+in the desktop build toolchain rather than the router runtime.
+
+**Read the counts with care.** The report distinguishes direct from transitive
+dependencies (`indirect`) but not production from development ones, so a large
+share of the react and ollama numbers comes from fixtures, Babel tooling and
+test runners (Storybook, Vitest browser, Playwright). The three examples above
+are runtime dependencies, which is why they are called out separately.
+
 ## Usage
 
 ```bash
