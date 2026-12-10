@@ -1849,6 +1849,9 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
         }
         buf.extend_from_slice(&chunk[..n]);
         if let Some(pos) = find(&buf, b"\r\n\r\n") {
+            if pos > 64 * 1024 {
+                return Err("headers too large".into());
+            }
             break pos;
         }
         if buf.len() > 64 * 1024 {
@@ -1873,27 +1876,32 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
         let clean = body.is_empty();
         (Vec::new(), clean)
     } else if headers.contains("transfer-encoding: chunked") {
-        // Decode straight from the wire: the raw chunk framing is never
-        // retained, and the size cap applies to the decoded bytes as they
-        // arrive, so an oversized body is rejected before it is buffered.
+        // The decoder's bounded buffer can read into the next response. Drop
+        // this connection rather than returning a potentially desynchronized
+        // stream to the pool.
         let mut reader = Prefixed {
             prefix: &body,
             rest: stream,
         };
-        (read_chunked(&mut reader, MAX_BODY)?, true)
+        (read_chunked(&mut reader, MAX_BODY)?, false)
     } else if let Some(len) = content_length(&headers) {
         if len > MAX_BODY {
             return Err(format!("body too large ({len} bytes)"));
         }
+        let reusable = body.len() <= len;
         while body.len() < len {
-            let n = stream.read(&mut chunk).map_err(|e| format!("read: {e}"))?;
+            let remaining = len - body.len();
+            let read_len = remaining.min(chunk.len());
+            let n = stream
+                .read(&mut chunk[..read_len])
+                .map_err(|e| format!("read: {e}"))?;
             if n == 0 {
                 return Err("eof in body".into());
             }
             body.extend_from_slice(&chunk[..n]);
         }
         body.truncate(len);
-        (body, true)
+        (body, reusable)
     } else {
         // No framing: the server closes the connection to end the body, so the
         // connection is dead afterwards — report it as not reusable.
@@ -1921,16 +1929,8 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
     })
 }
 
-fn content_length(headers: &str) -> Option<usize> {
-    headers
-        .lines()
-        .find_map(|l| l.strip_prefix("content-length:"))
-        .and_then(|v| v.trim().parse().ok())
-}
-
-/// Read wrapper that replays bytes already read past the header block before
-/// pulling from `rest`, so a body that arrived alongside the headers is not
-/// lost when decoding starts.
+/// Replay bytes already read past the header block before reading from the
+/// underlying stream.
 struct Prefixed<'a, R> {
     prefix: &'a [u8],
     rest: &'a mut R,
@@ -1946,6 +1946,13 @@ impl<R: Read> Read for Prefixed<'_, R> {
         }
         self.rest.read(buf)
     }
+}
+
+fn content_length(headers: &str) -> Option<usize> {
+    headers
+        .lines()
+        .find_map(|l| l.strip_prefix("content-length:"))
+        .and_then(|v| v.trim().parse().ok())
 }
 
 /// Read one CRLF-terminated line (without the terminator) into `line`.
@@ -2157,6 +2164,16 @@ mod tests {
     }
 
     #[test]
+    fn read_response_does_not_reuse_chunked_connection() {
+        let wire = b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n3\r\none\r\n0\r\n\r\nHTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n3\r\ntwo\r\n0\r\n\r\n";
+        let mut stream = Cursor::new(wire.to_vec());
+
+        let response = read_response(&mut stream).unwrap();
+        assert_eq!(response.body, "one");
+        assert!(!response.reusable);
+    }
+
+    #[test]
     fn read_response_content_length_is_reusable() {
         let mut r = Cursor::new(b"HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nhello".to_vec());
         let resp = read_response(&mut r).unwrap();
@@ -2166,14 +2183,24 @@ mod tests {
     }
 
     #[test]
-    fn read_response_chunked_is_reusable() {
+    fn read_response_drops_content_length_connection_with_buffered_next_reply() {
+        let wire = b"HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\noneHTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\ntwo";
+        let mut stream = Cursor::new(wire.to_vec());
+
+        let response = read_response(&mut stream).unwrap();
+        assert_eq!(response.body, "one");
+        assert!(!response.reusable);
+    }
+
+    #[test]
+    fn read_response_chunked_connection_is_not_reusable() {
         let mut r = Cursor::new(
             b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
                 .to_vec(),
         );
         let resp = read_response(&mut r).unwrap();
         assert_eq!(resp.body, "Wikipedia");
-        assert!(resp.reusable);
+        assert!(!resp.reusable);
     }
 
     #[test]

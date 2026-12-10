@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.97.1 - 2026-12-10
+Keep-alive connections preserve bytes between consecutive HTTP responses.
+
+- Keep chunked responses out of the connection pool because decoding may read
+  into the following response; bound `Content-Length` reads and drop connections
+  when response bytes were already read past the declared body.
+
 ## 1.97.0 - 2026-12-10
 PR metadata names the manifests a pull request touched, without running git.
 
