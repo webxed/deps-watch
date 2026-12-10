@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.90.0 - 2026-12-10
+Per-host request pacing is a token bucket and retries use full jitter.
+
+- The fixed per-host gap is replaced by a token bucket: a small burst may start
+  immediately, then one token refills per pacing gap, so steady-state rate is
+  unchanged and workers queue cleanly instead of synchronising.
+- `429` retries without a usable `Retry-After` now use full-jitter exponential
+  backoff (uniform in `[0, base]`), spreading retries from many workers. A real
+  `Retry-After` hint is still honoured exactly.
+- The AIMD per-host concurrency gate and the learned `429`/`503` penalty still
+  apply on top; no new flag is required.
+
 ## 1.89.0 - 2026-12-10
 Metrics can be exported as OTLP/JSON for OpenTelemetry collectors.
 

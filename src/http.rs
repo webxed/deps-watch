@@ -1,5 +1,6 @@
 //! Minimal HTTPS client: rustls + HTTP/1.1 over `TcpStream`, with:
 //! - per-host keep-alive connection reuse,
+//! - per-host token-bucket pacing and full-jitter retry backoff,
 //! - optional SOCKS5 / SOCKS4a / HTTP / HTTPS (CONNECT) egress proxies,
 //! - optional plain-HTTP GET for LAN registry mirrors.
 
@@ -16,7 +17,17 @@ const UA: &str = "deps-watch/0.1";
 
 /// Minimum gap between request starts to the same host (0 disables pacing).
 static HOST_GAP_MS: AtomicU64 = AtomicU64::new(20);
-static HOST_NEXT: std::sync::LazyLock<Mutex<HashMap<String, std::time::Instant>>> =
+
+/// How many requests may start back-to-back before the refill rate takes over.
+const HOST_BUCKET_BURST: f64 = 4.0;
+
+/// Per-host token bucket: `tokens` at the last refill instant `last`.
+struct Bucket {
+    tokens: f64,
+    last: std::time::Instant,
+}
+
+static HOST_BUCKETS: std::sync::LazyLock<Mutex<HashMap<String, Bucket>>> =
     std::sync::LazyLock::new(|| Mutex::new(HashMap::new()));
 
 /// Learned per-host penalty (ms) added on top of `HOST_GAP_MS` after a host
@@ -85,22 +96,54 @@ fn note_status(host: &str, status: u16) {
     }
 }
 
-/// Reserve the next request slot for `host` and sleep until it is due.
+/// Reserve a request slot for `host` and sleep until it is due.
+///
+/// A token bucket smooths the per-host rate: up to [`HOST_BUCKET_BURST`]
+/// requests start immediately, then one token refills per pacing gap. When the
+/// bucket is empty the caller reserves the next refill slot, so concurrent
+/// workers queue without overshooting the average rate.
 fn pace(host: &str) {
     let base = host_gap_ms();
     if base == 0 {
         return;
     }
-    let gap = base.saturating_add(host_extra_ms(host));
+    let gap = Duration::from_millis(base.saturating_add(host_extra_ms(host)));
     let wait = {
-        let mut next = HOST_NEXT.lock().unwrap();
+        let mut buckets = HOST_BUCKETS.lock().unwrap();
         let now = std::time::Instant::now();
-        let (slot, wait) = plan_slot(next.get(host).copied(), now, Duration::from_millis(gap));
-        next.insert(host.to_string(), slot);
+        let bucket = buckets.entry(host.to_string()).or_insert(Bucket {
+            tokens: HOST_BUCKET_BURST,
+            last: now,
+        });
+        let (tokens, last, wait) = bucket_step(bucket.tokens, bucket.last, now, gap);
+        bucket.tokens = tokens;
+        bucket.last = last;
         wait
     };
     if !wait.is_zero() {
         thread::sleep(wait);
+    }
+}
+
+/// One token-bucket step: refill for elapsed time, then spend a token or
+/// reserve the next slot. Pure so it can be tested without sleeping.
+fn bucket_step(
+    mut tokens: f64,
+    mut last: std::time::Instant,
+    now: std::time::Instant,
+    gap: Duration,
+) -> (f64, std::time::Instant, Duration) {
+    let gap_ms = gap.as_secs_f64() * 1000.0;
+    if last <= now {
+        let elapsed_ms = now.saturating_duration_since(last).as_secs_f64() * 1000.0;
+        tokens = (tokens + elapsed_ms / gap_ms).min(HOST_BUCKET_BURST);
+        last = now;
+    }
+    if tokens >= 1.0 {
+        (tokens - 1.0, last, Duration::ZERO)
+    } else {
+        let (slot, wait) = plan_slot(Some(last), now, gap);
+        (0.0, slot, wait)
     }
 }
 
@@ -1369,6 +1412,36 @@ fn retry_delays(retry_after: Option<&str>) -> Vec<Duration> {
     }
 }
 
+/// Scale `base` by `fraction` in `[0, 1]`, giving full-jitter backoff: the wait
+/// is uniform in `[0, base]` instead of a fixed stride, so retries from many
+/// workers spread out instead of synchronising.
+fn full_jitter(base: Duration, fraction: f64) -> Duration {
+    base.mul_f64(fraction.clamp(0.0, 1.0))
+}
+
+/// A pseudo-random fraction in `[0, 1)` for jitter. Uses a per-thread xorshift
+/// seeded from the clock so no extra dependency is needed.
+fn random_fraction() -> f64 {
+    thread_local! {
+        static STATE: Cell<u64> = const { Cell::new(0) };
+    }
+    STATE.with(|slot| {
+        let mut x = slot.get();
+        if x == 0 {
+            x = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_nanos() as u64)
+                .unwrap_or(0x9E37_79B9_7F4A_7C15)
+                | 1;
+        }
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        slot.set(x);
+        (x >> 11) as f64 / (1u64 << 53) as f64
+    })
+}
+
 /// Perform one HTTPS GET on the default port (following up to 5 redirects).
 pub fn https_get(host: &str, path: &str) -> Result<String, String> {
     https_get_addr(host, 443, path)
@@ -1431,7 +1504,20 @@ fn https_get_addr_net(host: &str, port: u16, path: &str) -> Result<String, Strin
         // means "come back much later", so we fail fast instead of burning the
         // pool time. Only 429 retries: a repeated 404/5xx is a real failure.
         if resp.status == 429 {
+            // A server hint is honoured exactly; otherwise the exponential
+            // backoff gets full jitter so retries from many workers do not
+            // synchronise on the same instant.
+            let jitter = resp
+                .retry_after
+                .as_deref()
+                .and_then(parse_retry_after)
+                .is_none();
             for delay in retry_delays(resp.retry_after.as_deref()) {
+                let delay = if jitter {
+                    full_jitter(delay, random_fraction())
+                } else {
+                    delay
+                };
                 thread::sleep(delay);
                 resp = {
                     let _slot = acquire_slot(&host);
@@ -1921,7 +2007,64 @@ mod tests {
         // Above the cap we do not retry at all instead of stalling the pool.
         assert!(retry_delays(Some("3600")).is_empty());
         assert!(retry_delays(Some("31")).is_empty());
+        assert!(!retry_delays(Some("30")).is_empty());
         assert_eq!(retry_delays(Some("30")).len(), RETRY_ATTEMPTS);
+    }
+
+    #[test]
+    fn full_jitter_stays_within_the_base() {
+        let base = Duration::from_secs(4);
+        assert_eq!(full_jitter(base, 0.0), Duration::ZERO);
+        assert_eq!(full_jitter(base, 1.0), base);
+        assert_eq!(full_jitter(base, 0.5), Duration::from_secs(2));
+        assert_eq!(full_jitter(base, 2.0), base);
+    }
+
+    #[test]
+    fn random_fraction_is_in_unit_interval() {
+        for _ in 0..200 {
+            let fraction = random_fraction();
+            assert!(
+                (0.0..1.0).contains(&fraction),
+                "fraction {fraction} out of range"
+            );
+        }
+    }
+
+    #[test]
+    fn token_bucket_allows_a_burst_then_paces() {
+        let now = std::time::Instant::now();
+        let gap = Duration::from_millis(20);
+        let mut tokens = HOST_BUCKET_BURST;
+        let mut last = now;
+        for _ in 0..HOST_BUCKET_BURST as usize {
+            let (t, l, wait) = bucket_step(tokens, last, now, gap);
+            assert!(wait.is_zero(), "a burst request should not wait");
+            tokens = t;
+            last = l;
+        }
+        assert!(tokens < 1.0);
+        // The following requests are spaced by one gap each.
+        let (t, l, wait) = bucket_step(tokens, last, now, gap);
+        assert!(wait.is_zero());
+        tokens = t;
+        last = l;
+        let (_t, _l, wait) = bucket_step(tokens, last, now, gap);
+        assert_eq!(wait, gap, "after the burst the next request waits one gap");
+    }
+
+    #[test]
+    fn token_bucket_refills_over_time_and_caps() {
+        let now = std::time::Instant::now();
+        let gap = Duration::from_millis(20);
+        // One full gap refills exactly one token.
+        let (tokens, _last, wait) = bucket_step(0.0, now, now + gap, gap);
+        assert!(wait.is_zero());
+        assert!(tokens < 1.0);
+        // A long idle refills only up to the burst cap.
+        let (tokens, _last, _wait) = bucket_step(0.0, now, now + gap * 100, gap);
+        assert!(tokens <= HOST_BUCKET_BURST - 1.0 + f64::EPSILON);
+        assert!(tokens > HOST_BUCKET_BURST - 2.0);
     }
 
     #[test]
