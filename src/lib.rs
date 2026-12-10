@@ -50,3 +50,4 @@ pub mod upgrade_ruby;
 pub mod upgrade_rust;
 pub mod usage;
 pub mod waivers;
+pub mod watch;

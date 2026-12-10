@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.87.0 - 2026-12-10
+A project can be watched on an interval with change notifications.
+
+- `watch <project> [--interval SECS] [--once] [--max-runs N]` scans periodically
+  and emits one JSON event per run: a `snapshot` first, then `delta` against the
+  previous run (new/fixed advisories, added/removed outdated dependencies).
+- Events go to stdout or an append-only `--jsonl FILE`, and each event can be
+  `POST`ed as JSON to an `https://` `--webhook URL`.
+- The loop uses the synchronous scan pipeline, so it needs no runtime; `--once`
+  and `--max-runs` bound it for CI and tests.
+
 ## 1.86.0 - 2026-12-10
 Export a scan report as VEX to record advisory status.
 

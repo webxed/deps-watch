@@ -256,6 +256,30 @@ fn plan_rejects_input_that_is_not_a_report() {
 }
 
 #[test]
+fn watch_once_writes_a_snapshot_event() {
+    let dir = project_in("watch-once");
+    let event_file = cache_dir("watch-once-out").join("events.jsonl");
+    let out = run(&[
+        "watch",
+        dir.to_str().unwrap(),
+        "--once",
+        "--quiet",
+        "--jsonl",
+        event_file.to_str().unwrap(),
+    ]);
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let text = std::fs::read_to_string(&event_file).unwrap();
+    let line = text.lines().next().expect("one event line");
+    let value: serde_json::Value = serde_json::from_str(line).expect("event JSON");
+    assert_eq!(value["type"], "snapshot");
+    assert!(value["project"].as_str().unwrap().contains("watch-once"));
+}
+
+#[test]
 fn openvex_format_emits_a_vex_document() {
     let dir = project_in("openvex-empty");
     let out = run(&[dir.to_str().unwrap(), "--format", "openvex"]);

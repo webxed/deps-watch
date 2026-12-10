@@ -63,6 +63,7 @@ USAGE
   deps-watch cache export|import                move the on-disk caches as one JSON bundle
   deps-watch config explain                     show effective settings and their sources
   deps-watch plan REPORT.json [--json]          recommend an update order from a scan report
+  deps-watch watch <project> [--interval S]      scan periodically and emit JSONL deltas
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
   deps-watch --help | -h
   deps-watch --version | -V
@@ -872,6 +873,147 @@ fn run_plan(args: &[String]) -> i32 {
     0
 }
 
+fn print_watch_help() {
+    print!(
+        "\
+WATCH
+  deps-watch watch <project> [options]
+      Scan on an interval and emit one JSON event per iteration: a `snapshot`
+      on the first run, then `delta` (new/fixed advisories, added/removed
+      outdated dependencies) against the previous run.
+
+      --interval SECS   seconds between scans (default 300)
+      --once            run a single iteration and exit
+      --max-runs N      stop after N iterations
+      --jsonl FILE      append events to FILE (default: stdout)
+      --webhook URL     POST each event as JSON to an https:// endpoint
+      --quiet           no per-iteration summary on stderr
+      --security        check advisories (OSV/RustSec)
+      --changelogs      fetch changelogs
+      --transitive      also check the whole lockfile graph
+      --usage           mark dependencies with no source references
+      --audit           consolidated audit (advisories, yanked, licenses)
+      --timeout SECS    per-request network timeout
+"
+    );
+}
+
+fn run_watch(args: &[String]) -> i32 {
+    if args
+        .iter()
+        .any(|a| matches!(a.as_str(), "help" | "--help" | "-h"))
+    {
+        print_watch_help();
+        return 0;
+    }
+
+    let mut project: Option<String> = None;
+    let mut interval: u64 = 300;
+    let mut max_runs: Option<usize> = None;
+    let mut jsonl: Option<std::path::PathBuf> = None;
+    let mut webhook: Option<String> = None;
+    let mut quiet = false;
+    let mut opts = deps_watch::scan::Options::default();
+
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--once" => max_runs = Some(1),
+            "--quiet" => quiet = true,
+            "--security" => opts.security = true,
+            "--changelogs" => opts.changelogs = true,
+            "--transitive" => opts.transitive = true,
+            "--usage" => opts.usage = true,
+            "--audit" => opts.audit = true,
+            "--interval" => match next_value(args, &mut i) {
+                Some(v) => match v.parse::<u64>() {
+                    Ok(n) if n > 0 => interval = n,
+                    _ => {
+                        eprintln!("error: --interval needs a positive number of seconds");
+                        return 2;
+                    }
+                },
+                None => {
+                    eprintln!("error: --interval needs a value");
+                    return 2;
+                }
+            },
+            "--max-runs" => match next_value(args, &mut i) {
+                Some(v) => match v.parse::<usize>() {
+                    Ok(n) if n > 0 => max_runs = Some(n),
+                    _ => {
+                        eprintln!("error: --max-runs needs a positive number");
+                        return 2;
+                    }
+                },
+                None => {
+                    eprintln!("error: --max-runs needs a value");
+                    return 2;
+                }
+            },
+            "--timeout" => match next_value(args, &mut i) {
+                Some(v) => match v.parse::<u64>() {
+                    Ok(n) => opts.timeout_secs = Some(n),
+                    Err(_) => {
+                        eprintln!("error: --timeout needs a number of seconds");
+                        return 2;
+                    }
+                },
+                None => {
+                    eprintln!("error: --timeout needs a value");
+                    return 2;
+                }
+            },
+            "--jsonl" => match next_value(args, &mut i) {
+                Some(v) => jsonl = Some(std::path::PathBuf::from(v)),
+                None => {
+                    eprintln!("error: --jsonl needs a file path");
+                    return 2;
+                }
+            },
+            "--webhook" => match next_value(args, &mut i) {
+                Some(v) => webhook = Some(v.to_string()),
+                None => {
+                    eprintln!("error: --webhook needs a URL");
+                    return 2;
+                }
+            },
+            other if other.starts_with('-') => {
+                eprintln!("error: unknown watch option {other:?}");
+                return 2;
+            }
+            other => {
+                if project.is_some() {
+                    eprintln!("error: unexpected argument {other:?}");
+                    return 2;
+                }
+                project = Some(other.to_string());
+            }
+        }
+        i += 1;
+    }
+
+    let project = match project {
+        Some(project) => project,
+        None => {
+            eprintln!("error: watch needs a project path");
+            print_watch_help();
+            return 2;
+        }
+    };
+
+    opts.quiet = quiet;
+    let watch = deps_watch::watch::Watch {
+        project: std::path::PathBuf::from(project),
+        interval: std::time::Duration::from_secs(interval),
+        max_runs,
+        jsonl,
+        webhook,
+        quiet,
+    };
+    deps_watch::watch::run(&watch, &opts)
+}
+
 fn cache_dir_arg(value: Option<&String>, action: &str) -> Result<std::path::PathBuf, String> {
     let dir = match value {
         Some(v) => std::path::PathBuf::from(v),
@@ -1622,6 +1764,9 @@ fn main() {
         }
         "plan" => {
             std::process::exit(run_plan(&args[1..]));
+        }
+        "watch" => {
+            std::process::exit(run_watch(&args[1..]));
         }
         "upgrade" => {
             std::process::exit(run_upgrade(&args[1..]));
