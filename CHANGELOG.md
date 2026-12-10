@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.83.0 - 2026-12-10
+Traces can be recorded without keeping response bodies.
+
+- `--metadata-only` (with `--record`) stores a SHA-256 and byte length per
+  response instead of the body, so a recording never holds sensitive payloads.
+  The file is marked `metadata_only`, and such a trace cannot be replayed — a
+  replay attempt fails loudly instead of answering with a digest.
+- A recording cannot switch modes: recording metadata over a full trace (or the
+  reverse) is rejected, so bodies and descriptors never mix.
+
 ## 1.82.0 - 2026-12-10
 A scan can be recorded once and replayed without a network.
 

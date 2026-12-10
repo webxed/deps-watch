@@ -131,6 +131,7 @@ OPTIONS
   --offline            use only local caches and never touch the network;
                        a cache miss is a lookup error, not `up to date`
   --record FILE        save every network response to FILE for later replay
+  --metadata-only      with --record, store a digest and size instead of bodies
   --replay FILE        answer requests from a recording; a miss is an error
                        (pair with --no-cache so every lookup is replayed)
   --cache-ttl SECS     cache TTL in seconds, 0 disables (default 3600)
@@ -1489,6 +1490,7 @@ fn main() {
     let mut offline = false;
     let mut record: Option<String> = None;
     let mut replay: Option<String> = None;
+    let mut metadata_only = false;
     let mut cache_ttl_secs = 3600u64;
     let mut cache_dir: Option<std::path::PathBuf> = None;
     let mut project: Option<String> = None;
@@ -1544,6 +1546,7 @@ fn main() {
                     std::process::exit(2);
                 }
             },
+            "--metadata-only" => metadata_only = true,
             "--replay" => match next_value(&args, &mut i) {
                 Some(v) => replay = Some(v.to_string()),
                 None => {
@@ -1837,13 +1840,23 @@ fn main() {
         eprintln!("hint: --record needs the network, so it cannot be combined with --offline");
         std::process::exit(2);
     }
+    if metadata_only && record.is_none() {
+        eprintln!("hint: --metadata-only only applies to --record");
+        std::process::exit(2);
+    }
     if let Some(path) = record.as_deref() {
-        if let Err(e) = deps_watch::replay::start_record(std::path::Path::new(path)) {
+        if let Err(e) = deps_watch::replay::start_record(std::path::Path::new(path), metadata_only)
+        {
             eprintln!("hint: {e}");
             std::process::exit(2);
         }
         if !quiet {
-            eprintln!("record: writing responses to {path}");
+            let kind = if metadata_only {
+                "response metadata"
+            } else {
+                "responses"
+            };
+            eprintln!("record: writing {kind} to {path}");
         }
     }
     if let Some(path) = replay.as_deref() {

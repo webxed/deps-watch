@@ -161,6 +161,18 @@ fn cache_help_and_bad_action() {
 }
 
 #[test]
+fn metadata_only_requires_record() {
+    let dir = tmp_project();
+    let out = run(&[dir.to_str().unwrap(), "--metadata-only"]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(
+        String::from_utf8_lossy(&out.stderr).contains("--metadata-only only applies to --record"),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
+
+#[test]
 fn help_and_version() {
     let out = run(&["--help"]);
     assert!(out.status.success());
