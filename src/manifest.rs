@@ -1533,18 +1533,23 @@ pub fn transitive(root: &Path) -> Vec<TransDep> {
     out
 }
 
-/// Best-effort shortest dependency chain for Cargo packages: for each package
-/// reachable from a workspace/local root, the chain of package names from the
-/// first direct dependency down to it (for example `["reqwest", "h2"]` for
-/// `h2`). Keyed by `(lowercased name, version)`.
+/// Every shortest dependency chain for Cargo packages: for each package
+/// reachable from a workspace/local root, all minimum-length chains of package
+/// names leading to it (for example `[["reqwest", "h2"], ["hyper", "h2"]]` for
+/// `h2`). Keyed by `(lowercased name, version)`; the first path is the one
+/// [`cargo_paths`] returns.
 ///
-/// Cargo-only: other ecosystems' lockfiles do not expose usable edges here, so
-/// their findings get no path. Multiple lockfiles merge first-wins. The result
-/// is a hint, not a proof: a package present at several versions resolves to
-/// the first matching edge.
-pub fn cargo_paths(root: &Path) -> HashMap<(String, String), Vec<String>> {
+/// Fan-in is capped at five paths per package and each chain at sixteen names,
+/// so a dense graph cannot blow up the report. Cargo-only: other ecosystems'
+/// lockfiles do not expose usable edges here. Multiple lockfiles merge
+/// first-wins. The result is a hint, not a proof: a package present at several
+/// versions resolves to the first matching edge.
+pub fn cargo_all_paths(root: &Path) -> HashMap<(String, String), Vec<Vec<String>>> {
+    const MAX_PATHS: usize = 5;
+    const MAX_LEN: usize = 16;
+
     let files = discover(root);
-    let mut out: HashMap<(String, String), Vec<String>> = HashMap::new();
+    let mut out: HashMap<(String, String), Vec<Vec<String>>> = HashMap::new();
     for f in &files {
         if f.file_name().map(|n| n != "Cargo.lock").unwrap_or(true) {
             continue;
@@ -1598,40 +1603,87 @@ pub fn cargo_paths(root: &Path) -> HashMap<(String, String), Vec<String>> {
                 .position(|n| n.name == name && version.map(|ver| n.version == ver).unwrap_or(true))
         };
 
-        // Multi-source BFS from every local root. The stored path starts at a
-        // direct dependency, so the root's own name never appears.
-        let mut queue: std::collections::VecDeque<(usize, Vec<String>)> = nodes
-            .iter()
-            .enumerate()
-            .filter(|(_, n)| n.is_root)
-            .map(|(i, _)| (i, Vec::new()))
-            .collect();
-        let mut best: HashMap<usize, Vec<String>> = HashMap::new();
-        while let Some((idx, path)) = queue.pop_front() {
+        // Layered BFS from every local root. `dist` pins each node's shortest
+        // depth; `paths` collects every shortest chain reaching it. All parents
+        // at depth `d` are expanded before any child at `d + 1` is popped, so a
+        // node's list is complete by the time it is expanded itself.
+        let mut dist: Vec<Option<usize>> = vec![None; nodes.len()];
+        let mut paths: Vec<Vec<Vec<String>>> = vec![Vec::new(); nodes.len()];
+        let mut queue: std::collections::VecDeque<usize> = std::collections::VecDeque::new();
+        for (i, n) in nodes.iter().enumerate() {
+            if n.is_root {
+                dist[i] = Some(0);
+                paths[i] = vec![Vec::new()];
+                queue.push_back(i);
+            }
+        }
+        while let Some(idx) = queue.pop_front() {
+            let depth = dist[idx].unwrap_or(0) + 1;
             let deps = nodes[idx].deps.clone();
             for dep in &deps {
                 let Some(j) = resolve(dep) else {
                     continue;
                 };
-                if j == idx || best.contains_key(&j) {
+                if j == idx {
                     continue;
                 }
-                let mut next = path.clone();
-                next.push(nodes[j].name.clone());
-                best.insert(j, next.clone());
-                queue.push_back((j, next));
+                let extensions: Vec<Vec<String>> = paths[idx]
+                    .iter()
+                    .filter(|p| p.len() < MAX_LEN)
+                    .map(|p| {
+                        let mut next = p.clone();
+                        next.push(nodes[j].name.clone());
+                        next
+                    })
+                    .collect();
+                match dist[j] {
+                    None => {
+                        dist[j] = Some(depth);
+                        let mut seen = std::collections::HashSet::new();
+                        let mut collected: Vec<Vec<String>> = extensions
+                            .into_iter()
+                            .filter(|p| seen.insert(p.clone()))
+                            .collect();
+                        collected.truncate(MAX_PATHS);
+                        paths[j] = collected;
+                        queue.push_back(j);
+                    }
+                    Some(existing) if existing == depth => {
+                        for next in extensions {
+                            if paths[j].len() >= MAX_PATHS {
+                                break;
+                            }
+                            if !paths[j].contains(&next) {
+                                paths[j].push(next);
+                            }
+                        }
+                    }
+                    _ => {}
+                }
             }
         }
-        for (idx, path) in best {
-            if path.is_empty() {
+        for (idx, ps) in paths.into_iter().enumerate() {
+            // A root reached from another root keeps an empty chain; drop it.
+            let ps: Vec<Vec<String>> = ps.into_iter().filter(|p| !p.is_empty()).collect();
+            if ps.is_empty() {
                 continue;
             }
             let node = &nodes[idx];
             out.entry((node.name.to_lowercase(), node.version.clone()))
-                .or_insert(path);
+                .or_insert(ps);
         }
     }
     out
+}
+
+/// Best-effort shortest dependency chain for Cargo packages: the first path
+/// from [`cargo_all_paths`], i.e. one chain per reachable package. See that
+/// function for the graph rules and limits.
+pub fn cargo_paths(root: &Path) -> HashMap<(String, String), Vec<String>> {
+    cargo_all_paths(root)
+        .into_iter()
+        .filter_map(|(key, paths)| paths.into_iter().next().map(|path| (key, path)))
+        .collect()
 }
 
 /// Normalize a Cargo.lock `source` into a compact, human-readable origin.
@@ -2034,6 +2086,51 @@ source = "git+https://example.com/x#abcdef"
         );
         // Unreachable packages are absent.
         assert!(!paths.contains_key(&key("deep", "2.0.0")));
+    }
+
+    #[test]
+    fn cargo_all_paths_collects_each_shortest_route() {
+        let lock = r#"
+version = 3
+
+[[package]]
+name = "myapp"
+version = "0.1.0"
+dependencies = ["left", "right"]
+
+[[package]]
+name = "left"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+dependencies = ["shared"]
+
+[[package]]
+name = "right"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+dependencies = ["shared"]
+
+[[package]]
+name = "shared"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+"#;
+        let dir = tree(&[("Cargo.lock", lock)]);
+        let all = cargo_all_paths(&dir);
+        let key = |n: &str, v: &str| (n.to_string(), v.to_string());
+        // Both equal-length routes to `shared` are kept, discovery order first.
+        assert_eq!(
+            all.get(&key("shared", "2.0.0")),
+            Some(&vec![
+                vec!["left".to_string(), "shared".to_string()],
+                vec!["right".to_string(), "shared".to_string()],
+            ])
+        );
+        // The single-path API keeps the primary route.
+        assert_eq!(
+            cargo_paths(&dir).get(&key("shared", "2.0.0")),
+            Some(&vec!["left".to_string(), "shared".to_string()])
+        );
     }
 
     #[test]

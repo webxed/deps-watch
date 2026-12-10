@@ -114,8 +114,11 @@ pub struct SecurityFinding {
     pub usage: Option<crate::usage::Usage>,
     /// Best-effort dependency chain from a direct dep to this transitive one
     /// (`["reqwest", "h2"]`). Empty for direct deps or ecosystems without a
-    /// usable lockfile graph.
+    /// usable lockfile graph. Always the first entry of [`Self::paths`].
     pub path: Vec<String>,
+    /// Every shortest dependency chain reaching this package, primary first.
+    /// Empty for direct deps or ecosystems without a usable lockfile graph.
+    pub paths: Vec<Vec<String>>,
     /// Explainable risk score derived from severity, direct/transitive exposure,
     /// usage, fix availability, advisory age and production reachability.
     pub risk: Risk,

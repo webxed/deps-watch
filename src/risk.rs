@@ -239,6 +239,7 @@ mod tests {
             vulns,
             usage,
             path: Vec::new(),
+            paths: Vec::new(),
             risk: Risk::default(),
             provenance: None,
         }

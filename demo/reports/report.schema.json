@@ -120,8 +120,13 @@
           },
           "path": {
             "type": "array",
-            "description": "Best-effort dependency chain from a direct dep to this transitive one (Cargo only). Empty for direct deps.",
+            "description": "Primary best-effort dependency chain from a direct dep to this transitive one (Cargo only); equals the first entry of paths. Empty for direct deps.",
             "items": { "type": "string" }
+          },
+          "paths": {
+            "type": "array",
+            "description": "Every shortest dependency chain reaching this transitive package, primary first (Cargo only). Empty for direct deps.",
+            "items": { "type": "array", "items": { "type": "string" } }
           },
           "risk": {
             "type": "object",

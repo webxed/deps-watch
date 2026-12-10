@@ -1289,6 +1289,7 @@ fn explain_finding_tool(args: &Value) -> Value {
                 "indirect": f.indirect,
                 "usage": f.usage.as_ref().map(|u| json!({ "references": u.references, "files": u.files })),
                 "path": f.path,
+                "paths": f.paths,
                 "risk": { "score": f.risk.score, "level": f.risk.level, "factors": f.risk.factors },
                 "provenance": f.provenance.as_ref().map(|p| json!({
                     "source": p.source,

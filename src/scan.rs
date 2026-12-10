@@ -244,6 +244,49 @@ fn security_targets(
     out
 }
 
+/// Collapse findings that describe the same package version into one, merging
+/// their dependency paths and advisories. The scan queries each
+/// `(ecosystem, name, version)` only once, so this is a safety net for reports
+/// assembled from several sources: it keeps the first finding's risk and
+/// provenance and appends any distinct paths and advisories.
+fn dedup_findings(findings: &mut Vec<SecurityFinding>) {
+    let mut index: std::collections::HashMap<(&'static str, String, String), usize> =
+        std::collections::HashMap::new();
+    let mut merged: Vec<SecurityFinding> = Vec::with_capacity(findings.len());
+    for mut f in findings.drain(..) {
+        if f.path.is_empty() {
+            f.path = f.paths.first().cloned().unwrap_or_default();
+        }
+        if f.paths.is_empty() && !f.path.is_empty() {
+            f.paths.push(f.path.clone());
+        }
+        let key = (f.ecosystem, f.name.to_lowercase(), f.current.clone());
+        match index.get(&key) {
+            Some(&i) => {
+                let existing = &mut merged[i];
+                for path in f.paths {
+                    if !existing.paths.contains(&path) {
+                        existing.paths.push(path);
+                    }
+                }
+                if existing.path.is_empty() {
+                    existing.path = existing.paths.first().cloned().unwrap_or_default();
+                }
+                for vuln in f.vulns {
+                    if !existing.vulns.iter().any(|v| v.id == vuln.id) {
+                        existing.vulns.push(vuln);
+                    }
+                }
+            }
+            None => {
+                index.insert(key, merged.len());
+                merged.push(f);
+            }
+        }
+    }
+    *findings = merged;
+}
+
 /// Scan `project`, compare each dependency with its registry's latest version,
 /// optionally check security advisories, optionally fetch changelogs.
 pub fn run(project: &Path, opts: &Options) -> Report {
@@ -313,11 +356,12 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         .collect();
 
     // The lockfile graph feeds both the security stage and the audit; parse it
-    // once. `cargo_paths` is a best-effort direct→transitive chain (Cargo only).
+    // once. `cargo_all_paths` is every best-effort direct→transitive chain
+    // (Cargo only), so one advisory can name all the ways it is pulled in.
     let (graph, dep_paths) = if opts.transitive && opts.security_enabled() {
         (
             manifest::transitive(project),
-            manifest::cargo_paths(project),
+            manifest::cargo_all_paths(project),
         )
     } else {
         (Vec::new(), std::collections::HashMap::new())
@@ -383,7 +427,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                             .find(|d| d.ecosystem == eco && d.name == name)
                             .and_then(|d| usage_for(usage_ref, want_usage, d))
                     };
-                    let path = if indirect && eco == "cargo" {
+                    let paths = if indirect && eco == "cargo" {
                         dep_paths
                             .get(&(name.to_lowercase(), ver.clone()))
                             .cloned()
@@ -391,6 +435,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                     } else {
                         Vec::new()
                     };
+                    // The stored single path stays the primary (first) one, so
+                    // existing consumers of `path` keep their answer.
+                    let path = paths.first().cloned().unwrap_or_default();
                     let provenance = if eco == "cargo" {
                         dep_prov.get(&(name.to_lowercase(), ver.clone())).map(
                             |(source, checksum)| crate::model::Provenance {
@@ -410,6 +457,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         vulns,
                         usage,
                         path,
+                        paths,
                         risk: crate::model::Risk::default(),
                         provenance,
                     };
@@ -432,6 +480,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                 }
             }
         }
+        dedup_findings(&mut findings);
         findings.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
         log(format!(
             "      done: {} findings, {} errors in {:.2}s",
@@ -856,7 +905,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                         })
                         .unwrap_or_default(),
                 });
-            let path = f
+            let path: Vec<String> = f
                 .get("path")
                 .and_then(|p| p.as_array())
                 .map(|a| {
@@ -865,6 +914,29 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                         .collect()
                 })
                 .unwrap_or_default();
+            // Older reports predate `paths`; fall back to the single `path`.
+            let paths = f
+                .get("paths")
+                .and_then(|p| p.as_array())
+                .map(|a| {
+                    a.iter()
+                        .filter_map(|x| {
+                            x.as_array().map(|inner| {
+                                inner
+                                    .iter()
+                                    .filter_map(|y| y.as_str().map(String::from))
+                                    .collect::<Vec<_>>()
+                            })
+                        })
+                        .collect::<Vec<_>>()
+                })
+                .unwrap_or_else(|| {
+                    if path.is_empty() {
+                        Vec::new()
+                    } else {
+                        vec![path.clone()]
+                    }
+                });
             let risk = f
                 .get("risk")
                 .map(|r| crate::model::Risk {
@@ -902,6 +974,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                 vulns,
                 usage,
                 path,
+                paths,
                 risk,
                 provenance,
             })
@@ -1014,6 +1087,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "files": u.files,
             })),
             "path": f.path,
+            "paths": f.paths,
             "risk": {
                 "score": f.risk.score,
                 "level": f.risk.level,
@@ -1336,6 +1410,7 @@ mod tests {
             indirect: false,
             usage: None,
             path: Vec::new(),
+            paths: Vec::new(),
             risk: crate::model::Risk::default(),
             provenance: None,
             vulns: vec![Vuln {
@@ -1402,6 +1477,7 @@ mod tests {
                 indirect: true,
                 usage: None,
                 path: Vec::new(),
+                paths: Vec::new(),
                 risk: crate::model::Risk::default(),
                 provenance: None,
                 vulns: vec![Vuln {
@@ -1457,6 +1533,7 @@ mod tests {
             indirect: false,
             usage,
             path: Vec::new(),
+            paths: Vec::new(),
             risk: crate::model::Risk::default(),
             provenance: None,
             vulns: vec![Vuln {
@@ -1663,5 +1740,91 @@ mod tests {
     fn empty_queue_yields_no_work() {
         let mut q = WorkQueue::new(&[], &[]);
         assert!(q.pop(None).is_none());
+    }
+
+    #[test]
+    fn dedup_findings_merges_paths_and_advisories() {
+        let make = |path: Vec<String>, id: &str| SecurityFinding {
+            ecosystem: "cargo",
+            name: "h2".to_string(),
+            current: "0.3.0".to_string(),
+            indirect: true,
+            usage: None,
+            path: path.clone(),
+            paths: vec![path],
+            risk: crate::model::Risk::default(),
+            provenance: None,
+            vulns: vec![Vuln {
+                id: id.to_string(),
+                summary: "s".to_string(),
+                aliases: vec![],
+                severity: None,
+                fixed: None,
+                published: None,
+            }],
+        };
+        let mut findings = vec![
+            make(vec!["reqwest".to_string(), "h2".to_string()], "A"),
+            make(vec!["hyper".to_string(), "h2".to_string()], "B"),
+        ];
+        dedup_findings(&mut findings);
+        assert_eq!(findings.len(), 1);
+        let f = &findings[0];
+        assert_eq!(f.path, vec!["reqwest".to_string(), "h2".to_string()]);
+        assert_eq!(f.paths.len(), 2);
+        assert_eq!(f.vulns.len(), 2);
+    }
+
+    #[test]
+    fn all_paths_survive_json_and_old_reports_recover_path() {
+        let report = Report {
+            project: ".".to_string(),
+            total: 1,
+            outdated: Vec::new(),
+            security: vec![SecurityFinding {
+                ecosystem: "cargo",
+                name: "h2".to_string(),
+                current: "0.3.0".to_string(),
+                indirect: true,
+                usage: None,
+                path: vec!["reqwest".to_string(), "h2".to_string()],
+                paths: vec![
+                    vec!["reqwest".to_string(), "h2".to_string()],
+                    vec!["hyper".to_string(), "h2".to_string()],
+                ],
+                risk: crate::model::Risk::default(),
+                provenance: None,
+                vulns: vec![Vuln {
+                    id: "RUSTSEC-1".to_string(),
+                    summary: "bad".to_string(),
+                    aliases: vec![],
+                    severity: None,
+                    fixed: None,
+                    published: None,
+                }],
+            }],
+            errors: 0,
+            security_errors: 0,
+            security_summary: None,
+            timed_out: false,
+            unused: Vec::new(),
+            usage_complete: true,
+            audit: None,
+        };
+        let json = to_json(&report);
+        assert_eq!(json["security"][0]["paths"].as_array().unwrap().len(), 2);
+        let back = report_from_json(&json).expect("round-trips");
+        assert_eq!(back.security[0].paths, report.security[0].paths);
+        assert_eq!(back.security[0].path, report.security[0].path);
+
+        // A report from before `paths` existed still loads, with the single
+        // path promoted to the list.
+        let mut old = json.clone();
+        old["security"][0].as_object_mut().unwrap().remove("paths");
+        let old_back = report_from_json(&old).expect("old report loads");
+        assert_eq!(
+            old_back.security[0].paths,
+            vec![report.security[0].path.clone()]
+        );
     }
 }

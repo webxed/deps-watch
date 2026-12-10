@@ -186,9 +186,11 @@ fn emitted_report_matches_schema() {
         "ecosystem": "cargo",
         "name": "demo",
         "current": "1.0.0",
-        "indirect": false,
+         "indirect": false,
         "waived": true,
         "waiver_reason": "test",
+        "path": ["demo"],
+        "paths": [["demo"]],
         "vulns": [{ "id": "GHSA-a", "summary": "s", "aliases": [], "severity": null }]
     }]);
 

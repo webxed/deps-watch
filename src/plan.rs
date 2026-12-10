@@ -343,6 +343,11 @@ mod tests {
             } else {
                 Vec::new()
             },
+            paths: if indirect {
+                vec![vec!["app".to_string(), name.to_string()]]
+            } else {
+                Vec::new()
+            },
             risk: Risk {
                 score,
                 level,

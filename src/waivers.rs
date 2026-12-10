@@ -203,6 +203,7 @@ mod tests {
             indirect: false,
             usage: None,
             path: Vec::new(),
+            paths: Vec::new(),
             risk: crate::model::Risk::default(),
             provenance: None,
             vulns: vec![Vuln {

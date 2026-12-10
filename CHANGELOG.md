@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.96.0 - 2026-12-10
+A transitive advisory now lists every dependency chain that pulls the package in.
+
+- `--security --transitive` records all shortest dependency chains per Cargo
+  package, not just the first, and emits them as `paths` on each finding. The
+  existing `path` stays the primary (first) chain, so consumers are unchanged.
+- Fan-in is capped at five paths per package and each chain at sixteen names,
+  so a dense graph cannot grow the report without bound.
+- Findings that describe the same package version are collapsed into one, with
+  their paths and advisories merged; reports assembled from several sources stay
+  duplicate-free.
+- `paths` is available in `--json`, the report schema, and the MCP `explain`
+  tool; older reports without the field still load.
+
 ## 1.95.0 - 2026-12-10
 Chunked response bodies are decoded as they arrive, with an early size limit.
 
