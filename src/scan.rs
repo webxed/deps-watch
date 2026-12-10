@@ -84,11 +84,13 @@ fn past_deadline(deadline: Option<Instant>) -> bool {
 /// mixes ecosystems. Grouping by ecosystem and giving each worker a batch that
 /// starts on a different registry lets the hosts run in parallel.
 ///
-/// Buckets are placed largest-first onto the least-loaded worker, filling it up
-/// to `ceil(total / workers)` before moving on. That keeps one registry per
+/// Buckets are placed largest-first onto the least-loaded worker, filling each
+/// up to `ceil(total / workers)` before moving on. That keeps one registry per
 /// worker once there are at least as many ecosystems as workers, while still
 /// spreading a single dominant registry (the common Cargo-only project) across
-/// the whole pool. Returned indices point into `deps`.
+/// the whole pool. When the number of lookups is at least the number of
+/// workers, every batch is non-empty: an idle worker borrows one item from the
+/// most loaded batch. Returned indices point into `deps`.
 fn plan_batches(deps: &[crate::model::Dep], workers: usize) -> Vec<Vec<usize>> {
     let workers = workers.max(1);
     let mut batches = vec![Vec::new(); workers];
@@ -123,6 +125,27 @@ fn plan_batches(deps: &[crate::model::Dep], workers: usize) -> Vec<Vec<usize>> {
             batches[w].extend_from_slice(&bucket[cursor..cursor + take]);
             loads[w] += take;
             cursor += take;
+        }
+    }
+
+    // `ceil(total / workers)` is a target, not a floor: lumpy ecosystem buckets
+    // can leave a worker empty (e.g. sizes `[4, 1]` split four ways). When there
+    // is at least one lookup per worker, hand every idle worker one item from
+    // the most loaded non-singleton batch so no worker sits idle.
+    if deps.len() >= workers {
+        for w in 0..workers {
+            if !batches[w].is_empty() {
+                continue;
+            }
+            let donor = (0..workers)
+                .filter(|&d| batches[d].len() > 1)
+                .max_by_key(|&d| batches[d].len());
+            if let Some(donor) = donor {
+                let moved = batches[donor]
+                    .pop()
+                    .expect("donor holds more than one item");
+                batches[w].push(moved);
+            }
         }
     }
     batches
@@ -1121,6 +1144,23 @@ mod tests {
     #[test]
     fn empty_scan_needs_no_batches() {
         assert!(plan_batches(&[], 8).iter().all(|b| b.is_empty()));
+    }
+
+    #[test]
+    fn no_worker_is_idle_when_lookups_cover_the_pool() {
+        // The `ceil(total / workers)` target alone leaves a worker empty here:
+        // sizes `[4, 1]` split four ways land `[2, 2, 1, 0]`.
+        let mut deps: Vec<_> = (0..4).map(|i| dep("cargo", &format!("c{i}"))).collect();
+        deps.push(dep("npm", "left-pad"));
+        let plan = plan_batches(&deps, 4);
+        assert!(
+            plan.iter().all(|b| !b.is_empty()),
+            "every worker must get work: {:?}",
+            plan.iter().map(Vec::len).collect::<Vec<_>>()
+        );
+        let mut seen: Vec<usize> = plan.iter().flatten().copied().collect();
+        seen.sort_unstable();
+        assert_eq!(seen, (0..deps.len()).collect::<Vec<_>>());
     }
 
     #[test]

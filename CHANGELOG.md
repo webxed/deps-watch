@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.68.2 - 2026-12-10
+No worker idles when there is work for everyone.
+
+- `scan::plan_batches` now guarantees a non-empty batch for every worker when
+  there are at least as many registry lookups as workers. The
+  `ceil(total / workers)` target alone could leave a worker empty with lumpy
+  ecosystem buckets (sizes `[4, 1]` split four ways gave `[2, 2, 1, 0]`); an
+  idle worker now borrows one lookup from the most loaded batch.
+
 ## 1.68.1 - 2026-12-10
 Timeouts also back off the per-host concurrency cap.
 
