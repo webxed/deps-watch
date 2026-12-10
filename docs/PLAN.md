@@ -194,7 +194,7 @@
 - [x] `watch`: периодический scan с snapshot, delta и webhook/JSONL-уведомлениями. → 1.87.0 (`watch`, `--jsonl`/`--webhook`).
 - [ ] CI/PR metadata без изменения git: changed manifests, annotations и Markdown summary.
 - [x] OpenVEX/CSAF экспорт для фиксации `not_affected` и risk acceptance. → 1.86.0 (`--format openvex`, OpenVEX 0.2.0; waiver → `not_affected`).
-- [ ] Официальная policy-конфигурация в `.deps-watch.toml`.
+- [x] Официальная policy-конфигурация в `.deps-watch.toml`. → 1.88.0 (`fail_on_severity`/`fail_on_new`/`fail_on_audit`/`fail_on_unknown` как дефолты гейтов).
 - [ ] OpenTelemetry-метрики поверх уже существующего Prometheus exposition.
 
 #### Алгоритмы ускорения и качества (кандидаты 1.x)

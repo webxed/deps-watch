@@ -1,5 +1,5 @@
 # STATE: deps-watch-rs (2026-12-10)
-- Сделано: 1.87.0 — `watch` (интервальный scan, snapshot/delta, `--jsonl`/`--webhook`); 1.86.0 — `--format openvex`; 1.85.0 — `plan`.
-- HEAD: `f8a2243` (`feat: add watch loop`); рабочее дерево чисто, ветка `main`.
+- Сделано: 1.88.0 — policy-гейты в `.deps-watch.toml`; 1.87.0 — `watch` (`--jsonl`/`--webhook`); 1.86.0 — `--format openvex`; 1.85.0 — `plan`.
+- HEAD: `4169fa3` (`feat: add policy gates to config`); рабочее дерево чисто, ветка `main`.
 - Проверено: fmt / clippy `-D warnings` / 406 lib-тестов + integration (27 cli) / `doc` — зелёные.
-- Следующий шаг: CI/PR metadata (`changed manifests`) или policy-конфиг в `.deps-watch.toml`; затем OpenTelemetry-метрики.
+- Следующий шаг: OpenTelemetry-метрики либо алгоритмы ускорения (priority-by-risk, work-stealing, token bucket, negative cache).
