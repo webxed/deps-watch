@@ -2,25 +2,27 @@
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.66.0: single-flight (1.64.0), условный HTTP-кэш с ETag/Last-Modified
-(1.65.0) и host-affine batch-планирование registry-запросов (1.66.0) —
-этап 1 плана «ускорение».
+CLI+MCP. Линия 1.67.0: single-flight (1.64.0), условный HTTP-кэш с ETag/Last-Modified
+(1.65.0), host-affine batch-планирование (1.66.0) и per-host AIMD-конкурентность
+(1.67.0) — этап 1 плана «ускорение».
 
 ## Текущая фаза
-Версия 1.66.0 (фича не закоммичена).
+Версия 1.67.0 (фича не закоммичена).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
   и plain-HTTP ветка `http::get_url` шлют `If-None-Match`/`If-Modified-Since` и отвечают
   на `304` из кэша. Без валидаторов тело не хранится; свежесть даёт только ревалидация.
   Кэп: 256 URL / 32 MiB (16 MiB на тело), запись > 7 дней выкидывается.
-  Жизненный цикл как у остальных кэшей: `<cache-dir>/http-cache.json`, `--no-cache` отключает.
 - `scan::plan_batches` (1.66.0) — registry-запросы группируются по экосистеме и
   раздаются воркерам largest-first; воркер держится одного registry, пока пул шире
   числа экосистем. Один доминирующий registry (типичный Cargo-only проект) всё равно
   делится на весь пул; перекос нагрузки ≤ 1 задачи от `ceil(total / workers)`.
-- `Cargo.toml`/lock → 1.66.0; CHANGELOG 1.66.0.
-- `docs/PLAN.md`: отмечены single-flight, ETag и batch-планирование.
+- `http` per-host AIMD-гейт (1.67.0) — не более `limit` in-flight запросов на хост
+  (старт 4, `429`/`503` → половина до 1, 8 подряд `2xx` → +1 до 16). Слот берётся
+  до `pace` и отпускается сразу по прочтении ответа; работает и при `--host-gap 0`.
+- `Cargo.toml`/lock → 1.67.0; CHANGELOG 1.67.0.
+- `docs/PLAN.md`: отмечены single-flight, ETag, batch-планирование и adaptive concurrency.
 
 ## Принятые решения
 - Условный кэш не имеет собственного окна свежести: тело всегда перепроверяется,
@@ -39,9 +41,11 @@ CLI+MCP. Линия 1.66.0: single-flight (1.64.0), условный HTTP-кэш
 ## Проверено
 - `cargo test` (полный) → exit 0; `cargo clippy --all-targets -- -D warnings` → exit 0;
   `cargo fmt --check` → exit 0.
+- 1.67.0: юнит-тесты AIMD-гейта (halving/growth, полный гейт блокирует до
+  освобождения слота, рост ограничен сверху) — зелёные.
 - 1.66.0: юнит-тесты `plan_batches` (покрытие без потерь/дублей, одна экосистема
   на воркер при широком пуле, балансировка при доминирующем registry, пустой scan,
-  zero workers) — все зелёные.
+  zero workers) — зелёные.
 - E2E 1.65.0: npm-фикстура (react, express), `--cache-ttl 1`, два прогона:
   прогон 1 — 2 полных сохранения с ETag, прогон 2 — 0 сохранений (оба ответа 304),
   JSON-отчёты идентичны.
@@ -49,9 +53,9 @@ CLI+MCP. Линия 1.66.0: single-flight (1.64.0), условный HTTP-кэш
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
 
 ## Следующий шаг
-1. Закоммитить 1.66.0 (`feat: plan registry batches by ecosystem`).
-2. Этап 1 плана: per-host adaptive concurrency (AIMD) и метрики cache/scan, затем
-  `--offline` из этапа 4.
+1. Закоммитить 1.67.0 (`feat: cap per-host concurrency with AIMD`).
+2. Этап 1: метрики cache/scan (hit ratio, coalesced, batch size, per-host latency).
+3. Затем `--offline` из этапа 4.
 
 ## Ловушки
 - Windows/MSVC: `cargo` запускать с `CARGO_TARGET_DIR=<repo>/target`, иначе

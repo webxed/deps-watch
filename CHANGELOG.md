@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.67.0 - 2026-12-10
+One throttled host no longer ties up every worker.
+
+- Per-host in-flight cap with AIMD: each host starts at four concurrent
+  requests, a `429`/`503` halves its cap (down to one) and eight consecutive
+  `2xx` replies raise it by one (up to sixteen). Pacing still spaces request
+  starts; the cap bounds how many are outstanding at once, so a slow or
+  rate-limiting registry stops accumulating an open connection from every
+  worker, and from every concurrent MCP tool call.
+- The slot is taken before pacing and released as soon as the reply is read, so
+  a `429` backoff sleep never keeps a slot.
+- The cap is independent of `--host-gap`, so it still protects a host when
+  pacing is switched off.
+
 ## 1.66.0 - 2026-12-10
 Mixed-ecosystem scans reach the registries in parallel.
 

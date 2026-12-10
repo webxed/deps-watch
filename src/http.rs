@@ -68,8 +68,9 @@ fn next_extra_ms(current: u64, base: u64, status: u16) -> u64 {
     }
 }
 
-/// Feed one reply into the per-host learning table.
+/// Feed one reply into the per-host learning tables.
 fn note_status(host: &str, status: u16) {
+    note_gate(host, status);
     let base = host_gap_ms();
     if base == 0 {
         return;
@@ -100,6 +101,105 @@ fn pace(host: &str) {
     };
     if !wait.is_zero() {
         thread::sleep(wait);
+    }
+}
+
+/// Starting per-host in-flight cap.
+///
+/// The `pace` gap already spaces request *starts*; this bounds how many can be
+/// outstanding at once, so a slow or throttled host does not accumulate an open
+/// connection from every worker (the MCP server can run several scans at once).
+const HOST_CONCURRENCY_START: usize = 4;
+/// Ceiling the cap climbs back to once throttling eases.
+const HOST_CONCURRENCY_MAX: usize = 16;
+/// Consecutive `2xx` replies needed before the cap grows by one (additive
+/// increase); `429`/`503` halves it instead (multiplicative decrease).
+const HOST_CONCURRENCY_GROW_AFTER: u32 = 8;
+
+struct HostGate {
+    limit: usize,
+    inflight: usize,
+    ok_streak: u32,
+}
+
+static HOST_GATES: std::sync::LazyLock<Mutex<HashMap<String, HostGate>>> =
+    std::sync::LazyLock::new(|| Mutex::new(HashMap::new()));
+static GATE_CV: std::sync::Condvar = std::sync::Condvar::new();
+
+/// One in-flight slot for a host; dropped when the reply is in, which wakes a
+/// waiter.
+struct Permit {
+    host: String,
+}
+
+impl Drop for Permit {
+    fn drop(&mut self) {
+        let mut gates = HOST_GATES.lock().unwrap();
+        if let Some(gate) = gates.get_mut(&self.host) {
+            gate.inflight = gate.inflight.saturating_sub(1);
+        }
+        drop(gates);
+        GATE_CV.notify_one();
+    }
+}
+
+/// Wait for an in-flight slot on `host`, then take it. Blocks while the host is
+/// at its adaptive cap, so a throttled host is probed by fewer connections
+/// instead of the whole pool.
+fn acquire_slot(host: &str) -> Permit {
+    let mut gates = HOST_GATES.lock().unwrap();
+    loop {
+        let ready = {
+            let gate = gates.entry(host.to_string()).or_insert(HostGate {
+                limit: HOST_CONCURRENCY_START,
+                inflight: 0,
+                ok_streak: 0,
+            });
+            if gate.inflight < gate.limit {
+                gate.inflight += 1;
+                true
+            } else {
+                false
+            }
+        };
+        if ready {
+            return Permit {
+                host: host.to_string(),
+            };
+        }
+        gates = GATE_CV.wait(gates).unwrap();
+    }
+}
+
+/// Feed one reply into the per-host concurrency cap (AIMD). Kept apart from the
+/// latency penalty so the cap still works when pacing is disabled.
+fn note_gate(host: &str, status: u16) {
+    let grew = {
+        let mut gates = HOST_GATES.lock().unwrap();
+        let Some(gate) = gates.get_mut(host) else {
+            return;
+        };
+        match status {
+            429 | 503 => {
+                gate.limit = (gate.limit / 2).max(1);
+                gate.ok_streak = 0;
+                false
+            }
+            200..=299 => {
+                gate.ok_streak += 1;
+                if gate.ok_streak >= HOST_CONCURRENCY_GROW_AFTER {
+                    gate.limit = (gate.limit + 1).min(HOST_CONCURRENCY_MAX);
+                    gate.ok_streak = 0;
+                    true
+                } else {
+                    false
+                }
+            }
+            _ => false,
+        }
+    };
+    if grew {
+        GATE_CV.notify_one();
     }
 }
 
@@ -1267,7 +1367,6 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
     let mut port = port;
     let mut path = path.to_string();
     for _ in 0..5 {
-        pace(&host);
         // HTTP/1.1 requires the port in Host when it is not the scheme default.
         let host_header = if port == 443 {
             host.clone()
@@ -1281,8 +1380,13 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
         let req = format!(
             "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nAccept: */*\r\n{conditional}Connection: keep-alive\r\n\r\n"
         );
-        let mut resp = pool().request(&host, port, &req)?;
-        note_status(&host, resp.status);
+        let mut resp = {
+            let _slot = acquire_slot(&host);
+            pace(&host);
+            let r = pool().request(&host, port, &req)?;
+            note_status(&host, r.status);
+            r
+        };
         // crates.io answers 429 when the worker pool bursts at it; waiting
         // turns rate limits into slow successes. `Retry-After` is honoured when
         // the server sends delta-seconds; a hint above `RETRY_AFTER_CAP_SECS`
@@ -1291,8 +1395,13 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
         if resp.status == 429 {
             for delay in retry_delays(resp.retry_after.as_deref()) {
                 thread::sleep(delay);
-                resp = pool().request(&host, port, &req)?;
-                note_status(&host, resp.status);
+                resp = {
+                    let _slot = acquire_slot(&host);
+                    pace(&host);
+                    let r = pool().request(&host, port, &req)?;
+                    note_status(&host, r.status);
+                    r
+                };
                 if resp.status != 429 {
                     break;
                 }
@@ -1360,9 +1469,13 @@ fn https_request(
         "{method} {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n{body}",
         body.len()
     );
-    pace(host);
-    let resp = pool().request(host, port, &req)?;
-    note_status(host, resp.status);
+    let resp = {
+        let _slot = acquire_slot(host);
+        pace(host);
+        let r = pool().request(host, port, &req)?;
+        note_status(host, r.status);
+        r
+    };
     if (200..300).contains(&resp.status) {
         Ok(resp.body)
     } else {
@@ -1417,6 +1530,7 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
     } else {
         format!("{host}:{port}")
     };
+    let _slot = acquire_slot(&host);
     pace(&host);
     let mut sock = tcp_connect(&host, port)?;
     let req = format!(
@@ -1456,6 +1570,7 @@ pub fn get_url(url: &str) -> Result<String, String> {
     }
     let mut path = path;
     for _ in 0..5 {
+        let _slot = acquire_slot(&host);
         pace(&host);
         let mut sock = tcp_connect(&host, port)?;
         // HTTP/1.1 requires the port in Host when it is not the scheme default.
@@ -2304,5 +2419,58 @@ mod tests {
         });
         assert_ne!(base, proxy_signature());
         reset_http_globals();
+    }
+
+    fn gate_limit(host: &str) -> Option<usize> {
+        HOST_GATES.lock().unwrap().get(host).map(|g| g.limit)
+    }
+
+    #[test]
+    fn throttle_halves_the_gate_and_successes_grow_it_back() {
+        let host = "gate-aimd.invalid";
+        drop(acquire_slot(host));
+        let start = gate_limit(host).expect("acquire creates the gate");
+        assert_eq!(start, HOST_CONCURRENCY_START);
+
+        note_gate(host, 429);
+        assert_eq!(gate_limit(host), Some(start / 2));
+
+        for _ in 0..HOST_CONCURRENCY_GROW_AFTER {
+            note_gate(host, 200);
+        }
+        assert_eq!(gate_limit(host), Some(start / 2 + 1));
+    }
+
+    #[test]
+    fn a_full_gate_holds_the_next_caller_until_a_slot_frees() {
+        let host = "gate-block.invalid";
+        let first = acquire_slot(host);
+        while gate_limit(host).unwrap() > 1 {
+            note_gate(host, 429);
+        }
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::scope(|s| {
+            s.spawn(|| {
+                let _slot = acquire_slot(host);
+                tx.send(()).unwrap();
+            });
+            assert!(
+                rx.recv_timeout(Duration::from_millis(100)).is_err(),
+                "a full gate must not hand out another slot"
+            );
+            drop(first);
+            rx.recv_timeout(Duration::from_secs(5))
+                .expect("the waiter should get the freed slot");
+        });
+    }
+
+    #[test]
+    fn growth_is_capped() {
+        let host = "gate-cap.invalid";
+        drop(acquire_slot(host));
+        for _ in 0..(HOST_CONCURRENCY_MAX as u32 * HOST_CONCURRENCY_GROW_AFTER) {
+            note_gate(host, 200);
+        }
+        assert_eq!(gate_limit(host), Some(HOST_CONCURRENCY_MAX));
     }
 }
