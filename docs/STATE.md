@@ -2,12 +2,13 @@
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.68.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+CLI+MCP. Линия 1.68.3: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
 условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
-(1.66.0), per-host AIMD-конкурентность (1.67.0) и метрики (1.68.0).
+(1.66.0), per-host AIMD-конкурентность (1.67.0), метрики (1.68.0), затем
+багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3).
 
 ## Текущая фаза
-Версия 1.68.0, всё закоммичено (4 коммита, 1.64.0 → 1.68.0).
+Версия 1.68.3, всё закоммичено (7 коммитов, 1.64.0 → 1.68.3).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -17,15 +18,20 @@ CLI+MCP. Линия 1.68.0: этап 1 плана «ускорение» зак�
 - `scan::plan_batches` (1.66.0) — registry-запросы группируются по экосистеме и
   раздаются воркерам largest-first; воркер держится одного registry, пока пул шире
   числа экосистем. Один доминирующий registry (типичный Cargo-only проект) всё равно
-  делится на весь пул; перекос нагрузки ≤ 1 задачи от `ceil(total / workers)`.
-- `http` per-host AIMD-гейт (1.67.0) — не более `limit` in-flight запросов на хост
-  (старт 4, `429`/`503` → половина до 1, 8 подряд `2xx` → +1 до 16). Слот берётся
-  до `pace` и отпускается сразу по прочтении ответа; работает и при `--host-gap 0`.
+  делится на весь пул. При `lookups ≥ workers` пустых воркеров нет (1.68.2);
+  иначе перекос ≤ `target + 1`.
+- `http` per-host AIMD-гейт (1.67.0, доп. 1.68.1) — не более `limit` in-flight
+  запросов на хост (старт 4, `429`/`503` или transport/timeout → половина до 1,
+  8 подряд `2xx` → +1 до 16). Слот берётся до `pace` и отпускается сразу по
+  прочтении ответа; работает и при `--host-gap 0`.
 - `metrics` (1.68.0) — процессные счётчики в Prometheus-экспозиции
   (`--metrics-file`/`--metrics-push`): requests/revalidated/body-cache-hits/
   coalesced/registry-cache-hits/body-bytes, batch-счётчики и per-host
   requests+micros. Отчётные gauges не меняются, у счётчиков нет `project`-метки.
-- `Cargo.toml`/lock → 1.68.0; CHANGELOG 1.68.0.
+- `Cargo.toml`/lock → 1.68.3; CHANGELOG 1.68.1–1.68.3.
+- Аудит 2026-12-10 закрыт: `0d1304c` (AUD-002, AIMD на transport errors),
+  `5edff1b` (AUD-003, нет пустых воркеров), `085a192` (AUD-004, trim summary +
+  6 demo-строк).
 - `docs/PLAN.md`: этап 1 закрыт полностью.
 
 ## Принятые решения
@@ -43,8 +49,15 @@ CLI+MCP. Линия 1.68.0: этап 1 плана «ускорение» зак�
 - `--fail-on-severity`: `low|moderate|high|critical`; waived findings гейт не валят.
 
 ## Проверено
-- `cargo test` (полный) → exit 0; `cargo clippy --all-targets -- -D warnings` → exit 0;
-  `cargo fmt --check` → exit 0.
+- `cargo test --all-targets --all-features --locked` → 362 lib-теста + integration,
+  exit 0; `cargo clippy --all-targets --all-features --locked -- -D warnings` → exit 0;
+  `cargo fmt --all -- --check` → exit 0; `cargo doc --no-deps` → exit 0.
+- 1.68.1: `transport_failure_halves_the_gate_to_one_and_recovers` — лимит делится
+  при ошибке, не ниже 1, затем растёт от `2xx`.
+- 1.68.2: `no_worker_is_idle_when_lookups_cover_the_pool` — кейс `[4, 1]` /
+  4 воркера даёт все непустые батчи без дублей.
+- 1.68.3: `advisory_summary_drops_trailing_space` — `summary` обрезается;
+  `git diff --check` по demo чистый.
 - 1.67.0: юнит-тесты AIMD-гейта (halving/growth, полный гейт блокирует до
   освобождения слота, рост ограничен сверху) — зелёные.
 - 1.66.0: юнит-тесты `plan_batches` (покрытие без потерь/дублей, одна экосистема
