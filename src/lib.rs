@@ -18,6 +18,7 @@ pub mod flight;
 pub mod hosts;
 pub mod html;
 pub mod http;
+pub mod http_cache;
 pub mod manifest;
 pub mod mcp;
 pub mod metrics;

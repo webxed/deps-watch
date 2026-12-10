@@ -1169,6 +1169,10 @@ struct Response {
     status: u16,
     location: Option<String>,
     retry_after: Option<String>,
+    /// `ETag` of the reply, kept for conditional revalidation.
+    etag: Option<String>,
+    /// `Last-Modified` of the reply, kept for conditional revalidation.
+    last_modified: Option<String>,
     body: String,
     reusable: bool,
 }
@@ -1270,8 +1274,12 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
         } else {
             format!("{host}:{port}")
         };
+        // A cached body revalidates with its validators instead of being
+        // downloaded again: the registry answers 304 and we reuse the bytes.
+        let cache_key = format!("https://{host}:{port}{path}");
+        let conditional = crate::http_cache::conditional_headers(&cache_key);
         let req = format!(
-            "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: keep-alive\r\n\r\n"
+            "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nAccept: */*\r\n{conditional}Connection: keep-alive\r\n\r\n"
         );
         let mut resp = pool().request(&host, port, &req)?;
         note_status(&host, resp.status);
@@ -1291,7 +1299,22 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
             }
         }
         if resp.status == 200 {
+            crate::http_cache::put(
+                &cache_key,
+                resp.etag.as_deref(),
+                resp.last_modified.as_deref(),
+                &resp.body,
+            );
             return Ok(resp.body);
+        }
+        if resp.status == 304 {
+            return match crate::http_cache::body(&cache_key) {
+                Some(body) => {
+                    crate::http_cache::refresh(&cache_key);
+                    Ok(body)
+                }
+                None => Err("http 304 without a cached body".into()),
+            };
         }
         if matches!(resp.status, 301 | 302 | 303 | 307 | 308) {
             let Some(loc) = resp.location else {
@@ -1441,15 +1464,32 @@ pub fn get_url(url: &str) -> Result<String, String> {
         } else {
             format!("{host}:{port}")
         };
+        let cache_key = format!("http://{host}:{port}{path}");
+        let conditional = crate::http_cache::conditional_headers(&cache_key);
         let req = format!(
-            "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nAccept: */*\r\nConnection: close\r\n\r\n"
+            "GET {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nAccept: */*\r\n{conditional}Connection: close\r\n\r\n"
         );
         sock.write_all(req.as_bytes())
             .map_err(|e| format!("write: {e}"))?;
         let resp = read_response(&mut sock)?;
         note_status(&host, resp.status);
         if resp.status == 200 {
+            crate::http_cache::put(
+                &cache_key,
+                resp.etag.as_deref(),
+                resp.last_modified.as_deref(),
+                &resp.body,
+            );
             return Ok(resp.body);
+        }
+        if resp.status == 304 {
+            return match crate::http_cache::body(&cache_key) {
+                Some(body) => {
+                    crate::http_cache::refresh(&cache_key);
+                    Ok(body)
+                }
+                None => Err("http 304 without a cached body".into()),
+            };
         }
         if matches!(resp.status, 301 | 302 | 303 | 307 | 308) {
             let Some(loc) = resp.location else {
@@ -1487,6 +1527,8 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
     let status = status_code(&head).ok_or_else(|| format!("bad status line: {head:?}"))?;
     let location = header_value(&head, "location");
     let retry_after = header_value(&head, "retry-after");
+    let etag = header_value(&head, "etag");
+    let last_modified = header_value(&head, "last-modified");
     let headers = head.to_lowercase();
     let mut body = buf[header_end + 4..].to_vec();
 
@@ -1544,6 +1586,8 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
         status,
         location,
         retry_after,
+        etag,
+        last_modified,
         body: String::from_utf8_lossy(&body).to_string(),
         reusable,
     })

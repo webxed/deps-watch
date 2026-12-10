@@ -1647,7 +1647,8 @@ fn main() {
     if !no_cache && cache_ttl_secs > 0 {
         let path = cache_dir.or_else(deps_watch::cache::default_dir);
         deps_watch::cache::init(path.clone(), cache_ttl_secs);
-        deps_watch::changelog::init(path, cache_ttl_secs);
+        deps_watch::changelog::init(path.clone(), cache_ttl_secs);
+        deps_watch::http_cache::init(path);
     }
 
     let deadline = if max_time_secs > 0 {
@@ -1698,6 +1699,7 @@ fn main() {
         let entries = deps_watch::portfolio::run(std::path::Path::new(&dir), &opts, state.as_mut());
         deps_watch::cache::save();
         deps_watch::changelog::save();
+        deps_watch::http_cache::save();
         if let Some(st) = state.as_mut() {
             if let Err(e) = st.save() {
                 eprintln!("incremental: cannot save state: {e}");
@@ -1761,6 +1763,7 @@ fn main() {
     let scan_elapsed = scan_started.elapsed();
     deps_watch::cache::save();
     deps_watch::changelog::save();
+    deps_watch::http_cache::save();
 
     if metrics_file.is_some() || metrics_push.is_some() {
         let label = metrics_label.clone().unwrap_or_else(|| {

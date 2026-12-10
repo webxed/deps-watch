@@ -197,7 +197,8 @@ fn init_cache_from_env() {
             .map(std::path::PathBuf::from)
             .or_else(crate::cache::default_dir);
         crate::changelog::init(dir.clone(), ttl);
-        crate::cache::init(dir, ttl);
+        crate::cache::init(dir.clone(), ttl);
+        crate::http_cache::init(dir);
     }
 }
 
@@ -552,6 +553,7 @@ fn call_tool(params: Option<&Value>) -> Value {
             let report = scan::run(Path::new(project), &opts);
             crate::cache::save();
             crate::changelog::save();
+            crate::http_cache::save();
             let mut value = scan::to_json(&report);
 
             // Waivers: suppress from the delta and expose the summary.

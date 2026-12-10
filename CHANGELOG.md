@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.65.0 - 2026-12-10
+Conditional HTTP cache cuts repeat downloads.
+
+- New `src/http_cache.rs`: the last GET body per URL is stored with its
+  `ETag` / `Last-Modified`; the next request sends `If-None-Match` /
+  `If-Modified-Since`, and a `304 Not Modified` is answered from the cached
+  bytes. A body is never served without a successful revalidation, so the
+  cache adds no staleness — it only saves bandwidth.
+- `http::https_get_addr` and the plain-HTTP branch of `http::get_url` persist
+  `200` replies that carry a validator and answer `304` from the cache.
+  Responses without validators are not stored: they could never revalidate.
+- Same lifecycle as the other caches: `<cache-dir>/http-cache.json`, capped at
+  256 URLs and 32 MiB (8 MiB per body), entries not revalidated for 7 days are
+  dropped, and `--no-cache` disables it together with the registry and
+  changelog caches.
+- Covers registry metadata and changelog fetches, so a TTL-expired lookup now
+  costs a conditional request instead of a full download.
+
 ## 1.64.0 - 2026-12-10
 Identical concurrent lookups cost one request.
 
