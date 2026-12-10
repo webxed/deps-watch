@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.92.0 - 2026-12-10
+Risk-first scheduling keeps the findings that matter when a scan is cut short.
+
+- Registry lookups are now a priority queue per host: a dependency with a known
+  advisory is scheduled first, then a direct one, then the rest. Host affinity
+  is unchanged, so a mixed project still queries different registries in
+  parallel.
+-  Advisories run before registry metadata, so a `--max-time` deadline that lands
+  during metadata still returns the security findings instead of discarding
+  them together with the unfinished lookups.
+- When the deadline fires, the completed lookups are the highest-priority ones,
+  so the report keeps the versions that matter rather than the first ones that
+  happened to sort by name.
+
 ## 1.91.0 - 2026-12-10
 Repeat scans remember definitive "not here" answers for a short TTL.
 

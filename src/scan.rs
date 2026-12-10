@@ -115,8 +115,29 @@ fn cancelled(cancel: Option<&Arc<AtomicBool>>) -> bool {
         .unwrap_or(false)
 }
 
+/// Registry-work priority for one dependency: higher runs first.
+///
+/// A dependency with a known advisory (found by the security pass that runs
+/// before registry metadata) outranks a direct one, which outranks an indirect
+/// declaration. Workers consume each batch front-to-back, so a `--max-time` cut
+/// then keeps the version findings that matter instead of the ones that happen
+/// to sort first by name.
+fn dep_priority(
+    dep: &crate::model::Dep,
+    vulnerable: &std::collections::HashSet<(&'static str, String, String)>,
+) -> u8 {
+    let key = (dep.ecosystem, dep.name.to_lowercase(), dep.current.clone());
+    if vulnerable.contains(&key) {
+        2
+    } else if dep.indirect {
+        0
+    } else {
+        1
+    }
+}
+
 /// Deal registry lookups out to workers, one registry per worker where the pool
-/// allows it.
+/// allows it, highest priority first.
 ///
 /// Requests to the same host are already serialised by the per-host pace, so a
 /// worker that stays on one ecosystem neither slows that host down nor helps it.
@@ -131,8 +152,14 @@ fn cancelled(cancel: Option<&Arc<AtomicBool>>) -> bool {
 /// spreading a single dominant registry (the common Cargo-only project) across
 /// the whole pool. When the number of lookups is at least the number of
 /// workers, every batch is non-empty: an idle worker borrows one item from the
-/// most loaded batch. Returned indices point into `deps`.
-fn plan_batches(deps: &[crate::model::Dep], workers: usize) -> Vec<Vec<usize>> {
+/// most loaded batch.
+///
+/// Within each ecosystem the work list is a priority queue: items are ordered by
+/// `priority` (highest first, declaration order preserved on ties) before being
+/// sliced into worker batches. Host affinity is unchanged — a batch still draws
+/// from one ecosystem at a time — but a deadline now truncates the least
+/// important lookups first. Returned indices point into `deps`.
+fn plan_batches(deps: &[crate::model::Dep], workers: usize, priority: &[u8]) -> Vec<Vec<usize>> {
     let workers = workers.max(1);
     let mut batches = vec![Vec::new(); workers];
     if deps.is_empty() {
@@ -145,6 +172,17 @@ fn plan_batches(deps: &[crate::model::Dep], workers: usize) -> Vec<Vec<usize>> {
             Some((_, list)) => list.push(i),
             None => buckets.push((d.ecosystem, vec![i])),
         }
+    }
+    for (_, list) in &mut buckets {
+        // Stable sort: highest priority first, ties in declaration order. A
+        // missing priority (tests passing `&[]`) is treated as zero.
+        list.sort_by(|a, b| {
+            priority
+                .get(*b)
+                .copied()
+                .unwrap_or(0)
+                .cmp(&priority.get(*a).copied().unwrap_or(0))
+        });
     }
     buckets.sort_by_key(|a| std::cmp::Reverse(a.1.len()));
 
@@ -304,107 +342,6 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         })
         .collect();
 
-    let n = workers();
-    let deps_ref = &deps;
-    // Host-affine batches: a worker keeps to one registry at a time so
-    // different registries are queried in parallel (see `plan_batches`).
-    let plan = plan_batches(&deps, n);
-    for batch in &plan {
-        if !batch.is_empty() {
-            crate::metrics::note_batch(batch.len());
-        }
-    }
-
-    // Stage 2: registry lookups.
-    let t = Instant::now();
-    log(format!(
-        "[2/4] querying registries ({total} deps, {n} workers)..."
-    ));
-    let done = AtomicUsize::new(0);
-    let errors = AtomicUsize::new(0);
-    let truncated = std::sync::atomic::AtomicBool::new(false);
-    let done_ref = &done;
-    let errors_ref = &errors;
-    let truncated_ref = &truncated;
-    let mut outdated = {
-        let slots: Vec<Mutex<Vec<Outdated>>> = (0..n).map(|_| Mutex::new(Vec::new())).collect();
-        std::thread::scope(|s| {
-            for (ti, slot) in slots.iter().enumerate() {
-                let batch = &plan[ti];
-                s.spawn(move || {
-                    crate::http::set_thread_timeout(opts.timeout_secs);
-                    for &i in batch {
-                        if cancelled(opts.cancel.as_ref()) {
-                            break;
-                        }
-                        let d = &deps_ref[i];
-                        if past_deadline(opts.deadline) {
-                            truncated_ref.store(true, Ordering::Relaxed);
-                            continue;
-                        }
-                        let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
-                        if let Some(progress) = &opts.progress {
-                            progress("lookups", k, total);
-                        }
-                        match registry::query(d.ecosystem, &d.name) {
-                            Ok((latest, repo, cached)) => {
-                                let tag = if cached { " [cached]" } else { "" };
-                                // Only a genuine increase is an update: a different
-                                // but older `latest` (a prerelease pin, or a
-                                // classifier-style version) must not suggest a
-                                // downgrade.
-                                if registry::version_gt(&latest, &d.current) {
-                                    if !quiet {
-                                        eprintln!(
-                                            "  [{k}/{total}] [{}] {}: {} -> {}{tag}",
-                                            d.ecosystem, d.name, d.current, latest
-                                        );
-                                    }
-                                    slot.lock().unwrap().push(Outdated {
-                                        ecosystem: d.ecosystem,
-                                        name: d.name.clone(),
-                                        current: d.current.clone(),
-                                        latest: latest.clone(),
-                                        repo,
-                                        bump: classify(&d.current, &latest),
-                                        changelog: None,
-                                        usage: usage_for(usage_ref, want_usage, d),
-                                    });
-                                } else if !quiet {
-                                    eprintln!(
-                                        "  [{k}/{total}] [{}] {}: {} (up to date){tag}",
-                                        d.ecosystem, d.name, d.current
-                                    );
-                                }
-                            }
-                            Err(e) => {
-                                errors_ref.fetch_add(1, Ordering::Relaxed);
-                                if !quiet {
-                                    eprintln!(
-                                        "  [{k}/{total}] [{}] {}: ERROR {e}",
-                                        d.ecosystem, d.name
-                                    );
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-        });
-        let mut v: Vec<Outdated> = slots
-            .into_iter()
-            .flat_map(|m| m.into_inner().unwrap())
-            .collect();
-        v.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
-        v
-    };
-    log(format!(
-        "      done: {} outdated, {} errors in {:.2}s",
-        outdated.len(),
-        errors.load(Ordering::Relaxed),
-        t.elapsed().as_secs_f64()
-    ));
-
     // The lockfile graph feeds both the security stage and the audit; parse it
     // once. `cargo_paths` is a best-effort direct→transitive chain (Cargo only).
     let (graph, dep_paths) = if opts.transitive && opts.security_enabled() {
@@ -424,12 +361,18 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         std::collections::HashMap::new()
     };
 
-    // Stage 3: security advisories (`--audit` implies `--security`).
+    let truncated = std::sync::atomic::AtomicBool::new(false);
+
+    // Stage 2: security advisories (`--audit` implies `--security`).
+    //
+    // Advisories run before registry metadata so that a `--max-time` cut keeps
+    // the highest-value findings: a cut during metadata still leaves the
+    // security results — and the deps they implicate — intact.
     let t = Instant::now();
     let sec_errors = AtomicUsize::new(0);
     let security_on = opts.security_enabled() && !cancelled(opts.cancel.as_ref());
     let (security_findings, mut sec_summary) = if security_on {
-        log("[3/4] checking security advisories (OSV.dev, batched)...".into());
+        log("[2/4] checking security advisories (OSV.dev, batched)...".into());
         let targets = security_targets(&deps, &graph);
         let total_sec = targets.len();
         if let Some(progress) = &opts.progress {
@@ -533,6 +476,116 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     } else {
         (vec![], None)
     };
+
+    // Registry-work priority: a dependency with a known advisory goes first,
+    // then a direct one, then the rest. On a deadline this keeps the version
+    // findings that matter instead of the first ones alphabetically.
+    let vulnerable: std::collections::HashSet<(&'static str, String, String)> = security_findings
+        .iter()
+        .map(|f| (f.ecosystem, f.name.to_lowercase(), f.current.clone()))
+        .collect();
+    let priority: Vec<u8> = deps.iter().map(|d| dep_priority(d, &vulnerable)).collect();
+
+    let n = workers();
+    let deps_ref = &deps;
+    // Host-affine batches ordered by priority: a worker keeps to one registry
+    // at a time so different registries run in parallel, while the items that
+    // matter most are scheduled first (see `plan_batches`).
+    let plan = plan_batches(&deps, n, &priority);
+    for batch in &plan {
+        if !batch.is_empty() {
+            crate::metrics::note_batch(batch.len());
+        }
+    }
+
+    // Stage 3: registry lookups.
+    let t = Instant::now();
+    log(format!(
+        "[3/4] querying registries ({total} deps, {n} workers)..."
+    ));
+    let done = AtomicUsize::new(0);
+    let errors = AtomicUsize::new(0);
+    let done_ref = &done;
+    let errors_ref = &errors;
+    let truncated_ref = &truncated;
+    let mut outdated = {
+        let slots: Vec<Mutex<Vec<Outdated>>> = (0..n).map(|_| Mutex::new(Vec::new())).collect();
+        std::thread::scope(|s| {
+            for (ti, slot) in slots.iter().enumerate() {
+                let batch = &plan[ti];
+                s.spawn(move || {
+                    crate::http::set_thread_timeout(opts.timeout_secs);
+                    for &i in batch {
+                        if cancelled(opts.cancel.as_ref()) {
+                            break;
+                        }
+                        let d = &deps_ref[i];
+                        if past_deadline(opts.deadline) {
+                            truncated_ref.store(true, Ordering::Relaxed);
+                            continue;
+                        }
+                        let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
+                        if let Some(progress) = &opts.progress {
+                            progress("lookups", k, total);
+                        }
+                        match registry::query(d.ecosystem, &d.name) {
+                            Ok((latest, repo, cached)) => {
+                                let tag = if cached { " [cached]" } else { "" };
+                                // Only a genuine increase is an update: a different
+                                // but older `latest` (a prerelease pin, or a
+                                // classifier-style version) must not suggest a
+                                // downgrade.
+                                if registry::version_gt(&latest, &d.current) {
+                                    if !quiet {
+                                        eprintln!(
+                                            "  [{k}/{total}] [{}] {}: {} -> {}{tag}",
+                                            d.ecosystem, d.name, d.current, latest
+                                        );
+                                    }
+                                    slot.lock().unwrap().push(Outdated {
+                                        ecosystem: d.ecosystem,
+                                        name: d.name.clone(),
+                                        current: d.current.clone(),
+                                        latest: latest.clone(),
+                                        repo,
+                                        bump: classify(&d.current, &latest),
+                                        changelog: None,
+                                        usage: usage_for(usage_ref, want_usage, d),
+                                    });
+                                } else if !quiet {
+                                    eprintln!(
+                                        "  [{k}/{total}] [{}] {}: {} (up to date){tag}",
+                                        d.ecosystem, d.name, d.current
+                                    );
+                                }
+                            }
+                            Err(e) => {
+                                errors_ref.fetch_add(1, Ordering::Relaxed);
+                                if !quiet {
+                                    eprintln!(
+                                        "  [{k}/{total}] [{}] {}: ERROR {e}",
+                                        d.ecosystem, d.name
+                                    );
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+        let mut v: Vec<Outdated> = slots
+            .into_iter()
+            .flat_map(|m| m.into_inner().unwrap())
+            .collect();
+        v.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
+        v
+    };
+    log(format!(
+        "      done: {} outdated, {} errors in {:.2}s",
+        outdated.len(),
+        errors.load(Ordering::Relaxed),
+        t.elapsed().as_secs_f64()
+    ));
 
     // Stage 4: changelogs for outdated deps.
     let t = Instant::now();
@@ -1148,6 +1201,66 @@ mod tests {
     use super::*;
     use crate::model::Vuln;
 
+    fn test_dep(ecosystem: &'static str, name: &str, indirect: bool) -> crate::model::Dep {
+        crate::model::Dep {
+            indirect,
+            ..dep(ecosystem, name)
+        }
+    }
+
+    #[test]
+    fn dep_priority_prefers_vulnerable_then_direct() {
+        let mut vulnerable = std::collections::HashSet::new();
+        vulnerable.insert(("cargo", "vuln".to_string(), "1.0.0".to_string()));
+        assert_eq!(
+            dep_priority(&test_dep("cargo", "vuln", true), &vulnerable),
+            2,
+            "a known advisory outranks everything, even for an indirect dep"
+        );
+        assert_eq!(
+            dep_priority(&test_dep("cargo", "plain", false), &vulnerable),
+            1,
+            "a direct dep without an advisory comes next"
+        );
+        assert_eq!(
+            dep_priority(&test_dep("go", "sub", true), &vulnerable),
+            0,
+            "an indirect, non-vulnerable dep comes last"
+        );
+    }
+
+    #[test]
+    fn plan_batches_orders_by_priority_within_host() {
+        let deps = vec![
+            test_dep("cargo", "a", false), // 0: direct
+            test_dep("cargo", "b", false), // 1: vulnerable
+            test_dep("cargo", "c", true),  // 2: indirect
+            test_dep("cargo", "d", false), // 3: vulnerable
+        ];
+        let priority = [1u8, 2, 0, 2];
+        let plan = plan_batches(&deps, 2, &priority);
+
+        // Every lookup is scheduled exactly once.
+        let mut all: Vec<usize> = plan.iter().flatten().copied().collect();
+        all.sort_unstable();
+        assert_eq!(all, vec![0, 1, 2, 3]);
+
+        // Highest priority first: the vulnerable deps lead the plan.
+        assert_eq!(&plan[0][..2], &[1, 3]);
+
+        // Within each batch priority never increases (queue order).
+        for batch in &plan {
+            let prios: Vec<u8> = batch.iter().map(|&i| priority[i]).collect();
+            assert!(
+                prios.windows(2).all(|w| w[0] >= w[1]),
+                "batch not priority-ordered: {prios:?}"
+            );
+        }
+
+        // Host affinity: one ecosystem keeps every batch on that host.
+        assert!(plan.iter().flatten().all(|&i| deps[i].ecosystem == "cargo"));
+    }
+
     #[test]
     fn audit_implies_security_for_the_scan() {
         assert!(!Options::default().security_enabled());
@@ -1496,7 +1609,7 @@ mod tests {
     #[test]
     fn batches_cover_every_dep_once() {
         let deps: Vec<_> = (0..50).map(|i| dep("cargo", &format!("c{i}"))).collect();
-        let plan = plan_batches(&deps, 4);
+        let plan = plan_batches(&deps, 4, &[]);
         assert_eq!(plan.len(), 4);
         let mut seen: Vec<usize> = plan.iter().flatten().copied().collect();
         seen.sort_unstable();
@@ -1515,7 +1628,7 @@ mod tests {
                 deps.push(dep(eco, &format!("{eco}{i}")));
             }
         }
-        let plan = plan_batches(&deps, 4);
+        let plan = plan_batches(&deps, 4, &[]);
         for batch in &plan {
             let ecos: std::collections::HashSet<&str> =
                 batch.iter().map(|&i| deps[i].ecosystem).collect();
@@ -1532,7 +1645,7 @@ mod tests {
     fn batches_stay_balanced_when_one_registry_dominates() {
         let mut deps: Vec<_> = (0..100).map(|i| dep("cargo", &format!("c{i}"))).collect();
         deps.push(dep("npm", "left-pad"));
-        let plan = plan_batches(&deps, 4);
+        let plan = plan_batches(&deps, 4, &[]);
         let target = deps.len().div_ceil(4);
         assert!(plan.iter().all(|b| !b.is_empty()));
         assert!(
@@ -1545,7 +1658,7 @@ mod tests {
 
     #[test]
     fn empty_scan_needs_no_batches() {
-        assert!(plan_batches(&[], 8).iter().all(|b| b.is_empty()));
+        assert!(plan_batches(&[], 8, &[]).iter().all(|b| b.is_empty()));
     }
 
     #[test]
@@ -1554,7 +1667,7 @@ mod tests {
         // sizes `[4, 1]` split four ways land `[2, 2, 1, 0]`.
         let mut deps: Vec<_> = (0..4).map(|i| dep("cargo", &format!("c{i}"))).collect();
         deps.push(dep("npm", "left-pad"));
-        let plan = plan_batches(&deps, 4);
+        let plan = plan_batches(&deps, 4, &[]);
         assert!(
             plan.iter().all(|b| !b.is_empty()),
             "every worker must get work: {:?}",
@@ -1568,7 +1681,7 @@ mod tests {
     #[test]
     fn zero_workers_is_treated_as_one() {
         let deps = vec![dep("cargo", "a"), dep("cargo", "b")];
-        let plan = plan_batches(&deps, 0);
+        let plan = plan_batches(&deps, 0, &[]);
         assert_eq!(plan.len(), 1);
         assert_eq!(plan[0].len(), 2);
     }
