@@ -444,7 +444,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                     } else {
                         Vec::new()
                     };
-                    findings.push(SecurityFinding {
+                    let mut finding = SecurityFinding {
                         ecosystem: eco,
                         name,
                         current: ver,
@@ -452,7 +452,10 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         vulns,
                         usage,
                         path,
-                    });
+                        risk: crate::model::Risk::default(),
+                    };
+                    finding.risk = crate::risk::assess(&finding);
+                    findings.push(finding);
                 }
                 security::Outcome::Vulns(_) => {
                     summary.safe += 1;
@@ -702,6 +705,11 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                             })
                             .unwrap_or_default(),
                         severity: x.get("severity").and_then(|s| s.as_str()).map(String::from),
+                        fixed: x.get("fixed").and_then(|s| s.as_str()).map(String::from),
+                        published: x
+                            .get("published")
+                            .and_then(|s| s.as_str())
+                            .map(String::from),
                     })
                 })
                 .collect::<Option<Vec<_>>>()?;
@@ -729,6 +737,27 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                         .collect()
                 })
                 .unwrap_or_default();
+            let risk = f
+                .get("risk")
+                .map(|r| crate::model::Risk {
+                    score: r.get("score").and_then(|x| x.as_u64()).unwrap_or(0) as u8,
+                    level: match r.get("level").and_then(|x| x.as_str()) {
+                        Some("critical") => "critical",
+                        Some("high") => "high",
+                        Some("medium") => "medium",
+                        _ => "low",
+                    },
+                    factors: r
+                        .get("factors")
+                        .and_then(|a| a.as_array())
+                        .map(|a| {
+                            a.iter()
+                                .filter_map(|y| y.as_str().map(String::from))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                })
+                .unwrap_or_default();
             Some(SecurityFinding {
                 ecosystem: eco(f.get("ecosystem")?)?,
                 name: f.get("name")?.as_str()?.to_string(),
@@ -737,6 +766,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                 vulns,
                 usage,
                 path,
+                risk,
             })
         })
         .collect::<Option<Vec<_>>>()?;
@@ -846,6 +876,11 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "files": u.files,
             })),
             "path": f.path,
+            "risk": {
+                "score": f.risk.score,
+                "level": f.risk.level,
+                "factors": f.risk.factors,
+            },
             "vulns": f.vulns.iter().map(|v| serde_json::json!({
                 "fingerprint": crate::delta::vuln_fingerprint(f.ecosystem, &f.name, v),
                 "id": v.id,
@@ -971,8 +1006,8 @@ pub fn to_text(report: &Report) -> String {
             String::new()
         };
         out.push_str(&format!(
-            "  SECURITY [{}] {} {}{}{}{}\n",
-            f.ecosystem, f.name, f.current, tag, usage, via
+            "  SECURITY [{}] {} {}{}{}{} risk {} {}\n",
+            f.ecosystem, f.name, f.current, tag, usage, via, f.risk.level, f.risk.score
         ));
         for v in &f.vulns {
             let sev = v.severity.as_deref().unwrap_or("");
@@ -1117,11 +1152,14 @@ mod tests {
             indirect: false,
             usage: None,
             path: Vec::new(),
+            risk: crate::model::Risk::default(),
             vulns: vec![Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "`demo` is unmaintained".to_string(),
                 aliases: vec![],
                 severity: None,
+                fixed: None,
+                published: None,
             }],
         }];
         let text = to_text(&report);
@@ -1179,11 +1217,14 @@ mod tests {
                 indirect: true,
                 usage: None,
                 path: Vec::new(),
+                risk: crate::model::Risk::default(),
                 vulns: vec![Vuln {
                     id: "RUSTSEC-1".to_string(),
                     summary: "bad".to_string(),
                     aliases: vec![],
                     severity: Some("HIGH".to_string()),
+                    fixed: None,
+                    published: None,
                 }],
             }],
             errors: 0,
@@ -1230,11 +1271,14 @@ mod tests {
             indirect: false,
             usage,
             path: Vec::new(),
+            risk: crate::model::Risk::default(),
             vulns: vec![Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "bad".to_string(),
                 aliases: vec![],
                 severity: Some("HIGH".to_string()),
+                fixed: None,
+                published: None,
             }],
         };
         let mut report = Report {
@@ -1260,9 +1304,19 @@ mod tests {
             audit: None,
         };
         report.security[0].path = vec!["reqwest".to_string(), "h2".to_string()];
+        report.security[0].risk = crate::risk::assess(&report.security[0]);
         let j = to_json(&report);
         assert_eq!(j["security"][0]["path"][0], "reqwest");
         assert_eq!(j["security"][0]["path"][1], "h2");
+        assert_eq!(j["security"][0]["risk"]["level"], "high");
+        assert_eq!(j["security"][0]["risk"]["score"], 65);
+        assert!(
+            j["security"][0]["risk"]["factors"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|f| f.as_str().unwrap_or("").contains("production code"))
+        );
         assert_eq!(j["security"][0]["usage"]["references"], 3);
         assert_eq!(j["security"][0]["usage"]["files"][0], "src/a.rs");
         assert_eq!(j["security"][1]["usage"]["references"], 0);
@@ -1277,6 +1331,7 @@ mod tests {
             back.security[0].path,
             vec!["reqwest".to_string(), "h2".to_string()]
         );
+        assert_eq!(back.security[0].risk, report.security[0].risk);
 
         let t = to_text(&report);
         assert!(
@@ -1285,6 +1340,7 @@ mod tests {
         );
         assert!(t.contains("SECURITY [cargo] dead 1.0.0 (unused)"), "{t}");
         assert!(t.contains(" via reqwest"), "{t}");
+        assert!(t.contains("risk high 65"), "{t}");
     }
 
     #[test]

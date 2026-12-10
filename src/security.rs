@@ -74,6 +74,17 @@ fn canonical_key(v: &Value) -> Option<String> {
     Some(id)
 }
 
+fn fixed_version(v: &Value) -> Option<String> {
+    v.get("affected")?.as_array()?.iter().find_map(|a| {
+        a.get("ranges")?.as_array()?.iter().find_map(|r| {
+            r.get("events")?
+                .as_array()?
+                .iter()
+                .find_map(|e| e.get("fixed").and_then(|x| x.as_str()).map(String::from))
+        })
+    })
+}
+
 fn parse_vuln(v: &Value) -> Option<Vuln> {
     let id = v.get("id")?.as_str()?.to_string();
     let summary = v
@@ -96,11 +107,18 @@ fn parse_vuln(v: &Value) -> Option<Vuln> {
         .and_then(|d| d.get("severity"))
         .and_then(|x| x.as_str())
         .map(String::from);
+    let published = v
+        .get("published")
+        .and_then(|x| x.as_str())
+        .or_else(|| v.get("modified").and_then(|x| x.as_str()))
+        .map(String::from);
     Some(Vuln {
         id,
         summary,
         aliases,
         severity,
+        fixed: fixed_version(v),
+        published,
     })
 }
 
@@ -403,7 +421,23 @@ mod tests {
         assert_eq!(parsed.summary, "bad");
         assert_eq!(parsed.aliases, vec!["CVE-1".to_string()]);
         assert_eq!(parsed.severity.as_deref(), Some("HIGH"));
+        assert_eq!(parsed.fixed, None);
+        assert_eq!(parsed.published, None);
         assert!(parse_vuln(&serde_json::json!({})).is_none());
+    }
+
+    #[test]
+    fn vuln_keeps_fixed_version_and_publish_date() {
+        let v = serde_json::json!({
+            "id": "GHSA-f",
+            "published": "2021-05-08T00:00:00Z",
+            "affected": [{
+                "ranges": [{ "events": [{ "introduced": "0" }, { "fixed": "1.2.3" }] }]
+            }]
+        });
+        let parsed = parse_vuln(&v).unwrap();
+        assert_eq!(parsed.fixed.as_deref(), Some("1.2.3"));
+        assert_eq!(parsed.published.as_deref(), Some("2021-05-08T00:00:00Z"));
     }
 
     #[test]
@@ -423,6 +457,8 @@ mod tests {
             summary: String::new(),
             aliases: vec!["CVE-2020-1".into()],
             severity: None,
+            fixed: None,
+            published: None,
         };
         assert_eq!(canonical_key_of(&v), "CVE-2020-1");
     }
@@ -434,18 +470,24 @@ mod tests {
             summary: String::new(),
             aliases: vec!["CVE-1".into()],
             severity: None,
+            fixed: None,
+            published: None,
         };
         let b = Vuln {
             id: "GHSA-a".into(),
             summary: String::new(),
             aliases: vec!["CVE-1".into()],
             severity: None,
+            fixed: None,
+            published: None,
         };
         let c = Vuln {
             id: "GHSA-c".into(),
             summary: String::new(),
             aliases: vec![],
             severity: None,
+            fixed: None,
+            published: None,
         };
         let out = dedupe(vec![a, b, c]);
         let ids: Vec<&str> = out.iter().map(|v| v.id.as_str()).collect();

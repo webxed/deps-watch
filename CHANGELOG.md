@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.72.0 - 2026-12-10
+Security findings carry an explainable risk score.
+
+- Every finding gets `risk: { score, level, factors }`, a 0–100 value summed
+  from severity, direct/transitive exposure, source usage (production vs
+  tests/unused), fix availability, advisory age and the number of advisories.
+  Each contribution is named in `factors`, so a high score is always traceable.
+  Text output appends `risk <level> <score>` to the SECURITY line.
+- Advisory details now keep the first fixed version
+  (`affected[].ranges[].events[].fixed`) and publish date (`published`, falling
+  back to `modified`); both feed the score.
+
 ## 1.71.0 - 2026-12-10
 Transitive advisories show how they are reached.
 

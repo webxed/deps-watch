@@ -203,11 +203,14 @@ mod tests {
             indirect: false,
             usage: None,
             path: Vec::new(),
+            risk: crate::model::Risk::default(),
             vulns: vec![Vuln {
                 id: id.to_string(),
                 summary: "x".to_string(),
                 aliases: vec![],
                 severity: None,
+                fixed: None,
+                published: None,
             }],
         }
     }

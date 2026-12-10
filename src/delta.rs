@@ -154,6 +154,8 @@ mod tests {
             summary: String::new(),
             aliases: vec![alias.to_string()],
             severity: None,
+            fixed: None,
+            published: None,
         }
     }
 
@@ -165,6 +167,7 @@ mod tests {
             indirect: false,
             usage: None,
             path: Vec::new(),
+            risk: crate::model::Risk::default(),
             vulns,
         }
     }

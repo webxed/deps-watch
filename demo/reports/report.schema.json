@@ -122,6 +122,21 @@
             "description": "Best-effort dependency chain from a direct dep to this transitive one (Cargo only). Empty for direct deps.",
             "items": { "type": "string" }
           },
+          "risk": {
+            "type": "object",
+            "description": "Explainable risk score: a plain sum of the named factors, so a high score is always traceable to its inputs.",
+            "additionalProperties": false,
+            "required": ["score", "level", "factors"],
+            "properties": {
+              "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+              "factors": {
+                "type": "array",
+                "description": "Every counted contribution, e.g. 'critical severity (+40)'.",
+                "items": { "type": "string" }
+              }
+            }
+          },
           "waived": { "type": "boolean", "description": "Present and true when every advisory on this package is under an active waiver" },
           "waiver_reason": { "type": ["string", "null"], "description": "Reason from the first active waiver" },
           "vulns": {

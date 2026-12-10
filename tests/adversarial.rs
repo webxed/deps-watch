@@ -154,6 +154,8 @@ fn fingerprint_handles_unicode() {
         summary: String::new(),
         aliases: vec!["CVE-😀".to_string()],
         severity: None,
+        fixed: None,
+        published: None,
     };
     let fp = deps_watch::delta::vuln_fingerprint("npm", "pkg-ü", &v);
     assert!(fp.starts_with("npm:"), "unexpected fingerprint: {fp}");

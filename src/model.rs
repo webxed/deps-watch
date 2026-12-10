@@ -48,6 +48,36 @@ pub struct Vuln {
     pub summary: String,
     pub aliases: Vec<String>,
     pub severity: Option<String>,
+    /// First fixed version named by the advisory (`affected.ranges.events.fixed`).
+    /// `None` when the feed lists no fix.
+    pub fixed: Option<String>,
+    /// Publication time of the advisory (OSV `published`, else `modified`).
+    /// Kept as the raw timestamp; the risk assessor turns it into an age.
+    pub published: Option<String>,
+}
+
+/// Explainable risk assessment for one security finding.
+///
+/// The score is the sum of the named factors, so a high score is never
+/// mysterious: `factors` lists every contribution that was counted.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Risk {
+    /// 0–100.
+    pub score: u8,
+    /// `critical`, `high`, `medium` or `low`.
+    pub level: &'static str,
+    /// Human-readable contributions, e.g. `"critical severity (+40)"`.
+    pub factors: Vec<String>,
+}
+
+impl Default for Risk {
+    fn default() -> Self {
+        Risk {
+            score: 0,
+            level: "low",
+            factors: Vec::new(),
+        }
+    }
 }
 
 /// A direct dependency that is declared but never referenced in the source.
@@ -73,6 +103,9 @@ pub struct SecurityFinding {
     /// (`["reqwest", "h2"]`). Empty for direct deps or ecosystems without a
     /// usable lockfile graph.
     pub path: Vec<String>,
+    /// Explainable risk score derived from severity, direct/transitive exposure,
+    /// usage, fix availability, advisory age and production reachability.
+    pub risk: Risk,
 }
 
 #[cfg(test)]

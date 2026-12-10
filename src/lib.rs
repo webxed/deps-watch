@@ -29,6 +29,7 @@ pub mod pin;
 pub mod policy;
 pub mod portfolio;
 pub mod registry;
+pub mod risk;
 pub mod scan;
 pub mod security;
 pub mod skill;

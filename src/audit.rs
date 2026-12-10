@@ -582,6 +582,8 @@ mod tests {
             summary: summary.to_string(),
             aliases: vec![],
             severity: None,
+            fixed: None,
+            published: None,
         }
     }
 
@@ -611,6 +613,7 @@ mod tests {
             indirect: false,
             usage: None,
             path: Vec::new(),
+            risk: crate::model::Risk::default(),
             vulns: vec![vuln("Heap buffer overflow"), vuln("`demo` is unmaintained")],
         }];
         let findings = advisory_findings(&security);

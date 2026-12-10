@@ -1174,11 +1174,14 @@ mod tests {
                 indirect: false,
                 usage: None,
                 path: Vec::new(),
+                risk: crate::model::Risk::default(),
                 vulns: vec![Vuln {
                     id: "GHSA-a".to_string(),
                     summary: "bad thing".to_string(),
                     aliases: vec![],
                     severity: Some("HIGH".to_string()),
+                    fixed: None,
+                    published: None,
                 }],
             }],
             errors: 0,
@@ -1623,11 +1626,14 @@ mod tests {
             indirect: false,
             usage: None,
             path: Vec::new(),
+            risk: crate::model::Risk::default(),
             vulns: vec![crate::model::Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "`u` is unmaintained".to_string(),
                 aliases: vec![],
                 severity: None,
+                fixed: None,
+                published: None,
             }],
         });
         let doc = html(
