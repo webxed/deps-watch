@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.89.0 - 2026-12-10
+Metrics can be exported as OTLP/JSON for OpenTelemetry collectors.
+
+- `--metrics-format otel` (alias `otlp`) makes `--metrics-file`/`--metrics-push`
+  emit an OTLP/HTTP `ExportMetricsServiceRequest` payload with
+  `application/json` content type, instead of the default Prometheus text.
+- The OTel payload mirrors every Prometheus series: report fields are gauges,
+  the process-wide lookup counters are cumulative monotonic sums, and metric
+  names and labels are identical so both encodings describe the same data.
+- `prometheus`/`prom` stays the default, so existing pipelines are unchanged.
+
 ## 1.88.0 - 2026-12-10
 Policy gates can be set in `.deps-watch.toml`.
 

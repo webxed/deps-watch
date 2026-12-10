@@ -1,9 +1,11 @@
-//! Prometheus / OpenMetrics text exposition for a scan report.
+//! Metrics exposition for a scan report.
 //!
-//! The output is the plain text format understood by Prometheus, Pushgateway
-//! and VictoriaMetrics (`/api/v1/import/prometheus`). Report fields are gauges:
-//! a report is a single snapshot. The lookup counters below are process-wide
-//! and cumulative, so they are exported as Prometheus counters.
+//! [`exposition`] renders the Prometheus / OpenMetrics text format understood
+//! by Prometheus, Pushgateway and VictoriaMetrics
+//! (`/api/v1/import/prometheus`). [`otel`] renders the same series as OTLP/HTTP
+//! JSON (`ExportMetricsServiceRequest`). Report fields are gauges: a report is a
+//! single snapshot. The lookup counters below are process-wide and cumulative,
+//! so they are exported as counters / monotonic sums.
 
 use crate::scan::Report;
 use std::collections::BTreeMap;
@@ -436,6 +438,291 @@ fn exposition_lookup_counters(out: &mut String) {
     }
 }
 
+fn otel_attributes(pairs: &[(&str, &str)]) -> Vec<serde_json::Value> {
+    pairs
+        .iter()
+        .map(|(key, value)| {
+            serde_json::json!({
+                "key": *key,
+                "value": { "stringValue": *value },
+            })
+        })
+        .collect()
+}
+
+fn otel_point(pairs: &[(&str, &str)], value: String) -> serde_json::Value {
+    serde_json::json!({
+        "asInt": value,
+        "attributes": otel_attributes(pairs),
+    })
+}
+
+fn otel_double_point(pairs: &[(&str, &str)], value: f64) -> serde_json::Value {
+    serde_json::json!({
+        "asDouble": value,
+        "attributes": otel_attributes(pairs),
+    })
+}
+
+fn otel_gauge(name: &str, help: &str, points: Vec<serde_json::Value>) -> serde_json::Value {
+    serde_json::json!({
+        "name": name,
+        "description": help,
+        "unit": "1",
+        "gauge": { "dataPoints": points },
+    })
+}
+
+fn otel_sum(name: &str, help: &str, points: Vec<serde_json::Value>) -> serde_json::Value {
+    serde_json::json!({
+        "name": name,
+        "description": help,
+        "unit": "1",
+        "sum": {
+            "dataPoints": points,
+            "aggregationTemporality": 2,
+            "isMonotonic": true,
+        },
+    })
+}
+
+/// Render the report's series as an OTLP/HTTP JSON payload.
+///
+/// The metric names, labels and values match [`exposition`] so an OTLP backend
+/// sees the same series as a Prometheus scrape. Report fields become gauges;
+/// the process-wide lookup counters become cumulative monotonic sums.
+pub fn otel(report: &Report, project: &str, duration_secs: f64) -> String {
+    let mut metrics: Vec<serde_json::Value> = Vec::new();
+
+    metrics.push(otel_gauge(
+        "deps_watch_dependencies_total",
+        "Direct dependencies scanned.",
+        vec![otel_point(
+            &[("project", project)],
+            report.total.to_string(),
+        )],
+    ));
+
+    metrics.push(otel_gauge(
+        "deps_watch_outdated_total",
+        "Direct dependencies with a newer version.",
+        vec![otel_point(
+            &[("project", project)],
+            report.outdated.len().to_string(),
+        )],
+    ));
+
+    let mut by_bump: BTreeMap<(String, String), usize> = BTreeMap::new();
+    for dep in &report.outdated {
+        let bump = dep.bump.map(|b| b.as_str()).unwrap_or("unknown");
+        *by_bump
+            .entry((dep.ecosystem.to_string(), bump.to_string()))
+            .or_default() += 1;
+    }
+    if !by_bump.is_empty() {
+        let points = by_bump
+            .iter()
+            .map(|((ecosystem, bump), value)| {
+                otel_point(
+                    &[
+                        ("project", project),
+                        ("ecosystem", ecosystem.as_str()),
+                        ("bump", bump.as_str()),
+                    ],
+                    value.to_string(),
+                )
+            })
+            .collect();
+        metrics.push(otel_gauge(
+            "deps_watch_outdated_by_bump_total",
+            "Outdated dependencies by ecosystem and bump kind.",
+            points,
+        ));
+    }
+
+    let mut advisories: BTreeMap<(String, &'static str), usize> = BTreeMap::new();
+    for finding in &report.security {
+        for vuln in &finding.vulns {
+            *advisories
+                .entry((
+                    finding.ecosystem.to_string(),
+                    severity_bucket(vuln.severity.as_deref()),
+                ))
+                .or_default() += 1;
+        }
+    }
+    if !advisories.is_empty() {
+        let points = advisories
+            .iter()
+            .map(|((ecosystem, severity), value)| {
+                otel_point(
+                    &[
+                        ("project", project),
+                        ("ecosystem", ecosystem.as_str()),
+                        ("severity", *severity),
+                    ],
+                    value.to_string(),
+                )
+            })
+            .collect();
+        metrics.push(otel_gauge(
+            "deps_watch_advisories_total",
+            "Security advisories by ecosystem and severity.",
+            points,
+        ));
+    }
+
+    if let Some(audit) = &report.audit {
+        let mut kinds: BTreeMap<(String, &'static str), usize> = BTreeMap::new();
+        for finding in &audit.findings {
+            *kinds
+                .entry((finding.ecosystem.to_string(), finding.kind.as_str()))
+                .or_default() += 1;
+        }
+        if !kinds.is_empty() {
+            let points = kinds
+                .iter()
+                .map(|((ecosystem, kind), value)| {
+                    otel_point(
+                        &[
+                            ("project", project),
+                            ("ecosystem", ecosystem.as_str()),
+                            ("kind", *kind),
+                        ],
+                        value.to_string(),
+                    )
+                })
+                .collect();
+            metrics.push(otel_gauge(
+                "deps_watch_audit_findings_total",
+                "Consolidated audit findings by ecosystem and kind.",
+                points,
+            ));
+        }
+    }
+
+    metrics.push(otel_gauge(
+        "deps_watch_scan_errors_total",
+        "Lookup failures by kind.",
+        vec![
+            otel_point(
+                &[("project", project), ("kind", "registry")],
+                report.errors.to_string(),
+            ),
+            otel_point(
+                &[("project", project), ("kind", "security")],
+                report.security_errors.to_string(),
+            ),
+        ],
+    ));
+
+    metrics.push(otel_gauge(
+        "deps_watch_scan_timed_out",
+        "1 when the scan hit its deadline.",
+        vec![otel_point(
+            &[("project", project)],
+            if report.timed_out { "1" } else { "0" }.to_string(),
+        )],
+    ));
+
+    metrics.push(serde_json::json!({
+        "name": "deps_watch_scan_duration_seconds",
+        "description": "Wall-clock scan duration in seconds.",
+        "unit": "s",
+        "gauge": {
+            "dataPoints": [otel_double_point(&[("project", project)], duration_secs)],
+        },
+    }));
+
+    let val = |counter: &AtomicU64| counter.load(Ordering::Relaxed).to_string();
+    metrics.push(otel_sum(
+        "deps_watch_http_requests_total",
+        "HTTP requests issued, including revalidations.",
+        vec![otel_point(&[], val(&LOOKUPS.requests))],
+    ));
+    metrics.push(otel_sum(
+        "deps_watch_http_revalidated_total",
+        "Replies answered `304 Not Modified`.",
+        vec![otel_point(&[], val(&LOOKUPS.revalidated))],
+    ));
+    metrics.push(otel_sum(
+        "deps_watch_http_body_cache_hits_total",
+        "Bodies served from the on-disk HTTP cache.",
+        vec![otel_point(&[], val(&LOOKUPS.body_cache_hits))],
+    ));
+    metrics.push(otel_sum(
+        "deps_watch_lookup_coalesced_total",
+        "Callers that shared another caller's in-flight lookup.",
+        vec![otel_point(&[], val(&LOOKUPS.coalesced))],
+    ));
+    metrics.push(otel_sum(
+        "deps_watch_lookup_registry_cache_hits_total",
+        "Registry lookups answered from the TTL cache.",
+        vec![otel_point(&[], val(&LOOKUPS.registry_cache_hits))],
+    ));
+    metrics.push(otel_sum(
+        "deps_watch_http_body_bytes_total",
+        "Response body bytes received.",
+        vec![otel_point(&[], val(&LOOKUPS.body_bytes))],
+    ));
+    metrics.push(otel_sum(
+        "deps_watch_scan_batches_total",
+        "Non-empty worker batches the registry stage was planned into.",
+        vec![otel_point(&[], val(&LOOKUPS.batches))],
+    ));
+    metrics.push(otel_sum(
+        "deps_watch_scan_batched_dependencies_total",
+        "Dependencies distributed across those batches.",
+        vec![otel_point(&[], val(&LOOKUPS.batched))],
+    ));
+
+    let hosts: Vec<(String, HostStat)> = HOST_STATS
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|(host, stat)| (host.clone(), *stat))
+        .collect();
+    if !hosts.is_empty() {
+        let requests = hosts
+            .iter()
+            .map(|(host, stat)| otel_point(&[("host", host.as_str())], stat.requests.to_string()))
+            .collect();
+        metrics.push(otel_sum(
+            "deps_watch_http_requests_by_host_total",
+            "HTTP requests by host.",
+            requests,
+        ));
+        let micros = hosts
+            .iter()
+            .map(|(host, stat)| otel_point(&[("host", host.as_str())], stat.micros.to_string()))
+            .collect();
+        metrics.push(otel_sum(
+            "deps_watch_http_request_micros_by_host_total",
+            "Microseconds spent waiting for replies, by host.",
+            micros,
+        ));
+    }
+
+    let payload = serde_json::json!({
+        "resourceMetrics": [{
+            "resource": {
+                "attributes": [{
+                    "key": "service.name",
+                    "value": { "stringValue": "deps-watch" },
+                }],
+            },
+            "scopeMetrics": [{
+                "scope": {
+                    "name": "deps-watch",
+                    "version": env!("CARGO_PKG_VERSION"),
+                },
+                "metrics": metrics,
+            }],
+        }],
+    });
+    serde_json::to_string_pretty(&payload).unwrap_or_else(|_| "{}".to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -569,5 +856,66 @@ mod tests {
         ] {
             assert!(text.contains(needle), "missing `{needle}` in:\n{text}");
         }
+    }
+
+    fn find_metric<'a>(metrics: &'a serde_json::Value, name: &str) -> &'a serde_json::Value {
+        metrics
+            .as_array()
+            .expect("metrics array")
+            .iter()
+            .find(|metric| metric["name"].as_str() == Some(name))
+            .unwrap_or_else(|| panic!("metric `{name}` not found"))
+    }
+
+    #[test]
+    fn otel_renders_valid_json_with_matching_series() {
+        let text = otel(&report(), "demo", 0.5);
+        assert!(
+            !text.contains('@'),
+            "unexpected `@` in OTel payload:\n{text}"
+        );
+        let value: serde_json::Value = serde_json::from_str(&text).expect("valid JSON");
+        let metrics = &value["resourceMetrics"][0]["scopeMetrics"][0]["metrics"];
+
+        let service =
+            &value["resourceMetrics"][0]["resource"]["attributes"][0]["value"]["stringValue"];
+        assert_eq!(service.as_str(), Some("deps-watch"));
+
+        let dependencies = find_metric(metrics, "deps_watch_dependencies_total");
+        let point = &dependencies["gauge"]["dataPoints"][0];
+        assert_eq!(point["asInt"].as_str(), Some("3"));
+        assert_eq!(
+            point["attributes"][0]["value"]["stringValue"].as_str(),
+            Some("demo")
+        );
+
+        let duration = find_metric(metrics, "deps_watch_scan_duration_seconds");
+        assert_eq!(
+            duration["gauge"]["dataPoints"][0]["asDouble"].as_f64(),
+            Some(0.5)
+        );
+
+        let advisories = find_metric(metrics, "deps_watch_advisories_total");
+        assert_eq!(
+            advisories["gauge"]["dataPoints"][0]["asInt"].as_str(),
+            Some("1")
+        );
+    }
+
+    #[test]
+    fn otel_lookup_counters_are_monotonic_sums() {
+        note_request("otel-test.invalid", 1_000);
+        let text = otel(&report(), "demo", 0.5);
+        let value: serde_json::Value = serde_json::from_str(&text).expect("valid JSON");
+        let metrics = &value["resourceMetrics"][0]["scopeMetrics"][0]["metrics"];
+
+        let requests = find_metric(metrics, "deps_watch_http_requests_total");
+        let sum = &requests["sum"];
+        assert_eq!(sum["aggregationTemporality"].as_i64(), Some(2));
+        assert_eq!(sum["isMonotonic"].as_bool(), Some(true));
+        assert!(sum["dataPoints"][0]["asInt"].is_string());
+
+        let host = find_metric(metrics, "deps_watch_http_requests_by_host_total");
+        assert_eq!(host["sum"]["isMonotonic"].as_bool(), Some(true));
     }
 }

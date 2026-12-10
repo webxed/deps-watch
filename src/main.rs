@@ -87,9 +87,11 @@ OPTIONS
                        with --transitive: check the whole lockfile graph too
   --deny-license LIST  with --audit: flag licenses matching LIST (comma-separated)
   --fail-on-audit      exit 4 when --audit reports any finding
-  --metrics-file FILE  write a Prometheus exposition file (node_exporter textfile)
+  --metrics-file FILE  write a metrics exposition file (node_exporter textfile)
   --metrics-push URL   POST the exposition to a Pushgateway / VictoriaMetrics URL
   --metrics-label NAME value of the `project` metric label (default: basename)
+  --metrics-format FMT metrics encoding for --metrics-file/push: prometheus
+                       (default) or otel (OTLP/JSON)
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
   --fail-on-new        exit 4 when --baseline reports new findings
   --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
@@ -1807,6 +1809,7 @@ fn main() {
         "--metrics-file",
         "--metrics-push",
         "--metrics-label",
+        "--metrics-format",
         "--max-major",
     ];
     let mut expanded: Vec<String> = Vec::with_capacity(args.len());
@@ -1869,6 +1872,7 @@ fn main() {
     let mut metrics_file: Option<String> = None;
     let mut metrics_push: Option<String> = None;
     let mut metrics_label: Option<String> = None;
+    let mut metrics_format: Option<String> = None;
     let mut host_gap_ms: Option<u64> = None;
     let mut no_discover_mirrors = false;
     let mut no_mirrors_set = false;
@@ -2049,6 +2053,10 @@ fn main() {
             "--metrics-label" => match next_value(&args, &mut i) {
                 Some(v) => metrics_label = Some(v.to_string()),
                 None => eprintln!("hint: --metrics-label expects a name; ignoring"),
+            },
+            "--metrics-format" => match next_value(&args, &mut i) {
+                Some(v) => metrics_format = Some(v.to_string()),
+                None => eprintln!("hint: --metrics-format expects prometheus or otel; ignoring"),
             },
             "--fail-on-severity" => match next_value(&args, &mut i) {
                 Some(v) => match deps_watch::policy::Severity::parse(v) {
@@ -2433,7 +2441,20 @@ fn main() {
                 .map(|name| name.to_string_lossy().into_owned())
                 .unwrap_or_else(|| project.clone())
         });
-        let body = deps_watch::metrics::exposition(&report, &label, scan_elapsed.as_secs_f64());
+        let (body, content_type) = match metrics_format.as_deref() {
+            None | Some("prometheus") | Some("prom") => (
+                deps_watch::metrics::exposition(&report, &label, scan_elapsed.as_secs_f64()),
+                "text/plain; version=0.0.4",
+            ),
+            Some("otel") | Some("otlp") => (
+                deps_watch::metrics::otel(&report, &label, scan_elapsed.as_secs_f64()),
+                "application/json",
+            ),
+            Some(other) => {
+                eprintln!("hint: unknown --metrics-format `{other}`; use prometheus or otel");
+                std::process::exit(2);
+            }
+        };
         if let Some(path) = metrics_file.as_deref() {
             match write_atomic(path, &body) {
                 Ok(()) => {
@@ -2445,7 +2466,7 @@ fn main() {
             }
         }
         if let Some(url) = metrics_push.as_deref() {
-            match deps_watch::http::post_url(url, "text/plain; version=0.0.4", &body) {
+            match deps_watch::http::post_url(url, content_type, &body) {
                 Ok(_) => {
                     if !quiet {
                         eprintln!("metrics: pushed to {url}");
