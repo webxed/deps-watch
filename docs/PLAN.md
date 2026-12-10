@@ -148,7 +148,8 @@
   → `security_summary` в отчёте (1.69.0).
 - [x] Добавить `--fail-on-unknown` и понятную политику для частично завершённых проверок.
   → `--fail-on-unknown` (exit 4), 1.69.0.
-- [ ] Показывать dependency path и usage-контекст для advisory.
+- [x] Показывать usage-контекст для advisory (прямые deps, `--usage`) → 1.70.0.
+- [ ] Показывать dependency path (цепочку direct → transitive) для advisory.
 - [ ] Добавить объяснимый risk score: severity, direct/transitive, usage, наличие fix,
   возраст finding и доступность production-кода.
 - [ ] Добавить provenance: registry/source, смена источника относительно baseline и
