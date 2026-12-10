@@ -1,22 +1,22 @@
 # STATE: deps-watch-rs (2026-12-10)
 
 ## Сводка
-- Сделано: 1.72.0 — объяснимый `risk` score на каждой security-находке (score/level/factors).
-- Версия 1.72.0; `fmt`/`clippy`/370 тестов/`doc` — зелёные, дерево чистое.
-- HEAD: `54bc393` (`feat: score security risk explainably`).
-- Следующий шаг: provenance (registry/source, смена источника к baseline, checksum).
+- Сделано: 1.73.0 — provenance пакета (`source`/`checksum` из `Cargo.lock`, флаг смены источника к baseline); этап 2 «надёжность security» закрыт.
+- Версия 1.73.0; `fmt`/`clippy`/372 теста/`doc` — зелёные, дерево чистое.
+- HEAD: `ca9c8e8` (`feat: record package provenance`).
+- Следующий шаг: этап 3 — MCP (cancellation/progress, structured content, resources, tools, prompt).
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.72.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+CLI+MCP. Линия 1.73.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
 условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
 (1.66.0), per-host AIMD-конкурентность (1.67.0), метрики (1.68.0), затем
-багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Этап 2 «надёжность security»:
-явные security-состояния (1.69.0), usage-контекст (1.70.0), dependency path
-(1.71.0) и объяснимый risk score (1.72.0).
+багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Этап 2 «надёжность security»
+закрыт полностью: явные security-состояния (1.69.0), usage-контекст (1.70.0),
+dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (1.73.0).
 
 ## Текущая фаза
-Версия 1.72.0, всё закоммичено (1.64.0 → 1.72.0).
+Версия 1.73.0, всё закоммичено (1.64.0 → 1.73.0).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -57,13 +57,19 @@ CLI+MCP. Линия 1.72.0: этап 1 плана «ускорение» зак�
   critical ≥70, high ≥45, medium ≥25, иначе low. `Vuln` теперь хранит первый
   `fixed` (`affected[].ranges[].events[].fixed`) и `published`. Текст:
   ` risk <level> <score>`.
-- `Cargo.toml`/lock → 1.72.0; CHANGELOG 1.68.1–1.72.0.
+- `SecurityFinding.provenance` (1.73.0) — `Provenance { source, checksum, changed }`
+  на cargo-находках из `Cargo.lock` (`manifest::cargo_provenance`): `source`
+  нормализуется (`crates.io`/registry URL/`sparse+`/`git <url>`/`local`), `checksum`
+  из lock, `changed` — флаг смены `(ecosystem,name,version)` источника против baseline
+  (`delta::mark_source_changes`). Cargo-only, `null` без lock или не-cargo. Текст:
+  ` (source changed)`.
+- `Cargo.toml`/lock → 1.73.0; CHANGELOG 1.68.1–1.73.0.
 - Аудит 2026-12-10 закрыт: `0d1304c` (AUD-002, AIMD на transport errors),
   `5edff1b` (AUD-003, нет пустых воркеров), `085a192` (AUD-004, trim summary +
   6 demo-строк).
-- `docs/PLAN.md`: этап 1 закрыт полностью; в этапе 2 закрыты пункты
-  «явные security-состояния», `--fail-on-unknown`, usage-контекст, dependency path
-  и risk score.
+- `docs/PLAN.md`: этап 1 закрыт полностью; этап 2 закрыт полностью
+  («явные security-состояния», `--fail-on-unknown`, usage-контекст, dependency path,
+  risk score, provenance).
 
 ## Принятые решения
 - Условный кэш не имеет собственного окна свежести: тело всегда перепроверяется,
@@ -80,7 +86,7 @@ CLI+MCP. Линия 1.72.0: этап 1 плана «ускорение» зак�
 - `--fail-on-severity`: `low|moderate|high|critical`; waived findings гейт не валят.
 
 ## Проверено
-- `cargo test --all-targets --all-features --locked` → 370 lib-тестов + integration,
+- `cargo test --all-targets --all-features --locked` → 372 lib-теста + integration,
   exit 0; `cargo clippy --all-targets --all-features --locked -- -D warnings` → exit 0;
   `cargo fmt --all -- --check` → exit 0; `cargo doc --no-deps` → exit 0.
 - 1.68.1: `transport_failure_halves_the_gate_to_one_and_recovers` — лимит делится
@@ -104,6 +110,10 @@ CLI+MCP. Линия 1.72.0: этап 1 плана «ускорение» зак�
   `test_only_usage_weighs_less_than_production`, `date_parsing_round_trips_known_days`;
   `security.rs` — `vuln_keeps_fixed_version_and_publish_date`; scan-тест проверяет
   `risk` в JSON/roundtrip и `risk high 65` в тексте.
+- 1.73.0: `cargo_provenance_reads_source_and_checksum` (source+checksum из
+  `Cargo.lock`, git-источник), `source_change_is_flagged_against_baseline` (флаг
+  `changed` при смене источника того же `(eco,name,version)`); scan-тест проверяет
+  `provenance` в JSON/roundtrip и ` (source changed)` в тексте.
 - 1.67.0: юнит-тесты AIMD-гейта (halving/growth, полный гейт блокирует до
   освобождения слота, рост ограничен сверху) — зелёные.
 - 1.66.0: юнит-тесты `plan_batches` (покрытие без потерь/дублей, одна экосистема
@@ -116,8 +126,10 @@ CLI+MCP. Линия 1.72.0: этап 1 плана «ускорение» зак�
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
 
 ## Следующий шаг
-1. Этап 2 плана: provenance (registry/source, смена источника к baseline, checksum).
-2. Затем `--offline` из этапа 4.
+1. Этап 3 плана — MCP: cancellation/progress, structured content в ответах,
+   MCP-resources, tools `portfolio_scan`/`dependency_impact`/`compare_baseline`/
+   `explain_finding`, prompt `deps_digest`.
+2. Затем этап 4 — `--offline` (сеть опциональна).
 3. Кандидаты 2.0 — из `docs/PLAN.md` (раздел «Кандидаты к 2.0»).
 
 ## Ловушки
