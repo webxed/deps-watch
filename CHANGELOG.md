@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.82.0 - 2026-12-10
+A scan can be recorded once and replayed without a network.
+
+- `--record FILE` stores every HTTP reply, keyed by method, URL and a hash of
+  the request body; repeated runs extend the same recording.
+- `--replay FILE` answers the same requests from that file and never opens a
+  socket. A missing key is an explicit `replay:` error, never a silent network
+  fallback. Pair with `--no-cache` so every lookup is actually replayed.
+- `--record` and `--replay` are mutually exclusive; `--record` cannot be paired
+  with `--offline`, which would have nothing to record.
+
 ## 1.81.0 - 2026-12-10
 Cache snapshots move between machines as one JSON bundle.
 

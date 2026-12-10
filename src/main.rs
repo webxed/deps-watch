@@ -130,6 +130,9 @@ OPTIONS
   --no-cache           disable the on-disk registry and changelog caches
   --offline            use only local caches and never touch the network;
                        a cache miss is a lookup error, not `up to date`
+  --record FILE        save every network response to FILE for later replay
+  --replay FILE        answer requests from a recording; a miss is an error
+                       (pair with --no-cache so every lookup is replayed)
   --cache-ttl SECS     cache TTL in seconds, 0 disables (default 3600)
   --cache-dir DIR      cache directory (default: OS cache dir)
   --quiet, -q          suppress progress output
@@ -611,6 +614,15 @@ fn adapter_from(cli: &AdapterCli, ecosystem: &str) -> Result<Option<String>, Str
         );
     }
     Ok(Some(detected.version))
+}
+
+/// Persist a `--record` recording before the process exits.
+fn flush_recording() {
+    if deps_watch::replay::recording()
+        && let Err(e) = deps_watch::replay::flush()
+    {
+        eprintln!("error: cannot write recording: {e}");
+    }
 }
 
 fn run_cache(args: &[String]) -> i32 {
@@ -1475,6 +1487,8 @@ fn main() {
     let mut state_ttl_secs = deps_watch::state::DEFAULT_TTL_SECS;
     let mut no_cache = false;
     let mut offline = false;
+    let mut record: Option<String> = None;
+    let mut replay: Option<String> = None;
     let mut cache_ttl_secs = 3600u64;
     let mut cache_dir: Option<std::path::PathBuf> = None;
     let mut project: Option<String> = None;
@@ -1523,6 +1537,20 @@ fn main() {
             "--quiet" | "-q" => quiet = true,
             "--no-cache" => no_cache = true,
             "--offline" => offline = true,
+            "--record" => match next_value(&args, &mut i) {
+                Some(v) => record = Some(v.to_string()),
+                None => {
+                    eprintln!("hint: --record needs a file");
+                    std::process::exit(2);
+                }
+            },
+            "--replay" => match next_value(&args, &mut i) {
+                Some(v) => replay = Some(v.to_string()),
+                None => {
+                    eprintln!("hint: --replay needs a file");
+                    std::process::exit(2);
+                }
+            },
             "--timeout" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
                 Some(v) => timeout_secs = v,
                 None => eprintln!("hint: --timeout expects seconds; using 20"),
@@ -1800,6 +1828,34 @@ fn main() {
         eprintln!("offline: using local caches only; missing entries are reported as errors");
     }
 
+    // Record/replay are mutually exclusive and both exclude a live offline scan.
+    if record.is_some() && replay.is_some() {
+        eprintln!("hint: --record and --replay cannot be combined");
+        std::process::exit(2);
+    }
+    if record.is_some() && offline {
+        eprintln!("hint: --record needs the network, so it cannot be combined with --offline");
+        std::process::exit(2);
+    }
+    if let Some(path) = record.as_deref() {
+        if let Err(e) = deps_watch::replay::start_record(std::path::Path::new(path)) {
+            eprintln!("hint: {e}");
+            std::process::exit(2);
+        }
+        if !quiet {
+            eprintln!("record: writing responses to {path}");
+        }
+    }
+    if let Some(path) = replay.as_deref() {
+        if let Err(e) = deps_watch::replay::start_replay(std::path::Path::new(path)) {
+            eprintln!("hint: {e}");
+            std::process::exit(2);
+        }
+        if !quiet {
+            eprintln!("replay: serving responses from {path}");
+        }
+    }
+
     // Resolve the bypass list, proxy, static overrides, DNS and hosts file:
     // CLI wins over the environment, which wins over the project config.
     let bypass_urls: Vec<String> = metrics_push.iter().cloned().collect();
@@ -1930,6 +1986,7 @@ fn main() {
             .iter()
             .map(|e| e.report.errors + e.report.security_errors)
             .sum();
+        flush_recording();
         std::process::exit(if timed_out {
             3
         } else if failed == 0 {
@@ -2428,6 +2485,7 @@ fn main() {
 
     if !report.timed_out {
         let failed = report.errors + report.security_errors;
+        flush_recording();
         std::process::exit(if failed > 0 {
             1
         } else if policy_violation {
@@ -2436,5 +2494,6 @@ fn main() {
             0
         });
     }
+    flush_recording();
     std::process::exit(3);
 }

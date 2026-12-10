@@ -41,6 +41,65 @@ fn cache_dir(name: &str) -> std::path::PathBuf {
 }
 
 #[test]
+fn replay_scans_without_network() {
+    let dir = cache_dir("replay-project");
+    std::fs::write(
+        dir.join("Cargo.toml"),
+        "[package]\nname = \"x\"\nversion = \"0.1.0\"\n\n[dependencies]\nserde = \"1.0.0\"\n",
+    )
+    .unwrap();
+    let work = cache_dir("replay-work");
+    let body = r#"{"crate":{"max_stable_version":"1.0.219","max_version":"1.0.219"}}"#;
+    let bundle = work.join("recording.json");
+    let json = serde_json::json!({
+        "format": "deps-watch-replay",
+        "version": 1,
+        "responses": {"GET https://crates.io:443/api/v1/crates/serde": body},
+    });
+    std::fs::write(&bundle, serde_json::to_string(&json).unwrap()).unwrap();
+
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--replay",
+        bundle.to_str().unwrap(),
+        "--no-cache",
+        "--cache-dir",
+        work.to_str().unwrap(),
+        "--json",
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("1.0.219"), "{stdout}");
+
+    // A recording that lacks the key fails loudly instead of hitting the network.
+    let miss = work.join("miss.json");
+    let json = serde_json::json!({
+        "format": "deps-watch-replay",
+        "version": 1,
+        "responses": {"GET https://other.test:443/x": "nope"},
+    });
+    std::fs::write(&miss, serde_json::to_string(&json).unwrap()).unwrap();
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--replay",
+        miss.to_str().unwrap(),
+        "--no-cache",
+        "--cache-dir",
+        work.to_str().unwrap(),
+        "--json",
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("replay:"), "{stderr}");
+}
+
+#[test]
 fn cache_export_and_import_round_trip() {
     let src = cache_dir("cache-src");
     std::fs::write(

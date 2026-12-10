@@ -1378,6 +1378,20 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
 /// A relative (same-host) redirect keeps the request port; an absolute redirect
 /// uses the port from `Location`, or the scheme default when it omits one.
 pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, String> {
+    // Replay answers from a recording; a miss is an explicit error, never a
+    // silent network fallback.
+    let key = crate::replay::get_key("https", host, port, path);
+    if let Some(result) = crate::replay::replay(&key) {
+        return result;
+    }
+    let result = https_get_addr_net(host, port, path);
+    if let Ok(body) = &result {
+        crate::replay::record(&key, body);
+    }
+    result
+}
+
+fn https_get_addr_net(host: &str, port: u16, path: &str) -> Result<String, String> {
     // Offline: never open a socket; answer from the cached body when we have it.
     if crate::offline::enabled() {
         let cache_key = format!("https://{host}:{port}{path}");
@@ -1488,6 +1502,25 @@ fn https_request(
     content_type: &str,
     body: &str,
 ) -> Result<String, String> {
+    let key = crate::replay::post_key(method, "https", host, port, path, body);
+    if let Some(result) = crate::replay::replay(&key) {
+        return result;
+    }
+    let result = https_request_net(method, host, port, path, content_type, body);
+    if let Ok(body) = &result {
+        crate::replay::record(&key, body);
+    }
+    result
+}
+
+fn https_request_net(
+    method: &str,
+    host: &str,
+    port: u16,
+    path: &str,
+    content_type: &str,
+    body: &str,
+) -> Result<String, String> {
     // Offline: no request leaves the process.
     if crate::offline::enabled() {
         return Err("offline: network disabled".to_string());
@@ -1561,31 +1594,51 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
         return Err(format!("bad url scheme: {scheme}"));
     }
     let (host, port) = split_host_port(authority, 80)?;
+    // Replay answers a recorded plain-HTTP write; a miss is an explicit error.
+    let key = crate::replay::post_key(method, "http", &host, port, &path, body);
+    if let Some(result) = crate::replay::replay(&key) {
+        return result;
+    }
+    let result = post_url_plain(method, &host, port, &path, content_type, body);
+    if let Ok(body) = &result {
+        crate::replay::record(&key, body);
+    }
+    result
+}
+
+fn post_url_plain(
+    method: &str,
+    host: &str,
+    port: u16,
+    path: &str,
+    content_type: &str,
+    body: &str,
+) -> Result<String, String> {
     if crate::offline::enabled() {
         return Err("offline: network disabled".to_string());
     }
     let host_header = if port == 80 {
-        host.clone()
+        host.to_string()
     } else {
         format!("{host}:{port}")
     };
-    let _slot = acquire_slot(&host);
-    pace(&host);
+    let _slot = acquire_slot(host);
+    pace(host);
     let started = std::time::Instant::now();
-    let mut sock = note_failure(&host, tcp_connect(&host, port))?;
+    let mut sock = note_failure(host, tcp_connect(host, port))?;
     let req = format!(
         "{method} {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: close\r\n\r\n{body}",
         body.len()
     );
     note_failure(
-        &host,
+        host,
         sock.write_all(req.as_bytes())
             .map_err(|e| format!("write: {e}")),
     )?;
-    let resp = note_failure(&host, read_response(&mut sock))?;
-    crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
+    let resp = note_failure(host, read_response(&mut sock))?;
+    crate::metrics::note_request(host, started.elapsed().as_micros() as u64);
     crate::metrics::note_body_bytes(resp.body.len());
-    note_status(&host, resp.status);
+    note_status(host, resp.status);
     if (200..300).contains(&resp.status) {
         Ok(resp.body)
     } else {
@@ -1609,10 +1662,23 @@ pub fn get_url(url: &str) -> Result<String, String> {
     } else {
         443
     };
-    let (mut host, mut port) = split_host_port(host, default_port)?;
+    let (host, port) = split_host_port(host, default_port)?;
     if !scheme.eq_ignore_ascii_case("http") {
         return https_get_addr(&host, port, &path);
     }
+    // Replay answers a recorded plain-HTTP fetch; a miss is an explicit error.
+    let key = crate::replay::get_key("http", &host, port, &path);
+    if let Some(result) = crate::replay::replay(&key) {
+        return result;
+    }
+    let result = get_url_plain(host, port, path);
+    if let Ok(body) = &result {
+        crate::replay::record(&key, body);
+    }
+    result
+}
+
+fn get_url_plain(mut host: String, mut port: u16, path: String) -> Result<String, String> {
     let mut path = path;
     for _ in 0..5 {
         // Offline: plain HTTP has no revalidation path here, so serve a stored
