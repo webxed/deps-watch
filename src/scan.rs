@@ -8,12 +8,17 @@ use crate::registry;
 use crate::security;
 use std::collections::BTreeMap;
 use std::path::Path;
+use std::sync::Arc;
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::Instant;
 
 /// Per-worker changelog results: `(outdated index, changelog)`.
 type ChangelogSlots = Vec<Mutex<Vec<(usize, Option<String>)>>>;
+
+/// Stage progress callback `(stage, done, total)`, safe to call from the scan's
+/// worker threads.
+pub type ProgressHook = dyn Fn(&str, usize, usize) + Send + Sync;
 
 /// Runtime options for a scan.
 #[derive(Default)]
@@ -32,6 +37,11 @@ pub struct Options {
     /// Per-request network timeout for this scan only (`None` = process default).
     /// Applied per worker thread, so concurrent scans never share it.
     pub timeout_secs: Option<u64>,
+    /// Cooperative cancellation (MCP `notifications/cancelled`): checked before
+    /// every network item; when set, the scan returns its partial result early.
+    pub cancel: Option<Arc<AtomicBool>>,
+    /// Stage progress hook `(stage, done, total)` for MCP `notifications/progress`.
+    pub progress: Option<Arc<ProgressHook>>,
 }
 
 impl Options {
@@ -97,6 +107,12 @@ fn workers() -> usize {
 
 fn past_deadline(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
+}
+
+fn cancelled(cancel: Option<&Arc<AtomicBool>>) -> bool {
+    cancel
+        .map(|flag| flag.load(Ordering::Relaxed))
+        .unwrap_or(false)
 }
 
 /// Deal registry lookups out to workers, one registry per worker where the pool
@@ -318,12 +334,18 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                 s.spawn(move || {
                     crate::http::set_thread_timeout(opts.timeout_secs);
                     for &i in batch {
+                        if cancelled(opts.cancel.as_ref()) {
+                            break;
+                        }
                         let d = &deps_ref[i];
                         if past_deadline(opts.deadline) {
                             truncated_ref.store(true, Ordering::Relaxed);
                             continue;
                         }
                         let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
+                        if let Some(progress) = &opts.progress {
+                            progress("lookups", k, total);
+                        }
                         match registry::query(d.ecosystem, &d.name) {
                             Ok((latest, repo, cached)) => {
                                 let tag = if cached { " [cached]" } else { "" };
@@ -405,10 +427,14 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // Stage 3: security advisories (`--audit` implies `--security`).
     let t = Instant::now();
     let sec_errors = AtomicUsize::new(0);
-    let (security_findings, mut sec_summary) = if opts.security_enabled() {
+    let security_on = opts.security_enabled() && !cancelled(opts.cancel.as_ref());
+    let (security_findings, mut sec_summary) = if security_on {
         log("[3/4] checking security advisories (OSV.dev, batched)...".into());
         let targets = security_targets(&deps, &graph);
         let total_sec = targets.len();
+        if let Some(progress) = &opts.progress {
+            progress("security", 0, total_sec);
+        }
         let mut summary = SecuritySummary {
             targets: total_sec,
             ..SecuritySummary::default()
@@ -500,6 +526,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             sec_errors.load(Ordering::Relaxed),
             t.elapsed().as_secs_f64()
         ));
+        if let Some(progress) = &opts.progress {
+            progress("security", total_sec, total_sec);
+        }
         (findings, Some(summary))
     } else {
         (vec![], None)
@@ -507,7 +536,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
 
     // Stage 4: changelogs for outdated deps.
     let t = Instant::now();
-    if opts.changelogs && !outdated.is_empty() {
+    if opts.changelogs && !outdated.is_empty() && !cancelled(opts.cancel.as_ref()) {
         let total_od = outdated.len();
         log(format!(
             "[4/4] fetching changelogs for {total_od} outdated deps..."
@@ -524,11 +553,17 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         if i % n != ti {
                             continue;
                         }
+                        if cancelled(opts.cancel.as_ref()) {
+                            break;
+                        }
                         if past_deadline(opts.deadline) {
                             truncated_ref.store(true, Ordering::Relaxed);
                             continue;
                         }
                         let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
+                        if let Some(progress) = &opts.progress {
+                            progress("changelogs", k, total_od);
+                        }
                         let cl = o.repo.as_deref().and_then(changelog::fetch);
                         if !quiet {
                             let src = if cl.is_some() { "changelog" } else { "none" };
@@ -551,7 +586,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
 
     // Stage 5: consolidated audit. `--audit` implies `--security` (the CLI
     // sets it), so the advisories are already in `security_findings`.
-    let audit = if opts.audit {
+    let audit = if opts.audit && !cancelled(opts.cancel.as_ref()) {
         let t = Instant::now();
         let targets = crate::audit::metadata_targets(&deps, &graph);
         log(format!(
@@ -1130,6 +1165,15 @@ mod tests {
             .security_enabled(),
             "a library caller asking for the audit must still get OSV advisories"
         );
+    }
+
+    #[test]
+    fn cancel_flag_is_read() {
+        let flag = Arc::new(AtomicBool::new(false));
+        assert!(!cancelled(Some(&flag)));
+        flag.store(true, Ordering::Relaxed);
+        assert!(cancelled(Some(&flag)));
+        assert!(!cancelled(None));
     }
 
     #[test]

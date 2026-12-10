@@ -161,7 +161,9 @@
 
 #### Этап 3. Agent-first MCP workflow
 
-- [ ] MCP cancellation и progress notifications для долгих scan.
+- [x] MCP cancellation и progress notifications для долгих scan. → 1.77.0
+  `scan::Options` получил `cancel`/`progress`; `notifications/cancelled` и
+  `notifications/progress` работают через `_meta.progressToken`.
 - [x] Structured content: краткий текст плюс структурированный JSON без необходимости
   парсить текстовый ответ. → 1.76.0
 - [ ] Временные MCP resources для результатов scan:

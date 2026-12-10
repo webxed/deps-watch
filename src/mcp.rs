@@ -8,14 +8,29 @@
 
 use crate::scan;
 use serde_json::{Value, json};
-use std::io::{BufRead, Read, Write};
+use std::collections::HashMap;
+use std::io::{BufRead, Read, Stdout, Write};
 use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-/// One parsed JSON-RPC request handed to a worker.
-type Request = (String, Value, Option<Value>);
+/// One parsed JSON-RPC request handed to a worker, plus the flag that a
+/// `notifications/cancelled` on the reader thread flips.
+struct Job {
+    method: String,
+    id: Value,
+    params: Option<Value>,
+    cancel: Arc<AtomicBool>,
+}
+
+/// Per-request context for `tools/call`: cooperative cancellation and the
+/// shared stdout used to emit `notifications/progress`.
+struct Control {
+    cancel: Arc<AtomicBool>,
+    out: Arc<Mutex<Stdout>>,
+}
 
 /// How many worker requests may wait before the server reports itself busy.
 const QUEUE_CAPACITY: usize = 64;
@@ -61,27 +76,44 @@ pub fn serve() {
     // Bounded queue: a flood of requests must not grow memory without limit.
     // Cheap, side-effect-free methods are answered on the reader thread so
     // `ping` stays responsive even while every worker is busy scanning.
-    let (tx, rx) = mpsc::sync_channel::<Request>(QUEUE_CAPACITY);
+    let (tx, rx) = mpsc::sync_channel::<Job>(QUEUE_CAPACITY);
     let rx = Arc::new(Mutex::new(rx));
     let stdout = Arc::new(Mutex::new(std::io::stdout()));
+    // In-flight request ids -> cancellation flag, so a `notifications/cancelled`
+    // seen on the reader thread can stop the worker running that request.
+    let inflight: Arc<Mutex<HashMap<String, Arc<AtomicBool>>>> =
+        Arc::new(Mutex::new(HashMap::new()));
 
     let mut handles = Vec::with_capacity(workers);
     for _ in 0..workers {
         let rx = Arc::clone(&rx);
         let out = Arc::clone(&stdout);
+        let inflight = Arc::clone(&inflight);
         handles.push(std::thread::spawn(move || {
             loop {
                 let item = {
                     let Ok(guard) = rx.lock() else { break };
                     guard.recv()
                 };
-                let Ok((method, id, params)) = item else {
+                let Ok(job) = item else {
                     break;
                 };
-                let resp = handle_request(&method, id, params.as_ref());
+                let control = Control {
+                    cancel: Arc::clone(&job.cancel),
+                    out: Arc::clone(&out),
+                };
+                let resp = handle_request_with(
+                    &job.method,
+                    job.id.clone(),
+                    job.params.as_ref(),
+                    Some(&control),
+                );
                 if let Ok(mut out) = out.lock() {
                     let _ = writeln!(out, "{resp}");
                     let _ = out.flush();
+                }
+                if let Ok(mut map) = inflight.lock() {
+                    map.remove(&id_key(&job.id));
                 }
             }
         }));
@@ -109,7 +141,22 @@ pub fn serve() {
                 continue;
             }
         };
-        // Notifications (no id) get no response.
+        // Notifications (no id) get no response. Cancellation is one of them:
+        // flip the flag of the matching in-flight request instead of replying.
+        let method = req
+            .get("method")
+            .and_then(|m| m.as_str())
+            .unwrap_or_default();
+        if method == "notifications/cancelled" {
+            if let Some(target) = req.get("params").and_then(|p| p.get("requestId")) {
+                let key = id_key(target);
+                let flag = inflight.lock().ok().and_then(|map| map.get(&key).cloned());
+                if let Some(flag) = flag {
+                    flag.store(true, Ordering::Relaxed);
+                }
+            }
+            continue;
+        }
         let Some(id) = req.get("id").cloned() else {
             continue;
         };
@@ -134,12 +181,26 @@ pub fn serve() {
             }
             continue;
         }
-        match tx.try_send((method, id, params)) {
+        let cancel = Arc::new(AtomicBool::new(false));
+        // Register before sending so a fast worker cannot finish and de-register
+        // before the entry exists, and so a cancellation cannot slip through.
+        if let Ok(mut map) = inflight.lock() {
+            map.insert(id_key(&id), Arc::clone(&cancel));
+        }
+        match tx.try_send(Job {
+            method,
+            id: id.clone(),
+            params,
+            cancel,
+        }) {
             Ok(()) => {}
             Err(mpsc::TrySendError::Full(_)) => {
+                if let Ok(mut map) = inflight.lock() {
+                    map.remove(&id_key(&id));
+                }
                 let resp = json!({
                     "jsonrpc": "2.0",
-                    "id": req.get("id").cloned().unwrap_or(Value::Null),
+                    "id": id,
                     "error": {
                         "code": -32000,
                         "message": format!("server busy: queue of {QUEUE_CAPACITY} pending requests is full; retry")
@@ -150,7 +211,12 @@ pub fn serve() {
                     let _ = out.flush();
                 }
             }
-            Err(mpsc::TrySendError::Disconnected(_)) => break,
+            Err(mpsc::TrySendError::Disconnected(_)) => {
+                if let Ok(mut map) = inflight.lock() {
+                    map.remove(&id_key(&id));
+                }
+                break;
+            }
         }
     }
 
@@ -159,6 +225,57 @@ pub fn serve() {
     for h in handles {
         let _ = h.join();
     }
+}
+
+/// Canonical key for a JSON-RPC id, so a cancellation carrying that id finds
+/// the in-flight request. `Value`'s `Display` is stable JSON for numbers and
+/// strings, which are the only id types the spec allows.
+fn id_key(id: &Value) -> String {
+    id.to_string()
+}
+
+/// The JSON-RPC notification payload for one progress update.
+fn progress_notification(token: &Value, stage: &str, done: usize, total: usize) -> Value {
+    json!({
+        "jsonrpc": "2.0",
+        "method": "notifications/progress",
+        "params": {
+            "progressToken": token,
+            "progress": done,
+            "total": total,
+            "message": stage,
+        }
+    })
+}
+
+/// Build a stage-progress reporter that emits MCP `notifications/progress`.
+///
+/// Notifications are throttled to one per stage change, every ~5% of a stage,
+/// and at completion, so scanning a large project cannot flood stdout.
+fn progress_reporter(out: Arc<Mutex<Stdout>>, token: Value) -> Arc<scan::ProgressHook> {
+    let state = Arc::new(Mutex::new((String::new(), 0usize)));
+    Arc::new(move |stage: &str, done: usize, total: usize| {
+        let emit = {
+            let Ok(mut last) = state.lock() else { return };
+            let step = (total / 20).max(1);
+            let changed = last.0 != stage
+                || (done == total && last.1 != total)
+                || done.saturating_sub(last.1) >= step;
+            if changed {
+                last.0 = stage.to_string();
+                last.1 = done;
+            }
+            changed
+        };
+        if !emit {
+            return;
+        }
+        let notification = progress_notification(&token, stage, done, total);
+        if let Ok(mut out) = out.lock() {
+            let _ = writeln!(out, "{notification}");
+            let _ = out.flush();
+        }
+    })
 }
 
 /// Cache defaults mirror the CLI; MCP has no scan flags, so environment
@@ -211,6 +328,15 @@ fn init_cache_from_env() {
 }
 
 fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
+    handle_request_with(method, id, params, None)
+}
+
+fn handle_request_with(
+    method: &str,
+    id: Value,
+    params: Option<&Value>,
+    control: Option<&Control>,
+) -> Value {
     let result: Result<Value, (i64, String)> = match method {
         "initialize" => Ok(json!({
             "protocolVersion": "2024-11-05",
@@ -292,7 +418,7 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                 }
             }]
         })),
-        "tools/call" => Ok(call_tool(params)),
+        "tools/call" => Ok(call_tool_with(params, control)),
         "resources/list" => Ok(json!({ "resources": resources_snapshot(&upgrade_dirs()) })),
         "resources/read" => {
             let uri = params
@@ -527,7 +653,12 @@ fn mime_for(path: &str) -> &'static str {
     }
 }
 
+#[cfg(test)]
 fn call_tool(params: Option<&Value>) -> Value {
+    call_tool_with(params, None)
+}
+
+fn call_tool_with(params: Option<&Value>, control: Option<&Control>) -> Value {
     let params = params.cloned().unwrap_or_else(|| json!({}));
     let Some(name) = params.get("name").and_then(|n| n.as_str()) else {
         return json!({ "content": [{ "type": "text", "text": "missing tool name" }], "isError": true });
@@ -580,6 +711,11 @@ fn call_tool(params: Option<&Value>) -> Value {
                 .and_then(|x| x.as_u64())
                 .filter(|s| *s > 0)
                 .map(|s| Instant::now() + Duration::from_secs(s));
+            // Progress token, when the client asked for progress on this call.
+            let progress_token = params
+                .get("_meta")
+                .and_then(|m| m.get("progressToken"))
+                .cloned();
             let opts = scan::Options {
                 changelogs: with_changelogs,
                 security: with_security,
@@ -590,6 +726,12 @@ fn call_tool(params: Option<&Value>) -> Value {
                 usage: with_usage,
                 audit: with_audit,
                 deny_license,
+                cancel: control.map(|c| Arc::clone(&c.cancel)),
+                progress: control.and_then(|c| {
+                    progress_token
+                        .as_ref()
+                        .map(|token| progress_reporter(Arc::clone(&c.out), token.clone()))
+                }),
             };
             // Same invariant as the CLI: `--audit` implies OSV advisories.
             let with_security = opts.security_enabled();
@@ -598,6 +740,14 @@ fn call_tool(params: Option<&Value>) -> Value {
             crate::changelog::save();
             crate::http_cache::save();
             let mut value = scan::to_json(&report);
+            // A cancelled call returns its partial report, clearly marked so a
+            // client never mistakes it for a complete scan.
+            let was_cancelled = control
+                .map(|c| c.cancel.load(Ordering::Relaxed))
+                .unwrap_or(false);
+            if was_cancelled && let Some(obj) = value.as_object_mut() {
+                obj.insert("cancelled".to_string(), Value::Bool(true));
+            }
 
             // Waivers: suppress from the delta and expose the summary.
             let active_waivers = args
@@ -1162,6 +1312,42 @@ mod tests {
         )
         .unwrap();
         dir
+    }
+
+    #[test]
+    fn progress_notification_has_the_mcp_shape() {
+        let n = progress_notification(&json!("tok"), "lookups", 3, 10);
+        assert_eq!(n["jsonrpc"], "2.0");
+        assert_eq!(n["method"], "notifications/progress");
+        assert_eq!(n["params"]["progressToken"], "tok");
+        assert_eq!(n["params"]["progress"], 3);
+        assert_eq!(n["params"]["total"], 10);
+        assert_eq!(n["params"]["message"], "lookups");
+    }
+
+    #[test]
+    fn cancelled_scan_returns_a_partial_report() {
+        let dir = temp_project("cancel");
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n\
+             [dependencies]\nserde = \"1\"\n",
+        )
+        .unwrap();
+        let cancel = Arc::new(AtomicBool::new(true));
+        let control = Control {
+            cancel: Arc::clone(&cancel),
+            out: Arc::new(Mutex::new(std::io::stdout())),
+        };
+        let params = json!({
+            "name": "scan_dependencies",
+            "arguments": { "project": dir.to_str().unwrap() }
+        });
+        let out = call_tool_with(Some(&params), Some(&control));
+        let value = &out["structuredContent"];
+        assert_eq!(value["cancelled"], true);
+        assert_eq!(value["total"].as_u64(), Some(1));
+        assert_eq!(value["outdated"].as_array().map(Vec::len), Some(0));
     }
 
     #[test]

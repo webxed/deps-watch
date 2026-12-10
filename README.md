@@ -575,6 +575,14 @@ JSON tool results (`scan_dependencies`, `compare_baseline`,
 text block prints — so a client can read the result without parsing text. The
 text block stays, so clients that ignore the new field are unaffected.
 
+Long scans stay interactive: pass `params._meta.progressToken` to
+`tools/call` and the server emits `notifications/progress` (`progressToken`,
+`progress`, `total`, `message` = stage) while `scan_dependencies` runs. Send
+`notifications/cancelled` with the request's `id` as `params.requestId` to stop
+it early; the tool then returns its partial report with `cancelled: true` so a
+client can tell it apart from a complete or timed-out scan. The same hooks are
+available to library callers via `scan::Options::{cancel, progress}`.
+
 Rendered upgrade packages are also served as **MCP resources**: each document
 becomes `deps-watch://upgrade/<package>/<path>` and is read with
 `resources/read`, so a client can list `SKILL.md` and `references/*` natively.

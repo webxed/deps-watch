@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.77.0 - 2026-12-10
+Long MCP scans can report progress and be cancelled.
+
+- `tools/call` honours `params._meta.progressToken`: while a scan runs, the
+  server emits `notifications/progress` (throttled to ~5% of each stage, with
+  `lookups`, `security` and `changelogs` phases) so a client can show a live
+  progress bar.
+- `notifications/cancelled` with a matching `requestId` flips a cooperative
+  flag: the scan stops before the next network item and returns its partial
+  report with `cancelled: true`, so the client can tell it apart from a complete
+  or timed-out scan. `scan::Options` gains `cancel` and `progress` hooks for
+  library callers.
+
 ## 1.76.0 - 2026-12-10
 MCP tool results carry structured content alongside the text block.
 

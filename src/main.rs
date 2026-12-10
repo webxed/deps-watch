@@ -1670,6 +1670,8 @@ fn main() {
         usage,
         audit,
         deny_license: deny_license.clone(),
+        cancel: None,
+        progress: None,
     };
     // `--audit` implies OSV lookups in `scan::run`; keep the hints and the
     // state bookkeeping on that same source of truth.
