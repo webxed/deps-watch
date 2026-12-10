@@ -260,10 +260,23 @@ fn source_key(ecosystem: &str) -> String {
     configured_source(ecosystem).unwrap_or_else(|| public_key(ecosystem).to_string())
 }
 
+/// Result of a registry lookup: `(latest version, repository, from_cache)`.
+pub type Lookup = Result<(String, Option<String>, bool), String>;
+
+/// In-flight coalescer for registry lookups: the same `(source, ecosystem,
+/// name)` asked by several worker threads costs one request.
+static FLIGHT: LazyLock<crate::flight::Coalescer<Lookup>> =
+    LazyLock::new(crate::flight::Coalescer::default);
+
 /// `(latest version, repository URL, from_cache)` for `name` in `ecosystem`.
-pub fn query(ecosystem: &str, name: &str) -> Result<(String, Option<String>, bool), String> {
+pub fn query(ecosystem: &str, name: &str) -> Lookup {
     let lookup_source = source_key(ecosystem);
-    if let Some((ver, repo)) = crate::cache::get(&lookup_source, ecosystem, name) {
+    let key = format!("{lookup_source}:{ecosystem}:{}", name.to_lowercase());
+    FLIGHT.run(&key, || query_uncached(ecosystem, name, &lookup_source))
+}
+
+fn query_uncached(ecosystem: &str, name: &str, lookup_source: &str) -> Lookup {
+    if let Some((ver, repo)) = crate::cache::get(lookup_source, ecosystem, name) {
         return Ok((ver, repo, true));
     }
     let result = match ecosystem {

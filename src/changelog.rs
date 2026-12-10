@@ -137,10 +137,19 @@ pub fn save() {
     }
 }
 
+/// In-flight coalescer for changelog fetches: several dependencies can point
+/// at the same GitHub repository, and the stage fetches them in parallel.
+static FLIGHT: LazyLock<crate::flight::Coalescer<Option<String>>> =
+    LazyLock::new(crate::flight::Coalescer::default);
+
 /// Fetch a changelog snippet for `repo` (GitHub only), cached across runs.
 /// Returns `None` if the repository is not on GitHub or has no recognisable
 /// changelog file.
 pub fn fetch(repo: &str) -> Option<String> {
+    FLIGHT.run(repo, || fetch_cached(repo))
+}
+
+fn fetch_cached(repo: &str) -> Option<String> {
     if let Some(cached) = get(repo) {
         return cached;
     }

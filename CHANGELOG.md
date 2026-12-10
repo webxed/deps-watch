@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.64.0 - 2026-12-10
+Identical concurrent lookups cost one request.
+
+- New `src/flight.rs`: a single-flight coalescer keyed by operation. When
+  several worker threads ask for the same registry row or changelog at once,
+  the first becomes the leader, the rest wait and share its result instead of
+  issuing duplicate requests. Used by `registry::query` (key: source,
+  ecosystem, name) and `changelog::fetch` (key: repository).
+- The MCP server answers requests on a worker pool and the changelog stage
+  fans out over repositories that repeat across dependencies, so bursts of the
+  same key were previously duplicated request-for-request. Coalescing is
+  in-flight only — a finished key is forgotten and later calls still hit the
+  on-disk TTL cache. A panicking leader cannot wedge waiters: the slot is
+  marked aborted and they retry.
+- `manifest::scan` de-duplicates direct dependencies by `(ecosystem, name)`,
+  so within one project the coalescer only collapses real bursts (MCP
+  concurrency, shared changelog repositories); it never changes results.
+
 ## 1.63.0 - 2026-12-09
 The CLI ships its own agent skill.
 

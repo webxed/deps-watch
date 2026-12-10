@@ -2,19 +2,22 @@
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.63.0: встроенный agent skill, чтобы CLI работал без MCP-клиента.
+CLI+MCP. Линия 1.64.0: single-flight коалесинг сетевых запросов (этап 1 плана — ускорение).
 
 ## Текущая фаза
-HEAD `f86283d` docs: update STATE, ветка `main` синхронизирована с `origin/main`, версия 1.63.0.
-- `deps-watch skill` печатает вкомпилированный `skill/SKILL.md` (`src/skill.rs`,
-  `include_str!`), вывод нормализован к LF; `--help`/`EXAMPLES` обновлены.
-- Артефакты релиза кладут `skill/` рядом с бинарём (обе секции `release.yml`).
-- README (en/ru): раздел «Agent skill»; CHANGELOG 1.63.0; `Cargo.toml`/lock → 1.63.0.
-- Релиз `v1.63.0` выпущен: GitHub Release (6 ассетов) + crates.io; обе системные
-  копии (`~/.cargo/bin`, `~/bin/deps-watch`) обновлены до 1.63.0.
-- `main` запушен в origin после обновления STATE; рабочее дерево чистое.
+Рабочее дерево на версии 1.64.0 (фича не закоммичена).
+- `src/flight.rs` — generic `Coalescer<V>`: один in-flight запрос на ключ, остальные
+  потоки ждут и делят результат; завершённый ключ забывается (in-flight only).
+  Паника лидера помечает слот `Aborted`, ожидающие переопрашивают — без вечного зависания.
+- `registry::query` коалесит по `(source, ecosystem, name)`; `changelog::fetch` — по репозиторию.
+  Внутри проекта `manifest::scan` уже дедупит `(ecosystem, name)`, поэтому коалесинг
+  схлопывает реальные всплески: пул MCP-воркеров и общие GitHub-репозитории changelogs.
+- `Cargo.toml`/lock → 1.64.0; CHANGELOG 1.64.0; `pub mod flight` в `src/lib.rs`.
+- `docs/PLAN.md`: дорожная карта 1.x→2.0; этапы 1 (single-flight) частично закрыт.
 
 ## Принятые решения
+- Коалесинг имеет смысл только как in-flight; завершённые результаты остаются за дисковым кэшем.
+- Ключ registry-коалесинга включает namespace источника, чтобы mirror и public не делили слот.
 - SKILL.md вкомпилирован в бинарь — документ всегда совпадает с версией.
 - `print()` нормализует CRLF→LF — вывод не зависит от eol-чекаута.
 - Имя Gradle-каталога — из `settings.gradle(.kts)`; имя из файла только fallback.
@@ -22,19 +25,15 @@ HEAD `f86283d` docs: update STATE, ветка `main` синхронизиров�
 - `--fail-on-severity` принимает `low|moderate|high|critical`; waived findings гейт не валят.
 
 ## Проверено
-- `scripts/test.ps1` (fmt, clippy `-D warnings`, тесты, rustdoc) → exit 0.
-- `cargo test --test cli` → 17 passed, 0 failed.
-- `cargo run -- skill | head` → YAML-frontmatter, `name: deps-watch`.
-- `cargo run -- --help | grep skill` → подкоманда в USAGE и EXAMPLES.
-- Ключи отчёта, коды выхода 0/1/2/3/4 и форматы сверены с `src/main.rs`.
-- Релизный workflow `run 48300644773` → success (4 билда, crates.io, GitHub Release).
-- `cargo install deps-watch --locked --force` → installed 1.63.0 (ring через clang-cl).
-- `deps-watch --version` из PATH и `~/.cargo/bin` → 1.63.0; `deps-watch skill` работает.
+- `cargo test --lib flight` → 4 passed (sequential, distinct keys, follower waits, panic recovery).
+- `cargo test` (полный набор) → exit 0.
+- `cargo clippy --all-targets -- -D warnings` → exit 0.
+- `cargo fmt --check` → exit 0; `cargo doc --no-deps` → exit 0.
 
 ## Следующий шаг
-1. При желании почистить старые бэкапы `deps-watch.exe.old-1.60.0` в `~/.cargo/bin`.
-2. Полный демо-снапшот: `bash demo/demo.sh --no-clone`.
-3. Дальнейшие доработки — новая фича-ветка; `1.63.0` закрыта.
+1. Закоммитить фичу 1.64.0 (реализация + тесты + bump + CHANGELOG) при явной команде.
+2. Этап 1 плана: HTTP-кэш с `ETag`/`Last-Modified`, затем batch-планирование.
+3. При желании — почистить `deps-watch.exe.old-1.60.0` в `~/.cargo/bin`.
 
 ## Ловушки
 - Windows/MSVC: `cargo` запускать с `CARGO_TARGET_DIR=<repo>/target`, иначе
