@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.78.0 - 2026-12-10
+Scan results stay addressable as MCP resources.
+
+- `scan_dependencies` now adds `scan_id` to its result and keeps the most recent
+  eight reports in memory.
+- `resources/list` advertises `deps-watch://scan/{id}/report`, `.../findings`
+  and one `.../dependency/{index}` per security finding; `resources/read` serves
+  the stored JSON, so an agent can re-read just one finding without scanning
+  again. Unknown or evicted ids return a `-32002` error.
+
 ## 1.77.0 - 2026-12-10
 Long MCP scans can report progress and be cancelled.
 

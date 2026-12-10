@@ -11,7 +11,7 @@ use serde_json::{Value, json};
 use std::collections::HashMap;
 use std::io::{BufRead, Read, Stdout, Write};
 use std::path::Path;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -30,6 +30,21 @@ struct Job {
 struct Control {
     cancel: Arc<AtomicBool>,
     out: Arc<Mutex<Stdout>>,
+}
+
+/// Most recent scan reports kept for `deps-watch://scan/{id}/...` resources.
+const MAX_STORED_SCANS: usize = 8;
+
+/// In-memory scan reports, newest last. Bounded by [`MAX_STORED_SCANS`].
+static SCAN_STORE: Mutex<Vec<StoredScan>> = Mutex::new(Vec::new());
+
+/// Next scan id handed out to a `scan_dependencies` result.
+static NEXT_SCAN_ID: AtomicU64 = AtomicU64::new(1);
+
+struct StoredScan {
+    id: u64,
+    project: String,
+    report: Value,
 }
 
 /// How many worker requests may wait before the server reports itself busy.
@@ -419,13 +434,23 @@ fn handle_request_with(
             }]
         })),
         "tools/call" => Ok(call_tool_with(params, control)),
-        "resources/list" => Ok(json!({ "resources": resources_snapshot(&upgrade_dirs()) })),
+        "resources/list" => {
+            let mut resources = resources_snapshot(&upgrade_dirs());
+            resources.extend(scan_resources_snapshot());
+            Ok(json!({ "resources": resources }))
+        }
         "resources/read" => {
             let uri = params
                 .and_then(|params| params.get("uri"))
                 .and_then(|uri| uri.as_str());
             match uri {
-                Some(uri) => read_resource(&upgrade_dirs(), uri),
+                Some(uri) => {
+                    if let Some(result) = read_scan_resource(uri) {
+                        result
+                    } else {
+                        read_resource(&upgrade_dirs(), uri)
+                    }
+                }
                 None => Err((-32602, "resources/read needs a `uri`".to_string())),
             }
         }
@@ -536,6 +561,138 @@ fn spec_resource_is_readable(dir: &Path) -> bool {
         return false;
     };
     real.is_file() && real.starts_with(&real_dir)
+}
+
+/// Store one scan report for `deps-watch://scan/{id}/...` resources, keeping
+/// only the most recent [`MAX_STORED_SCANS`] entries.
+fn store_scan(id: u64, project: &str, report: &Value) {
+    let Ok(mut store) = SCAN_STORE.lock() else {
+        return;
+    };
+    store.push(StoredScan {
+        id,
+        project: project.to_string(),
+        report: report.clone(),
+    });
+    if store.len() > MAX_STORED_SCANS {
+        let drop = store.len() - MAX_STORED_SCANS;
+        store.drain(0..drop);
+    }
+}
+
+/// Resources for the scans still held in memory.
+fn scan_resources_snapshot() -> Vec<Value> {
+    let Ok(store) = SCAN_STORE.lock() else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for scan in store.iter() {
+        let StoredScan {
+            id,
+            project,
+            report,
+        } = scan;
+        out.push(json!({
+            "uri": format!("deps-watch://scan/{id}/report"),
+            "name": format!("scan-{id}-report"),
+            "title": format!("Scan {id}: {project} (report)"),
+            "description": "Full dependency report from a recent scan_dependencies call",
+            "mimeType": "application/json",
+        }));
+        out.push(json!({
+            "uri": format!("deps-watch://scan/{id}/findings"),
+            "name": format!("scan-{id}-findings"),
+            "title": format!("Scan {id}: {project} (findings)"),
+            "description": "Security findings array from that scan",
+            "mimeType": "application/json",
+        }));
+        if let Some(findings) = report.get("security").and_then(|s| s.as_array()) {
+            for (index, finding) in findings.iter().enumerate() {
+                let eco = finding
+                    .get("ecosystem")
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("?");
+                let name = finding.get("name").and_then(|x| x.as_str()).unwrap_or("?");
+                out.push(json!({
+                    "uri": format!("deps-watch://scan/{id}/dependency/{index}"),
+                    "name": format!("scan-{id}-dep-{index}"),
+                    "title": format!("Scan {id}: {eco} {name}"),
+                    "description": "One dependency's finding, usage, path and risk",
+                    "mimeType": "application/json",
+                }));
+            }
+        }
+    }
+    out
+}
+
+/// Read a `deps-watch://scan/...` resource. `None` means the URI is not a scan
+/// resource, so the caller should try the upgrade resources instead.
+fn read_scan_resource(uri: &str) -> Option<Result<Value, (i64, String)>> {
+    let rest = uri.strip_prefix("deps-watch://scan/")?;
+    Some(read_scan_resource_inner(uri, rest))
+}
+
+fn read_scan_resource_inner(uri: &str, rest: &str) -> Result<Value, (i64, String)> {
+    let (id_text, tail) = rest
+        .split_once('/')
+        .ok_or_else(|| (-32602, format!("scan resource needs a part: {uri}")))?;
+    let id: u64 = id_text
+        .parse()
+        .map_err(|_| (-32602, format!("bad scan id in {uri}")))?;
+    let (kind, argument) = match tail.split_once('/') {
+        Some((kind, argument)) => (kind, Some(argument)),
+        None => (tail, None),
+    };
+    let store = SCAN_STORE
+        .lock()
+        .map_err(|_| (-32603, "scan store is poisoned".to_string()))?;
+    let report = store
+        .iter()
+        .find(|scan| scan.id == id)
+        .map(|scan| &scan.report)
+        .ok_or_else(|| {
+            (
+                -32002,
+                format!("no scan `{id}`; only the most recent {MAX_STORED_SCANS} scans are kept"),
+            )
+        })?;
+    match kind {
+        "report" => Ok(resource_contents(uri, report.clone())),
+        "findings" => Ok(resource_contents(
+            uri,
+            report.get("security").cloned().unwrap_or_else(|| json!([])),
+        )),
+        "dependency" => {
+            let index: usize = argument
+                .ok_or_else(|| (-32602, format!("dependency resource needs an index: {uri}")))?
+                .parse()
+                .map_err(|_| (-32602, format!("bad dependency index in {uri}")))?;
+            let finding = report
+                .get("security")
+                .and_then(|s| s.as_array())
+                .and_then(|items| items.get(index))
+                .cloned()
+                .ok_or_else(|| {
+                    (
+                        -32002,
+                        format!("no security finding at index {index} in scan {id}"),
+                    )
+                })?;
+            Ok(resource_contents(uri, finding))
+        }
+        other => Err((-32602, format!("unknown scan resource part `{other}`"))),
+    }
+}
+
+fn resource_contents(uri: &str, value: Value) -> Value {
+    json!({
+        "contents": [{
+            "uri": uri,
+            "mimeType": "application/json",
+            "text": serde_json::to_string_pretty(&value).unwrap_or_default(),
+        }]
+    })
 }
 
 /// Read one resource: a document listed in the package manifest, or the
@@ -883,6 +1040,14 @@ fn call_tool_with(params: Option<&Value>, control: Option<&Control>) -> Value {
                     }
                 }
             }
+
+            // Keep this scan addressable as `deps-watch://scan/{id}/...` resources
+            // so a client can re-read the report or one finding without rerunning.
+            let scan_id = NEXT_SCAN_ID.fetch_add(1, Ordering::Relaxed);
+            if let Some(obj) = value.as_object_mut() {
+                obj.insert("scan_id".to_string(), json!(scan_id));
+            }
+            store_scan(scan_id, project, &value);
 
             let format = args
                 .get("format")
@@ -1348,6 +1513,62 @@ mod tests {
         assert_eq!(value["cancelled"], true);
         assert_eq!(value["total"].as_u64(), Some(1));
         assert_eq!(value["outdated"].as_array().map(Vec::len), Some(0));
+    }
+
+    #[test]
+    fn scan_resources_expose_report_and_findings() {
+        let dir = temp_project("scan-resources");
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nname = \"demo\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n\
+             [dependencies]\nserde = \"1\"\n",
+        )
+        .unwrap();
+        let control = Control {
+            cancel: Arc::new(AtomicBool::new(true)),
+            out: Arc::new(Mutex::new(std::io::stdout())),
+        };
+        let params = json!({
+            "name": "scan_dependencies",
+            "arguments": { "project": dir.to_str().unwrap() }
+        });
+        let out = call_tool_with(Some(&params), Some(&control));
+        let value = &out["structuredContent"];
+        let scan_id = value["scan_id"].as_u64().expect("scan_id on the result");
+
+        let report = read_scan_resource(&format!("deps-watch://scan/{scan_id}/report"))
+            .expect("scan uri")
+            .expect("report reads");
+        let text = report["contents"][0]["text"].as_str().unwrap();
+        let parsed: Value = serde_json::from_str(text).unwrap();
+        assert_eq!(parsed["scan_id"].as_u64(), Some(scan_id));
+
+        let findings = read_scan_resource(&format!("deps-watch://scan/{scan_id}/findings"))
+            .expect("scan uri")
+            .expect("findings reads");
+        let text = findings["contents"][0]["text"].as_str().unwrap();
+        let parsed: Value = serde_json::from_str(text).unwrap();
+        assert_eq!(parsed, json!([]));
+
+        // A non-scan URI is left to the upgrade reader; an unknown id is an error.
+        assert!(read_scan_resource("deps-watch://upgrade/pkg/SKILL.md").is_none());
+        let err = read_scan_resource("deps-watch://scan/9000000/report")
+            .expect("scan uri")
+            .unwrap_err();
+        assert_eq!(err.0, -32002);
+    }
+
+    #[test]
+    fn resources_list_includes_scan_entries() {
+        store_scan(7_000_000, "test-project", &json!({ "security": [] }));
+        let response = handle_request("resources/list", json!(1), None);
+        let resources = response["result"]["resources"].as_array().unwrap();
+        assert!(
+            resources.iter().any(|r| r["uri"]
+                .as_str()
+                .is_some_and(|u| u.starts_with("deps-watch://scan/"))),
+            "resources/list should surface stored scans"
+        );
     }
 
     #[test]

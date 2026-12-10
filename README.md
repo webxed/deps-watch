@@ -583,6 +583,13 @@ it early; the tool then returns its partial report with `cancelled: true` so a
 client can tell it apart from a complete or timed-out scan. The same hooks are
 available to library callers via `scan::Options::{cancel, progress}`.
 
+Each `scan_dependencies` result carries a `scan_id` and stays addressable: the
+server keeps the last eight reports in memory and exposes
+`deps-watch://scan/{id}/report`, `.../findings` and one
+`.../dependency/{index}` per security finding through `resources/list` and
+`resources/read`. An agent can therefore re-read the report or a single finding
+without scanning again; unknown or evicted ids return a `-32002` error.
+
 Rendered upgrade packages are also served as **MCP resources**: each document
 becomes `deps-watch://upgrade/<package>/<path>` and is read with
 `resources/read`, so a client can list `SKILL.md` and `references/*` natively.

@@ -166,8 +166,8 @@
   `notifications/progress` работают через `_meta.progressToken`.
 - [x] Structured content: краткий текст плюс структурированный JSON без необходимости
   парсить текстовый ответ. → 1.76.0
-- [ ] Временные MCP resources для результатов scan:
-  `deps-watch://scan/{id}/report`, `/findings` и `/dependency/...`.
+- [x] Временные MCP resources для результатов scan:
+  `deps-watch://scan/{id}/report`, `/findings` и `/dependency/{index}`. → 1.78.0
 - [x] Tools `compare_baseline` и `explain_finding` → 1.75.0.
 - [ ] Tools `portfolio_scan` и `dependency_impact`.
 - [x] MCP prompt `deps_digest` для готового сценария дайджеста. → 1.74.0
