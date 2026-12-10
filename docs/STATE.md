@@ -1,15 +1,16 @@
 # STATE: deps-watch-rs (2026-12-10)
 
 ## Сводка
-- Сделано: 1.79.0 — MCP tools `portfolio_scan` и `dependency_impact`.
-- Версия 1.79.0; `fmt`/`clippy`/383 теста/`doc` — зелёные.
-- HEAD: `0fda7fe` (`docs: note portfolio and impact MCP tools`); фича `37fe128`.
-- Этап 3 (MCP) закрыт; `dependency_impact` считает impact по usage-map.
-- Следующий шаг: этап 4 — `--offline` (сеть опциональна).
+- Сделано: 1.80.0 — `--offline`: только локальный кэш, сеть запрещена.
+- Версия 1.80.0; `fmt`/`clippy`/384 теста/`doc` — зелёные.
+- HEAD: `634df35` (`feat: add offline mode`).
+- Этап 4 открыт: `--offline` закрыт (`DEPS_WATCH_OFFLINE` для MCP), stale-кэш
+  обслуживается, промах → `unknown`.
+- Следующий шаг: `cache export` / `cache import` (1.81.0).
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.79.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+CLI+MCP. Линия 1.80.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
 условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
 (1.66.0), per-host AIMD-конкурентность (1.67.0), метрики (1.68.0), затем
 багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Этап 2 «надёжность security»
@@ -18,10 +19,11 @@ dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (
 Этап 3 продолжен: MCP prompt `deps_digest` (1.74.0), tools `compare_baseline`/
 `explain_finding` (1.75.0), `structuredContent` (1.76.0), cancellation и progress
 notifications (1.77.0), scan results как MCP resources (1.78.0), tools
-`portfolio_scan`/`dependency_impact` (1.79.0).
+`portfolio_scan`/`dependency_impact` (1.79.0). Этап 4 открыт: `--offline`
+(1.80.0) — сеть опциональна, кэш только, `DEPS_WATCH_OFFLINE` для MCP.
 
 ## Текущая фаза
-Версия 1.79.0, всё закоммичено (1.64.0 → 1.79.0).
+Версия 1.80.0, всё закоммичено (1.64.0 → 1.80.0).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -175,9 +177,12 @@ notifications (1.77.0), scan results как MCP resources (1.78.0), tools
   JSON-отчёты идентичны.
 - E2E 1.65.0: NuGet-реестр отдаёт Last-Modified/ETag — на большом прогоне записано 174 записи.
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
+- 1.80.0: `tests/offline.rs` — `https_get_addr` отдаёт закэшированное тело, промах
+  и `post_url` дают ошибку с `offline`; plain-HTTP `get_url` тоже читает кэш.
+  Тесты сериализованы мьютексом (флаг процессный).
 
 ## Следующий шаг
-1. Этап 4 плана — `--offline` (сеть опциональна), `cache export/import`,
+1. Этап 4 плана: `--offline` закрыт (1.80.0); далее `cache export/import`,
    `--record`/replay, `--metadata-only`, `config explain`.
 2. Кандидаты 2.0 — из `docs/PLAN.md` (раздел «Кандидаты к 2.0»).
 
