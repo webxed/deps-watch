@@ -134,7 +134,11 @@ pub enum Outcome {
 
 /// OSV `querybatch` accepts a bounded number of queries per request; stay well
 /// under the documented limit so a large `--transitive` graph is chunked.
-const BATCH_SIZE: usize = 500;
+const BATCH_SIZE: usize = 1000;
+
+/// Shape tag for a cached parsed OSV advisory (`/v1/vulns/{id}`). Bumping it
+/// retires every previously stored derived value.
+const OSV_VULN_SHAPE: &str = "osv-vuln-v1";
 
 fn past(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
@@ -320,10 +324,29 @@ pub fn query_many(
             deadline_hit = true;
             break;
         }
-        let res = match https_get("api.osv.dev", &format!("/v1/vulns/{id}")) {
-            Ok(body) => serde_json::from_str::<Value>(&body)
-                .map_err(|e| format!("osv vuln {id}: json: {e}"))
-                .and_then(|v| parse_vuln(&v).ok_or_else(|| format!("osv vuln {id}: bad shape"))),
+        let path = format!("/v1/vulns/{id}");
+        let res = match https_get("api.osv.dev", &path) {
+            Ok(body) => {
+                let key = crate::http::https_cache_key("api.osv.dev", &path);
+                // A warm `304` reuses the parsed advisory; a fresh `200` body
+                // (which cleared the derived view) is parsed and remembered.
+                if let Some(json) = crate::http_cache::derived(&key, OSV_VULN_SHAPE) {
+                    crate::metrics::note_structural_cache_hit();
+                    serde_json::from_str::<Vuln>(&json)
+                        .map_err(|e| format!("osv vuln {id}: structural: {e}"))
+                } else {
+                    serde_json::from_str::<Value>(&body)
+                        .map_err(|e| format!("osv vuln {id}: json: {e}"))
+                        .and_then(|v| {
+                            parse_vuln(&v).ok_or_else(|| format!("osv vuln {id}: bad shape"))
+                        })
+                        .inspect(|vuln| {
+                            if let Ok(json) = serde_json::to_string(vuln) {
+                                crate::http_cache::remember_derived(&key, OSV_VULN_SHAPE, json);
+                            }
+                        })
+                }
+            }
             Err(e) => Err(format!("osv vuln {id}: {e}")),
         };
         details.insert(id.clone(), res);

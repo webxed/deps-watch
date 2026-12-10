@@ -1447,6 +1447,12 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
     https_get_addr(host, 443, path)
 }
 
+/// Cache key the conditional HTTP cache uses for an `https://host/path` GET on
+/// the default port, so callers with a parsed view can address the same entry.
+pub fn https_cache_key(host: &str, path: &str) -> String {
+    format!("https://{host}:443{path}")
+}
+
 /// Perform one HTTPS GET on an explicit port (following up to 5 redirects).
 /// A relative (same-host) redirect keeps the request port; an absolute redirect
 /// uses the port from `Location`, or the scheme default when it omits one.

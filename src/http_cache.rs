@@ -24,11 +24,24 @@ const MAX_ENTRY_BYTES: usize = 16 * 1024 * 1024;
 /// Entries not revalidated for this long are dropped on save.
 const MAX_AGE_SECS: u64 = 7 * 24 * 60 * 60;
 
+/// Hard cap on a derived payload; oversized ones are simply not cached.
+const MAX_DERIVED_BYTES: usize = 16 * 1024;
+
 pub struct Entry {
     pub etag: Option<String>,
     pub last_modified: Option<String>,
     pub body: String,
+    /// Parsed view of `body` (e.g. `latest version`, an advisory), keyed by a
+    /// caller-chosen `shape`. A fresh `200` body clears it, so it can never
+    /// describe bytes that have since changed.
+    derived: Option<Derived>,
     ts: u64,
+}
+
+#[derive(Clone)]
+struct Derived {
+    shape: String,
+    json: String,
 }
 
 struct State {
@@ -87,6 +100,33 @@ pub fn body(url: &str) -> Option<String> {
     guard.as_ref()?.map.get(url).map(|e| e.body.clone())
 }
 
+/// Cached derived value for `url` when its `shape` matches. It is present only
+/// while the raw body is still the one the value was parsed from (a fresh `200`
+/// body clears it), so a warm `304` scan can reuse it without any staleness.
+pub fn derived(url: &str, shape: &str) -> Option<String> {
+    let guard = CACHE.lock().unwrap();
+    let entry = guard.as_ref()?.map.get(url)?;
+    let d = entry.derived.as_ref()?;
+    (d.shape == shape).then(|| d.json.clone())
+}
+
+/// Remember the parsed `json` derived from `url`'s current body under `shape`.
+/// Requires an existing cached entry: bodies without validators are not stored,
+/// so there is nothing to attach a derived value to.
+pub fn remember_derived(url: &str, shape: &str, json: String) {
+    if json.len() > MAX_DERIVED_BYTES {
+        return;
+    }
+    let mut guard = CACHE.lock().unwrap();
+    let Some(state) = guard.as_mut() else { return };
+    if let Some(entry) = state.map.get_mut(url) {
+        entry.derived = Some(Derived {
+            shape: shape.to_string(),
+            json,
+        });
+    }
+}
+
 /// Mark `url` as just revalidated, so it is not evicted before fresher entries.
 pub fn refresh(url: &str) {
     let mut guard = CACHE.lock().unwrap();
@@ -118,6 +158,8 @@ pub fn put(url: &str, etag: Option<&str>, last_modified: Option<&str>, body: &st
             etag: etag.map(String::from),
             last_modified: last_modified.map(String::from),
             body: body.to_string(),
+            // A new body invalidates any previously parsed view.
+            derived: None,
             ts: now_secs(),
         },
     );
@@ -137,6 +179,10 @@ pub fn save() {
                 "etag": entry.etag,
                 "last_modified": entry.last_modified,
                 "body": entry.body,
+                "derived": entry.derived.as_ref().map(|d| serde_json::json!({
+                    "shape": d.shape,
+                    "json": d.json,
+                })),
                 "ts": entry.ts,
             }),
         );
@@ -183,6 +229,12 @@ fn load(path: &Path) -> HashMap<String, Entry> {
                         .and_then(|v| v.as_str())
                         .map(String::from),
                     body,
+                    derived: entry.get("derived").and_then(|d| {
+                        Some(Derived {
+                            shape: d.get("shape")?.as_str()?.to_string(),
+                            json: d.get("json")?.as_str()?.to_string(),
+                        })
+                    }),
                     ts,
                 },
             ))
@@ -239,6 +291,15 @@ mod tests {
             "If-None-Match: \"v1\"\r\n"
         );
 
+        // A derived (parsed) view is reused while the body stays put and is
+        // dropped the moment a fresh body replaces it.
+        remember_derived("https://example.test/a", "shape-a", "{\"v\":1}".to_string());
+        assert_eq!(
+            derived("https://example.test/a", "shape-a").as_deref(),
+            Some("{\"v\":1}")
+        );
+        assert!(derived("https://example.test/a", "shape-b").is_none());
+
         put(
             "https://example.test/b",
             None,
@@ -263,6 +324,14 @@ mod tests {
         init(Some(dir.clone()));
         assert_eq!(body("https://example.test/a").as_deref(), Some("payload"));
         assert_eq!(body("https://example.test/b").as_deref(), Some("second"));
+        // The derived view survives the save/load round-trip.
+        assert_eq!(
+            derived("https://example.test/a", "shape-a").as_deref(),
+            Some("{\"v\":1}")
+        );
+        // A new body (a real `200`) invalidates it.
+        put("https://example.test/a", Some("\"v2\""), None, "payload2");
+        assert!(derived("https://example.test/a", "shape-a").is_none());
 
         *CACHE.lock().unwrap() = None;
         let _ = std::fs::remove_dir_all(&dir);
@@ -280,6 +349,7 @@ mod tests {
                     etag: Some("e".into()),
                     last_modified: None,
                     body: "b".into(),
+                    derived: None,
                     // `url-0` is the oldest, `url-{count-1}` the newest.
                     ts: now.saturating_sub((count - i) as u64),
                 },

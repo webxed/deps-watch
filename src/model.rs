@@ -42,7 +42,7 @@ pub struct Outdated {
 }
 
 /// A security advisory affecting a dependency version.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Vuln {
     pub id: String,
     pub summary: String,

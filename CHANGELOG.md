@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.94.0 - 2026-12-10
+Warm scans reuse the parsed advisory instead of re-parsing the cached OSV body.
+
+- The conditional HTTP cache can now store a parsed view next to each body,
+  keyed by a caller's shape tag. A fresh `200` body clears it, so a derived view
+  can never describe bytes that have since changed.
+- OSV `/v1/vulns/{id}` advisories use it: a `304 Not Modified` revalidation now
+  deserialises the remembered `Vuln` instead of re-parsing the JSON, and a warm
+  scan no longer depends on the exact advisory format. Registry latest-version
+  lookups were already structurally cached (`cache.rs`).
+- `deps_watch_lookup_structural_cache_hits_total` counts those hits in both the
+  Prometheus and OTel encodings.
+
 ## 1.93.0 - 2026-12-10
 Registry lookups are a shared queue, so a slow registry no longer idles the pool.
 

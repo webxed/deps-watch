@@ -28,6 +28,8 @@ pub struct Lookups {
     pub registry_cache_hits: AtomicU64,
     /// Lookups answered from the negative cache (known missing).
     pub negative_cache_hits: AtomicU64,
+    /// Lookups answered from a cached parsed view instead of re-parsing.
+    pub structural_cache_hits: AtomicU64,
     /// Response body bytes received.
     pub body_bytes: AtomicU64,
     /// Non-empty worker batches the registry stage was planned into.
@@ -82,6 +84,11 @@ pub fn note_registry_cache_hit() {
 /// Record a lookup answered from the negative cache without touching the network.
 pub fn note_negative_cache_hit() {
     bump(&LOOKUPS.negative_cache_hits);
+}
+
+/// Record one lookup answered from a cached parsed view (no re-parse).
+pub fn note_structural_cache_hit() {
+    bump(&LOOKUPS.structural_cache_hits);
 }
 
 pub fn note_body_bytes(bytes: usize) {
@@ -398,6 +405,18 @@ fn exposition_lookup_counters(out: &mut String) {
 
     counter_header(
         out,
+        "deps_watch_lookup_structural_cache_hits_total",
+        "Lookups answered from a cached parsed view (no re-parse).",
+    );
+    sample(
+        out,
+        "deps_watch_lookup_structural_cache_hits_total",
+        &[],
+        &val(&LOOKUPS.structural_cache_hits),
+    );
+
+    counter_header(
+        out,
         "deps_watch_http_body_bytes_total",
         "Response body bytes received.",
     );
@@ -707,6 +726,11 @@ pub fn otel(report: &Report, project: &str, duration_secs: f64) -> String {
         vec![otel_point(&[], val(&LOOKUPS.negative_cache_hits))],
     ));
     metrics.push(otel_sum(
+        "deps_watch_lookup_structural_cache_hits_total",
+        "Lookups answered from a cached parsed view (no re-parse).",
+        vec![otel_point(&[], val(&LOOKUPS.structural_cache_hits))],
+    ));
+    metrics.push(otel_sum(
         "deps_watch_http_body_bytes_total",
         "Response body bytes received.",
         vec![otel_point(&[], val(&LOOKUPS.body_bytes))],
@@ -892,6 +916,7 @@ mod tests {
         note_body_bytes(2_048);
         note_batch(3);
         note_idle_micros(7);
+        note_structural_cache_hit();
 
         let text = exposition(&report(), "demo", 0.5);
         for needle in [
@@ -903,6 +928,7 @@ mod tests {
             "# TYPE deps_watch_lookup_coalesced_total counter",
             "# TYPE deps_watch_lookup_registry_cache_hits_total counter",
             "# TYPE deps_watch_lookup_negative_cache_hits_total counter",
+            "# TYPE deps_watch_lookup_structural_cache_hits_total counter",
             "# TYPE deps_watch_http_body_bytes_total counter",
             "# TYPE deps_watch_scan_batches_total counter",
             "# TYPE deps_watch_scan_batched_dependencies_total counter",
