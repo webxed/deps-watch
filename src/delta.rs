@@ -164,6 +164,7 @@ mod tests {
             current: "1.0.0".to_string(),
             indirect: false,
             usage: None,
+            path: Vec::new(),
             vulns,
         }
     }

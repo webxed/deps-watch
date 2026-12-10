@@ -1533,6 +1533,107 @@ pub fn transitive(root: &Path) -> Vec<TransDep> {
     out
 }
 
+/// Best-effort shortest dependency chain for Cargo packages: for each package
+/// reachable from a workspace/local root, the chain of package names from the
+/// first direct dependency down to it (for example `["reqwest", "h2"]` for
+/// `h2`). Keyed by `(lowercased name, version)`.
+///
+/// Cargo-only: other ecosystems' lockfiles do not expose usable edges here, so
+/// their findings get no path. Multiple lockfiles merge first-wins. The result
+/// is a hint, not a proof: a package present at several versions resolves to
+/// the first matching edge.
+pub fn cargo_paths(root: &Path) -> HashMap<(String, String), Vec<String>> {
+    let files = discover(root);
+    let mut out: HashMap<(String, String), Vec<String>> = HashMap::new();
+    for f in &files {
+        if f.file_name().map(|n| n != "Cargo.lock").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = toml::from_str::<toml::Value>(&text) else {
+            continue;
+        };
+        let Some(pkgs) = v.get("package").and_then(|p| p.as_array()) else {
+            continue;
+        };
+
+        struct Node {
+            name: String,
+            version: String,
+            deps: Vec<String>,
+            is_root: bool,
+        }
+        let nodes: Vec<Node> = pkgs
+            .iter()
+            .filter_map(|p| {
+                Some(Node {
+                    name: p.get("name")?.as_str()?.to_string(),
+                    version: p.get("version")?.as_str()?.to_string(),
+                    deps: p
+                        .get("dependencies")
+                        .and_then(|d| d.as_array())
+                        .map(|a| {
+                            a.iter()
+                                .filter_map(|x| x.as_str().map(String::from))
+                                .collect()
+                        })
+                        .unwrap_or_default(),
+                    // A package without a `source` is local (the workspace root
+                    // or a path dependency): a natural BFS root.
+                    is_root: p.get("source").is_none(),
+                })
+            })
+            .collect();
+
+        let resolve = |dep: &str| -> Option<usize> {
+            let mut parts = dep.split_whitespace();
+            let name = parts.next()?;
+            let version = parts
+                .next()
+                .filter(|s| s.chars().next().is_some_and(|c| c.is_ascii_digit()));
+            nodes
+                .iter()
+                .position(|n| n.name == name && version.map(|ver| n.version == ver).unwrap_or(true))
+        };
+
+        // Multi-source BFS from every local root. The stored path starts at a
+        // direct dependency, so the root's own name never appears.
+        let mut queue: std::collections::VecDeque<(usize, Vec<String>)> = nodes
+            .iter()
+            .enumerate()
+            .filter(|(_, n)| n.is_root)
+            .map(|(i, _)| (i, Vec::new()))
+            .collect();
+        let mut best: HashMap<usize, Vec<String>> = HashMap::new();
+        while let Some((idx, path)) = queue.pop_front() {
+            let deps = nodes[idx].deps.clone();
+            for dep in &deps {
+                let Some(j) = resolve(dep) else {
+                    continue;
+                };
+                if j == idx || best.contains_key(&j) {
+                    continue;
+                }
+                let mut next = path.clone();
+                next.push(nodes[j].name.clone());
+                best.insert(j, next.clone());
+                queue.push_back((j, next));
+            }
+        }
+        for (idx, path) in best {
+            if path.is_empty() {
+                continue;
+            }
+            let node = &nodes[idx];
+            out.entry((node.name.to_lowercase(), node.version.clone()))
+                .or_insert(path);
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1820,6 +1921,55 @@ mod tests {
             std::fs::write(&p, content).unwrap();
         }
         dir
+    }
+
+    const CARGO_LOCK: &str = r#"
+version = 3
+
+[[package]]
+name = "myapp"
+version = "0.1.0"
+dependencies = ["reqwest", "shortcut"]
+
+[[package]]
+name = "reqwest"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+dependencies = ["h2"]
+
+[[package]]
+name = "h2"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+
+[[package]]
+name = "shortcut"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+
+[[package]]
+name = "deep"
+version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+"#;
+
+    #[test]
+    fn cargo_paths_follow_the_shortest_chain() {
+        let dir = tree(&[("Cargo.lock", CARGO_LOCK)]);
+        let paths = cargo_paths(&dir);
+        let key = |n: &str, v: &str| (n.to_string(), v.to_string());
+        // A transitive package gets the chain from its direct parent.
+        assert_eq!(
+            paths.get(&key("h2", "0.3.0")),
+            Some(&vec!["reqwest".to_string(), "h2".to_string()])
+        );
+        // A direct dependency starts the chain.
+        assert_eq!(
+            paths.get(&key("reqwest", "0.11.0")),
+            Some(&vec!["reqwest".to_string()])
+        );
+        // Unreachable packages are absent.
+        assert!(!paths.contains_key(&key("deep", "2.0.0")));
     }
 
     const CATALOG: &str = r#"

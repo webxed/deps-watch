@@ -610,6 +610,7 @@ mod tests {
             current: "1.0.0".to_string(),
             indirect: false,
             usage: None,
+            path: Vec::new(),
             vulns: vec![vuln("Heap buffer overflow"), vuln("`demo` is unmaintained")],
         }];
         let findings = advisory_findings(&security);

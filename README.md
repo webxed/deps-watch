@@ -42,7 +42,8 @@ direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
   `--fail-on-audit` gate CI (exit `4`) and honor `--waivers`.
 - 🆕 **Advisory context** — with `--security --usage`, every *direct* vulnerable
   dependency is annotated with how many source files reference it (an `unused`
-  advisory is safe to remove); transitive advisories stay marked `(transitive)`.
+  advisory is safe to remove); transitive advisories stay marked `(transitive)`
+  and show the Cargo dependency chain that reaches them (`via reqwest → h2`).
 - 🆕 **Consolidated audit** — `--audit` folds OSV advisories, unmaintained /
   yanked / deprecated packages and license checks into one pass (implies
   `--security`; `--transitive` extends it to the lockfile graph), and its

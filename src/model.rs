@@ -69,6 +69,10 @@ pub struct SecurityFinding {
     /// Source references for a direct dependency (`--usage`). `None` for a
     /// transitive dep (not named in source) or when usage was not requested.
     pub usage: Option<crate::usage::Usage>,
+    /// Best-effort dependency chain from a direct dep to this transitive one
+    /// (`["reqwest", "h2"]`). Empty for direct deps or ecosystems without a
+    /// usable lockfile graph.
+    pub path: Vec<String>,
 }
 
 #[cfg(test)]

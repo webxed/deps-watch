@@ -474,6 +474,7 @@ mod tests {
                 current: "1.0.0".to_string(),
                 indirect: false,
                 usage: None,
+                path: Vec::new(),
                 vulns: vec![Vuln {
                     id: "GHSA-a".to_string(),
                     summary: "bad".to_string(),

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.71.0 - 2026-12-10
+Transitive advisories show how they are reached.
+
+- With `--security --transitive`, Cargo findings now carry a `path`: the
+  shortest chain of package names from the first direct dependency down to the
+  vulnerable package (for example `["reqwest", "h2"]`). Text output appends
+  ` via reqwest → h2`. Direct dependencies keep an empty path.
+- Best-effort and Cargo-only: it walks `Cargo.lock` edges from local roots,
+  resolves variants at their first matching edge, and leaves other ecosystems
+  with no path.
+
 ## 1.70.0 - 2026-12-10
 Advisories explain how reachable the vulnerable package is.
 

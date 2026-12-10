@@ -117,6 +117,11 @@
               "files": { "type": "array", "items": { "type": "string" } }
             }
           },
+          "path": {
+            "type": "array",
+            "description": "Best-effort dependency chain from a direct dep to this transitive one (Cargo only). Empty for direct deps.",
+            "items": { "type": "string" }
+          },
           "waived": { "type": "boolean", "description": "Present and true when every advisory on this package is under an active waiver" },
           "waiver_reason": { "type": ["string", "null"], "description": "Reason from the first active waiver" },
           "vulns": {

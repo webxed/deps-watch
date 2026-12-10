@@ -202,6 +202,7 @@ mod tests {
             current: "1.0.0".to_string(),
             indirect: false,
             usage: None,
+            path: Vec::new(),
             vulns: vec![Vuln {
                 id: id.to_string(),
                 summary: "x".to_string(),

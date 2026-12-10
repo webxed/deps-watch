@@ -384,11 +384,14 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     ));
 
     // The lockfile graph feeds both the security stage and the audit; parse it
-    // once.
-    let graph = if opts.transitive && opts.security_enabled() {
-        manifest::transitive(project)
+    // once. `cargo_paths` is a best-effort direct→transitive chain (Cargo only).
+    let (graph, dep_paths) = if opts.transitive && opts.security_enabled() {
+        (
+            manifest::transitive(project),
+            manifest::cargo_paths(project),
+        )
     } else {
-        Vec::new()
+        (Vec::new(), std::collections::HashMap::new())
     };
 
     // Stage 3: security advisories (`--audit` implies `--security`).
@@ -433,6 +436,14 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                             .find(|d| d.ecosystem == eco && d.name == name)
                             .and_then(|d| usage_for(usage_ref, want_usage, d))
                     };
+                    let path = if indirect && eco == "cargo" {
+                        dep_paths
+                            .get(&(name.to_lowercase(), ver.clone()))
+                            .cloned()
+                            .unwrap_or_default()
+                    } else {
+                        Vec::new()
+                    };
                     findings.push(SecurityFinding {
                         ecosystem: eco,
                         name,
@@ -440,6 +451,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         indirect,
                         vulns,
                         usage,
+                        path,
                     });
                 }
                 security::Outcome::Vulns(_) => {
@@ -708,6 +720,15 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                         })
                         .unwrap_or_default(),
                 });
+            let path = f
+                .get("path")
+                .and_then(|p| p.as_array())
+                .map(|a| {
+                    a.iter()
+                        .filter_map(|x| x.as_str().map(String::from))
+                        .collect()
+                })
+                .unwrap_or_default();
             Some(SecurityFinding {
                 ecosystem: eco(f.get("ecosystem")?)?,
                 name: f.get("name")?.as_str()?.to_string(),
@@ -715,6 +736,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                 indirect: f.get("indirect").and_then(|i| i.as_bool()).unwrap_or(false),
                 vulns,
                 usage,
+                path,
             })
         })
         .collect::<Option<Vec<_>>>()?;
@@ -823,6 +845,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "references": u.references,
                 "files": u.files,
             })),
+            "path": f.path,
             "vulns": f.vulns.iter().map(|v| serde_json::json!({
                 "fingerprint": crate::delta::vuln_fingerprint(f.ecosystem, &f.name, v),
                 "id": v.id,
@@ -942,9 +965,14 @@ pub fn to_text(report: &Report) -> String {
             Some(u) => format!(" (used in {} file(s))", u.files.len()),
             None => String::new(),
         };
+        let via = if f.path.len() > 1 {
+            format!(" via {}", f.path[..f.path.len() - 1].join(" → "))
+        } else {
+            String::new()
+        };
         out.push_str(&format!(
-            "  SECURITY [{}] {} {}{}{}\n",
-            f.ecosystem, f.name, f.current, tag, usage
+            "  SECURITY [{}] {} {}{}{}{}\n",
+            f.ecosystem, f.name, f.current, tag, usage, via
         ));
         for v in &f.vulns {
             let sev = v.severity.as_deref().unwrap_or("");
@@ -1088,6 +1116,7 @@ mod tests {
             current: "1.0.0".to_string(),
             indirect: false,
             usage: None,
+            path: Vec::new(),
             vulns: vec![Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "`demo` is unmaintained".to_string(),
@@ -1149,6 +1178,7 @@ mod tests {
                 current: "1.0.0".to_string(),
                 indirect: true,
                 usage: None,
+                path: Vec::new(),
                 vulns: vec![Vuln {
                     id: "RUSTSEC-1".to_string(),
                     summary: "bad".to_string(),
@@ -1199,6 +1229,7 @@ mod tests {
             current: "1.0.0".to_string(),
             indirect: false,
             usage,
+            path: Vec::new(),
             vulns: vec![Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "bad".to_string(),
@@ -1206,7 +1237,7 @@ mod tests {
                 severity: Some("HIGH".to_string()),
             }],
         };
-        let report = Report {
+        let mut report = Report {
             project: ".".to_string(),
             total: 2,
             outdated: Vec::new(),
@@ -1228,7 +1259,10 @@ mod tests {
             usage_complete: true,
             audit: None,
         };
+        report.security[0].path = vec!["reqwest".to_string(), "h2".to_string()];
         let j = to_json(&report);
+        assert_eq!(j["security"][0]["path"][0], "reqwest");
+        assert_eq!(j["security"][0]["path"][1], "h2");
         assert_eq!(j["security"][0]["usage"]["references"], 3);
         assert_eq!(j["security"][0]["usage"]["files"][0], "src/a.rs");
         assert_eq!(j["security"][1]["usage"]["references"], 0);
@@ -1239,6 +1273,10 @@ mod tests {
             vec!["src/a.rs".to_string()]
         );
         assert!(back.security[1].usage.as_ref().unwrap().is_unused());
+        assert_eq!(
+            back.security[0].path,
+            vec!["reqwest".to_string(), "h2".to_string()]
+        );
 
         let t = to_text(&report);
         assert!(
@@ -1246,6 +1284,7 @@ mod tests {
             "{t}"
         );
         assert!(t.contains("SECURITY [cargo] dead 1.0.0 (unused)"), "{t}");
+        assert!(t.contains(" via reqwest"), "{t}");
     }
 
     #[test]
