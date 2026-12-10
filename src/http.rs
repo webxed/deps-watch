@@ -6,7 +6,7 @@
 
 use std::cell::Cell;
 use std::collections::HashMap;
-use std::io::{Read, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{IpAddr, SocketAddr, TcpStream, ToSocketAddrs};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
@@ -1873,19 +1873,14 @@ fn read_response(stream: &mut impl Read) -> Result<Response, String> {
         let clean = body.is_empty();
         (Vec::new(), clean)
     } else if headers.contains("transfer-encoding: chunked") {
-        loop {
-            if let Some(done) = try_dechunk(&body)? {
-                break (done, true);
-            }
-            let n = stream.read(&mut chunk).map_err(|e| format!("read: {e}"))?;
-            if n == 0 {
-                return Err("eof in chunked body".into());
-            }
-            body.extend_from_slice(&chunk[..n]);
-            if body.len() > MAX_BODY {
-                return Err(format!("body too large (> {MAX_BODY} bytes)"));
-            }
-        }
+        // Decode straight from the wire: the raw chunk framing is never
+        // retained, and the size cap applies to the decoded bytes as they
+        // arrive, so an oversized body is rejected before it is buffered.
+        let mut reader = Prefixed {
+            prefix: &body,
+            rest: stream,
+        };
+        (read_chunked(&mut reader, MAX_BODY)?, true)
     } else if let Some(len) = content_length(&headers) {
         if len > MAX_BODY {
             return Err(format!("body too large ({len} bytes)"));
@@ -1933,51 +1928,108 @@ fn content_length(headers: &str) -> Option<usize> {
         .and_then(|v| v.trim().parse().ok())
 }
 
-fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
-    haystack.windows(needle.len()).position(|w| w == needle)
+/// Read wrapper that replays bytes already read past the header block before
+/// pulling from `rest`, so a body that arrived alongside the headers is not
+/// lost when decoding starts.
+struct Prefixed<'a, R> {
+    prefix: &'a [u8],
+    rest: &'a mut R,
 }
 
-/// Parse an HTTP chunked body. `Ok(None)` means "not complete yet, read more".
-///
-/// Chunk sizes are bounded by [`MAX_BODY`] before any offset arithmetic runs, so
-/// a hostile size line cannot overflow or slice out of range. The last-chunk
-/// terminator (optionally a trailer section) is only accepted once it is fully
-/// in the buffer, so a returned body leaves the stream aligned for keep-alive.
-fn try_dechunk(body: &[u8]) -> Result<Option<Vec<u8>>, String> {
-    let mut out = Vec::new();
-    let mut i = 0;
-    loop {
-        let Some(line_end) = find(&body[i..], b"\r\n") else {
-            return Ok(None);
-        };
-        let size_line = String::from_utf8_lossy(&body[i..i + line_end]);
-        // A chunk size may carry extensions after `;` (`1a;name=val`); ignore them.
-        let size_token = size_line.split(';').next().unwrap_or("").trim();
-        let size = match usize::from_str_radix(size_token, 16) {
-            Ok(size) => size,
-            Err(_) => return Err(format!("invalid chunk size: {size_token:?}")),
-        };
-        // Reject an oversized chunk before `i + size + 2` can overflow.
-        if size > MAX_BODY {
-            return Err(format!("chunk too large ({size} bytes)"));
+impl<R: Read> Read for Prefixed<'_, R> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        if !self.prefix.is_empty() && !buf.is_empty() {
+            let n = self.prefix.len().min(buf.len());
+            buf[..n].copy_from_slice(&self.prefix[..n]);
+            self.prefix = &self.prefix[n..];
+            return Ok(n);
         }
-        i += line_end + 2;
-        if size == 0 {
-            // The body ends with the last-chunk CRLF, optionally followed by a
-            // trailer section that ends with a blank line. Accept only when the
-            // terminator has arrived; otherwise the socket would be desynced.
-            let rest = &body[i..];
-            if rest.starts_with(b"\r\n") || find(rest, b"\r\n\r\n").is_some() {
-                return Ok(Some(out));
-            }
-            return Ok(None);
-        }
-        if body.len() < i + size + 2 {
-            return Ok(None);
-        }
-        out.extend_from_slice(&body[i..i + size]);
-        i += size + 2;
+        self.rest.read(buf)
     }
+}
+
+/// Read one CRLF-terminated line (without the terminator) into `line`.
+///
+/// `cap` bounds the line so a hostile chunk-size or trailer line that never
+/// ends cannot grow the buffer without limit.
+fn read_line<R: BufRead>(reader: &mut R, line: &mut Vec<u8>, cap: usize) -> Result<(), String> {
+    line.clear();
+    loop {
+        let (take, ended) = {
+            let buf = reader.fill_buf().map_err(|e| format!("read: {e}"))?;
+            if buf.is_empty() {
+                return Err("eof in chunked body".into());
+            }
+            match buf.iter().position(|&b| b == b'\n') {
+                Some(pos) => {
+                    line.extend_from_slice(&buf[..pos]);
+                    (pos + 1, true)
+                }
+                None => {
+                    line.extend_from_slice(buf);
+                    (buf.len(), false)
+                }
+            }
+        };
+        reader.consume(take);
+        if line.len() > cap {
+            return Err(format!("chunked line too large (> {cap} bytes)"));
+        }
+        if ended {
+            if line.last() == Some(&b'\r') {
+                line.pop();
+            }
+            return Ok(());
+        }
+    }
+}
+
+/// Read a `Transfer-Encoding: chunked` body straight into one buffer.
+///
+/// The body is decoded as it arrives, so peak memory is the decoded body plus
+/// the read buffer, not the raw framing plus a second copy. The cap is checked
+/// against the decoded length before each chunk is read, so an oversized body
+/// is rejected early instead of after it is fully buffered. Chunk-size
+/// extensions (`1a;name=val`) are ignored; a trailer section is consumed.
+fn read_chunked<R: Read>(stream: &mut R, cap: usize) -> Result<Vec<u8>, String> {
+    let mut reader = BufReader::new(stream);
+    let mut out: Vec<u8> = Vec::new();
+    let mut line: Vec<u8> = Vec::new();
+    loop {
+        read_line(&mut reader, &mut line, 4 * 1024)?;
+        let size_line = String::from_utf8_lossy(&line);
+        let size_token = size_line.split(';').next().unwrap_or("").trim();
+        let size = usize::from_str_radix(size_token, 16)
+            .map_err(|_| format!("invalid chunk size: {size_token:?}"))?;
+        if size > cap || out.len().saturating_add(size) > cap {
+            return Err(format!("body too large (> {cap} bytes)"));
+        }
+        if size == 0 {
+            // Trailer section: zero or more header lines, then a blank line.
+            loop {
+                read_line(&mut reader, &mut line, 4 * 1024)?;
+                if line.is_empty() {
+                    return Ok(out);
+                }
+            }
+        }
+        let start = out.len();
+        out.resize(start + size, 0);
+        reader
+            .read_exact(&mut out[start..])
+            .map_err(|e| format!("read: {e}"))?;
+        let mut crlf = [0u8; 2];
+        reader
+            .read_exact(&mut crlf)
+            .map_err(|e| format!("read: {e}"))?;
+        if crlf != *b"\r\n" {
+            return Err("malformed chunk terminator".into());
+        }
+    }
+}
+
+fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    haystack.windows(needle.len()).position(|w| w == needle)
 }
 
 #[cfg(test)]
@@ -2099,8 +2151,9 @@ mod tests {
     #[test]
     fn dechunk_handles_frames() {
         let body = b"4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n";
-        assert_eq!(try_dechunk(body).unwrap(), Some(b"Wikipedia".to_vec()));
-        assert_eq!(try_dechunk(b"4\r\nWi").unwrap(), None);
+        assert_eq!(dechunk_all(body).unwrap(), b"Wikipedia".to_vec());
+        // A truncated stream is an error, not a silent partial body.
+        assert!(dechunk_all(b"4\r\nWi").is_err());
     }
 
     #[test]
@@ -2379,30 +2432,43 @@ mod tests {
     #[test]
     fn dechunk_rejects_an_oversized_size_without_panicking() {
         // `ffffffffffffffff` is usize::MAX; it must be rejected, not overflow a slice.
-        assert!(try_dechunk(b"ffffffffffffffff\r\n").is_err());
+        assert!(dechunk_all(b"ffffffffffffffff\r\n").is_err());
     }
 
     #[test]
     fn dechunk_ignores_chunk_extensions() {
         assert_eq!(
-            try_dechunk(b"4;name=val\r\nWiki\r\n0\r\n\r\n").unwrap(),
-            Some(b"Wiki".to_vec())
+            dechunk_all(b"4;name=val\r\nWiki\r\n0\r\n\r\n").unwrap(),
+            b"Wiki".to_vec()
         );
     }
 
     #[test]
-    fn dechunk_waits_for_the_terminator() {
-        // The last-chunk CRLF has not arrived yet: keep reading.
-        assert_eq!(try_dechunk(b"0\r\n").unwrap(), None);
-        assert_eq!(try_dechunk(b"0\r\n\r\n").unwrap(), Some(Vec::new()));
+    fn dechunk_requires_the_terminator() {
+        // Without the final blank line the stream is incomplete, which a
+        // streaming decoder reports as an error at EOF.
+        assert!(dechunk_all(b"0\r\n").is_err());
+        assert_eq!(dechunk_all(b"0\r\n\r\n").unwrap(), Vec::<u8>::new());
     }
 
     #[test]
     fn dechunk_accepts_a_trailer_section() {
         assert_eq!(
-            try_dechunk(b"0\r\nX-Trailer: 1\r\n\r\n").unwrap(),
-            Some(Vec::new())
+            dechunk_all(b"0\r\nX-Trailer: 1\r\n\r\n").unwrap(),
+            Vec::<u8>::new()
         );
+    }
+
+    #[test]
+    fn dechunk_stops_before_an_oversized_body_is_read() {
+        // The first chunk fits an 8-byte cap; the second would overflow it, so
+        // the reader errors without ever reading the second chunk's data.
+        let wire = b"4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n";
+        assert!(read_chunked(&mut Cursor::new(wire.to_vec()), 8).is_err());
+    }
+
+    fn dechunk_all(bytes: &[u8]) -> Result<Vec<u8>, String> {
+        read_chunked(&mut Cursor::new(bytes.to_vec()), MAX_BODY)
     }
 
     // Routing tests mutate process-wide statics, so they take this lock.

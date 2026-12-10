@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.95.0 - 2026-12-10
+Chunked response bodies are decoded as they arrive, with an early size limit.
+
+- `Transfer-Encoding: chunked` bodies are decoded straight from the wire into
+  one buffer instead of buffering the raw chunk framing and re-parsing it on
+  every read. Peak memory is the decoded body plus the read buffer, and the cap
+  applies to the decoded bytes, so an oversized body is rejected before its
+  data is buffered.
+- Chunk-size and trailer lines are bounded, so a hostile server cannot grow a
+  single header line without limit.
+
 ## 1.94.1 - 2026-12-10
 A corrupted or stale parsed advisory no longer fails a warm OSV lookup.
 
