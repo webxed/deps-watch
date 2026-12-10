@@ -218,6 +218,7 @@ mod tests {
             security: vec![finding("cargo", "demo", "GHSA-a")],
             errors: 0,
             security_errors: 0,
+            security_summary: None,
             timed_out: false,
             unused: vec![],
             usage_complete: true,

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.69.0 - 2026-12-10
+Security checks now say what they actually established.
+
+- New `security_summary` in the JSON report (`targets`, `safe`, `vulnerable`,
+  `unknown`, `skipped`, `truncated`). The old shape only listed packages with
+  advisories, so a lookup that failed or was skipped looked exactly like a clean
+  package. `safe + vulnerable + unknown + skipped == targets`, and the text
+  report prints the same breakdown.
+- New `--fail-on-unknown` (exit 4) for CI: fails when `--security` leaves any
+  target `unknown` (OSV outage/timeout) or `skipped` (deadline), so a partial
+  check can never pass as "no vulnerabilities".
+
 ## 1.68.3 - 2026-12-10
 Advisory summaries keep no trailing whitespace.
 

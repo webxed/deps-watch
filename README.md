@@ -394,6 +394,7 @@ npm = 5
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
 | `--fail-on-severity L` | Exit 4 when a finding is at/above `low`/`moderate`/`high`/`critical` |
+| `--fail-on-unknown` | Exit 4 when `--security` leaves any check unknown or skipped (outage, timeout, truncated) |
 | `--max-major N` | Exit 4 when more than N major updates are pending (per-ecosystem via `[ecosystem_max_major]`) |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |

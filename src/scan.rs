@@ -44,6 +44,29 @@ impl Options {
     }
 }
 
+/// What the security stage actually established for each scanned target.
+///
+/// The `security` list only names packages that have advisories, so before this
+/// summary a package that was never checked looked the same as a clean one.
+/// `safe + vulnerable + unknown + skipped == targets`.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct SecuritySummary {
+    pub targets: usize,
+    pub safe: usize,
+    pub vulnerable: usize,
+    pub unknown: usize,
+    pub skipped: usize,
+    pub truncated: bool,
+}
+
+impl SecuritySummary {
+    /// Targets that were not conclusively checked: the lookup failed or the
+    /// deadline skipped it. These must never be read as "safe".
+    pub fn unchecked(&self) -> usize {
+        self.unknown + self.skipped
+    }
+}
+
 /// Result of scanning one project.
 #[derive(Clone)]
 pub struct Report {
@@ -53,6 +76,8 @@ pub struct Report {
     pub security: Vec<SecurityFinding>,
     pub errors: usize,
     pub security_errors: usize,
+    /// Per-target breakdown of the security stage (`None` when it did not run).
+    pub security_summary: Option<SecuritySummary>,
     pub timed_out: bool,
     /// Declared deps with zero source references (`--usage` only).
     pub unused: Vec<crate::model::UnusedDep>,
@@ -369,10 +394,14 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // Stage 3: security advisories (`--audit` implies `--security`).
     let t = Instant::now();
     let sec_errors = AtomicUsize::new(0);
-    let security_findings = if opts.security_enabled() {
+    let (security_findings, mut sec_summary) = if opts.security_enabled() {
         log("[3/4] checking security advisories (OSV.dev, batched)...".into());
         let targets = security_targets(&deps, &graph);
         let total_sec = targets.len();
+        let mut summary = SecuritySummary {
+            targets: total_sec,
+            ..SecuritySummary::default()
+        };
         // The batched layer wants OSV-style (ecosystem, name, version); the
         // `indirect` flag is kept aside for the finding we build below.
         let query: Vec<(&'static str, String, String)> = targets
@@ -389,6 +418,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             let k = i + 1;
             match outcome {
                 security::Outcome::Vulns(vulns) if !vulns.is_empty() => {
+                    summary.vulnerable += 1;
                     if !quiet {
                         let tag = if indirect { " (transitive)" } else { "" };
                         eprintln!(
@@ -404,14 +434,18 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         vulns,
                     });
                 }
-                security::Outcome::Vulns(_) => {}
+                security::Outcome::Vulns(_) => {
+                    summary.safe += 1;
+                }
                 security::Outcome::Error(e) => {
+                    summary.unknown += 1;
                     sec_errors.fetch_add(1, Ordering::Relaxed);
                     if !quiet {
                         eprintln!("  [{k}/{total_sec}] [{eco}] {name} {ver}: ERROR {e}");
                     }
                 }
                 security::Outcome::Skipped => {
+                    summary.skipped += 1;
                     truncated.store(true, Ordering::Relaxed);
                 }
             }
@@ -423,9 +457,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             sec_errors.load(Ordering::Relaxed),
             t.elapsed().as_secs_f64()
         ));
-        findings
+        (findings, Some(summary))
     } else {
-        vec![]
+        (vec![], None)
     };
 
     // Stage 4: changelogs for outdated deps.
@@ -502,6 +536,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     };
 
     let timed_out = truncated.load(Ordering::Relaxed);
+    if let Some(summary) = &mut sec_summary {
+        summary.truncated = timed_out;
+    }
     log(format!(
         "== done in {:.2}s | deps {total} | outdated {} | security {} | errors {} ==",
         started.elapsed().as_secs_f64(),
@@ -517,6 +554,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         security: security_findings,
         errors: errors.load(Ordering::Relaxed),
         security_errors: sec_errors.load(Ordering::Relaxed),
+        security_summary: sec_summary,
         timed_out,
         unused: if opts.usage { unused_deps } else { Vec::new() },
         usage_complete: !opts.usage || usage_complete,
@@ -672,6 +710,20 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
         .get("audit")
         .filter(|a| !a.is_null())
         .and_then(crate::audit::from_json);
+    let security_summary =
+        v.get("security_summary")
+            .filter(|s| !s.is_null())
+            .map(|s| SecuritySummary {
+                targets: s.get("targets").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                safe: s.get("safe").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                vulnerable: s.get("vulnerable").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                unknown: s.get("unknown").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                skipped: s.get("skipped").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                truncated: s
+                    .get("truncated")
+                    .and_then(|x| x.as_bool())
+                    .unwrap_or(false),
+            });
     Some(Report {
         project: v.get("project")?.as_str()?.to_string(),
         total: v.get("total")?.as_u64()? as usize,
@@ -679,6 +731,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
         security,
         errors: v.get("errors")?.as_u64()? as usize,
         security_errors: v.get("security_errors")?.as_u64()? as usize,
+        security_summary,
         timed_out: v
             .get("timed_out")
             .and_then(|t| t.as_bool())
@@ -699,6 +752,14 @@ pub fn to_json(report: &Report) -> serde_json::Value {
         "total": report.total,
         "errors": report.errors,
         "security_errors": report.security_errors,
+        "security_summary": report.security_summary.as_ref().map(|s| serde_json::json!({
+            "targets": s.targets,
+            "safe": s.safe,
+            "vulnerable": s.vulnerable,
+            "unknown": s.unknown,
+            "skipped": s.skipped,
+            "truncated": s.truncated,
+        })),
         "timed_out": report.timed_out,
         "outdated": report.outdated.iter().map(|o| serde_json::json!({
             "ecosystem": o.ecosystem,
@@ -796,6 +857,17 @@ pub fn to_text(report: &Report) -> String {
             "  advisories by severity: {}\n",
             parts.join(" · ")
         ));
+    }
+    if let Some(s) = &report.security_summary {
+        let mut line = format!(
+            "  security checks: {} target(s) — {} safe, {} vulnerable, {} unknown, {} skipped",
+            s.targets, s.safe, s.vulnerable, s.unknown, s.skipped
+        );
+        if s.truncated {
+            line.push_str(" (truncated)");
+        }
+        out.push_str(&line);
+        out.push('\n');
     }
     for o in &report.outdated {
         let bump = o
@@ -935,6 +1007,7 @@ mod tests {
             security: Vec::new(),
             errors: 0,
             security_errors: 0,
+            security_summary: None,
             timed_out: false,
             unused: Vec::new(),
             usage_complete: true,
@@ -1050,6 +1123,7 @@ mod tests {
             }],
             errors: 0,
             security_errors: 1,
+            security_summary: None,
             timed_out: false,
             unused: vec![crate::model::UnusedDep {
                 ecosystem: "cargo",
@@ -1079,6 +1153,50 @@ mod tests {
         assert!(t.contains("| unused: 1"));
         assert!(t.contains("NOT REFERENCED [cargo] gone 0.1.0"));
         assert_eq!(j["unused"][0]["name"], "gone");
+    }
+
+    #[test]
+    fn security_summary_is_explicit_in_json_and_text() {
+        let report = Report {
+            project: ".".to_string(),
+            total: 0,
+            outdated: Vec::new(),
+            security: Vec::new(),
+            errors: 0,
+            security_errors: 1,
+            security_summary: Some(SecuritySummary {
+                targets: 5,
+                safe: 2,
+                vulnerable: 1,
+                unknown: 1,
+                skipped: 1,
+                truncated: false,
+            }),
+            timed_out: false,
+            unused: Vec::new(),
+            usage_complete: true,
+            audit: None,
+        };
+        let summary = report.security_summary.as_ref().unwrap();
+        assert_eq!(summary.unchecked(), 2);
+
+        let j = to_json(&report);
+        let s = &j["security_summary"];
+        assert_eq!(s["targets"], 5);
+        assert_eq!(s["safe"], 2);
+        assert_eq!(s["vulnerable"], 1);
+        assert_eq!(s["unknown"], 1);
+        assert_eq!(s["skipped"], 1);
+        assert_eq!(s["truncated"], false);
+
+        let back = report_from_json(&j).expect("report round-trips");
+        assert_eq!(back.security_summary, report.security_summary);
+
+        let t = to_text(&report);
+        assert!(t.contains("5 target(s)"), "summary line: {t}");
+        assert!(t.contains("2 safe"), "summary line: {t}");
+        assert!(t.contains("1 unknown"), "summary line: {t}");
+        assert!(t.contains("1 skipped"), "summary line: {t}");
     }
 
     fn dep(ecosystem: &'static str, name: &str) -> crate::model::Dep {

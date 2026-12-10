@@ -203,7 +203,7 @@ fn unknown_root_key_is_rejected() {
     let value = json!({
         "project": "p", "total": 0, "errors": 0, "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
-        "usage_complete": true, "audit": null, "surprise": 1
+        "usage_complete": true, "security_summary": null, "audit": null, "surprise": 1
     });
     assert!(
         validate(&value, &root, &root, "$").is_err(),
@@ -217,7 +217,7 @@ fn wrong_type_is_rejected() {
     let value = json!({
         "project": "p", "total": "many", "errors": 0, "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
-        "usage_complete": true, "audit": null
+        "usage_complete": true, "security_summary": null, "audit": null
     });
     assert!(
         validate(&value, &root, &root, "$").is_err(),
@@ -232,6 +232,7 @@ fn audit_block_matches_schema() {
         "project": "p", "total": 0, "errors": 0, "security_errors": 0,
         "timed_out": false, "outdated": [], "security": [], "unused": [],
         "usage_complete": true,
+        "security_summary": null,
         "audit": {
             "findings": [{
                 "ecosystem": "cargo", "name": "x", "version": "1.0.0",

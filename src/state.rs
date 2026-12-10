@@ -674,6 +674,7 @@ mod tests {
             security: Vec::new(),
             errors: 0,
             security_errors: 0,
+            security_summary: None,
             timed_out: false,
             unused: Vec::new(),
             usage_complete: true,

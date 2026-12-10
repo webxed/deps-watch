@@ -89,6 +89,7 @@ OPTIONS
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
   --fail-on-new        exit 4 when --baseline reports new findings
   --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
+  --fail-on-unknown    exit 4 when --security leaves a check unknown or skipped
   --config FILE        read defaults from .deps-watch.toml
   --max-major N        exit 4 when more than N major updates are pending
   --host-gap-ms N      minimum gap between requests to one host (default 20)
@@ -1299,6 +1300,7 @@ fn main() {
     let mut no_mirrors_set = false;
     let mut fail_on_new = false;
     let mut fail_on_audit = false;
+    let mut fail_on_unknown = false;
     let mut fail_on_severity: Option<String> = None;
     let mut max_major: Option<usize> = None;
 
@@ -1445,6 +1447,7 @@ fn main() {
             }
             "--fail-on-new" => fail_on_new = true,
             "--fail-on-audit" => fail_on_audit = true,
+            "--fail-on-unknown" => fail_on_unknown = true,
             "--metrics-file" => match next_value(&args, &mut i) {
                 Some(v) => metrics_file = Some(v.to_string()),
                 None => eprintln!("hint: --metrics-file expects a path; ignoring"),
@@ -2028,6 +2031,21 @@ fn main() {
                     eprintln!("policy: finding at or above severity `{level}`");
                 }
                 violated = true;
+            }
+        }
+        if fail_on_unknown {
+            if !security {
+                eprintln!("hint: --fail-on-unknown has no effect without --security");
+            }
+            if let Some(s) = &report.security_summary {
+                let unchecked = s.unchecked();
+                if unchecked > 0 {
+                    eprintln!(
+                        "policy: {unchecked} of {} security check(s) unknown or skipped",
+                        s.targets
+                    );
+                    violated = true;
+                }
             }
         }
         if max_major.is_some() || !cfg.ecosystem_max_major.is_empty() {
