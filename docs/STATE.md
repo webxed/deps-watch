@@ -2,13 +2,14 @@
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.68.3: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+CLI+MCP. Линия 1.69.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
 условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
 (1.66.0), per-host AIMD-конкурентность (1.67.0), метрики (1.68.0), затем
-багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3).
+багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Первый пункт этапа 2 закрыт
+явными security-состояниями (1.69.0).
 
 ## Текущая фаза
-Версия 1.68.3, всё закоммичено (7 коммитов, 1.64.0 → 1.68.3).
+Версия 1.69.0, всё закоммичено (8 коммитов, 1.64.0 → 1.69.0).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -28,11 +29,18 @@ CLI+MCP. Линия 1.68.3: этап 1 плана «ускорение» зак�
   (`--metrics-file`/`--metrics-push`): requests/revalidated/body-cache-hits/
   coalesced/registry-cache-hits/body-bytes, batch-счётчики и per-host
   requests+micros. Отчётные gauges не меняются, у счётчиков нет `project`-метки.
-- `Cargo.toml`/lock → 1.68.3; CHANGELOG 1.68.1–1.68.3.
+- `scan::SecuritySummary` (1.69.0) — `Report.security_summary: Option<SecuritySummary>`
+  с `targets`/`safe`/`vulnerable`/`unknown`/`skipped`/`truncated`. `unknown` —
+  упавший lookup, `skipped` — срезанный дедлайном; `safe+vulnerable+unknown+skipped
+  == targets`. `to_json` всегда эмитит ключ (`null` без `--security`), схема
+  допускает `anyOf:[object,null]`. `main` гейт `--fail-on-unknown` (exit 4) валит
+  CI, если остался хоть один `unknown`/`skipped`.
+- `Cargo.toml`/lock → 1.69.0; CHANGELOG 1.68.1–1.69.0.
 - Аудит 2026-12-10 закрыт: `0d1304c` (AUD-002, AIMD на transport errors),
   `5edff1b` (AUD-003, нет пустых воркеров), `085a192` (AUD-004, trim summary +
   6 demo-строк).
-- `docs/PLAN.md`: этап 1 закрыт полностью.
+- `docs/PLAN.md`: этап 1 закрыт полностью; в этапе 2 закрыты пункты
+  «явные security-состояния» и `--fail-on-unknown`.
 
 ## Принятые решения
 - Условный кэш не имеет собственного окна свежести: тело всегда перепроверяется,
@@ -49,7 +57,7 @@ CLI+MCP. Линия 1.68.3: этап 1 плана «ускорение» зак�
 - `--fail-on-severity`: `low|moderate|high|critical`; waived findings гейт не валят.
 
 ## Проверено
-- `cargo test --all-targets --all-features --locked` → 362 lib-теста + integration,
+- `cargo test --all-targets --all-features --locked` → 363 lib-теста + integration,
   exit 0; `cargo clippy --all-targets --all-features --locked -- -D warnings` → exit 0;
   `cargo fmt --all -- --check` → exit 0; `cargo doc --no-deps` → exit 0.
 - 1.68.1: `transport_failure_halves_the_gate_to_one_and_recovers` — лимит делится
@@ -58,6 +66,9 @@ CLI+MCP. Линия 1.68.3: этап 1 плана «ускорение» зак�
   4 воркера даёт все непустые батчи без дублей.
 - 1.68.3: `advisory_summary_drops_trailing_space` — `summary` обрезается;
   `git diff --check` по demo чистый.
+- 1.69.0: `security_summary_is_explicit_in_json_and_text` — JSON roundtrip и
+  текст показывают `safe/unknown/skipped/truncated`; schema-тест (`tests/schema.rs`)
+  и demo-копия схемы обновлены под новое обязательное поле.
 - 1.67.0: юнит-тесты AIMD-гейта (halving/growth, полный гейт блокирует до
   освобождения слота, рост ограничен сверху) — зелёные.
 - 1.66.0: юнит-тесты `plan_batches` (покрытие без потерь/дублей, одна экосистема
@@ -70,8 +81,10 @@ CLI+MCP. Линия 1.68.3: этап 1 плана «ускорение» зак�
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
 
 ## Следующий шаг
-1. Этап 2 плана: разделить `safe`/`unknown`/`skipped` в security-результате.
-2. Затем `--offline` из этапа 4.
+1. Этап 2 плана: dependency path и usage-контекст для advisory.
+2. Затем объяснимый risk score (severity, direct/transitive, usage, fix, age, prod-code).
+3. Затем provenance: registry/source, смена источника относительно baseline, checksum.
+4. Затем `--offline` из этапа 4.
 
 ## Ловушки
 - Windows/MSVC: `cargo` запускать с `CARGO_TARGET_DIR=<repo>/target`, иначе

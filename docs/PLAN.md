@@ -144,8 +144,10 @@
 
 #### Этап 2. Надёжность security-результата
 
-- [ ] Явно разделить состояния `safe`, `unknown`, `skipped` и `truncated`.
-- [ ] Добавить `--fail-on-unknown` и понятную политику для частично завершённых проверок.
+- [x] Явно разделить состояния `safe`, `unknown`, `skipped` и `truncated`.
+  → `security_summary` в отчёте (1.69.0).
+- [x] Добавить `--fail-on-unknown` и понятную политику для частично завершённых проверок.
+  → `--fail-on-unknown` (exit 4), 1.69.0.
 - [ ] Показывать dependency path и usage-контекст для advisory.
 - [ ] Добавить объяснимый risk score: severity, direct/transitive, usage, наличие fix,
   возраст finding и доступность production-кода.
