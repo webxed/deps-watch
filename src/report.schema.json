@@ -31,6 +31,7 @@
       ]
     },
     "timed_out": { "type": "boolean", "description": "True when the overall --max-time deadline truncated the scan" },
+    "offline": { "type": "boolean", "description": "True when the run used only local caches (--offline); a missing cache entry surfaces as a lookup error, never as 'up to date'" },
     "outdated": {
       "type": "array",
       "items": {

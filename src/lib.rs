@@ -25,6 +25,7 @@ pub mod metrics;
 pub mod model;
 pub mod net;
 pub mod nexus;
+pub mod offline;
 pub mod pin;
 pub mod policy;
 pub mod portfolio;

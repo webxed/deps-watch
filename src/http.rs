@@ -1378,6 +1378,12 @@ pub fn https_get(host: &str, path: &str) -> Result<String, String> {
 /// A relative (same-host) redirect keeps the request port; an absolute redirect
 /// uses the port from `Location`, or the scheme default when it omits one.
 pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, String> {
+    // Offline: never open a socket; answer from the cached body when we have it.
+    if crate::offline::enabled() {
+        let cache_key = format!("https://{host}:{port}{path}");
+        return crate::http_cache::body(&cache_key)
+            .ok_or_else(|| format!("offline: no cached response for {cache_key}"));
+    }
     let mut host = host.to_string();
     let mut port = port;
     let mut path = path.to_string();
@@ -1482,6 +1488,10 @@ fn https_request(
     content_type: &str,
     body: &str,
 ) -> Result<String, String> {
+    // Offline: no request leaves the process.
+    if crate::offline::enabled() {
+        return Err("offline: network disabled".to_string());
+    }
     // The `Host` header carries the port when it is not the scheme default.
     let host_header = if port == 443 {
         host.to_string()
@@ -1551,6 +1561,9 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
         return Err(format!("bad url scheme: {scheme}"));
     }
     let (host, port) = split_host_port(authority, 80)?;
+    if crate::offline::enabled() {
+        return Err("offline: network disabled".to_string());
+    }
     let host_header = if port == 80 {
         host.clone()
     } else {
@@ -1602,6 +1615,13 @@ pub fn get_url(url: &str) -> Result<String, String> {
     }
     let mut path = path;
     for _ in 0..5 {
+        // Offline: plain HTTP has no revalidation path here, so serve a stored
+        // body when present and fail loudly otherwise.
+        if crate::offline::enabled() {
+            let cache_key = format!("http://{host}:{port}{path}");
+            return crate::http_cache::body(&cache_key)
+                .ok_or_else(|| format!("offline: no cached response for {cache_key}"));
+        }
         let _slot = acquire_slot(&host);
         pace(&host);
         let started = std::time::Instant::now();

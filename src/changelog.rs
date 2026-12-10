@@ -84,7 +84,8 @@ fn get(repo: &str) -> Option<Option<String>> {
     let mut guard = CACHE.lock().unwrap();
     let state = guard.as_mut()?;
     let entry = state.map.get(repo)?;
-    if now_secs().saturating_sub(entry.ts) > state.ttl {
+    // Offline still serves a cached snippet past its TTL.
+    if !crate::offline::enabled() && now_secs().saturating_sub(entry.ts) > state.ttl {
         return None;
     }
     Some(entry.text.clone())

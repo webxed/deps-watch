@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.80.0 - 2026-12-10
+Offline mode makes a scan possible without any network access.
+
+- `--offline` (and `DEPS_WATCH_OFFLINE` for the MCP server) is a process-wide
+  switch: the HTTP layer refuses every request and serves only bodies already in
+  `http_cache`; the registry, changelog and HTTP caches keep serving entries past
+  their TTL instead of refreshing.
+- A cache miss under `--offline` surfaces as a lookup error marked `unknown`, not
+  as "up to date", so a stale report never hides a gap.
+- The JSON report gains an `offline` boolean (also in the schema) so downstream
+  tooling can tell a cache-only run from a networked one.
+
 ## 1.79.0 - 2026-12-10
 Two MCP tools cover portfolio scanning and upgrade impact.
 

@@ -901,6 +901,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "truncated": s.truncated,
         })),
         "timed_out": report.timed_out,
+        "offline": crate::offline::enabled(),
         "outdated": report.outdated.iter().map(|o| serde_json::json!({
             "ecosystem": o.ecosystem,
             "name": o.name,

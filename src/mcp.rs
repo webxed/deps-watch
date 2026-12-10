@@ -320,6 +320,8 @@ fn init_network_from_env() {
 }
 
 fn init_cache_from_env() {
+    // The MCP server has no command line; `DEPS_WATCH_OFFLINE` mirrors `--offline`.
+    crate::offline::init_from_env();
     let ttl: u64 = match std::env::var("DEPS_WATCH_CACHE_TTL") {
         Ok(s) if !s.trim().is_empty() => s.trim().parse().unwrap_or_else(|_| {
             eprintln!("hint: bad DEPS_WATCH_CACHE_TTL; using 3600");

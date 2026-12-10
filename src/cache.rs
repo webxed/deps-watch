@@ -60,7 +60,9 @@ pub fn get(source: &str, ecosystem: &str, name: &str) -> Option<(String, Option<
     }
     let key = make_key(source, ecosystem, name);
     let entry = state.map.get(&key)?;
-    if now_secs().saturating_sub(entry.ts) > state.ttl {
+    // Offline keeps serving an entry past its TTL: a stale version beats no
+    // answer, and a cache miss still surfaces as an explicit lookup error.
+    if !crate::offline::enabled() && now_secs().saturating_sub(entry.ts) > state.ttl {
         return None;
     }
     Some((entry.version.clone(), entry.repo.clone()))

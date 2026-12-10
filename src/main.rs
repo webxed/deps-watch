@@ -127,6 +127,8 @@ OPTIONS
   --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
   --nexus URL          discover mirrors from a Sonatype Nexus instance
   --no-cache           disable the on-disk registry and changelog caches
+  --offline            use only local caches and never touch the network;
+                       a cache miss is a lookup error, not `up to date`
   --cache-ttl SECS     cache TTL in seconds, 0 disables (default 3600)
   --cache-dir DIR      cache directory (default: OS cache dir)
   --quiet, -q          suppress progress output
@@ -1280,6 +1282,7 @@ fn main() {
     let mut incremental = false;
     let mut state_ttl_secs = deps_watch::state::DEFAULT_TTL_SECS;
     let mut no_cache = false;
+    let mut offline = false;
     let mut cache_ttl_secs = 3600u64;
     let mut cache_dir: Option<std::path::PathBuf> = None;
     let mut project: Option<String> = None;
@@ -1327,6 +1330,7 @@ fn main() {
             "--usage" => usage = true,
             "--quiet" | "-q" => quiet = true,
             "--no-cache" => no_cache = true,
+            "--offline" => offline = true,
             "--timeout" => match next_value(&args, &mut i).and_then(|s| s.parse::<u64>().ok()) {
                 Some(v) => timeout_secs = v,
                 None => eprintln!("hint: --timeout expects seconds; using 20"),
@@ -1595,6 +1599,13 @@ fn main() {
     if audit && portfolio.is_some() {
         eprintln!("hint: --audit is not supported with --portfolio");
         std::process::exit(2);
+    }
+
+    // Offline is a process-wide switch: every later HTTP call is refused and the
+    // caches are allowed to serve entries past their TTL.
+    deps_watch::offline::set(offline);
+    if offline && !quiet {
+        eprintln!("offline: using local caches only; missing entries are reported as errors");
     }
 
     // Resolve the bypass list, proxy, static overrides, DNS and hosts file:
