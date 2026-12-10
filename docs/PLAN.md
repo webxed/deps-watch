@@ -190,10 +190,10 @@
 
 ### 1.x — дополнительные фичи после основных этапов
 
-- [ ] `plan`: рекомендованный порядок обновлений с учётом semver, risk и dependency graph.
+- [x] `plan`: рекомендованный порядок обновлений с учётом semver, risk и dependency graph. → 1.85.0
 - [ ] `watch`: периодический scan с snapshot, delta и webhook/JSONL-уведомлениями.
 - [ ] CI/PR metadata без изменения git: changed manifests, annotations и Markdown summary.
-- [ ] OpenVEX/CSAF экспорт для фиксации `not_affected` и risk acceptance.
+- [x] OpenVEX/CSAF экспорт для фиксации `not_affected` и risk acceptance. → 1.86.0 (`--format openvex`, OpenVEX 0.2.0; waiver → `not_affected`).
 - [ ] Официальная policy-конфигурация в `.deps-watch.toml`.
 - [ ] OpenTelemetry-метрики поверх уже существующего Prometheus exposition.
 
