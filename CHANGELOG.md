@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.93.0 - 2026-12-10
+Registry lookups are a shared queue, so a slow registry no longer idles the pool.
+
+- The static per-worker split is replaced by a shared, priority-ordered work
+  queue. Each worker drains one host (host affinity) and, when its host runs
+  dry, steals the next item from the busiest host that still has work, so a
+  throttled registry cannot leave its neighbours without jobs.
+- Workers that finish their share wait for the last in-flight request; that wait
+  is exposed as `deps_watch_idle_worker_micros_total` in both the Prometheus and
+  OTel encodings.
+- `deps_watch_scan_batches_total` / `..._batched_dependencies_total` now count
+  host work groups rather than static worker batches.
+
 ## 1.92.0 - 2026-12-10
 Risk-first scheduling keeps the findings that matter when a scan is cut short.
 

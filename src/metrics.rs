@@ -34,6 +34,8 @@ pub struct Lookups {
     pub batches: AtomicU64,
     /// Dependencies distributed across those batches.
     pub batched: AtomicU64,
+    /// Worker microseconds spent idle waiting for in-flight registry requests.
+    pub idle_worker_micros: AtomicU64,
 }
 
 pub static LOOKUPS: LazyLock<Lookups> = LazyLock::new(Lookups::default);
@@ -91,6 +93,14 @@ pub fn note_body_bytes(bytes: usize) {
 pub fn note_batch(members: usize) {
     bump(&LOOKUPS.batches);
     LOOKUPS.batched.fetch_add(members as u64, Ordering::Relaxed);
+}
+
+/// Record microseconds workers spent idle waiting for in-flight registry
+/// requests (the straggler tail after the shared queue drained).
+pub fn note_idle_micros(micros: u64) {
+    LOOKUPS
+        .idle_worker_micros
+        .fetch_add(micros, Ordering::Relaxed);
 }
 
 /// Escape a Prometheus label value (backslash, quote, newline).
@@ -401,7 +411,7 @@ fn exposition_lookup_counters(out: &mut String) {
     counter_header(
         out,
         "deps_watch_scan_batches_total",
-        "Non-empty worker batches the registry stage was planned into.",
+        "Non-empty host work groups the registry stage was split into.",
     );
     sample(
         out,
@@ -413,13 +423,25 @@ fn exposition_lookup_counters(out: &mut String) {
     counter_header(
         out,
         "deps_watch_scan_batched_dependencies_total",
-        "Dependencies distributed across those batches.",
+        "Dependencies distributed across those host work groups.",
     );
     sample(
         out,
         "deps_watch_scan_batched_dependencies_total",
         &[],
         &val(&LOOKUPS.batched),
+    );
+
+    counter_header(
+        out,
+        "deps_watch_idle_worker_micros_total",
+        "Worker microseconds spent idle waiting for in-flight registry requests.",
+    );
+    sample(
+        out,
+        "deps_watch_idle_worker_micros_total",
+        &[],
+        &val(&LOOKUPS.idle_worker_micros),
     );
 
     let hosts: Vec<(String, HostStat)> = HOST_STATS
@@ -691,13 +713,18 @@ pub fn otel(report: &Report, project: &str, duration_secs: f64) -> String {
     ));
     metrics.push(otel_sum(
         "deps_watch_scan_batches_total",
-        "Non-empty worker batches the registry stage was planned into.",
+        "Non-empty host work groups the registry stage was split into.",
         vec![otel_point(&[], val(&LOOKUPS.batches))],
     ));
     metrics.push(otel_sum(
         "deps_watch_scan_batched_dependencies_total",
-        "Dependencies distributed across those batches.",
+        "Dependencies distributed across those host work groups.",
         vec![otel_point(&[], val(&LOOKUPS.batched))],
+    ));
+    metrics.push(otel_sum(
+        "deps_watch_idle_worker_micros_total",
+        "Worker microseconds spent idle waiting for in-flight registry requests.",
+        vec![otel_point(&[], val(&LOOKUPS.idle_worker_micros))],
     ));
 
     let hosts: Vec<(String, HostStat)> = HOST_STATS
@@ -864,6 +891,7 @@ mod tests {
         note_registry_cache_hit();
         note_body_bytes(2_048);
         note_batch(3);
+        note_idle_micros(7);
 
         let text = exposition(&report(), "demo", 0.5);
         for needle in [
@@ -878,6 +906,7 @@ mod tests {
             "# TYPE deps_watch_http_body_bytes_total counter",
             "# TYPE deps_watch_scan_batches_total counter",
             "# TYPE deps_watch_scan_batched_dependencies_total counter",
+            "# TYPE deps_watch_idle_worker_micros_total counter",
         ] {
             assert!(text.contains(needle), "missing `{needle}` in:\n{text}");
         }

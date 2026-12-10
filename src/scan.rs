@@ -10,7 +10,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::Mutex;
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::time::Instant;
 
 /// Per-worker changelog results: `(outdated index, changelog)`.
@@ -119,9 +119,9 @@ fn cancelled(cancel: Option<&Arc<AtomicBool>>) -> bool {
 ///
 /// A dependency with a known advisory (found by the security pass that runs
 /// before registry metadata) outranks a direct one, which outranks an indirect
-/// declaration. Workers consume each batch front-to-back, so a `--max-time` cut
-/// then keeps the version findings that matter instead of the ones that happen
-/// to sort first by name.
+/// declaration. Workers consume each host queue front-to-back, so a `--max-time`
+/// cut then keeps the version findings that matter instead of the ones that
+/// happen to sort first by name.
 fn dep_priority(
     dep: &crate::model::Dep,
     vulnerable: &std::collections::HashSet<(&'static str, String, String)>,
@@ -136,98 +136,68 @@ fn dep_priority(
     }
 }
 
-/// Deal registry lookups out to workers, one registry per worker where the pool
-/// allows it, highest priority first.
+/// Priority-ordered, host-grouped registry work queue shared by the worker pool.
 ///
-/// Requests to the same host are already serialised by the per-host pace, so a
-/// worker that stays on one ecosystem neither slows that host down nor helps it.
-/// What costs time is every worker contending on the *same* host while another
-/// registry sits idle, which is what a plain strided split does when a project
-/// mixes ecosystems. Grouping by ecosystem and giving each worker a batch that
-/// starts on a different registry lets the hosts run in parallel.
-///
-/// Buckets are placed largest-first onto the least-loaded worker, filling each
-/// up to `ceil(total / workers)` before moving on. That keeps one registry per
-/// worker once there are at least as many ecosystems as workers, while still
-/// spreading a single dominant registry (the common Cargo-only project) across
-/// the whole pool. When the number of lookups is at least the number of
-/// workers, every batch is non-empty: an idle worker borrows one item from the
-/// most loaded batch.
-///
-/// Within each ecosystem the work list is a priority queue: items are ordered by
-/// `priority` (highest first, declaration order preserved on ties) before being
-/// sliced into worker batches. Host affinity is unchanged — a batch still draws
-/// from one ecosystem at a time — but a deadline now truncates the least
-/// important lookups first. Returned indices point into `deps`.
-fn plan_batches(deps: &[crate::model::Dep], workers: usize, priority: &[u8]) -> Vec<Vec<usize>> {
-    let workers = workers.max(1);
-    let mut batches = vec![Vec::new(); workers];
-    if deps.is_empty() {
-        return batches;
-    }
+/// Each host keeps its own deque in priority order, so a worker that stays on one
+/// host preserves host affinity while draining it. Unlike a static split, a
+/// worker whose host runs dry takes the next item from the busiest host that
+/// still has work — work-stealing — so a slow registry cannot leave its
+/// neighbours idle. Within a host, items are ordered by `priority` (highest
+/// first, declaration order preserved on ties) and a deadline truncates the
+/// least important lookups first.
+struct WorkQueue {
+    /// One priority-ordered deque of dependency indices per host.
+    hosts: Vec<std::collections::VecDeque<usize>>,
+    /// Dependencies popped by a worker but not yet finished, across all workers.
+    in_flight: usize,
+}
 
-    let mut buckets: Vec<(&'static str, Vec<usize>)> = Vec::new();
-    for (i, d) in deps.iter().enumerate() {
-        match buckets.iter_mut().find(|(eco, _)| *eco == d.ecosystem) {
-            Some((_, list)) => list.push(i),
-            None => buckets.push((d.ecosystem, vec![i])),
-        }
-    }
-    for (_, list) in &mut buckets {
-        // Stable sort: highest priority first, ties in declaration order. A
-        // missing priority (tests passing `&[]`) is treated as zero.
-        list.sort_by(|a, b| {
-            priority
-                .get(*b)
-                .copied()
-                .unwrap_or(0)
-                .cmp(&priority.get(*a).copied().unwrap_or(0))
-        });
-    }
-    buckets.sort_by_key(|a| std::cmp::Reverse(a.1.len()));
-
-    let target = deps.len().div_ceil(workers);
-    let mut loads = vec![0usize; workers];
-    for (_, bucket) in buckets {
-        let mut cursor = 0;
-        while cursor < bucket.len() {
-            let w = loads
-                .iter()
-                .enumerate()
-                .min_by_key(|(_, load)| **load)
-                .map(|(w, _)| w)
-                .unwrap_or(0);
-            let take = target
-                .saturating_sub(loads[w])
-                .max(1)
-                .min(bucket.len() - cursor);
-            batches[w].extend_from_slice(&bucket[cursor..cursor + take]);
-            loads[w] += take;
-            cursor += take;
-        }
-    }
-
-    // `ceil(total / workers)` is a target, not a floor: lumpy ecosystem buckets
-    // can leave a worker empty (e.g. sizes `[4, 1]` split four ways). When there
-    // is at least one lookup per worker, hand every idle worker one item from
-    // the most loaded non-singleton batch so no worker sits idle.
-    if deps.len() >= workers {
-        for w in 0..workers {
-            if !batches[w].is_empty() {
-                continue;
-            }
-            let donor = (0..workers)
-                .filter(|&d| batches[d].len() > 1)
-                .max_by_key(|&d| batches[d].len());
-            if let Some(donor) = donor {
-                let moved = batches[donor]
-                    .pop()
-                    .expect("donor holds more than one item");
-                batches[w].push(moved);
+impl WorkQueue {
+    fn new(deps: &[crate::model::Dep], priority: &[u8]) -> Self {
+        let mut buckets: Vec<(&'static str, Vec<usize>)> = Vec::new();
+        for (i, d) in deps.iter().enumerate() {
+            match buckets.iter_mut().find(|(eco, _)| *eco == d.ecosystem) {
+                Some((_, list)) => list.push(i),
+                None => buckets.push((d.ecosystem, vec![i])),
             }
         }
+        for (_, list) in &mut buckets {
+            // Stable sort: highest priority first, ties in declaration order. A
+            // missing priority (tests pass `&[]`) is treated as zero.
+            list.sort_by(|a, b| {
+                let pa = priority.get(*a).copied().unwrap_or(0);
+                let pb = priority.get(*b).copied().unwrap_or(0);
+                pb.cmp(&pa)
+            });
+        }
+        // Largest host first so the initial per-worker seeding spreads the pool
+        // across distinct registries (`sort_by_key` is stable).
+        buckets.sort_by_key(|a| std::cmp::Reverse(a.1.len()));
+        Self {
+            hosts: buckets.into_iter().map(|(_, v)| v.into()).collect(),
+            in_flight: 0,
+        }
     }
-    batches
+
+    /// Pop the next dependency, preferring `current`'s host and otherwise
+    /// stealing from the busiest host that still has work. Returns
+    /// `(host index, dependency index)`.
+    fn pop(&mut self, current: Option<usize>) -> Option<(usize, usize)> {
+        if let Some(h) = current
+            && let Some(di) = self.hosts.get_mut(h).and_then(|q| q.pop_front())
+        {
+            return Some((h, di));
+        }
+        let h = self
+            .hosts
+            .iter()
+            .enumerate()
+            .filter(|(_, q)| !q.is_empty())
+            .max_by_key(|(_, q)| q.len())
+            .map(|(i, _)| i)?;
+        let di = self.hosts[h].pop_front().unwrap();
+        Some((h, di))
+    }
 }
 
 /// Reference counts for one dependency.
@@ -488,15 +458,19 @@ pub fn run(project: &Path, opts: &Options) -> Report {
 
     let n = workers();
     let deps_ref = &deps;
-    // Host-affine batches ordered by priority: a worker keeps to one registry
-    // at a time so different registries run in parallel, while the items that
-    // matter most are scheduled first (see `plan_batches`).
-    let plan = plan_batches(&deps, n, &priority);
-    for batch in &plan {
-        if !batch.is_empty() {
-            crate::metrics::note_batch(batch.len());
+    // Priority-ordered, host-grouped work queue shared by the pool. Each worker
+    // drains one host at a time (host affinity) and steals from the busiest host
+    // that still has work when its own runs dry, so one slow registry cannot
+    // leave its neighbours idle.
+    let work = WorkQueue::new(&deps, &priority);
+    let host_count = work.hosts.len();
+    for q in &work.hosts {
+        if !q.is_empty() {
+            crate::metrics::note_batch(q.len());
         }
     }
+    let queue = Mutex::new(work);
+    let queue_ref = &queue;
 
     // Stage 3: registry lookups.
     let t = Instant::now();
@@ -508,21 +482,61 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     let done_ref = &done;
     let errors_ref = &errors;
     let truncated_ref = &truncated;
+    // Workers that run out of queue wait on this condvar until the last in-flight
+    // request finishes; the wait time is accumulated as idle time.
+    let drained = std::sync::Condvar::new();
+    let drained_ref = &drained;
+    let idle_micros = AtomicU64::new(0);
+    let idle_ref = &idle_micros;
     let mut outdated = {
         let slots: Vec<Mutex<Vec<Outdated>>> = (0..n).map(|_| Mutex::new(Vec::new())).collect();
         std::thread::scope(|s| {
             for (ti, slot) in slots.iter().enumerate() {
-                let batch = &plan[ti];
+                // Seed each worker on its own host so distinct registries start
+                // in parallel; extra workers start empty and steal immediately.
+                let seed = if ti < host_count { Some(ti) } else { None };
                 s.spawn(move || {
                     crate::http::set_thread_timeout(opts.timeout_secs);
-                    for &i in batch {
+                    let mut cur = seed;
+                    loop {
                         if cancelled(opts.cancel.as_ref()) {
                             break;
                         }
+                        // Take the next dependency, waiting for an in-flight request
+                        // when the queue is briefly empty. That wait is the idle time
+                        // reported as `idle_worker_micros`.
+                        let next = {
+                            let mut guard = queue_ref.lock().unwrap();
+                            loop {
+                                if let Some((host, di)) = guard.pop(cur) {
+                                    cur = Some(host);
+                                    guard.in_flight += 1;
+                                    break Some(di);
+                                }
+                                if guard.in_flight == 0 {
+                                    break None;
+                                }
+                                let waiting = Instant::now();
+                                let held = drained_ref.wait(guard).unwrap();
+                                idle_ref.fetch_add(
+                                    waiting.elapsed().as_micros() as u64,
+                                    Ordering::Relaxed,
+                                );
+                                guard = held;
+                            }
+                        };
+                        let Some(i) = next else {
+                            break;
+                        };
                         let d = &deps_ref[i];
                         if past_deadline(opts.deadline) {
                             truncated_ref.store(true, Ordering::Relaxed);
-                            continue;
+                            let mut guard = queue_ref.lock().unwrap();
+                            guard.in_flight -= 1;
+                            if guard.in_flight == 0 {
+                                drained_ref.notify_all();
+                            }
+                            break;
                         }
                         let k = done_ref.fetch_add(1, Ordering::Relaxed) + 1;
                         if let Some(progress) = &opts.progress {
@@ -569,6 +583,11 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                                 }
                             }
                         }
+                        let mut guard = queue_ref.lock().unwrap();
+                        guard.in_flight -= 1;
+                        if guard.in_flight == 0 {
+                            drained_ref.notify_all();
+                        }
                     }
                 });
             }
@@ -580,6 +599,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         v.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
         v
     };
+    crate::metrics::note_idle_micros(idle_micros.load(Ordering::Relaxed));
     log(format!(
         "      done: {} outdated, {} errors in {:.2}s",
         outdated.len(),
@@ -1230,38 +1250,6 @@ mod tests {
     }
 
     #[test]
-    fn plan_batches_orders_by_priority_within_host() {
-        let deps = vec![
-            test_dep("cargo", "a", false), // 0: direct
-            test_dep("cargo", "b", false), // 1: vulnerable
-            test_dep("cargo", "c", true),  // 2: indirect
-            test_dep("cargo", "d", false), // 3: vulnerable
-        ];
-        let priority = [1u8, 2, 0, 2];
-        let plan = plan_batches(&deps, 2, &priority);
-
-        // Every lookup is scheduled exactly once.
-        let mut all: Vec<usize> = plan.iter().flatten().copied().collect();
-        all.sort_unstable();
-        assert_eq!(all, vec![0, 1, 2, 3]);
-
-        // Highest priority first: the vulnerable deps lead the plan.
-        assert_eq!(&plan[0][..2], &[1, 3]);
-
-        // Within each batch priority never increases (queue order).
-        for batch in &plan {
-            let prios: Vec<u8> = batch.iter().map(|&i| priority[i]).collect();
-            assert!(
-                prios.windows(2).all(|w| w[0] >= w[1]),
-                "batch not priority-ordered: {prios:?}"
-            );
-        }
-
-        // Host affinity: one ecosystem keeps every batch on that host.
-        assert!(plan.iter().flatten().all(|&i| deps[i].ecosystem == "cargo"));
-    }
-
-    #[test]
     fn audit_implies_security_for_the_scan() {
         assert!(!Options::default().security_enabled());
         assert!(
@@ -1607,82 +1595,73 @@ mod tests {
     }
 
     #[test]
-    fn batches_cover_every_dep_once() {
+    fn queue_covers_every_dep_once() {
         let deps: Vec<_> = (0..50).map(|i| dep("cargo", &format!("c{i}"))).collect();
-        let plan = plan_batches(&deps, 4, &[]);
-        assert_eq!(plan.len(), 4);
-        let mut seen: Vec<usize> = plan.iter().flatten().copied().collect();
+        let mut q = WorkQueue::new(&deps, &[]);
+        let mut seen: Vec<usize> = std::iter::from_fn(|| q.pop(None).map(|(_, di)| di)).collect();
         seen.sort_unstable();
         assert_eq!(seen, (0..50).collect::<Vec<_>>());
-        assert!(
-            plan.iter().all(|b| !b.is_empty()),
-            "a single ecosystem should still keep every worker busy"
-        );
     }
 
     #[test]
-    fn one_ecosystem_per_worker_when_the_pool_is_wide_enough() {
+    fn queue_drains_seed_host_before_stealing() {
         let mut deps = Vec::new();
         for eco in ["cargo", "npm", "pypi", "composer"] {
             for i in 0..5 {
                 deps.push(dep(eco, &format!("{eco}{i}")));
             }
         }
-        let plan = plan_batches(&deps, 4, &[]);
-        for batch in &plan {
-            let ecos: std::collections::HashSet<&str> =
-                batch.iter().map(|&i| deps[i].ecosystem).collect();
+        let mut q = WorkQueue::new(&deps, &[]);
+        // Equal host sizes keep the insertion order (stable sort).
+        assert_eq!(q.hosts.len(), 4);
+        let mut cur = Some(0);
+        for _ in 0..5 {
+            let (host, _) = q.pop(cur).unwrap();
             assert_eq!(
-                ecos.len(),
-                1,
-                "a worker should keep to one registry, got {ecos:?}"
+                host, 0,
+                "worker must stay on its own host while it has work"
             );
-            assert_eq!(batch.len(), 5);
+            cur = Some(host);
         }
+        assert!(q.hosts[0].is_empty());
+        // The seed host is drained; the next pull steals from another host.
+        let (host, _) = q.pop(cur).unwrap();
+        assert_ne!(host, 0, "an idle worker must steal from another host");
     }
 
     #[test]
-    fn batches_stay_balanced_when_one_registry_dominates() {
-        let mut deps: Vec<_> = (0..100).map(|i| dep("cargo", &format!("c{i}"))).collect();
-        deps.push(dep("npm", "left-pad"));
-        let plan = plan_batches(&deps, 4, &[]);
-        let target = deps.len().div_ceil(4);
-        assert!(plan.iter().all(|b| !b.is_empty()));
+    fn queue_orders_by_priority_within_host() {
+        let deps = vec![
+            test_dep("cargo", "a", false), // 0 -> 1
+            test_dep("cargo", "b", false), // 1 -> 2
+            test_dep("cargo", "c", true),  // 2 -> 0
+            test_dep("cargo", "d", false), // 3 -> 2
+        ];
+        let priority = [1u8, 2, 0, 2];
+        let mut q = WorkQueue::new(&deps, &priority);
+        let order: Vec<usize> = std::iter::from_fn(|| q.pop(None).map(|(_, di)| di)).collect();
+        assert_eq!(order, vec![1, 3, 0, 2]);
+        let prios: Vec<u8> = order.iter().map(|&i| priority[i]).collect();
         assert!(
-            plan.iter().all(|b| b.len() <= target + 1),
-            "loads should stay within one of the soft cap: {:?}",
-            plan.iter().map(Vec::len).collect::<Vec<_>>()
+            prios.windows(2).all(|w| w[0] >= w[1]),
+            "queue must be priority-ordered: {prios:?}"
         );
-        assert_eq!(plan.iter().map(Vec::len).sum::<usize>(), deps.len());
     }
 
     #[test]
-    fn empty_scan_needs_no_batches() {
-        assert!(plan_batches(&[], 8, &[]).iter().all(|b| b.is_empty()));
+    fn queue_steals_from_the_busiest_host() {
+        let mut deps = vec![dep("cargo", "only")];
+        deps.extend((0..5).map(|i| dep("npm", &format!("n{i}"))));
+        let mut q = WorkQueue::new(&deps, &[]);
+        // Hosts are sorted largest-first, so host 0 is the 5-dep npm host.
+        let (host, _) = q.pop(None).unwrap();
+        assert_eq!(host, 0);
+        assert_eq!(q.hosts[0].len(), 4);
     }
 
     #[test]
-    fn no_worker_is_idle_when_lookups_cover_the_pool() {
-        // The `ceil(total / workers)` target alone leaves a worker empty here:
-        // sizes `[4, 1]` split four ways land `[2, 2, 1, 0]`.
-        let mut deps: Vec<_> = (0..4).map(|i| dep("cargo", &format!("c{i}"))).collect();
-        deps.push(dep("npm", "left-pad"));
-        let plan = plan_batches(&deps, 4, &[]);
-        assert!(
-            plan.iter().all(|b| !b.is_empty()),
-            "every worker must get work: {:?}",
-            plan.iter().map(Vec::len).collect::<Vec<_>>()
-        );
-        let mut seen: Vec<usize> = plan.iter().flatten().copied().collect();
-        seen.sort_unstable();
-        assert_eq!(seen, (0..deps.len()).collect::<Vec<_>>());
-    }
-
-    #[test]
-    fn zero_workers_is_treated_as_one() {
-        let deps = vec![dep("cargo", "a"), dep("cargo", "b")];
-        let plan = plan_batches(&deps, 0, &[]);
-        assert_eq!(plan.len(), 1);
-        assert_eq!(plan[0].len(), 2);
+    fn empty_queue_yields_no_work() {
+        let mut q = WorkQueue::new(&[], &[]);
+        assert!(q.pop(None).is_none());
     }
 }
