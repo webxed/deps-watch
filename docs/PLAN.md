@@ -169,7 +169,9 @@
 - [x] Временные MCP resources для результатов scan:
   `deps-watch://scan/{id}/report`, `/findings` и `/dependency/{index}`. → 1.78.0
 - [x] Tools `compare_baseline` и `explain_finding` → 1.75.0.
-- [ ] Tools `portfolio_scan` и `dependency_impact`.
+- [x] Tools `portfolio_scan` и `dependency_impact` → 1.79.0. `portfolio_scan`
+  агрегирует прогон по каталогу проектов; `dependency_impact` показывает
+  ссылки/файлы/модули и грубый риск для апгрейда одной зависимости.
 - [x] MCP prompt `deps_digest` для готового сценария дайджеста. → 1.74.0
 
 **Критерий готовности:** агент может запустить большой scan, наблюдать прогресс,
