@@ -220,6 +220,42 @@ fn config_bad_action_and_missing_file() {
 }
 
 #[test]
+fn plan_reads_a_real_scan_report() {
+    let dir = project_in("plan-empty");
+    let scan = run(&[dir.to_str().unwrap(), "--json"]);
+    assert!(scan.status.success(), "scan failed");
+    let report = dir.join("report.json");
+    std::fs::write(&report, &scan.stdout).unwrap();
+
+    let out = run(&["plan", report.to_str().unwrap(), "--json"]);
+    assert!(out.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(value["summary"]["security"], 0);
+    assert_eq!(value["summary"]["safe"], 0);
+    assert!(value["steps"].as_array().unwrap().is_empty(), "{value}");
+
+    let out = run(&["plan", report.to_str().unwrap()]);
+    assert!(out.status.success());
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("PLAN"), "{stdout}");
+    assert!(stdout.contains("nothing to update"), "{stdout}");
+}
+
+#[test]
+fn plan_rejects_input_that_is_not_a_report() {
+    let dir = project_in("plan-bad");
+    let path = dir.join("not-a-report.json");
+    std::fs::write(&path, "{\"hello\":1}").unwrap();
+    let out = run(&["plan", path.to_str().unwrap()]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("not a deps-watch scan report"));
+
+    let out = run(&["plan"]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("needs a report file"));
+}
+
+#[test]
 fn help_and_version() {
     let out = run(&["--help"]);
     assert!(out.status.success());

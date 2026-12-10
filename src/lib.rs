@@ -29,6 +29,7 @@ pub mod net;
 pub mod nexus;
 pub mod offline;
 pub mod pin;
+pub mod plan;
 pub mod policy;
 pub mod portfolio;
 pub mod registry;

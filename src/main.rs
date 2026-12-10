@@ -62,6 +62,7 @@ USAGE
   deps-watch skill                              print this binary's agent SKILL.md
   deps-watch cache export|import                move the on-disk caches as one JSON bundle
   deps-watch config explain                     show effective settings and their sources
+  deps-watch plan REPORT.json [--json]          recommend an update order from a scan report
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
   deps-watch --help | -h
   deps-watch --version | -V
@@ -773,6 +774,100 @@ fn run_config_explain(args: &[String]) -> i32 {
             "{}",
             deps_watch::config_explain::render_text(&rows, shown_path.as_deref())
         );
+    }
+    0
+}
+
+fn print_plan_help() {
+    print!(
+        "\
+PLAN
+  deps-watch plan REPORT.json [--json]
+      Read a scan report (from `scan --json`, or `-` for stdin) and print the
+      recommended order of updates: security first by risk, then safe
+      patch/minor, then breaking major updates. Transitive and unused
+      dependencies rank below direct, used ones.
+
+      deps-watch scan . --security --usage --json | deps-watch plan -
+"
+    );
+}
+
+fn run_plan(args: &[String]) -> i32 {
+    if args.is_empty() {
+        eprintln!("error: plan needs a report file (or -)");
+        print_plan_help();
+        return 2;
+    }
+    if matches!(args[0].as_str(), "help" | "--help" | "-h") {
+        print_plan_help();
+        return 0;
+    }
+
+    let mut input: Option<String> = None;
+    let mut json = false;
+    for arg in args {
+        match arg.as_str() {
+            "--json" => json = true,
+            other if other.starts_with('-') && other != "-" => {
+                eprintln!("error: unknown plan option {other:?}");
+                return 2;
+            }
+            other => {
+                if input.is_some() {
+                    eprintln!("error: unexpected argument {other:?}");
+                    return 2;
+                }
+                input = Some(other.to_string());
+            }
+        }
+    }
+    let input = match input {
+        Some(input) => input,
+        None => {
+            eprintln!("error: plan needs a report file (or -)");
+            print_plan_help();
+            return 2;
+        }
+    };
+
+    let text = if input == "-" {
+        let mut buffer = String::new();
+        if let Err(e) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut buffer) {
+            eprintln!("error: cannot read stdin: {e}");
+            return 2;
+        }
+        buffer
+    } else {
+        match std::fs::read_to_string(&input) {
+            Ok(text) => text,
+            Err(e) => {
+                eprintln!("error: {input}: {e}");
+                return 2;
+            }
+        }
+    };
+
+    let value: serde_json::Value = match serde_json::from_str(&text) {
+        Ok(value) => value,
+        Err(e) => {
+            eprintln!("error: not a scan report: {e}");
+            return 2;
+        }
+    };
+    let report = match deps_watch::scan::report_from_json(&value) {
+        Some(report) => report,
+        None => {
+            eprintln!("error: not a deps-watch scan report (missing fields)");
+            return 2;
+        }
+    };
+
+    let steps = deps_watch::plan::plan(&report);
+    if json {
+        println!("{}", deps_watch::plan::render_json(&report.project, &steps));
+    } else {
+        print!("{}", deps_watch::plan::render_text(&report.project, &steps));
     }
     0
 }
@@ -1524,6 +1619,9 @@ fn main() {
         }
         "config" => {
             std::process::exit(run_config(&args[1..]));
+        }
+        "plan" => {
+            std::process::exit(run_plan(&args[1..]));
         }
         "upgrade" => {
             std::process::exit(run_upgrade(&args[1..]));

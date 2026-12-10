@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.85.0 - 2026-12-10
+A scan report can be turned into a recommended update order.
+
+- `plan REPORT.json [--json]` reads a scan report (`scan --json`, or `-` for
+  stdin) and prints updates in three phases: security findings by risk (a known
+  fix ahead of none), then safe patch/minor updates, then breaking major ones.
+- Within security, direct findings rank above transitive ones; unused
+  dependencies (`--usage`) rank lower in every phase.
+- Each step names a target version — the newer of the advisory fix and the
+  latest release — and the reasons it was ordered there.
+
 ## 1.84.0 - 2026-12-10
 A scan's settings can be explained from the outside.
 
