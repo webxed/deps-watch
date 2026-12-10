@@ -1,9 +1,18 @@
 # Changelog
 
+## 1.75.0 - 2026-12-10
+Two local MCP tools work on saved JSON reports, no network.
+
+- `compare_baseline` (`current`, `baseline`) diffs two reports and returns the
+  `new`/`fixed`/`still_open` security delta — the same shape `--baseline` uses.
+- `explain_finding` (`report`, `package`, optional `version`) returns one package's
+  risk score and factors, advisories (severity, fix, publish date), usage,
+  dependency path and provenance, plus its `outdated` upgrade entry.
+
 ## 1.74.0 - 2026-12-10
 The MCP server ships a ready-made dependency-digest prompt.
 
-- `prompts/list` advertises `deps_digest`; `prompts//get` renders a scenario that
+- `prompts/list` advertises `deps_digest`; `prompts/get` renders a scenario that
   tells the agent which `scan_dependencies` call to run (security, transitive,
   usage, changelogs) and how to summarize updates and risk.
 - Takes a required `project` argument and an optional `focus` (`all`,

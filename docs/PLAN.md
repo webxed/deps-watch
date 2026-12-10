@@ -166,8 +166,8 @@
   парсить текстовый ответ.
 - [ ] Временные MCP resources для результатов scan:
   `deps-watch://scan/{id}/report`, `/findings` и `/dependency/...`.
-- [ ] Tools `portfolio_scan`, `dependency_impact`, `compare_baseline` и
-  `explain_finding`.
+- [x] Tools `compare_baseline` и `explain_finding` → 1.75.0.
+- [ ] Tools `portfolio_scan` и `dependency_impact`.
 - [x] MCP prompt `deps_digest` для готового сценария дайджеста. → 1.74.0
 
 **Критерий готовности:** агент может запустить большой scan, наблюдать прогресс,

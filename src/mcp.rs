@@ -1,10 +1,10 @@
 //! MCP server (JSON-RPC 2.0 over stdio).
 //!
-//! Exposes three tools (`scan_dependencies`, `upgrade_package`, `upgrade_plan`),
-//! their documents as MCP resources, and a `deps_digest` prompt, so any MCP
-//! client (DSH, Zed, Claude…) can read `SKILL.md` and `references/*` natively and
-//! run a ready-made digest scenario. Requests are handled on worker threads, so a
-//! long scan never blocks `ping`.
+//! Exposes five tools (`scan_dependencies`, `upgrade_package`, `upgrade_plan`,
+//! `compare_baseline`, `explain_finding`), their documents as MCP resources, and a
+//! `deps_digest` prompt, so any MCP client (DSH, Zed, Claude…) can read `SKILL.md`
+//! and `references/*` natively and run a ready-made digest scenario. Requests are
+//! handled on worker threads, so a long scan never blocks `ping`.
 
 use crate::scan;
 use serde_json::{Value, json};
@@ -266,6 +266,29 @@ fn handle_request(method: &str, id: Value, params: Option<&Value>) -> Value {
                         "dir": { "type": "string", "description": "Package directory; uses <dir>/spec.json when present, else a manifest-only skeleton" },
                         "project": { "type": "string", "description": "Project root; reports the version the project currently pins (rust-toolchain, go.mod, .nvmrc, .python-version, pom.xml) and whether it matches the plan's range.from" }
                     }
+                }
+            }, {
+                "name": "compare_baseline",
+                "description": "Compare two saved JSON reports (current vs baseline) and return the delta: new, fixed and still-open advisories plus version changes. Local, no network; reads the files `deps-watch --json` writes.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "current": { "type": "string", "description": "Path to the current report JSON" },
+                        "baseline": { "type": "string", "description": "Path to the baseline report JSON" }
+                    },
+                    "required": ["current", "baseline"]
+                }
+            }, {
+                "name": "explain_finding",
+                "description": "Explain one package in a saved JSON report: its risk score and factors, advisories (severity, fix, publish date), usage, dependency path and provenance. Local, no network.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "report": { "type": "string", "description": "Path to the current report JSON" },
+                        "package": { "type": "string", "description": "Dependency name to explain" },
+                        "version": { "type": "string", "description": "Only match this current version, when set" }
+                    },
+                    "required": ["report", "package"]
                 }
             }]
         })),
@@ -741,10 +764,125 @@ fn call_tool(params: Option<&Value>) -> Value {
         }
         "upgrade_package" => upgrade_package_tool(&args),
         "upgrade_plan" => upgrade_plan_tool(&args),
+        "compare_baseline" => compare_baseline_tool(&args),
+        "explain_finding" => explain_finding_tool(&args),
         _ => {
             json!({ "content": [{ "type": "text", "text": format!("unknown tool: {name}") }], "isError": true })
         }
     }
+}
+
+/// Read a JSON file into a value, mapping I/O and parse errors to a tool error.
+fn read_report(path: &str) -> Result<Value, Value> {
+    let text = std::fs::read_to_string(path)
+        .map_err(|e| tool_error(format!("cannot read {path}: {e}")))?;
+    serde_json::from_str(&text).map_err(|e| tool_error(format!("invalid JSON in {path}: {e}")))
+}
+
+/// `compare_baseline`: diff two saved reports and return new/fixed/still-open.
+fn compare_baseline_tool(args: &Value) -> Value {
+    let (Some(current), Some(baseline)) = (
+        args.get("current").and_then(|v| v.as_str()),
+        args.get("baseline").and_then(|v| v.as_str()),
+    ) else {
+        return tool_error("compare_baseline needs `current` and `baseline` paths".into());
+    };
+    let current_value = match read_report(current) {
+        Ok(v) => v,
+        Err(e) => return e,
+    };
+    let baseline_value = match read_report(baseline) {
+        Ok(v) => v,
+        Err(e) => return e,
+    };
+    let (Some(current_report), Some(baseline_report)) = (
+        scan::report_from_json(&current_value),
+        scan::report_from_json(&baseline_value),
+    ) else {
+        return tool_error("report JSON is missing required fields".into());
+    };
+    let delta = crate::delta::diff(&baseline_report, &current_report);
+    match serde_json::to_string_pretty(&delta.to_json()) {
+        Ok(text) => json!({ "content": [{ "type": "text", "text": text }] }),
+        Err(e) => tool_error(format!("cannot render delta: {e}")),
+    }
+}
+
+/// `explain_finding`: one package's risk, advisories, usage, path and provenance.
+fn explain_finding_tool(args: &Value) -> Value {
+    let Some(report_path) = args.get("report").and_then(|v| v.as_str()) else {
+        return tool_error("explain_finding needs a `report` path".into());
+    };
+    let Some(package) = args.get("package").and_then(|v| v.as_str()) else {
+        return tool_error("explain_finding needs a `package` name".into());
+    };
+    let wanted_version = args.get("version").and_then(|v| v.as_str());
+    let value = match read_report(report_path) {
+        Ok(v) => v,
+        Err(e) => return e,
+    };
+    let Some(report) = scan::report_from_json(&value) else {
+        return tool_error("report JSON is missing required fields".into());
+    };
+    let matches = |name: &str, current: &str| {
+        name.eq_ignore_ascii_case(package) && wanted_version.map(|v| current == v).unwrap_or(true)
+    };
+
+    let findings: Vec<Value> = report
+        .security
+        .iter()
+        .filter(|f| matches(&f.name, &f.current))
+        .map(|f| {
+            json!({
+                "ecosystem": f.ecosystem,
+                "name": f.name,
+                "current": f.current,
+                "indirect": f.indirect,
+                "usage": f.usage.as_ref().map(|u| json!({ "references": u.references, "files": u.files })),
+                "path": f.path,
+                "risk": { "score": f.risk.score, "level": f.risk.level, "factors": f.risk.factors },
+                "provenance": f.provenance.as_ref().map(|p| json!({
+                    "source": p.source,
+                    "checksum": p.checksum,
+                    "changed": p.changed,
+                })),
+                "vulns": f.vulns.iter().map(|v| json!({
+                    "id": v.id,
+                    "summary": v.summary,
+                    "aliases": v.aliases,
+                    "severity": v.severity,
+                    "fixed": v.fixed,
+                    "published": v.published,
+                })).collect::<Vec<_>>(),
+            })
+        })
+        .collect();
+
+    let outdated: Vec<Value> = report
+        .outdated
+        .iter()
+        .filter(|o| matches(&o.name, &o.current))
+        .map(|o| {
+            json!({
+                "ecosystem": o.ecosystem,
+                "name": o.name,
+                "current": o.current,
+                "latest": o.latest,
+                "bump": o.bump.map(|b| b.as_str()),
+                "repo": o.repo,
+                "changelog": o.changelog,
+            })
+        })
+        .collect();
+
+    let out = json!({
+        "package": package,
+        "version": wanted_version,
+        "matched": !findings.is_empty() || !outdated.is_empty(),
+        "findings": findings,
+        "outdated": outdated,
+    });
+    json!({ "content": [{ "type": "text", "text": serde_json::to_string_pretty(&out).unwrap_or_default() }] })
 }
 
 /// Render the `deps_digest` prompt: a ready-to-run scenario that tells the
@@ -1376,6 +1514,107 @@ mod tests {
         assert_eq!(no_project["error"]["code"], -32602);
         let unknown = handle_request("prompts/get", json!(4), Some(&json!({ "name": "nope" })));
         assert_eq!(unknown["error"]["code"], -32602);
+    }
+
+    #[test]
+    fn report_tools_compare_and_explain() {
+        let dir = temp_project("report-tools");
+        let listed = handle_request("tools/list", json!(0), None);
+        let names: Vec<&str> = listed["result"]["tools"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|t| t["name"].as_str())
+            .collect();
+        assert!(
+            names.contains(&"compare_baseline") && names.contains(&"explain_finding"),
+            "{names:?}"
+        );
+        let current = json!({
+            "project": "/demo",
+            "total": 1,
+            "errors": 0,
+            "security_errors": 0,
+            "unused": [],
+            "outdated": [{
+                "ecosystem": "cargo",
+                "name": "h2",
+                "current": "0.3.0",
+                "latest": "0.4.0",
+                "bump": "major"
+            }],
+            "security": [{
+                "ecosystem": "cargo",
+                "name": "h2",
+                "current": "0.3.0",
+                "indirect": true,
+                "usage": null,
+                "path": ["reqwest", "h2"],
+                "risk": { "score": 65, "level": "high", "factors": ["critical severity (+40)"] },
+                "provenance": { "source": "crates.io", "checksum": null, "changed": false },
+                "vulns": [{
+                    "id": "RUSTSEC-1",
+                    "summary": "test advisory",
+                    "aliases": ["CVE-1"],
+                    "severity": "critical",
+                    "fixed": "0.3.1",
+                    "published": "2024-01-01T00:00:00Z"
+                }]
+            }]
+        });
+        let baseline = json!({
+            "project": "/demo",
+            "total": 0,
+            "errors": 0,
+            "security_errors": 0,
+            "unused": [],
+            "outdated": [],
+            "security": []
+        });
+        let current_path = dir.join("current.json");
+        let baseline_path = dir.join("baseline.json");
+        std::fs::write(&current_path, serde_json::to_string(&current).unwrap()).unwrap();
+        std::fs::write(&baseline_path, serde_json::to_string(&baseline).unwrap()).unwrap();
+
+        let delta = call_tool(Some(&json!({
+            "name": "compare_baseline",
+            "arguments": {
+                "current": current_path.to_str().unwrap(),
+                "baseline": baseline_path.to_str().unwrap()
+            }
+        })));
+        let text = delta["content"][0]["text"].as_str().unwrap();
+        let value: Value = serde_json::from_str(text).unwrap();
+        assert_eq!(value["new"].as_array().unwrap().len(), 1, "{value}");
+        assert_eq!(value["still_open"].as_array().unwrap().len(), 0, "{value}");
+
+        let explained = call_tool(Some(&json!({
+            "name": "explain_finding",
+            "arguments": { "report": current_path.to_str().unwrap(), "package": "h2" }
+        })));
+        let text = explained["content"][0]["text"].as_str().unwrap();
+        let value: Value = serde_json::from_str(text).unwrap();
+        assert_eq!(value["matched"], true, "{value}");
+        assert_eq!(value["findings"][0]["risk"]["level"], "high");
+        assert_eq!(value["findings"][0]["vulns"][0]["fixed"], "0.3.1");
+        assert_eq!(value["findings"][0]["path"][1], "h2");
+        assert_eq!(value["outdated"][0]["latest"], "0.4.0");
+
+        // Unknown package: a clean, non-error answer with matched=false.
+        let none = call_tool(Some(&json!({
+            "name": "explain_finding",
+            "arguments": { "report": current_path.to_str().unwrap(), "package": "absent" }
+        })));
+        let text = none["content"][0]["text"].as_str().unwrap();
+        let value: Value = serde_json::from_str(text).unwrap();
+        assert_eq!(value["matched"], false, "{value}");
+
+        // A missing argument is a tool error, not a panic.
+        let bad = call_tool(Some(
+            &json!({ "name": "compare_baseline", "arguments": {} }),
+        ));
+        assert_eq!(bad["isError"], true, "{bad}");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
