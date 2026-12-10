@@ -245,6 +245,11 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // Host-affine batches: a worker keeps to one registry at a time so
     // different registries are queried in parallel (see `plan_batches`).
     let plan = plan_batches(&deps, n);
+    for batch in &plan {
+        if !batch.is_empty() {
+            crate::metrics::note_batch(batch.len());
+        }
+    }
 
     // Stage 2: registry lookups.
     let t = Instant::now();

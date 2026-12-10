@@ -67,7 +67,10 @@ impl<V: Clone + Send> Coalescer<V> {
             let mut state = slot.state.lock().unwrap();
             loop {
                 match &*state {
-                    State::Done(value) => return value.clone(),
+                    State::Done(value) => {
+                        crate::metrics::note_coalesced();
+                        return value.clone();
+                    }
                     State::Aborted => break,
                     State::Pending => state = slot.ready.wait(state).unwrap(),
                 }

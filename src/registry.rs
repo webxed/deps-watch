@@ -277,6 +277,7 @@ pub fn query(ecosystem: &str, name: &str) -> Lookup {
 
 fn query_uncached(ecosystem: &str, name: &str, lookup_source: &str) -> Lookup {
     if let Some((ver, repo)) = crate::cache::get(lookup_source, ecosystem, name) {
+        crate::metrics::note_registry_cache_hit();
         return Ok((ver, repo, true));
     }
     let result = match ecosystem {

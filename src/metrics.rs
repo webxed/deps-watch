@@ -1,11 +1,88 @@
 //! Prometheus / OpenMetrics text exposition for a scan report.
 //!
 //! The output is the plain text format understood by Prometheus, Pushgateway
-//! and VictoriaMetrics (`/api/v1/import/prometheus`). Everything is a gauge: a
-//! report is a single snapshot, not a counter that grows across runs.
+//! and VictoriaMetrics (`/api/v1/import/prometheus`). Report fields are gauges:
+//! a report is a single snapshot. The lookup counters below are process-wide
+//! and cumulative, so they are exported as Prometheus counters.
 
 use crate::scan::Report;
 use std::collections::BTreeMap;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{LazyLock, Mutex};
+
+/// Process-wide lookup counters. They are cumulative for the life of the
+/// process, which is exactly what a Prometheus `_total` counter means.
+#[derive(Default)]
+pub struct Lookups {
+    /// HTTP requests actually issued.
+    pub requests: AtomicU64,
+    /// Replies answered `304 Not Modified` (a conditional request hit).
+    pub revalidated: AtomicU64,
+    /// Bodies served from the on-disk HTTP cache.
+    pub body_cache_hits: AtomicU64,
+    /// Callers that shared another caller's in-flight lookup.
+    pub coalesced: AtomicU64,
+    /// Registry lookups answered from the TTL cache.
+    pub registry_cache_hits: AtomicU64,
+    /// Response body bytes received.
+    pub body_bytes: AtomicU64,
+    /// Non-empty worker batches the registry stage was planned into.
+    pub batches: AtomicU64,
+    /// Dependencies distributed across those batches.
+    pub batched: AtomicU64,
+}
+
+pub static LOOKUPS: LazyLock<Lookups> = LazyLock::new(Lookups::default);
+
+/// Per-host request count and time spent waiting for replies (microseconds).
+#[derive(Default, Clone, Copy)]
+pub struct HostStat {
+    pub requests: u64,
+    pub micros: u64,
+}
+
+static HOST_STATS: LazyLock<Mutex<BTreeMap<String, HostStat>>> =
+    LazyLock::new(|| Mutex::new(BTreeMap::new()));
+
+fn bump(counter: &AtomicU64) {
+    counter.fetch_add(1, Ordering::Relaxed);
+}
+
+/// Record one issued request to `host` and how long its reply took.
+pub fn note_request(host: &str, micros: u64) {
+    bump(&LOOKUPS.requests);
+    let mut table = HOST_STATS.lock().unwrap();
+    let stat = table.entry(host.to_string()).or_default();
+    stat.requests = stat.requests.saturating_add(1);
+    stat.micros = stat.micros.saturating_add(micros);
+}
+
+pub fn note_not_modified() {
+    bump(&LOOKUPS.revalidated);
+}
+
+pub fn note_body_hit() {
+    bump(&LOOKUPS.body_cache_hits);
+}
+
+pub fn note_coalesced() {
+    bump(&LOOKUPS.coalesced);
+}
+
+pub fn note_registry_cache_hit() {
+    bump(&LOOKUPS.registry_cache_hits);
+}
+
+pub fn note_body_bytes(bytes: usize) {
+    LOOKUPS
+        .body_bytes
+        .fetch_add(bytes as u64, Ordering::Relaxed);
+}
+
+pub fn note_batch(members: usize) {
+    bump(&LOOKUPS.batches);
+    LOOKUPS.batched.fetch_add(members as u64, Ordering::Relaxed);
+}
 
 /// Escape a Prometheus label value (backslash, quote, newline).
 fn escape_label(value: &str) -> String {
@@ -35,6 +112,10 @@ fn severity_bucket(value: Option<&str>) -> &'static str {
 
 fn header(out: &mut String, name: &str, help: &str) {
     out.push_str(&format!("# HELP {name} {help}\n# TYPE {name} gauge\n"));
+}
+
+fn counter_header(out: &mut String, name: &str, help: &str) {
+    out.push_str(&format!("# HELP {name} {help}\n# TYPE {name} counter\n"));
 }
 
 fn sample(out: &mut String, name: &str, labels: &[(&str, &str)], value: &str) {
@@ -212,7 +293,147 @@ pub fn exposition(report: &Report, project: &str, duration_secs: f64) -> String 
         &format!("{duration_secs}"),
     );
 
+    exposition_lookup_counters(&mut out);
+
     out
+}
+
+/// Append the process-wide lookup counters. They carry no `project` label:
+/// they describe the network work this process did, not one report.
+fn exposition_lookup_counters(out: &mut String) {
+    fn val(counter: &AtomicU64) -> String {
+        counter.load(Ordering::Relaxed).to_string()
+    }
+
+    counter_header(
+        out,
+        "deps_watch_http_requests_total",
+        "HTTP requests issued, including revalidations.",
+    );
+    sample(
+        out,
+        "deps_watch_http_requests_total",
+        &[],
+        &val(&LOOKUPS.requests),
+    );
+
+    counter_header(
+        out,
+        "deps_watch_http_revalidated_total",
+        "Replies answered `304 Not Modified`.",
+    );
+    sample(
+        out,
+        "deps_watch_http_revalidated_total",
+        &[],
+        &val(&LOOKUPS.revalidated),
+    );
+
+    counter_header(
+        out,
+        "deps_watch_http_body_cache_hits_total",
+        "Bodies served from the on-disk HTTP cache.",
+    );
+    sample(
+        out,
+        "deps_watch_http_body_cache_hits_total",
+        &[],
+        &val(&LOOKUPS.body_cache_hits),
+    );
+
+    counter_header(
+        out,
+        "deps_watch_lookup_coalesced_total",
+        "Callers that shared another caller's in-flight lookup.",
+    );
+    sample(
+        out,
+        "deps_watch_lookup_coalesced_total",
+        &[],
+        &val(&LOOKUPS.coalesced),
+    );
+
+    counter_header(
+        out,
+        "deps_watch_lookup_registry_cache_hits_total",
+        "Registry lookups answered from the TTL cache.",
+    );
+    sample(
+        out,
+        "deps_watch_lookup_registry_cache_hits_total",
+        &[],
+        &val(&LOOKUPS.registry_cache_hits),
+    );
+
+    counter_header(
+        out,
+        "deps_watch_http_body_bytes_total",
+        "Response body bytes received.",
+    );
+    sample(
+        out,
+        "deps_watch_http_body_bytes_total",
+        &[],
+        &val(&LOOKUPS.body_bytes),
+    );
+
+    counter_header(
+        out,
+        "deps_watch_scan_batches_total",
+        "Non-empty worker batches the registry stage was planned into.",
+    );
+    sample(
+        out,
+        "deps_watch_scan_batches_total",
+        &[],
+        &val(&LOOKUPS.batches),
+    );
+
+    counter_header(
+        out,
+        "deps_watch_scan_batched_dependencies_total",
+        "Dependencies distributed across those batches.",
+    );
+    sample(
+        out,
+        "deps_watch_scan_batched_dependencies_total",
+        &[],
+        &val(&LOOKUPS.batched),
+    );
+
+    let hosts: Vec<(String, HostStat)> = HOST_STATS
+        .lock()
+        .unwrap()
+        .iter()
+        .map(|(host, stat)| (host.clone(), *stat))
+        .collect();
+    if hosts.is_empty() {
+        return;
+    }
+    counter_header(
+        out,
+        "deps_watch_http_requests_by_host_total",
+        "HTTP requests by host.",
+    );
+    counter_header(
+        out,
+        "deps_watch_http_request_micros_by_host_total",
+        "Microseconds spent waiting for replies, by host.",
+    );
+    for (host, stat) in hosts {
+        sample(
+            out,
+            "deps_watch_http_requests_by_host_total",
+            &[("host", host.as_str())],
+            &stat.requests.to_string(),
+        );
+        sample(
+            out,
+            "deps_watch_http_request_micros_by_host_total",
+            &[("host", host.as_str())],
+            &stat.micros.to_string(),
+        );
+    }
 }
 
 #[cfg(test)]
@@ -314,5 +535,32 @@ mod tests {
             text.contains("deps_watch_dependencies_total{project=\"a\\\"b\\\\c\\nd\"} 3"),
             "label not escaped:\n{text}"
         );
+    }
+
+    #[test]
+    fn lookup_counters_reach_the_exposition() {
+        note_request("metrics-test.invalid", 1_500);
+        note_not_modified();
+        note_body_hit();
+        note_coalesced();
+        note_registry_cache_hit();
+        note_body_bytes(2_048);
+        note_batch(3);
+
+        let text = exposition(&report(), "demo", 0.5);
+        for needle in [
+            "# TYPE deps_watch_http_requests_total counter",
+            "deps_watch_http_requests_by_host_total{host=\"metrics-test.invalid\"} 1",
+            "# TYPE deps_watch_http_request_micros_by_host_total counter",
+            "# TYPE deps_watch_http_revalidated_total counter",
+            "# TYPE deps_watch_http_body_cache_hits_total counter",
+            "# TYPE deps_watch_lookup_coalesced_total counter",
+            "# TYPE deps_watch_lookup_registry_cache_hits_total counter",
+            "# TYPE deps_watch_http_body_bytes_total counter",
+            "# TYPE deps_watch_scan_batches_total counter",
+            "# TYPE deps_watch_scan_batched_dependencies_total counter",
+        ] {
+            assert!(text.contains(needle), "missing `{needle}` in:\n{text}");
+        }
     }
 }

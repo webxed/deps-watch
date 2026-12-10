@@ -1383,7 +1383,10 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
         let mut resp = {
             let _slot = acquire_slot(&host);
             pace(&host);
+            let started = std::time::Instant::now();
             let r = pool().request(&host, port, &req)?;
+            crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
+            crate::metrics::note_body_bytes(r.body.len());
             note_status(&host, r.status);
             r
         };
@@ -1398,7 +1401,10 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
                 resp = {
                     let _slot = acquire_slot(&host);
                     pace(&host);
+                    let started = std::time::Instant::now();
                     let r = pool().request(&host, port, &req)?;
+                    crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
+                    crate::metrics::note_body_bytes(r.body.len());
                     note_status(&host, r.status);
                     r
                 };
@@ -1417,8 +1423,10 @@ pub fn https_get_addr(host: &str, port: u16, path: &str) -> Result<String, Strin
             return Ok(resp.body);
         }
         if resp.status == 304 {
+            crate::metrics::note_not_modified();
             return match crate::http_cache::body(&cache_key) {
                 Some(body) => {
+                    crate::metrics::note_body_hit();
                     crate::http_cache::refresh(&cache_key);
                     Ok(body)
                 }
@@ -1472,7 +1480,10 @@ fn https_request(
     let resp = {
         let _slot = acquire_slot(host);
         pace(host);
+        let started = std::time::Instant::now();
         let r = pool().request(host, port, &req)?;
+        crate::metrics::note_request(host, started.elapsed().as_micros() as u64);
+        crate::metrics::note_body_bytes(r.body.len());
         note_status(host, r.status);
         r
     };
@@ -1532,6 +1543,7 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
     };
     let _slot = acquire_slot(&host);
     pace(&host);
+    let started = std::time::Instant::now();
     let mut sock = tcp_connect(&host, port)?;
     let req = format!(
         "{method} {path} HTTP/1.1\r\nHost: {host_header}\r\nUser-Agent: {UA}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nAccept: */*\r\nConnection: close\r\n\r\n{body}",
@@ -1540,6 +1552,8 @@ pub fn post_url(url: &str, content_type: &str, body: &str) -> Result<String, Str
     sock.write_all(req.as_bytes())
         .map_err(|e| format!("write: {e}"))?;
     let resp = read_response(&mut sock)?;
+    crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
+    crate::metrics::note_body_bytes(resp.body.len());
     note_status(&host, resp.status);
     if (200..300).contains(&resp.status) {
         Ok(resp.body)
@@ -1572,6 +1586,7 @@ pub fn get_url(url: &str) -> Result<String, String> {
     for _ in 0..5 {
         let _slot = acquire_slot(&host);
         pace(&host);
+        let started = std::time::Instant::now();
         let mut sock = tcp_connect(&host, port)?;
         // HTTP/1.1 requires the port in Host when it is not the scheme default.
         let host_header = if port == 80 {
@@ -1587,6 +1602,8 @@ pub fn get_url(url: &str) -> Result<String, String> {
         sock.write_all(req.as_bytes())
             .map_err(|e| format!("write: {e}"))?;
         let resp = read_response(&mut sock)?;
+        crate::metrics::note_request(&host, started.elapsed().as_micros() as u64);
+        crate::metrics::note_body_bytes(resp.body.len());
         note_status(&host, resp.status);
         if resp.status == 200 {
             crate::http_cache::put(
@@ -1598,8 +1615,10 @@ pub fn get_url(url: &str) -> Result<String, String> {
             return Ok(resp.body);
         }
         if resp.status == 304 {
+            crate::metrics::note_not_modified();
             return match crate::http_cache::body(&cache_key) {
                 Some(body) => {
+                    crate::metrics::note_body_hit();
                     crate::http_cache::refresh(&cache_key);
                     Ok(body)
                 }

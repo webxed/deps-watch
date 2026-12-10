@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.68.0 - 2026-12-10
+Lookup counters show where the scan spends its requests.
+
+- `metrics` now records process-wide lookup counters and exports them in the
+  Prometheus text exposition (`--metrics-file` / `--metrics-push`):
+  `deps_watch_http_requests_total`, `_revalidated_total`,
+  `_body_cache_hits_total`, `deps_watch_lookup_coalesced_total`,
+  `_registry_cache_hits_total`, `deps_watch_http_body_bytes_total` and the scan
+  batch counters. Cache hit ratio and coalescing rate are derivable from them
+  without a new flag.
+- Per-host request counts and reply latency:
+  `deps_watch_http_requests_by_host_total{host}` and
+  `deps_watch_http_request_micros_by_host_total{host}`.
+- Report gauges are unchanged; the counters carry no `project` label because
+  they describe the process, not one report, and are typed `counter`.
+
 ## 1.67.0 - 2026-12-10
 One throttled host no longer ties up every worker.
 

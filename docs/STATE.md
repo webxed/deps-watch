@@ -2,12 +2,12 @@
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.67.0: single-flight (1.64.0), условный HTTP-кэш с ETag/Last-Modified
-(1.65.0), host-affine batch-планирование (1.66.0) и per-host AIMD-конкурентность
-(1.67.0) — этап 1 плана «ускорение».
+CLI+MCP. Линия 1.68.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
+(1.66.0), per-host AIMD-конкурентность (1.67.0) и метрики (1.68.0).
 
 ## Текущая фаза
-Версия 1.67.0 (фича не закоммичена).
+Версия 1.68.0, всё закоммичено (4 коммита, 1.64.0 → 1.68.0).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -21,8 +21,12 @@ CLI+MCP. Линия 1.67.0: single-flight (1.64.0), условный HTTP-кэш
 - `http` per-host AIMD-гейт (1.67.0) — не более `limit` in-flight запросов на хост
   (старт 4, `429`/`503` → половина до 1, 8 подряд `2xx` → +1 до 16). Слот берётся
   до `pace` и отпускается сразу по прочтении ответа; работает и при `--host-gap 0`.
-- `Cargo.toml`/lock → 1.67.0; CHANGELOG 1.67.0.
-- `docs/PLAN.md`: отмечены single-flight, ETag, batch-планирование и adaptive concurrency.
+- `metrics` (1.68.0) — процессные счётчики в Prometheus-экспозиции
+  (`--metrics-file`/`--metrics-push`): requests/revalidated/body-cache-hits/
+  coalesced/registry-cache-hits/body-bytes, batch-счётчики и per-host
+  requests+micros. Отчётные gauges не меняются, у счётчиков нет `project`-метки.
+- `Cargo.toml`/lock → 1.68.0; CHANGELOG 1.68.0.
+- `docs/PLAN.md`: этап 1 закрыт полностью.
 
 ## Принятые решения
 - Условный кэш не имеет собственного окна свежести: тело всегда перепроверяется,
@@ -53,9 +57,8 @@ CLI+MCP. Линия 1.67.0: single-flight (1.64.0), условный HTTP-кэш
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
 
 ## Следующий шаг
-1. Закоммитить 1.67.0 (`feat: cap per-host concurrency with AIMD`).
-2. Этап 1: метрики cache/scan (hit ratio, coalesced, batch size, per-host latency).
-3. Затем `--offline` из этапа 4.
+1. Этап 2 плана: разделить `safe`/`unknown`/`skipped` в security-результате.
+2. Затем `--offline` из этапа 4.
 
 ## Ловушки
 - Windows/MSVC: `cargo` запускать с `CARGO_TARGET_DIR=<repo>/target`, иначе
