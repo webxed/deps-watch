@@ -1446,6 +1446,98 @@ pub fn is_project_root(dir: &Path) -> bool {
         .any(|e| e.path().extension().map(|x| x == "csproj").unwrap_or(false))
 }
 
+/// Whether `name` is a manifest file that [`scan`] parses for dependencies.
+///
+/// Lockfiles and props files are inputs to those parsers, not manifests, so a
+/// changed lockfile on its own never shows up as a changed manifest.
+pub fn is_manifest_name(name: &str) -> bool {
+    matches!(
+        name,
+        "Cargo.toml"
+            | "pyproject.toml"
+            | "pubspec.yaml"
+            | "package.json"
+            | "go.mod"
+            | "composer.json"
+            | "Gemfile"
+            | "pom.xml"
+            | "build.gradle"
+            | "build.gradle.kts"
+    ) || (name.starts_with("requirements") && name.ends_with(".txt"))
+        || name.ends_with(".csproj")
+}
+
+/// Manifest files under `root` as project-relative, slash-separated paths.
+///
+/// The set matches what [`scan`] parses. CI can name the manifests a pull
+/// request touched without the tool ever running git.
+pub fn manifests(root: &Path) -> Vec<String> {
+    let mut out: Vec<String> = discover(root)
+        .into_iter()
+        .filter(|file| {
+            file.file_name()
+                .map(|name| is_manifest_name(&name.to_string_lossy()))
+                .unwrap_or(false)
+        })
+        .map(|file| relative_path(root, &file))
+        .collect();
+    out.sort();
+    out.dedup();
+    out
+}
+
+/// Which of the [`manifests`] under `root` appear in `changed`.
+///
+/// `changed` holds paths exactly as printed by `git diff --name-only` (or an
+/// equivalent), relative to `root` or absolute. The caller supplies the list;
+/// the tool never runs git. Matching uses canonical paths, so a listing made
+/// from the repository root still matches a scan whose `root` is a subdirectory.
+pub fn changed_manifests(root: &Path, changed: &[String]) -> Vec<String> {
+    if changed.is_empty() {
+        return Vec::new();
+    }
+    let changed: std::collections::HashSet<PathBuf> = changed
+        .iter()
+        .map(|path| resolve_path(root, path))
+        .collect();
+    manifests(root)
+        .into_iter()
+        .filter(|manifest| changed.contains(&resolve_path(root, manifest)))
+        .collect()
+}
+
+/// Split a `--changed-files` listing into paths.
+///
+/// Accepts the newline-separated form of `git diff --name-only` and the
+/// NUL-separated form of `git diff --name-only -z`; blank lines are dropped.
+pub fn parse_changed_files(text: &str) -> Vec<String> {
+    let separator = if text.contains('\0') { '\0' } else { '\n' };
+    text.split(separator)
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .map(str::to_string)
+        .collect()
+}
+
+fn relative_path(root: &Path, file: &Path) -> String {
+    file.strip_prefix(root)
+        .unwrap_or(file)
+        .components()
+        .map(|component| component.as_os_str().to_string_lossy().into_owned())
+        .collect::<Vec<_>>()
+        .join("/")
+}
+
+fn resolve_path(root: &Path, path: &str) -> PathBuf {
+    let path = Path::new(path.trim());
+    let absolute = if path.is_absolute() {
+        path.to_path_buf()
+    } else {
+        root.join(path)
+    };
+    absolute.canonicalize().unwrap_or(absolute)
+}
+
 /// Scan `root` recursively and return every direct dependency found.
 pub fn scan(root: &Path) -> Vec<Dep> {
     let files = discover(root);
@@ -2030,6 +2122,58 @@ mod tests {
             std::fs::write(&p, content).unwrap();
         }
         dir
+    }
+
+    #[test]
+    fn manifests_lists_only_manifest_files() {
+        let dir = tree(&[
+            ("Cargo.toml", "[package]\nname = \"a\"\n"),
+            ("package-lock.json", "{}"),
+            ("notes.txt", "hi"),
+            ("sub/pyproject.toml", "[project]\nname = \"b\"\n"),
+        ]);
+        assert_eq!(
+            manifests(&dir),
+            vec!["Cargo.toml".to_string(), "sub/pyproject.toml".to_string()]
+        );
+    }
+
+    #[test]
+    fn changed_manifests_matches_relative_and_absolute_paths() {
+        let dir = tree(&[
+            ("Cargo.toml", "[package]\nname = \"a\"\n"),
+            ("sub/pyproject.toml", "[project]\nname = \"b\"\n"),
+            ("sub/notes.txt", "hi"),
+        ]);
+        let changed = vec![
+            "Cargo.toml".to_string(),
+            dir.join("sub/pyproject.toml").display().to_string(),
+            "sub/notes.txt".to_string(),
+            "sub/missing.toml".to_string(),
+        ];
+        assert_eq!(
+            changed_manifests(&dir, &changed),
+            vec!["Cargo.toml".to_string(), "sub/pyproject.toml".to_string()]
+        );
+    }
+
+    #[test]
+    fn changed_manifests_without_matches_is_empty() {
+        let dir = tree(&[("Cargo.toml", "[package]\nname = \"a\"\n")]);
+        assert!(changed_manifests(&dir, &["package-lock.json".to_string()]).is_empty());
+        assert!(changed_manifests(&dir, &[]).is_empty());
+    }
+
+    #[test]
+    fn parse_changed_files_accepts_newlines_and_nuls() {
+        assert_eq!(
+            parse_changed_files("Cargo.toml\r\n\n sub/package.json \n"),
+            vec!["Cargo.toml".to_string(), "sub/package.json".to_string()]
+        );
+        assert_eq!(
+            parse_changed_files("Cargo.toml\0sub/package.json\0"),
+            vec!["Cargo.toml".to_string(), "sub/package.json".to_string()]
+        );
     }
 
     const CARGO_LOCK: &str = r#"

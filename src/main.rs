@@ -93,6 +93,9 @@ OPTIONS
   --metrics-format FMT metrics encoding for --metrics-file/push: prometheus
                        (default) or otel (OTLP/JSON)
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
+  --changed-files FILE manifests changed in this pull request (newline- or
+                       NUL-separated, as from `git diff --name-only`); names
+                       them in markdown, annotations and JSON. `-` = stdin
   --fail-on-new        exit 4 when --baseline reports new findings
   --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
   --fail-on-unknown    exit 4 when --security leaves a check unknown or skipped
@@ -1720,6 +1723,18 @@ fn run_upgrade_check(args: &[String]) -> i32 {
     if report.is_clean() { 0 } else { 4 }
 }
 
+fn read_changed_files(path: &str) -> std::io::Result<Vec<String>> {
+    use std::io::Read;
+    let text = if path == "-" {
+        let mut text = String::new();
+        std::io::stdin().read_to_string(&mut text)?;
+        text
+    } else {
+        std::fs::read_to_string(path)?
+    };
+    Ok(deps_watch::manifest::parse_changed_files(&text))
+}
+
 fn main() {
     let mut args: Vec<String> = std::env::args().skip(1).collect();
 
@@ -1863,6 +1878,7 @@ fn main() {
     let mut baseline_file: Option<String> = None;
     let mut waivers_file: Option<String> = None;
     let mut sbom_diff_file: Option<String> = None;
+    let mut changed_files: Option<Vec<String>> = None;
     let mut config_file: Option<String> = None;
     let mut output_format: Option<String> = None;
     let mut max_age_days: Option<u64> = None;
@@ -2011,6 +2027,15 @@ fn main() {
             "--sbom-diff" => match next_value(&args, &mut i) {
                 Some(v) => sbom_diff_file = Some(v.to_string()),
                 None => eprintln!("hint: --sbom-diff expects a CycloneDX file; ignoring"),
+            },
+            "--changed-files" => match next_value(&args, &mut i) {
+                Some(path) => match read_changed_files(path) {
+                    Ok(paths) => changed_files = Some(paths),
+                    Err(e) => {
+                        eprintln!("hint: cannot read --changed-files `{path}` ({e}); ignoring")
+                    }
+                },
+                None => eprintln!("hint: --changed-files expects a file (`-` for stdin); ignoring"),
             },
             "--waivers" => match next_value(&args, &mut i) {
                 Some(v) => waivers_file = Some(v.to_string()),
@@ -2213,6 +2238,9 @@ fn main() {
     if audit && portfolio.is_some() {
         eprintln!("hint: --audit is not supported with --portfolio");
         std::process::exit(2);
+    }
+    if portfolio.is_some() && changed_files.is_some() {
+        eprintln!("hint: --changed-files is ignored with --portfolio");
     }
 
     // Offline is a process-wide switch: every later HTTP call is refused and the
@@ -2430,6 +2458,9 @@ fn main() {
         None => deps_watch::scan::run(project_path, &opts),
     };
     let scan_elapsed = scan_started.elapsed();
+    let changed_manifests = changed_files
+        .as_deref()
+        .map(|paths| deps_watch::manifest::changed_manifests(project_path, paths));
     deps_watch::cache::save();
     deps_watch::changelog::save();
     deps_watch::http_cache::save();
@@ -2780,16 +2811,24 @@ fn main() {
     } else if output == "markdown" {
         print!(
             "{}",
-            deps_watch::export::markdown(
+            deps_watch::export::markdown_with_changed(
                 &report,
                 &project,
                 delta.as_ref(),
                 aging.as_ref(),
                 &active_waivers,
+                changed_manifests.as_deref(),
             )
         );
     } else if output == "github" {
-        print!("{}", deps_watch::export::github(&report, &active_waivers));
+        print!(
+            "{}",
+            deps_watch::export::github_with_changed(
+                &report,
+                &active_waivers,
+                changed_manifests.as_deref(),
+            )
+        );
     } else if output == "junit" {
         print!(
             "{}",
@@ -2859,6 +2898,9 @@ fn main() {
             if let Some(diff) = &sbom_diff {
                 obj.insert("sbom_diff".to_string(), diff.clone());
             }
+            if let Some(changed) = &changed_manifests {
+                obj.insert("changed_manifests".to_string(), serde_json::json!(changed));
+            }
         }
         println!(
             "{}",
@@ -2885,6 +2927,13 @@ fn main() {
                 diff["updated"].as_array().map_or(0, |a| a.len()),
                 diff["unchanged"],
             );
+        }
+        if let Some(changed) = &changed_manifests {
+            if changed.is_empty() {
+                println!("changed manifests: none");
+            } else {
+                println!("changed manifests: {}", changed.join(", "));
+            }
         }
         if let Some(aging) = &aging {
             let aged = aging["aged"].as_array().cloned().unwrap_or_default();

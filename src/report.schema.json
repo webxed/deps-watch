@@ -32,6 +32,11 @@
     },
     "timed_out": { "type": "boolean", "description": "True when the overall --max-time deadline truncated the scan" },
     "offline": { "type": "boolean", "description": "True when the run used only local caches (--offline); a missing cache entry surfaces as a lookup error, never as 'up to date'" },
+    "changed_manifests": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Manifests from --changed-files that are under the project; present only when --changed-files was given"
+    },
     "outdated": {
       "type": "array",
       "items": {

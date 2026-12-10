@@ -274,6 +274,25 @@ pub fn github(report: &Report, waived: &std::collections::BTreeSet<String>) -> S
     out
 }
 
+/// Like [`github`], but also announces the manifests changed in this pull
+/// request as `notice` annotations, so a CI log names what triggered the scan.
+///
+/// `None` leaves the annotations untouched; an empty list emits nothing.
+pub fn github_with_changed(
+    report: &Report,
+    waived: &std::collections::BTreeSet<String>,
+    changed: Option<&[String]>,
+) -> String {
+    let mut out = github(report, waived);
+    for path in changed.unwrap_or(&[]) {
+        out.push_str(&format!(
+            "::notice title=deps-watch changed manifest::{}\n",
+            gh_escape(path, false)
+        ));
+    }
+    out
+}
+
 /// Escape a value for a GitHub workflow command.
 ///
 /// Message data escapes `%`, CR and LF; property values (`title=…`) also escape
@@ -680,6 +699,49 @@ pub fn markdown(
         "<sub>deps-watch {}</sub>\n",
         env!("CARGO_PKG_VERSION")
     ));
+    out
+}
+
+/// Like [`markdown`], but names the manifests changed in this pull request.
+///
+/// The section is inserted before the version footer so a PR comment shows it
+/// above the boilerplate. `None` leaves the report untouched; `Some([])` states
+/// that no changed file was a manifest, which is itself useful in a PR.
+pub fn markdown_with_changed(
+    report: &Report,
+    project: &str,
+    delta: Option<&crate::delta::Delta>,
+    aging: Option<&Value>,
+    waived: &std::collections::BTreeSet<String>,
+    changed: Option<&[String]>,
+) -> String {
+    let mut out = markdown(report, project, delta, aging, waived);
+    let Some(changed) = changed else {
+        return out;
+    };
+    let section = changed_manifests_markdown(changed);
+    let footer = format!("<sub>deps-watch {}</sub>\n", env!("CARGO_PKG_VERSION"));
+    match out.rfind(&footer) {
+        Some(position) => {
+            let tail = out.split_off(position);
+            out.push_str(&section);
+            out.push_str(&tail);
+        }
+        None => out.push_str(&section),
+    }
+    out
+}
+
+fn changed_manifests_markdown(changed: &[String]) -> String {
+    let mut out = String::from("### Changed manifests\n\n");
+    if changed.is_empty() {
+        out.push_str("None of the changed files is a manifest.\n\n");
+    } else {
+        for path in changed {
+            out.push_str(&format!("- `{path}`\n"));
+        }
+        out.push('\n');
+    }
     out
 }
 
@@ -1494,6 +1556,55 @@ mod tests {
         let text = github(&report, &BTreeSet::new());
         assert!(
             text.contains("::error title=deps-watch lookups::2 lookup error(s)"),
+            "{text}"
+        );
+    }
+
+    #[test]
+    fn changed_manifests_appear_before_the_markdown_footer() {
+        let report = report();
+        let changed = vec!["Cargo.toml".to_string(), "sub/package.json".to_string()];
+        let doc = markdown_with_changed(
+            &report,
+            "demo",
+            None,
+            None,
+            &BTreeSet::new(),
+            Some(&changed),
+        );
+        assert!(
+            doc.contains("### Changed manifests\n\n- `Cargo.toml`\n- `sub/package.json`\n"),
+            "{doc}"
+        );
+        let section = doc.find("### Changed manifests").unwrap();
+        let footer = doc.find("<sub>deps-watch ").unwrap();
+        assert!(section < footer, "{doc}");
+    }
+
+    #[test]
+    fn changed_manifests_markdown_states_when_none_match() {
+        let report = report();
+        let doc = markdown_with_changed(&report, "demo", None, None, &BTreeSet::new(), Some(&[]));
+        assert!(
+            doc.contains("### Changed manifests\n\nNone of the changed files is a manifest."),
+            "{doc}"
+        );
+    }
+
+    #[test]
+    fn changed_manifests_are_absent_when_not_requested() {
+        let report = report();
+        let doc = markdown_with_changed(&report, "demo", None, None, &BTreeSet::new(), None);
+        assert!(!doc.contains("Changed manifests"), "{doc}");
+    }
+
+    #[test]
+    fn github_announces_changed_manifests() {
+        let report = report();
+        let changed = vec!["Cargo.toml".to_string()];
+        let text = github_with_changed(&report, &BTreeSet::new(), Some(&changed));
+        assert!(
+            text.contains("::notice title=deps-watch changed manifest::Cargo.toml"),
             "{text}"
         );
     }

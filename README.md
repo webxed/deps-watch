@@ -403,6 +403,7 @@ npm = 5
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
+| `--changed-files FILE` | Manifests changed in this PR (newline- or NUL-separated, as from `git diff --name-only`); named in `markdown`, `github` and `json`. `-` reads stdin |
 | `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
 | `--fail-on-severity L` | Exit 4 when a finding is at/above `low`/`moderate`/`high`/`critical` |
 | `--fail-on-unknown` | Exit 4 when `--security` leaves any check unknown or skipped (outage, timeout, truncated) |
@@ -498,6 +499,13 @@ deps-watch:
     when: always
     paths: [deps-watch.md]
 ```
+
+`--changed-files FILE` feeds in the manifests a pull request touched. The list
+is what CI already has (`git diff --name-only > changed.txt`); deps-watch matches
+it against the manifests it parsed, so it never runs git itself. `--format
+markdown` gains a "Changed manifests" section, `--format github` emits one
+`notice` per manifest, and `--json` adds a `changed_manifests` array. Relative
+paths are resolved from the project root.
 
 `--format github` prints GitHub Actions workflow commands instead of a document,
 so the runner shows each finding as an inline annotation: critical/high

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.97.0 - 2026-12-10
+PR metadata names the manifests a pull request touched, without running git.
+
+- `--changed-files FILE` reads a newline- or NUL-separated list (for example the
+  output of `git diff --name-only`) and reports which of those paths are
+  manifests under the project, matching relative and absolute paths.
+- `--format markdown` adds a "Changed manifests" section before the footer,
+  `--format github` emits one `notice` annotation per manifest, and `--json`
+  adds a `changed_manifests` array. The tool never runs git: the CI job supplies
+  the list, and delivery stays a wrapper around the report.
+
 ## 1.96.0 - 2026-12-10
 A transitive advisory now lists every dependency chain that pulls the package in.
 

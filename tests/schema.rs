@@ -176,6 +176,7 @@ fn emitted_report_matches_schema() {
     let mut value = scan::to_json(&report);
     value["delta"] = deps_watch::delta::diff(&report, &report).to_json();
     value["aging"] = json!({ "max_age_days": 0, "aged": [] });
+    value["changed_manifests"] = json!(["Cargo.toml"]);
     let waivers = deps_watch::waivers::Waivers::parse(
         "[[waiver]]\nfingerprint = \"cargo:demo:GHSA-a\"\nexpires = \"2030-01-01\"\n",
     )
