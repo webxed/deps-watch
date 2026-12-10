@@ -1,16 +1,15 @@
 # STATE: deps-watch-rs (2026-12-10)
 
 ## Сводка
-- Сделано: 1.78.0 — результаты scan доступны как MCP resources
-  (`deps-watch://scan/{id}/report|findings|dependency/{index}`, `scan_id` в ответе).
-- Версия 1.78.0; `fmt`/`clippy`/379 тестов/`doc` — зелёные, дерево чистое.
-- HEAD: `98e8a8f` (`feat: expose scan results as MCP resources`).
-- Последние 8 scan хранятся в памяти; неизвестный/вытесненный id → `-32002`.
-- Следующий шаг: этап 3 — tools `portfolio_scan` и `dependency_impact`.
+- Сделано: 1.79.0 — MCP tools `portfolio_scan` и `dependency_impact`.
+- Версия 1.79.0; `fmt`/`clippy`/383 теста/`doc` — зелёные.
+- HEAD: `0fda7fe` (`docs: note portfolio and impact MCP tools`); фича `37fe128`.
+- Этап 3 (MCP) закрыт; `dependency_impact` считает impact по usage-map.
+- Следующий шаг: этап 4 — `--offline` (сеть опциональна).
 
 ## Цель
 Сканер устаревших/уязвимых зависимостей (9 экосистем) как один Rust-бинарь с
-CLI+MCP. Линия 1.78.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
+CLI+MCP. Линия 1.79.0: этап 1 плана «ускорение» закрыт — single-flight (1.64.0),
 условный HTTP-кэш с ETag/Last-Modified (1.65.0), host-affine batch-планирование
 (1.66.0), per-host AIMD-конкурентность (1.67.0), метрики (1.68.0), затем
 багфиксы аудита AUD-002/003/004 (1.68.1–1.68.3). Этап 2 «надёжность security»
@@ -18,10 +17,11 @@ CLI+MCP. Линия 1.78.0: этап 1 плана «ускорение» зак�
 dependency path (1.71.0), объяснимый risk score (1.72.0), provenance (1.73.0).
 Этап 3 продолжен: MCP prompt `deps_digest` (1.74.0), tools `compare_baseline`/
 `explain_finding` (1.75.0), `structuredContent` (1.76.0), cancellation и progress
-notifications (1.77.0), scan results как MCP resources (1.78.0).
+notifications (1.77.0), scan results как MCP resources (1.78.0), tools
+`portfolio_scan`/`dependency_impact` (1.79.0).
 
 ## Текущая фаза
-Версия 1.78.0, всё закоммичено (1.64.0 → 1.78.0).
+Версия 1.79.0, всё закоммичено (1.64.0 → 1.79.0).
 - `src/flight.rs` (1.64.0) — `Coalescer<V>`: один in-flight запрос на ключ; используется
   в `registry::query` и `changelog::fetch`.
 - `src/http_cache.rs` (1.65.0) — тела GET с валидаторами на диске; `http::https_get_addr`
@@ -91,7 +91,12 @@ notifications (1.77.0), scan results как MCP resources (1.78.0).
   последние 8 отчётов в памяти; `resources/list`/`resources/read` отдают
   `deps-watch://scan/{id}/report`, `/findings` и `/dependency/{index}` (индекс в
   массиве `security`), без повторного scan; неизвестный/вытесненный id → `-32002`.
-- `Cargo.toml`/lock → 1.78.0; CHANGELOG 1.68.1–1.78.0.
+- `mcp` portfolio/impact tools (1.79.0) — `portfolio_scan` оборачивает
+  `portfolio::run` (агрегат по проектам + `structuredContent`, honor cancel);
+  `dependency_impact` переиспользует `usage::scan`/`Impact` (references/files/
+  modules/risk; `unused = null`, если экосистема не матчится или дерево неполное).
+  Общий парсер опций `scan_options_from_args` для обоих scan-tools.
+- `Cargo.toml`/lock → 1.79.0; CHANGELOG 1.68.1–1.79.0.
 - Аудит 2026-12-10 закрыт: `0d1304c` (AUD-002, AIMD на transport errors),
   `5edff1b` (AUD-003, нет пустых воркеров), `085a192` (AUD-004, trim summary +
   6 demo-строк).
@@ -114,7 +119,7 @@ notifications (1.77.0), scan results как MCP resources (1.78.0).
 - `--fail-on-severity`: `low|moderate|high|critical`; waived findings гейт не валят.
 
 ## Проверено
-- `cargo test --all-targets --all-features --locked` → 379 lib-тестов + integration,
+- `cargo test --all-targets --all-features --locked` → 383 lib-теста + integration,
   exit 0; `cargo clippy --all-targets --all-features --locked -- -D warnings` → exit 0;
   `cargo fmt --all -- --check` → exit 0; `cargo doc --no-deps` → exit 0.
 - 1.68.1: `transport_failure_halves_the_gate_to_one_and_recovers` — лимит делится
@@ -157,6 +162,9 @@ notifications (1.77.0), scan results как MCP resources (1.78.0).
 - 1.78.0: `scan_resources_expose_report_and_findings` (report/findings читаются по
   `scan_id`, чужой URI → `None`, неизвестный id → `-32002`),
   `resources_list_includes_scan_entries`.
+- 1.79.0: `tools_list_declares_portfolio_and_impact`; `dependency_impact_reports_references_and_risk`
+  (case-insensitive имя, `references`/`modules`/`risk=medium`); `dependency_impact_flags_an_unknown_package`;
+  `portfolio_scan_aggregates_projects` (cancel → 2 проекта без сети).
 - 1.67.0: юнит-тесты AIMD-гейта (halving/growth, полный гейт блокирует до
   освобождения слота, рост ограничен сверху) — зелёные.
 - 1.66.0: юнит-тесты `plan_batches` (покрытие без потерь/дублей, одна экосистема
@@ -169,9 +177,9 @@ notifications (1.77.0), scan results как MCP resources (1.78.0).
 - crates.io JSON API валидаторов не отдаёт — для него кэш не срабатывает (поведение верное).
 
 ## Следующий шаг
-1. Этап 3 плана — MCP: tools `portfolio_scan` и `dependency_impact`.
-2. Затем этап 4 — `--offline` (сеть опциональна).
-3. Кандидаты 2.0 — из `docs/PLAN.md` (раздел «Кандидаты к 2.0»).
+1. Этап 4 плана — `--offline` (сеть опциональна), `cache export/import`,
+   `--record`/replay, `--metadata-only`, `config explain`.
+2. Кандидаты 2.0 — из `docs/PLAN.md` (раздел «Кандидаты к 2.0»).
 
 ## Ловушки
 - Windows/MSVC: `cargo` запускать с `CARGO_TARGET_DIR=<repo>/target`, иначе
