@@ -8,7 +8,7 @@
 
 use crate::model::{SecurityFinding, Vuln};
 use crate::scan::Report;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// Stable identifier for one advisory on one package (version-independent).
 pub fn vuln_fingerprint(ecosystem: &str, package: &str, v: &Vuln) -> String {
@@ -100,6 +100,31 @@ impl Delta {
     }
 }
 
+/// Mark each current finding whose package (same ecosystem, name and version)
+/// had a different source in `baseline`. Findings without a comparable baseline
+/// entry keep `changed = None`.
+pub fn mark_source_changes(current: &mut Report, baseline: &Report) {
+    let mut base: HashMap<(&str, String, String), String> = HashMap::new();
+    for f in &baseline.security {
+        let Some(src) = f.provenance.as_ref().and_then(|p| p.source.clone()) else {
+            continue;
+        };
+        base.entry((f.ecosystem, f.name.to_lowercase(), f.current.clone()))
+            .or_insert(src);
+    }
+    for f in &mut current.security {
+        let Some(prov) = f.provenance.as_mut() else {
+            continue;
+        };
+        let Some(src) = prov.source.clone() else {
+            continue;
+        };
+        if let Some(prev) = base.get(&(f.ecosystem, f.name.to_lowercase(), f.current.clone())) {
+            prov.changed = Some(*prev != src);
+        }
+    }
+}
+
 /// Compute the delta between `baseline` and `current`.
 pub fn diff(baseline: &Report, current: &Report) -> Delta {
     let base = index(baseline);
@@ -168,6 +193,7 @@ mod tests {
             usage: None,
             path: Vec::new(),
             risk: crate::model::Risk::default(),
+            provenance: None,
             vulns,
         }
     }
@@ -219,5 +245,46 @@ mod tests {
         assert_eq!(d.new[0].package, "new");
         assert_eq!(d.fixed[0].package, "old");
         assert_eq!(d.still_open[0].package, "serde");
+    }
+
+    #[test]
+    fn source_change_is_flagged_against_baseline() {
+        let mut base = finding("cargo", "serde", vec![v("GHSA-1", "CVE-1")]);
+        base.provenance = Some(crate::model::Provenance {
+            source: Some("crates.io".to_string()),
+            checksum: Some("aaa".to_string()),
+            changed: None,
+        });
+        let mut same = base.clone();
+        same.provenance.as_mut().unwrap().changed = Some(false);
+        let mut moved = base.clone();
+        moved.provenance = Some(crate::model::Provenance {
+            source: Some("https://mirror.example/index".to_string()),
+            checksum: Some("bbb".to_string()),
+            changed: Some(true),
+        });
+        let mut other_version = base.clone();
+        other_version.current = "2.0.0".to_string();
+        other_version.provenance = Some(crate::model::Provenance {
+            source: Some("crates.io".to_string()),
+            checksum: None,
+            changed: None,
+        });
+
+        let baseline = report(vec![base]);
+        let mut current = report(vec![same, moved, other_version]);
+        mark_source_changes(&mut current, &baseline);
+        assert_eq!(
+            current.security[0].provenance.as_ref().unwrap().changed,
+            Some(false)
+        );
+        assert_eq!(
+            current.security[1].provenance.as_ref().unwrap().changed,
+            Some(true)
+        );
+        assert_eq!(
+            current.security[2].provenance.as_ref().unwrap().changed,
+            None
+        );
     }
 }

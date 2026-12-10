@@ -394,6 +394,14 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         (Vec::new(), std::collections::HashMap::new())
     };
 
+    // Package origin and checksum for Cargo findings (its lockfile records
+    // both). Other ecosystems stay `None` for now.
+    let dep_prov = if opts.security_enabled() {
+        manifest::cargo_provenance(project)
+    } else {
+        std::collections::HashMap::new()
+    };
+
     // Stage 3: security advisories (`--audit` implies `--security`).
     let t = Instant::now();
     let sec_errors = AtomicUsize::new(0);
@@ -444,6 +452,17 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                     } else {
                         Vec::new()
                     };
+                    let provenance = if eco == "cargo" {
+                        dep_prov.get(&(name.to_lowercase(), ver.clone())).map(
+                            |(source, checksum)| crate::model::Provenance {
+                                source: Some(source.clone()),
+                                checksum: checksum.clone(),
+                                changed: None,
+                            },
+                        )
+                    } else {
+                        None
+                    };
                     let mut finding = SecurityFinding {
                         ecosystem: eco,
                         name,
@@ -453,6 +472,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         usage,
                         path,
                         risk: crate::model::Risk::default(),
+                        provenance,
                     };
                     finding.risk = crate::risk::assess(&finding);
                     findings.push(finding);
@@ -758,6 +778,14 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                         .unwrap_or_default(),
                 })
                 .unwrap_or_default();
+            let provenance =
+                f.get("provenance")
+                    .filter(|p| !p.is_null())
+                    .map(|p| crate::model::Provenance {
+                        source: p.get("source").and_then(|x| x.as_str()).map(String::from),
+                        checksum: p.get("checksum").and_then(|x| x.as_str()).map(String::from),
+                        changed: p.get("changed").and_then(|x| x.as_bool()),
+                    });
             Some(SecurityFinding {
                 ecosystem: eco(f.get("ecosystem")?)?,
                 name: f.get("name")?.as_str()?.to_string(),
@@ -767,6 +795,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                 usage,
                 path,
                 risk,
+                provenance,
             })
         })
         .collect::<Option<Vec<_>>>()?;
@@ -881,6 +910,11 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "level": f.risk.level,
                 "factors": f.risk.factors,
             },
+            "provenance": f.provenance.as_ref().map(|p| serde_json::json!({
+                "source": p.source,
+                "checksum": p.checksum,
+                "changed": p.changed,
+            })),
             "vulns": f.vulns.iter().map(|v| serde_json::json!({
                 "fingerprint": crate::delta::vuln_fingerprint(f.ecosystem, &f.name, v),
                 "id": v.id,
@@ -1005,9 +1039,13 @@ pub fn to_text(report: &Report) -> String {
         } else {
             String::new()
         };
+        let source = match &f.provenance {
+            Some(p) if p.changed == Some(true) => " (source changed)",
+            _ => "",
+        };
         out.push_str(&format!(
-            "  SECURITY [{}] {} {}{}{}{} risk {} {}\n",
-            f.ecosystem, f.name, f.current, tag, usage, via, f.risk.level, f.risk.score
+            "  SECURITY [{}] {} {}{}{}{} risk {} {}{}\n",
+            f.ecosystem, f.name, f.current, tag, usage, via, f.risk.level, f.risk.score, source
         ));
         for v in &f.vulns {
             let sev = v.severity.as_deref().unwrap_or("");
@@ -1153,6 +1191,7 @@ mod tests {
             usage: None,
             path: Vec::new(),
             risk: crate::model::Risk::default(),
+            provenance: None,
             vulns: vec![Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "`demo` is unmaintained".to_string(),
@@ -1218,6 +1257,7 @@ mod tests {
                 usage: None,
                 path: Vec::new(),
                 risk: crate::model::Risk::default(),
+                provenance: None,
                 vulns: vec![Vuln {
                     id: "RUSTSEC-1".to_string(),
                     summary: "bad".to_string(),
@@ -1272,6 +1312,7 @@ mod tests {
             usage,
             path: Vec::new(),
             risk: crate::model::Risk::default(),
+            provenance: None,
             vulns: vec![Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "bad".to_string(),
@@ -1305,11 +1346,19 @@ mod tests {
         };
         report.security[0].path = vec!["reqwest".to_string(), "h2".to_string()];
         report.security[0].risk = crate::risk::assess(&report.security[0]);
+        report.security[0].provenance = Some(crate::model::Provenance {
+            source: Some("crates.io".to_string()),
+            checksum: Some("abc123".to_string()),
+            changed: Some(true),
+        });
         let j = to_json(&report);
         assert_eq!(j["security"][0]["path"][0], "reqwest");
         assert_eq!(j["security"][0]["path"][1], "h2");
         assert_eq!(j["security"][0]["risk"]["level"], "high");
         assert_eq!(j["security"][0]["risk"]["score"], 65);
+        assert_eq!(j["security"][0]["provenance"]["source"], "crates.io");
+        assert_eq!(j["security"][0]["provenance"]["checksum"], "abc123");
+        assert_eq!(j["security"][0]["provenance"]["changed"], true);
         assert!(
             j["security"][0]["risk"]["factors"]
                 .as_array()
@@ -1332,6 +1381,7 @@ mod tests {
             vec!["reqwest".to_string(), "h2".to_string()]
         );
         assert_eq!(back.security[0].risk, report.security[0].risk);
+        assert_eq!(back.security[0].provenance, report.security[0].provenance);
 
         let t = to_text(&report);
         assert!(
@@ -1341,6 +1391,7 @@ mod tests {
         assert!(t.contains("SECURITY [cargo] dead 1.0.0 (unused)"), "{t}");
         assert!(t.contains(" via reqwest"), "{t}");
         assert!(t.contains("risk high 65"), "{t}");
+        assert!(t.contains(" (source changed)"), "{t}");
     }
 
     #[test]

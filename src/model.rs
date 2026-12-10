@@ -80,6 +80,19 @@ impl Default for Risk {
     }
 }
 
+/// Where a package came from and how to verify it.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Provenance {
+    /// Lockfile source: `crates.io`, a registry URL, a git URL, or `local`.
+    pub source: Option<String>,
+    /// Lockfile checksum/integrity, when the ecosystem records one.
+    pub checksum: Option<String>,
+    /// Compared with a baseline: `Some(true)` when the source differs,
+    /// `Some(false)` when it matches, `None` when not comparable (no baseline
+    /// entry, different version, or no source recorded).
+    pub changed: Option<bool>,
+}
+
 /// A direct dependency that is declared but never referenced in the source.
 #[derive(Debug, Clone)]
 pub struct UnusedDep {
@@ -106,6 +119,9 @@ pub struct SecurityFinding {
     /// Explainable risk score derived from severity, direct/transitive exposure,
     /// usage, fix availability, advisory age and production reachability.
     pub risk: Risk,
+    /// Package origin and checksum, where the ecosystem records them
+    /// (currently Cargo lockfiles).
+    pub provenance: Option<Provenance>,
 }
 
 #[cfg(test)]

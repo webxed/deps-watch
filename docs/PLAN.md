@@ -152,8 +152,9 @@
 - [x] Показывать dependency path (цепочку direct → transitive) для advisory → 1.71.0.
 - [x] Добавить объяснимый risk score: severity, direct/transitive, usage, наличие fix,
   возраст finding и доступность production-кода → `risk` на каждой находке, 1.72.0.
-- [ ] Добавить provenance: registry/source, смена источника относительно baseline и
-  checksum/идентификатор пакета, где он доступен.
+- [x] Добавить provenance: registry/source, смена источника относительно baseline и
+  checksum/идентификатор пакета, где он доступен → `provenance` на Cargo-находках,
+  `changed` к baseline, 1.73.0.
 
 **Критерий готовности:** недоступный OSV или registry никогда не выглядит как отсутствие
 уязвимостей; каждый высокий risk score объясняется набором факторов.

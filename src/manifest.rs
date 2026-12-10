@@ -1634,6 +1634,63 @@ pub fn cargo_paths(root: &Path) -> HashMap<(String, String), Vec<String>> {
     out
 }
 
+/// Normalize a Cargo.lock `source` into a compact, human-readable origin.
+fn normalize_source(src: &str) -> String {
+    if src.is_empty() {
+        return "local".to_string();
+    }
+    if src.contains("crates.io") {
+        return "crates.io".to_string();
+    }
+    if let Some(rest) = src.strip_prefix("registry+") {
+        return rest.trim_end_matches('/').to_string();
+    }
+    if let Some(rest) = src.strip_prefix("sparse+") {
+        return rest.trim_end_matches('/').to_string();
+    }
+    if let Some(rest) = src.strip_prefix("git+") {
+        let base = rest.split('#').next().unwrap_or(rest);
+        return format!("git {base}");
+    }
+    src.to_string()
+}
+
+/// Package origin and checksum from `Cargo.lock`, keyed by
+/// `(lowercased name, version)`. Cargo-only: it is the ecosystem whose lockfile
+/// records both a source and a checksum. Packages without a `source` are local
+/// (`source = "local"`).
+pub fn cargo_provenance(root: &Path) -> HashMap<(String, String), (String, Option<String>)> {
+    let files = discover(root);
+    let mut out: HashMap<(String, String), (String, Option<String>)> = HashMap::new();
+    for f in &files {
+        if f.file_name().map(|n| n != "Cargo.lock").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = toml::from_str::<toml::Value>(&text) else {
+            continue;
+        };
+        let Some(pkgs) = v.get("package").and_then(|p| p.as_array()) else {
+            continue;
+        };
+        for p in pkgs {
+            let (Some(name), Some(version)) = (
+                p.get("name").and_then(|x| x.as_str()),
+                p.get("version").and_then(|x| x.as_str()),
+            ) else {
+                continue;
+            };
+            let source = normalize_source(p.get("source").and_then(|s| s.as_str()).unwrap_or(""));
+            let checksum = p.get("checksum").and_then(|s| s.as_str()).map(String::from);
+            out.entry((name.to_lowercase(), version.to_string()))
+                .or_insert((source, checksum));
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1935,12 +1992,14 @@ dependencies = ["reqwest", "shortcut"]
 name = "reqwest"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aaa111"
 dependencies = ["h2"]
 
 [[package]]
 name = "h2"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bbb222"
 
 [[package]]
 name = "shortcut"
@@ -1951,6 +2010,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 name = "deep"
 version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
+
+[[package]]
+name = "gitdep"
+version = "0.1.0"
+source = "git+https://example.com/x#abcdef"
 "#;
 
     #[test]
@@ -1970,6 +2034,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
         );
         // Unreachable packages are absent.
         assert!(!paths.contains_key(&key("deep", "2.0.0")));
+    }
+
+    #[test]
+    fn cargo_provenance_reads_source_and_checksum() {
+        let dir = tree(&[("Cargo.lock", CARGO_LOCK)]);
+        let prov = cargo_provenance(&dir);
+        let key = |n: &str, v: &str| (n.to_string(), v.to_string());
+        let h2 = prov.get(&key("h2", "0.3.0")).expect("h2 provenance");
+        assert_eq!(h2.0, "crates.io");
+        assert_eq!(h2.1.as_deref(), Some("bbb222"));
+        let local = prov.get(&key("myapp", "0.1.0")).expect("local root");
+        assert_eq!(local.0, "local");
+        assert_eq!(local.1, None);
+        let git = prov.get(&key("gitdep", "0.1.0")).expect("git dep");
+        assert_eq!(git.0, "git https://example.com/x");
     }
 
     const CATALOG: &str = r#"

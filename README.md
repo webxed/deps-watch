@@ -48,6 +48,9 @@ direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
   (`score`, `level`, `factors`) summed from severity, direct/transitive
   exposure, production vs test usage, fix availability and advisory age; every
   point is named, so a high score is never a black box.
+- 🆕 **Package provenance** — Cargo findings carry `provenance` (source and
+  lockfile checksum), and `--baseline` flags a source change for the same
+  version (`(source changed)`), catching a moved mirror or git source.
 - 🆕 **Consolidated audit** — `--audit` folds OSV advisories, unmaintained /
   yanked / deprecated packages and license checks into one pass (implies
   `--security`; `--transitive` extends it to the lockfile graph), and its

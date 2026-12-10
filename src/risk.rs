@@ -240,6 +240,7 @@ mod tests {
             usage,
             path: Vec::new(),
             risk: Risk::default(),
+            provenance: None,
         }
     }
 

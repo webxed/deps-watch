@@ -614,6 +614,7 @@ mod tests {
             usage: None,
             path: Vec::new(),
             risk: crate::model::Risk::default(),
+            provenance: None,
             vulns: vec![vuln("Heap buffer overflow"), vuln("`demo` is unmaintained")],
         }];
         let findings = advisory_findings(&security);

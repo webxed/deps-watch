@@ -476,6 +476,7 @@ mod tests {
                 usage: None,
                 path: Vec::new(),
                 risk: crate::model::Risk::default(),
+                provenance: None,
                 vulns: vec![Vuln {
                     id: "GHSA-a".to_string(),
                     summary: "bad".to_string(),

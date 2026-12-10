@@ -1175,6 +1175,7 @@ mod tests {
                 usage: None,
                 path: Vec::new(),
                 risk: crate::model::Risk::default(),
+                provenance: None,
                 vulns: vec![Vuln {
                     id: "GHSA-a".to_string(),
                     summary: "bad thing".to_string(),
@@ -1627,6 +1628,7 @@ mod tests {
             usage: None,
             path: Vec::new(),
             risk: crate::model::Risk::default(),
+            provenance: None,
             vulns: vec![crate::model::Vuln {
                 id: "RUSTSEC-1".to_string(),
                 summary: "`u` is unmaintained".to_string(),

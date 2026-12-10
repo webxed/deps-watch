@@ -642,6 +642,7 @@ mod tests {
                     usage: None,
                     path: Vec::new(),
                     risk: crate::model::Risk::default(),
+                    provenance: None,
                     vulns: vec![crate::model::Vuln {
                         id: id.to_string(),
                         summary: "s".to_string(),

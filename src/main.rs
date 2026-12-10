@@ -1736,7 +1736,7 @@ fn main() {
 
     let project_path = std::path::Path::new(&project);
     let scan_started = std::time::Instant::now();
-    let report = match state.as_mut() {
+    let mut report = match state.as_mut() {
         Some(st) => {
             let key = deps_watch::state::fingerprint(project_path)
                 .map(|fp| format!("{}:{fp}", deps_watch::state::options_signature(&opts)));
@@ -1837,9 +1837,8 @@ fn main() {
         deps_watch::waivers::filter_report(&report, &active_waivers)
     };
 
-    // Baseline delta: compare current findings with a previous `--json` report so
-    // CI can tell new advisories from pre-existing ones.
-    let delta = baseline_file.as_deref().and_then(|path| {
+    // Baseline: load it before the delta so provenance can flag source changes.
+    let baseline_report = baseline_file.as_deref().and_then(|path| {
         if !security {
             eprintln!("hint: --baseline has no effect without --security");
         }
@@ -1858,13 +1857,22 @@ fn main() {
             }
         };
         match deps_watch::scan::report_from_json(&value) {
-            Some(base) => Some(deps_watch::delta::diff(&base, &delta_report)),
+            Some(base) => Some(base),
             None => {
                 eprintln!("hint: --baseline report has an unexpected shape; ignoring");
                 None
             }
         }
     });
+    if let Some(base) = &baseline_report {
+        deps_watch::delta::mark_source_changes(&mut report, base);
+    }
+
+    // Baseline delta: compare current findings with a previous `--json` report so
+    // CI can tell new advisories from pre-existing ones.
+    let delta = baseline_report
+        .as_ref()
+        .map(|base| deps_watch::delta::diff(base, &delta_report));
     // Aging: how long each still-present finding has been open (needs state).
     // `--adaptive-aging` swaps the fixed threshold for a per-project time-to-fix
     // learned from findings this project has already resolved.

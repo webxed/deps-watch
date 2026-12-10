@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.73.0 - 2026-12-10
+Security findings can say where a Cargo package came from.
+
+- Each finding now carries `provenance: { source, checksum, changed }` when
+  `Cargo.lock` records it: `crates.io`, a registry/git URL, or `local`, plus the
+  lockfile checksum. Other ecosystems stay `null`.
+- With `--baseline`, `changed` is true when the same package version had a
+  different source in the baseline report, and text output appends
+  `(source changed)` — a supply-chain signal that a mirror or git source moved.
+
 ## 1.72.0 - 2026-12-10
 Security findings carry an explainable risk score.
 

@@ -137,6 +137,17 @@
               }
             }
           },
+          "provenance": {
+            "type": ["object", "null"],
+            "description": "Package origin and checksum from Cargo.lock; `changed` is true when a --baseline report recorded a different source for the same package version.",
+            "additionalProperties": false,
+            "required": ["source", "checksum", "changed"],
+            "properties": {
+              "source": { "type": ["string", "null"], "description": "crates.io, a registry/git URL, or local" },
+              "checksum": { "type": ["string", "null"] },
+              "changed": { "type": ["boolean", "null"], "description": "null when not comparable with a baseline" }
+            }
+          },
           "waived": { "type": "boolean", "description": "Present and true when every advisory on this package is under an active waiver" },
           "waiver_reason": { "type": ["string", "null"], "description": "Reason from the first active waiver" },
           "vulns": {
