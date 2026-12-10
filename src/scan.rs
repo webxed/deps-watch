@@ -74,6 +74,60 @@ fn past_deadline(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
 }
 
+/// Deal registry lookups out to workers, one registry per worker where the pool
+/// allows it.
+///
+/// Requests to the same host are already serialised by the per-host pace, so a
+/// worker that stays on one ecosystem neither slows that host down nor helps it.
+/// What costs time is every worker contending on the *same* host while another
+/// registry sits idle, which is what a plain strided split does when a project
+/// mixes ecosystems. Grouping by ecosystem and giving each worker a batch that
+/// starts on a different registry lets the hosts run in parallel.
+///
+/// Buckets are placed largest-first onto the least-loaded worker, filling it up
+/// to `ceil(total / workers)` before moving on. That keeps one registry per
+/// worker once there are at least as many ecosystems as workers, while still
+/// spreading a single dominant registry (the common Cargo-only project) across
+/// the whole pool. Returned indices point into `deps`.
+fn plan_batches(deps: &[crate::model::Dep], workers: usize) -> Vec<Vec<usize>> {
+    let workers = workers.max(1);
+    let mut batches = vec![Vec::new(); workers];
+    if deps.is_empty() {
+        return batches;
+    }
+
+    let mut buckets: Vec<(&'static str, Vec<usize>)> = Vec::new();
+    for (i, d) in deps.iter().enumerate() {
+        match buckets.iter_mut().find(|(eco, _)| *eco == d.ecosystem) {
+            Some((_, list)) => list.push(i),
+            None => buckets.push((d.ecosystem, vec![i])),
+        }
+    }
+    buckets.sort_by_key(|a| std::cmp::Reverse(a.1.len()));
+
+    let target = deps.len().div_ceil(workers);
+    let mut loads = vec![0usize; workers];
+    for (_, bucket) in buckets {
+        let mut cursor = 0;
+        while cursor < bucket.len() {
+            let w = loads
+                .iter()
+                .enumerate()
+                .min_by_key(|(_, load)| **load)
+                .map(|(w, _)| w)
+                .unwrap_or(0);
+            let take = target
+                .saturating_sub(loads[w])
+                .max(1)
+                .min(bucket.len() - cursor);
+            batches[w].extend_from_slice(&bucket[cursor..cursor + take]);
+            loads[w] += take;
+            cursor += take;
+        }
+    }
+    batches
+}
+
 /// Reference counts for one dependency.
 ///
 /// `None` means "not checked" (flag off, or the ecosystem is not matchable),
@@ -188,6 +242,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
 
     let n = workers();
     let deps_ref = &deps;
+    // Host-affine batches: a worker keeps to one registry at a time so
+    // different registries are queried in parallel (see `plan_batches`).
+    let plan = plan_batches(&deps, n);
 
     // Stage 2: registry lookups.
     let t = Instant::now();
@@ -204,12 +261,11 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         let slots: Vec<Mutex<Vec<Outdated>>> = (0..n).map(|_| Mutex::new(Vec::new())).collect();
         std::thread::scope(|s| {
             for (ti, slot) in slots.iter().enumerate() {
+                let batch = &plan[ti];
                 s.spawn(move || {
                     crate::http::set_thread_timeout(opts.timeout_secs);
-                    for (i, d) in deps_ref.iter().enumerate() {
-                        if i % n != ti {
-                            continue;
-                        }
+                    for &i in batch {
+                        let d = &deps_ref[i];
                         if past_deadline(opts.deadline) {
                             truncated_ref.store(true, Ordering::Relaxed);
                             continue;
@@ -995,5 +1051,78 @@ mod tests {
         assert!(t.contains("| unused: 1"));
         assert!(t.contains("NOT REFERENCED [cargo] gone 0.1.0"));
         assert_eq!(j["unused"][0]["name"], "gone");
+    }
+
+    fn dep(ecosystem: &'static str, name: &str) -> crate::model::Dep {
+        crate::model::Dep {
+            ecosystem,
+            name: name.to_string(),
+            current: "1.0.0".to_string(),
+            file: "Cargo.toml".to_string(),
+            indirect: false,
+        }
+    }
+
+    #[test]
+    fn batches_cover_every_dep_once() {
+        let deps: Vec<_> = (0..50).map(|i| dep("cargo", &format!("c{i}"))).collect();
+        let plan = plan_batches(&deps, 4);
+        assert_eq!(plan.len(), 4);
+        let mut seen: Vec<usize> = plan.iter().flatten().copied().collect();
+        seen.sort_unstable();
+        assert_eq!(seen, (0..50).collect::<Vec<_>>());
+        assert!(
+            plan.iter().all(|b| !b.is_empty()),
+            "a single ecosystem should still keep every worker busy"
+        );
+    }
+
+    #[test]
+    fn one_ecosystem_per_worker_when_the_pool_is_wide_enough() {
+        let mut deps = Vec::new();
+        for eco in ["cargo", "npm", "pypi", "composer"] {
+            for i in 0..5 {
+                deps.push(dep(eco, &format!("{eco}{i}")));
+            }
+        }
+        let plan = plan_batches(&deps, 4);
+        for batch in &plan {
+            let ecos: std::collections::HashSet<&str> =
+                batch.iter().map(|&i| deps[i].ecosystem).collect();
+            assert_eq!(
+                ecos.len(),
+                1,
+                "a worker should keep to one registry, got {ecos:?}"
+            );
+            assert_eq!(batch.len(), 5);
+        }
+    }
+
+    #[test]
+    fn batches_stay_balanced_when_one_registry_dominates() {
+        let mut deps: Vec<_> = (0..100).map(|i| dep("cargo", &format!("c{i}"))).collect();
+        deps.push(dep("npm", "left-pad"));
+        let plan = plan_batches(&deps, 4);
+        let target = deps.len().div_ceil(4);
+        assert!(plan.iter().all(|b| !b.is_empty()));
+        assert!(
+            plan.iter().all(|b| b.len() <= target + 1),
+            "loads should stay within one of the soft cap: {:?}",
+            plan.iter().map(Vec::len).collect::<Vec<_>>()
+        );
+        assert_eq!(plan.iter().map(Vec::len).sum::<usize>(), deps.len());
+    }
+
+    #[test]
+    fn empty_scan_needs_no_batches() {
+        assert!(plan_batches(&[], 8).iter().all(|b| b.is_empty()));
+    }
+
+    #[test]
+    fn zero_workers_is_treated_as_one() {
+        let deps = vec![dep("cargo", "a"), dep("cargo", "b")];
+        let plan = plan_batches(&deps, 0);
+        assert_eq!(plan.len(), 1);
+        assert_eq!(plan[0].len(), 2);
     }
 }

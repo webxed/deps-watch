@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.66.0 - 2026-12-10
+Mixed-ecosystem scans reach the registries in parallel.
+
+- New `scan::plan_batches`: registry lookups are grouped by ecosystem and dealt
+  to workers largest-first, so each worker keeps to one registry while the pool
+  is wide enough. Previously a plain strided split sent every worker into the
+  same host first, which the per-host pace serialises, leaving other registries
+  idle; a project mixing Cargo, npm, PyPI and friends now queries them
+  concurrently.
+- A single dominant registry (the common Cargo-only project) is still split
+  across the whole pool, so nothing regresses when there is only one host to
+  talk to, and no worker is left empty.
+- Loads stay within one task of `ceil(total / workers)`, so the slowest worker
+  is bounded by balance rather than by the order manifests happened to yield.
+
 ## 1.65.0 - 2026-12-10
 Conditional HTTP cache cuts repeat downloads.
 
