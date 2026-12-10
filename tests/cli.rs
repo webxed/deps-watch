@@ -173,6 +173,53 @@ fn metadata_only_requires_record() {
 }
 
 #[test]
+fn config_explain_reports_values_and_sources() {
+    let dir = project_in("config-explain");
+    std::fs::write(
+        dir.join(".deps-watch.toml"),
+        "format = \"sarif\"\nhost_gap_ms = 50\n",
+    )
+    .unwrap();
+
+    let out = run(&["config", "explain", "--project", dir.to_str().unwrap()]);
+    assert!(out.status.success());
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    assert!(stdout.contains("CONFIG EXPLAIN"), "{stdout}");
+    assert!(stdout.contains(".deps-watch.toml"), "{stdout}");
+    assert!(stdout.contains("host_gap_ms"), "{stdout}");
+    assert!(stdout.contains("config"), "{stdout}");
+
+    let out = run(&[
+        "config",
+        "explain",
+        "--project",
+        dir.to_str().unwrap(),
+        "--json",
+    ]);
+    assert!(out.status.success());
+    let value: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert!(
+        value["settings"].as_array().unwrap().iter().any(|setting| {
+            setting["key"] == "format"
+                && setting["value"] == "sarif"
+                && setting["source"] == "config"
+        }),
+        "{value}"
+    );
+}
+
+#[test]
+fn config_bad_action_and_missing_file() {
+    let out = run(&["config", "frobnicate"]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("unknown config action"));
+
+    let out = run(&["config", "explain", "--config", "does-not-exist.toml"]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("does-not-exist.toml"));
+}
+
+#[test]
 fn help_and_version() {
     let out = run(&["--help"]);
     assert!(out.status.success());

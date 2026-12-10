@@ -12,6 +12,7 @@ pub mod cache_bundle;
 pub mod cargo_config;
 pub mod changelog;
 pub mod config;
+pub mod config_explain;
 pub mod delta;
 pub mod dns;
 pub mod export;

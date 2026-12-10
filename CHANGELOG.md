@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.84.0 - 2026-12-10
+A scan's settings can be explained from the outside.
+
+- `config explain [--config FILE] [--project DIR] [--json]` shows the value of
+  every setting a scan would use and its source: `env` (a `DEPS_WATCH_*` or
+  proxy variable), `config` (`.deps-watch.toml`), or `default`.
+- It discovers the config the same way `scan` does and prints the resolved path;
+  an explicit `--config` that is missing or malformed is an error, while a
+  broken discovered config is reported and skipped.
+
 ## 1.83.0 - 2026-12-10
 Traces can be recorded without keeping response bodies.
 

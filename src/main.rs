@@ -61,6 +61,7 @@ USAGE
   deps-watch schema                             print the report JSON Schema
   deps-watch skill                              print this binary's agent SKILL.md
   deps-watch cache export|import                move the on-disk caches as one JSON bundle
+  deps-watch config explain                     show effective settings and their sources
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
   deps-watch --help | -h
   deps-watch --version | -V
@@ -658,6 +659,122 @@ CACHE SNAPSHOTS
       and run `scan --offline` on an air-gapped host or in CI.
 "
     );
+}
+
+fn print_config_help() {
+    print!(
+        "\
+CONFIG EXPLAIN
+  deps-watch config explain [--config FILE] [--project DIR] [--json]
+      Show the settings a scan would use and where each came from: `env`
+      (a DEPS_WATCH_* or proxy variable), `config` (.deps-watch.toml), or
+      `default`. Scan CLI flags always win over these layers; this subcommand
+      has no scan flags, so run `scan --config FILE ...` to see a flag applied.
+
+      --config FILE   read this file instead of discovering one
+      --project DIR   look for DIR/.deps-watch.toml (default: current dir)
+      --json          machine-readable {{config_file, settings[]}} output
+"
+    );
+}
+
+fn run_config(args: &[String]) -> i32 {
+    match args.first().map(String::as_str) {
+        None | Some("help" | "--help" | "-h") => {
+            print_config_help();
+            0
+        }
+        Some("explain") => run_config_explain(&args[1..]),
+        Some(other) => {
+            eprintln!("error: unknown config action {other:?}");
+            eprintln!("hint: try `deps-watch config explain`");
+            2
+        }
+    }
+}
+
+fn run_config_explain(args: &[String]) -> i32 {
+    let mut explicit_config: Option<String> = None;
+    let mut project: Option<String> = None;
+    let mut json = false;
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--config" => match args.get(i + 1) {
+                Some(value) => {
+                    explicit_config = Some(value.clone());
+                    i += 1;
+                }
+                None => {
+                    eprintln!("error: --config needs a file");
+                    return 2;
+                }
+            },
+            "--project" => match args.get(i + 1) {
+                Some(value) => {
+                    project = Some(value.clone());
+                    i += 1;
+                }
+                None => {
+                    eprintln!("error: --project needs a directory");
+                    return 2;
+                }
+            },
+            "--json" => json = true,
+            other if other.starts_with('-') => {
+                eprintln!("error: unknown config explain option {other:?}");
+                return 2;
+            }
+            other => {
+                if project.is_some() {
+                    eprintln!("error: unexpected argument {other:?}");
+                    return 2;
+                }
+                project = Some(other.to_string());
+            }
+        }
+        i += 1;
+    }
+
+    let project_dir = project
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| std::path::PathBuf::from("."));
+    let must_exist = explicit_config.is_some();
+    let config_path = match explicit_config {
+        Some(path) => Some(std::path::PathBuf::from(path)),
+        None => deps_watch::config::discover(&project_dir),
+    };
+
+    let mut shown_path = config_path.clone();
+    let cfg = match &config_path {
+        Some(path) => match deps_watch::config::Config::load(path) {
+            Ok(cfg) => cfg,
+            Err(e) => {
+                if must_exist {
+                    eprintln!("error: {e}");
+                    return 2;
+                }
+                eprintln!("hint: config ignored ({e})");
+                shown_path = None;
+                deps_watch::config::Config::default()
+            }
+        },
+        None => deps_watch::config::Config::default(),
+    };
+
+    let rows = deps_watch::config_explain::rows(&cfg);
+    if json {
+        println!(
+            "{}",
+            deps_watch::config_explain::render_json(&rows, shown_path.as_deref())
+        );
+    } else {
+        print!(
+            "{}",
+            deps_watch::config_explain::render_text(&rows, shown_path.as_deref())
+        );
+    }
+    0
 }
 
 fn cache_dir_arg(value: Option<&String>, action: &str) -> Result<std::path::PathBuf, String> {
@@ -1404,6 +1521,9 @@ fn main() {
         }
         "cache" => {
             std::process::exit(run_cache(&args[1..]));
+        }
+        "config" => {
+            std::process::exit(run_config(&args[1..]));
         }
         "upgrade" => {
             std::process::exit(run_upgrade(&args[1..]));
