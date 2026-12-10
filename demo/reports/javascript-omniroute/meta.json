@@ -1,0 +1,8 @@
+{
+  "project": "cheaper-inference/OmniRoute@bbaaa16f",
+  "repository": "https://github.com/cheaper-inference/OmniRoute",
+  "ecosystem": "JavaScript",
+  "commit": "bbaaa16f33be48d8693a8e01867804d5d15026f8",
+  "commit_date": "2026-12-10",
+  "deps_watch": "1.99.0"
+}

@@ -47,6 +47,11 @@ Useful knobs: `DEMO_TIMEOUT` (per-run `--max-time`, default 90 s),
 | `--security` (OSV.dev advisories) | inside both reports |
 | `--transitive` (whole lockfile graph) | `transitive.txt`, only where a lockfile exists |
 | `--state` incremental (cold, then warm) | `incremental-cold.txt`, `incremental-warm.txt` |
+| `--audit` + `--metrics-file` (advisories, yanked/license checks, Prometheus textfile) | `audit.json`, `metrics.prom` — `full` profile |
+| `--format openvex\|cyclonedx\|junit\|markdown\|github` | `audit.openvex.json`, `audit.cyclonedx.json`, `audit.junit.xml`, `audit.md`, `audit.github.txt` — `full` profile |
+| `--changelogs` | `changelogs.json` — `full` profile |
+| `--changed-files` (manifests named in markdown/github exports) | `changed-files.txt` input, named in both exports |
+| `--update --json` (release check against crates.io and GitHub) | `update.json` |
 | `--portfolio` over all clones | `portfolio.txt`, `portfolio.json` |
 | `mcp-config --target zed` | `mcp-config-zed.json` |
 | `schema`, `--help`, `--version` | `report.schema.json`, `help.txt`, `version.txt` |
@@ -70,11 +75,18 @@ used, so a later run can be compared against it.
 | Kotlin | [signalapp/Signal-Android](https://github.com/signalapp/Signal-Android) | multi-module `build.gradle.kts` with Gradle version catalogs |
 | PHP | [composer/composer](https://github.com/composer/composer) | `composer.json` |
 | Ruby | [sinatra/sinatra](https://github.com/sinatra/sinatra) | `Gemfile` + gemspec |
+| JavaScript | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) | large `package-lock.json`; runs the `full` profile (audit formats, changelogs, metrics) |
 
 PHP and Ruby do not appear near the top of the ranking, so they use the same
 standard repositories as the testbed. Together with C# this makes the demo span
 every ecosystem the tool scans. Signal-Android is the only Gradle project, added
 to exercise version catalogs (`settings.gradle.kts` + `*.versions.toml`).
+
+A project row may carry a `full` profile. It adds the newest modes on top of the
+standard ones: consolidated `--audit` with `--metrics-file`, the
+`openvex`/`cyclonedx`/`junit`/`markdown`/`github` exports, `--changelogs`, and
+`--changed-files` naming the manifests a pull request touched. OmniRoute uses it;
+`./demo/demo.sh --only javascript-omniroute` reproduces that slice alone.
 
 ## Notes and limits
 

@@ -1,0 +1,2459 @@
+{
+  "audit": {
+    "errors": 0,
+    "findings": [],
+    "licenses": [
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "@agentclientprotocol/sdk",
+        "version": "1.4.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "@aws-sdk/client-bedrock-runtime",
+        "version": "3.1123.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MPL-2.0",
+        "name": "@axe-core/playwright",
+        "version": "4.14.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@bcoe/v8-coverage",
+        "version": "1.0.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "@cyclonedx/cyclonedx-npm",
+        "version": "6.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@dnd-kit/core",
+        "version": "6.3.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@dnd-kit/sortable",
+        "version": "10.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@dnd-kit/utilities",
+        "version": "3.2.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "@eslint/compat",
+        "version": "2.1.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "OFL-1.1",
+        "name": "@fontsource/ibm-plex-mono",
+        "version": "5.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "OFL-1.1",
+        "name": "@fontsource/instrument-serif",
+        "version": "5.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "OFL-1.1",
+        "name": "@fontsource/inter",
+        "version": "5.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "OFL-1.1",
+        "name": "@fontsource/vazirmatn",
+        "version": "5.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@lobehub/icons",
+        "version": "5.16.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@modelcontextprotocol/sdk",
+        "version": "1.32.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@monaco-editor/react",
+        "version": "4.7.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "ISC",
+        "name": "@msgpack/msgpack",
+        "version": "3.1.3"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "(MIT OR Apache-2.0)",
+        "name": "@ngrok/ngrok",
+        "version": "1.7.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@opencode-ai/plugin",
+        "version": "1.15.7"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@opencode/plugin",
+        "version": "2.1.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "@playwright/test",
+        "version": "1.65.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@radix-ui/react-dialog",
+        "version": "1.1.23"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@radix-ui/react-dropdown-menu",
+        "version": "2.1.24"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@radix-ui/react-hover-card",
+        "version": "1.2.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@radix-ui/react-popover",
+        "version": "1.1.23"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@radix-ui/react-select",
+        "version": "2.3.7"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@radix-ui/react-slot",
+        "version": "1.3.3"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@radix-ui/react-tooltip",
+        "version": "1.2.16"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@simplewebauthn/browser",
+        "version": "14.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@simplewebauthn/server",
+        "version": "14.1.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@size-limit/file",
+        "version": "14.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "@stryker-mutator/core",
+        "version": "10.1.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "@stryker-mutator/tap-runner",
+        "version": "10.1.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "@swc/helpers",
+        "version": "0.5.23"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@tailwindcss/postcss",
+        "version": "4.3.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@testing-library/dom",
+        "version": "10.4.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@testing-library/jest-dom",
+        "version": "7.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@testing-library/react",
+        "version": "16.3.3"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@testing-library/user-event",
+        "version": "14.6.8"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@toon-format/toon",
+        "version": "4.1.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/better-sqlite3",
+        "version": "9.6.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/bun",
+        "version": "1.4.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/mdx",
+        "version": "2.0.14"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/node",
+        "version": "26.6.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/qrcode",
+        "version": "1.5.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/react",
+        "version": "19.2.18"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/react-dom",
+        "version": "19.2.5"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/safe-regex",
+        "version": "1.1.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@types/ws",
+        "version": "8.18.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@vitejs/plugin-react",
+        "version": "6.2.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "@xyflow/react",
+        "version": "12.11.5"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ajv",
+        "version": "8.20.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ajv-formats",
+        "version": "3.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "axios",
+        "version": "1.20.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "babel-plugin-react-compiler",
+        "version": "1.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-3-Clause",
+        "name": "bcryptjs",
+        "version": "3.0.3"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "bottleneck",
+        "version": "2.19.5"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "bun",
+        "version": "1.4.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "ISC",
+        "name": "c8",
+        "version": "12.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "clsx",
+        "version": "2.1.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "commander",
+        "version": "15.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "compression",
+        "version": "1.8.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "concurrently",
+        "version": "10.0.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "cron-parser",
+        "version": "5.10.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "csv-stringify",
+        "version": "6.9.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ctrf",
+        "version": "0.5.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "(MPL-2.0 OR Apache-2.0)",
+        "name": "dompurify",
+        "version": "3.5.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "dpdm",
+        "version": "4.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "electron",
+        "version": "45.2.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "electron-builder",
+        "version": "26.18.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "electron-updater",
+        "version": "6.8.11"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "esbuild",
+        "version": "0.28.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "eslint",
+        "version": "10.14.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "eslint-config-next",
+        "version": "16.4.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "eslint-plugin-react-hooks",
+        "version": "7.1.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "LGPL-3.0-only",
+        "name": "eslint-plugin-sonarjs",
+        "version": "4.2.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-2-Clause",
+        "name": "espree",
+        "version": "11.2.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "express",
+        "version": "5.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "fast-check",
+        "version": "4.10.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "fast-copy",
+        "version": "4.1.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "fflate",
+        "version": "0.8.3"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-3-Clause",
+        "name": "fontverter",
+        "version": "2.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "fumadocs-core",
+        "version": "16.15.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "fumadocs-mdx",
+        "version": "15.4.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "fumadocs-ui",
+        "version": "16.15.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BlueOak-1.0.0",
+        "name": "glob",
+        "version": "14.0.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "harfbuzzjs",
+        "version": "1.6.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "http-proxy-middleware",
+        "version": "4.2.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "https-proxy-agent",
+        "version": "9.1.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "httpyac",
+        "version": "6.16.7"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "husky",
+        "version": "9.1.7"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ink",
+        "version": "7.1.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ink-spinner",
+        "version": "5.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ink-text-input",
+        "version": "6.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-3-Clause",
+        "name": "intl-messageformat",
+        "version": "12.1.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ioredis",
+        "version": "5.11.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-3-Clause",
+        "name": "istanbul-lib-instrument",
+        "version": "6.0.3"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "jose",
+        "version": "6.2.10"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "js-yaml",
+        "version": "5.5.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "jscpd",
+        "version": "4.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "jsdom",
+        "version": "30.1.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "jsonc-parser",
+        "version": "3.3.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "junit-to-ctrf",
+        "version": "0.1.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "katex",
+        "version": "0.18.10"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "ISC",
+        "name": "knip",
+        "version": "6.44.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-3-Clause",
+        "name": "license-checker-rseidelsohn",
+        "version": "5.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "lint-staged",
+        "version": "17.6.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "lockfile-lint",
+        "version": "5.1.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "lowdb",
+        "version": "7.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "ISC",
+        "name": "lucide-react",
+        "version": "1.38.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "markdownlint-cli2",
+        "version": "0.24.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "marked",
+        "version": "18.0.11"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "marked-terminal",
+        "version": "7.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "mermaid",
+        "version": "11.17.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "monaco-editor",
+        "version": "0.56.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "next",
+        "version": "16.4.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "next-intl",
+        "version": "4.14.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "next-themes",
+        "version": "0.4.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "node-machine-id",
+        "version": "1.1.12"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "omniglyph",
+        "version": "1.4.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "open",
+        "version": "11.0.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "opencode-ai",
+        "version": "1.19.5"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ora",
+        "version": "9.4.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "parse5",
+        "version": "8.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "pino",
+        "version": "10.3.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "pino-abstract-transport",
+        "version": "3.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "pino-pretty",
+        "version": "13.1.3"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "playwright",
+        "version": "1.65.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "playwright-core",
+        "version": "1.65.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "playwright-ctrf-json-reporter",
+        "version": "0.2.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "postcss-selector-parser",
+        "version": "7.1.6"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "prettier",
+        "version": "3.9.10"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "promptfoo",
+        "version": "0.125.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "proxy-addr",
+        "version": "2.0.8"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "qrcode",
+        "version": "1.5.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "react",
+        "version": "19.2.8"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "react-day-picker",
+        "version": "10.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "react-dom",
+        "version": "19.2.8"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "react-is",
+        "version": "19.2.8"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "react-markdown",
+        "version": "10.1.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "react-reconciler",
+        "version": "0.33.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "recharts",
+        "version": "3.10.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "remark-gfm",
+        "version": "4.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "safe-regex",
+        "version": "2.1.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "selfsigned",
+        "version": "5.5.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "sharp",
+        "version": "0.35.5"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "shell-quote",
+        "version": "1.12.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "size-limit",
+        "version": "14.3.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-3-Clause",
+        "name": "smol-toml",
+        "version": "1.9.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "socks",
+        "version": "2.8.9"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-3-Clause",
+        "name": "source-map-js",
+        "version": "1.2.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "sql.js",
+        "version": "1.14.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-3-Clause",
+        "name": "subset-font",
+        "version": "2.9.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "tailwind-merge",
+        "version": "3.6.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "tailwindcss",
+        "version": "4.3.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "tiktoken",
+        "version": "1.0.22"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "tsup",
+        "version": "8.5.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "tsx",
+        "version": "4.23.13"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "turndown",
+        "version": "7.2.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "turndown-plugin-gfm",
+        "version": "1.0.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "type-coverage",
+        "version": "2.31.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "Apache-2.0",
+        "name": "typescript",
+        "version": "6.0.3"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "typescript-eslint",
+        "version": "8.72.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "undici",
+        "version": "8.12.4"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "BSD-2-Clause",
+        "name": "update-notifier",
+        "version": "7.3.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "uuid",
+        "version": "14.0.2"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "vite",
+        "version": "8.3.5"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "vitest",
+        "version": "5.1.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "wait-on",
+        "version": "9.5.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "ws",
+        "version": "8.23.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "ISC",
+        "name": "wtfnode",
+        "version": "0.10.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "xxhash-wasm",
+        "version": "1.1.0"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "yazl",
+        "version": "3.3.1"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "zod",
+        "version": "4.6.7"
+      },
+      {
+        "ecosystem": "npm",
+        "indirect": false,
+        "license": "MIT",
+        "name": "zustand",
+        "version": "5.0.15"
+      },
+      {
+        "ecosystem": "pypi",
+        "indirect": false,
+        "license": "MIT",
+        "name": "markitdown-mcp",
+        "version": "0.0.1a4"
+      }
+    ],
+    "truncated": false
+  },
+  "errors": 1,
+  "offline": false,
+  "outdated": [
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "1.4.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.14.0",
+      "name": "@agentclientprotocol/sdk",
+      "repo": "git+https://github.com/agentclientprotocol/typescript-sdk.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.1123.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.1188.0",
+      "name": "@aws-sdk/client-bedrock-runtime",
+      "repo": "git+https://github.com/aws/aws-sdk-js-v3.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "4.14.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.14.1",
+      "name": "@axe-core/playwright",
+      "repo": "git+https://github.com/dequelabs/axe-core-npm.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.1",
+      "name": "@cyclonedx/cyclonedx-npm",
+      "repo": "git+https://github.com/CycloneDX/cyclonedx-node-npm.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.3.2",
+      "name": "@fontsource/ibm-plex-mono",
+      "repo": "git+https://github.com/fontsource/font-files.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.3.1",
+      "name": "@fontsource/instrument-serif",
+      "repo": "git+https://github.com/fontsource/font-files.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.3.1",
+      "name": "@fontsource/inter",
+      "repo": "git+https://github.com/fontsource/font-files.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.3.1",
+      "name": "@fontsource/vazirmatn",
+      "repo": "git+https://github.com/fontsource/font-files.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.16.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.21.0",
+      "name": "@lobehub/icons",
+      "repo": "git+https://github.com/lobehub/lobe-icons.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.32.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.32.2",
+      "name": "@modelcontextprotocol/sdk",
+      "repo": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.7.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.8.1",
+      "name": "@ngrok/ngrok",
+      "repo": "git+https://github.com/ngrok/ngrok-javascript.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.15.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.19.6",
+      "name": "@opencode-ai/plugin",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.1.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.5.1",
+      "name": "@opencode/plugin",
+      "repo": "git+https://github.com/anomalyco/opencode.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.1.23",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.3.4",
+      "name": "@radix-ui/react-dialog",
+      "repo": "git+https://github.com/radix-ui/primitives.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.1.24",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.2.4",
+      "name": "@radix-ui/react-dropdown-menu",
+      "repo": "git+https://github.com/radix-ui/primitives.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.2.4",
+      "name": "@radix-ui/react-hover-card",
+      "repo": "git+https://github.com/radix-ui/primitives.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.1.23",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.3.4",
+      "name": "@radix-ui/react-popover",
+      "repo": "git+https://github.com/radix-ui/primitives.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.3.7",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.4.4",
+      "name": "@radix-ui/react-select",
+      "repo": "git+https://github.com/radix-ui/primitives.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.3.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.5.3",
+      "name": "@radix-ui/react-slot",
+      "repo": "git+https://github.com/radix-ui/primitives.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.2.16",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.4.4",
+      "name": "@radix-ui/react-tooltip",
+      "repo": "git+https://github.com/radix-ui/primitives.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "14.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.2.0",
+      "name": "@simplewebauthn/browser",
+      "repo": "git+https://github.com/MasterKale/SimpleWebAuthn.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "14.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.2.0",
+      "name": "@simplewebauthn/server",
+      "repo": "git+https://github.com/MasterKale/SimpleWebAuthn.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.5.23",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.5.24",
+      "name": "@swc/helpers",
+      "repo": "git+https://github.com/swc-project/swc.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "4.3.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.3.5",
+      "name": "@tailwindcss/postcss",
+      "repo": "https://github.com/tailwindlabs/tailwindcss.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.0",
+      "name": "@testing-library/jest-dom",
+      "repo": "git+https://github.com/testing-library/jest-dom.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "14.6.8",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.6.15",
+      "name": "@testing-library/user-event",
+      "repo": "git+https://github.com/testing-library/user-event.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.1.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.4.0",
+      "name": "@toon-format/toon",
+      "repo": "git+https://github.com/toon-format/toon.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.4.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.4.5",
+      "name": "@types/bun",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "26.6.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "26.6.12",
+      "name": "@types/node",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.2.18",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.3",
+      "name": "@types/react",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.2.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.0",
+      "name": "@types/react-dom",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "8.18.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.18.2",
+      "name": "@types/ws",
+      "repo": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.2.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.3.1",
+      "name": "@vitejs/plugin-react",
+      "repo": "git+https://github.com/vitejs/vite-plugin-react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "12.11.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "13.1.0",
+      "name": "@xyflow/react",
+      "repo": "git+https://github.com/xyflow/xyflow.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.20.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.22.0",
+      "name": "axios",
+      "repo": "git+https://github.com/axios/axios.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.4.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.4.5",
+      "name": "bun",
+      "repo": "git+https://github.com/oven-sh/bun.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "15.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "15.1.0",
+      "name": "commander",
+      "repo": "git+https://github.com/tj/commander.js.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.1.0",
+      "name": "concurrently",
+      "repo": "git+https://github.com/open-cli-tools/concurrently.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.10.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.10.7",
+      "name": "cron-parser",
+      "repo": "git+https://github.com/harrisiirak/cron-parser.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.6.0",
+      "name": "ctrf",
+      "repo": "git+https://github.com/ctrf-io/ctrf-js.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "3.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.5.1",
+      "name": "dompurify",
+      "repo": "git://github.com/cure53/DOMPurify.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "45.2.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "45.7.0",
+      "name": "electron",
+      "repo": "git+https://github.com/electron/electron.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.14.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.16.0",
+      "name": "eslint",
+      "repo": "git+https://github.com/eslint/eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "16.4.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.5.1",
+      "name": "eslint-config-next",
+      "repo": "vercel/next.js",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "4.2.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.2.3",
+      "name": "eslint-plugin-sonarjs",
+      "repo": "git+https://github.com/SonarSource/SonarJS.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.10.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.11.0",
+      "name": "fast-check",
+      "repo": "git+https://github.com/dubzzz/fast-check.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.1.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.3.4",
+      "name": "fast-copy",
+      "repo": "git+https://github.com/planttheidea/fast-copy.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.8.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.8.4",
+      "name": "fflate",
+      "repo": "git+https://github.com/101arrowz/fflate.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.0.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.1.0",
+      "name": "fontverter",
+      "repo": "git+https://github.com/papandreou/fontverter.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "16.15.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.20.3",
+      "name": "fumadocs-core",
+      "repo": "github:fuma-nama/fumadocs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "15.4.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.1.1",
+      "name": "fumadocs-mdx",
+      "repo": "github:fuma-nama/fumadocs",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "16.15.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.20.3",
+      "name": "fumadocs-ui",
+      "repo": "github:fuma-nama/fumadocs",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "14.0.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "15.0.3",
+      "name": "glob",
+      "repo": "git+ssh://git@github.com/isaacs/node-glob.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.1.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.0",
+      "name": "ink",
+      "repo": "git+https://github.com/vadimdemedes/ink.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "12.1.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "12.2.1",
+      "name": "intl-messageformat",
+      "repo": "git@github.com:formatjs/formatjs.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "5.11.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.1.1",
+      "name": "ioredis",
+      "repo": "git+https://github.com/redis/ioredis.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.2.10",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.3.1",
+      "name": "jose",
+      "repo": "git+https://github.com/panva/jose.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.5.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.6.0",
+      "name": "js-yaml",
+      "repo": "git+https://github.com/nodeca/js-yaml.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "4.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.4.3",
+      "name": "jscpd",
+      "repo": "git+https://github.com/kucherenko/jscpd.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "30.1.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "31.1.0",
+      "name": "jsdom",
+      "repo": "git+https://github.com/jsdom/jsdom.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.2.1",
+      "name": "junit-to-ctrf",
+      "repo": "git+https://github.com/ctrf-io/junit-to-ctrf.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.18.10",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.19.1",
+      "name": "katex",
+      "repo": "git+https://github.com/KaTeX/KaTeX.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "6.44.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "6.55.0",
+      "name": "knip",
+      "repo": "git+https://github.com/webpro-nl/knip.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "17.6.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "17.7.0",
+      "name": "lint-staged",
+      "repo": "git+https://github.com/lint-staged/lint-staged.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.1",
+      "name": "lockfile-lint",
+      "repo": "git+https://github.com/lirantal/lockfile-lint.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.2",
+      "name": "lowdb",
+      "repo": "git+https://github.com/typicode/lowdb.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.38.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.89.0",
+      "name": "lucide-react",
+      "repo": "https://github.com/lucide-icons/lucide.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "18.0.11",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "18.4.1",
+      "name": "marked",
+      "repo": "git+https://github.com/markedjs/marked.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "7.3.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.0.1",
+      "name": "marked-terminal",
+      "repo": "git+https://github.com/mikaelbr/marked-terminal.git",
+      "usage": null
+    },
+    {
+      "bump": null,
+      "changelog": null,
+      "current": "0.0.1a4",
+      "ecosystem": "pypi",
+      "impact": null,
+      "latest": "0.0.1a9",
+      "name": "markitdown-mcp",
+      "repo": "https://github.com/microsoft/markitdown",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "11.17.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "12.4.1",
+      "name": "mermaid",
+      "repo": "git+https://github.com/mermaid-js/mermaid.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.56.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.58.0",
+      "name": "monaco-editor",
+      "repo": "git+https://github.com/microsoft/monaco-editor.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "16.4.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "16.5.1",
+      "name": "next",
+      "repo": "vercel/next.js",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "4.14.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.17.2",
+      "name": "next-intl",
+      "repo": "git+https://github.com/amannn/next-intl.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "11.0.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "11.0.4",
+      "name": "open",
+      "repo": "git+https://github.com/sindresorhus/open.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.19.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.19.6",
+      "name": "opencode-ai",
+      "repo": null,
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "9.4.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.0",
+      "name": "ora",
+      "repo": "git+https://github.com/sindresorhus/ora.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.1.1",
+      "name": "parse5",
+      "repo": "git://github.com/inikulin/parse5.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "10.3.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.4.0",
+      "name": "pino",
+      "repo": "git+https://github.com/pinojs/pino.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "13.1.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "13.2.0",
+      "name": "pino-pretty",
+      "repo": "git+ssh://git@github.com/pinojs/pino-pretty.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.2.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.4.0",
+      "name": "playwright-ctrf-json-reporter",
+      "repo": "git+https://github.com/ctrf-io/playwright-ctrf-json-reporter.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "7.1.6",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.2.1",
+      "name": "postcss-selector-parser",
+      "repo": "git+https://github.com/postcss/postcss-selector-parser.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.9.10",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.10.2",
+      "name": "prettier",
+      "repo": "git+https://github.com/prettier/prettier.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.125.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.127.0",
+      "name": "promptfoo",
+      "repo": "git+https://github.com/promptfoo/promptfoo.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.2.8",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "10.0.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "10.0.2",
+      "name": "react-day-picker",
+      "repo": "git+https://github.com/gpbl/react-day-picker.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.2.8",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react-dom",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "19.2.8",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "19.3.1",
+      "name": "react-is",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "0.33.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.34.0",
+      "name": "react-reconciler",
+      "repo": "git+https://github.com/react/react.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.10.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.11.3",
+      "name": "recharts",
+      "repo": "git+https://github.com/recharts/recharts.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "0.35.5",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "0.35.6",
+      "name": "sharp",
+      "repo": "git+https://github.com/lovell/sharp.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "1.9.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.9.1",
+      "name": "smol-toml",
+      "repo": "github:squirrelchat/smol-toml",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.8.9",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.8.11",
+      "name": "socks",
+      "repo": "git+https://github.com/JoshGlazebrook/socks.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.2.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.3.0",
+      "name": "source-map-js",
+      "repo": "git+https://github.com/7rulnik/source-map-js.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "1.14.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "1.17.0",
+      "name": "sql.js",
+      "repo": "git+ssh://git@github.com/sql-js/sql.js.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "2.9.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.10.0",
+      "name": "subset-font",
+      "repo": "git+https://github.com/papandreou/subset-font.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "3.6.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "3.7.3",
+      "name": "tailwind-merge",
+      "repo": "https://github.com/dcastil/tailwind-merge.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "4.3.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.3.5",
+      "name": "tailwindcss",
+      "repo": "https://github.com/tailwindlabs/tailwindcss.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "8.5.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "9.0.0",
+      "name": "tsup",
+      "repo": "git+https://github.com/egoist/tsup.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "4.23.13",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "4.23.15",
+      "name": "tsx",
+      "repo": "git+https://github.com/privatenumber/tsx.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "7.2.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.2.5",
+      "name": "turndown",
+      "repo": "git+https://github.com/mixmark-io/turndown.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "2.31.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "2.31.2",
+      "name": "type-coverage",
+      "repo": "git+https://github.com/plantain-00/type-coverage.git",
+      "usage": null
+    },
+    {
+      "bump": "major",
+      "changelog": null,
+      "current": "6.0.3",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "7.0.2",
+      "name": "typescript",
+      "repo": "git+https://github.com/microsoft/TypeScript.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.72.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.75.0",
+      "name": "typescript-eslint",
+      "repo": "https://github.com/typescript-eslint/typescript-eslint.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "8.12.4",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.14.1",
+      "name": "undici",
+      "repo": "git+https://github.com/nodejs/undici.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "14.0.2",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "14.0.3",
+      "name": "uuid",
+      "repo": "git+https://github.com/uuidjs/uuid.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "5.1.0",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.2",
+      "name": "vitest",
+      "repo": "git+https://github.com/vitest-dev/vitest.git",
+      "usage": null
+    },
+    {
+      "bump": "patch",
+      "changelog": null,
+      "current": "8.23.1",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "8.23.2",
+      "name": "ws",
+      "repo": "git+https://github.com/websockets/ws.git",
+      "usage": null
+    },
+    {
+      "bump": "minor",
+      "changelog": null,
+      "current": "5.0.15",
+      "ecosystem": "npm",
+      "impact": null,
+      "latest": "5.1.0",
+      "name": "zustand",
+      "repo": "git+https://github.com/pmndrs/zustand.git",
+      "usage": null
+    }
+  ],
+  "project": "cheaper-inference/OmniRoute@bbaaa16f",
+  "security": [],
+  "security_errors": 0,
+  "security_summary": {
+    "safe": 176,
+    "skipped": 0,
+    "targets": 176,
+    "truncated": false,
+    "unknown": 0,
+    "vulnerable": 0
+  },
+  "timed_out": false,
+  "total": 176,
+  "unused": [],
+  "usage_complete": true
+}

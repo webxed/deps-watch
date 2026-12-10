@@ -1,4 +1,4 @@
-●→ deps-watch 1.52.0
+●→ deps-watch 1.99.0
    9 ecosystems · no git · one binary · CLI + MCP server
 
 deps-watch — find dependency updates and security advisories for a project.
@@ -8,13 +8,19 @@ USAGE
   deps-watch mcp                                start the MCP server on stdin/stdout
   deps-watch mcp-config [--target T]            print a ready-to-paste client config
   deps-watch schema                             print the report JSON Schema
+  deps-watch skill                              print this binary's agent SKILL.md
+  deps-watch cache export|import                move the on-disk caches as one JSON bundle
+  deps-watch config explain                     show effective settings and their sources
+  deps-watch plan REPORT.json [--json]          recommend an update order from a scan report
+  deps-watch watch <project> [--interval S]      scan periodically and emit JSONL deltas
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
+  deps-watch --update [--json]                  check for a newer release and print update steps
   deps-watch --help | -h
   deps-watch --version | -V
 
 OPTIONS
   --json               machine-readable report on stdout (progress stays on stderr)
-  --changelogs         fetch changelogs for outdated dependencies
+  --changelogs         fetch changelogs for outdated dependencies (JSON output)
   --security           check OSV.dev advisories for the current versions
   --baseline FILE      diff security findings against a previous --json report
   --waivers FILE       suppress waived fingerprints from the delta and the
@@ -22,7 +28,7 @@ OPTIONS
                        (TOML: fingerprint, reason, owner, expires)
   --format FMT         output format: text (default), json, sarif, cyclonedx,
                        html, markdown (PR comment / CI step summary), github
-                       (Actions annotations), junit (JUnit XML)
+                       (Actions annotations), junit (JUnit XML), openvex (VEX)
   --max-age-days N     flag findings older than N days (needs --state)
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
   --audit              consolidated audit: advisories, yanked/deprecated versions,
@@ -31,19 +37,24 @@ OPTIONS
                        with --transitive: check the whole lockfile graph too
   --deny-license LIST  with --audit: flag licenses matching LIST (comma-separated)
   --fail-on-audit      exit 4 when --audit reports any finding
-  --metrics-file FILE  write a Prometheus exposition file (node_exporter textfile)
+  --metrics-file FILE  write a metrics exposition file (node_exporter textfile)
   --metrics-push URL   POST the exposition to a Pushgateway / VictoriaMetrics URL
   --metrics-label NAME value of the `project` metric label (default: basename)
+  --metrics-format FMT metrics encoding for --metrics-file/push: prometheus
+                       (default) or otel (OTLP/JSON)
   --sbom-diff FILE     compare current deps with a previous CycloneDX file
+  --changed-files FILE manifests changed in this pull request (newline- or
+                       NUL-separated, as from `git diff --name-only`); names
+                       them in markdown, annotations and JSON. `-` = stdin
   --fail-on-new        exit 4 when --baseline reports new findings
   --fail-on-severity L exit 4 when a finding is at/above L (low|moderate|high|critical)
-  --fail-on-new         exit 4 when the --baseline delta has new findings
-  --fail-on-severity L  exit 4 when any finding is at or above L
+  --fail-on-unknown    exit 4 when --security leaves a check unknown or skipped
   --config FILE        read defaults from .deps-watch.toml
   --max-major N        exit 4 when more than N major updates are pending
   --host-gap-ms N      minimum gap between requests to one host (default 20)
   --no-discover-mirrors  ignore .cargo/config.toml registry redirects
-  --transitive         also check the whole lockfile graph (slower)
+  --transitive         also check the whole lockfile graph (needs --security or
+                       --audit; slower)
   --usage              map where each dependency is imported/used in the code;
                        deps with zero references are flagged `unused`
                        (Rust/Python/Node/Dart/Go/PHP/C#/Ruby; Java is skipped)
@@ -59,20 +70,68 @@ OPTIONS
                        remaining work is truncated (exit 3)
   --proxy URL          egress proxy: socks5://, socks4a://, http://, https://
                        credentials inline: socks5://user:pass@host:1080
+  --no-proxy LIST      hosts reached directly, bypassing the proxy:
+                       nexus.corp,10.0.0.0/8,.local,*.example.com:8443
+  --proxy-all          proxy every host; disable automatic LAN detection
+  --resolve HOST:PORT:IP  static IP for a direct connect (like curl --resolve);
+                       repeatable, e.g. nexus.corp:443:10.0.0.5
+  --dns-server IP[:PORT]  custom DNS for direct connects (repeatable or comma
+                       separated; IPv6 in brackets; default port 53)
+  --dns-search DOMAIN     search suffix for short names (comma separated),
+                       e.g. corp.local
+  --dns-tls            use DNS-over-TLS (port 853) for the servers above;
+                       a server may also be given as tls://1.1.1.1
+  --no-dns-tls         force plain DNS even if dns_tls is set in the config
+  --hosts-file PATH    hosts file for direct connects (default: OS hosts)
   --ca-cert PEM        extra CA bundle for TLS (corporate CA)
   --cargo-registry URL cargo sparse registry, e.g. a Nexus Cargo proxy
   --nexus URL          discover mirrors from a Sonatype Nexus instance
-  --no-cache           disable the on-disk registry cache
+  --no-cache           disable the on-disk registry and changelog caches
+  --offline            use only local caches and never touch the network;
+                       a cache miss is a lookup error, not `up to date`
+  --record FILE        save every network response to FILE for later replay
+  --metadata-only      with --record, store a digest and size instead of bodies
+  --replay FILE        answer requests from a recording; a miss is an error
+                       (pair with --no-cache so every lookup is replayed)
   --cache-ttl SECS     cache TTL in seconds, 0 disables (default 3600)
   --cache-dir DIR      cache directory (default: OS cache dir)
   --quiet, -q          suppress progress output
   --help, -h           show this help
   --version, -V        show the version
+  --update             check crates.io and GitHub for a newer release, then
+                       print cargo and git update instructions (--json for a
+                       machine-readable report; --offline skips the network)
   --schema             alias for the `schema` subcommand
   --                   treat all following tokens as positional (project path)
 
+OPTION DEPENDENCIES
+  Some options only take effect together with another option or a report format.
+  The tool prints a hint when one is used alone instead of ignoring it silently:
+  --changelogs            needs --json (or --format json)
+  --transitive            needs --security or --audit
+  --fail-on-severity L    needs --security or --audit
+  --fail-on-unknown       needs --security or --audit
+  --fail-on-new           needs --baseline
+  --baseline FILE         needs --security or --audit
+  --waivers FILE          needs --security or --audit
+  --max-age-days N        needs --state or --incremental
+  --adaptive-aging        needs --state or --incremental
+  --deny-license LIST     needs --audit
+  --fail-on-audit         needs --audit
+  --changed-files FILE    reported by json, markdown and github formats
+  --metrics-label NAME    needs --metrics-file or --metrics-push
+  --metrics-format FMT    needs --metrics-file or --metrics-push
+  --metadata-only         needs --record
+
 ENVIRONMENT
   HTTPS_PROXY / ALL_PROXY / HTTP_PROXY   proxy used when --proxy is absent
+  NO_PROXY / no_proxy   hosts reached without the proxy (when --no-proxy is absent)
+  DEPS_WATCH_DNS        DNS servers for direct connects (when --dns-server is absent)
+  DEPS_WATCH_DNS_SEARCH search domains for short names (when --dns-search is absent)
+  DEPS_WATCH_DNS_TLS    1/true/on enables DNS-over-TLS, 0/false/off disables
+                       (when --dns-tls/--no-dns-tls is absent)
+  DEPS_WATCH_HOSTS      hosts file for direct connects (when --hosts-file is absent)
+  DEPS_WATCH_OFFLINE    1/true/on runs the MCP server offline (CLI uses --offline)
 
 EXIT CODES
   0  success
@@ -80,6 +139,14 @@ EXIT CODES
   2  invalid usage / bad arguments
   3  --max-time deadline truncated the scan
   4  a policy gate failed, or `upgrade check` found drift/tampering
+
+CACHE SNAPSHOTS
+  deps-watch cache export [--cache-dir DIR] [--out FILE]
+      Write the registry, changelog, HTTP and upgrade-note caches to one JSON
+      bundle (stdout without --out); ship it to an air-gapped host or CI.
+  deps-watch cache import FILE [--cache-dir DIR]
+      Merge a bundle into the cache directory; `-` reads stdin. Equally or newer
+      local entries are kept. Pair with `scan --offline` to scan without network.
 
 MCP
   deps-watch mcp                         serve MCP over stdio (tool: scan_dependencies)
@@ -170,4 +237,6 @@ EXAMPLES
   deps-watch . --nexus https://nexus.corp --ca-cert /etc/ssl/corp.pem
   deps-watch . --proxy socks5://user:pass@proxy:1080
   deps-watch mcp-config --target zed
+  deps-watch skill
+  deps-watch --update
   deps-watch upgrade rust.json --out ./upgrade-skill

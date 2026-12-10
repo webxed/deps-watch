@@ -1,0 +1,9 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://deps-watch.dev/vex/cheaper-inference/OmniRoute@bbaaa16f",
+  "author": "deps-watch",
+  "statements": [],
+  "timestamp": "2026-12-10T16:35:19Z",
+  "tooling": "deps-watch 1.99.0",
+  "version": 1
+}

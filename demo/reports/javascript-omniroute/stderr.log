@@ -1,0 +1,2543 @@
+project: cheaper-inference/OmniRoute
+### report-json
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.21s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 1.36s
+[3/4] querying registries (176 deps, 8 workers)...
+  [5/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [4/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [3/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [2/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 121.73s
+== done in 123.41s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### report-text
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.20s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 1.16s
+[3/4] querying registries (176 deps, 8 workers)...
+  [4/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [3/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [2/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [5/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+      done: 109 outdated, 1 errors in 119.46s
+== done in 120.95s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### report-html
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.15s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 1.28s
+[3/4] querying registries (176 deps, 8 workers)...
+  [3/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [4/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [6/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [5/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [2/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [7/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 121.49s
+== done in 123.04s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### usage-json
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.16s
+      usage: 130 referenced, 46 not referenced (71.39s)
+      WARNING: usage scan incomplete (0 file(s) unreadable, budget exhausted);                             `unused` is NOT authoritative
+[3/4] querying registries (176 deps, 8 workers)...
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [5/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [4/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [3/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [2/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 106.72s
+== done in 178.28s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### incremental-cold
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.13s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 1.13s
+[3/4] querying registries (176 deps, 8 workers)...
+  [5/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [4/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [3/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [2/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 106.03s
+== done in 107.39s | deps 176 | outdated 109 | security 0 | errors 1 ==
+incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)
+### incremental-warm
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.13s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 1.44s
+[3/4] querying registries (176 deps, 8 workers)...
+  [4/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [5/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [3/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [2/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 109.83s
+== done in 111.51s | deps 176 | outdated 109 | security 0 | errors 1 ==
+incremental: report not stored (fingerprint unavailable, lookup errors or truncated scan)
+### audit-json
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.15s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 0.87s
+[3/4] querying registries (176 deps, 8 workers)...
+  [4/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [3/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [5/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [2/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [6/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 101.22s
+[audit] 176 metadata lookup(s) for yanked/deprecated/license...
+      done: 0 finding(s), 176 license(s) checked, 0 error(s) in 8.87s
+== done in 111.22s | deps 176 | outdated 109 | security 0 | errors 1 ==
+metrics: wrote <workspace>/javascript-omniroute/metrics.prom
+### audit-openvex
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.14s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 1.14s
+[3/4] querying registries (176 deps, 8 workers)...
+  [4/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [3/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [2/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [5/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 107.40s
+[audit] 176 metadata lookup(s) for yanked/deprecated/license...
+      done: 0 finding(s), 176 license(s) checked, 0 error(s) in 5.25s
+== done in 114.04s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### audit-cyclonedx
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.13s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 0.89s
+[3/4] querying registries (176 deps, 8 workers)...
+  [5/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [4/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [3/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [2/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 140.08s
+[audit] 176 metadata lookup(s) for yanked/deprecated/license...
+      done: 0 finding(s), 176 license(s) checked, 0 error(s) in 7.92s
+== done in 149.13s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### audit-junit
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.13s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 5.98s
+[3/4] querying registries (176 deps, 8 workers)...
+  [4/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [3/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [6/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [5/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [2/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [7/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 158.32s
+[audit] 176 metadata lookup(s) for yanked/deprecated/license...
+      done: 0 finding(s), 0 license(s) checked, 0 error(s), truncated in 0.00s
+== done in 164.53s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### audit-markdown
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.25s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 2.06s
+[3/4] querying registries (176 deps, 8 workers)...
+  [5/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [4/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [3/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [2/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 171.52s
+[audit] 176 metadata lookup(s) for yanked/deprecated/license...
+      done: 0 finding(s), 0 license(s) checked, 0 error(s), truncated in 0.00s
+== done in 173.94s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### audit-github
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.15s
+[2/4] checking security advisories (OSV.dev, batched)...
+      done: 0 findings, 0 errors in 1.16s
+[3/4] querying registries (176 deps, 8 workers)...
+  [1/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [4/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [3/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [6/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [5/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [2/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [7/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 196.59s
+[audit] 176 metadata lookup(s) for yanked/deprecated/license...
+      done: 0 finding(s), 0 license(s) checked, 0 error(s), truncated in 0.00s
+== done in 198.02s | deps 176 | outdated 109 | security 0 | errors 1 ==
+### changelogs-json
+deps-watch 1.99.0
+project: cheaper-inference/OmniRoute@bbaaa16f
+[1/4] scanning manifests...
+      found 176 direct deps in 0.15s
+[3/4] querying registries (176 deps, 8 workers)...
+  [5/176] [npm] @dnd-kit/sortable: 10.0.0 (up to date)
+  [4/176] [npm] @dnd-kit/core: 6.3.1 (up to date)
+  [6/176] [npm] @dnd-kit/utilities: 3.2.2 (up to date)
+  [2/176] [npm] @agentclientprotocol/sdk: 1.4.0 -> 2.14.0
+  [7/176] [npm] @fontsource/ibm-plex-mono: 5.3.0 -> 5.3.2
+  [9/176] [npm] @fontsource/inter: 5.3.0 -> 5.3.1
+  [8/176] [npm] @fontsource/instrument-serif: 5.3.0 -> 5.3.1
+  [10/176] [npm] @fontsource/vazirmatn: 5.3.0 -> 5.3.1
+  [14/176] [npm] @msgpack/msgpack: 3.1.3 (up to date)
+  [12/176] [npm] @modelcontextprotocol/sdk: 1.32.1 -> 1.32.2
+  [3/176] [npm] @aws-sdk/client-bedrock-runtime: 3.1123.0 -> 3.1188.0
+  [15/176] [npm] @ngrok/ngrok: 1.7.0 -> 1.8.1
+  [11/176] [npm] @lobehub/icons: 5.16.0 -> 6.21.0
+  [13/176] [npm] @monaco-editor/react: 4.7.0 (up to date)
+  [16/176] [npm] @radix-ui/react-dialog: 1.1.23 -> 1.3.4
+  [17/176] [npm] @radix-ui/react-dropdown-menu: 2.1.24 -> 2.2.4
+  [18/176] [npm] @radix-ui/react-hover-card: 1.2.1 -> 1.2.4
+  [24/176] [npm] @simplewebauthn/server: 14.1.0 -> 14.2.0
+  [21/176] [npm] @radix-ui/react-slot: 1.3.3 -> 1.5.3
+  [20/176] [npm] @radix-ui/react-select: 2.3.7 -> 2.4.4
+  [19/176] [npm] @radix-ui/react-popover: 1.1.23 -> 1.3.4
+  [26/176] [npm] @toon-format/toon: 4.1.1 -> 4.4.0
+  [23/176] [npm] @simplewebauthn/browser: 14.0.0 -> 14.2.0
+  [27/176] [npm] @types/mdx: 2.0.14 (up to date)
+  [30/176] [npm] ajv-formats: 3.0.1 (up to date)
+  [25/176] [npm] @swc/helpers: 0.5.23 -> 0.5.24
+  [28/176] [npm] @xyflow/react: 12.11.5 -> 13.1.0
+  [32/176] [npm] bcryptjs: 3.0.3 (up to date)
+  [34/176] [npm] clsx: 2.1.1 (up to date)
+  [33/176] [npm] bottleneck: 2.19.5 (up to date)
+  [22/176] [npm] @radix-ui/react-tooltip: 1.2.16 -> 1.4.4
+  [36/176] [npm] compression: 1.8.2 (up to date)
+  [31/176] [npm] axios: 1.20.0 -> 1.22.0
+  [35/176] [npm] commander: 15.0.0 -> 15.1.0
+  [37/176] [npm] cron-parser: 5.10.0 -> 5.10.7
+  [29/176] [npm] ajv: 8.20.0 (up to date)
+  [38/176] [npm] csv-stringify: 6.9.0 (up to date)
+  [42/176] [npm] fflate: 0.8.3 -> 0.8.4
+  [41/176] [npm] fast-copy: 4.1.2 -> 4.3.4
+  [46/176] [npm] https-proxy-agent: 9.1.0 (up to date)
+  [48/176] [npm] ink-spinner: 5.0.0 (up to date)
+  [39/176] [npm] dompurify: 3.5.0 -> 3.5.1
+  [45/176] [npm] http-proxy-middleware: 4.2.2 (up to date)
+  [40/176] [npm] express: 5.3.0 (up to date)
+  [49/176] [npm] ink-text-input: 6.0.0 (up to date)
+  [47/176] [npm] ink: 7.1.1 -> 8.0.0
+  [52/176] [npm] js-yaml: 5.5.0 -> 5.6.0
+  [54/176] [npm] jsonc-parser: 3.3.1 (up to date)
+  [56/176] [npm] lowdb: 7.0.1 -> 8.0.2
+  [50/176] [npm] ioredis: 5.11.1 -> 6.1.1
+  [53/176] [npm] jsdom: 30.1.2 -> 31.1.0
+  [55/176] [npm] katex: 0.18.10 -> 0.19.1
+  [59/176] [npm] marked-terminal: 7.3.0 -> 8.0.1
+  [1/176] [pypi] markitdown-mcp: 0.0.1a4 -> 0.0.1a9
+  [43/176] [npm] fumadocs-core: 16.15.4 -> 16.20.3
+  [51/176] [npm] jose: 6.2.10 -> 6.3.1
+  [58/176] [npm] marked: 18.0.11 -> 18.4.1
+  [65/176] [npm] node-machine-id: 1.1.12 (up to date)
+  [44/176] [npm] fumadocs-ui: 16.15.4 -> 16.20.3
+  [64/176] [npm] next-themes: 0.4.6 (up to date)
+  [66/176] [npm] omniglyph: 1.4.0 (up to date)
+  [67/176] [npm] open: 11.0.2 -> 11.0.4
+  [68/176] [npm] ora: 9.4.1 -> 10.0.0
+  [69/176] [npm] parse5: 8.0.1 -> 8.1.1
+  [71/176] [npm] pino-abstract-transport: 3.0.0 (up to date)
+  [60/176] [npm] mermaid: 11.17.2 -> 12.4.1
+  [72/176] [npm] pino-pretty: 13.1.3 -> 13.2.0
+  [75/176] [npm] postcss-selector-parser: 7.1.6 -> 7.2.1
+  [76/176] [npm] proxy-addr: 2.0.8 (up to date)
+  [57/176] [npm] lucide-react: 1.38.0 -> 1.89.0
+  [77/176] [npm] qrcode: 1.5.4 (up to date)
+  [70/176] [npm] pino: 10.3.1 -> 10.4.0
+  [63/176] [npm] next-intl: 4.14.1 -> 4.17.2
+  [79/176] [npm] react-day-picker: 10.0.1 -> 10.0.2
+  [82/176] [npm] react-markdown: 10.1.0 (up to date)
+  [61/176] [npm] monaco-editor: 0.56.0 -> 0.58.0
+  [84/176] [npm] recharts: 3.10.1 -> 3.11.3
+  [85/176] [npm] remark-gfm: 4.0.1 (up to date)
+  [86/176] [npm] safe-regex: 2.1.1 (up to date)
+  [87/176] [npm] selfsigned: 5.5.0 (up to date)
+  [88/176] [npm] sharp: 0.35.5 -> 0.35.6
+  [89/176] [npm] shell-quote: 1.12.0 (up to date)
+  [90/176] [npm] smol-toml: 1.9.0 -> 1.9.1
+  [91/176] [npm] socks: 2.8.9 -> 2.8.11
+  [81/176] [npm] react-is: 19.2.8 -> 19.3.1
+  [92/176] [npm] source-map-js: 1.2.2 -> 1.3.0
+  [93/176] [npm] sql.js: 1.14.2 -> 1.17.0
+  [95/176] [npm] tiktoken: 1.0.22 (up to date)
+  [78/176] [npm] react: 19.2.8 -> 19.3.1
+  [96/176] [npm] tsx: 4.23.13 -> 4.23.15
+  [97/176] [npm] turndown: 7.2.4 -> 7.2.5
+  [98/176] [npm] turndown-plugin-gfm: 1.0.2 (up to date)
+  [83/176] [npm] react-reconciler: 0.33.0 -> 0.34.0
+  [100/176] [npm] update-notifier: 7.3.1 (up to date)
+  [101/176] [npm] uuid: 14.0.2 -> 14.0.3
+  [102/176] [npm] ws: 8.23.1 -> 8.23.2
+  [103/176] [npm] xxhash-wasm: 1.1.0 (up to date)
+  [80/176] [npm] react-dom: 19.2.8 -> 19.3.1
+  [104/176] [npm] yazl: 3.3.1 (up to date)
+  [106/176] [npm] zustand: 5.0.15 -> 5.1.0
+  [94/176] [npm] tailwind-merge: 3.6.0 -> 3.7.3
+  [108/176] [npm] @bcoe/v8-coverage: 1.0.2 (up to date)
+  [110/176] [npm] @eslint/compat: 2.1.1 (up to date)
+  [109/176] [npm] @cyclonedx/cyclonedx-npm: 6.0.1 -> 7.0.1
+  [99/176] [npm] undici: 8.12.4 -> 8.14.1
+  [112/176] [npm] @size-limit/file: 14.3.0 (up to date)
+  [107/176] [npm] @axe-core/playwright: 4.14.0 -> 4.14.1
+  [114/176] [npm] @stryker-mutator/tap-runner: 10.1.1 (up to date)
+  [113/176] [npm] @stryker-mutator/core: 10.1.1 (up to date)
+  [117/176] [npm] @testing-library/jest-dom: 7.0.1 -> 8.0.0
+  [116/176] [npm] @testing-library/dom: 10.4.2 (up to date)
+  [118/176] [npm] @testing-library/react: 16.3.3 (up to date)
+  [119/176] [npm] @testing-library/user-event: 14.6.8 -> 14.6.15
+  [120/176] [npm] @types/better-sqlite3: 9.6.0 (up to date)
+  [121/176] [npm] @types/bun: 1.4.2 -> 1.4.5
+  [123/176] [npm] @types/qrcode: 1.5.6 (up to date)
+  [105/176] [npm] zod: 4.6.7 (up to date)
+  [125/176] [npm] @types/react-dom: 19.2.5 -> 19.3.0
+  [126/176] [npm] @types/safe-regex: 1.1.6 (up to date)
+  [127/176] [npm] @types/ws: 8.18.1 -> 8.18.2
+  [115/176] [npm] @tailwindcss/postcss: 4.3.4 -> 4.3.5
+  [128/176] [npm] @vitejs/plugin-react: 6.2.1 -> 6.3.1
+  [73/176] [npm] playwright: 1.65.2 (up to date)
+  [131/176] [npm] c8: 12.0.0 (up to date)
+  [124/176] [npm] @types/react: 19.2.18 -> 19.3.3
+  [132/176] [npm] concurrently: 10.0.6 -> 10.1.0
+  [133/176] [npm] ctrf: 0.5.0 -> 0.6.0
+  [134/176] [npm] dpdm: 4.3.0 (up to date)
+  [129/176] [npm] babel-plugin-react-compiler: 1.0.0 (up to date)
+  [135/176] [npm] esbuild: 0.28.2 (up to date)
+  [136/176] [npm] eslint: 10.14.0 -> 10.16.0
+  [139/176] [npm] eslint-plugin-sonarjs: 4.2.2 -> 4.2.3
+  [140/176] [npm] espree: 11.2.0 (up to date)
+  [111/176] [npm] @playwright/test: 1.65.2 (up to date)
+  [142/176] [npm] fontverter: 2.0.0 -> 2.1.0
+  [141/176] [npm] fast-check: 4.10.2 -> 4.11.0
+  [130/176] [npm] bun: 1.4.2 -> 1.4.5
+  [145/176] [npm] harfbuzzjs: 1.6.4 (up to date)
+  [144/176] [npm] glob: 14.0.6 -> 15.0.3
+  [143/176] [npm] fumadocs-mdx: 15.4.6 -> 16.1.1
+  [147/176] [npm] husky: 9.1.7 (up to date)
+  [149/176] [npm] istanbul-lib-instrument: 6.0.3 (up to date)
+  [148/176] [npm] intl-messageformat: 12.1.4 -> 12.2.1
+  [151/176] [npm] junit-to-ctrf: 0.1.0 -> 0.2.1
+  [146/176] [npm] httpyac: 6.16.7 (up to date)
+  [150/176] [npm] jscpd: 4.3.0 -> 5.4.3
+  [153/176] [npm] license-checker-rseidelsohn: 5.0.1 (up to date)
+  [154/176] [npm] lint-staged: 17.6.0 -> 17.7.0
+  [155/176] [npm] lockfile-lint: 5.1.0 -> 5.1.1
+  [156/176] [npm] markdownlint-cli2: 0.24.2 (up to date)
+  [158/176] [npm] playwright-ctrf-json-reporter: 0.2.0 -> 0.4.0
+  [74/176] [npm] playwright-core: 1.65.2 (up to date)
+  [137/176] [npm] eslint-config-next: 16.4.6 -> 16.5.1
+  [159/176] [npm] prettier: 3.9.10 -> 3.10.2
+  [162/176] [npm] subset-font: 2.9.0 -> 2.10.0
+  [138/176] [npm] eslint-plugin-react-hooks: 7.1.1 (up to date)
+  [161/176] [npm] size-limit: 14.3.0 (up to date)
+  [122/176] [npm] @types/node: 26.6.6 -> 26.6.12
+  [164/176] [npm] type-coverage: 2.31.1 -> 2.31.2
+  [152/176] [npm] knip: 6.44.1 -> 6.55.0
+  [167/176] [npm] vite: ERROR body too large (39064262 bytes)
+  [169/176] [npm] wait-on: 9.5.1 (up to date)
+  [170/176] [npm] wtfnode: 0.10.1 (up to date)
+  [160/176] [npm] promptfoo: 0.125.1 -> 0.127.0
+  [171/176] [npm] electron-updater: 6.8.11 (up to date)
+  [168/176] [npm] vitest: 5.1.0 -> 5.1.2
+  [174/176] [npm] tsup: 8.5.1 -> 9.0.0
+  [166/176] [npm] typescript-eslint: 8.72.1 -> 8.75.0
+  [173/176] [npm] electron-builder: 26.18.0 (up to date)
+  [62/176] [npm] next: 16.4.6 -> 16.5.1
+  [172/176] [npm] electron: 45.2.2 -> 45.7.0
+  [163/176] [npm] tailwindcss: 4.3.4 -> 4.3.5
+  [175/176] [npm] @opencode/plugin: 2.1.4 -> 2.5.1
+  [165/176] [npm] typescript: 6.0.3 -> 7.0.2
+  [157/176] [npm] opencode-ai: 1.19.5 -> 1.19.6
+  [176/176] [npm] @opencode-ai/plugin: 1.15.7 -> 1.19.6
+      done: 109 outdated, 1 errors in 125.14s
+[4/4] fetching changelogs for 109 outdated deps...
+  [5/109] @fontsource/instrument-serif: changelog
+  [7/109] @fontsource/inter: changelog
+  [3/109] @fontsource/vazirmatn: changelog
+  [2/109] @fontsource/ibm-plex-mono: changelog
+  [1/109] @agentclientprotocol/sdk: changelog
+  [8/109] @axe-core/playwright: changelog
+  [12/109] @opencode/plugin: changelog
+  [14/109] @ngrok/ngrok: changelog
+  [13/109] @lobehub/icons: changelog
+  [15/109] @simplewebauthn/browser: changelog
+  [17/109] @radix-ui/react-popover: none
+  [16/109] @radix-ui/react-slot: none
+  [9/109] @radix-ui/react-dialog: none
+  [11/109] @radix-ui/react-hover-card: none
+  [10/109] @radix-ui/react-dropdown-menu: none
+  [21/109] @simplewebauthn/server: changelog
+  [4/109] @cyclonedx/cyclonedx-npm: none
+  [25/109] @opencode-ai/plugin: none
+  [26/109] @radix-ui/react-tooltip: none
+  [19/109] @testing-library/jest-dom: changelog
+  [23/109] @swc/helpers: changelog
+  [22/109] @tailwindcss/postcss: changelog
+  [30/109] @types/ws: none
+  [18/109] @types/node: none
+  [29/109] @types/react-dom: none
+  [27/109] @types/bun: none
+  [24/109] @types/react: none
+  [20/109] @toon-format/toon: none
+  [32/109] commander: changelog
+  [33/109] cron-parser: changelog
+  [28/109] @vitejs/plugin-react: none
+  [38/109] fast-copy: changelog
+  [36/109] axios: changelog
+  [34/109] bun: none
+  [42/109] eslint-config-next: none
+  [43/109] fumadocs-ui: none
+  [37/109] eslint-plugin-sonarjs: none
+  [31/109] ctrf: none
+  [35/109] concurrently: none
+  [46/109] fflate: changelog
+  [39/109] dompurify: none
+  [40/109] intl-messageformat: none
+  [49/109] fontverter: changelog
+  [48/109] ioredis: changelog
+  [52/109] lint-staged: changelog
+  [51/109] jose: changelog
+  [45/109] glob: none
+  [47/109] fast-check: none
+  [44/109] jsdom: none
+  [41/109] eslint: changelog
+  [58/109] fumadocs-mdx: none
+  [55/109] junit-to-ctrf: changelog
+  [53/109] monaco-editor: changelog
+  [50/109] knip: none
+  [57/109] marked: changelog
+  [63/109] opencode-ai: none
+  [6/109] @aws-sdk/client-bedrock-runtime: changelog
+  [54/109] lockfile-lint: none
+  [66/109] next: none
+  [56/109] ink: none
+  [60/109] marked-terminal: none
+  [61/109] pino-pretty: none
+  [59/109] jscpd: none
+  [68/109] katex: changelog
+  [62/109] mermaid: none
+  [65/109] @modelcontextprotocol/sdk: none
+  [74/109] @radix-ui/react-select: none
+  [67/109] playwright-ctrf-json-reporter: none
+  [64/109] promptfoo: changelog
+  [77/109] smol-toml: none
+  [70/109] react-is: changelog
+  [76/109] react-reconciler: changelog
+  [75/109] @testing-library/user-event: changelog
+  [69/109] ora: none
+  [82/109] react: changelog
+  [71/109] lucide-react: none
+  [79/109] subset-font: changelog
+  [81/109] @xyflow/react: changelog
+  [72/109] markitdown-mcp: none
+  [73/109] pino: none
+  [88/109] react-dom: changelog
+  [78/109] tsx: none
+  [80/109] tailwind-merge: none
+  [83/109] socks: none
+  [84/109] open: none
+  [86/109] electron: none
+  [94/109] fumadocs-core: none
+  [87/109] parse5: none
+  [89/109] sql.js: none
+  [95/109] js-yaml: changelog
+  [93/109] prettier: changelog
+  [96/109] react-day-picker: changelog
+  [90/109] ws: none
+  [91/109] undici: none
+  [92/109] turndown: none
+  [100/109] source-map-js: changelog
+  [97/109] typescript: none
+  [98/109] lowdb: none
+  [85/109] typescript-eslint: changelog
+  [102/109] type-coverage: changelog
+  [99/109] sharp: none
+  [101/109] zustand: none
+  [103/109] next-intl: none
+  [105/109] postcss-selector-parser: changelog
+  [104/109] tsup: none
+  [106/109] recharts: changelog
+  [108/109] tailwindcss: changelog
+  [109/109] uuid: changelog
+  [107/109] vitest: none
+      done in 18.17s
+== done in 143.46s | deps 176 | outdated 109 | security 0 | errors 1 ==

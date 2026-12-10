@@ -1,0 +1,15 @@
+report-json               123 s   exit 1
+report-text               121 s   exit 1
+report-html               123 s   exit 1
+usage-json                178 s   exit 1
+transitive                  -      skipped (lockfile 1402746 B)
+incremental-cold          110 s   exit 1
+incremental-warm          113 s   exit 1
+audit-json                111 s   exit 1
+audit-openvex             114 s   exit 1
+audit-cyclonedx           149 s   exit 1
+audit-junit               164 s   exit 1
+audit-markdown            174 s   exit 1
+audit-github              198 s   exit 1
+changelogs-json           143 s   exit 1
+total                    1821 s   total

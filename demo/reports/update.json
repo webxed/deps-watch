@@ -1,0 +1,16 @@
+{
+  "cargo": {
+    "status": "up-to-date",
+    "version": "1.63.0"
+  },
+  "current": "1.99.0",
+  "git": {
+    "status": "up-to-date",
+    "version": "1.63.0"
+  },
+  "instructions": {
+    "cargo": "cargo install deps-watch --locked --force",
+    "git": "git pull && cargo install --path . --locked --force",
+    "repository": "https://github.com/webxed/deps-watch"
+  }
+}

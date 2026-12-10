@@ -73,12 +73,11 @@ if (-not $Bin) {
     exit 1
 }
 
-if (Test-Path $reports) { Remove-Item -Recurse -Force $reports }
 New-Item -ItemType Directory -Force -Path $reports | Out-Null
 New-Item -ItemType Directory -Force -Path $work    | Out-Null
 
 $versionLine  = ((& $Bin --version 2>&1) | Out-String).Trim()
-$versionShort = ($versionLine -split '\s+')[1]
+$versionShort = ($versionLine -split '\s+')[-1]
 Write-Host "binary: $Bin"
 Write-Host $versionLine
 
@@ -96,6 +95,7 @@ $projects = @(
     [pscustomobject]@{ Slug='kotlin-signal-android'; Name='signalapp/Signal-Android'; Ecosystem='Kotlin';    Url='https://github.com/signalapp/Signal-Android' }
     [pscustomobject]@{ Slug='php-composer';          Name='composer/composer';     Ecosystem='PHP';        Url='https://github.com/composer/composer' }
     [pscustomobject]@{ Slug='ruby-sinatra';          Name='sinatra/sinatra';       Ecosystem='Ruby';       Url='https://github.com/sinatra/sinatra' }
+    [pscustomobject]@{ Slug='javascript-omniroute';  Name='cheaper-inference/OmniRoute'; Ecosystem='JavaScript'; Url='https://github.com/cheaper-inference/OmniRoute'; Features='full' }
 )
 
 if ($Only) {
@@ -106,6 +106,17 @@ if ($Only) {
     }
     $projects = $selected
     Write-Host "running only: $($projects.Slug -join ', ')"
+}
+
+# A full run rebuilds every report from scratch. An -Only run must keep the
+# other projects' reports, so it clears just the slugs it will rewrite.
+if ($Only) {
+    foreach ($p in $projects) {
+        $stale = Join-Path $reports $p.Slug
+        if (Test-Path $stale) { Remove-Item -Recurse -Force $stale }
+    }
+} else {
+    Get-ChildItem -Path $reports -Force | Remove-Item -Recurse -Force
 }
 
 # ---- helpers --------------------------------------------------------------
@@ -319,10 +330,36 @@ foreach ($p in $projects) {
     $totalSecs += Invoke-Step 'incremental-warm' @($dest, '--state', $stateFile, '--security', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'incremental-warm.txt') $stderrLog $timings
     Remove-Item $stateFile -ErrorAction SilentlyContinue
 
+    # ---- latest-feature showcase (project entries marked `full`) ----------
+    # One --audit pass drives the newest report formats and the metrics sink;
+    # the changelog fetcher builds on the standard JSON report.
+    if ($p.Features -eq 'full') {
+        $changed = Join-Path $out 'changed-files.txt'
+        Set-Content -Path $changed -Value @('package.json', 'package-lock.json') -Encoding utf8
+
+        $totalSecs += Invoke-Step 'audit-json' @($dest, '--audit', '--json', '--metrics-file', (Join-Path $out 'metrics.prom'), '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'audit.json') $stderrLog $timings
+        $totalSecs += Invoke-Step 'audit-openvex' @($dest, '--audit', '--format', 'openvex', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'audit.openvex.json') $stderrLog $timings
+        $totalSecs += Invoke-Step 'audit-cyclonedx' @($dest, '--audit', '--format', 'cyclonedx', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'audit.cyclonedx.json') $stderrLog $timings
+        $totalSecs += Invoke-Step 'audit-junit' @($dest, '--audit', '--format', 'junit', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'audit.junit.xml') $stderrLog $timings
+        $totalSecs += Invoke-Step 'audit-markdown' @($dest, '--audit', '--format', 'markdown', '--changed-files', $changed, '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'audit.md') $stderrLog $timings
+        $totalSecs += Invoke-Step 'audit-github' @($dest, '--audit', '--format', 'github', '--changed-files', $changed, '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'audit.github.txt') $stderrLog $timings
+        $totalSecs += Invoke-Step 'changelogs-json' @($dest, '--json', '--changelogs', '--max-time', $maxTime, '--timeout', '15') (Join-Path $out 'changelogs.json') $stderrLog $timings
+    }
+
     # ---- sanitize: strip the clone directory from every report ----
     foreach ($file in 'report.json','report.txt','report.html','usage.json','transitive.txt',
-                      'incremental-cold.txt','incremental-warm.txt','stderr.log') {
+                      'incremental-cold.txt','incremental-warm.txt','audit.json',
+                      'audit.openvex.json','audit.cyclonedx.json','audit.junit.xml',
+                      'audit.md','audit.github.txt','changelogs.json','metrics.prom','stderr.log') {
         Clear-PathLeak -Path (Join-Path $out $file) -Work $work -Slug $slug -Label $label
+    }
+
+    # The metrics sink echoes its own absolute path; neutralize the reports prefix.
+    $stderrPath = Join-Path $out 'stderr.log'
+    if (Test-Path $stderrPath) {
+        $text = Get-Content -Path $stderrPath -Raw
+        $clean = $text.Replace($reports, '<workspace>').Replace($reports.Replace('\', '\\'), '<workspace>')
+        if ($clean -ne $text) { Set-Content -Path $stderrPath -Value $clean -NoNewline -Encoding utf8 }
     }
 
     # ---- metadata + timings ----
@@ -411,6 +448,7 @@ $extras = @(
     [pscustomobject]@{ Label='schema';           Args=@('schema');                        File='report.schema.json' }
     [pscustomobject]@{ Label='help';             Args=@('--help');                        File='help.txt' }
     [pscustomobject]@{ Label='version';          Args=@('--version');                     File='version.txt' }
+    [pscustomobject]@{ Label='update-json';      Args=@('--update','--json');             File='update.json' }
 )
 foreach ($e in $extras) {
     $totalSecs += Invoke-Step $e.Label $e.Args (Join-Path $reports $e.File) $portfolioStderr $portfolioTimings

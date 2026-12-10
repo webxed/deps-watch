@@ -1,0 +1,65 @@
+# HELP deps_watch_dependencies_total Direct dependencies scanned.
+# TYPE deps_watch_dependencies_total gauge
+deps_watch_dependencies_total{project="javascript-omniroute"} 176
+# HELP deps_watch_outdated_total Direct dependencies with a newer version.
+# TYPE deps_watch_outdated_total gauge
+deps_watch_outdated_total{project="javascript-omniroute"} 109
+# HELP deps_watch_outdated_by_bump_total Outdated dependencies by ecosystem and bump kind.
+# TYPE deps_watch_outdated_by_bump_total gauge
+deps_watch_outdated_by_bump_total{project="javascript-omniroute",ecosystem="npm",bump="major"} 24
+deps_watch_outdated_by_bump_total{project="javascript-omniroute",ecosystem="npm",bump="minor"} 52
+deps_watch_outdated_by_bump_total{project="javascript-omniroute",ecosystem="npm",bump="patch"} 32
+deps_watch_outdated_by_bump_total{project="javascript-omniroute",ecosystem="pypi",bump="unknown"} 1
+# HELP deps_watch_scan_errors_total Lookup failures by kind.
+# TYPE deps_watch_scan_errors_total gauge
+deps_watch_scan_errors_total{project="javascript-omniroute",kind="registry"} 1
+deps_watch_scan_errors_total{project="javascript-omniroute",kind="security"} 0
+# HELP deps_watch_scan_timed_out 1 when the scan hit its deadline.
+# TYPE deps_watch_scan_timed_out gauge
+deps_watch_scan_timed_out{project="javascript-omniroute"} 0
+# HELP deps_watch_scan_duration_seconds Wall-clock scan duration in seconds.
+# TYPE deps_watch_scan_duration_seconds gauge
+deps_watch_scan_duration_seconds{project="javascript-omniroute"} 111.2234374
+# HELP deps_watch_http_requests_total HTTP requests issued, including revalidations.
+# TYPE deps_watch_http_requests_total counter
+deps_watch_http_requests_total 352
+# HELP deps_watch_http_revalidated_total Replies answered `304 Not Modified`.
+# TYPE deps_watch_http_revalidated_total counter
+deps_watch_http_revalidated_total 0
+# HELP deps_watch_http_body_cache_hits_total Bodies served from the on-disk HTTP cache.
+# TYPE deps_watch_http_body_cache_hits_total counter
+deps_watch_http_body_cache_hits_total 0
+# HELP deps_watch_lookup_coalesced_total Callers that shared another caller's in-flight lookup.
+# TYPE deps_watch_lookup_coalesced_total counter
+deps_watch_lookup_coalesced_total 0
+# HELP deps_watch_lookup_registry_cache_hits_total Registry lookups answered from the TTL cache.
+# TYPE deps_watch_lookup_registry_cache_hits_total counter
+deps_watch_lookup_registry_cache_hits_total 0
+# HELP deps_watch_lookup_negative_cache_hits_total Lookups answered from the negative (known-missing) cache.
+# TYPE deps_watch_lookup_negative_cache_hits_total counter
+deps_watch_lookup_negative_cache_hits_total 0
+# HELP deps_watch_lookup_structural_cache_hits_total Lookups answered from a cached parsed view (no re-parse).
+# TYPE deps_watch_lookup_structural_cache_hits_total counter
+deps_watch_lookup_structural_cache_hits_total 0
+# HELP deps_watch_http_body_bytes_total Response body bytes received.
+# TYPE deps_watch_http_body_bytes_total counter
+deps_watch_http_body_bytes_total 336832858
+# HELP deps_watch_scan_batches_total Non-empty host work groups the registry stage was split into.
+# TYPE deps_watch_scan_batches_total counter
+deps_watch_scan_batches_total 2
+# HELP deps_watch_scan_batched_dependencies_total Dependencies distributed across those host work groups.
+# TYPE deps_watch_scan_batched_dependencies_total counter
+deps_watch_scan_batched_dependencies_total 176
+# HELP deps_watch_idle_worker_micros_total Worker microseconds spent idle waiting for in-flight registry requests.
+# TYPE deps_watch_idle_worker_micros_total counter
+deps_watch_idle_worker_micros_total 165433948
+# HELP deps_watch_http_requests_by_host_total HTTP requests by host.
+# TYPE deps_watch_http_requests_by_host_total counter
+# HELP deps_watch_http_request_micros_by_host_total Microseconds spent waiting for replies, by host.
+# TYPE deps_watch_http_request_micros_by_host_total counter
+deps_watch_http_requests_by_host_total{host="api.osv.dev"} 1
+deps_watch_http_request_micros_by_host_total{host="api.osv.dev"} 873308
+deps_watch_http_requests_by_host_total{host="pypi.org"} 2
+deps_watch_http_request_micros_by_host_total{host="pypi.org"} 15715708
+deps_watch_http_requests_by_host_total{host="registry.npmjs.org"} 349
+deps_watch_http_request_micros_by_host_total{host="registry.npmjs.org"} 678421939

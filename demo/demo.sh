@@ -93,15 +93,16 @@ if [ -z "$BIN" ]; then
   exit 1
 fi
 
-rm -rf "$REPORTS"
 mkdir -p "$REPORTS" "$WORK"
 echo "binary: $BIN"
 VERSION_LINE="$("$BIN" --version | head -1)"
-VERSION_SHORT="$(echo "$VERSION_LINE" | awk '{print $2}')"
+VERSION_SHORT="$(echo "$VERSION_LINE" | awk '{print $NF}')"
 echo "$VERSION_LINE"
 
-# slug|name|ecosystem|url — one project per ecosystem, from the Top-100 by
-# stars; Signal-Android adds Gradle version-catalog coverage.
+# slug|name|ecosystem|url[|profile] — one project per ecosystem, from the
+# Top-100 by stars; Signal-Android adds Gradle version-catalog coverage.
+# An optional fifth field `full` adds the latest-feature showcase (audit report
+# formats, changelogs, metrics) on top of the standard modes.
 PROJECTS=(
   "rust-codex|openai/codex|Rust|https://github.com/openai/codex"
   "python-yt-dlp|yt-dlp/yt-dlp|Python|https://github.com/yt-dlp/yt-dlp"
@@ -114,6 +115,7 @@ PROJECTS=(
   "kotlin-signal-android|signalapp/Signal-Android|Kotlin|https://github.com/signalapp/Signal-Android"
   "php-composer|composer/composer|PHP|https://github.com/composer/composer"
   "ruby-sinatra|sinatra/sinatra|Ruby|https://github.com/sinatra/sinatra"
+  "javascript-omniroute|cheaper-inference/OmniRoute|JavaScript|https://github.com/cheaper-inference/OmniRoute|full"
 )
 
 if [ -n "$ONLY" ]; then
@@ -129,6 +131,16 @@ if [ -n "$ONLY" ]; then
     exit 1
   fi
   PROJECTS=("${filtered[@]}")
+fi
+
+# A full run rebuilds every report from scratch. An --only run must keep the
+# other projects' reports, so it clears just the slugs it will rewrite.
+if [ -n "$ONLY" ]; then
+  for entry in "${PROJECTS[@]}"; do
+    rm -rf "${REPORTS}/${entry%%|*}"
+  done
+else
+  rm -rf "$REPORTS"/*
 fi
 
 SUMMARY="$REPORTS/summary.txt"
@@ -283,7 +295,7 @@ run_step() {
 # ---- main loop ------------------------------------------------------------
 
 for entry in "${PROJECTS[@]}"; do
-  IFS='|' read -r slug name eco url <<< "$entry"
+  IFS='|' read -r slug name eco url feat <<< "$entry"
   dest="$WORK/$slug"
   out="$REPORTS/$slug"
   mkdir -p "$out"
@@ -375,11 +387,55 @@ for entry in "${PROJECTS[@]}"; do
   total=$((total + STEP_SECS))
   rm -f "$state_file"
 
+  # ---- latest-feature showcase (project entries marked `full`) ------------
+  # One --audit pass drives the newest report formats and the metrics sink;
+  # the changelog fetcher runs on top of the standard JSON report.
+  if [ "$feat" = 'full' ]; then
+    changed="$out/changed-files.txt"
+    printf 'package.json\npackage-lock.json\n' > "$changed"
+
+    run_step 'audit-json' "$out/audit.json" "$stderr_log" "$timings" \
+      "$dest" --audit --json --metrics-file "$out/metrics.prom" \
+      --max-time "$TIMEOUT" --timeout 15
+    total=$((total + STEP_SECS))
+
+    run_step 'audit-openvex' "$out/audit.openvex.json" "$stderr_log" "$timings" \
+      "$dest" --audit --format openvex --max-time "$TIMEOUT" --timeout 15
+    total=$((total + STEP_SECS))
+
+    run_step 'audit-cyclonedx' "$out/audit.cyclonedx.json" "$stderr_log" "$timings" \
+      "$dest" --audit --format cyclonedx --max-time "$TIMEOUT" --timeout 15
+    total=$((total + STEP_SECS))
+
+    run_step 'audit-junit' "$out/audit.junit.xml" "$stderr_log" "$timings" \
+      "$dest" --audit --format junit --max-time "$TIMEOUT" --timeout 15
+    total=$((total + STEP_SECS))
+
+    run_step 'audit-markdown' "$out/audit.md" "$stderr_log" "$timings" \
+      "$dest" --audit --format markdown --changed-files "$changed" \
+      --max-time "$TIMEOUT" --timeout 15
+    total=$((total + STEP_SECS))
+
+    run_step 'audit-github' "$out/audit.github.txt" "$stderr_log" "$timings" \
+      "$dest" --audit --format github --changed-files "$changed" \
+      --max-time "$TIMEOUT" --timeout 15
+    total=$((total + STEP_SECS))
+
+    run_step 'changelogs-json' "$out/changelogs.json" "$stderr_log" "$timings" \
+      "$dest" --json --changelogs --max-time "$TIMEOUT" --timeout 15
+    total=$((total + STEP_SECS))
+  fi
+
   # ---- sanitize: reports name the project, not this machine's directory ----
   for f in report.json report.txt report.html usage.json transitive.txt \
-           incremental-cold.txt incremental-warm.txt stderr.log; do
+           incremental-cold.txt incremental-warm.txt audit.json audit.openvex.json \
+           audit.cyclonedx.json audit.junit.xml audit.md audit.github.txt \
+           changelogs.json metrics.prom stderr.log; do
     sanitize_file "$out/$f" "$WORK" "$slug" "$label"
   done
+
+  # The metrics sink echoes its own absolute path; neutralize the reports prefix.
+  sanitize_dir_ref "$out/stderr.log" "$REPORTS"
 
   # ---- metadata + timings ----
   cat > "$out/meta.json" <<EOF
@@ -466,6 +522,7 @@ run_step 'mcp-config-codex' "$REPORTS/mcp-config-codex.toml" "$portfolio_stderr"
 run_step 'schema' "$REPORTS/report.schema.json" "$portfolio_stderr" "$portfolio_timings" schema
 run_step 'help' "$REPORTS/help.txt" "$portfolio_stderr" "$portfolio_timings" --help
 run_step 'version' "$REPORTS/version.txt" "$portfolio_stderr" "$portfolio_timings" --version
+run_step 'update-json' "$REPORTS/update.json" "$portfolio_stderr" "$portfolio_timings" --update --json
 
 # mcp-config echoes this binary's absolute path — machine-specific noise in a
 # shared report. Rewrite it to the bare command name; hints that already say
