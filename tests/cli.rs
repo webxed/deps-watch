@@ -31,6 +31,76 @@ fn tmp_project() -> std::path::PathBuf {
     project_in("proj")
 }
 
+fn cache_dir(name: &str) -> std::path::PathBuf {
+    let dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("target/cli-test")
+        .join(name);
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+#[test]
+fn cache_export_and_import_round_trip() {
+    let src = cache_dir("cache-src");
+    std::fs::write(
+        src.join("registry-cache.json"),
+        r#"{"npm:public:react":{"version":"19.0.0","repo":null,"ts":100}}"#,
+    )
+    .unwrap();
+    let bundle = src.join("bundle.json");
+    let out = run(&[
+        "cache",
+        "export",
+        "--cache-dir",
+        src.to_str().unwrap(),
+        "--out",
+        bundle.to_str().unwrap(),
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert!(bundle.exists());
+
+    // Without --out the bundle is the stdout payload.
+    let out = run(&["cache", "export", "--cache-dir", src.to_str().unwrap()]);
+    assert_eq!(out.status.code(), Some(0));
+    let stdout = String::from_utf8_lossy(&out.stdout);
+    let parsed: serde_json::Value = serde_json::from_str(&stdout).expect("bundle JSON");
+    assert_eq!(parsed["format"], "deps-watch-cache");
+
+    let dst = cache_dir("cache-dst");
+    let out = run(&[
+        "cache",
+        "import",
+        bundle.to_str().unwrap(),
+        "--cache-dir",
+        dst.to_str().unwrap(),
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let merged = std::fs::read_to_string(dst.join("registry-cache.json")).unwrap();
+    assert!(merged.contains("19.0.0"), "{merged}");
+}
+
+#[test]
+fn cache_help_and_bad_action() {
+    let out = run(&["cache"]);
+    assert!(out.status.success());
+    assert!(String::from_utf8_lossy(&out.stdout).contains("CACHE SNAPSHOTS"));
+
+    let out = run(&["cache", "frobnicate"]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&out.stderr).contains("unknown cache action"));
+}
+
 #[test]
 fn help_and_version() {
     let out = run(&["--help"]);

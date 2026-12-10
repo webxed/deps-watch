@@ -60,6 +60,7 @@ USAGE
   deps-watch mcp-config [--target T]            print a ready-to-paste client config
   deps-watch schema                             print the report JSON Schema
   deps-watch skill                              print this binary's agent SKILL.md
+  deps-watch cache export|import                move the on-disk caches as one JSON bundle
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
   deps-watch --help | -h
   deps-watch --version | -V
@@ -145,6 +146,7 @@ ENVIRONMENT
   DEPS_WATCH_DNS_TLS    1/true/on enables DNS-over-TLS, 0/false/off disables
                        (when --dns-tls/--no-dns-tls is absent)
   DEPS_WATCH_HOSTS      hosts file for direct connects (when --hosts-file is absent)
+  DEPS_WATCH_OFFLINE    1/true/on runs the MCP server offline (CLI uses --offline)
 
 EXIT CODES
   0  success
@@ -152,6 +154,14 @@ EXIT CODES
   2  invalid usage / bad arguments
   3  --max-time deadline truncated the scan
   4  a policy gate failed, or `upgrade check` found drift/tampering
+
+CACHE SNAPSHOTS
+  deps-watch cache export [--cache-dir DIR] [--out FILE]
+      Write the registry, changelog, HTTP and upgrade-note caches to one JSON
+      bundle (stdout without --out); ship it to an air-gapped host or CI.
+  deps-watch cache import FILE [--cache-dir DIR]
+      Merge a bundle into the cache directory; `-` reads stdin. Equally or newer
+      local entries are kept. Pair with `scan --offline` to scan without network.
 
 MCP
   deps-watch mcp                         serve MCP over stdio (tool: scan_dependencies)
@@ -601,6 +611,185 @@ fn adapter_from(cli: &AdapterCli, ecosystem: &str) -> Result<Option<String>, Str
         );
     }
     Ok(Some(detected.version))
+}
+
+fn run_cache(args: &[String]) -> i32 {
+    match args.first().map(String::as_str) {
+        Some("export") => run_cache_export(&args[1..]),
+        Some("import") => run_cache_import(&args[1..]),
+        Some("--help" | "-h") | None => {
+            print_cache_help();
+            0
+        }
+        Some(other) => {
+            eprintln!("error: unknown cache action `{other}` (export|import)");
+            2
+        }
+    }
+}
+
+fn print_cache_help() {
+    print!(
+        "\
+CACHE SNAPSHOTS
+  deps-watch cache export [--cache-dir DIR] [--out FILE]
+      Write the registry, changelog, HTTP and upgrade-note caches to one JSON
+      bundle. Without --out the bundle goes to stdout. DIR defaults to the OS
+      cache directory.
+  deps-watch cache import FILE [--cache-dir DIR]
+      Merge a bundle into the cache directory. `-` reads the bundle from stdin.
+      Entries already on disk with an equal or newer timestamp are kept, so an
+      import never rolls a fresher entry back.
+
+      Round trip: export on a networked machine, ship the file, then import it
+      and run `scan --offline` on an air-gapped host or in CI.
+"
+    );
+}
+
+fn cache_dir_arg(value: Option<&String>, action: &str) -> Result<std::path::PathBuf, String> {
+    let dir = match value {
+        Some(v) => std::path::PathBuf::from(v),
+        None => deps_watch::cache::default_dir().ok_or_else(|| {
+            format!("no default cache directory; pass --cache-dir for `cache {action}`")
+        })?,
+    };
+    Ok(dir)
+}
+
+fn run_cache_export(args: &[String]) -> i32 {
+    let mut cache_dir: Option<String> = None;
+    let mut out: Option<String> = None;
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--cache-dir" => match args.get(i + 1) {
+                Some(value) => {
+                    cache_dir = Some(value.clone());
+                    i += 1;
+                }
+                None => {
+                    eprintln!("error: --cache-dir needs a directory");
+                    return 2;
+                }
+            },
+            "--out" => match args.get(i + 1) {
+                Some(value) => {
+                    out = Some(value.clone());
+                    i += 1;
+                }
+                None => {
+                    eprintln!("error: --out needs a file");
+                    return 2;
+                }
+            },
+            other => {
+                eprintln!("error: unknown option for `cache export`: {other}");
+                return 2;
+            }
+        }
+        i += 1;
+    }
+    let dir = match cache_dir_arg(cache_dir.as_ref(), "export") {
+        Ok(dir) => dir,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
+    match deps_watch::cache_bundle::export_to_string(&dir) {
+        Ok((summary, text)) => match out.as_deref() {
+            Some(path) => {
+                if let Err(e) =
+                    deps_watch::cache_bundle::write_snapshot(std::path::Path::new(path), &text)
+                {
+                    eprintln!("error: {e}");
+                    return 2;
+                }
+                eprintln!("exported {} -> {path}", summary.describe());
+                0
+            }
+            None => {
+                print!("{text}");
+                eprintln!("exported {}", summary.describe());
+                0
+            }
+        },
+        Err(e) => {
+            eprintln!("error: {e}");
+            2
+        }
+    }
+}
+
+fn run_cache_import(args: &[String]) -> i32 {
+    let mut cache_dir: Option<String> = None;
+    let mut source: Option<String> = None;
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--cache-dir" => match args.get(i + 1) {
+                Some(value) => {
+                    cache_dir = Some(value.clone());
+                    i += 1;
+                }
+                None => {
+                    eprintln!("error: --cache-dir needs a directory");
+                    return 2;
+                }
+            },
+            other if other.starts_with('-') && other != "-" => {
+                eprintln!("error: unknown option for `cache import`: {other}");
+                return 2;
+            }
+            other => {
+                if source.is_some() {
+                    eprintln!("error: `cache import` takes one bundle file");
+                    return 2;
+                }
+                source = Some(other.to_string());
+            }
+        }
+        i += 1;
+    }
+    let Some(source) = source else {
+        eprintln!("error: `cache import` needs a bundle file (or `-` for stdin)");
+        return 2;
+    };
+    let text = if source == "-" {
+        let mut text = String::new();
+        use std::io::Read;
+        if let Err(e) = std::io::stdin().read_to_string(&mut text) {
+            eprintln!("error: cannot read stdin: {e}");
+            return 2;
+        }
+        text
+    } else {
+        match std::fs::read_to_string(&source) {
+            Ok(text) => text,
+            Err(e) => {
+                eprintln!("error: {source}: {e}");
+                return 2;
+            }
+        }
+    };
+    let dir = match cache_dir_arg(cache_dir.as_ref(), "import") {
+        Ok(dir) => dir,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return 2;
+        }
+    };
+    match deps_watch::cache_bundle::import_text(&text, &dir) {
+        Ok(summary) => {
+            eprintln!("imported {} into {}", summary.describe(), dir.display());
+            0
+        }
+        Err(e) => {
+            eprintln!("error: {e}");
+            2
+        }
+    }
 }
 
 fn run_upgrade_node(args: &[String]) -> i32 {
@@ -1199,6 +1388,9 @@ fn main() {
         "skill" => {
             deps_watch::skill::print();
             return;
+        }
+        "cache" => {
+            std::process::exit(run_cache(&args[1..]));
         }
         "upgrade" => {
             std::process::exit(run_upgrade(&args[1..]));

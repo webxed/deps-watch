@@ -161,10 +161,13 @@ fn load(path: &Path) -> HashMap<String, Entry> {
         return HashMap::new();
     };
     let now = now_secs();
+    // Offline serves stale bytes: an imported snapshot must survive the age cut
+    // so an air-gapped scan can answer from it.
+    let keep_stale = crate::offline::enabled();
     obj.iter()
         .filter_map(|(url, entry)| {
             let ts = entry.get("ts").and_then(|v| v.as_u64())?;
-            if now.saturating_sub(ts) > MAX_AGE_SECS {
+            if !keep_stale && now.saturating_sub(ts) > MAX_AGE_SECS {
                 return None;
             }
             let body = entry.get("body").and_then(|v| v.as_str())?.to_string();
@@ -191,7 +194,10 @@ fn load(path: &Path) -> HashMap<String, Entry> {
 /// entry and byte caps are met.
 fn prune(map: &mut HashMap<String, Entry>, bytes: &mut usize) {
     let now = now_secs();
-    map.retain(|_, e| now.saturating_sub(e.ts) <= MAX_AGE_SECS);
+    // Offline keeps aged bodies: they are the only data an air-gapped scan has.
+    if !crate::offline::enabled() {
+        map.retain(|_, e| now.saturating_sub(e.ts) <= MAX_AGE_SECS);
+    }
     *bytes = map.values().map(|e| e.body.len()).sum();
     while map.len() > MAX_ENTRIES || *bytes > MAX_BYTES {
         let Some(oldest) = map

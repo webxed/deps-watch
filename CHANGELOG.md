@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.81.0 - 2026-12-10
+Cache snapshots move between machines as one JSON bundle.
+
+- `cache export [--cache-dir DIR] [--out FILE]` writes the registry, changelog,
+  HTTP and upgrade-note caches into a single `deps-watch-cache` JSON file
+  (stdout when `--out` is absent).
+- `cache import FILE [--cache-dir DIR]` merges a bundle back into the cache;
+  `-` reads stdin. An entry already on disk with an equal or newer timestamp is
+  kept, so an import never rolls a fresher entry back.
+- In offline mode the HTTP cache now keeps bodies past its 7-day age cap, so a
+  snapshot older than a week still answers an air-gapped scan.
+- Unsafe note filenames in a bundle are rejected, so an import cannot write
+  outside `upgrade-notes/`.
+
 ## 1.80.0 - 2026-12-10
 Offline mode makes a scan possible without any network access.
 

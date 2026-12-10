@@ -8,6 +8,7 @@
 
 pub mod audit;
 pub mod cache;
+pub mod cache_bundle;
 pub mod cargo_config;
 pub mod changelog;
 pub mod config;
