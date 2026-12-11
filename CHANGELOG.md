@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.102.0 - 2026-12-11
+npm alias dependencies are resolved to the real package instead of being queried under the alias and reported as 404.
+
+- A spec like `"typescript6": "npm:typescript@6.0.3"` is parsed into the real
+  package (`typescript`), the range (`6.0.3`) and the alias (`typescript6`).
+  The registry and OSV lookups use the real name, so the dependency is actually
+  checked  and is no longer a lookup error.
+- `package-lock.json` aliases are followed too: a `node_modules/<alias>` entry
+  with a `name` field resolves to the real package, including in the transitive
+  graph.
+- The outdated record gains `alias` (null when there is none); the text and
+  Markdown rows show it next to the real name.
+- Adding `alias` to the public `Dep` and `Outdated` structs is a minor break for
+  external struct literals.
+
 ## 1.101.0 - 2026-12-11
 The report separates development from production dependencies, and `--production-only` gates a release on shipped code alone.
 

@@ -6,6 +6,9 @@ pub struct Dep {
     pub current: String,
     pub file: String,
     pub indirect: bool,
+    /// Alias name when the dependency is declared as `npm:<real>@<range>` in
+    /// package.json (the local key). `name` then holds the real package.
+    pub alias: Option<String>,
     /// `Some(true)` when the manifest or lockfile marks the dependency as
     /// development-only, `Some(false)` when it is a production dependency, and
     /// `None` when the ecosystem gives no reliable signal (for example a bare
@@ -60,6 +63,8 @@ pub struct Outdated {
     pub usage: Option<crate::usage::Usage>,
     /// Production/development role of the dependency (`None` = unknown).
     pub dev: Option<bool>,
+    /// Local alias name for an npm `npm:<real>@<range>` dependency.
+    pub alias: Option<String>,
 }
 
 /// A security advisory affecting a dependency version.

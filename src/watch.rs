@@ -286,6 +286,7 @@ mod tests {
             current: "1.0.0".to_string(),
             latest: "1.1.0".to_string(),
             dev: None,
+            alias: None,
             repo: None,
             bump: Some(crate::model::Bump::Minor),
             changelog: None,

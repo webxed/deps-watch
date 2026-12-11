@@ -595,6 +595,7 @@ mod tests {
             file: "Cargo.toml".to_string(),
             indirect: false,
             dev: None,
+            alias: None,
         }
     }
 

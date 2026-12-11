@@ -439,6 +439,7 @@ mod tests {
             file: "manifest".to_string(),
             indirect: false,
             dev: None,
+            alias: None,
         }
     }
 
@@ -460,6 +461,7 @@ mod tests {
                         current: current.to_string(),
                         latest: latest.to_string(),
                         dev: None,
+                        alias: None,
                         repo: None,
                         bump: None,
                         changelog: None,

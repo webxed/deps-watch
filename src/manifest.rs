@@ -213,6 +213,43 @@ fn collect_npm_dev(files: &[PathBuf]) -> HashMap<PathBuf, HashMap<String, bool>>
     map
 }
 
+/// Alias → real package name from `package-lock.json` (v2/v3). npm writes a
+/// `name` field on a `node_modules/<alias>` entry only when the package is an
+/// alias, so this maps the local key back to the real registry name.
+fn collect_npm_aliases(files: &[PathBuf]) -> HashMap<PathBuf, HashMap<String, String>> {
+    let mut map: HashMap<PathBuf, HashMap<String, String>> = HashMap::new();
+    for f in files {
+        if f.file_name()
+            .map(|n| n != "package-lock.json")
+            .unwrap_or(true)
+        {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+            continue;
+        };
+        let mut aliases: HashMap<String, String> = HashMap::new();
+        if let Some(pkgs) = v.get("packages").and_then(|p| p.as_object()) {
+            for (key, meta) in pkgs {
+                let Some(rest) = key.strip_prefix("node_modules/") else {
+                    continue;
+                };
+                let base = rest.rsplit("/node_modules/").next().unwrap_or(rest);
+                if let Some(real) = meta.get("name").and_then(|x| x.as_str())
+                    && real != base
+                {
+                    aliases.insert(base.to_string(), real.to_string());
+                }
+            }
+        }
+        map.insert(f.clone(), aliases);
+    }
+    map
+}
+
 fn collect_composer_locks(files: &[PathBuf]) -> LockMap {
     let mut map = LockMap::new();
     for f in files {
@@ -421,6 +458,7 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                 file: f.display().to_string(),
                 indirect: false,
                 dev,
+                alias: None,
             };
             if let Some(l) = &lock
                 && let Some(rv) = locks.get(l).and_then(|m| m.get(&name))
@@ -451,6 +489,7 @@ fn requirements_deps(f: &Path) -> Vec<Dep> {
                 file: f.display().to_string(),
                 indirect: false,
                 dev: None,
+                alias: None,
             });
         }
     }
@@ -495,6 +534,7 @@ fn pyproject_deps(f: &Path) -> Vec<Dep> {
                     file: f.display().to_string(),
                     indirect: false,
                     dev,
+                    alias: None,
                 });
             }
         }
@@ -621,11 +661,25 @@ fn pubspec_deps(f: &Path) -> Vec<Dep> {
                     file: f.display().to_string(),
                     indirect: false,
                     dev,
+                    alias: None,
                 });
             }
         }
     }
     deps
+}
+
+/// Split an npm alias spec `npm:<real>@<range>` into `(real, range)`. A plain
+/// spec returns `(None, spec)`. Split on the last `@` so scoped names
+/// (`@scope/name@1.0.0`) work.
+fn parse_npm_alias(spec: &str) -> (Option<String>, &str) {
+    let Some(rest) = spec.strip_prefix("npm:") else {
+        return (None, spec);
+    };
+    match rest.rsplit_once('@') {
+        Some((real, range)) if !real.is_empty() => (Some(real.to_string()), range),
+        _ => (Some(rest.to_string()), ""),
+    }
 }
 
 fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
@@ -644,17 +698,25 @@ fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
         if let Some(map) = v.get(sec).and_then(|m| m.as_object()) {
             for (name, spec) in map {
                 let Some(spec) = spec.as_str() else { continue };
-                let Some(ver) = parse_version(spec) else {
+                let (real, range) = parse_npm_alias(spec);
+                let Some(ver) = parse_version(range) else {
                     continue;
+                };
+                let (pkg, alias) = match real {
+                    Some(r) => (r, Some(name.clone())),
+                    None => (name.clone(), None),
                 };
                 let mut d = Dep {
                     ecosystem: "npm",
-                    name: name.clone(),
+                    name: pkg,
                     current: ver,
                     file: f.display().to_string(),
                     indirect: false,
                     dev,
+                    alias,
                 };
+                // package-lock keys an alias by its local name, so resolve the
+                // version through `name` (the alias), not the real package.
                 if let Some(l) = &lock
                     && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
                 {
@@ -708,6 +770,7 @@ fn go_mod_deps(f: &Path) -> Vec<Dep> {
             file: f.display().to_string(),
             indirect: line.contains("// indirect"),
             dev: None,
+            alias: None,
         });
     }
     deps
@@ -739,6 +802,7 @@ fn composer_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                     file: f.display().to_string(),
                     indirect: false,
                     dev,
+                    alias: None,
                 };
                 if let Some(l) = &lock
                     && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
@@ -791,6 +855,7 @@ fn csproj_deps(f: &Path, locks: &LockMap, props: &LockMap) -> Vec<Dep> {
                     file: f.display().to_string(),
                     indirect: false,
                     dev: None,
+                    alias: None,
                 };
                 if let Some(l) = &lock
                     && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
@@ -847,6 +912,7 @@ fn gemfile_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
             file: f.display().to_string(),
             indirect: false,
             dev: None,
+            alias: None,
         };
         if let Some(l) = &lock
             && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
@@ -982,6 +1048,7 @@ fn maven_deps(pom: &Path) -> Vec<Dep> {
                     file: pom.display().to_string(),
                     indirect: false,
                     dev: Some(block.contains("<scope>test</scope>")),
+                    alias: None,
                 });
             }
         }
@@ -1033,6 +1100,7 @@ fn gradle_deps(build: &Path) -> Vec<Dep> {
                     file: build.display().to_string(),
                     indirect: false,
                     dev: None,
+                    alias: None,
                 });
             }
             rest = &after[end + 1..];
@@ -1454,6 +1522,7 @@ fn gradle_catalog_deps(build: &Path, cats: &[(&str, &Catalog)]) -> Vec<Dep> {
             file: build.display().to_string(),
             indirect: false,
             dev: None,
+            alias: None,
         });
     };
     for line in text.lines() {
@@ -1699,13 +1768,16 @@ pub fn transitive(root: &Path) -> Vec<TransDep> {
     // npm is the one lockfile that records a per-package dev flag, so it is the
     // one ecosystem whose transitive edges carry a reliable role.
     let npm_dev = collect_npm_dev(&files);
+    let npm_aliases = collect_npm_aliases(&files);
     for (lock, m) in collect_npm_locks(&files) {
         let roles = npm_dev.get(&lock);
+        let aliases = npm_aliases.get(&lock);
         for (name, version) in m {
             let dev = roles.and_then(|r| r.get(&name)).copied();
+            let real = aliases.and_then(|a| a.get(&name)).cloned().unwrap_or(name);
             out.push(TransDep {
                 ecosystem: "npm",
-                name,
+                name: real,
                 version,
                 dev,
             });
@@ -1964,6 +2036,39 @@ mod tests {
         let dev = deps.iter().find(|d| d.name == "dev-pkg").unwrap();
         assert_eq!(prod.dev, Some(false));
         assert_eq!(dev.dev, Some(true));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn npm_alias_spec_splits_real_name_and_range() {
+        assert_eq!(
+            parse_npm_alias("npm:typescript@6.0.3"),
+            (Some("typescript".to_string()), "6.0.3")
+        );
+        assert_eq!(
+            parse_npm_alias("npm:@openclaw/fs-safe@0.27.1"),
+            (Some("@openclaw/fs-safe".to_string()), "0.27.1")
+        );
+        assert_eq!(parse_npm_alias("^1.0.0"), (None, "^1.0.0"));
+    }
+
+    #[test]
+    fn npm_alias_dependency_uses_real_package() {
+        let dir = std::env::temp_dir().join(format!("deps-watch-npmalias-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let p = dir.join("package.json");
+        std::fs::write(
+            &p,
+            r#"{"dependencies":{"typescript6":"npm:typescript@6.0.3","plain":"1.0.0"}}"#,
+        )
+        .unwrap();
+        let deps = package_json_deps(&p, &LockMap::new());
+        let ts = deps.iter().find(|d| d.name == "typescript").unwrap();
+        assert_eq!(ts.alias.as_deref(), Some("typescript6"));
+        assert_eq!(ts.current, "6.0.3");
+        assert!(deps.iter().all(|d| d.name != "typescript6"));
+        let plain = deps.iter().find(|d| d.name == "plain").unwrap();
+        assert_eq!(plain.alias, None);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

@@ -59,7 +59,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage", "impact", "dev"],
+        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage", "impact", "dev", "alias"],
         "properties": {
           "ecosystem": {
             "type": "string",
@@ -75,6 +75,7 @@
           },
           "repo": { "type": ["string", "null"], "description": "Source repository URL, if known" },
           "dev": { "type": ["boolean", "null"], "description": "true = development-only, false = production, null = the ecosystem gives no reliable signal" },
+          "alias": { "type": ["string", "null"], "description": "npm alias local name when declared as npm:<real>@<range>; `name` holds the real package" },
           "changelog": { "type": ["string", "null"], "description": "Changelog snippet when --changelogs is used" },
           "impact": {
             "type": ["object", "null"],

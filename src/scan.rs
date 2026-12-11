@@ -656,6 +656,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                                         latest: latest.clone(),
                                         repo,
                                         dev: d.dev,
+                                        alias: d.alias.clone(),
                                         bump: classify(&d.current, &latest),
                                         changelog: None,
                                         usage: usage_for(usage_ref, want_usage, d),
@@ -914,6 +915,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                     .map(String::from),
                 usage,
                 dev: o.get("dev").and_then(|x| x.as_bool()),
+                alias: o.get("alias").and_then(|x| x.as_str()).map(String::from),
             })
         })
         .collect::<Option<Vec<_>>>()?;
@@ -1141,6 +1143,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "bump": o.bump.map(|b| b.as_str()),
             "repo": o.repo.as_deref(),
             "dev": o.dev,
+            "alias": o.alias.as_deref(),
             "changelog": o.changelog.as_deref(),
             "usage": o.usage.as_ref().map(|u| serde_json::json!({
                 "references": u.references,
@@ -1297,8 +1300,17 @@ pub fn to_text(report: &Report) -> String {
             None => String::new(),
         };
         out.push_str(&format!(
-            "  [{}] {}: {} -> {}{}{}\n",
-            o.ecosystem, o.name, o.current, o.latest, bump, usage
+            "  [{}] {}{}: {} -> {}{}{}\n",
+            o.ecosystem,
+            o.name,
+            o.alias
+                .as_deref()
+                .map(|a| format!(" (alias {a})"))
+                .unwrap_or_default(),
+            o.current,
+            o.latest,
+            bump,
+            usage
         ));
     }
     for u in &report.unused {
@@ -1406,6 +1418,7 @@ mod tests {
             file: "package.json".to_string(),
             indirect: false,
             dev,
+            alias: None,
         };
         let deps = vec![
             dep("a", Some(true)),
@@ -1603,6 +1616,7 @@ mod tests {
                 current: "1.0.0".to_string(),
                 latest: "2.0.0".to_string(),
                 dev: None,
+                alias: None,
                 repo: None,
                 bump: Some(Bump::Major),
                 changelog: None,
@@ -1818,6 +1832,7 @@ mod tests {
             file: "Cargo.toml".to_string(),
             indirect: false,
             dev: None,
+            alias: None,
         }
     }
 

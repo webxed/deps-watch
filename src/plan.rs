@@ -365,6 +365,7 @@ mod tests {
             current: current.to_string(),
             latest: latest.to_string(),
             dev: None,
+            alias: None,
             repo: None,
             bump: Some(bump),
             changelog: None,
