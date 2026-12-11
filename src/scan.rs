@@ -94,6 +94,9 @@ pub struct LookupError {
     pub ecosystem: String,
     pub name: String,
     pub reason: String,
+    /// `error` (lookup failed), `unknown` (published but no version) or
+    /// `skipped` (a local dependency, never queried).
+    pub status: String,
 }
 
 #[derive(Clone)]
@@ -669,15 +672,28 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                                 }
                             }
                             Err(e) => {
-                                errors_ref.fetch_add(1, Ordering::Relaxed);
+                                let status = if e == registry::NOT_PUBLISHED {
+                                    "unknown"
+                                } else {
+                                    "error"
+                                };
+                                if status == "error" {
+                                    errors_ref.fetch_add(1, Ordering::Relaxed);
+                                }
                                 lookup_ref.lock().unwrap().push(LookupError {
                                     ecosystem: d.ecosystem.to_string(),
                                     name: d.name.clone(),
                                     reason: e.clone(),
+                                    status: status.to_string(),
                                 });
                                 if !quiet {
+                                    let label = if status == "error" {
+                                        "ERROR"
+                                    } else {
+                                        "NOT PUBLISHED"
+                                    };
                                     eprintln!(
-                                        "  [{k}/{total}] [{}] {}: ERROR {e}",
+                                        "  [{k}/{total}] [{}] {}: {label} {e}",
                                         d.ecosystem, d.name
                                     );
                                 }
@@ -701,6 +717,16 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     };
     crate::metrics::note_idle_micros(idle_micros.load(Ordering::Relaxed));
     let mut lookup_errors = lookup_errors.into_inner().unwrap();
+    // Local npm specs (file:, link:, workspace:, portal:, paths) are never
+    // queried; list them as skipped so the report still names them.
+    for name in manifest::local_deps(project) {
+        lookup_errors.push(LookupError {
+            ecosystem: "npm".to_string(),
+            name,
+            reason: "local dependency (not queried)".to_string(),
+            status: "skipped".to_string(),
+        });
+    }
     lookup_errors.sort_by(|a, b| {
         a.ecosystem
             .cmp(&b.ecosystem)
@@ -1090,6 +1116,11 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                             ecosystem: e.get("ecosystem")?.as_str()?.to_string(),
                             name: e.get("name")?.as_str()?.to_string(),
                             reason: e.get("reason")?.as_str()?.to_string(),
+                            status: e
+                                .get("status")
+                                .and_then(|s| s.as_str())
+                                .unwrap_or("error")
+                                .to_string(),
                         })
                     })
                     .collect()
@@ -1120,6 +1151,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "ecosystem": e.ecosystem,
             "name": e.name,
             "reason": e.reason,
+            "status": e.status,
         })).collect::<Vec<_>>(),
         "security_errors": report.security_errors,
         "security_summary": report.security_summary.as_ref().map(|s| serde_json::json!({
@@ -1221,11 +1253,30 @@ pub fn to_text(report: &Report) -> String {
         if report.timed_out { " | TIMED OUT" } else { "" }
     );
     // A failed lookup removes the package from every later stage, so name the
-    // packages instead of leaving only the `errors` count.
+    // packages instead of leaving only the `errors` count. Three kinds are
+    // listed: real failures, names the registry does not publish, and local
+    // dependencies that were never queried.
     if !report.lookup_errors.is_empty() {
-        out.push_str("skipped lookups (absent from `outdated` and security targets):\n");
-        for e in &report.lookup_errors {
-            out.push_str(&format!("  [{}] {}: {}\n", e.ecosystem, e.name, e.reason));
+        for (status, heading) in [
+            (
+                "error",
+                "failed lookups (absent from `outdated` and security targets):",
+            ),
+            ("unknown", "not published in this registry (no version):"),
+            ("skipped", "local dependencies (not queried):"),
+        ] {
+            let items: Vec<&LookupError> = report
+                .lookup_errors
+                .iter()
+                .filter(|e| e.status == status)
+                .collect();
+            if items.is_empty() {
+                continue;
+            }
+            out.push_str(&format!("{heading}\n"));
+            for e in items {
+                out.push_str(&format!("  [{}] {}: {}\n", e.ecosystem, e.name, e.reason));
+            }
         }
     }
     // Human-oriented breakdown so the shape of the problem is visible at a glance.

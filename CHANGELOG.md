@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.103.0 - 2026-12-11
+Dependencies the registry cannot resolve no longer pollute the error count.
+
+- An npm name that is registered but has no published version (`versions: {}`,
+  no `dist-tags`) is reported as `unknown` ("not published in this registry")
+  instead of a lookup error; `errors` now counts only genuine failures.
+- A `file:`, `link:`, `workspace:`, `portal:` or bare-path npm dependency is
+  never queried; it is listed with status `skipped`.
+- Each `lookup_errors` entry gains `status` (`error` / `unknown` / `skipped`),
+  the text report groups them under separate headings, and the JSON schema
+  documents the values.
+
 ## 1.102.0 - 2026-12-11
 npm alias dependencies are resolved to the real package instead of being queried under the alias and reported as 404.
 

@@ -9,18 +9,19 @@
   "properties": {
     "project": { "type": "string", "description": "Absolute project path" },
     "total": { "type": "integer", "minimum": 0, "description": "Direct dependencies scanned" },
-    "errors": { "type": "integer", "minimum": 0, "description": "Registry lookups that failed; equal to the length of `lookup_errors`" },
+    "errors": { "type": "integer", "minimum": 0, "description": "Registry lookups that failed with status `error`; unknown (no published version) and skipped (local source) entries are listed but not counted" },
     "lookup_errors": {
       "type": "array",
-      "description": "One entry per failed registry lookup, naming the package. A listed dependency is absent from `outdated` and from registry-derived security targets, so a non-empty list means the report is partial.",
+      "description": "One entry per dependency that was not checked: `error` (lookup failed), `unknown` (the registry publishes no version) or `skipped` (a local file/link/workspace spec, never queried).",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "reason"],
+        "required": ["ecosystem", "name", "reason", "status"],
         "properties": {
           "ecosystem": { "type": "string" },
           "name": { "type": "string" },
-          "reason": { "type": "string" }
+          "reason": { "type": "string" },
+          "status": { "type": "string", "enum": ["error", "unknown", "skipped"], "description": "error = lookup failed, unknown = registry has no published version, skipped = local source never queried" }
         }
       }
     },

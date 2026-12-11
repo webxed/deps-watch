@@ -7,6 +7,11 @@
 use crate::http::{get_url, https_get};
 use serde_json::Value;
 use std::collections::HashMap;
+
+/// Sentinel error: the registry document exists but lists no published
+/// version (npm returns 200 with empty `versions` and no `dist-tags`). This is
+/// not a lookup failure and must not be counted in `errors`.
+pub const NOT_PUBLISHED: &str = "not published in this registry";
 use std::sync::{LazyLock, Mutex};
 use std::time::Instant;
 
@@ -454,7 +459,7 @@ fn parse_npm(v: &Value) -> Result<(String, Option<String>), String> {
         .get("dist-tags")
         .and_then(|t| t.get("latest"))
         .and_then(|x| x.as_str())
-        .ok_or("npm: no latest")?
+        .ok_or(NOT_PUBLISHED)?
         .to_string();
     Ok((ver, npm_repo(v)))
 }
@@ -473,7 +478,7 @@ fn parse_npm_manifest(v: &Value) -> Result<(String, Option<String>), String> {
     let ver = v
         .get("version")
         .and_then(|x| x.as_str())
-        .ok_or("npm: no version")?
+        .ok_or(NOT_PUBLISHED)?
         .to_string();
     Ok((ver, npm_repo(v)))
 }

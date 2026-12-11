@@ -698,6 +698,9 @@ fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
         if let Some(map) = v.get(sec).and_then(|m| m.as_object()) {
             for (name, spec) in map {
                 let Some(spec) = spec.as_str() else { continue };
+                if is_local_spec(spec) {
+                    continue;
+                }
                 let (real, range) = parse_npm_alias(spec);
                 let Some(ver) = parse_version(range) else {
                     continue;
@@ -2008,6 +2011,50 @@ pub fn cargo_provenance(root: &Path) -> HashMap<(String, String), (String, Optio
     out
 }
 
+/// A local npm spec that a registry lookup cannot resolve.
+fn is_local_spec(spec: &str) -> bool {
+    let s = spec.trim();
+    s.starts_with("file:")
+        || s.starts_with("link:")
+        || s.starts_with("workspace:")
+        || s.starts_with("portal:")
+        || s.starts_with("./")
+        || s.starts_with("../")
+        || s.starts_with('/')
+        || s.starts_with('~')
+}
+
+/// Dependency names declared with a local spec (`file:`, `link:`, `workspace:`,
+/// `portal:` or a bare path) in any `package.json`. These must never be looked
+/// up in a registry.
+pub fn local_deps(root: &Path) -> Vec<String> {
+    let files = discover(root);
+    let mut out = Vec::new();
+    for f in &files {
+        if f.file_name().map(|n| n != "package.json").unwrap_or(true) {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+            continue;
+        };
+        for sec in ["dependencies", "devDependencies"] {
+            if let Some(map) = v.get(sec).and_then(|m| m.as_object()) {
+                for (name, spec) in map {
+                    if spec.as_str().is_some_and(is_local_spec) {
+                        out.push(name.clone());
+                    }
+                }
+            }
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2050,6 +2097,17 @@ mod tests {
             (Some("@openclaw/fs-safe".to_string()), "0.27.1")
         );
         assert_eq!(parse_npm_alias("^1.0.0"), (None, "^1.0.0"));
+    }
+
+    #[test]
+    fn locaal_specs_are_detected() {
+        assert!(is_local_spec("file:../x"));
+        assert!(is_local_spec("link:../a"));
+        assert!(is_local_spec("workspace:*"));
+        assert!(is_local_spec("portal:../b"));
+        assert!(is_local_spec("../a"));
+        assert!(!is_local_spec("^1.2.3"));
+        assert!(!is_local_spec("npm:typescript@6.0.3"));
     }
 
     #[test]
