@@ -1,0 +1,7 @@
+{
+  "colbymchenry/codegraph": {
+    "pr": 3759,
+    "url": "https://github.com/colbymchenry/codegraph/pull/3759",
+    "finding": "no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml"
+  }
+}

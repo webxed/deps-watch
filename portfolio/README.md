@@ -1,0 +1,156 @@
+# Portfolio: dependency scans and the PRs they produced
+
+Generated from `deps-watch --json --security --transitive` runs on shallow clones.
+Projects: **131**, dependencies: **18,137**,
+packages with advisories: **2243**.
+
+Every pull request below links back to the scan that found the problem, so the claim is
+checkable: the command, the version, the advisory and the fix are in the report and in the
+PR description.
+
+## Pull requests opened from these scans
+
+| Project | Finding | Pull request |
+|---|---|---|
+| colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
+
+## Scanned projects
+
+| Project | Ecosystem | Dependencies | Outdated | Packages with advisories | critical | high | PR |
+|---|---|---:|---:|---:|---:|---:|---|
+| [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | pypi | 478 | 405 | 198 | 48 | 511 | — |
+| [oven-sh/bun](https://github.com/oven-sh/bun) | cargo | 793 | 527 | 252 | 69 | 388 | — |
+| [vercel/next.js](https://github.com/vercel/next.js) | npm | 1097 | 865 | 133 | 57 | 166 | — |
+| [astral-sh/uv](https://github.com/astral-sh/uv) | cargo | 514 | 369 | 57 | 15 | 126 | — |
+| [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 39 | 32 | 11 | 13 | 93 | — |
+| [ruvnet/RuView](https://github.com/ruvnet/RuView) | cargo | 268 | 164 | 80 | 14 | 91 | — |
+| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | npm | 226 | 183 | 40 | 10 | 90 | — |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | npm | 95 | 74 | 14 | 12 | 87 | — |
+| [react/react](https://github.com/react/react) | npm | 364 | 279 | 73 | 16 | 79 | — |
+| [supabase/supabase](https://github.com/supabase/supabase) | npm | 518 | 414 | 29 | 11 | 83 | — |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | cpp | 151 | 104 | 21 | 11 | 79 | — |
+| [ollama/ollama](https://github.com/ollama/ollama) | go | 138 | 85 | 39 | 11 | 69 | — |
+| [nodejs/node](https://github.com/nodejs/node) | npm | 226 | 127 | 51 | 5 | 69 | — |
+| [open-webui/open-webui](https://github.com/open-webui/open-webui) | npm | 272 | 191 | 41 | 9 | 61 | — |
+| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | pypi | 43 | 41 | 7 | 10 | 55 | — |
+| [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 222 | 135 | 30 | 3 | 58 | — |
+| [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 352 | 255 | 33 | 11 | 46 | — |
+| [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | pypi | 20 | 17 | 6 | 5 | 50 | — |
+| [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | pypi | 230 | 154 | 18 | 6 | 47 | — |
+| [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | pypi | 542 | 354 | 44 | 3 | 45 | — |
+| [openclaw/openclaw](https://github.com/openclaw/openclaw) | npm | 341 | 171 | 23 | 2 | 46 | — |
+| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 206 | 148 | 13 | 5 | 42 | — |
+| [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | pub | 91 | 49 | 21 | 1 | 44 | — |
+| [anthropics/skills](https://github.com/anthropics/skills) | pypi | 6 | 6 | 2 | 5 | 38 | — |
+| [microsoft/markitdown](https://github.com/microsoft/markitdown) | pypi | 9 | 8 | 2 | 5 | 37 | — |
+| [maybe-finance/maybe](https://github.com/maybe-finance/maybe) | rubygems | 14 | 13 | 35 | 6 | 35 | — |
+| [microsoft/vscode](https://github.com/microsoft/vscode) | npm | 450 | 317 | 40 | 3 | 36 | — |
+| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 53 | 40 | 22 | 1 | 37 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
+| [immich-app/immich](https://github.com/immich-app/immich) | npm | 350 | 254 | 26 | 3 | 35 | — |
+| [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 201 | 158 | 25 | 2 | 33 | — |
+| [blueimp/jQuery-File-Upload](https://github.com/blueimp/jQuery-File-Upload) | composer | 9 | 9 | 22 | 3 | 25 | — |
+| [jekyll/jekyll](https://github.com/jekyll/jekyll) | rubygems | 16 | 15 | 4 | 4 | 24 | — |
+| [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | npm | 181 | 143 | 32 | 4 | 22 | — |
+| [spring-projects/spring-boot](https://github.com/spring-projects/spring-boot) | maven | 60 | 20 | 16 | 5 | 21 | — |
+| [bannedbook/fanqiang](https://github.com/bannedbook/fanqiang) | maven | 137 | 98 | 19 | 10 | 15 | — |
+| [microsoft/TypeScript](https://github.com/microsoft/TypeScript) | go | 73 | 38 | 3 | 1 | 24 | — |
+| [n8n-io/n8n](https://github.com/n8n-io/n8n) | npm | 370 | 285 | 14 | 1 | 24 | — |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | cargo | 81 | 70 | 13 | 6 | 19 | — |
+| [Chalarangelo/30-seconds-of-code](https://github.com/Chalarangelo/30-seconds-of-code) | npm | 24 | 15 | 21 | 4 | 20 | — |
+| [react/react-native](https://github.com/react/react-native) | cpp | 210 | 169 | 20 | 1 | 22 | — |
+| [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | npm | 116 | 92 | 6 | 5 | 17 | — |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | pypi | 22 | 19 | 10 | 3 | 19 | — |
+| [rails/rails](https://github.com/rails/rails) | rubygems | 55 | 45 | 23 | 2 | 19 | — |
+| [anomalyco/opencode](https://github.com/anomalyco/opencode) | npm | 280 | 172 | 10 | 0 | 20 | — |
+| [trekhleb/javascript-algorithms](https://github.com/trekhleb/javascript-algorithms) | npm | 11 | 5 | 12 | 1 | 19 | — |
+| [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | maven | 221 | 170 | 19 | 2 | 17 | — |
+| [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | cargo | 133 | 110 | 44 | 3 | 16 | — |
+| [symfony/symfony](https://github.com/symfony/symfony) | composer | 149 | 141 | 22 | 0 | 18 | — |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | npm | 44 | 30 | 22 | 3 | 14 | — |
+| [fatedier/frp](https://github.com/fatedier/frp) | go | 90 | 48 | 16 | 2 | 15 | — |
+| [laravel/framework](https://github.com/laravel/framework) | composer | 96 | 93 | 14 | 0 | 17 | — |
+| [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy) | pub | 225 | 183 | 61 | 1 | 14 | — |
+| [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore) | nuget | 281 | 239 | 19 | 0 | 15 | — |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | npm | 154 | 104 | 14 | 2 | 13 | — |
+| [vuejs/vue](https://github.com/vuejs/vue) | npm | 68 | 61 | 12 | 3 | 12 | — |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 70 | 40 | 3 | 0 | 14 | — |
+| [rust-lang/rust](https://github.com/rust-lang/rust) | cargo | 323 | 178 | 47 | 2 | 10 | — |
+| [langgenius/dify](https://github.com/langgenius/dify) | pypi | 112 | 80 | 6 | 2 | 9 | — |
+| [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | cargo | 107 | 82 | 64 | 0 | 11 | — |
+| [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | maven | 43 | 36 | 7 | 2 | 8 | — |
+| [JetBrains/kotlin](https://github.com/JetBrains/kotlin) | maven | 286 | 167 | 13 | 1 | 8 | — |
+| [openai/codex](https://github.com/openai/codex) | cargo | 270 | 194 | 33 | 0 | 8 | — |
+| [denoland/deno](https://github.com/denoland/deno) | cargo | 411 | 178 | 20 | 3 | 4 | — |
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | pypi | 252 | 158 | 10 | 1 | 6 | — |
+| [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | pypi | 5 | 4 | 2 | 0 | 7 | — |
+| [tauri-apps/tauri](https://github.com/tauri-apps/tauri) | cargo | 184 | 101 | 11 | 0 | 5 | — |
+| [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 149 | 40 | 18 | 0 | 4 | — |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | go | 56 | 40 | 2 | 1 | 3 | — |
+| [concord-net/FlClash](https://github.com/concord-net/FlClash) | pub | 187 | 71 | 15 | 0 | 3 | — |
+| [discourse/discourse](https://github.com/discourse/discourse) | rubygems | 215 | 69 | 6 | 0 | 3 | — |
+| [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 422 | 144 | 8 | 0 | 3 | — |
+| [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | pypi | 253 | 146 | 5 | 0 | 3 | — |
+| [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | npm | 29 | 9 | 1 | 1 | 2 | — |
+| [huginn/huginn](https://github.com/huginn/huginn) | rubygems | 31 | 5 | 1 | 0 | 2 | — |
+| [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | maven | 91 | 46 | 1 | 0 | 2 | — |
+| [termux/termux-app](https://github.com/termux/termux-app) | maven | 17 | 12 | 2 | 0 | 2 | — |
+| [zed-industries/zed](https://github.com/zed-industries/zed) | cargo | 276 | 177 | 29 | 0 | 2 | — |
+| [earendil-works/pi](https://github.com/earendil-works/pi) | npm | 102 | 57 | 3 | 0 | 1 | — |
+| [flutter/flutter](https://github.com/flutter/flutter) | pub | 191 | 50 | 2 | 0 | 1 | — |
+| [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 134 | 73 | 1 | 0 | 1 | — |
+| [PowerShell/PowerShell](https://github.com/PowerShell/PowerShell) | nuget | 66 | 40 | 2 | 0 | 1 | — |
+| [qier222/YesPlayMusic](https://github.com/qier222/YesPlayMusic) | pub | 26 | 14 | 2 | 0 | 1 | — |
+| [stablyai/orca](https://github.com/stablyai/orca) | npm | 234 | 131 | 3 | 0 | 1 | — |
+| [syncthing/syncthing](https://github.com/syncthing/syncthing) | go | 108 | 45 | 2 | 0 | 1 | — |
+| [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 5 | 0 | 0 | 0 | — |
+| [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 0 | 0 | 0 | — |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | npm | 0 | 0 | 0 | 0 | 0 | — |
+| [anthropics/claude-code](https://github.com/anthropics/claude-code) | npm | 0 | 0 | 0 | 0 | 0 | — |
+| [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 0 | 0 | 0 | — |
+| [composer/composer](https://github.com/composer/composer) | composer | 27 | 12 | 0 | 0 | 0 | — |
+| [coollabsio/coolify](https://github.com/coollabsio/coolify) | composer | 83 | 31 | 1 | 0 | 0 | — |
+| [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | npm | 0 | 0 | 0 | 0 | 0 | — |
+| [fastlane/fastlane](https://github.com/fastlane/fastlane) | rubygems | 23 | 17 | 0 | 0 | 0 | — |
+| [filamentphp/filament](https://github.com/filamentphp/filament) | composer | 151 | 71 | 0 | 0 | 0 | — |
+| [files-community/Files](https://github.com/files-community/Files) | nuget | 47 | 21 | 0 | 0 | 0 | — |
+| [garrytan/gstack](https://github.com/garrytan/gstack) | npm | 22 | 9 | 0 | 0 | 0 | — |
+| [gedoor/legado](https://github.com/gedoor/legado) | maven | 0 | 0 | 0 | 0 | 0 | — |
+| [gin-gonic/gin](https://github.com/gin-gonic/gin) | go | 32 | 24 | 2 | 0 | 0 | — |
+| [github/spec-kit](https://github.com/github/spec-kit) | pypi | 9 | 8 | 0 | 0 | 0 | — |
+| [gkd-kit/gkd](https://github.com/gkd-kit/gkd) | maven | 87 | 42 | 0 | 0 | 0 | — |
+| [gohugoio/hugo](https://github.com/gohugoio/hugo) | go | 187 | 97 | 2 | 0 | 0 | — |
+| [golang/go](https://github.com/golang/go) | go | 24 | 15 | 6 | 0 | 0 | — |
+| [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | pypi | 35 | 34 | 1 | 0 | 0 | — |
+| [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | pypi | 34 | 25 | 4 | 0 | 0 | — |
+| [hiddify/hiddify-app](https://github.com/hiddify/hiddify-app) | pub | 88 | 60 | 0 | 0 | 0 | — |
+| [Homebrew/brew](https://github.com/Homebrew/brew) | rubygems | 0 | 0 | 0 | 0 | 0 | — |
+| [huiyadanli/RevokeMsgPatcher](https://github.com/huiyadanli/RevokeMsgPatcher) | nuget | 0 | 0 | 0 | 0 | 0 | — |
+| [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | nuget | 78 | 46 | 0 | 0 | 0 | — |
+| [junegunn/fzf](https://github.com/junegunn/fzf) | go | 15 | 10 | 2 | 0 | 0 | — |
+| [kdn251/interviews](https://github.com/kdn251/interviews) | maven | 0 | 0 | 0 | 0 | 0 | — |
+| [krahets/hello-algo](https://github.com/krahets/hello-algo) | pypi | 7 | 7 | 1 | 0 | 0 | — |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | npm | 0 | 0 | 0 | 0 | 0 | — |
+| [localsend/localsend](https://github.com/localsend/localsend) | pub | 122 | 84 | 14 | 0 | 0 | — |
+| [lysine-dev/okhttp](https://github.com/lysine-dev/okhttp) | maven | 91 | 33 | 1 | 0 | 0 | — |
+| [macrozheng/mall](https://github.com/macrozheng/mall) | maven | 1 | 1 | 0 | 0 | 0 | — |
+| [mastodon/mastodon](https://github.com/mastodon/mastodon) | rubygems | 261 | 55 | 0 | 0 | 0 | — |
+| [MisterBooo/LeetCodeAnimation](https://github.com/MisterBooo/LeetCodeAnimation) | maven | 0 | 0 | 0 | 0 | 0 | — |
+| [morluto/rea](https://github.com/morluto/rea) | npm | 89 | 25 | 2 | 0 | 0 | — |
+| [mrdoob/three.js](https://github.com/mrdoob/three.js) | npm | 16 | 5 | 0 | 0 | 0 | — |
+| [nextcloud/server](https://github.com/nextcloud/server) | composer | 78 | 22 | 4 | 0 | 0 | — |
+| [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | pypi | 4 | 4 | 1 | 0 | 0 | — |
+| [Predidit/Kazumi](https://github.com/Predidit/Kazumi) | pub | 60 | 43 | 0 | 0 | 0 | — |
+| [shadowsocks/shadowsocks-windows](https://github.com/shadowsocks/shadowsocks-windows) | nuget | 0 | 0 | 0 | 0 | 0 | — |
+| [ShareX/ShareX](https://github.com/ShareX/ShareX) | nuget | 18 | 8 | 0 | 0 | 0 | — |
+| [sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) | pypi | 0 | 0 | 0 | 0 | 0 | — |
+| [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) | npm | 14 | 7 | 0 | 0 | 0 | — |
+| [team-spotube/spotube](https://github.com/team-spotube/spotube) | maven | 109 | 28 | 3 | 0 | 0 | — |
+| [topjohnwu/Magisk](https://github.com/topjohnwu/Magisk) | maven | 88 | 43 | 5 | 0 | 0 | — |
+| [twbs/bootstrap](https://github.com/twbs/bootstrap) | npm | 66 | 21 | 4 | 0 | 0 | — |
+| [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code) | cargo | 36 | 30 | 17 | 0 | 0 | — |
+| [ytdl-org/youtube-dl](https://github.com/ytdl-org/youtube-dl) | pypi | 0 | 0 | 0 | 0 | 0 | — |
+
+Advisory counts are per project and include transitive dependencies. The report does not yet
+distinguish production from development dependencies (deps-watch#3), so a high count alone is
+not a reason to open a pull request: we only send PRs where the finding is a runtime dependency
+and the advisory has a `first_patched_version`.

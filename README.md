@@ -336,6 +336,21 @@ share of the react and ollama numbers comes from fixtures, Babel tooling and
 test runners (Storybook, Vitest browser, Playwright). The three examples above
 are runtime dependencies, which is why they are called out separately.
 
+### Scans that produced a pull request
+
+A scan is only worth something if the finding is checkable. Every project we
+opened a pull request for is listed in [`portfolio/README.md`](portfolio/README.md)
+with the numbers from its scan and a link to the PR, so the claim can be
+verified end to end — the report, the advisory, the fix:
+
+| Project | Finding | Pull request |
+|---|---|---|
+| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | no dependency automation while 39 of 53 direct dependencies were behind (one critical: `astro@6.3.7`) | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
+
+`portfolio/README.md` is generated from the scan reports, not written by hand:
+projects with a PR link and without one are in the same table, so the list
+cannot quietly grow claims that no PR backs.
+
 ## Usage
 
 ```bash
