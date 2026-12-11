@@ -8,6 +8,9 @@ Every pull request below links back to the scan that found the problem, so the c
 checkable: the command, the version, the advisory and the fix are in the report and in the
 PR description.
 
+Where this stands, which issues are open, and what the next pull requests would be:
+[`BRIEFING.md`](BRIEFING.md).
+
 ## Pull requests opened from these scans
 
 | Project | Finding | Pull request |
