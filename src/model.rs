@@ -34,31 +34,53 @@ pub fn merge_dev(a: Option<bool>, b: Option<bool>) -> Option<bool> {
 /// CycloneDX, SARIF and OSV.
 ///
 /// Maven names carry `group:artifact`; npm scoped names carry `@scope/name`, and
-/// the `@` of the namespace is percent-encoded as the purl spec requires.
+/// the `@` of the namespace is percent-encoded as the purl spec requires. PyPI
+/// names are normalised the way the index does it (lowercase, `[-_.]+` → `-`).
+/// A Maven name without a group cannot form a valid Maven purl and falls back to
+/// `generic` instead of lying about its type.
 pub fn purl(ecosystem: &str, name: &str, version: &str) -> String {
-    let kind = match ecosystem {
-        "cargo" => "cargo",
-        "npm" => "npm",
-        "pypi" => "pypi",
-        "go" => "golang",
-        "composer" => "composer",
-        "nuget" => "nuget",
-        "ruby" => "gem",
-        "maven" => "maven",
-        "pub" => "pub",
-        _ => "generic",
-    };
-    let path = if kind == "maven" {
-        match name.split_once(':') {
-            Some((group, artifact)) => format!("{group}/{artifact}"),
-            None => name.to_string(),
-        }
-    } else if kind == "npm" && name.starts_with('@') {
-        name.replacen('@', "%40", 1)
-    } else {
-        name.to_string()
+    let (kind, path) = match ecosystem {
+        "cargo" => ("cargo", name.to_string()),
+        "npm" => (
+            "npm",
+            if name.starts_with('@') {
+                name.replacen('@', "%40", 1)
+            } else {
+                name.to_string()
+            },
+        ),
+        "pypi" => ("pypi", normalize_pypi(name)),
+        "go" => ("golang", name.to_string()),
+        "composer" => ("composer", name.to_string()),
+        "nuget" => ("nuget", name.to_string()),
+        "ruby" => ("gem", name.to_string()),
+        "maven" => match name.split_once(':') {
+            Some((group, artifact)) => ("maven", format!("{group}/{artifact}")),
+            None => ("generic", name.to_string()),
+        },
+        "pub" => ("pub", name.to_string()),
+        _ => ("generic", name.to_string()),
     };
     format!("pkg:{kind}/{path}@{version}")
+}
+
+/// PEP 503 name normalisation: lowercase and collapse `-`, `_`, `.` runs to one
+/// `-`.
+fn normalize_pypi(name: &str) -> String {
+    let mut out = String::with_capacity(name.len());
+    let mut pending_dash = false;
+    for c in name.chars() {
+        if matches!(c, '-' | '_' | '.') {
+            pending_dash = !out.is_empty();
+            continue;
+        }
+        if pending_dash {
+            out.push('-');
+            pending_dash = false;
+        }
+        out.extend(c.to_lowercase());
+    }
+    out
 }
 
 /// SemVer bump classification of an update.
@@ -223,5 +245,19 @@ mod tests {
             "pkg:golang/github.com/x/y@1.2.3"
         );
         assert_eq!(purl("unknown", "x", "1"), "pkg:generic/x@1");
+        assert_eq!(
+            purl("pypi", "Django", "4.0"),
+            "pkg:pypi/django@4.0",
+            "PyPI names are normalised"
+        );
+        assert_eq!(
+            purl("pypi", "zope.interface", "5.0"),
+            "pkg:pypi/zope-interface@5.0"
+        );
+        assert_eq!(
+            purl("maven", "snakeyaml", "2.0"),
+            "pkg:generic/snakeyaml@2.0",
+            "a Maven package without a group is not a valid maven purl"
+        );
     }
 }

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.108.0 - 2026-12-11
+`pr-check` stops guessing and `purl` gets the last normalisation details right.
+
+- An existing local path always wins over `owner/repo` syntax, so a checkout in
+  a directory tree like `team/project` is read locally instead of being sent to
+  GitHub.
+- A present `CLA*` file is a `gated` signal even when its text never spells
+  "CLA"; naming the file is the project's statement of policy.
+- For `owner/repo`, a `PULL_REQUEST_TEMPLATE/` directory as well as root and
+  `docs/` templates, `CONTRIBUTING` and `CLA` are read, so the remote and local
+  verdicts agree.
+- `purl` normalises PyPI names the way the index does (`Django` →
+  `pkg:pypi/django@...`) and marks a Maven package without a group as
+  `generic` instead of emitting an invalid Maven purl.
+
 ## 1.107.0 - 2026-12-11
 `outdated[]` and `security[]` entries carry a `purl` identity.
 

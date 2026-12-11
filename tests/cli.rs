@@ -1092,3 +1092,45 @@ fn pr_check_offline_reports_unknown_without_network() {
     assert_eq!(v["verdict"], "unknown");
     assert_eq!(v["source"], "github");
 }
+
+#[test]
+fn pr_check_reads_a_nested_local_path_instead_of_github() {
+    let base = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join(format!("prcheck-rel-{}", std::process::id()));
+    let nested = base.join("repo"); // one slash: spells like owner/repo
+    let _ = std::fs::remove_dir_all(&base);
+    std::fs::create_dir_all(nested.join(".github")).unwrap();
+    std::fs::write(
+        nested.join(".github/PULL_REQUEST_TEMPLATE.md"),
+        "- [ ] A maintainer explicitly asked me to open this PR\n",
+    )
+    .unwrap();
+    let rel = format!("{}/repo", base.file_name().unwrap().to_string_lossy());
+    let out = run(&["pr-check", &rel, "--offline", "--json"]);
+    assert_eq!(out.status.code(), Some(0), "{:?}", out.status);
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["source"], "local", "{v}");
+    assert_eq!(v["verdict"], "gated", "{v}");
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
+fn pr_check_treats_a_cla_file_as_a_gate() {
+    let dir = temp_project("prcheck-cla-file");
+    std::fs::write(
+        dir.join("CLA.md"),
+        "By submitting a pull request you agree to the terms below.\n",
+    )
+    .unwrap();
+    let out = run(&["pr-check", dir.to_str().unwrap(), "--json"]);
+    assert_eq!(out.status.code(), Some(0));
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["verdict"], "gated", "{v}");
+    assert!(
+        v["reasons"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|r| r["kind"] == "cla-required")
+    );
+}

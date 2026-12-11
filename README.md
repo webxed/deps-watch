@@ -555,6 +555,10 @@ verdict: do not open a pull request without meeting the requirements
 `files[]`; `deps-watch pr-check --schema` prints the schema. For `owner/repo`
 the public GitHub API is used; `--offline` skips it and reports `unknown`.
 
+A path that exists is always read locally, even when it is spelled like
+`owner/repo`. A present `CLA*` file counts as a gate on its own, and for
+`owner/repo` the root and `docs/` templates are read as well as `.github/`.
+
 ## Options
 
 `--waivers` reads:

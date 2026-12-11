@@ -72,8 +72,12 @@ const GATES: &[&str] = &[
     "issue-link-required",
 ];
 
-/// Check a local path or `owner/repo`.
+/// Check a local path or `owner/repo`. An existing path always wins: a
+/// checkout can live in a directory tree that is spelled like `owner/repo`.
 pub fn check(target: &str, offline: bool) -> Report {
+    if Path::new(target).exists() {
+        return check_local(target);
+    }
     if let Some((owner, repo)) = parse_repo(target) {
         if offline {
             return unknown(
@@ -85,7 +89,12 @@ pub fn check(target: &str, offline: bool) -> Report {
         }
         return check_github(target, &owner, &repo);
     }
-    check_local(target)
+    unknown(
+        target,
+        "local",
+        "no-policy",
+        format!("no such path: {target}"),
+    )
 }
 
 // ---- local ---------------------------------------------------------------
@@ -115,7 +124,7 @@ fn check_local(target: &str) -> Report {
     finish(target, "local", files, policy_seen, reasons, requirements)
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Kind {
     Template,
     Contributing,
@@ -224,12 +233,22 @@ pub fn looks_like_repo(target: &str) -> bool {
 }
 
 fn parse_repo(target: &str) -> Option<(String, String)> {
-    let t = target
-        .trim()
-        .trim_end_matches('/')
-        .trim_start_matches("https://github.com/")
-        .trim_start_matches("http://github.com/");
-    if t.contains(':') || t.contains('\\') {
+    let t = target.trim().trim_end_matches('/');
+    let t = t
+        .strip_prefix("https://github.com/")
+        .or_else(|| t.strip_prefix("http://github.com/"))
+        .unwrap_or(t)
+        .trim_end_matches('/');
+    // A filesystem path, not a repository spec. `.`/`/`/`~` lead a path, a
+    // backslash is a Windows separator, and a colon starts a drive or a URL
+    // scheme, so none of them can be an owner.
+    if t.is_empty()
+        || t.starts_with('.')
+        || t.starts_with('/')
+        || t.starts_with('~')
+        || t.contains('\\')
+        || t.contains(':')
+    {
         return None;
     }
     let (owner, repo) = t.split_once('/')?;
@@ -262,21 +281,38 @@ fn check_github(target: &str, owner: &str, repo: &str) -> Report {
     // Listings tell us which template/workflow names exist.
     let mut paths: Vec<(String, Kind)> = Vec::new();
     if let Ok(entries) = get_json(&format!("{api}/contents/.github")) {
-        collect_listing(&entries, ".github/", &mut paths);
+        collect_listing(&entries, ".github/", None, &mut paths);
     }
-    // A directory of templates is also valid.
-    if let Ok(entries) = get_json(&format!("{api}/contents/.github/PULL_REQUEST_TEMPLATE")) {
-        collect_listing(&entries, ".github/PULL_REQUEST_TEMPLATE/", &mut paths);
+    // GitHub also accepts a directory of templates at each of these places.
+    for (dir, prefix) in [
+        (
+            ".github/PULL_REQUEST_TEMPLATE",
+            ".github/PULL_REQUEST_TEMPLATE/",
+        ),
+        ("PULL_REQUEST_TEMPLATE", "PULL_REQUEST_TEMPLATE/"),
+        ("docs/PULL_REQUEST_TEMPLATE", "docs/PULL_REQUEST_TEMPLATE/"),
+    ] {
+        if let Ok(entries) = get_json(&format!("{api}/contents/{dir}")) {
+            collect_listing(&entries, prefix, Some(Kind::Template), &mut paths);
+        }
     }
     if let Ok(entries) = get_json(&format!("{api}/contents/.github/workflows")) {
-        collect_listing(&entries, ".github/workflows/", &mut paths);
+        collect_listing(&entries, ".github/workflows/", None, &mut paths);
     }
     for (name, kind) in [
+        ("PULL_REQUEST_TEMPLATE.md", Kind::Template),
+        ("PULL_REQUEST_TEMPLATE", Kind::Template),
+        ("docs/PULL_REQUEST_TEMPLATE.md", Kind::Template),
         ("CONTRIBUTING.md", Kind::Contributing),
         ("CONTRIBUTING", Kind::Contributing),
+        (".github/CONTRIBUTING.md", Kind::Contributing),
         ("docs/CONTRIBUTING.md", Kind::Contributing),
+        ("docs/CONTRIBUTING", Kind::Contributing),
         ("CLA.md", Kind::Cla),
+        ("CLA", Kind::Cla),
         (".github/CLA.md", Kind::Cla),
+        (".github/cla.md", Kind::Cla),
+        ("docs/CLA.md", Kind::Cla),
     ] {
         paths.push((name.to_string(), kind));
     }
@@ -302,7 +338,15 @@ fn check_github(target: &str, owner: &str, repo: &str) -> Report {
     finish(target, "github", files, policy_seen, reasons, requirements)
 }
 
-fn collect_listing(entries: &serde_json::Value, prefix: &str, out: &mut Vec<(String, Kind)>) {
+/// Turn a `contents` listing into candidate files. `all` names the kind every
+/// file in the listing has, which is how a `PULL_REQUEST_TEMPLATE/` directory
+/// of arbitrarily named files is picked up.
+fn collect_listing(
+    entries: &serde_json::Value,
+    prefix: &str,
+    all: Option<Kind>,
+    out: &mut Vec<(String, Kind)>,
+) {
     let Some(items) = entries.as_array() else {
         return;
     };
@@ -317,6 +361,10 @@ fn collect_listing(entries: &serde_json::Value, prefix: &str, out: &mut Vec<(Str
             continue;
         }
         let path = format!("{prefix}{name}");
+        if let Some(kind) = all {
+            out.push((path, kind));
+            continue;
+        }
         let lower = name.to_ascii_lowercase();
         if lower.starts_with("pull_request_template") {
             out.push((path, Kind::Template));
@@ -392,9 +440,21 @@ fn analyze(
         );
     }
 
-    if matches!(kind, Kind::Template | Kind::Contributing | Kind::Cla)
-        && contains_word(&lower, "cla")
-    {
+    // The file itself is the signal: a repository that ships `CLA.md` requires
+    // a CLA even when the text never spells it out. Missing this would make the
+    // check say `open` exactly where a PR would be rejected.
+    if kind == Kind::Cla {
+        push(
+            reasons,
+            Reason {
+                kind: "cla-required",
+                value: None,
+                source: source.to_string(),
+                detail: format!("{source}: a CLA file is present"),
+            },
+        );
+        require(requirements, "CLA text in the pull request description");
+    } else if matches!(kind, Kind::Template | Kind::Contributing) && contains_word(&lower, "cla") {
         push(
             reasons,
             Reason {
@@ -769,7 +829,82 @@ mod tests {
             Some(("a".to_string(), "b".to_string()))
         );
         assert_eq!(parse_repo("./local/path"), None);
+        assert_eq!(parse_repo("./local"), None, "a relative path is not a repo");
+        assert_eq!(parse_repo("/abs/repo"), None);
+        assert_eq!(parse_repo("~/checkout"), None);
         assert_eq!(parse_repo("C:/work/project"), None);
         assert_eq!(parse_repo("a/b/c"), None);
+    }
+
+    #[test]
+    fn an_existing_path_wins_over_owner_repo_syntax() {
+        // A checkout can live in `owner/repo`-shaped directories; the path must
+        // be read locally instead of sent to GitHub.
+        let dir =
+            std::env::temp_dir().join(format!("deps-watch-prcheck-nested-{}", std::process::id()));
+        let nested = dir.join("owner").join("repo");
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(nested.join(".github")).unwrap();
+        std::fs::write(
+            nested.join(".github/PULL_REQUEST_TEMPLATE.md"),
+            "- [ ] A maintainer explicitly asked me to open this PR\n",
+        )
+        .unwrap();
+
+        // Absolute paths already fail `parse_repo` on Windows; pass a relative
+        // one so the check exercises the ordering, not the separator rule.
+        let cwd = std::env::current_dir().unwrap();
+        let rel = nested.strip_prefix(&cwd).ok();
+        let target = match rel {
+            Some(rel) => rel.to_string_lossy().replace('\\', "/"),
+            None => nested.to_string_lossy().to_string(),
+        };
+        let report = check(&target, true);
+        assert_eq!(report.source, "local", "target: {target}");
+        assert_eq!(report.verdict, Verdict::Gated);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn cla_file_gates_without_the_word_cla() {
+        let dir = temp("cla-file");
+        write(
+            &dir,
+            "CLA.md",
+            "By submitting a pull request you agree to the terms below.\n",
+        );
+        let report = check_local(dir.to_str().unwrap());
+        assert_eq!(report.verdict, Verdict::Gated, "{:?}", report.reasons);
+        assert!(report.reasons.iter().any(|r| r.kind == "cla-required"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn template_directory_listing_keeps_arbitrary_names() {
+        let entries = serde_json::json!([
+            { "name": "bug.md", "type": "file" },
+            { "name": "feature.md", "type": "file" },
+            { "name": "nested", "type": "dir" }
+        ]);
+        let mut out = Vec::new();
+        collect_listing(
+            &entries,
+            ".github/PULL_REQUEST_TEMPLATE/",
+            Some(Kind::Template),
+            &mut out,
+        );
+        assert_eq!(
+            out,
+            vec![
+                (
+                    ".github/PULL_REQUEST_TEMPLATE/bug.md".to_string(),
+                    Kind::Template
+                ),
+                (
+                    ".github/PULL_REQUEST_TEMPLATE/feature.md".to_string(),
+                    Kind::Template
+                )
+            ]
+        );
     }
 }
