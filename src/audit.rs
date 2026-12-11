@@ -584,6 +584,7 @@ mod tests {
             severity: None,
             fixed: None,
             published: None,
+            cvss: None,
         }
     }
 

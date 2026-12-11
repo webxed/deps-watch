@@ -1081,6 +1081,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                             .get("published")
                             .and_then(|s| s.as_str())
                             .map(String::from),
+                        cvss: x.get("cvss").and_then(|s| s.as_f64()),
                     })
                 })
                 .collect::<Option<Vec<_>>>()?;
@@ -1379,6 +1380,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "summary": v.summary,
                 "aliases": v.aliases,
                 "severity": v.severity.as_deref(),
+                "cvss": v.cvss,
             })).collect::<Vec<_>>(),
         })).collect::<Vec<_>>(),
     });
@@ -1811,6 +1813,7 @@ mod tests {
                 severity: None,
                 fixed: None,
                 published: None,
+                cvss: None,
             }],
         }];
         let text = to_text(&report);
@@ -1881,6 +1884,7 @@ mod tests {
                     severity: Some("HIGH".to_string()),
                     fixed: None,
                     published: None,
+                    cvss: None,
                 }],
             }],
             errors: 0,
@@ -1944,6 +1948,7 @@ mod tests {
                 severity: Some("HIGH".to_string()),
                 fixed: None,
                 published: None,
+                cvss: None,
             }],
         };
         let mut report = Report {
@@ -2172,6 +2177,7 @@ mod tests {
                 severity: None,
                 fixed: None,
                 published: None,
+                cvss: None,
             }],
         };
         let mut findings = vec![
@@ -2213,6 +2219,7 @@ mod tests {
                     severity: None,
                     fixed: None,
                     published: None,
+                    cvss: None,
                 }],
             }],
             errors: 0,

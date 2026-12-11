@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.111.0 - 2026-12-12
+CVSS v3.1 base scores and a numeric severity gate.
+
+- `security[].vulns[].cvss` carries the CVSS v3.1 base score (0–10) computed
+  from the advisory's vector; `null` when the feed has only a v2/v4 vector or
+  none. OSV supplies the vector, not the number, so the score is computed here
+  following the official formula (scope-changed impact included).
+- `--min-cvss N` (config `min_cvss`) exits 4 when any finding's score is
+  `>= N`; waived findings are excluded, and findings without a v3 vector never
+  trip the gate. Without `--security`/`--audit` it prints a hint and does
+  nothing.
+- `delta` findings and the `sla`/policy paths carry the score through, so
+  gates share one view of a finding.
+
 ## 1.110.0 - 2026-12-11
 Per-severity SLAs: a finding gets a deadline measured from the day it was first
 seen, and `--fail-on-sla` turns a breach into exit 4.

@@ -190,7 +190,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["fingerprint", "id", "summary", "aliases", "severity"],
+              "required": ["fingerprint", "id", "summary", "aliases", "severity", "cvss"],
               "properties": {
                 "fingerprint": {
                   "type": "string",
@@ -199,7 +199,8 @@
                 "id": { "type": "string", "description": "Advisory id (GHSA/RUSTSEC/PYSEC/CVE…)" },
                 "summary": { "type": "string" },
                 "aliases": { "type": "array", "items": { "type": "string" } },
-                "severity": { "type": ["string", "null"] }
+                "severity": { "type": ["string", "null"] },
+                "cvss": { "type": ["number", "null"], "minimum": 0, "maximum": 10, "description": "CVSS v3.1 base score computed from the advisory vector; null when the feed has no v3 vector" }
               }
             }
           }
@@ -439,13 +440,14 @@
     "finding": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["fingerprint", "ecosystem", "package", "advisory", "severity", "summary"],
+      "required": ["fingerprint", "ecosystem", "package", "advisory", "severity", "cvss", "summary"],
       "properties": {
         "fingerprint": { "type": "string" },
         "ecosystem": { "type": "string" },
         "package": { "type": "string" },
         "advisory": { "type": "string" },
         "severity": { "type": ["string", "null"] },
+        "cvss": { "type": ["number", "null"], "minimum": 0, "maximum": 10, "description": "CVSS v3.1 base score computed from the advisory vector; null when the feed has no v3 vector" },
         "summary": { "type": "string" }
       }
     },

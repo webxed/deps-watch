@@ -542,6 +542,7 @@ npm = 5
 | `--fail-on-severity L` | Выход 4, если находка не ниже `low`/`moderate`/`high`/`critical` |
 | `--fail-on-unknown` | Выход 4, если `--security` оставил проверку unknown или skipped (сбой, таймаут, усечение) |
 | `--fail-on-sla` | Выход 4, если находка просрочила свой SLA (нужен `--sla`) |
+| `--min-cvss N` | Выход 4, если CVSS v3.1 base score находки `>= N` (0–10; нужен `--security`/`--audit`) |
 | `--max-major N` | Выход 4, если ожидается больше N major-обновлений (по экосистемам — `[ecosystem_max_major]`) |
 | `--config FILE` | Значения по умолчанию из `.deps-watch.toml` |
 | `--host-gap-ms N` | Минимальный интервал между запросами к одному хосту (20; 0 — выкл.) |

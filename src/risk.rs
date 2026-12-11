@@ -232,6 +232,7 @@ mod tests {
             severity: severity.map(String::from),
             fixed: fixed.map(String::from),
             published: published.map(String::from),
+            cvss: None,
         }
     }
 

@@ -320,6 +320,7 @@ mod tests {
             severity: Some(severity.to_string()),
             fixed: fixed.map(String::from),
             published: None,
+            cvss: None,
         }
     }
 

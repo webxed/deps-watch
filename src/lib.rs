@@ -13,6 +13,7 @@ pub mod cargo_config;
 pub mod changelog;
 pub mod config;
 pub mod config_explain;
+pub mod cvss;
 pub mod delta;
 pub mod dependabot;
 pub mod dns;

@@ -220,6 +220,7 @@ mod tests {
             package: format!("pkg-{fp}"),
             advisory: "CVE-1".to_string(),
             severity: severity.map(String::from),
+            cvss: None,
             summary: "s".to_string(),
         }
     }

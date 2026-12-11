@@ -112,6 +112,7 @@ fn parse_vuln(v: &Value) -> Option<Vuln> {
         .and_then(|x| x.as_str())
         .or_else(|| v.get("modified").and_then(|x| x.as_str()))
         .map(String::from);
+    let cvss = cvss_score(v);
     Some(Vuln {
         id,
         summary,
@@ -119,7 +120,21 @@ fn parse_vuln(v: &Value) -> Option<Vuln> {
         severity,
         fixed: fixed_version(v),
         published,
+        cvss,
     })
+}
+
+/// CVSS v3 base score from the first `CVSS_V3` entry of `severity`, if any.
+///
+/// OSV stores the vector (not the number) under `score`, so the score is
+/// computed here. v2/v4 vectors are ignored rather than mis-scored.
+fn cvss_score(v: &Value) -> Option<f64> {
+    v.get("severity")?
+        .as_array()?
+        .iter()
+        .find(|entry| entry.get("type").and_then(|t| t.as_str()) == Some("CVSS_V3"))
+        .and_then(|entry| entry.get("score").and_then(|s| s.as_str()))
+        .and_then(crate::cvss::score_from_vector)
 }
 
 /// Resolve one advisory from a revalidated body and an optional cached derived
@@ -158,7 +173,7 @@ const BATCH_SIZE: usize = 1000;
 
 /// Shape tag for a cached parsed OSV advisory (`/v1/vulns/{id}`). Bumping it
 /// retires every previously stored derived value.
-const OSV_VULN_SHAPE: &str = "osv-vuln-v1";
+const OSV_VULN_SHAPE: &str = "osv-vuln-v2";
 
 fn past(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
@@ -538,6 +553,28 @@ mod tests {
     }
 
     #[test]
+    fn vuln_computes_cvss_from_the_v3_vector() {
+        let v = serde_json::json!({
+            "id": "GHSA-c",
+            "severity": [
+                { "type": "CVSS_V2", "score": "AV:N/AC:L/Au:N/C:C/I:C/A:C" },
+                { "type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" }
+            ]
+        });
+        let parsed = parse_vuln(&v).unwrap();
+        assert_eq!(parsed.cvss, Some(9.8));
+    }
+
+    #[test]
+    fn vuln_without_v3_vector_has_no_cvss() {
+        let v = serde_json::json!({
+            "id": "GHSA-d",
+            "severity": [{ "type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N" }]
+        });
+        assert_eq!(parse_vuln(&v).unwrap().cvss, None);
+    }
+
+    #[test]
     fn advisory_summary_drops_trailing_space() {
         let v = serde_json::json!({
             "id": "GHSA-t",
@@ -556,6 +593,7 @@ mod tests {
             severity: None,
             fixed: None,
             published: None,
+            cvss: None,
         };
         assert_eq!(canonical_key_of(&v), "CVE-2020-1");
     }
@@ -569,6 +607,7 @@ mod tests {
             severity: None,
             fixed: None,
             published: None,
+            cvss: None,
         };
         let b = Vuln {
             id: "GHSA-a".into(),
@@ -577,6 +616,7 @@ mod tests {
             severity: None,
             fixed: None,
             published: None,
+            cvss: None,
         };
         let c = Vuln {
             id: "GHSA-c".into(),
@@ -585,6 +625,7 @@ mod tests {
             severity: None,
             fixed: None,
             published: None,
+            cvss: None,
         };
         let out = dedupe(vec![a, b, c]);
         let ids: Vec<&str> = out.iter().map(|v| v.id.as_str()).collect();

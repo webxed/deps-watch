@@ -88,6 +88,8 @@ OPTIONS
                        (needs --state); reported as `sla{}` and checked by
                        --fail-on-sla
   --fail-on-sla        exit 4 when a finding is past its severity SLA
+  --min-cvss N         exit 4 when a finding's CVSS v3.1 base score is >= N
+                       (needs --security or --audit)
   --audit              consolidated audit: advisories, yanked/deprecated versions,
                        licenses (implies --security; metadata: cargo, npm, pypi)
                        network-bound: one metadata lookup per dependency
@@ -181,6 +183,7 @@ OPTION DEPENDENCIES
   --adaptive-aging        needs --state or --incremental
   --sla SPEC              needs --state and --security/--audit
   --fail-on-sla           needs --sla
+  --min-cvss N            needs --security or --audit
   --deny-license LIST     needs --audit
   --fail-on-audit         needs --audit
   --changed-files FILE    reported by json, markdown and github formats
@@ -1953,6 +1956,7 @@ fn main() {
         "--format",
         "--max-age-days",
         "--sla",
+        "--min-cvss",
         "--config",
         "--host-gap-ms",
         "--state",
@@ -2038,6 +2042,7 @@ fn main() {
     let mut max_major: Option<usize> = None;
     let mut sla_spec: Option<String> = None;
     let mut fail_on_sla = false;
+    let mut min_cvss: Option<f64> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -2215,6 +2220,19 @@ fn main() {
                 Some(v) => sla_spec = Some(v.to_string()),
                 None => eprintln!("hint: --sla expects critical=7,high=30,...; ignoring"),
             },
+            "--min-cvss" => match next_value(&args, &mut i) {
+                Some(v) => match v.parse::<f64>() {
+                    Ok(n) if (0.0..=10.0).contains(&n) => min_cvss = Some(n),
+                    _ => {
+                        eprintln!("hint: --min-cvss expects a number 0-10; ignoring");
+                        std::process::exit(2);
+                    }
+                },
+                None => {
+                    eprintln!("hint: --min-cvss expects a number 0-10");
+                    std::process::exit(2);
+                }
+            },
             "--metrics-file" => match next_value(&args, &mut i) {
                 Some(v) => metrics_file = Some(v.to_string()),
                 None => eprintln!("hint: --metrics-file expects a path; ignoring"),
@@ -2343,6 +2361,9 @@ fn main() {
     }
     if !fail_on_sla {
         fail_on_sla = cfg.fail_on_sla.unwrap_or(false);
+    }
+    if min_cvss.is_none() {
+        min_cvss = cfg.min_cvss;
     }
     let sla_days = match sla_spec.as_deref().map(deps_watch::sla::parse_spec) {
         None => None,
@@ -2973,6 +2994,24 @@ fn main() {
                     );
                 } else {
                     eprintln!("policy: finding at or above severity `{level}`");
+                }
+                violated = true;
+            }
+        }
+        if let Some(min) = min_cvss {
+            if !security && !audit {
+                eprintln!("hint: --min-cvss has no effect without --security or --audit");
+            }
+            // Waived findings are accepted risk: they must not fail the gate.
+            let findings = deps_watch::delta::findings(&delta_report);
+            if deps_watch::policy::cvss_violation(&findings, min) {
+                let waived = deps_watch::delta::findings(&report)
+                    .len()
+                    .saturating_sub(findings.len());
+                if waived > 0 {
+                    eprintln!("policy: finding with CVSS >= {min} ({waived} waived excluded)");
+                } else {
+                    eprintln!("policy: finding with CVSS >= {min}");
                 }
                 violated = true;
             }

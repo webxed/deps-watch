@@ -133,6 +133,10 @@ pub struct Vuln {
     /// Publication time of the advisory (OSV `published`, else `modified`).
     /// Kept as the raw timestamp; the risk assessor turns it into an age.
     pub published: Option<String>,
+    /// CVSS v3.1 base score computed from the advisory's vector, when the feed
+    /// supplies one. `None` for v2/v4-only or unscored advisories.
+    #[serde(default)]
+    pub cvss: Option<f64>,
 }
 
 /// Explainable risk assessment for one security finding.

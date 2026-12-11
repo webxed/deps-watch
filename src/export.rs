@@ -1345,6 +1345,7 @@ mod tests {
                     severity: Some("HIGH".to_string()),
                     fixed: None,
                     published: None,
+                    cvss: None,
                 }],
             }],
             errors: 0,
@@ -1471,6 +1472,7 @@ mod tests {
             package: "demo".to_string(),
             advisory: "GHSA-a".to_string(),
             severity: Some("HIGH".to_string()),
+            cvss: None,
             summary: "bad thing".to_string(),
         };
         let delta = crate::delta::Delta {
@@ -1900,6 +1902,7 @@ mod tests {
                 severity: None,
                 fixed: None,
                 published: None,
+                cvss: None,
             }],
         });
         let doc = html(

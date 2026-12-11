@@ -196,7 +196,7 @@ fn emitted_report_matches_schema() {
         "paths": [["demo"]],
         "vulns": [{
             "fingerprint": "cargo:demo:GHSA-a",
-            "id": "GHSA-a", "summary": "s", "aliases": [], "severity": null
+            "id": "GHSA-a", "summary": "s", "aliases": [], "severity": null, "cvss": null
         }]
     }]);
 
@@ -316,6 +316,7 @@ fn emitted_vuln_shape_satisfies_schema_and_carries_a_finding_id() {
                 severity: Some("high".to_string()),
                 fixed: None,
                 published: None,
+                cvss: None,
             }],
         }],
         errors: 0,

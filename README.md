@@ -569,7 +569,7 @@ deps-watch
 | `--changelogs` | `--json` (or `--format json`) | Changelog text is a JSON report field |
 | `--transitive` | `--security` or `--audit` | It extends the advisory graph walk |
 | `--baseline`, `--waivers` | `--security` or `--audit` | They filter security findings |
-| `--fail-on-severity`, `--fail-on-unknown` | `--security` or `--audit` | They gate security findings |
+| `--fail-on-severity`, `--fail-on-unknown`, `--min-cvss` | `--security` or `--audit` | They gate security findings |
 | `--fail-on-new` | `--baseline` | It gates new findings in the delta |
 | `--max-age-days`, `--adaptive-aging` | `--state` or `--incremental` | Aging needs stored finding history |
 | `--sla`, `--fail-on-sla` | `--state` (and `--security`/`--audit`) | Deadlines are measured from `first_seen` |
@@ -677,6 +677,7 @@ npm = 5
 | `--fail-on-severity L` | Exit 4 when a finding is at/above `low`/`moderate`/`high`/`critical` |
 | `--fail-on-unknown` | Exit 4 when `--security` leaves any check unknown or skipped (outage, timeout, truncated) |
 | `--fail-on-sla` | Exit 4 when a finding is past its severity SLA (needs `--sla`) |
+| `--min-cvss N` | Exit 4 when a finding's CVSS v3.1 base score is `>= N` (0–10; needs `--security`/`--audit`) |
 | `--max-major N` | Exit 4 when more than N major updates are pending (per-ecosystem via `[ecosystem_max_major]`) |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |

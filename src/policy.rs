@@ -44,6 +44,17 @@ pub fn severity_violation(findings: &[Finding], level: &str) -> bool {
     })
 }
 
+/// True when at least one finding has a CVSS v3.1 base score at or above
+/// `min`.
+///
+/// Findings whose advisory carries no computable v3 vector never satisfy a
+/// CVSS gate, even at `min = 0`.
+pub fn cvss_violation(findings: &[Finding], min: f64) -> bool {
+    findings
+        .iter()
+        .any(|finding| finding.cvss.is_some_and(|score| score >= min))
+}
+
 /// Count outdated dependencies with a pending major update.
 pub fn pending_majors(report: &crate::scan::Report) -> usize {
     report
@@ -116,6 +127,7 @@ mod tests {
             package: "demo".to_string(),
             advisory: "GHSA-a".to_string(),
             severity: severity.map(str::to_string),
+            cvss: None,
             summary: "s".to_string(),
         }
     }
@@ -140,6 +152,32 @@ mod tests {
     fn unknown_severity_does_not_trip_the_gate() {
         let findings = [finding(None), finding(Some("weird"))];
         assert!(!severity_violation(&findings, "low"));
+    }
+
+    fn scored(cvss: Option<f64>) -> Finding {
+        Finding {
+            fingerprint: "cargo:demo:GHSA-a".to_string(),
+            ecosystem: "cargo",
+            package: "demo".to_string(),
+            advisory: "GHSA-a".to_string(),
+            severity: None,
+            cvss,
+            summary: "s".to_string(),
+        }
+    }
+
+    #[test]
+    fn cvss_gate_is_inclusive() {
+        let findings = [scored(Some(7.5))];
+        assert!(cvss_violation(&findings, 7.5));
+        assert!(cvss_violation(&findings, 7.0));
+        assert!(!cvss_violation(&findings, 8.0));
+    }
+
+    #[test]
+    fn unscored_findings_never_trip_the_cvss_gate() {
+        let findings = [scored(None)];
+        assert!(!cvss_violation(&findings, 0.0));
     }
 
     fn report_with(bumps: &[crate::model::Bump]) -> crate::scan::Report {

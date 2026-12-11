@@ -27,6 +27,7 @@ pub struct Finding {
     pub package: String,
     pub advisory: String,
     pub severity: Option<String>,
+    pub cvss: Option<f64>,
     pub summary: String,
 }
 
@@ -38,6 +39,7 @@ impl Finding {
             package: f.name.clone(),
             advisory: crate::security::canonical_key_of(v),
             severity: v.severity.clone(),
+            cvss: v.cvss,
             summary: v.summary.clone(),
         }
     }
@@ -62,6 +64,7 @@ impl Finding {
             "package": self.package,
             "advisory": self.advisory,
             "severity": self.severity,
+            "cvss": self.cvss,
             "summary": self.summary,
         })
     }
@@ -181,6 +184,7 @@ mod tests {
             severity: None,
             fixed: None,
             published: None,
+            cvss: None,
         }
     }
 

@@ -852,6 +852,7 @@ mod tests {
                     severity: Some("HIGH".to_string()),
                     fixed: None,
                     published: None,
+                    cvss: None,
                 }],
             }],
             errors: 1,
