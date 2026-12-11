@@ -12,6 +12,7 @@
 //! fail_on_audit = false
 //! fail_on_unknown = false
 //! min_cvss = 7.0
+//! policy = "deps-watch.policy.toml"
 //! host_gap_ms = 50
 //! no_discover_mirrors = false
 //! no_proxy = "nexus.corp,10.0.0.0/8,.local"
@@ -56,6 +57,8 @@ pub struct Config {
     pub fail_on_sla: Option<bool>,
     /// Policy gate: fail when a finding's CVSS v3.1 base score is at/above this.
     pub min_cvss: Option<f64>,
+    /// Path to a policy matrix file (INFO/WARN/FAIL rules).
+    pub policy: Option<String>,
     pub host_gap_ms: Option<u64>,
     pub no_discover_mirrors: Option<bool>,
     /// Hosts that must stay off the egress proxy (comma/space separated).
@@ -90,6 +93,7 @@ struct Raw {
     sla: Option<String>,
     fail_on_sla: Option<bool>,
     min_cvss: Option<f64>,
+    policy: Option<String>,
     host_gap_ms: Option<u64>,
     no_discover_mirrors: Option<bool>,
     no_proxy: Option<String>,
@@ -127,6 +131,7 @@ impl Config {
             sla: raw.sla,
             fail_on_sla: raw.fail_on_sla,
             min_cvss: raw.min_cvss,
+            policy: raw.policy,
             host_gap_ms: raw.host_gap_ms,
             no_discover_mirrors: raw.no_discover_mirrors,
             no_proxy: raw.no_proxy,
@@ -156,7 +161,7 @@ mod tests {
     #[test]
     fn parses_known_fields() {
         let cfg = Config::parse(
-           "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nfail_on_severity = \"high\"\nfail_on_new = true\nfail_on_audit = false\nfail_on_unknown = true\nsla = \"critical=1,high=10\"\nfail_on_sla = true\nmin_cvss = 7.0\nhost_gap_ms = 50\nno_discover_mirrors = true\nno_proxy = \"nexus.corp,10.0.0.0/8\"\nresolve = [\"nexus.corp:443:10.0.0.5\"]\n[ecosystem_max_major]\ncargo = 2\nnpm = 5\n",
+           "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nfail_on_severity = \"high\"\nfail_on_new = true\nfail_on_audit = false\nfail_on_unknown = true\nsla = \"critical=1,high=10\"\nfail_on_sla = true\nmin_cvss = 7.0\npolicy = \"p.toml\"\nhost_gap_ms = 50\nno_discover_mirrors = true\nno_proxy = \"nexus.corp,10.0.0.0/8\"\nresolve = [\"nexus.corp:443:10.0.0.5\"]\n[ecosystem_max_major]\ncargo = 2\nnpm = 5\n",
         )
         .unwrap();
         assert_eq!(cfg.waivers.as_deref(), Some("w.toml"));
@@ -174,6 +179,7 @@ mod tests {
         assert_eq!(cfg.sla.as_deref(), Some("critical=1,high=10"));
         assert_eq!(cfg.fail_on_sla, Some(true));
         assert_eq!(cfg.min_cvss, Some(7.0));
+        assert_eq!(cfg.policy.as_deref(), Some("p.toml"));
         assert_eq!(cfg.host_gap_ms, Some(50));
         assert_eq!(cfg.no_discover_mirrors, Some(true));
         assert_eq!(cfg.no_proxy.as_deref(), Some("nexus.corp,10.0.0.0/8"));

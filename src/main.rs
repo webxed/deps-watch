@@ -90,6 +90,9 @@ OPTIONS
   --fail-on-sla        exit 4 when a finding is past its severity SLA
   --min-cvss N         exit 4 when a finding's CVSS v3.1 base score is >= N
                        (needs --security or --audit)
+  --policy FILE        policy matrix (info/warn/fail rules over severity, cvss,
+                       package/advisory globs); exit code per state
+                       (needs --security or --audit)
   --audit              consolidated audit: advisories, yanked/deprecated versions,
                        licenses (implies --security; metadata: cargo, npm, pypi)
                        network-bound: one metadata lookup per dependency
@@ -184,6 +187,7 @@ OPTION DEPENDENCIES
   --sla SPEC              needs --state and --security/--audit
   --fail-on-sla           needs --sla
   --min-cvss N            needs --security or --audit
+  --policy FILE           needs --security or --audit
   --deny-license LIST     needs --audit
   --fail-on-audit         needs --audit
   --changed-files FILE    reported by json, markdown and github formats
@@ -1957,6 +1961,7 @@ fn main() {
         "--max-age-days",
         "--sla",
         "--min-cvss",
+        "--policy",
         "--config",
         "--host-gap-ms",
         "--state",
@@ -2043,6 +2048,7 @@ fn main() {
     let mut sla_spec: Option<String> = None;
     let mut fail_on_sla = false;
     let mut min_cvss: Option<f64> = None;
+    let mut policy_file: Option<String> = None;
 
     let mut i = 0;
     while i < args.len() {
@@ -2233,6 +2239,13 @@ fn main() {
                     std::process::exit(2);
                 }
             },
+            "--policy" => match next_value(&args, &mut i) {
+                Some(v) => policy_file = Some(v.to_string()),
+                None => {
+                    eprintln!("hint: --policy expects a file");
+                    std::process::exit(2);
+                }
+            },
             "--metrics-file" => match next_value(&args, &mut i) {
                 Some(v) => metrics_file = Some(v.to_string()),
                 None => eprintln!("hint: --metrics-file expects a path; ignoring"),
@@ -2365,6 +2378,21 @@ fn main() {
     if min_cvss.is_none() {
         min_cvss = cfg.min_cvss;
     }
+    if policy_file.is_none() {
+        policy_file = cfg.policy.clone();
+    }
+    let policy = match policy_file
+        .as_deref()
+        .map(std::path::Path::new)
+        .map(deps_watch::policy::Policy::load)
+    {
+        None => None,
+        Some(Ok(p)) => Some(p),
+        Some(Err(e)) => {
+            eprintln!("error: --policy: {e}");
+            std::process::exit(2);
+        }
+    };
     let sla_days = match sla_spec.as_deref().map(deps_watch::sla::parse_spec) {
         None => None,
         Some(Ok(days)) => Some(days),
@@ -3061,6 +3089,27 @@ fn main() {
         violated
     };
 
+    // `--policy` is a state matrix: it reports its own exit code (0 for
+    // info/warn by default), so it is not folded into `policy_violation`.
+    let policy_exit: Option<u8> = match &policy {
+        Some(policy) if !security && !audit => {
+            eprintln!("hint: --policy has no effect without --security or --audit");
+            None
+        }
+        Some(policy) => {
+            let findings = deps_watch::delta::findings(&delta_report);
+            policy.evaluate(&findings).map(|(state, matched)| {
+                let code = policy.exit.for_state(state);
+                eprintln!(
+                    "policy: {matched} finding(s) matched state `{}` (exit {code})",
+                    state.as_str()
+                );
+                code
+            })
+        }
+        None => None,
+    };
+
     if output == "sarif" {
         println!(
             "{}",
@@ -3255,6 +3304,8 @@ fn main() {
             1
         } else if policy_violation {
             4
+        } else if let Some(code) = policy_exit {
+            i32::from(code)
         } else {
             0
         });

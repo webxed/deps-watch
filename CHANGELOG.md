@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.112.0 - 2026-12-12
+Policy matrix: `--policy FILE` turns the one-level severity gate into a small
+rules file with INFO/WARN/FAIL states, ANY/ALL aggregation and a per-state exit
+code.
+
+- Rules match on `severity` (floor), `cvss` (floor) and case-insensitive globs
+  (`*`, `?`) over `ecosystem`/`package`/`advisory`; all conditions in a rule
+  must hold. A bad file, state, severity or empty rule is a usage error (exit 2).
+- `mode = "any"` reports the worst state among matching findings; `mode = "all"`
+  reports the worst state among rules that match *every* finding.
+- `[exit]` maps each state to an exit code (`fail` = 4, `info`/`warn` = 0 by
+  default). Waived findings are excluded, like the other gates; without
+  `--security`/`--audit` the flag prints a hint and does nothing.
+- Config key `policy` names the default policy file.
+
 ## 1.111.0 - 2026-12-12
 CVSS v3.1 base scores and a numeric severity gate.
 

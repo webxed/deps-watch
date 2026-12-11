@@ -569,7 +569,7 @@ deps-watch
 | `--changelogs` | `--json` (or `--format json`) | Changelog text is a JSON report field |
 | `--transitive` | `--security` or `--audit` | It extends the advisory graph walk |
 | `--baseline`, `--waivers` | `--security` or `--audit` | They filter security findings |
-| `--fail-on-severity`, `--fail-on-unknown`, `--min-cvss` | `--security` or `--audit` | They gate security findings |
+| `--fail-on-severity`, `--fail-on-unknown`, `--min-cvss`, `--policy` | `--security` or `--audit` | They gate security findings |
 | `--fail-on-new` | `--baseline` | It gates new findings in the delta |
 | `--max-age-days`, `--adaptive-aging` | `--state` or `--incremental` | Aging needs stored finding history |
 | `--sla`, `--fail-on-sla` | `--state` (and `--security`/`--audit`) | Deadlines are measured from `first_seen` |
@@ -678,6 +678,7 @@ npm = 5
 | `--fail-on-unknown` | Exit 4 when `--security` leaves any check unknown or skipped (outage, timeout, truncated) |
 | `--fail-on-sla` | Exit 4 when a finding is past its severity SLA (needs `--sla`) |
 | `--min-cvss N` | Exit 4 when a finding's CVSS v3.1 base score is `>= N` (0–10; needs `--security`/`--audit`) |
+| `--policy FILE` | Policy matrix: INFO/WARN/FAIL rules over severity, CVSS and package/advisory globs, with ANY/ALL aggregation and a per-state exit code (needs `--security`/`--audit`; see [Policy matrix](#policy-matrix)) |
 | `--max-major N` | Exit 4 when more than N major updates are pending (per-ecosystem via `[ecosystem_max_major]`) |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
@@ -715,6 +716,45 @@ A bare `deps-watch` prints the help. An unknown option prints a hint and exits 2
 a missing option value prints a hint and keeps the default, so the rest of the
 command still runs.
 
+### Policy matrix
+
+`--policy FILE` replaces the one-level severity gate with a small rules file.
+Each rule maps a condition to a **state** (`info`, `warn` or `fail`), and the
+state carries an exit code (`fail` = 4 by default, `info`/`warn` = 0):
+
+```toml
+# deps-watch.policy.toml
+mode = "any"            # any (worst matching state) or all (rules that match every finding)
+
+[exit]
+info = 0
+warn = 0
+fail = 4
+
+[[rule]]
+state = "fail"
+severity = "critical"   # severity is a floor: matches critical and above
+
+[[rule]]
+state = "fail"
+cvss = 9.0              # CVSS v3.1 base score floor
+
+[[rule]]
+state = "warn"
+package = "openssl*"    # case-insensitive glob on the package name
+
+[[rule]]
+state = "info"
+severity = "moderate"
+```
+
+Within a rule every condition must hold (`severity`/`cvss` are floors,
+`ecosystem`/`package`/`advisory` are case-insensitive globs with `*` and `?`).
+`mode = "any"` reports the worst state among any matching finding; `all`
+reports the worst state among rules that match *every* finding. Waived findings
+are excluded, exactly like the other gates. A bad file or rule is a usage error
+(exit 2).
+
 ## Exit codes
 
 | Code | Meaning |
@@ -723,7 +763,7 @@ command still runs.
 | 1 | some lookups failed (registry or OSV) |
 | 2 | invalid usage / bad arguments |
 | 3 | `--max-time` deadline truncated the scan |
-| 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`), or `upgrade check` found drift/tampering |
+| 4 | policy violation (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major` / `--min-cvss`), or `upgrade check` found drift/tampering. `--policy` uses its own `[exit]` map (`fail` = 4 by default) |
 
 ## CI and pull requests
 

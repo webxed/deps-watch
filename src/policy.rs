@@ -55,6 +55,269 @@ pub fn cvss_violation(findings: &[Finding], min: f64) -> bool {
         .any(|finding| finding.cvss.is_some_and(|score| score >= min))
 }
 
+/// Case-insensitive glob match supporting `*` and `?`.
+pub fn glob_match(pattern: &str, text: &str) -> bool {
+    let p: Vec<char> = pattern.to_ascii_lowercase().chars().collect();
+    let t: Vec<char> = text.to_ascii_lowercase().chars().collect();
+    let (mut pi, mut ti) = (0usize, 0usize);
+    let mut star: Option<usize> = None;
+    let mut mark = 0usize;
+    while ti < t.len() {
+        if pi < p.len() && (p[pi] == '?' || p[pi] == t[ti]) {
+            pi += 1;
+            ti += 1;
+        } else if pi < p.len() && p[pi] == '*' {
+            star = Some(pi);
+            mark = ti;
+            pi += 1;
+        } else if let Some(s) = star {
+            pi = s + 1;
+            mark += 1;
+            ti = mark;
+        } else {
+            return false;
+        }
+    }
+    while pi < p.len() && p[pi] == '*' {
+        pi += 1;
+    }
+    pi == p.len()
+}
+
+/// Outcome level of a policy rule.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum State {
+    Info,
+    Warn,
+    Fail,
+}
+
+impl State {
+    pub fn parse(value: &str) -> Option<State> {
+        match value.trim().to_ascii_lowercase().as_str() {
+            "info" => Some(State::Info),
+            "warn" | "warning" => Some(State::Warn),
+            "fail" | "error" => Some(State::Fail),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            State::Info => "info",
+            State::Warn => "warn",
+            State::Fail => "fail",
+        }
+    }
+}
+
+/// How rule matches combine into one report outcome.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Mode {
+    /// Worst state among any rule that matches any finding.
+    #[default]
+    Any,
+    /// Worst state among rules that match *every* finding.
+    All,
+}
+
+/// Exit code per policy state.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ExitCodes {
+    pub info: u8,
+    pub warn: u8,
+    pub fail: u8,
+}
+
+impl Default for ExitCodes {
+    fn default() -> Self {
+        ExitCodes {
+            info: 0,
+            warn: 0,
+            fail: 4,
+        }
+    }
+}
+
+impl ExitCodes {
+    pub fn for_state(self, state: State) -> u8 {
+        match state {
+            State::Info => self.info,
+            State::Warn => self.warn,
+            State::Fail => self.fail,
+        }
+    }
+}
+
+/// One policy rule: a state plus conditions (all conditions must hold).
+#[derive(Debug, Clone)]
+pub struct Rule {
+    pub state: State,
+    pub severity: Option<Severity>,
+    pub cvss: Option<f64>,
+    pub ecosystem: Option<String>,
+    pub package: Option<String>,
+    pub advisory: Option<String>,
+}
+
+impl Rule {
+    fn matches(&self, finding: &Finding) -> bool {
+        fn glob(pat: &Option<String>, text: &str) -> bool {
+            match pat {
+                None => true,
+                Some(p) => glob_match(p, text),
+            }
+        }
+        if let Some(threshold) = self.severity {
+            match finding.severity.as_deref().and_then(Severity::parse) {
+                Some(sev) if sev >= threshold => {}
+                _ => return false,
+            }
+        }
+        if let Some(min) = self.cvss {
+            match finding.cvss {
+                Some(score) if score >= min => {}
+                _ => return false,
+            }
+        }
+        glob(&self.ecosystem, finding.ecosystem)
+            && glob(&self.package, &finding.package)
+            && glob(&self.advisory, &finding.advisory)
+    }
+}
+
+/// A parsed policy file: rules, aggregation mode and exit-code map.
+#[derive(Debug, Clone)]
+pub struct Policy {
+    pub mode: Mode,
+    pub exit: ExitCodes,
+    pub rules: Vec<Rule>,
+}
+
+impl Policy {
+    pub fn load(path: &std::path::Path) -> Result<Self, String> {
+        let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        Self::parse(&text)
+    }
+
+    pub fn parse(text: &str) -> Result<Self, String> {
+        #[derive(serde::Deserialize)]
+        struct RawExit {
+            info: Option<u8>,
+            warn: Option<u8>,
+            fail: Option<u8>,
+        }
+        #[derive(serde::Deserialize)]
+        struct RawRule {
+            state: String,
+            severity: Option<String>,
+            cvss: Option<f64>,
+            ecosystem: Option<String>,
+            package: Option<String>,
+            advisory: Option<String>,
+        }
+        #[derive(serde::Deserialize)]
+        struct Raw {
+            #[serde(default)]
+            mode: Option<String>,
+            #[serde(default)]
+            exit: Option<RawExit>,
+            #[serde(default)]
+            rule: Vec<RawRule>,
+        }
+
+        let raw: Raw = toml::from_str(text).map_err(|e| format!("policy toml: {e}"))?;
+        let mode = match raw.mode.as_deref() {
+            None => Mode::Any,
+            Some("any") => Mode::Any,
+            Some("all") => Mode::All,
+            Some(other) => {
+                return Err(format!("policy mode must be `any` or `all`, got `{other}`"));
+            }
+        };
+        let mut exit = ExitCodes::default();
+        if let Some(e) = raw.exit {
+            exit.info = e.info.unwrap_or(exit.info);
+            exit.warn = e.warn.unwrap_or(exit.warn);
+            exit.fail = e.fail.unwrap_or(exit.fail);
+        }
+        let mut rules = Vec::with_capacity(raw.rule.len());
+        for (i, r) in raw.rule.into_iter().enumerate() {
+            let at = i + 1;
+            let state = State::parse(&r.state)
+                .ok_or_else(|| format!("rule {at}: state must be info|warn|fail"))?;
+            let severity = match r.severity.as_deref() {
+                None => None,
+                Some(s) => Some(Severity::parse(s).ok_or_else(|| {
+                    format!("rule {at}: severity must be low|moderate|high|critical")
+                })?),
+            };
+            if let Some(c) = r.cvss
+                && !(0.0..=10.0).contains(&c)
+            {
+                return Err(format!("rule {at}: cvss must be 0-10"));
+            }
+            if r.severity.is_none()
+                && r.cvss.is_none()
+                && r.ecosystem.is_none()
+                && r.package.is_none()
+                && r.advisory.is_none()
+            {
+                return Err(format!("rule {at}: needs at least one condition"));
+            }
+            rules.push(Rule {
+                state,
+                severity,
+                cvss: r.cvss,
+                ecosystem: r.ecosystem,
+                package: r.package,
+                advisory: r.advisory,
+            });
+        }
+        Ok(Policy { mode, exit, rules })
+    }
+
+    /// Evaluate the rules over `findings`.
+    ///
+    /// Returns the outcome state and the number of findings it accounts for, or
+    /// `None` when nothing matched. `Any` reports the worst state any matched
+    /// finding produced; `All` reports the worst state among rules that match
+    /// *every* finding (requires at least one finding).
+    pub fn evaluate(&self, findings: &[Finding]) -> Option<(State, usize)> {
+        if findings.is_empty() || self.rules.is_empty() {
+            return None;
+        }
+        match self.mode {
+            Mode::Any => {
+                let mut worst: Option<State> = None;
+                let mut matched = 0usize;
+                for finding in findings {
+                    let mut own: Option<State> = None;
+                    for rule in &self.rules {
+                        if rule.matches(finding) {
+                            own = own.max(Some(rule.state));
+                        }
+                    }
+                    if own.is_some() {
+                        matched += 1;
+                        worst = worst.max(own);
+                    }
+                }
+                worst.map(|state| (state, matched))
+            }
+            Mode::All => {
+                let mut worst: Option<State> = None;
+                for rule in &self.rules {
+                    if findings.iter().all(|f| rule.matches(f)) {
+                        worst = worst.max(Some(rule.state));
+                    }
+                }
+                worst.map(|state| (state, findings.len()))
+            }
+        }
+    }
+}
+
 /// Count outdated dependencies with a pending major update.
 pub fn pending_majors(report: &crate::scan::Report) -> usize {
     report
@@ -178,6 +441,109 @@ mod tests {
     fn unscored_findings_never_trip_the_cvss_gate() {
         let findings = [scored(None)];
         assert!(!cvss_violation(&findings, 0.0));
+    }
+
+    #[test]
+    fn glob_matches_star_and_question() {
+        assert!(glob_match("openssl*", "openssl-sys"));
+        assert!(glob_match("*sys", "openssl-sys"));
+        assert!(glob_match("OPENSSL*", "openssl"));
+        assert!(glob_match("fo?", "foo"));
+        assert!(glob_match("*", "anything"));
+        assert!(!glob_match("openssl", "openssl-sys"));
+        assert!(!glob_match("bar*", "foo"));
+    }
+
+    fn policy_finding(package: &str, severity: Option<&str>, cvss: Option<f64>) -> Finding {
+        Finding {
+            fingerprint: format!("cargo:{package}:GHSA-a"),
+            ecosystem: "cargo",
+            package: package.to_string(),
+            advisory: "GHSA-a".to_string(),
+            severity: severity.map(String::from),
+            cvss,
+            summary: "s".to_string(),
+        }
+    }
+
+    fn policy(text: &str) -> Policy {
+        Policy::parse(text).expect("policy parses")
+    }
+
+    #[test]
+    fn policy_maps_severity_to_a_state() {
+        let p = policy("[[rule]]\nstate = \"warn\"\nseverity = \"high\"\n");
+        let findings = [policy_finding("a", Some("high"), None)];
+        assert_eq!(p.evaluate(&findings), Some((State::Warn, 1)));
+    }
+
+    #[test]
+    fn policy_any_picks_the_worst_state() {
+        let p = policy(
+            "[[rule]]\nstate = \"warn\"\nseverity = \"moderate\"\n\n[[rule]]\nstate = \"fail\"\nseverity = \"critical\"\n",
+        );
+        let findings = [
+            policy_finding("a", Some("moderate"), None),
+            policy_finding("b", Some("critical"), None),
+        ];
+        assert_eq!(p.evaluate(&findings), Some((State::Fail, 2)));
+    }
+
+    #[test]
+    fn policy_all_needs_every_finding_to_match() {
+        let p = policy("mode = \"all\"\n[[rule]]\nstate = \"fail\"\nseverity = \"high\"\n");
+        let mixed = [
+            policy_finding("a", Some("high"), None),
+            policy_finding("b", Some("low"), None),
+        ];
+        assert_eq!(p.evaluate(&mixed), None);
+        let all_high = [
+            policy_finding("a", Some("high"), None),
+            policy_finding("b", Some("critical"), None),
+        ];
+        assert_eq!(p.evaluate(&all_high), Some((State::Fail, 2)));
+    }
+
+    #[test]
+    fn policy_conditions_combine_and_glob_on_package() {
+        let p = policy("[[rule]]\nstate = \"fail\"\npackage = \"openssl*\"\ncvss = 7.0\n");
+        let hit = [policy_finding("openssl-sys", Some("low"), Some(7.5))];
+        assert_eq!(p.evaluate(&hit), Some((State::Fail, 1)));
+        // CVSS too low, or package not matching, -> no outcome.
+        assert_eq!(
+            p.evaluate(&[policy_finding("openssl-sys", None, Some(5.0))]),
+            None
+        );
+        assert_eq!(
+            p.evaluate(&[policy_finding("other", None, Some(9.0))]),
+            None
+        );
+    }
+
+    #[test]
+    fn policy_exit_codes_and_defaults() {
+        let p = policy("[exit]\nfail = 7\n[[rule]]\nstate = \"fail\"\nseverity = \"low\"\n");
+        assert_eq!(p.exit.for_state(State::Fail), 7);
+        assert_eq!(p.exit.for_state(State::Warn), 0);
+        assert_eq!(p.exit.for_state(State::Info), 0);
+    }
+
+    #[test]
+    fn policy_rejects_bad_input() {
+        assert!(Policy::parse("[[rule]]\nstate = \"nope\"\nseverity = \"high\"\n").is_err());
+        assert!(Policy::parse("[[rule]]\nstate = \"fail\"\n").is_err());
+        assert!(Policy::parse("[[rule]]\nstate = \"fail\"\ncvss = 42\n").is_err());
+        assert!(Policy::parse("mode = \"some\"\n").is_err());
+    }
+
+    #[test]
+    fn empty_policy_or_findings_never_match() {
+        let p = policy("[[rule]]\nstate = \"fail\"\nseverity = \"low\"\n");
+        assert_eq!(p.evaluate(&[]), None);
+        assert_eq!(
+            policy("").evaluate(&[policy_finding("a", Some("high"), None)]),
+            None
+        );
     }
 
     fn report_with(bumps: &[crate::model::Bump]) -> crate::scan::Report {

@@ -543,6 +543,7 @@ npm = 5
 | `--fail-on-unknown` | Выход 4, если `--security` оставил проверку unknown или skipped (сбой, таймаут, усечение) |
 | `--fail-on-sla` | Выход 4, если находка просрочила свой SLA (нужен `--sla`) |
 | `--min-cvss N` | Выход 4, если CVSS v3.1 base score находки `>= N` (0–10; нужен `--security`/`--audit`) |
+| `--policy FILE` | Матрица policy: правила INFO/WARN/FAIL по severity, CVSS и glob'ам package/advisory, агрегация ANY/ALL и exit-код на состояние (нужен `--security`/`--audit`) |
 | `--max-major N` | Выход 4, если ожидается больше N major-обновлений (по экосистемам — `[ecosystem_max_major]`) |
 | `--config FILE` | Значения по умолчанию из `.deps-watch.toml` |
 | `--host-gap-ms N` | Минимальный интервал между запросами к одному хосту (20; 0 — выкл.) |
@@ -616,7 +617,7 @@ deps-watch pr-check hardhat --offline --json
 | 1 | часть запросов не удалась (реестр или OSV) |
 | 2 | неверные аргументы |
 | 3 | сработал дедлайн `--max-time` |
-| 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major`) или `upgrade check` нашёл drift/подмену |
+| 4 | нарушение политики (`--fail-on-new` / `--fail-on-severity` / `--fail-on-audit` / `--max-major` / `--min-cvss`), либо `upgrade check` нашёл drift/подмену. `--policy` берёт код из своего `[exit]` (`fail` = 4 по умолчанию) |
 
 ## CI и pull request
 

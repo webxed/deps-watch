@@ -100,6 +100,42 @@ fn replay_scans_without_network() {
 }
 
 #[test]
+fn policy_flag_errors_on_a_missing_file() {
+    let dir = tmp_project();
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--security",
+        "--offline",
+        "--policy",
+        "/definitely/not/a/policy.toml",
+    ]);
+    assert_eq!(out.status.code(), Some(2));
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    assert!(stderr.contains("--policy"), "{stderr}");
+}
+
+#[test]
+fn policy_file_with_no_findings_exits_zero() {
+    let dir = tmp_project();
+    let policy = dir.join("policy.toml");
+    std::fs::write(&policy, "[[rule]]\nstate = \"fail\"\nseverity = \"low\"\n").unwrap();
+    let out = run(&[
+        dir.to_str().unwrap(),
+        "--security",
+        "--offline",
+        "--policy",
+        policy.to_str().unwrap(),
+    ]);
+    assert_eq!(
+        out.status.code(),
+        Some(0),
+        "{}{}",
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
+
+#[test]
 fn cache_export_and_import_round_trip() {
     let src = cache_dir("cache-src");
     std::fs::write(
