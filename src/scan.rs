@@ -1909,6 +1909,10 @@ mod tests {
         assert_eq!(j["security"][0]["indirect"], true);
         assert_eq!(j["security"][0]["usage"], serde_json::Value::Null);
         assert_eq!(j["security"][0]["vulns"][0]["id"], "RUSTSEC-1");
+        assert_eq!(
+            j["security"][0]["vulns"][0]["fingerprint"], "cargo:y:RUSTSEC-1",
+            "the stable finding id ships with every advisory"
+        );
 
         let t = to_text(&report);
         assert!(t.contains("security errors: 1"));

@@ -190,8 +190,12 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["id", "summary", "aliases", "severity"],
+              "required": ["fingerprint", "id", "summary", "aliases", "severity"],
               "properties": {
+                "fingerprint": {
+                  "type": "string",
+                  "description": "Stable finding id: ecosystem + package + canonical advisory (CVE when present). Version-independent and used by --baseline, waivers and SARIF"
+                },
                 "id": { "type": "string", "description": "Advisory id (GHSA/RUSTSEC/PYSEC/CVE…)" },
                 "summary": { "type": "string" },
                 "aliases": { "type": "array", "items": { "type": "string" } },

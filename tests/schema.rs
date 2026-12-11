@@ -194,7 +194,10 @@ fn emitted_report_matches_schema() {
         "waiver_reason": "test",
         "path": ["demo"],
         "paths": [["demo"]],
-        "vulns": [{ "id": "GHSA-a", "summary": "s", "aliases": [], "severity": null }]
+        "vulns": [{
+            "fingerprint": "cargo:demo:GHSA-a",
+            "id": "GHSA-a", "summary": "s", "aliases": [], "severity": null
+        }]
     }]);
 
     let root = schema();
@@ -284,4 +287,53 @@ fn combinators_and_length_are_enforced() {
     let min = json!({ "type": "string", "minLength": 3 });
     assert!(validate(&json!("ab"), &min, &min, "$").is_err());
     assert!(validate(&json!("abc"), &min, &min, "$").is_ok());
+}
+
+#[test]
+fn emitted_vuln_shape_satisfies_schema_and_carries_a_finding_id() {
+    use deps_watch::model::{Risk, SecurityFinding, Vuln};
+    use deps_watch::scan::Report;
+
+    let report = Report {
+        project: "/p".to_string(),
+        total: 1,
+        outdated: Vec::new(),
+        security: vec![SecurityFinding {
+            ecosystem: "cargo",
+            name: "demo".to_string(),
+            current: "1.0.0".to_string(),
+            indirect: false,
+            dev: Some(false),
+            usage: None,
+            path: Vec::new(),
+            paths: Vec::new(),
+            risk: Risk::default(),
+            provenance: None,
+            vulns: vec![Vuln {
+                id: "GHSA-aaaa".to_string(),
+                summary: "s".to_string(),
+                aliases: vec!["CVE-2024-1".to_string()],
+                severity: Some("high".to_string()),
+                fixed: None,
+                published: None,
+            }],
+        }],
+        errors: 0,
+        lookup_errors: Vec::new(),
+        security_errors: 0,
+        security_summary: None,
+        timed_out: false,
+        unused: Vec::new(),
+        usage_complete: true,
+        audit: None,
+        dependabot: None,
+    };
+
+    let value = scan::to_json(&report);
+    let root = schema();
+    validate(&value, &root, &root, "$").expect("the real vuln shape must satisfy the schema");
+    assert_eq!(
+        value["security"][0]["vulns"][0]["fingerprint"], "cargo:demo:CVE-2024-1",
+        "identity is the CVE alias, not the GHSA id"
+    );
 }

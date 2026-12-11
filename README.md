@@ -1016,7 +1016,12 @@ binary, so it always matches the version that printed it.
 current version. OSV aggregates RustSec (`RUSTSEC-*`), GitHub advisories
 (`GHSA-*`), CVEs and the native feeds of the other ecosystems, so one endpoint
 covers all nine registries. Findings appear under `security` in the JSON
-(`id`, `summary`, `aliases`, `severity`), deduplicated across sources. With
+(`id`, `summary`, `aliases`, `severity`), deduplicated across sources. Each
+advisory also carries `fingerprint`, the stable finding id
+(`cargo:lodash:CVE-2020-8203`): ecosystem + package + canonical advisory (CVE
+when the feed lists one), independent of the package version. `--baseline`,
+waivers and SARIF `partialFingerprints` all use it, so a finding keeps its
+identity across runs and upgrades. With
 `--transitive` the whole lockfile graph is checked; such findings carry
 `"indirect": true` and are marked `(transitive)` in the text report. Failed OSV
 lookups are counted in `security_errors` — an OSV outage never looks like

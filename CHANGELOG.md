@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.109.0 - 2026-12-11
+The finding identity is part of the contract: every advisory in the JSON now
+declares the `fingerprint` the rest of the tool already used, and the schema
+accepts it.
+
+- `security[].vulns[].fingerprint` is documented and required in
+  `report.schema.json`; before this, a real report with advisories violated its
+  own schema (`additionalProperties: false`).
+- The value is the stable finding id — `ecosystem:package:advisory`, advisory
+  canonicalised to a CVE/RUSTSEC alias — shared with `--baseline`, waivers and
+  SARIF `partialFingerprints`.
+- A contract test now validates the real `security`/`vulns` shape against the
+  schema, so this drift cannot come back.
+
 ## 1.108.0 - 2026-12-11
 `pr-check` stops guessing and `purl` gets the last normalisation details right.
 

@@ -862,7 +862,9 @@ DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` �
 зависимости. OSV агрегирует RustSec (`RUSTSEC-*`), GitHub-адвайзори (`GHSA-*`),
 CVE и родные фиды остальных экосистем — один эндпоинт покрывает все девять
 реестров. Найденное попадает в JSON в раздел `security` (`id`, `summary`,
-`aliases`, `severity`) с дедупликацией по источникам. С `--transitive`
+`aliases`, `severity`, `fingerprint`) с дедупликацией по источникам.
+`fingerprint` — стабильный id находки (`cargo:lodash:CVE-2020-8203`), не
+зависящий от версии; его же используют `--baseline`, waivers и SARIF. С `--transitive`
 проверяется весь граф lockfile; такие находки помечаются `"indirect": true` и
 `(transitive)` в тексте. Ошибки OSV считаются в `security_errors` — сбой OSV
 никогда не выглядит как «уязвимостей нет».
