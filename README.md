@@ -10,7 +10,7 @@
 [![crates.io](https://img.shields.io/crates/v/deps-watch.svg)](https://crates.io/crates/deps-watch)
 [![downloads](https://img.shields.io/crates/d/deps-watch.svg)](https://crates.io/crates/deps-watch)
 [![license](https://img.shields.io/crates/l/deps-watch.svg)](LICENSE)
-![binary size](https://img.shields.io/badge/binary-5.7%20MB-informational)
+![binary size](https://img.shields.io/badge/binary-6%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
 
@@ -28,6 +28,41 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
   <a href="https://rustacean.net"><img src="assets/ferris-orig.svg" alt="Ferris the crab" height="26"></a>
 </p>
 
+## Contents and glossary
+
+Every section with the question it answers. Humans can jump from here; agents
+can read the [machine navigation](#machine-navigation) index instead. CLI flags
+live in [Options](#options); subcommands are listed in the machine index.
+
+| Section | What it answers |
+|---|---|
+| [Why](#why) | Why this exists, and how it differs from Renovate/Dependabot |
+| [Small and fast](#small-and-fast) | Binary size, runtime model and measured scan speed |
+| [Where it fits](#where-it-fits) | Side-by-side comparison with other tools |
+| [New since 0.x](#new-since-0x) | What the 1.x line added |
+| [Architecture](#architecture) | Modules, scan pipeline and the network stack |
+| [Install](#install) | crates.io, prebuilt archive, source, self-checks |
+| [Demo](#demo) | Reproducible scans of six public repositories |
+| [Security snapshot of the demo portfolio](#security-snapshot-of-the-demo-portfolio-2026-12-11) | Advisories found across the demos |
+| [Usage](#usage) | Copy-paste recipes for every mode |
+| [Pull-request readiness](#pull-request-readiness) | `pr-check`: would a PR be welcome |
+| [Options](#options) | Every flag, grouped, with what it requires |
+| [Exit codes](#exit-codes) | 0/1/2/3/4 and what to gate on in CI |
+| [CI and pull requests](#ci-and-pull-requests) | Baselines, waivers, SARIF, annotations |
+| [MCP](#mcp) | Server tools, resources, prompts, client config |
+| [Ecosystems](#ecosystems) | Which manifests and lockfiles are read |
+| [Security](#security) | OSV advisories, the transitive graph, fail gates |
+| [Usage map](#usage-map) | `--usage`: references, unused deps, impact |
+| [Portfolio](#portfolio) | Many projects in one run |
+| [Incremental runs](#incremental-runs) | `--state`, fingerprints, reuse |
+| [Proxies and registry mirrors](#proxies-and-registry-mirrors) | Proxies, DNS, Nexus, corporate CAs |
+| [JSON schema and cache](#json-schema-and-cache) | Report schema and cache bundles |
+| [Upgrade knowledge](#upgrade-knowledge) | `upgrade` packages for agents |
+| [Design](#design) | Principles the tool refuses to break |
+| [Machine navigation](#machine-navigation) | Anchors and a parseable index for agents |
+| [Authors](#authors) / [Acknowledgements](#acknowledgements) | Who made it and what it stands on |
+| [Branding](#branding) / [License](#license) | Logo, colours, MIT |
+
 ## Why
 
 Renovate/Dependabot detect and update dependencies through git (clone, branch,
@@ -35,15 +70,40 @@ PR) and live in CI. `deps-watch` is the opposite: a small local tool that reads
 the project's manifests, asks public registries for the latest version of each
 direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
 
-**5.7 MB, no git, no daemon, no account.** One binary answers the question a
+**≈6 MB, no git, no daemon, no account.** One binary answers the question a
 human or an agent asks before touching anything: *what is old, what is
 vulnerable, and what should I upgrade first?*
+
+## Small and fast
+
+| Dimension | Fact |
+|---|---|
+| Binary | 6.2 MB (5.9 MiB) release build on x86_64-pc-windows-msvc; Linux and macOS builds are in the same range |
+| Runtime | none — no JVM, Node, Python, daemon or database to install |
+| Concurrency | no `tokio`, no `reqwest`: hand-rolled HTTP over `rustls`, per-host keep-alive, single-flight de-duplication, batch planning |
+| Safety | `#![forbid(unsafe_code)]` |
+| Inputs | manifests and lockfiles only; it never runs git |
+| Payloads | one bounded response body at a time (`DEPS_WATCH_MAX_BODY_BYTES`, 1–512 MiB) |
+
+Measured on a checkout of `microsoft/PowerToys` (102 direct dependencies,
+2026-12-11):
+
+| Run | Wall time |
+|---|---|
+| local parsing only (`--offline`, empty cache) | 0.13 s |
+| warm HTTP cache | 0.13 s |
+| cold cache, network-bound | 4.3 s |
+
+Across a tree with 1,639 dependencies (a checkout that also holds the demo
+clones): 0.9 s to parse, 2.0 s with a warm cache, 87 s from a cold cache.
+Registry latency is the floor, not the tool; `--cache-ttl`, `--state` and
+`--incremental` keep it out of repeat runs.
 
 ## Where it fits
 
 | | Git needed | Ecosystems | Outdated + advisories together | Machine-readable | Agent-native | Single binary |
 |---|---|---|---|---|---|---|
-| **deps-watch** | no | 9 | yes | JSON, SARIF, CycloneDX, OpenVEX, JUnit | MCP server + `skill` | **5.7 MB** |
+| **deps-watch** | no | 9 | yes | JSON, SARIF, CycloneDX, OpenVEX, JUnit | MCP server + `skill` | **≈6 MB** |
 | Dependabot | yes (PRs) | GitHub-supported | only within its update PRs | via GitHub API | no | no |
 | Renovate | yes (PRs) | many | only within its update PRs | via its own config | no | no |
 | OSV-Scanner | optional | many lockfiles | advisories only | JSON, SARIF | no | yes |
@@ -1485,6 +1545,64 @@ small and are not part of the project's own mark.
 
 The mark reads "9 ecosystems → one output": three source dots converge into the
 accent `>` (the report). Ink `#2b2b2b`, accent `#e8890c`.
+
+## Machine navigation
+
+Humans start at [Contents and glossary](#contents-and-glossary). Agents can read
+the block below instead: it is a stable index of this file, fenced as YAML
+between `<!-- nav:start -->` and `<!-- nav:end -->`. Anchors follow GitHub's slug
+rules and are kept stable, so a parser can jump to a section without searching
+the prose.
+
+The CLI offers four machine surfaces that never drift from the code:
+`deps-watch --help` (every flag), `deps-watch schema` (the report JSON Schema),
+`deps-watch pr-check --schema` (the verdict Schema) and `deps-watch skill` (agent
+instructions). An MCP client gets the same inventory from `tools/list`,
+`resources/list` and `prompts/list`.
+
+<!-- nav:start -->
+```yaml
+version: 1
+file: README.md
+sections:
+  "#why": "problem; vs Renovate/Dependabot; no git"
+  "#small-and-fast": "binary size; runtime; measured speed"
+  "#where-it-fits": "comparison table"
+  "#new-since-0x": "1.x changes"
+  "#architecture": "modules; pipeline; network stack"
+  "#install": "crates.io; prebuilt; from source"
+  "#demo": "six public repositories"
+  "#security-snapshot-of-the-demo-portfolio-2026-12-11": "advisories across the demos"
+  "#usage": "copy-paste recipes"
+  "#pull-request-readiness": "pr-check verdicts"
+  "#options": "every flag"
+  "#exit-codes": "0/1/2/3/4 semantics"
+  "#ci-and-pull-requests": "gates; SARIF; annotations"
+  "#mcp": "tools; resources; prompts; client config"
+  "#ecosystems": "manifests; lockfiles"
+  "#security": "OSV; transitive graph; gates"
+  "#usage-map": "references; unused; impact"
+  "#portfolio": "many projects"
+  "#incremental-runs": "state; fingerprints; reuse"
+  "#proxies-and-registry-mirrors": "proxy; DNS; Nexus; CA"
+  "#json-schema-and-cache": "schema; cache bundles"
+  "#upgrade-knowledge": "upgrade packages"
+  "#design": "principles"
+  "#machine-navigation": "this index"
+  "#authors": "maintainers"
+  "#acknowledgements": "credits"
+  "#branding": "logo; colours"
+  "#license": "MIT"
+cli:
+  default: "scan [project]"
+  commands: [pr-check, cache, config, plan, watch, upgrade, mcp, mcp-config, skill, schema]
+  flags: "deps-watch --help"
+  schemas:
+    report: "deps-watch schema"
+    pr-check: "deps-watch pr-check --schema"
+  agent: "deps-watch skill"
+```
+<!-- nav:end -->
 
 ## License
 
