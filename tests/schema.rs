@@ -337,3 +337,32 @@ fn emitted_vuln_shape_satisfies_schema_and_carries_a_finding_id() {
         "identity is the CVE alias, not the GHSA id"
     );
 }
+
+#[test]
+fn sla_block_matches_schema() {
+    use deps_watch::sla;
+
+    let days = sla::defaults();
+    let now = 1_700_000_000u64;
+    let breaches = vec![sla::Breach {
+        fingerprint: "cargo:demo:CVE-2024-1".to_string(),
+        package: "demo".to_string(),
+        advisory: "CVE-2024-1".to_string(),
+        severity: Some("critical".to_string()),
+        age_days: 9,
+        sla_days: 7,
+        due_in_days: -2,
+        first_seen: now - 9 * 86_400,
+        last_seen: now,
+    }];
+    let value = json!({
+        "project": "p", "total": 0, "errors": 0, "lookup_errors": [], "security_errors": 0,
+        "timed_out": false, "outdated": [], "security": [], "unused": [],
+        "usage_complete": true, "security_summary": null, "audit": null,
+        "sla": sla::to_json(&days, &breaches, now),
+    });
+    let root = schema();
+    validate(&value, &root, &root, "$").expect("sla block must satisfy the schema");
+    assert_eq!(value["sla"]["count"], 1);
+    assert_eq!(value["sla"]["days"]["critical"], 7);
+}

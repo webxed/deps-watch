@@ -572,6 +572,7 @@ deps-watch
 | `--fail-on-severity`, `--fail-on-unknown` | `--security` or `--audit` | They gate security findings |
 | `--fail-on-new` | `--baseline` | It gates new findings in the delta |
 | `--max-age-days`, `--adaptive-aging` | `--state` or `--incremental` | Aging needs stored finding history |
+| `--sla`, `--fail-on-sla` | `--state` (and `--security`/`--audit`) | Deadlines are measured from `first_seen` |
 | `--deny-license`, `--fail-on-audit` | `--audit` | License findings come from the audit |
 | `--changed-files` | `--json`, `--format markdown` or `--format github` | Other formats do not show it |
 | `--metrics-label`, `--metrics-format` | `--metrics-file` or `--metrics-push` | They configure a metrics sink |
@@ -669,11 +670,13 @@ npm = 5
 | `--waivers FILE` | Suppress waived fingerprints from the delta and `--fail-on-*` gates; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
+| `--sla SPEC` | Per-severity SLA in days, e.g. `critical=7,high=30,moderate=90,low=180` (needs `--state`); reported as `sla{}` |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--changed-files FILE` | Manifests changed in this PR (newline- or NUL-separated, as from `git diff --name-only`); named in `markdown`, `github` and `json`. `-` reads stdin |
 | `--fail-on-new` | Exit 4 when `--baseline` reports new findings |
 | `--fail-on-severity L` | Exit 4 when a finding is at/above `low`/`moderate`/`high`/`critical` |
 | `--fail-on-unknown` | Exit 4 when `--security` leaves any check unknown or skipped (outage, timeout, truncated) |
+| `--fail-on-sla` | Exit 4 when a finding is past its severity SLA (needs `--sla`) |
 | `--max-major N` | Exit 4 when more than N major updates are pending (per-ecosystem via `[ecosystem_max_major]`) |
 | `--config FILE` | Read defaults from `.deps-watch.toml` |
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |

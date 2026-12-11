@@ -84,6 +84,10 @@ OPTIONS
                        (Actions annotations), junit (JUnit XML), openvex (VEX)
   --max-age-days N     flag findings older than N days (needs --state)
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
+  --sla SPEC           per-severity SLA, e.g. critical=7,high=30,moderate=90,low=180
+                       (needs --state); reported as `sla{}` and checked by
+                       --fail-on-sla
+  --fail-on-sla        exit 4 when a finding is past its severity SLA
   --audit              consolidated audit: advisories, yanked/deprecated versions,
                        licenses (implies --security; metadata: cargo, npm, pypi)
                        network-bound: one metadata lookup per dependency
@@ -175,6 +179,8 @@ OPTION DEPENDENCIES
   --waivers FILE          needs --security or --audit
   --max-age-days N        needs --state or --incremental
   --adaptive-aging        needs --state or --incremental
+  --sla SPEC              needs --state and --security/--audit
+  --fail-on-sla           needs --sla
   --deny-license LIST     needs --audit
   --fail-on-audit         needs --audit
   --changed-files FILE    reported by json, markdown and github formats
@@ -1946,6 +1952,7 @@ fn main() {
         "--sbom-diff",
         "--format",
         "--max-age-days",
+        "--sla",
         "--config",
         "--host-gap-ms",
         "--state",
@@ -2029,6 +2036,8 @@ fn main() {
     let mut production_only = false;
     let mut respect_dependabot = false;
     let mut max_major: Option<usize> = None;
+    let mut sla_spec: Option<String> = None;
+    let mut fail_on_sla = false;
 
     let mut i = 0;
     while i < args.len() {
@@ -2201,6 +2210,11 @@ fn main() {
             "--fail-on-new" => fail_on_new = true,
             "--fail-on-audit" => fail_on_audit = true,
             "--fail-on-unknown" => fail_on_unknown = true,
+            "--fail-on-sla" => fail_on_sla = true,
+            "--sla" => match next_value(&args, &mut i) {
+                Some(v) => sla_spec = Some(v.to_string()),
+                None => eprintln!("hint: --sla expects critical=7,high=30,...; ignoring"),
+            },
             "--metrics-file" => match next_value(&args, &mut i) {
                 Some(v) => metrics_file = Some(v.to_string()),
                 None => eprintln!("hint: --metrics-file expects a path; ignoring"),
@@ -2324,6 +2338,20 @@ fn main() {
     if !fail_on_unknown {
         fail_on_unknown = cfg.fail_on_unknown.unwrap_or(false);
     }
+    if sla_spec.is_none() {
+        sla_spec = cfg.sla.clone();
+    }
+    if !fail_on_sla {
+        fail_on_sla = cfg.fail_on_sla.unwrap_or(false);
+    }
+    let sla_days = match sla_spec.as_deref().map(deps_watch::sla::parse_spec) {
+        None => None,
+        Some(Ok(days)) => Some(days),
+        Some(Err(e)) => {
+            eprintln!("error: --sla: {e}");
+            std::process::exit(2);
+        }
+    };
     if fail_on_audit && !audit {
         eprintln!("hint: --fail-on-audit has no effect without --audit");
     }
@@ -2766,9 +2794,11 @@ fn main() {
     // `--adaptive-aging` swaps the fixed threshold for a per-project time-to-fix
     // learned from findings this project has already resolved.
     let mut aging: Option<serde_json::Value> = None;
-    if max_age_days.is_some() || adaptive_aging {
+    let mut sla: Option<serde_json::Value> = None;
+    let mut sla_breached = 0usize;
+    if max_age_days.is_some() || adaptive_aging || sla_days.is_some() {
         if !security && !audit {
-            eprintln!("hint: aging flags have no effect without --security or --audit");
+            eprintln!("hint: aging and SLA need --security or --audit");
         }
         match state.as_ref() {
             Some(st) => {
@@ -2793,6 +2823,11 @@ fn main() {
                 let complete = security && report.security_errors == 0 && !report.timed_out;
                 let project_key = report.project.clone();
                 let seen = st.touch_project_with_severities(&project_key, &items, now, complete);
+                if let Some(days) = &sla_days {
+                    let breaches = deps_watch::sla::breaches(&findings, &seen, days, now);
+                    sla_breached = breaches.len();
+                    sla = Some(deps_watch::sla::to_json(days, &breaches, now));
+                }
                 let learned = st.cadence_days(&project_key);
                 let learned_by_severity = st.severity_cadences(&project_key);
                 let resolved = st.resolved_samples(&project_key);
@@ -2867,13 +2902,17 @@ fn main() {
                         }
                         aging = Some(doc);
                     }
-                    None => eprintln!(
-                        "hint: --adaptive-aging needs {} resolved finding(s) to learn a cadence (have {resolved}); pass --max-age-days for a fixed threshold",
-                        deps_watch::state::MIN_CADENCE_SAMPLES
-                    ),
+                    None => {
+                        if adaptive_aging {
+                            eprintln!(
+                                "hint: --adaptive-aging needs {} resolved finding(s) to learn a cadence (have {resolved}); pass --max-age-days for a fixed threshold",
+                                deps_watch::state::MIN_CADENCE_SAMPLES
+                            );
+                        }
+                    }
                 }
             }
-            None => eprintln!("hint: aging needs --state or --incremental; ignoring"),
+            None => eprintln!("hint: aging and SLA need --state or --incremental; ignoring"),
         }
     }
 
@@ -2907,6 +2946,14 @@ fn main() {
             let count = delta.as_ref().map(|delta| delta.new.len()).unwrap_or(0);
             if count > 0 {
                 eprintln!("policy: {count} new finding(s) in the baseline delta");
+                violated = true;
+            }
+        }
+        if fail_on_sla {
+            if sla_days.is_none() {
+                eprintln!("hint: --fail-on-sla has no effect without --sla");
+            } else if sla_breached > 0 {
+                eprintln!("policy: {sla_breached} finding(s) past their severity SLA");
                 violated = true;
             }
         }
@@ -3071,6 +3118,9 @@ fn main() {
             if let Some(aging) = &aging {
                 obj.insert("aging".to_string(), aging.clone());
             }
+            if let Some(sla) = &sla {
+                obj.insert("sla".to_string(), sla.clone());
+            }
             if let Some(waivers) = &waivers_report {
                 obj.insert("waivers".to_string(), waivers.clone());
             }
@@ -3135,6 +3185,25 @@ fn main() {
                 println!(
                     "  ~ {} {} ({} days)",
                     finding["package"], finding["advisory"], finding["age_days"]
+                );
+            }
+        }
+        if let Some(sla) = &sla {
+            let count = sla["count"].as_u64().unwrap_or(0);
+            let mut parts = Vec::new();
+            for key in ["critical", "high", "moderate", "low"] {
+                if let Some(days) = sla["days"][key].as_u64() {
+                    parts.push(format!("{key} {days}"));
+                }
+            }
+            println!("sla: {count} finding(s) past due ({})", parts.join(" / "));
+            for breach in sla["breached"].as_array().into_iter().flatten().take(10) {
+                println!(
+                    "  ! {} {} ({} day(s) old, {} day(s) over)",
+                    breach["package"],
+                    breach["advisory"],
+                    breach["age_days"],
+                    breach["due_in_days"].as_i64().unwrap_or(0).unsigned_abs()
                 );
             }
         }

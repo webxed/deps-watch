@@ -380,6 +380,49 @@
         }
       }
     },
+    "sla": {
+      "type": "object",
+      "description": "Present with --sla and --state: per-severity deadlines measured from first_seen.",
+      "additionalProperties": false,
+      "required": ["days", "now", "breached", "count"],
+      "properties": {
+        "days": {
+          "type": "object",
+          "description": "Configured thresholds in days; buckets not listed have no deadline",
+          "additionalProperties": false,
+          "properties": {
+            "critical": { "type": "integer", "minimum": 1 },
+            "high": { "type": "integer", "minimum": 1 },
+            "moderate": { "type": "integer", "minimum": 1 },
+            "low": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "now": { "type": "integer", "minimum": 0, "description": "Unix time the ages were computed at" },
+        "count": { "type": "integer", "minimum": 0, "description": "Findings past their deadline" },
+        "breached": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fingerprint", "package", "advisory", "severity", "age_days",
+              "sla_days", "due_in_days", "first_seen", "last_seen"
+            ],
+            "properties": {
+              "fingerprint": { "type": "string" },
+              "package": { "type": "string" },
+              "advisory": { "type": "string" },
+              "severity": { "type": ["string", "null"] },
+              "age_days": { "type": "integer", "minimum": 0 },
+              "sla_days": { "type": "integer", "minimum": 1 },
+              "due_in_days": { "type": "integer", "description": "Negative once overdue; 0 means due today" },
+              "first_seen": { "type": "integer", "minimum": 0 },
+              "last_seen": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
     "waivers": {
       "type": "object",
       "description": "Present with --waivers: active and expired entries plus how many findings were suppressed from the delta.",

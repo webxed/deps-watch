@@ -49,6 +49,10 @@ pub struct Config {
     pub fail_on_audit: Option<bool>,
     /// Policy gate: fail when a security check is unknown or skipped.
     pub fail_on_unknown: Option<bool>,
+    /// Per-severity SLA thresholds, e.g. `critical=7,high=30,moderate=90`.
+    pub sla: Option<String>,
+    /// Policy gate: fail when a finding is past its severity SLA.
+    pub fail_on_sla: Option<bool>,
     pub host_gap_ms: Option<u64>,
     pub no_discover_mirrors: Option<bool>,
     /// Hosts that must stay off the egress proxy (comma/space separated).
@@ -80,6 +84,8 @@ struct Raw {
     fail_on_new: Option<bool>,
     fail_on_audit: Option<bool>,
     fail_on_unknown: Option<bool>,
+    sla: Option<String>,
+    fail_on_sla: Option<bool>,
     host_gap_ms: Option<u64>,
     no_discover_mirrors: Option<bool>,
     no_proxy: Option<String>,
@@ -114,6 +120,8 @@ impl Config {
             fail_on_new: raw.fail_on_new,
             fail_on_audit: raw.fail_on_audit,
             fail_on_unknown: raw.fail_on_unknown,
+            sla: raw.sla,
+            fail_on_sla: raw.fail_on_sla,
             host_gap_ms: raw.host_gap_ms,
             no_discover_mirrors: raw.no_discover_mirrors,
             no_proxy: raw.no_proxy,
@@ -143,7 +151,7 @@ mod tests {
     #[test]
     fn parses_known_fields() {
         let cfg = Config::parse(
-           "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nfail_on_severity = \"high\"\nfail_on_new = true\nfail_on_audit = false\nfail_on_unknown = true\nhost_gap_ms = 50\nno_discover_mirrors = true\nno_proxy = \"nexus.corp,10.0.0.0/8\"\nresolve = [\"nexus.corp:443:10.0.0.5\"]\n[ecosystem_max_major]\ncargo = 2\nnpm = 5\n",
+           "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nfail_on_severity = \"high\"\nfail_on_new = true\nfail_on_audit = false\nfail_on_unknown = true\nsla = \"critical=1,high=10\"\nfail_on_sla = true\nhost_gap_ms = 50\nno_discover_mirrors = true\nno_proxy = \"nexus.corp,10.0.0.0/8\"\nresolve = [\"nexus.corp:443:10.0.0.5\"]\n[ecosystem_max_major]\ncargo = 2\nnpm = 5\n",
         )
         .unwrap();
         assert_eq!(cfg.waivers.as_deref(), Some("w.toml"));
@@ -158,6 +166,8 @@ mod tests {
         assert_eq!(cfg.fail_on_new, Some(true));
         assert_eq!(cfg.fail_on_audit, Some(false));
         assert_eq!(cfg.fail_on_unknown, Some(true));
+        assert_eq!(cfg.sla.as_deref(), Some("critical=1,high=10"));
+        assert_eq!(cfg.fail_on_sla, Some(true));
         assert_eq!(cfg.host_gap_ms, Some(50));
         assert_eq!(cfg.no_discover_mirrors, Some(true));
         assert_eq!(cfg.no_proxy.as_deref(), Some("nexus.corp,10.0.0.0/8"));

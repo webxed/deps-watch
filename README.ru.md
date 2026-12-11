@@ -535,11 +535,13 @@ npm = 5
 | `--waivers FILE` | Исключить waiver-находки из дельты и fail-гейтов; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--max-age-days N` | Находки старше N дней (нужен `--state`) |
+| `--sla SPEC` | SLA по severity в днях, например `critical=7,high=30,moderate=90,low=180` (нужен `--state`) |
 | `--sbom-diff FILE` | Сравнить зависимости с прошлым CycloneDX |
 | `--changed-files FILE` | Манифесты, изменённые в PR (список из `git diff --name-only`, через перевод строки или NUL); показываются в `markdown`, `github` и `json`. `-` — stdin |
 | `--fail-on-new` | Выход 4, если `--baseline` даёт новые находки |
 | `--fail-on-severity L` | Выход 4, если находка не ниже `low`/`moderate`/`high`/`critical` |
 | `--fail-on-unknown` | Выход 4, если `--security` оставил проверку unknown или skipped (сбой, таймаут, усечение) |
+| `--fail-on-sla` | Выход 4, если находка просрочила свой SLA (нужен `--sla`) |
 | `--max-major N` | Выход 4, если ожидается больше N major-обновлений (по экосистемам — `[ecosystem_max_major]`) |
 | `--config FILE` | Значения по умолчанию из `.deps-watch.toml` |
 | `--host-gap-ms N` | Минимальный интервал между запросами к одному хосту (20; 0 — выкл.) |

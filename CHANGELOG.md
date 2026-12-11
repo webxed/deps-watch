@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.110.0 - 2026-12-11
+Per-severity SLAs: a finding gets a deadline measured from the day it was first
+seen, and `--fail-on-sla` turns a breach into exit 4.
+
+- `--sla critical=7,high=30,moderate=90,low=180` (config `sla`, same syntax).
+  Buckets are case-insensitive and `medium` is accepted as an alias for OSV's
+  MODERATE; an unknown bucket or a bad number is a usage error, not a silent
+  no-op.
+- Requires `--state` (or `--incremental`) for `first_seen`; without it,
+  `--sla` prints a hint and does nothing.
+- The JSON gains an `sla` block: the thresholds, the clock (`now`), the breach
+  count and one entry per breached finding with `age_days`, `sla_days`,
+  `due_in_days` (negative once overdue), `first_seen` and `last_seen`. The text
+  report prints a summary line and the worst breaches.
+- A finding is due on the day the threshold is reached (`age == sla_days`), not
+  a day early; new findings start at age 0.
+- `fail_on_sla` joins the other gate defaults in `.deps-watch.toml`.
+
 ## 1.109.0 - 2026-12-11
 The finding identity is part of the contract: every advisory in the JSON now
 declares the `fingerprint` the rest of the tool already used, and the schema

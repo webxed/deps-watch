@@ -41,6 +41,7 @@ pub mod risk;
 pub mod scan;
 pub mod security;
 pub mod skill;
+pub mod sla;
 pub mod state;
 pub mod update;
 pub mod upgrade;
