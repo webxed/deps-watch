@@ -999,3 +999,96 @@ fn dependabot_ignore_suppresses_the_gate_and_scopes_to_its_directory() {
     assert_eq!(filtered["dependabot"]["applied_rules"], 1);
     assert_eq!(filtered["dependabot"]["not_applicable"][0], "schedule");
 }
+
+// ---- pr-check -------------------------------------------------------------
+
+#[test]
+fn pr_check_reports_gated_with_reasons() {
+    let dir = temp_project("prcheck-gated");
+    std::fs::create_dir_all(dir.join(".github")).unwrap();
+    std::fs::write(
+        dir.join(".github/PULL_REQUEST_TEMPLATE.md"),
+        "- [ ] A maintainer explicitly asked me to open this PR\n- [ ] I included the CLA text\n\nFixes #\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("CONTRIBUTING.md"),
+        "Pull requests must target `dev`.\n",
+    )
+    .unwrap();
+    let out = run(&["pr-check", dir.to_str().unwrap(), "--json"]);
+    assert_eq!(out.status.code(), Some(0));
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["verdict"], "gated");
+    assert_eq!(v["source"], "local");
+    let reasons = v["reasons"].as_array().unwrap();
+    for kind in [
+        "invitation-required",
+        "cla-required",
+        "base-branch",
+        "issue-link-required",
+    ] {
+        assert!(
+            reasons.iter().any(|r| r["kind"] == kind),
+            "missing {kind}: {reasons:?}"
+        );
+    }
+    assert!(
+        reasons
+            .iter()
+            .any(|r| r["kind"] == "base-branch" && r["value"] == "dev")
+    );
+    assert!(
+        v["requirements"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|r| r.as_str().unwrap_or("").contains("CLA"))
+    );
+}
+
+#[test]
+fn pr_check_reports_open_and_unknown() {
+    let open = temp_project("prcheck-open");
+    std::fs::create_dir_all(open.join(".github")).unwrap();
+    std::fs::write(
+        open.join(".github/PULL_REQUEST_TEMPLATE.md"),
+        "- [ ] Describe the change\n",
+    )
+    .unwrap();
+    let out = run(&["pr-check", open.to_str().unwrap(), "--json"]);
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["verdict"], "open", "{v}");
+
+    let unknown = temp_project("prcheck-unknown");
+    let out = run(&["pr-check", unknown.to_str().unwrap(), "--json"]);
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["verdict"], "unknown", "{v}");
+    assert_eq!(v["reasons"][0]["kind"], "no-policy");
+}
+
+#[test]
+fn pr_check_usage_and_schema() {
+    let out = run(&["pr-check"]);
+    assert_eq!(out.status.code(), Some(2));
+
+    let out = run(&["pr-check", "./definitely/not/here"]);
+    assert_eq!(out.status.code(), Some(2));
+
+    let out = run(&["pr-check", "--bogus"]);
+    assert_eq!(out.status.code(), Some(2));
+
+    let out = run(&["pr-check", "--schema"]);
+    assert_eq!(out.status.code(), Some(0));
+    let schema: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(schema["title"], "deps-watch pr-check report");
+}
+
+#[test]
+fn pr_check_offline_reports_unknown_without_network() {
+    let out = run(&["pr-check", "open-webui/open-webui", "--offline", "--json"]);
+    assert_eq!(out.status.code(), Some(0));
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["verdict"], "unknown");
+    assert_eq!(v["source"], "github");
+}

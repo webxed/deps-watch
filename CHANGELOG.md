@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.106.0 - 2026-12-11
+`deps-watch pr-check` says whether a pull request would be welcome before one
+is opened.
+
+- `pr-check <path|owner/repo> [--json] [--offline]` reads PR templates,
+  `CONTRIBUTING*`, `CLA*` and workflow files and answers `open`, `gated` or
+  `unknown` with the reasons and the requirements it found.
+- Detects invitation-only policies, CLA requirements (including a CLA-assistant
+  workflow), a pinned base branch and required issue links; lists PR-template
+  checkboxes as requirements.
+- `unknown` is reported when nothing says either way, or when a remote lookup
+  fails or is skipped with `--offline` — never a guess.
+- Read-only: no writes and no registry requests. `--json` follows
+  `src/prcheck.schema.json`; `pr-check --schema` prints it.
+
 ## 1.105.0 - 2026-12-11
 The dev/production, alias, unresolved-lookup and Dependabot fixes now report
 what they claim to, including on mixed-version and multi-directory projects.

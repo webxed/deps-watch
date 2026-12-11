@@ -34,6 +34,7 @@ pub mod pin;
 pub mod plan;
 pub mod policy;
 pub mod portfolio;
+pub mod prcheck;
 pub mod registry;
 pub mod replay;
 pub mod risk;

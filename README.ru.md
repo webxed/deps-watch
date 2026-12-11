@@ -514,6 +514,30 @@ npm = 5
 | `--version`, `-V` | Версия |
 | `--update [--json]` | Проверить crates.io и GitHub на новую версию и вывести шаги обновления через Cargo/Git; `--offline` — без сети |
 
+## Готовность к pull request
+
+Скан говорит, что менять; `pr-check` — захочет ли проект это изменение вообще.
+Проверка только читает файлы: ничего не пишет и не обращается к реестрам.
+
+```bash
+deps-watch pr-check /path/to/project
+deps-watch pr-check open-webui/open-webui --json
+deps-watch pr-check hardhat --offline --json
+```
+
+Читает `.github/PULL_REQUEST_TEMPLATE*`, `CONTRIBUTING*`, `CLA*` и workflow-файлы,
+затем выносит один из трёх вердиктов:
+
+| Вердикт | Значение |
+|---|---|
+| `open` | Блокировок не найдено; требования шаблона перечислены |
+| `gated` | Требуются приглашение, CLA, конкретная базовая ветка или ссылка на issue |
+| `unknown` | Файлы ничего не говорят — без догадок |
+
+`--json` выдаёт `target`, `source`, `verdict`, `reasons[]`, `requirements[]`
+и `files[]`; `deps-watch pr-check --schema` печатает схему. Для `owner/repo`
+используется публичный GitHub API; `--offline` пропускает его и даёт `unknown`.
+
 `deps-watch` без аргументов печатает справку; неизвестный флаг печатает подсказку
 и выходит с кодом 2, а пропущенное значение флага — подсказку и оставляет
 значение по умолчанию, поэтому остальная команда всё равно выполняется.

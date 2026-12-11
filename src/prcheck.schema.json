@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/webxed/deps-watch/schema/prcheck.schema.json",
+  "title": "deps-watch pr-check report",
+  "description": "Readiness verdict printed by `deps-watch pr-check <path|owner/repo> --json`. Read-only: the check writes nothing and asks no package registry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target", "source", "verdict", "reasons", "requirements", "files"],
+  "properties": {
+    "target": { "type": "string", "description": "The path or owner/repo that was checked" },
+    "source": {
+      "type": "string",
+      "enum": ["local", "github"],
+      "description": "local = files read from disk, github = public contents API"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["open", "gated", "unknown"],
+      "description": "open = no gate found, gated = the policy adds requirements, unknown = the files do not say"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "value", "source", "detail"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "invitation-required",
+              "cla-required",
+              "base-branch",
+              "issue-link-required",
+              "policy-bot",
+              "no-policy",
+              "lookup-failed"
+            ]
+          },
+          "value": {
+            "type": ["string", "null"],
+            "description": "Parsed value, e.g. the required base branch"
+          },
+          "source": { "type": "string", "description": "File the signal came from" },
+          "detail":  { "type": "string", "description": "One human sentence" }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "What the pull request has to contain (checkboxes and synthesized items)"
+    },
+    "files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Policy files that were read"
+    }
+  }
+}

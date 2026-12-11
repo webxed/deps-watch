@@ -65,6 +65,8 @@ USAGE
   deps-watch plan REPORT.json [--json]          recommend an update order from a scan report
   deps-watch watch <project> [--interval S]      scan periodically and emit JSONL deltas
   deps-watch upgrade <spec.json> [--out DIR]    render an upgrade-knowledge package
+  deps-watch pr-check <path|owner/repo> [--json]
+                                                would a pull request here be welcome?
   deps-watch --update [--json]                  check for a newer release and print update steps
   deps-watch --help | -h
   deps-watch --version | -V
@@ -833,6 +835,76 @@ PLAN
 
       deps-watch scan . --security --usage --json | deps-watch plan -
 "
+    );
+}
+
+fn run_pr_check(args: &[String]) -> i32 {
+    if matches!(
+        args.first().map(String::as_str),
+        Some("help" | "--help" | "-h")
+    ) {
+        print_pr_check_help();
+        return 0;
+    }
+    let mut json = false;
+    let mut offline = false;
+    let mut target: Option<String> = None;
+    for arg in args {
+        match arg.as_str() {
+            "--json" => json = true,
+            "--offline" => offline = true,
+            "--schema" => {
+                print!("{}", include_str!("prcheck.schema.json"));
+                return 0;
+            }
+            other if other.starts_with('-') => {
+                eprintln!("error: unknown pr-check option {other:?}");
+                print_pr_check_help();
+                return 2;
+            }
+            other => {
+                if target.is_some() {
+                    eprintln!("error: unexpected argument {other:?}");
+                    return 2;
+                }
+                target = Some(other.to_string());
+            }
+        }
+    }
+    let Some(target) = target else {
+        eprintln!("error: pr-check needs a path or owner/repo");
+        print_pr_check_help();
+        return 2;
+    };
+    if !std::path::Path::new(&target).exists() && !deps_watch::prcheck::looks_like_repo(&target) {
+        eprintln!("error: {target:?} is neither an existing path nor owner/repo");
+        return 2;
+    }
+
+    let report = deps_watch::prcheck::check(&target, offline);
+    if json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&deps_watch::prcheck::to_json(&report))
+                .unwrap_or_else(|_| "{}".to_string())
+        );
+    } else {
+        print!("{}", deps_watch::prcheck::to_text(&report));
+    }
+    0
+}
+
+fn print_pr_check_help() {
+    eprintln!(
+        "\
+usage: deps-watch pr-check <path|owner/repo> [--json] [--offline]
+\n\
+Read the project policy and say whether a pull request would be welcome.\n\
+Read-only: no writes, no registry requests.\n\
+\n\
+  --json     machine-readable verdict (schema: pr-check --schema)\n\
+  --offline  skip the GitHub lookup for owner/repo and report unknown\n\n\
+verdicts: open, gated, unknown"
     );
 }
 
@@ -1810,7 +1882,7 @@ fn main() {
         let offline = zone.iter().any(|a| a == "--offline");
         std::process::exit(deps_watch::update::run(json, offline));
     }
-    if zone.iter().any(|a| a == "--schema") || args[0] == "schema" {
+    if (zone.iter().any(|a| a == "--schema") || args[0] == "schema") && args[0] != "pr-check" {
         print!("{}", include_str!("report.schema.json"));
         return;
     }
@@ -1842,6 +1914,9 @@ fn main() {
         }
         "upgrade" => {
             std::process::exit(run_upgrade(&args[1..]));
+        }
+        "pr-check" => {
+            std::process::exit(run_pr_check(&args[1..]));
         }
         _ => {}
     }

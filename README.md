@@ -500,6 +500,7 @@ deps-watch
 │   ├── <spec.json> [--out DIR] [--json]
 │   ├── rust|python|node|go|jdk|dotnet|php|ruby …
 │   └── check [--dir DIR] [--local] [--offline] [--json]
+├── pr-check <path|owner/repo> [--json] [--offline]
 └── --update [--json]
 ```
 
@@ -515,6 +516,44 @@ deps-watch
 | `--changed-files` | `--json`, `--format markdown` or `--format github` | Other formats do not show it |
 | `--metrics-label`, `--metrics-format` | `--metrics-file` or `--metrics-push` | They configure a metrics sink |
 | `--metadata-only` | `--record` | It changes what the recording stores |
+
+## Pull-request readiness
+
+A scan says what to change; `pr-check` says whether the project wants that change
+at all. It is read-only: no writes, no registry requests.
+
+```bash
+deps-watch pr-check /path/to/project
+deps-watch pr-check open-webui/open-webui --json
+deps-watch pr-check hardhat --offline --json
+```
+
+It reads `.github/PULL_REQUEST_TEMPLATE*`, `CONTRIBUTING*`, `CLA*` and
+workflow files, then answers with one of three verdicts:
+
+| Verdict | Meaning |
+|---|---|
+| `open` | No gate found; PR template requirements are listed |
+| `gated` | Invitation, CLA, a pinned base branch or a linked issue is required |
+| `unknown` | The files do not say — never a guess |
+
+```text
+$ deps-watch pr-check open-webui/open-webui
+gated: the policy adds requirements before a pull request is accepted
+  - .github/pull_request_template.md: the project accepts invited contributions only
+  - .github/pull_request_template.md: a CLA (Contributor License Agreement) is required
+  - .github/pull_request_template.md: pull requests must target `dev`
+  - .github/pull_request_template.md: a pull request must link an issue or discussion
+requirements:
+  - CLA text in the pull request description
+  - base branch dev
+  - link to an issue or discussion
+verdict: do not open a pull request without meeting the requirements
+```
+
+`--json` emits `target`, `source`, `verdict`, `reasons[]`, `requirements[]` and
+`files[]`; `deps-watch pr-check --schema` prints the schema. For `owner/repo`
+the public GitHub API is used; `--offline` skips it and reports `unknown`.
 
 ## Options
 
