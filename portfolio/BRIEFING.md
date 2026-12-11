@@ -85,10 +85,13 @@ Playwright), и отчёт нельзя использовать как CI-ге�
 
 | Проект | Пакет | Файл |
 |---|---|---|
-| langchain-ai/langchain | `PyYAML` (critical) | `libs/langchain/pyproject.toml` |
+| langchain-ai/langchain | `PyYAML` (critical) | `libs/langchain/pyproject.toml` — **требует issue-first**: шаблон PR ждёт `Fixes #<issue>` |
 | Comfy-Org/ComfyUI | `Pillow` | `requirements.txt` |
 | AUTOMATIC1111/stable-diffusion-webui | `Pillow`, `GitPython` | `requirements_versions.txt` |
-| open-webui/open-webui | `PyJWT`, `authlib`, `chromadb` | `pyproject.toml` |
+
+**Снят с очереди:** `open-webui/open-webui` — PR [#36168](https://github.com/open-webui/open-webui/pull/36168)
+закрыт ботом через минуту: проект принимает только приглашённые контрибьюции, требует ветку
+`dev`, ссылку на issue и текст CLA. По правилам проекта не переоткрываем.
 
 **Уровень B** (проверить манифесты перед отправкой): next.js (40 critical, но из `examples/`),
 supabase (монорепо), astral-sh/uv (Python-зависимости тестовых окружений), markitdown
