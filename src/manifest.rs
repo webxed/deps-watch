@@ -168,6 +168,51 @@ fn collect_npm_locks(files: &[PathBuf]) -> LockMap {
     map
 }
 
+fn collect_npm_dev(files: &[PathBuf]) -> HashMap<PathBuf, HashMap<String, bool>> {
+    let mut map: HashMap<PathBuf, HashMap<String, bool>> = HashMap::new();
+    for f in files {
+        if f.file_name()
+            .map(|n| n != "package-lock.json")
+            .unwrap_or(true)
+        {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(f) else {
+            continue;
+        };
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
+            continue;
+        };
+        let mut roles: HashMap<String, bool> = HashMap::new();
+        {
+            let mut note = |name: String, dev: bool| {
+                roles
+                    .entry(name)
+                    .and_modify(|d| *d = *d && dev)
+                    .or_insert(dev);
+            };
+            if let Some(pkgs) = v.get("packages").and_then(|p| p.as_object()) {
+                for (key, meta) in pkgs {
+                    let Some(rest) = key.strip_prefix("node_modules/") else {
+                        continue;
+                    };
+                    let name = rest.rsplit("/node_modules/").next().unwrap_or(rest);
+                    let dev = meta.get("dev").and_then(|x| x.as_bool()).unwrap_or(false);
+                    note(name.to_string(), dev);
+                }
+            }
+            if let Some(deps) = v.get("dependencies").and_then(|d| d.as_object()) {
+                for (name, meta) in deps {
+                    let dev = meta.get("dev").and_then(|x| x.as_bool()).unwrap_or(false);
+                    note(name.clone(), dev);
+                }
+            }
+        }
+        map.insert(f.clone(), roles);
+    }
+    map
+}
+
 fn collect_composer_locks(files: &[PathBuf]) -> LockMap {
     let mut map = LockMap::new();
     for f in files {
@@ -331,10 +376,14 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
     };
     let lock = owner_lock(f, "Cargo.lock", locks);
     let mut deps = Vec::new();
-    let mut sections = Vec::new();
-    for key in ["dependencies", "dev-dependencies", "build-dependencies"] {
+    let mut sections: Vec<(Option<bool>, toml::Table)> = Vec::new();
+    for (key, dev) in [
+        ("dependencies", Some(false)),
+        ("dev-dependencies", Some(true)),
+        ("build-dependencies", None),
+    ] {
         if let Some(t) = v.get(key).and_then(|x| x.as_table()) {
-            sections.push(t.clone());
+            sections.push((dev, t.clone()));
         }
     }
     if let Some(t) = v
@@ -342,9 +391,9 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
         .and_then(|w| w.get("dependencies"))
         .and_then(|x| x.as_table())
     {
-        sections.push(t.clone());
+        sections.push((Some(false), t.clone()));
     }
-    for sec in sections {
+    for (dev, sec) in sections {
         for (name, spec) in sec {
             let ver = match spec {
                 toml::Value::String(s) => s.clone(),
@@ -371,6 +420,7 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                 current: vm,
                 file: f.display().to_string(),
                 indirect: false,
+                dev,
             };
             if let Some(l) = &lock
                 && let Some(rv) = locks.get(l).and_then(|m| m.get(&name))
@@ -400,6 +450,7 @@ fn requirements_deps(f: &Path) -> Vec<Dep> {
                 current: ver,
                 file: f.display().to_string(),
                 indirect: false,
+                dev: None,
             });
         }
     }
@@ -419,12 +470,16 @@ fn pyproject_deps(f: &Path) -> Vec<Dep> {
     let mut deps = Vec::new();
     let mut seen = std::collections::HashSet::new();
     let sections = [
-        project.get("dependencies"),
-        project
-            .get("optional-dependencies")
-            .and_then(|o| o.get("default")),
+        (Some(false), project.get("dependencies")),
+        (
+            None,
+            project
+                .get("optional-dependencies")
+                .and_then(|o| o.get("default")),
+        ),
     ];
-    for section in sections.into_iter().flatten() {
+    for (dev, section) in sections {
+        let Some(section) = section else { continue };
         let Some(list) = section.as_array() else {
             continue;
         };
@@ -439,6 +494,7 @@ fn pyproject_deps(f: &Path) -> Vec<Dep> {
                     current: ver,
                     file: f.display().to_string(),
                     indirect: false,
+                    dev,
                 });
             }
         }
@@ -538,29 +594,35 @@ fn pubspec_deps(f: &Path) -> Vec<Dep> {
     let Some(doc) = docs.first() else {
         return vec![];
     };
-    let key = yaml_rust2::Yaml::String("dependencies".to_string());
-    let Some(map) = doc
-        .as_hash()
-        .and_then(|m| m.get(&key))
-        .and_then(|d| d.as_hash())
-    else {
-        return vec![];
-    };
     let mut deps = Vec::new();
-    for (k, val) in map {
-        let Some(name) = k.as_str() else { continue };
-        if name == "flutter" {
+    for (section, dev) in [
+        ("dependencies", Some(false)),
+        ("dev_dependencies", Some(true)),
+    ] {
+        let key = yaml_rust2::Yaml::String(section.to_string());
+        let Some(map) = doc
+            .as_hash()
+            .and_then(|m| m.get(&key))
+            .and_then(|d| d.as_hash())
+        else {
             continue;
-        }
-        let Some(spec) = val.as_str() else { continue };
-        if let Some(ver) = parse_version(spec) {
-            deps.push(Dep {
-                ecosystem: "pub",
-                name: name.to_string(),
-                current: ver,
-                file: f.display().to_string(),
-                indirect: false,
-            });
+        };
+        for (k, val) in map {
+            let Some(name) = k.as_str() else { continue };
+            if name == "flutter" {
+                continue;
+            }
+            let Some(spec) = val.as_str() else { continue };
+            if let Some(ver) = parse_version(spec) {
+                deps.push(Dep {
+                    ecosystem: "pub",
+                    name: name.to_string(),
+                    current: ver,
+                    file: f.display().to_string(),
+                    indirect: false,
+                    dev,
+                });
+            }
         }
     }
     deps
@@ -575,7 +637,10 @@ fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
     };
     let lock = owner_lock(f, "package-lock.json", locks);
     let mut deps = Vec::new();
-    for sec in ["dependencies", "devDependencies"] {
+    for (sec, dev) in [
+        ("dependencies", Some(false)),
+        ("devDependencies", Some(true)),
+    ] {
         if let Some(map) = v.get(sec).and_then(|m| m.as_object()) {
             for (name, spec) in map {
                 let Some(spec) = spec.as_str() else { continue };
@@ -588,6 +653,7 @@ fn package_json_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                     current: ver,
                     file: f.display().to_string(),
                     indirect: false,
+                    dev,
                 };
                 if let Some(l) = &lock
                     && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
@@ -641,6 +707,7 @@ fn go_mod_deps(f: &Path) -> Vec<Dep> {
             current: ver.to_string(),
             file: f.display().to_string(),
             indirect: line.contains("// indirect"),
+            dev: None,
         });
     }
     deps
@@ -655,7 +722,7 @@ fn composer_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
     };
     let lock = owner_lock(f, "composer.lock", locks);
     let mut deps = Vec::new();
-    for sec in ["require", "require-dev"] {
+    for (sec, dev) in [("require", Some(false)), ("require-dev", Some(true))] {
         if let Some(map) = v.get(sec).and_then(|m| m.as_object()) {
             for (name, spec) in map {
                 let Some(spec) = spec.as_str() else { continue };
@@ -671,6 +738,7 @@ fn composer_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                     current: ver,
                     file: f.display().to_string(),
                     indirect: false,
+                    dev,
                 };
                 if let Some(l) = &lock
                     && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
@@ -722,6 +790,7 @@ fn csproj_deps(f: &Path, locks: &LockMap, props: &LockMap) -> Vec<Dep> {
                     current: ver,
                     file: f.display().to_string(),
                     indirect: false,
+                    dev: None,
                 };
                 if let Some(l) = &lock
                     && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
@@ -777,6 +846,7 @@ fn gemfile_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
             current: ver,
             file: f.display().to_string(),
             indirect: false,
+            dev: None,
         };
         if let Some(l) = &lock
             && let Some(rv) = locks.get(l).and_then(|m| m.get(name))
@@ -911,6 +981,7 @@ fn maven_deps(pom: &Path) -> Vec<Dep> {
                     current: v,
                     file: pom.display().to_string(),
                     indirect: false,
+                    dev: Some(block.contains("<scope>test</scope>")),
                 });
             }
         }
@@ -961,6 +1032,7 @@ fn gradle_deps(build: &Path) -> Vec<Dep> {
                     current: v,
                     file: build.display().to_string(),
                     indirect: false,
+                    dev: None,
                 });
             }
             rest = &after[end + 1..];
@@ -1381,6 +1453,7 @@ fn gradle_catalog_deps(build: &Path, cats: &[(&str, &Catalog)]) -> Vec<Dep> {
             current: version.to_string(),
             file: build.display().to_string(),
             indirect: false,
+            dev: None,
         });
     };
     for line in text.lines() {
@@ -1595,6 +1668,9 @@ pub struct TransDep {
     pub ecosystem: &'static str,
     pub name: String,
     pub version: String,
+    /// `Some(true)` when the lockfile marks the edge development-only,
+    /// `Some(false)` for production, `None` when the ecosystem gives no signal.
+    pub dev: Option<bool>,
 }
 
 /// Collect the whole dependency graph from the project's lockfiles.
@@ -1602,27 +1678,52 @@ pub fn transitive(root: &Path) -> Vec<TransDep> {
     let files = discover(root);
     let mut out = Vec::new();
 
-    let mut push = |eco: &'static str, map: LockMap| {
+    let mut push = |eco: &'static str, map: LockMap, dev: Option<bool>| {
         for (_, m) in map {
             for (name, version) in m {
                 out.push(TransDep {
                     ecosystem: eco,
                     name,
                     version,
+                    dev,
                 });
             }
         }
     };
-    push("cargo", collect_cargo_locks(&files));
-    push("npm", collect_npm_locks(&files));
-    push("composer", collect_composer_locks(&files));
-    push("ruby", collect_gem_locks(&files));
-    push("nuget", collect_nuget_locks(&files));
-    push("go", collect_go_sums(&files));
+    push("cargo", collect_cargo_locks(&files), None);
+    push("composer", collect_composer_locks(&files), None);
+    push("ruby", collect_gem_locks(&files), None);
+    push("nuget", collect_nuget_locks(&files), None);
+    push("go", collect_go_sums(&files), None);
 
-    let mut seen = std::collections::HashSet::new();
-    out.retain(|t| seen.insert((t.ecosystem, t.name.to_lowercase(), t.version.clone())));
-    out
+    // npm is the one lockfile that records a per-package dev flag, so it is the
+    // one ecosystem whose transitive edges carry a reliable role.
+    let npm_dev = collect_npm_dev(&files);
+    for (lock, m) in collect_npm_locks(&files) {
+        let roles = npm_dev.get(&lock);
+        for (name, version) in m {
+            let dev = roles.and_then(|r| r.get(&name)).copied();
+            out.push(TransDep {
+                ecosystem: "npm",
+                name,
+                version,
+                dev,
+            });
+        }
+    }
+
+    let mut idx: HashMap<(&'static str, String, String), usize> = HashMap::new();
+    let mut deduped: Vec<TransDep> = Vec::new();
+    for t in out {
+        let key = (t.ecosystem, t.name.to_lowercase(), t.version.clone());
+        if let Some(&i) = idx.get(&key) {
+            deduped[i].dev = crate::model::merge_dev(deduped[i].dev, t.dev);
+        } else {
+            idx.insert(key, deduped.len());
+            deduped.push(t);
+        }
+    }
+    deduped
 }
 
 /// Every shortest dependency chain for Cargo packages: for each package
@@ -1846,6 +1947,24 @@ mod tests {
         assert_eq!(parse_version(">= 1.0").as_deref(), Some("1.0"));
         assert_eq!(parse_version("v2.0.1").as_deref(), Some("2.0.1"));
         assert_eq!(parse_version(""), None);
+    }
+
+    #[test]
+    fn npm_sections_mark_dev_dependencies() {
+        let dir = std::env::temp_dir().join(format!("deps-watch-npmdev-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let p = dir.join("package.json");
+        std::fs::write(
+            &p,
+            r#"{"dependencies":{"prod-pkg":"1.2.3"},"devDependencies":{"dev-pkg":"4.5.6"}}"#,
+        )
+        .unwrap();
+        let deps = package_json_deps(&p, &LockMap::new());
+        let prod = deps.iter().find(|d| d.name == "prod-pkg").unwrap();
+        let dev = deps.iter().find(|d| d.name == "dev-pkg").unwrap();
+        assert_eq!(prod.dev, Some(false));
+        assert_eq!(dev.dev, Some(true));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

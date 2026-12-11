@@ -576,6 +576,7 @@ npm = 5
 | `--host-gap-ms N` | Minimum gap between requests to one host (default 20; 0 disables) |
 | `--no-discover-mirrors` | Ignore `.cargo/config.toml` registry redirects |
 | `--transitive` | Check the whole lockfile graph (requires `--security` or `--audit`; slower) |
+| `--production-only` | Report only production dependencies (alias `--exclude-dev`): drop confirmed `dev: true` packages from the report and the `--fail-on-*` gates; unknown-role packages are kept |
 | `--usage` | Map where each dependency is imported/used; zero-reference deps are flagged `unused` |
 | `--portfolio DIR` | Scan every project under DIR and aggregate (shared deps, outdated union) |
 | `--state FILE` | Incremental mode: skip projects whose inputs are unchanged (bounded by `--state-ttl`) |

@@ -133,6 +133,11 @@ pub fn assess_at(finding: &SecurityFinding, now_days: u64) -> Risk {
         factors.push("direct dependency (+8)".to_string());
     }
 
+    if finding.dev == Some(true) {
+        score = score.saturating_sub(10);
+        factors.push("development-only dependency (-10)".to_string());
+    }
+
     match &finding.usage {
         Some(u) if u.is_unused() => {
             factors.push("not referenced in source (+0)".to_string());
@@ -236,6 +241,7 @@ mod tests {
             name: "demo".to_string(),
             current: "1.0.0".to_string(),
             indirect,
+            dev: None,
             vulns,
             usage,
             path: Vec::new(),
@@ -243,6 +249,23 @@ mod tests {
             risk: Risk::default(),
             provenance: None,
         }
+    }
+
+    #[test]
+    fn development_only_lowers_score() {
+        let base = finding(false, None, vec![vuln(Some("high"), None, None)]);
+        let with_dev = SecurityFinding {
+            dev: Some(true),
+            ..base.clone()
+        };
+        let a = assess_at(&base, 0);
+        let b = assess_at(&with_dev, 0);
+        assert!(b.score < a.score, "dev-only should score lower");
+        assert!(
+            b.factors.iter().any(|f| f.contains("development-only")),
+            "factors: {:?}",
+            b.factors
+        );
     }
 
     #[test]

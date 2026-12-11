@@ -6,6 +6,25 @@ pub struct Dep {
     pub current: String,
     pub file: String,
     pub indirect: bool,
+    /// `Some(true)` when the manifest or lockfile marks the dependency as
+    /// development-only, `Some(false)` when it is a production dependency, and
+    /// `None` when the ecosystem gives no reliable signal (for example a bare
+    /// `requirements.txt`). `None` is honest, not a guess.
+    pub dev: Option<bool>,
+}
+
+/// Combine two role signals for the same package.
+///
+/// A confirmed production path wins: if either side says production, the
+/// package is production. Development survives only when every known signal
+/// says development; any mix with an unknown stays unknown, so a filter never
+/// drops a package on incomplete evidence.
+pub fn merge_dev(a: Option<bool>, b: Option<bool>) -> Option<bool> {
+    match (a, b) {
+        (Some(false), _) | (_, Some(false)) => Some(false),
+        (Some(true), Some(true)) => Some(true),
+        _ => None,
+    }
 }
 
 /// SemVer bump classification of an update.
@@ -39,6 +58,8 @@ pub struct Outdated {
     /// Source references (`--usage`). `None` = not requested or not checkable
     /// for this ecosystem (an empty `Usage` means "checked, never referenced").
     pub usage: Option<crate::usage::Usage>,
+    /// Production/development role of the dependency (`None` = unknown).
+    pub dev: Option<bool>,
 }
 
 /// A security advisory affecting a dependency version.
@@ -108,6 +129,8 @@ pub struct SecurityFinding {
     pub name: String,
     pub current: String,
     pub indirect: bool,
+    /// Production/development role (`None` = the ecosystem cannot tell).
+    pub dev: Option<bool>,
     pub vulns: Vec<Vuln>,
     /// Source references for a direct dependency (`--usage`). `None` for a
     /// transitive dep (not named in source) or when usage was not requested.
@@ -136,5 +159,14 @@ mod tests {
         assert_eq!(Bump::Major.as_str(), "major");
         assert_eq!(Bump::Minor.as_str(), "minor");
         assert_eq!(Bump::Patch.as_str(), "patch");
+    }
+
+    #[test]
+    fn merge_dev_truth_table() {
+        assert_eq!(merge_dev(Some(false), Some(true)), Some(false));
+        assert_eq!(merge_dev(Some(true), Some(false)), Some(false));
+        assert_eq!(merge_dev(Some(true), Some(true)), Some(true));
+        assert_eq!(merge_dev(Some(true), None), None);
+        assert_eq!(merge_dev(None, None), None);
     }
 }

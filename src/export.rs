@@ -1344,6 +1344,7 @@ mod tests {
                 name: "demo".to_string(),
                 current: "1.0.0".to_string(),
                 indirect: false,
+                dev: None,
                 usage: None,
                 path: Vec::new(),
                 paths: Vec::new(),
@@ -1420,6 +1421,7 @@ mod tests {
             name: "demo".to_string(),
             current: "1.0.0".to_string(),
             latest: "2.0.0".to_string(),
+            dev: None,
             repo: None,
             bump: Some(Bump::Major),
             changelog: None,
@@ -1674,6 +1676,7 @@ mod tests {
             name: "demo".to_string(),
             current: "1.0.0".to_string(),
             latest: "2.0.0".to_string(),
+            dev: None,
             repo: None,
             bump: Some(Bump::Major),
             changelog: None,
@@ -1742,6 +1745,7 @@ mod tests {
             name: "n".to_string(),
             current: "1.0.0".to_string(),
             latest: "2.0.0".to_string(),
+            dev: None,
             repo: None,
             bump: Some(crate::model::Bump::Major),
             changelog: None,
@@ -1891,6 +1895,7 @@ mod tests {
             name: "u".to_string(),
             current: "1.0.0".to_string(),
             indirect: false,
+            dev: None,
             usage: None,
             path: Vec::new(),
             paths: Vec::new(),
@@ -1938,6 +1943,7 @@ mod tests {
             current: version.to_string(),
             file: "Cargo.toml".to_string(),
             indirect: false,
+            dev: None,
         };
         let old = cyclonedx_from(&[dep("a", "1.0.0"), dep("b", "2.0.0")]);
         let now = [dep("a", "1.0.0"), dep("c", "3.0.0")];
@@ -1956,6 +1962,7 @@ mod tests {
             current: version.to_string(),
             file: "Cargo.toml".to_string(),
             indirect: false,
+            dev: None,
         };
         let old = cyclonedx_from(&[dep("a", "1.0.0")]);
         let now = [dep("a", "2.0.0")];
@@ -1976,6 +1983,7 @@ mod tests {
             current: version.to_string(),
             file: "Cargo.toml".to_string(),
             indirect: false,
+            dev: None,
         };
         let old = cyclonedx_from(&[dep("a", "1.0.0"), dep("a", "2.0.0")]);
         let now = [dep("a", "1.0.0"), dep("a", "3.0.0")];
@@ -1995,6 +2003,7 @@ mod tests {
                 current: "1.0.0".to_string(),
                 file: "Cargo.toml".to_string(),
                 indirect: false,
+                dev: None,
             },
             Dep {
                 ecosystem: "cargo",
@@ -2002,6 +2011,7 @@ mod tests {
                 current: "1.0.0".to_string(),
                 file: "Cargo.toml".to_string(),
                 indirect: false,
+                dev: None,
             },
             Dep {
                 ecosystem: "npm",
@@ -2009,6 +2019,7 @@ mod tests {
                 current: "1.3.0".to_string(),
                 file: "package.json".to_string(),
                 indirect: false,
+                dev: None,
             },
         ];
         let doc = cyclonedx_from(&deps);

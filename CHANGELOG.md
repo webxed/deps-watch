@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.101.0 - 2026-12-11
+The report separates development from production dependencies, and `--production-only` gates a release on shipped code alone.
+
+- Every `outdated` and `security` record carries `dev`: `true` for a
+  development-only dependency, `false` for production, `null` when the ecosystem
+  cannot tell. Manifests tag the section (npm `devDependencies`, Cargo
+  `[dev-dependencies]`, composer `require-dev`, pubspec `dev_dependencies`, Maven
+  `<scope>test</scope>`); npm's `package-lock.json` also marks transitive
+  packages. Python extras, Cargo `[build-dependencies]` and the other lockfiles
+  stay `null` rather than guess.
+- `--production-only` (alias `--exclude-dev`) drops confirmed `dev: true`
+  packages from the report, the registry and security scans, and the
+  `--fail-on-*` gates. Unknown-role packages are kept, so an incomplete signal
+  never hides an advisory, and a package reachable from both paths stays
+  production.
+- `security_summary` gains `production`, `development` and `role_unknown`; the
+  text summary line shows the split; `risk.factors` counts
+  `development-only dependency (-10)`.
+- Adding `dev` to the public `Dep`, `Outdated`, `SecurityFinding` and `TransDep`
+  structs is a minor break for external struct literals.
+
 ## 1.100.0 - 2026-12-11
 Packages with huge registry documents are no longer dropped, and a failed lookup names itself.
 

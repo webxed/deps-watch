@@ -439,6 +439,7 @@ mod tests {
             current: "1.0.0".to_string(),
             file: "Cargo.toml".to_string(),
             indirect: false,
+            dev: None,
         }
     }
 

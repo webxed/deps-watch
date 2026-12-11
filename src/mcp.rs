@@ -889,6 +889,7 @@ fn scan_options_from_args(
         timeout_secs,
         usage: flag("include_usage"),
         audit: flag("include_audit"),
+        production_only: flag("production_only"),
         deny_license,
         cancel: control.map(|c| Arc::clone(&c.cancel)),
         progress: control.and_then(|c| {

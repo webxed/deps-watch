@@ -594,6 +594,7 @@ mod tests {
             current: current.to_string(),
             file: "Cargo.toml".to_string(),
             indirect: false,
+            dev: None,
         }
     }
 
@@ -611,6 +612,7 @@ mod tests {
             name: "demo".to_string(),
             current: "1.0.0".to_string(),
             indirect: false,
+            dev: None,
             usage: None,
             path: Vec::new(),
             paths: Vec::new(),
@@ -712,11 +714,13 @@ mod tests {
                 ecosystem: "cargo",
                 name: "serde_core".to_string(),
                 version: "1.0.0".to_string(),
+                dev: None,
             },
             crate::manifest::TransDep {
                 ecosystem: "maven",
                 name: "junit".to_string(),
                 version: "4.13".to_string(),
+                dev: None,
             },
         ];
         let targets = metadata_targets(&deps, &transitive);
@@ -733,6 +737,7 @@ mod tests {
             ecosystem: "cargo",
             name: "Serde".to_string(),
             version: "1.0.0".to_string(),
+            dev: None,
         }];
         let targets = metadata_targets(&deps, &transitive);
         assert_eq!(targets.len(), 1);

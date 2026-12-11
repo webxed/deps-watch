@@ -190,6 +190,7 @@ mod tests {
             name: pkg.to_string(),
             current: "1.0.0".to_string(),
             indirect: false,
+            dev: None,
             usage: None,
             path: Vec::new(),
             paths: Vec::new(),

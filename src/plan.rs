@@ -336,6 +336,7 @@ mod tests {
             name: name.to_string(),
             current: current.to_string(),
             indirect,
+            dev: None,
             vulns,
             usage: None,
             path: if indirect {
@@ -363,6 +364,7 @@ mod tests {
             name: name.to_string(),
             current: current.to_string(),
             latest: latest.to_string(),
+            dev: None,
             repo: None,
             bump: Some(bump),
             changelog: None,

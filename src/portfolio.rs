@@ -438,6 +438,7 @@ mod tests {
             current: current.to_string(),
             file: "manifest".to_string(),
             indirect: false,
+            dev: None,
         }
     }
 
@@ -458,6 +459,7 @@ mod tests {
                         name: name.to_string(),
                         current: current.to_string(),
                         latest: latest.to_string(),
+                        dev: None,
                         repo: None,
                         bump: None,
                         changelog: None,
@@ -640,6 +642,7 @@ mod tests {
                     name: pkg.to_string(),
                     current: "1.0.0".to_string(),
                     indirect: false,
+                    dev: None,
                     usage: None,
                     path: Vec::new(),
                     paths: Vec::new(),

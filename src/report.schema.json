@@ -31,14 +31,17 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["targets", "safe", "vulnerable", "unknown", "skipped", "truncated"],
+          "required": ["targets", "safe", "vulnerable", "unknown", "skipped", "truncated", "production", "development", "role_unknown"],
           "properties": {
             "targets": { "type": "integer", "minimum": 0, "description": "Security targets checked" },
             "safe": { "type": "integer", "minimum": 0, "description": "Targets with a completed lookup and no advisories" },
             "vulnerable": { "type": "integer", "minimum": 0, "description": "Targets with at least one advisory" },
             "unknown": { "type": "integer", "minimum": 0, "description": "Targets whose lookup failed" },
             "skipped": { "type": "integer", "minimum": 0, "description": "Targets skipped by the --max-time deadline" },
-            "truncated": { "type": "boolean", "description": "True when the deadline cut the security stage short" }
+            "truncated": { "type": "boolean", "description": "True when the deadline cut the security stage short" },
+            "production": { "type": "integer", "minimum": 0, "description": "Targets that are production dependencies" },
+            "development": { "type": "integer", "minimum": 0, "description": "Targets that are development-only dependencies" },
+            "role_unknown": { "type": "integer", "minimum": 0, "description": "Targets whose production/development role is unknown" }
           }
         },
         { "type": "null" }
@@ -56,7 +59,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage", "impact"],
+        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage", "impact", "dev"],
         "properties": {
           "ecosystem": {
             "type": "string",
@@ -71,6 +74,7 @@
             "description": "SemVer bump class; pre-1.0 minor bumps count as major"
           },
           "repo": { "type": ["string", "null"], "description": "Source repository URL, if known" },
+          "dev": { "type": ["boolean", "null"], "description": "true = development-only, false = production, null = the ecosystem gives no reliable signal" },
           "changelog": { "type": ["string", "null"], "description": "Changelog snippet when --changelogs is used" },
           "impact": {
             "type": ["object", "null"],
@@ -121,12 +125,13 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "current", "indirect", "vulns"],
+        "required": ["ecosystem", "name", "current", "indirect", "vulns", "dev"],
         "properties": {
           "ecosystem": { "type": "string" },
           "name": { "type": "string" },
           "current": { "type": "string" },
           "indirect": { "type": "boolean", "description": "Lockfile transitive dep (--transitive)" },
+          "dev": { "type": ["boolean", "null"], "description": "true = development-only, false = production, null = unknown. The text line and --production-only use it." },
           "usage": {
             "type": ["object", "null"],
             "description": "Source references for a direct dep (--usage). null for a transitive dep or when usage was not requested.",

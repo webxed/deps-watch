@@ -88,6 +88,9 @@ OPTIONS
                        with --transitive: check the whole lockfile graph too
   --deny-license LIST  with --audit: flag licenses matching LIST (comma-separated)
   --fail-on-audit      exit 4 when --audit reports any finding
+  --production-only    report only production dependencies (alias --exclude-dev):
+                       drop confirmed dev-only packages from the report and the
+                       --fail-on-* gates; unknown-role packages are kept
   --metrics-file FILE  write a metrics exposition file (node_exporter textfile)
   --metrics-push URL   POST the exposition to a Pushgateway / VictoriaMetrics URL
   --metrics-label NAME value of the `project` metric label (default: basename)
@@ -961,6 +964,7 @@ fn run_watch(args: &[String]) -> i32 {
             "--transitive" => opts.transitive = true,
             "--usage" => opts.usage = true,
             "--audit" => opts.audit = true,
+            "--production-only" | "--exclude-dev" => opts.production_only = true,
             "--interval" => match next_value(args, &mut i) {
                 Some(v) => match v.parse::<u64>() {
                     Ok(n) if n > 0 => interval = n,
@@ -1943,6 +1947,7 @@ fn main() {
     let mut fail_on_audit = false;
     let mut fail_on_unknown = false;
     let mut fail_on_severity: Option<String> = None;
+    let mut production_only = false;
     let mut max_major: Option<usize> = None;
 
     let mut i = 0;
@@ -1953,6 +1958,7 @@ fn main() {
             "--security" => security = true,
             "--adaptive-aging" => adaptive_aging = true,
             "--audit" => audit = true,
+            "--production-only" | "--exclude-dev" => production_only = true,
             "--deny-license" => match next_value(&args, &mut i) {
                 Some(value) => {
                     deny_license = value
@@ -2444,6 +2450,7 @@ fn main() {
         timeout_secs: Some(timeout_secs),
         usage,
         audit,
+        production_only,
         deny_license: deny_license.clone(),
         cancel: None,
         progress: None,

@@ -32,6 +32,9 @@ pub struct Options {
     pub usage: bool,
     /// Consolidated audit (`--audit`): advisories, yanked/deprecated, licenses.
     pub audit: bool,
+    /// `--production-only`: drop confirmed dev-only packages from the report
+    /// and the `--fail-on-*` gates (unknown-role packages are kept).
+    pub production_only: bool,
     /// License identifiers to deny in the audit (`--deny-license`).
     pub deny_license: Vec<String>,
     /// Per-request network timeout for this scan only (`None` = process default).
@@ -67,6 +70,11 @@ pub struct SecuritySummary {
     pub unknown: usize,
     pub skipped: usize,
     pub truncated: bool,
+    /// Targets by production/development role. `--production-only` keeps only
+    /// production and unknown targets, so `development` is 0 in that mode.
+    pub production: usize,
+    pub development: usize,
+    pub role_unknown: usize,
 }
 
 impl SecuritySummary {
@@ -236,22 +244,29 @@ fn usage_for(
 fn security_targets(
     deps: &[crate::model::Dep],
     graph: &[manifest::TransDep],
-) -> Vec<(&'static str, String, String, bool)> {
-    let mut out = Vec::new();
-    let mut seen = std::collections::HashSet::new();
+) -> Vec<(&'static str, String, String, bool, Option<bool>)> {
+    let mut out: Vec<(&'static str, String, String, bool, Option<bool>)> = Vec::new();
+    let mut seen: std::collections::HashMap<(&'static str, String, String), usize> =
+        std::collections::HashMap::new();
     for d in deps {
         if d.current.is_empty() {
             continue;
         }
         let key = (d.ecosystem, d.name.to_lowercase(), d.current.clone());
-        if seen.insert(key) {
-            out.push((d.ecosystem, d.name.clone(), d.current.clone(), false));
+        if let Some(&i) = seen.get(&key) {
+            out[i].4 = crate::model::merge_dev(out[i].4, d.dev);
+        } else {
+            seen.insert(key, out.len());
+            out.push((d.ecosystem, d.name.clone(), d.current.clone(), false, d.dev));
         }
     }
     for t in graph {
         let key = (t.ecosystem, t.name.to_lowercase(), t.version.clone());
-        if seen.insert(key) {
-            out.push((t.ecosystem, t.name.clone(), t.version.clone(), true));
+        if let Some(&i) = seen.get(&key) {
+            out[i].4 = crate::model::merge_dev(out[i].4, t.dev);
+        } else {
+            seen.insert(key, out.len());
+            out.push((t.ecosystem, t.name.clone(), t.version.clone(), true, t.dev));
         }
     }
     out
@@ -317,7 +332,10 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // Stage 1: manifests.
     let t = Instant::now();
     log("[1/4] scanning manifests...".into());
-    let deps = manifest::scan(project);
+    let mut deps = manifest::scan(project);
+    if opts.production_only {
+        deps.retain(|d| d.dev != Some(true));
+    }
     let total = deps.len();
     log(format!(
         "      found {total} direct deps in {:.2}s",
@@ -371,7 +389,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // The lockfile graph feeds both the security stage and the audit; parse it
     // once. `cargo_all_paths` is every best-effort direct→transitive chain
     // (Cargo only), so one advisory can name all the ways it is pulled in.
-    let (graph, dep_paths) = if opts.transitive && opts.security_enabled() {
+    let (mut graph, dep_paths) = if opts.transitive && opts.security_enabled() {
         (
             manifest::transitive(project),
             manifest::cargo_all_paths(project),
@@ -379,6 +397,9 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     } else {
         (Vec::new(), std::collections::HashMap::new())
     };
+    if opts.production_only {
+        graph.retain(|t| t.dev != Some(true));
+    }
 
     // Package origin and checksum for Cargo findings (its lockfile records
     // both). Other ecosystems stay `None` for now.
@@ -409,6 +430,13 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             targets: total_sec,
             ..SecuritySummary::default()
         };
+        for t in &targets {
+            match t.4 {
+                Some(false) => summary.production += 1,
+                Some(true) => summary.development += 1,
+                None => summary.role_unknown += 1,
+            }
+        }
         // The batched layer wants OSV-style (ecosystem, name, version); the
         // `indirect` flag is kept aside for the finding we build below.
         let query: Vec<(&'static str, String, String)> = targets
@@ -416,7 +444,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             .map(|t| (t.0, t.1.clone(), t.2.clone()))
             .collect();
         let mut findings: Vec<SecurityFinding> = Vec::new();
-        for (i, (outcome, (eco, name, ver, indirect))) in
+        for (i, (outcome, (eco, name, ver, indirect, dev))) in
             security::query_many(&query, opts.timeout_secs, opts.deadline)
                 .into_iter()
                 .zip(targets)
@@ -467,6 +495,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                         name,
                         current: ver,
                         indirect,
+                        dev,
                         vulns,
                         usage,
                         path,
@@ -626,6 +655,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                                         current: d.current.clone(),
                                         latest: latest.clone(),
                                         repo,
+                                        dev: d.dev,
                                         bump: classify(&d.current, &latest),
                                         changelog: None,
                                         usage: usage_for(usage_ref, want_usage, d),
@@ -883,6 +913,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                     .and_then(|c| c.as_str())
                     .map(String::from),
                 usage,
+                dev: o.get("dev").and_then(|x| x.as_bool()),
             })
         })
         .collect::<Option<Vec<_>>>()?;
@@ -1004,6 +1035,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                 paths,
                 risk,
                 provenance,
+                dev: f.get("dev").and_then(|x| x.as_bool()),
             })
         })
         .collect::<Option<Vec<_>>>()?;
@@ -1036,6 +1068,9 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                     .get("truncated")
                     .and_then(|x| x.as_bool())
                     .unwrap_or(false),
+                production: s.get("production").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                development: s.get("development").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                role_unknown: s.get("role_unknown").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
             });
     Some(Report {
         project: v.get("project")?.as_str()?.to_string(),
@@ -1092,6 +1127,9 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "unknown": s.unknown,
             "skipped": s.skipped,
             "truncated": s.truncated,
+            "production": s.production,
+            "development": s.development,
+            "role_unknown": s.role_unknown,
         })),
         "timed_out": report.timed_out,
         "offline": crate::offline::enabled(),
@@ -1102,6 +1140,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "latest": o.latest,
             "bump": o.bump.map(|b| b.as_str()),
             "repo": o.repo.as_deref(),
+            "dev": o.dev,
             "changelog": o.changelog.as_deref(),
             "usage": o.usage.as_ref().map(|u| serde_json::json!({
                 "references": u.references,
@@ -1129,6 +1168,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
             "name": f.name,
             "current": f.current,
             "indirect": f.indirect,
+            "dev": f.dev,
             "usage": f.usage.as_ref().map(|u| serde_json::json!({
                 "references": u.references,
                 "files": u.files,
@@ -1218,8 +1258,15 @@ pub fn to_text(report: &Report) -> String {
     }
     if let Some(s) = &report.security_summary {
         let mut line = format!(
-            "  security checks: {} target(s) — {} safe, {} vulnerable, {} unknown, {} skipped",
-            s.targets, s.safe, s.vulnerable, s.unknown, s.skipped
+            "  security checks: {} target(s) — {} safe, {} vulnerable, {} unknown, {} skipped · {} prod, {} dev, {} unknown role",
+            s.targets,
+            s.safe,
+            s.vulnerable,
+            s.unknown,
+            s.skipped,
+            s.production,
+            s.development,
+            s.role_unknown
         );
         if s.truncated {
             line.push_str(" (truncated)");
@@ -1350,6 +1397,42 @@ mod tests {
     use super::*;
     use crate::model::Vuln;
 
+    #[test]
+    fn security_targets_merge_dev_roles() {
+        let dep = |name: &str, dev: Option<bool>| crate::model::Dep {
+            ecosystem: "npm",
+            name: name.to_string(),
+            current: "1.0.0".to_string(),
+            file: "package.json".to_string(),
+            indirect: false,
+            dev,
+        };
+        let deps = vec![
+            dep("a", Some(true)),
+            dep("b", Some(true)),
+            dep("c", Some(false)),
+        ];
+        let graph = vec![
+            crate::manifest::TransDep {
+                ecosystem: "npm",
+                name: "a".to_string(),
+                version: "1.0.0".to_string(),
+                dev: None,
+            },
+            crate::manifest::TransDep {
+                ecosystem: "npm",
+                name: "b".to_string(),
+                version: "1.0.0".to_string(),
+                dev: Some(false),
+            },
+        ];
+        let targets = security_targets(&deps, &graph);
+        let role = |name: &str| targets.iter().find(|t| t.1 == name).unwrap().4;
+        assert_eq!(role("a"), None, "dev plus unknown stays unknown");
+        assert_eq!(role("b"), Some(false), "a production path wins");
+        assert_eq!(role("c"), Some(false));
+    }
+
     fn test_dep(ecosystem: &'static str, name: &str, indirect: bool) -> crate::model::Dep {
         crate::model::Dep {
             indirect,
@@ -1464,6 +1547,7 @@ mod tests {
             name: "demo".to_string(),
             current: "1.0.0".to_string(),
             indirect: false,
+            dev: None,
             usage: None,
             path: Vec::new(),
             paths: Vec::new(),
@@ -1518,6 +1602,7 @@ mod tests {
                 name: "x".to_string(),
                 current: "1.0.0".to_string(),
                 latest: "2.0.0".to_string(),
+                dev: None,
                 repo: None,
                 bump: Some(Bump::Major),
                 changelog: None,
@@ -1531,6 +1616,7 @@ mod tests {
                 name: "y".to_string(),
                 current: "1.0.0".to_string(),
                 indirect: true,
+                dev: None,
                 usage: None,
                 path: Vec::new(),
                 paths: Vec::new(),
@@ -1588,6 +1674,7 @@ mod tests {
             name: name.to_string(),
             current: "1.0.0".to_string(),
             indirect: false,
+            dev: None,
             usage,
             path: Vec::new(),
             paths: Vec::new(),
@@ -1692,6 +1779,9 @@ mod tests {
                 unknown: 1,
                 skipped: 1,
                 truncated: false,
+                production: 0,
+                development: 0,
+                role_unknown: 5,
             }),
             timed_out: false,
             unused: Vec::new(),
@@ -1727,6 +1817,7 @@ mod tests {
             current: "1.0.0".to_string(),
             file: "Cargo.toml".to_string(),
             indirect: false,
+            dev: None,
         }
     }
 
@@ -1808,6 +1899,7 @@ mod tests {
             name: "h2".to_string(),
             current: "0.3.0".to_string(),
             indirect: true,
+            dev: None,
             usage: None,
             path: path.clone(),
             paths: vec![path],
@@ -1845,6 +1937,7 @@ mod tests {
                 name: "h2".to_string(),
                 current: "0.3.0".to_string(),
                 indirect: true,
+                dev: None,
                 usage: None,
                 path: vec!["reqwest".to_string(), "h2".to_string()],
                 paths: vec![
