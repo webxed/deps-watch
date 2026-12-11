@@ -7,6 +7,13 @@
 
 # deps-watch (Rust)
 
+[![crates.io](https://img.shields.io/crates/v/deps-watch.svg)](https://crates.io/crates/deps-watch)
+[![downloads](https://img.shields.io/crates/d/deps-watch.svg)](https://crates.io/crates/deps-watch)
+[![license](https://img.shields.io/crates/l/deps-watch.svg)](LICENSE)
+![binary size](https://img.shields.io/badge/binary-5.7%20MB-informational)
+![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
+![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
+
 Find available dependency updates for a project — **without touching git**.
 One static binary, usable as a CLI **and** as an MCP server.
 
@@ -27,6 +34,27 @@ Renovate/Dependabot detect and update dependencies through git (clone, branch,
 PR) and live in CI. `deps-watch` is the opposite: a small local tool that reads
 the project's manifests, asks public registries for the latest version of each
 direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
+
+**5.7 MB, no git, no daemon, no account.** One binary answers the question a
+human or an agent asks before touching anything: *what is old, what is
+vulnerable, and what should I upgrade first?*
+
+## Where it fits
+
+| | Git needed | Ecosystems | Outdated + advisories together | Machine-readable | Agent-native | Single binary |
+|---|---|---|---|---|---|---|
+| **deps-watch** | no | 9 | yes | JSON, SARIF, CycloneDX, OpenVEX, JUnit | MCP server + `skill` | **5.7 MB** |
+| Dependabot | yes (PRs) | GitHub-supported | only within its update PRs | via GitHub API | no | no |
+| Renovate | yes (PRs) | many | only within its update PRs | via its own config | no | no |
+| OSV-Scanner | optional | many lockfiles | advisories only | JSON, SARIF | no | yes |
+| Trivy | no | containers + filesystems | advisories only | JSON, SARIF, SBOM | no | yes |
+| `cargo audit` / `pip-audit` / `npm audit` | no | one each | advisories only | per-tool | no | per-tool |
+
+The niche is deliberate: not "another updater", but the fast first look that
+works across ecosystems, needs no repository access, and can be driven by an
+agent over MCP — including for language-level migrations, where
+`deps-watch upgrade` renders a knowledge package (release notes, breaking
+changes, step-by-step plan) rather than a version list.
 
 ## New since 0.x
 
