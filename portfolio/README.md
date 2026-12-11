@@ -1,20 +1,18 @@
 # Portfolio: dependency scans and the PRs they produced
 
 Generated from `deps-watch --json --security --transitive` runs on shallow clones.
-Projects: **131**, dependencies: **18,137**,
+Projects: **132**, dependencies: **18,137**,
 packages with advisories: **2243**.
 
 Every pull request below links back to the scan that found the problem, so the claim is
 checkable: the command, the version, the advisory and the fix are in the report and in the
 PR description.
 
-Where this stands, which issues are open, and what the next pull requests would be:
-[`BRIEFING.md`](BRIEFING.md).
-
 ## Pull requests opened from these scans
 
 | Project | Finding | Pull request |
 |---|---|---|
+| open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release | [#36168](https://github.com/open-webui/open-webui/pull/36168) |
 | colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
 
 ## Scanned projects
@@ -34,7 +32,7 @@ Where this stands, which issues are open, and what the next pull requests would 
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | cpp | 151 | 104 | 21 | 11 | 79 | — |
 | [ollama/ollama](https://github.com/ollama/ollama) | go | 138 | 85 | 39 | 11 | 69 | — |
 | [nodejs/node](https://github.com/nodejs/node) | npm | 226 | 127 | 51 | 5 | 69 | — |
-| [open-webui/open-webui](https://github.com/open-webui/open-webui) | npm | 272 | 191 | 41 | 9 | 61 | — |
+| [open-webui/open-webui](https://github.com/open-webui/open-webui) | npm | 272 | 191 | 41 | 9 | 61 | [#36168](https://github.com/open-webui/open-webui/pull/36168) |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | pypi | 43 | 41 | 7 | 10 | 55 | — |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 222 | 135 | 30 | 3 | 58 | — |
 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 352 | 255 | 33 | 11 | 46 | — |
@@ -109,6 +107,7 @@ Where this stands, which issues are open, and what the next pull requests would 
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 0 | 0 | 0 | — |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | npm | 0 | 0 | 0 | 0 | 0 | — |
 | [anthropics/claude-code](https://github.com/anthropics/claude-code) | npm | 0 | 0 | 0 | 0 | 0 | — |
+| [BRIEFING](https://github.com/BRIEFING) | ? | 0 | 0 | 0 | 0 | 0 | — |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 0 | 0 | 0 | — |
 | [composer/composer](https://github.com/composer/composer) | composer | 27 | 12 | 0 | 0 | 0 | — |
 | [coollabsio/coolify](https://github.com/coollabsio/coolify) | composer | 83 | 31 | 1 | 0 | 0 | — |
