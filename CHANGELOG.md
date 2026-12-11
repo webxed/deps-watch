@@ -1,6 +1,32 @@
 # Changelog
 
-## 1.104.0 - 2026-12-11
+## 1.105.0 - 2026-12-11
+The dev/production, alias, unresolved-lookup and Dependabot fixes now report
+what they claim to, including on mixed-version and multi-directory projects.
+
+- `--production-only` no longer drops a production declaration when the same
+  package is also listed as a development dependency. Declarations are filtered
+  before de-duplication, and a package with several installed versions keeps
+  every version, each with its own role.
+- Two npm aliases that point at different versions of one real package are both
+  kept and checked; de-duplication keys on name, version and alias instead of
+  the name alone.
+- A tilde range such as `~3.10.1` is a version, not a local path: only `~/dir`
+  is treated as one. Such a dependency is looked up instead of being reported as
+  `skipped`.
+- Dependabot policy is applied to the manifest it belongs to: several
+  `updates:` blocks per ecosystem each contribute their directories, and an
+  `ignore` rule only affects its own directory. `allow` limits actionable
+  updates, `ignore.versions` matches the available version (exactly, or with a
+  SemVer operator) instead of every update, and `dependency-name` accepts `*`
+  wildcards. `applied_rules` counts distinct rules that suppressed something.
+- Settings a scan cannot apply (`schedule`, `groups`, …) are reported in
+  `dependabot.not_applicable` and in the text summary instead of being dropped.
+- A missing `latest` tag on a packument that does list versions, or a response
+  shaped like something else, stays an error; only a genuinely empty package is
+  `unknown`. Local specs also carry `source: "local"` in `lookup_errors`.
+- The `lookup_errors` schema documents the optional `source`, and the changelog
+  names the real gate flag (`--max-major`, not `--fail-on-major`).
 `--respect-dependabot` reads `.github/dependabot.yml` and applies its policy.
 
 - A scan keeps only dependencies whose manifest sits in the directories the

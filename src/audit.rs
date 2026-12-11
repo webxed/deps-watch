@@ -716,12 +716,14 @@ mod tests {
                 name: "serde_core".to_string(),
                 version: "1.0.0".to_string(),
                 dev: None,
+                file: "Cargo.lock".to_string(),
             },
             crate::manifest::TransDep {
                 ecosystem: "maven",
                 name: "junit".to_string(),
                 version: "4.13".to_string(),
                 dev: None,
+                file: "pom.xml".to_string(),
             },
         ];
         let targets = metadata_targets(&deps, &transitive);
@@ -739,6 +741,7 @@ mod tests {
             name: "Serde".to_string(),
             version: "1.0.0".to_string(),
             dev: None,
+            file: "Cargo.lock".to_string(),
         }];
         let targets = metadata_targets(&deps, &transitive);
         assert_eq!(targets.len(), 1);

@@ -455,13 +455,28 @@ fn pypi(name: &str) -> Result<Hit, String> {
 }
 
 fn parse_npm(v: &Value) -> Result<(String, Option<String>), String> {
-    let ver = v
+    if let Some(ver) = v
         .get("dist-tags")
         .and_then(|t| t.get("latest"))
         .and_then(|x| x.as_str())
-        .ok_or(NOT_PUBLISHED)?
-        .to_string();
-    Ok((ver, npm_repo(v)))
+    {
+        return Ok((ver.to_string(), npm_repo(v)));
+    }
+    // A registered name with nothing published has `versions: {}` and no
+    // `dist-tags`; that is `unknown`, not a failure. A packument that does list
+    // versions but no `latest` tag, or one shaped like something else entirely,
+    // is a broken response and must stay visible as an error.
+    let versions = v.get("versions");
+    if versions
+        .and_then(|x| x.as_object())
+        .is_some_and(|m| !m.is_empty())
+    {
+        return Err("npm: packument lists versions but no latest tag".to_string());
+    }
+    if v.get("error").is_some() || v.get("name").is_some() || versions.is_some() {
+        return Err(NOT_PUBLISHED.to_string());
+    }
+    Err("npm: malformed packument".to_string())
 }
 
 /// `repository` from a manifest or packument: a plain string or `{ url }`.
@@ -475,12 +490,16 @@ fn npm_repo(v: &Value) -> Option<String> {
 
 /// The version manifest from `/{name}/latest`: `version` plus `repository`.
 fn parse_npm_manifest(v: &Value) -> Result<(String, Option<String>), String> {
-    let ver = v
-        .get("version")
-        .and_then(|x| x.as_str())
-        .ok_or(NOT_PUBLISHED)?
-        .to_string();
-    Ok((ver, npm_repo(v)))
+    if let Some(ver) = v.get("version").and_then(|x| x.as_str()) {
+        return Ok((ver.to_string(), npm_repo(v)));
+    }
+    if v.get("error").is_some()
+        || v.get("dist-tags").is_some()
+        || matches!(v.get("versions"), Some(Value::Object(m)) if m.is_empty())
+    {
+        return Err(NOT_PUBLISHED.to_string());
+    }
+    Err("npm: malformed latest manifest".to_string())
 }
 
 /// Latest version and repository for one npm package.
@@ -491,11 +510,25 @@ fn parse_npm_manifest(v: &Value) -> Result<(String, Option<String>), String> {
 /// scan. A registry that does not serve the `/latest` route (some proxies) falls
 /// back to the packument.
 fn npm_at(base: &str, name: &str) -> Result<(String, Option<String>), String> {
-    if let Ok(v) = json_url(&format!("{base}/{name}/latest")) {
-        return parse_npm_manifest(&v);
+    let latest = match json_url(&format!("{base}/{name}/latest")) {
+        Ok(v) => parse_npm_manifest(&v),
+        Err(e) => Err(e),
+    };
+    match latest {
+        Ok(hit) => Ok(hit),
+        Err(e) => {
+            // Some proxies do not serve `/latest`; a packument that names a
+            // version settles the case either way.
+            let v = json_url(&format!("{base}/{name}"))?;
+            parse_npm(&v).map_err(|packument| {
+                if e == NOT_PUBLISHED || packument == NOT_PUBLISHED {
+                    NOT_PUBLISHED.to_string()
+                } else {
+                    packument
+                }
+            })
+        }
     }
-    let v = json_url(&format!("{base}/{name}"))?;
-    parse_npm(&v)
 }
 
 fn npm(name: &str) -> Result<Hit, String> {
@@ -826,6 +859,35 @@ mod tests {
                 Some("https://github.com/a/b".to_string())
             )
         );
+    }
+
+    #[test]
+    fn unpublished_npm_name_is_not_an_error() {
+        // What the registry returns for a registered name with no releases.
+        assert_eq!(
+            parse_npm(&json(r#"{"name":"react-dom-builtin","versions":{}}"#)),
+            Err(NOT_PUBLISHED.to_string())
+        );
+        assert_eq!(
+            parse_npm_manifest(&json(r#"{"error":"Not found"}"#)),
+            Err(NOT_PUBLISHED.to_string())
+        );
+    }
+
+    #[test]
+    fn broken_npm_responses_stay_errors() {
+        // A 200 with published versions but no `latest` tag is a broken
+        // packument, not an unpublished package.
+        let missing_tag = json(r#"{"name":"x","versions":{"1.0.0":{}}}"#);
+        let err = parse_npm(&missing_tag).unwrap_err();
+        assert_ne!(err, NOT_PUBLISHED, "{err}");
+
+        let malformed = json(r#"[1,2,3]"#);
+        assert!(parse_npm(&malformed).is_err());
+        assert_ne!(parse_npm(&malformed).unwrap_err(), NOT_PUBLISHED);
+
+        let empty = json(r#"{"foo":1}"#);
+        assert_ne!(parse_npm(&empty).unwrap_err(), NOT_PUBLISHED);
     }
 
     #[test]

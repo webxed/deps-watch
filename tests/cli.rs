@@ -804,3 +804,198 @@ fn update_json_reports_versions_and_instructions() {
             .contains("cargo install")
     );
 }
+
+// ---- dev/production, alias and Dependabot policy (GitHub #3–#6) ----------
+
+/// A project outside the repository: `discover` skips anything under
+/// `target/`, so a multi-directory fixture cannot live in `target/cli-test`.
+fn temp_project(name: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("deps-watch-cli-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+fn npm_replay(dir: &std::path::Path, responses: &[(&str, &str)]) -> std::path::PathBuf {
+    let mut map = serde_json::Map::new();
+    for (path, body) in responses {
+        map.insert(
+            format!("GET https://registry.npmjs.org:443/{path}"),
+            serde_json::Value::String((*body).to_string()),
+        );
+    }
+    let bundle = serde_json::json!({
+        "format": "deps-watch-replay",
+        "version": 1,
+        "responses": map,
+    });
+    let file = dir.join("replay.json");
+    std::fs::write(&file, serde_json::to_string(&bundle).unwrap()).unwrap();
+    file
+}
+
+fn scan_json(
+    dir: &std::path::Path,
+    replay: &std::path::Path,
+    extra: &[&str],
+) -> (i32, serde_json::Value) {
+    let cache = dir.join("cache");
+    let mut args: Vec<&str> = vec![
+        dir.to_str().unwrap(),
+        "--replay",
+        replay.to_str().unwrap(),
+        "--no-cache",
+        "--cache-dir",
+        cache.to_str().unwrap(),
+        "--json",
+        "--quiet",
+    ];
+    args.extend_from_slice(extra);
+    let out = run(&args);
+    let value = serde_json::from_slice(&out.stdout).unwrap_or_else(|e| {
+        panic!(
+            "invalid JSON: {e}\n{}",
+            String::from_utf8_lossy(&out.stdout)
+        )
+    });
+    (out.status.code().unwrap_or(-1), value)
+}
+
+fn lodash_latest() -> (&'static str, &'static str) {
+    (
+        "lodash/latest",
+        r#"{"name":"lodash","version":"4.18.1","repository":"https://github.com/lodash/lodash"}"#,
+    )
+}
+
+#[test]
+fn production_only_keeps_a_production_version_of_a_dev_package() {
+    let dir = temp_project("dev-prod-versions");
+    std::fs::write(
+        dir.join("package.json"),
+        r#"{"devDependencies":{"lodash":"3.10.1"}}"#,
+    )
+    .unwrap();
+    std::fs::create_dir_all(dir.join("app")).unwrap();
+    std::fs::write(
+        dir.join("app/package.json"),
+        r#"{"dependencies":{"lodash":"4.17.20"}}"#,
+    )
+    .unwrap();
+    let replay = npm_replay(&dir, &[lodash_latest()]);
+    let (code, value) = scan_json(&dir, &replay, &["--production-only"]);
+    assert_eq!(code, 0);
+    let outdated = value["outdated"].as_array().unwrap();
+    assert_eq!(outdated.len(), 1, "{outdated:?}");
+    assert_eq!(outdated[0]["current"], "4.17.20");
+    assert_eq!(outdated[0]["dev"], false);
+}
+
+#[test]
+fn two_aliases_of_one_package_are_both_checked() {
+    let dir = temp_project("npm-two-aliases");
+    std::fs::write(
+        dir.join("package.json"),
+        r#"{"dependencies":{"a":"npm:lodash@3.10.1","b":"npm:lodash@4.17.20"}}"#,
+    )
+    .unwrap();
+    let replay = npm_replay(&dir, &[lodash_latest()]);
+    let (code, value) = scan_json(&dir, &replay, &[]);
+    assert_eq!(code, 0);
+    let mut aliases: Vec<&str> = value["outdated"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|o| o["alias"].as_str())
+        .collect();
+    aliases.sort_unstable();
+    assert_eq!(aliases, vec!["a", "b"]);
+}
+
+#[test]
+fn tilde_range_is_looked_up_and_local_spec_is_skipped() {
+    let dir = temp_project("npm-tilde-local");
+    std::fs::write(
+        dir.join("package.json"),
+        r#"{"dependencies":{"lodash":"~3.10.1","localpkg":"file:../shared"}}"#,
+    )
+    .unwrap();
+    let replay = npm_replay(&dir, &[lodash_latest()]);
+    let (code, value) = scan_json(&dir, &replay, &[]);
+    assert_eq!(code, 0);
+    assert_eq!(value["errors"], 0);
+    let outdated = value["outdated"].as_array().unwrap();
+    assert_eq!(outdated.len(), 1, "{outdated:?}");
+    assert_eq!(outdated[0]["current"], "3.10.1");
+    let skipped: Vec<&serde_json::Value> = value["lookup_errors"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|e| e["name"] == "localpkg")
+        .collect();
+    assert_eq!(skipped.len(), 1);
+    assert_eq!(skipped[0]["status"], "skipped");
+    assert_eq!(skipped[0]["source"], "local");
+}
+
+#[test]
+fn dependabot_versions_do_not_swallow_another_update() {
+    let dir = temp_project("dependabot-versions");
+    std::fs::write(
+        dir.join("package.json"),
+        r#"{"dependencies":{"lodash":"3.10.1"}}"#,
+    )
+    .unwrap();
+    std::fs::create_dir_all(dir.join(".github")).unwrap();
+    std::fs::write(
+        dir.join(".github/dependabot.yml"),
+        "version: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /\n    ignore:\n      - dependency-name: lodash\n        versions: [\"99.0.0\"]\n",
+    )
+    .unwrap();
+    let replay = npm_replay(&dir, &[lodash_latest()]);
+    let (code, value) = scan_json(&dir, &replay, &["--respect-dependabot", "--max-major", "0"]);
+    assert_eq!(code, 4, "a different version must not be suppressed");
+    assert_eq!(value["dependabot"]["applied_rules"], 0);
+}
+
+#[test]
+fn dependabot_ignore_suppresses_the_gate_and_scopes_to_its_directory() {
+    let dir = temp_project("dependabot-directory");
+    // The root manifest declares the update; the policy only manages `/app`.
+    std::fs::write(
+        dir.join("package.json"),
+        r#"{"dependencies":{"lodash":"4.17.20"}}"#,
+    )
+    .unwrap();
+    std::fs::create_dir_all(dir.join("app")).unwrap();
+    std::fs::write(
+        dir.join("app/package.json"),
+        r#"{"dependencies":{"lodash":"3.10.1"}}"#,
+    )
+    .unwrap();
+    let replay = npm_replay(&dir, &[lodash_latest()]);
+    let (_, before) = scan_json(&dir, &replay, &["--max-major", "0"]);
+
+    std::fs::create_dir_all(dir.join(".github")).unwrap();
+    std::fs::write(
+        dir.join(".github/dependabot.yml"),
+        "version: 2\nupdates:\n  - package-ecosystem: npm\n    directory: /app\n    schedule: {interval: weekly}\n    ignore:\n      - dependency-name: lodash\n        update-types: [version-update:semver-major]\n",
+    )
+    .unwrap();
+
+    let (code_plain, plain) = scan_json(&dir, &replay, &["--max-major", "0"]);
+    assert_eq!(
+        before, plain,
+        "a policy file must not change the default report"
+    );
+    assert_eq!(code_plain, 4);
+    assert_eq!(plain["total"], 2);
+
+    let (code_flag, filtered) =
+        scan_json(&dir, &replay, &["--max-major", "0", "--respect-dependabot"]);
+    assert_eq!(filtered["total"], 1, "only the /app manifest is configured");
+    assert_eq!(filtered["outdated"].as_array().unwrap().len(), 0);
+    assert_eq!(code_flag, 0);
+    assert_eq!(filtered["dependabot"]["applied_rules"], 1);
+    assert_eq!(filtered["dependabot"]["not_applicable"][0], "schedule");
+}

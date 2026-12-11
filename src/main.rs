@@ -91,8 +91,9 @@ OPTIONS
   --production-only    report only production dependencies (alias --exclude-dev):
                        drop confirmed dev-only packages from the report and the
                         --fail-on-* gates; unknown-role packages are kept
-  --respect-dependabot honour .github/dependabot.yml (directories and ignore
-                       rules); off unless set or DEPS_WATCH_DEPENDABOT=1
+  --respect-dependabot honour .github/dependabot.yml (directories, ignore and
+                       allow rules, incl. ignore versions); off unless set or
+                       DEPS_WATCH_DEPENDABOT=1
   --metrics-file FILE  write a metrics exposition file (node_exporter textfile)
   --metrics-push URL   POST the exposition to a Pushgateway / VictoriaMetrics URL
   --metrics-label NAME value of the `project` metric label (default: basename)

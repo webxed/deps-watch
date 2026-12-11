@@ -35,8 +35,9 @@ pub struct Options {
     /// `--production-only`: drop confirmed dev-only packages from the report
     /// and the `--fail-on-*` gates (unknown-role packages are kept).
     pub production_only: bool,
-    /// Honour `.github/dependabot.yml` (`--respect-dependabot`): filter by its
-    /// directories and drop updates its `ignore` rules suppress.
+    /// Honour `.github/dependabot.yml` (`--respect-dependabot`): keep only
+    /// manifests in its directories, drop updates its `ignore` rules suppress,
+    /// and keep only `allow`ed updates actionable.
     pub respect_dependabot: bool,
     /// License identifiers to deny in the audit (`--deny-license`).
     pub deny_license: Vec<String>,
@@ -100,6 +101,10 @@ pub struct LookupError {
     /// `error` (lookup failed), `unknown` (published but no version) or
     /// `skipped` (a local dependency, never queried).
     pub status: String,
+    /// `local` when the spec points at the filesystem (`file:`, `link:`,
+    /// `workspace:`, `portal:` or a path) and no registry was queried. Absent
+    /// for real registry lookups.
+    pub source: Option<String>,
 }
 
 #[derive(Clone)]
@@ -341,10 +346,6 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // Stage 1: manifests.
     let t = Instant::now();
     log("[1/4] scanning manifests...".into());
-    let mut deps = manifest::scan(project);
-    if opts.production_only {
-        deps.retain(|d| d.dev != Some(true));
-    }
     let dependabot_cfg = if opts.respect_dependabot {
         let cfg = crate::dependabot::Config::load(project);
         if let Some(cfg) = &cfg {
@@ -353,20 +354,52 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             }
             if cfg.is_empty() {
                 log("dependabot.yml: no updates entries, nothing to apply".to_string());
-            } else {
-                let before = deps.len();
-                deps.retain(|d| cfg.keep_dep(d.ecosystem, project, &d.file));
-                log(format!(
-                    "dependabot.yml: kept {} of {before} deps in configured directories",
-                    deps.len()
-                ));
             }
         }
         cfg
     } else {
         None
     };
+
+    // Filter declarations, not merged records: a policy for `/app` must not
+    // decide the fate of a root manifest, and a production declaration of a
+    // package has to survive when a development one is dropped.
+    let mut declarations = 0usize;
+    let mut outside = 0usize;
+    let deps = manifest::scan_with(project, |d| {
+        declarations += 1;
+        if opts.production_only && d.dev == Some(true) {
+            return false;
+        }
+        if let Some(cfg) = &dependabot_cfg
+            && !cfg.is_empty()
+            && !cfg.keep_dep(d.ecosystem, project, &d.file)
+        {
+            outside += 1;
+            return false;
+        }
+        true
+    });
+    if let Some(cfg) = &dependabot_cfg
+        && !cfg.is_empty()
+    {
+        log(format!(
+            "dependabot.yml: {declarations} declaration(s), {outside} outside configured directories, {} deps kept",
+            deps.len()
+        ));
+    }
     let total = deps.len();
+    // Directory of each kept declaration, used to scope Dependabot rules to the
+    // manifest they came from (the report record keeps only the coordinates).
+    let dep_files: std::collections::HashMap<(&'static str, String, String), &str> = deps
+        .iter()
+        .map(|d| {
+            (
+                (d.ecosystem, d.name.to_lowercase(), d.current.clone()),
+                d.file.as_str(),
+            )
+        })
+        .collect();
     log(format!(
         "      found {total} direct deps in {:.2}s",
         t.elapsed().as_secs_f64()
@@ -420,10 +453,13 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     // once. `cargo_all_paths` is every best-effort direct→transitive chain
     // (Cargo only), so one advisory can name all the ways it is pulled in.
     let (mut graph, dep_paths) = if opts.transitive && opts.security_enabled() {
-        (
-            manifest::transitive(project),
-            manifest::cargo_all_paths(project),
-        )
+        let graph = match &dependabot_cfg {
+            Some(cfg) if !cfg.is_empty() => {
+                manifest::transitive_with(project, |t| cfg.keep_dep(t.ecosystem, project, &t.file))
+            }
+            _ => manifest::transitive(project),
+        };
+        (graph, manifest::cargo_all_paths(project))
     } else {
         (Vec::new(), std::collections::HashMap::new())
     };
@@ -712,6 +748,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
                                     name: d.name.clone(),
                                     reason: e.clone(),
                                     status: status.to_string(),
+                                    source: None,
                                 });
                                 if !quiet {
                                     let label = if status == "error" {
@@ -752,6 +789,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             name,
             reason: "local dependency (not queried)".to_string(),
             status: "skipped".to_string(),
+            source: Some("local".to_string()),
         });
     }
     lookup_errors.sort_by(|a, b| {
@@ -859,13 +897,29 @@ pub fn run(project: &Path, opts: &Options) -> Report {
 
     let dependabot = if let Some(cfg) = &dependabot_cfg {
         let mut ignored = Vec::new();
+        let mut applied: std::collections::HashSet<(usize, usize)> =
+            std::collections::HashSet::new();
         outdated.retain(|o| {
-            match cfg.ignore_reason(o.ecosystem, &o.name, o.bump.map(|b| b.as_str())) {
-                Some(reason) => {
+            let file = dep_files
+                .get(&(o.ecosystem, o.name.to_lowercase(), o.current.clone()))
+                .copied()
+                .unwrap_or("");
+            match cfg.ignore_reason(
+                o.ecosystem,
+                project,
+                file,
+                &o.name,
+                o.bump.map(|b| b.as_str()),
+                &o.latest,
+            ) {
+                Some(m) => {
+                    if let Some(rule) = m.rule {
+                        applied.insert(rule);
+                    }
                     ignored.push(crate::dependabot::Ignored {
                         ecosystem: o.ecosystem.to_string(),
                         package: o.name.clone(),
-                        reason,
+                        reason: m.reason,
                     });
                     false
                 }
@@ -875,7 +929,8 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         Some(crate::dependabot::Applied {
             directories: cfg.directory_count(),
             ignore_rules: cfg.rule_count(),
-            applied_rules: ignored.len(),
+            applied_rules: applied.len(),
+            not_applicable: cfg.not_applicable.clone(),
             ignored,
         })
     } else {
@@ -1174,6 +1229,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                                 .and_then(|s| s.as_str())
                                 .unwrap_or("error")
                                 .to_string(),
+                            source: e.get("source").and_then(|s| s.as_str()).map(String::from),
                         })
                     })
                     .collect()
@@ -1197,6 +1253,15 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                 ignore_rules: d.get("ignore_rules").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
                 applied_rules: d.get("applied_rules").and_then(|x| x.as_u64()).unwrap_or(0)
                     as usize,
+                not_applicable: d
+                    .get("not_applicable")
+                    .and_then(|x| x.as_array())
+                    .map(|a| {
+                        a.iter()
+                            .filter_map(|x| x.as_str().map(String::from))
+                            .collect()
+                    })
+                    .unwrap_or_default(),
                 ignored: d
                     .get("ignored")
                     .and_then(|x| x.as_array())
@@ -1227,12 +1292,18 @@ pub fn to_json(report: &Report) -> serde_json::Value {
         "project": report.project,
         "total": report.total,
         "errors": report.errors,
-        "lookup_errors": report.lookup_errors.iter().map(|e| serde_json::json!({
-            "ecosystem": e.ecosystem,
-            "name": e.name,
-            "reason": e.reason,
-            "status": e.status,
-        })).collect::<Vec<_>>(),
+        "lookup_errors": report.lookup_errors.iter().map(|e| {
+            let mut item = serde_json::json!({
+                "ecosystem": e.ecosystem,
+                "name": e.name,
+                "reason": e.reason,
+                "status": e.status,
+            });
+            if let Some(source) = &e.source {
+                item["source"] = serde_json::json!(source);
+            }
+            item
+        }).collect::<Vec<_>>(),
         "security_errors": report.security_errors,
         "security_summary": report.security_summary.as_ref().map(|s| serde_json::json!({
             "targets": s.targets,
@@ -1313,8 +1384,9 @@ pub fn to_json(report: &Report) -> serde_json::Value {
         value["dependabot"] = serde_json::json!({
             "applied": true,
             "directories": d.directories,
-             "ignore_rules": d.ignore_rules,
+            "ignore_rules": d.ignore_rules,
             "applied_rules": d.applied_rules,
+            "not_applicable": d.not_applicable,
             "ignored": d.ignored.iter().map(|i| serde_json::json!({
                 "ecosystem": i.ecosystem,
                 "package": i.package,
@@ -1348,16 +1420,19 @@ pub fn to_text(report: &Report) -> String {
     );
     if let Some(d) = &report.dependabot {
         out.push_str(&format!(
-            "  dependabot.yml: {} directories, {} ignore rule(s), {} applied{}\n",
+            "  dependabot.yml: {} directories, {} ignore rule(s), {} matched, {} update(s) suppressed",
             d.directories,
             d.ignore_rules,
             d.applied_rules,
-            if d.ignored.is_empty() {
-                String::new()
-            } else {
-                format!(" ({} update(s) ignored)", d.ignored.len())
-            }
+            d.ignored.len()
         ));
+        if !d.not_applicable.is_empty() {
+            out.push_str(&format!(
+                ", not applicable: {}",
+                d.not_applicable.join(", ")
+            ));
+        }
+        out.push('\n');
     }
     // A failed lookup removes the package from every later stage, so name the
     // packages instead of leaving only the `errors` count. Three kinds are
@@ -1589,12 +1664,14 @@ mod tests {
                 name: "a".to_string(),
                 version: "1.0.0".to_string(),
                 dev: None,
+                file: "package-lock.json".to_string(),
             },
             crate::manifest::TransDep {
                 ecosystem: "npm",
                 name: "b".to_string(),
                 version: "1.0.0".to_string(),
                 dev: Some(false),
+                file: "package-lock.json".to_string(),
             },
         ];
         let targets = security_targets(&deps, &graph);

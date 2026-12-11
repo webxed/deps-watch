@@ -14,6 +14,9 @@ use yaml_rust2::Yaml;
 pub struct Config {
     pub entries: Vec<Entry>,
     pub warnings: Vec<String>,
+    /// Settings found in the file that do not change a read-only scan
+    /// (`schedule`, `groups`, …). Reported instead of silently dropped.
+    pub not_applicable: Vec<String>,
 }
 
 /// One `updates:` entry.
@@ -41,8 +44,20 @@ pub struct Rule {
 pub struct Applied {
     pub directories: usize,
     pub ignore_rules: usize,
+    /// Distinct rules that suppressed at least one update (a rule matched more
+    /// than once counts once).
     pub applied_rules: usize,
+    pub not_applicable: Vec<String>,
     pub ignored: Vec<Ignored>,
+}
+
+/// A rule that suppressed one update.
+#[derive(Debug, Clone)]
+pub struct Match {
+    pub reason: String,
+    /// `(entry, rule)` identity, `None` when suppression comes from an `allow`
+    /// list rather than a single rule.
+    pub rule: Option<(usize, usize)>,
 }
 
 #[derive(Debug, Clone)]
@@ -51,6 +66,26 @@ pub struct Ignored {
     pub package: String,
     pub reason: String,
 }
+
+/// `updates:` keys that cannot change a read-only scan. They are reported as
+/// `not applicable` instead of being dropped without a word.
+const NOT_APPLICABLE_KEYS: &[&str] = &[
+    "schedule",
+    "groups",
+    "open-pull-requests-limit",
+    "reviewers",
+    "assignees",
+    "labels",
+    "milestone",
+    "target-branch",
+    "commit-message",
+    "rebase-strategy",
+    "versioning-strategy",
+    "pull-request-branch-name",
+    "insecure-external-code-execution",
+    "vendor",
+    "registries",
+];
 
 /// deps-watch ecosystem → Dependabot `package-ecosystem`.
 fn dependabot_key(eco: &str) -> &str {
@@ -113,16 +148,19 @@ impl Config {
                     "dependabot.yml: could not parse {}",
                     path.display()
                 )],
+                not_applicable: Vec::new(),
             });
         };
         let Some(doc) = docs.first() else {
             return Some(Config {
                 entries: Vec::new(),
                 warnings: vec!["dependabot.yml: empty document".to_string()],
+                not_applicable: Vec::new(),
             });
         };
         let mut warnings = Vec::new();
         let mut entries = Vec::new();
+        let mut not_applicable: Vec<String> = Vec::new();
         let updates = get(doc, "updates")
             .and_then(|u| u.as_vec().cloned())
             .unwrap_or_default();
@@ -136,6 +174,22 @@ impl Config {
                     "dependabot.yml: updates[{idx}] has no package-ecosystem"
                 ));
                 continue;
+            }
+            if let Some(map) = u.as_hash() {
+                for key in NOT_APPLICABLE_KEYS {
+                    if map.contains_key(&Yaml::String((*key).to_string()))
+                        && !not_applicable.iter().any(|k| k == key)
+                    {
+                        not_applicable.push((*key).to_string());
+                    }
+                }
+            }
+            if get(u, "allow")
+                .and_then(|v| v.as_vec())
+                .is_some_and(|rules| rules.iter().any(|r| get(r, "dependency-type").is_some()))
+                && !not_applicable.iter().any(|k| k == "allow.dependency-type")
+            {
+                not_applicable.push("allow.dependency-type".to_string());
             }
             let mut directories = get(u, "directories").map(as_str_list).unwrap_or_default();
             if directories.is_empty() {
@@ -165,7 +219,11 @@ impl Config {
                 allows,
             });
         }
-        Some(Config { entries, warnings })
+        Some(Config {
+            entries,
+            warnings,
+            not_applicable,
+        })
     }
 
     pub fn is_empty(&self) -> bool {
@@ -183,36 +241,89 @@ impl Config {
     /// Keep a dependency only when its file sits in one of the configured
     /// directories for its ecosystem. Ecosystems absent from the config are not
     /// filtered (Dependabot does not manage them, so their manifests stay).
+    /// Every entry for the ecosystem counts, so several `updates:` blocks for
+    /// one ecosystem each contribute their directories.
     pub fn keep_dep(&self, ecosystem: &str, root: &Path, file: &str) -> bool {
         let key = dependabot_key(ecosystem);
-        let entry = match self.entries.iter().find(|e| e.ecosystem == key) {
-            Some(e) => e,
-            None => return true,
-        };
+        let mut entries = self
+            .entries
+            .iter()
+            .filter(|e| e.ecosystem == key)
+            .peekable();
+        if entries.peek().is_none() {
+            return true;
+        }
         let dep_dir = relative_dir(root, file);
-        entry.directories.iter().any(|d| dir_matches(d, &dep_dir))
+        entries.any(|e| e.directories.iter().any(|d| dir_matches(d, &dep_dir)))
     }
 
     /// Reason to suppress this update, or `None` when it is actionable.
-    pub fn ignore_reason(&self, ecosystem: &str, name: &str, bump: Option<&str>) -> Option<String> {
+    ///
+    /// Only entries whose directories contain `file` apply: a policy for
+    /// `/app` must not decide the fate of a root manifest. `candidate` is the
+    /// available version, which `ignore.versions` matches against; `bump` is
+    /// the classify result, which `ignore.update-types` matches against. When an
+    /// entry declares `allow`, only matching updates stay actionable.
+    pub fn ignore_reason(
+        &self,
+        ecosystem: &str,
+        root: &Path,
+        file: &str,
+        name: &str,
+        bump: Option<&str>,
+        candidate: &str,
+    ) -> Option<Match> {
         let key = dependabot_key(ecosystem);
-        let entry = self
-            .entries
-            .iter()
-            .find(|e| e.ecosystem == key && !e.directories.is_empty())?;
-        for rule in &entry.ignores {
-            if rule_matches(rule, name, bump) {
-                return Some(format!(
-                    "ignored by dependabot.yml (dependency-name {name})"
-                ));
+        let dep_dir = relative_dir(root, file);
+        let mut has_allow = false;
+        let mut allowed = false;
+        for (entry_idx, entry) in self.entries.iter().enumerate() {
+            if entry.ecosystem != key || !entry.directories.iter().any(|d| dir_matches(d, &dep_dir))
+            {
+                continue;
             }
+            if !entry.allows.is_empty() {
+                has_allow = true;
+                if entry
+                    .allows
+                    .iter()
+                    .any(|r| rule_matches(r, name, bump, candidate))
+                {
+                    allowed = true;
+                }
+            }
+            if let Some(rule_idx) = entry
+                .ignores
+                .iter()
+                .position(|r| rule_matches(r, name, bump, candidate))
+            {
+                let matched = &entry.ignores[rule_idx];
+                let rule_name = if matched.name.is_empty() {
+                    name
+                } else {
+                    &matched.name
+                };
+                return Some(Match {
+                    reason: format!("ignored by dependabot.yml (dependency-name {rule_name})"),
+                    rule: Some((entry_idx, rule_idx)),
+                });
+            }
+        }
+        if has_allow && !allowed {
+            return Some(Match {
+                reason: "not in dependabot.yml allow list".to_string(),
+                rule: None,
+            });
         }
         None
     }
 }
 
-fn rule_matches(rule: &Rule, name: &str, bump: Option<&str>) -> bool {
-    if !rule.name.is_empty() && rule.name != name {
+fn rule_matches(rule: &Rule, name: &str, bump: Option<&str>, candidate: &str) -> bool {
+    if !rule.name.is_empty() && !glob_matches(&rule.name, name) {
+        return false;
+    }
+    if !rule.versions.is_empty() && !rule.versions.iter().any(|v| version_matches(v, candidate)) {
         return false;
     }
     if !rule.update_types.is_empty() {
@@ -223,6 +334,69 @@ fn rule_matches(rule: &Rule, name: &str, bump: Option<&str>) -> bool {
         }
     }
     true
+}
+
+/// Dependabot matches `dependency-name` case-insensitively and allows `*`
+/// wildcards, including a scoped prefix such as `@scope/*`.
+fn glob_matches(pattern: &str, name: &str) -> bool {
+    let pattern = pattern.trim().to_ascii_lowercase();
+    let name = name.to_ascii_lowercase();
+    let parts: Vec<&str> = pattern.split('*').collect();
+    if parts.len() == 1 {
+        return pattern == name;
+    }
+    let mut pos = 0;
+    for (i, part) in parts.iter().enumerate() {
+        if part.is_empty() {
+            continue;
+        }
+        if i == 0 {
+            if !name.starts_with(part) {
+                return false;
+            }
+            pos = part.len();
+        } else if i == parts.len() - 1 {
+            if !name[pos.min(name.len())..].ends_with(part) {
+                return false;
+            }
+        } else {
+            match name[pos.min(name.len())..].find(part) {
+                Some(at) => pos += at + part.len(),
+                None => return false,
+            }
+        }
+    }
+    true
+}
+
+/// `versions` holds specific versions, but operators are cheap to honour and
+/// appear in the wild: exact equality, `*`, and a SemVer requirement (`^`, `~`,
+/// `>=`, …). A bare version is compared exactly, not as an implicit caret — a
+/// policy that ignores `99.0.0` must not ignore `99.1.0`.
+fn version_matches(spec: &str, candidate: &str) -> bool {
+    let spec = spec.trim();
+    let candidate = candidate.trim().trim_start_matches('v');
+    if spec == "*" || spec.eq_ignore_ascii_case("x") {
+        return true;
+    }
+    if spec.trim_start_matches('v').eq_ignore_ascii_case(candidate) {
+        return true;
+    }
+    let operator = spec.starts_with('^')
+        || spec.starts_with('~')
+        || spec.starts_with('>')
+        || spec.starts_with('<')
+        || spec.starts_with('=');
+    if !operator {
+        return false;
+    }
+    match (
+        semver::VersionReq::parse(spec),
+        semver::Version::parse(candidate),
+    ) {
+        (Ok(req), Ok(version)) => req.matches(&version),
+        _ => false,
+    }
 }
 
 /// Directory of `file` relative to `root`, normalised to `/`-prefixed form.
@@ -278,16 +452,122 @@ mod tests {
                 allows: Vec::new(),
             }],
             warnings: Vec::new(),
+            not_applicable: Vec::new(),
         }
+    }
+
+    fn file() -> (&'static Path, &'static str) {
+        (Path::new("root"), "root/package.json")
     }
 
     #[test]
     fn ignore_matches_name_and_bump() {
         let c = cfg();
-        assert!(c.ignore_reason("npm", "foo", Some("major")).is_some());
-        assert!(c.ignore_reason("npm", "foo", Some("minor")).is_none());
-        assert!(c.ignore_reason("npm", "bar", Some("major")).is_none());
-        assert!(c.ignore_reason("cargo", "foo", Some("major")).is_none());
+        let (root, file) = file();
+        assert!(
+            c.ignore_reason("npm", root, file, "foo", Some("major"), "2.0.0")
+                .is_some()
+        );
+        assert!(
+            c.ignore_reason("npm", root, file, "foo", Some("minor"), "1.5.0")
+                .is_none()
+        );
+        assert!(
+            c.ignore_reason("npm", root, file, "bar", Some("major"), "2.0.0")
+                .is_none()
+        );
+        assert!(
+            c.ignore_reason("cargo", root, file, "foo", Some("major"), "2.0.0")
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn ignore_versions_match_exactly_not_as_a_caret() {
+        let mut c = cfg();
+        c.entries[0].ignores[0] = Rule {
+            name: "foo".to_string(),
+            update_types: Vec::new(),
+            versions: vec!["99.0.0".to_string()],
+        };
+        let (root, file) = file();
+        assert!(
+            c.ignore_reason("npm", root, file, "foo", Some("major"), "99.0.0")
+                .is_some()
+        );
+        assert!(
+            c.ignore_reason("npm", root, file, "foo", Some("major"), "99.1.0")
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn allow_list_limits_actionable_updates() {
+        let mut c = cfg();
+        c.entries[0].ignores.clear();
+        c.entries[0].allows = vec![Rule {
+            name: "react".to_string(),
+            update_types: Vec::new(),
+            versions: Vec::new(),
+        }];
+        let (root, file) = file();
+        assert!(
+            c.ignore_reason("npm", root, file, "react", Some("major"), "19.0.0")
+                .is_none()
+        );
+        let blocked = c
+            .ignore_reason("npm", root, file, "lodash", Some("major"), "5.0.0")
+            .expect("not allowed");
+        assert!(blocked.reason.contains("allow"), "{}", blocked.reason);
+    }
+
+    #[test]
+    fn rules_apply_only_to_their_directory() {
+        let mut c = cfg();
+        c.entries[0].directories = vec!["/app".to_string()];
+        let root = Path::new("root");
+        assert!(
+            c.ignore_reason(
+                "npm",
+                root,
+                "root/app/package.json",
+                "foo",
+                Some("major"),
+                "2.0.0"
+            )
+            .is_some()
+        );
+        assert!(
+            c.ignore_reason(
+                "npm",
+                root,
+                "root/package.json",
+                "foo",
+                Some("major"),
+                "2.0.0"
+            )
+            .is_none()
+        );
+    }
+
+    #[test]
+    fn wildcard_and_scoped_name_matching() {
+        assert!(glob_matches("*", "lodash"));
+        assert!(glob_matches("@scope/*", "@scope/pkg"));
+        assert!(glob_matches("react*", "react-dom"));
+        assert!(glob_matches("Lodash", "lodash"));
+        assert!(!glob_matches("react", "react-dom"));
+    }
+
+    #[test]
+    fn version_specs() {
+        assert!(version_matches("1.2.3", "1.2.3"));
+        assert!(!version_matches("1.2.3", "1.2.4"));
+        assert!(version_matches("^1.2.3", "1.9.0"));
+        assert!(!version_matches("^1.2.3", "2.0.0"));
+        assert!(version_matches("~1.2.3", "1.2.9"));
+        assert!(version_matches(">=1.2.0", "1.3.0"));
+        assert!(version_matches("*", "9.9.9"));
     }
 
     #[test]

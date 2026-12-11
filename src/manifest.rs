@@ -1685,6 +1685,17 @@ fn resolve_path(root: &Path, path: &str) -> PathBuf {
 
 /// Scan `root` recursively and return every direct dependency found.
 pub fn scan(root: &Path) -> Vec<Dep> {
+    scan_with(root, |_| true)
+}
+
+/// Scan and keep only the declarations accepted by `keep`, before
+/// de-duplication.
+///
+/// Filtering declarations rather than merged records matters in two ways: a
+/// policy scoped to one manifest cannot hide a dependency of another, and a
+/// production declaration survives even when the same package is also declared
+/// as a development dependency.
+pub fn scan_with<F: FnMut(&Dep) -> bool>(root: &Path, mut keep: F) -> Vec<Dep> {
     let files = discover(root);
     let cargo_locks = collect_cargo_locks(&files);
     let npm_locks = collect_npm_locks(&files);
@@ -1729,10 +1740,38 @@ pub fn scan(root: &Path) -> Vec<Dep> {
         }
     }
 
-    // De-duplicate by (ecosystem, lowercased name).
-    let mut seen = std::collections::HashSet::new();
-    deps.retain(|d| seen.insert((d.ecosystem, d.name.to_lowercase())));
-    deps
+    deps.retain(|d| keep(d));
+    dedupe(deps)
+}
+
+/// Collapse identical declarations and merge their roles.
+///
+/// The key includes the version and the local alias: two declared versions of
+/// one package (or two aliases) are distinct installed dependencies and must
+/// both be looked up, while repeat declarations of the same version collapse.
+fn dedupe(deps: Vec<Dep>) -> Vec<Dep> {
+    let mut out: Vec<Dep> = Vec::with_capacity(deps.len());
+    let mut index: HashMap<(&'static str, String, String, Option<String>), usize> = HashMap::new();
+    for d in deps {
+        let key = (
+            d.ecosystem,
+            d.name.to_lowercase(),
+            d.current.clone(),
+            d.alias.as_ref().map(|a| a.to_lowercase()),
+        );
+        match index.get(&key) {
+            Some(&i) => {
+                let kept = &mut out[i];
+                kept.dev = crate::model::merge_dev(kept.dev, d.dev);
+                kept.indirect = kept.indirect && d.indirect;
+            }
+            None => {
+                index.insert(key, out.len());
+                out.push(d);
+            }
+        }
+    }
+    out
 }
 
 /// A transitive dependency found in a lockfile.
@@ -1743,21 +1782,31 @@ pub struct TransDep {
     /// `Some(true)` when the lockfile marks the edge development-only,
     /// `Some(false)` for production, `None` when the ecosystem gives no signal.
     pub dev: Option<bool>,
+    /// Lockfile the edge came from, so a directory-scoped policy can tell which
+    /// package of a monorepo pulled it in.
+    pub file: String,
 }
 
 /// Collect the whole dependency graph from the project's lockfiles.
 pub fn transitive(root: &Path) -> Vec<TransDep> {
+    transitive_with(root, |_| true)
+}
+
+/// Collect the graph, keeping only edges from lockfiles accepted by `keep`.
+pub fn transitive_with<F: FnMut(&TransDep) -> bool>(root: &Path, mut keep: F) -> Vec<TransDep> {
     let files = discover(root);
     let mut out = Vec::new();
 
     let mut push = |eco: &'static str, map: LockMap, dev: Option<bool>| {
-        for (_, m) in map {
+        for (lock, m) in map {
+            let file = lock.display().to_string();
             for (name, version) in m {
                 out.push(TransDep {
                     ecosystem: eco,
                     name,
                     version,
                     dev,
+                    file: file.clone(),
                 });
             }
         }
@@ -1775,6 +1824,7 @@ pub fn transitive(root: &Path) -> Vec<TransDep> {
     for (lock, m) in collect_npm_locks(&files) {
         let roles = npm_dev.get(&lock);
         let aliases = npm_aliases.get(&lock);
+        let file = lock.display().to_string();
         for (name, version) in m {
             let dev = roles.and_then(|r| r.get(&name)).copied();
             let real = aliases.and_then(|a| a.get(&name)).cloned().unwrap_or(name);
@@ -1783,9 +1833,12 @@ pub fn transitive(root: &Path) -> Vec<TransDep> {
                 name: real,
                 version,
                 dev,
+                file: file.clone(),
             });
         }
     }
+
+    out.retain(|t| keep(t));
 
     let mut idx: HashMap<(&'static str, String, String), usize> = HashMap::new();
     let mut deduped: Vec<TransDep> = Vec::new();
@@ -2021,7 +2074,8 @@ fn is_local_spec(spec: &str) -> bool {
         || s.starts_with("./")
         || s.starts_with("../")
         || s.starts_with('/')
-        || s.starts_with('~')
+        // `~/dir` is a path; `~1.2.3` is a version range.
+        || s.starts_with("~/")
 }
 
 /// Dependency names declared with a local spec (`file:`, `link:`, `workspace:`,
@@ -2100,14 +2154,83 @@ mod tests {
     }
 
     #[test]
-    fn locaal_specs_are_detected() {
+    fn local_specs_are_detected() {
         assert!(is_local_spec("file:../x"));
         assert!(is_local_spec("link:../a"));
         assert!(is_local_spec("workspace:*"));
         assert!(is_local_spec("portal:../b"));
         assert!(is_local_spec("../a"));
         assert!(!is_local_spec("^1.2.3"));
+        assert!(!is_local_spec("~1.2.3"));
+        assert!(!is_local_spec("~0.3"));
+        assert!(is_local_spec("~/vendor/pkg"));
         assert!(!is_local_spec("npm:typescript@6.0.3"));
+    }
+
+    #[test]
+    fn dedupe_keeps_distinct_versions_and_merges_roles() {
+        let dep = |name: &str, version: &str, dev: Option<bool>, file: &str| Dep {
+            ecosystem: "npm",
+            name: name.to_string(),
+            current: version.to_string(),
+            file: file.to_string(),
+            indirect: false,
+            alias: None,
+            dev,
+        };
+        let deps = dedupe(vec![
+            dep("lodash", "3.10.1", Some(true), "a/package.json"),
+            dep("lodash", "4.17.20", Some(false), "b/package.json"),
+            dep("lodash", "4.17.20", Some(true), "c/package.json"),
+        ]);
+        assert_eq!(deps.len(), 2);
+        let prod = deps.iter().find(|d| d.current == "4.17.20").unwrap();
+        assert_eq!(prod.dev, Some(false));
+        assert_eq!(prod.file, "b/package.json");
+        assert!(deps.iter().any(|d| d.current == "3.10.1"));
+    }
+
+    #[test]
+    fn dedupe_keeps_both_alias_names() {
+        let make = |alias: &str, version: &str| Dep {
+            ecosystem: "npm",
+            name: "lodash".to_string(),
+            current: version.to_string(),
+            file: "package.json".to_string(),
+            indirect: false,
+            alias: Some(alias.to_string()),
+            dev: Some(false),
+        };
+        let deps = dedupe(vec![make("a", "3.10.1"), make("b", "4.17.20")]);
+        assert_eq!(deps.len(), 2);
+        assert_eq!(
+            deps.iter()
+                .filter_map(|d| d.alias.as_deref())
+                .collect::<Vec<_>>(),
+            vec!["a", "b"]
+        );
+    }
+
+    #[test]
+    fn scan_with_filters_declarations_before_merging() {
+        let dir = std::env::temp_dir().join(format!("deps-watch-scanwith-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("app")).unwrap();
+        std::fs::write(
+            dir.join("package.json"),
+            r#"{"devDependencies":{"lodash":"3.10.1"}}"#,
+        )
+        .unwrap();
+        std::fs::write(
+            dir.join("app/package.json"),
+            r#"{"dependencies":{"lodash":"4.17.20"}}"#,
+        )
+        .unwrap();
+        let deps = scan_with(&dir, |d| d.dev != Some(true));
+        assert_eq!(deps.len(), 1);
+        assert_eq!(deps[0].current, "4.17.20");
+        assert_eq!(deps[0].dev, Some(false));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

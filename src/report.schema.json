@@ -21,7 +21,8 @@
           "ecosystem": { "type": "string" },
           "name": { "type": "string" },
           "reason": { "type": "string" },
-          "status": { "type": "string", "enum": ["error", "unknown", "skipped"], "description": "error = lookup failed, unknown = registry has no published version, skipped = local source never queried" }
+          "status": { "type": "string", "enum": ["error", "unknown", "skipped"], "description": "error = lookup failed, unknown = registry has no published version, skipped = local source never queried" },
+          "source": { "type": "string", "enum": ["local"], "description": "Present for a local file:/link:/workspace:/portal: or path spec that was never queried; absent for registry lookups" }
         }
       }
     },
@@ -223,12 +224,17 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["applied", "directories", "ignore_rules", "applied_rules", "ignored"],
+          "required": ["applied", "directories", "ignore_rules", "applied_rules", "not_applicable", "ignored"],
           "properties": {
             "applied": { "type": "boolean" },
             "directories": { "type": "integer", "minimum": 0 },
             "ignore_rules": { "type": "integer", "minimum": 0 },
-            "applied_rules": { "type": "integer", "minimum": 0 },
+            "applied_rules": { "type": "integer", "minimum": 0, "description": "Distinct rules that suppressed at least one update" },
+            "not_applicable": {
+              "type": "array",
+              "description": "Settings in the file that a read-only scan cannot apply (schedule, groups, …)",
+              "items": { "type": "string" }
+            },
             "ignored": {
               "type": "array",
               "items": {
