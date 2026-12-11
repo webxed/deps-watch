@@ -66,13 +66,13 @@ PR description.
 
 ## Pull requests opened from these scans
 
-${withPr.length ? ['| Project | Finding | Pull request |', '|---|---|---|', ...withPr.map((r) => `| ${r.slug} | ${r.link.finding} | [#${r.link.pr}](${r.link.url}) |`)].join('\n') : '_No pull requests yet._'}
+${withPr.length ? ['| Project | Finding | Pull request | Status |', '|---|---|---|---|', ...withPr.map((r) => `| ${r.slug} | ${r.link.finding} | [#${r.link.pr}](${r.link.url}) | ${r.link.status === 'closed-by-policy' ? 'closed by project policy' : 'open'} |`)].join('\n') : '_No pull requests yet._'}
 
 ## Scanned projects
 
 | Project | Ecosystem | Dependencies | Outdated | Packages with advisories | critical | high | PR |
 |---|---|---:|---:|---:|---:|---:|---|
-${rows.map((r) => `| [${r.slug}](https://github.com/${r.slug}) | ${r.eco} | ${r.deps} | ${r.outdated} | ${r.vulnerable} | ${r.critical} | ${r.high} | ${r.link ? `[#${r.link.pr}](${r.link.url})` : '—'} |`).join('\n')}
+${rows.map((r) => `| [${r.slug}](https://github.com/${r.slug}) | ${r.eco} | ${r.deps} | ${r.outdated} | ${r.vulnerable} | ${r.critical} | ${r.high} | ${r.link ? `[#${r.link.pr}](${r.link.url})${r.link.status === 'closed-by-policy' ? ' (policy)' : ''}` : '—'} |`).join('\n')}
 
 Advisory counts are per project and include transitive dependencies. The report does not yet
 distinguish production from development dependencies (deps-watch#3), so a high count alone is

@@ -7,6 +7,7 @@
   "open-webui/open-webui": {
     "pr": 36168,
     "url": "https://github.com/open-webui/open-webui/pull/36168",
-    "finding": "two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release"
+    "status": "closed-by-policy",
+    "finding": "two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text"
   }
 }
