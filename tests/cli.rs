@@ -868,6 +868,26 @@ fn lodash_latest() -> (&'static str, &'static str) {
     )
 }
 
+/// `outdated` as an order-independent set: lookup order is scheduler-defined.
+fn outdated_set(value: &serde_json::Value) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = value["outdated"]
+        .as_array()
+        .map(|items| {
+            items
+                .iter()
+                .map(|o| {
+                    (
+                        o["name"].as_str().unwrap_or_default().to_string(),
+                        o["current"].as_str().unwrap_or_default().to_string(),
+                    )
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    out.sort();
+    out
+}
+
 #[test]
 fn production_only_keeps_a_production_version_of_a_dev_package() {
     let dir = temp_project("dev-prod-versions");
@@ -985,8 +1005,13 @@ fn dependabot_ignore_suppresses_the_gate_and_scopes_to_its_directory() {
 
     let (code_plain, plain) = scan_json(&dir, &replay, &["--max-major", "0"]);
     assert_eq!(
-        before, plain,
+        outdated_set(&before),
+        outdated_set(&plain),
         "a policy file must not change the default report"
+    );
+    assert!(
+        before.get("dependabot").is_none() && plain.get("dependabot").is_none(),
+        "the block appears only when the flag is set"
     );
     assert_eq!(code_plain, 4);
     assert_eq!(plain["total"], 2);
