@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.107.0 - 2026-12-11
+`outdated[]` and `security[]` entries carry a `purl` identity.
+
+- Every record now has `purl` (`pkg:npm/lodash@4.17.20`, `pkg:maven/group/artifact@1.0`,
+  `pkg:npm/%40scope/name@1.2.3`), the stable identity CycloneDX, SARIF and OSV use.
+- The generator moved to `model::purl` and is shared with the CycloneDX/OpenVEX
+  exports, so one mapping applies everywhere.
+- The report schema documents and requires the field.
+
 ## 1.106.0 - 2026-12-11
 `deps-watch pr-check` says whether a pull request would be welcome before one
 is opened.

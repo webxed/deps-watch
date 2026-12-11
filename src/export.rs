@@ -143,7 +143,7 @@ fn cyclonedx_from(deps: &[Dep]) -> Value {
             "type": "library",
             "name": dep.name,
             "version": dep.current,
-            "purl": purl(dep.ecosystem, &dep.name, &dep.current),
+            "purl": crate::model::purl(dep.ecosystem, &dep.name, &dep.current),
         }));
     }
     json!({
@@ -158,22 +158,6 @@ fn cyclonedx_from(deps: &[Dep]) -> Value {
         },
         "components": components
     })
-}
-
-fn purl(ecosystem: &str, name: &str, version: &str) -> String {
-    let kind = match ecosystem {
-        "cargo" => "cargo",
-        "npm" => "npm",
-        "pypi" => "pypi",
-        "go" => "golang",
-        "composer" => "composer",
-        "nuget" => "nuget",
-        "ruby" => "gem",
-        "maven" => "maven",
-        "pub" => "pub",
-        _ => "generic",
-    };
-    format!("pkg:{kind}/{name}@{version}")
 }
 
 /// GitHub Actions workflow-command annotations for `report`.
@@ -785,7 +769,7 @@ pub fn openvex(
             let fingerprint =
                 crate::delta::vuln_fingerprint(finding.ecosystem, &finding.name, vuln);
             let product = json!({
-                "@id": purl(finding.ecosystem, &finding.name, &finding.current)
+                "@id": crate::model::purl(finding.ecosystem, &finding.name, &finding.current)
             });
             let mut statement = serde_json::Map::new();
             statement.insert(

@@ -61,13 +61,14 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "current", "latest", "bump", "repo", "changelog", "usage", "impact", "dev", "alias"],
+        "required": ["ecosystem", "name", "purl", "current", "latest", "bump", "repo", "changelog", "usage", "impact", "dev", "alias"],
         "properties": {
           "ecosystem": {
             "type": "string",
             "enum": ["cargo", "pypi", "pub", "npm", "go", "composer", "nuget", "ruby", "maven"]
           },
           "name": { "type": "string" },
+          "purl": { "type": "string", "description": "Package URL identity, e.g. pkg:npm/lodash@4.17.20" },
           "current": { "type": "string", "description": "Version in use (from a lockfile when present)" },
           "latest": { "type": "string" },
           "bump": {
@@ -128,10 +129,11 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["ecosystem", "name", "current", "indirect", "vulns", "dev"],
+        "required": ["ecosystem", "name", "purl", "current", "indirect", "vulns", "dev"],
         "properties": {
           "ecosystem": { "type": "string" },
           "name": { "type": "string" },
+          "purl": { "type": "string", "description": "Package URL identity shared with CycloneDX, SARIF and OSV" },
           "current": { "type": "string" },
           "indirect": { "type": "boolean", "description": "Lockfile transitive dep (--transitive)" },
           "dev": { "type": ["boolean", "null"], "description": "true = development-only, false = production, null = unknown. The text line and --production-only use it." },

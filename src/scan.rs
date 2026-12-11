@@ -1321,7 +1321,8 @@ pub fn to_json(report: &Report) -> serde_json::Value {
         "outdated": report.outdated.iter().map(|o| serde_json::json!({
             "ecosystem": o.ecosystem,
             "name": o.name,
-            "current": o.current,
+            "purl": crate::model::purl(o.ecosystem, &o.name, &o.current),
+             "current": o.current,
             "latest": o.latest,
             "bump": o.bump.map(|b| b.as_str()),
             "repo": o.repo.as_deref(),
@@ -1352,6 +1353,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
         "security": report.security.iter().map(|f| serde_json::json!({
             "ecosystem": f.ecosystem,
             "name": f.name,
+            "purl": crate::model::purl(f.ecosystem, &f.name, &f.current),
             "current": f.current,
             "indirect": f.indirect,
             "dev": f.dev,

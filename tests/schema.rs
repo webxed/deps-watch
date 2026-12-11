@@ -186,6 +186,7 @@ fn emitted_report_matches_schema() {
     value["security"] = json!([{
         "ecosystem": "cargo",
         "name": "demo",
+        "purl": "pkg:cargo/demo@1.0.0",
         "current": "1.0.0",
         "indirect": false,
         "dev": false,

@@ -30,6 +30,37 @@ pub fn merge_dev(a: Option<bool>, b: Option<bool>) -> Option<bool> {
     }
 }
 
+/// Package URL (purl) for a dependency, the stable cross-tool identity used by
+/// CycloneDX, SARIF and OSV.
+///
+/// Maven names carry `group:artifact`; npm scoped names carry `@scope/name`, and
+/// the `@` of the namespace is percent-encoded as the purl spec requires.
+pub fn purl(ecosystem: &str, name: &str, version: &str) -> String {
+    let kind = match ecosystem {
+        "cargo" => "cargo",
+        "npm" => "npm",
+        "pypi" => "pypi",
+        "go" => "golang",
+        "composer" => "composer",
+        "nuget" => "nuget",
+        "ruby" => "gem",
+        "maven" => "maven",
+        "pub" => "pub",
+        _ => "generic",
+    };
+    let path = if kind == "maven" {
+        match name.split_once(':') {
+            Some((group, artifact)) => format!("{group}/{artifact}"),
+            None => name.to_string(),
+        }
+    } else if kind == "npm" && name.starts_with('@') {
+        name.replacen('@', "%40", 1)
+    } else {
+        name.to_string()
+    };
+    format!("pkg:{kind}/{path}@{version}")
+}
+
 /// SemVer bump classification of an update.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Bump {
@@ -173,5 +204,24 @@ mod tests {
         assert_eq!(merge_dev(Some(true), Some(true)), Some(true));
         assert_eq!(merge_dev(Some(true), None), None);
         assert_eq!(merge_dev(None, None), None);
+    }
+
+    #[test]
+    fn purl_shapes() {
+        assert_eq!(purl("cargo", "serde", "1.0.0"), "pkg:cargo/serde@1.0.0");
+        assert_eq!(purl("npm", "lodash", "4.17.20"), "pkg:npm/lodash@4.17.20");
+        assert_eq!(
+            purl("npm", "@babel/traverse", "7.12.0"),
+            "pkg:npm/%40babel/traverse@7.12.0"
+        );
+        assert_eq!(
+            purl("maven", "org.yaml:snakeyaml", "2.0"),
+            "pkg:maven/org.yaml/snakeyaml@2.0"
+        );
+        assert_eq!(
+            purl("go", "github.com/x/y", "1.2.3"),
+            "pkg:golang/github.com/x/y@1.2.3"
+        );
+        assert_eq!(purl("unknown", "x", "1"), "pkg:generic/x@1");
     }
 }
