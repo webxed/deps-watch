@@ -35,6 +35,9 @@ pub struct Options {
     /// `--production-only`: drop confirmed dev-only packages from the report
     /// and the `--fail-on-*` gates (unknown-role packages are kept).
     pub production_only: bool,
+    /// Honour `.github/dependabot.yml` (`--respect-dependabot`): filter by its
+    /// directories and drop updates its `ignore` rules suppress.
+    pub respect_dependabot: bool,
     /// License identifiers to deny in the audit (`--deny-license`).
     pub deny_license: Vec<String>,
     /// Per-request network timeout for this scan only (`None` = process default).
@@ -120,6 +123,9 @@ pub struct Report {
     pub usage_complete: bool,
     /// Consolidated audit (`--audit`), `None` when the flag is off.
     pub audit: Option<crate::audit::Report>,
+    /// Dependabot policy actually applied (`--respect-dependabot`), `None`
+    /// when the flag is off or no config was found.
+    pub dependabot: Option<crate::dependabot::Applied>,
 }
 
 fn workers() -> usize {
@@ -339,6 +345,27 @@ pub fn run(project: &Path, opts: &Options) -> Report {
     if opts.production_only {
         deps.retain(|d| d.dev != Some(true));
     }
+    let dependabot_cfg = if opts.respect_dependabot {
+        let cfg = crate::dependabot::Config::load(project);
+        if let Some(cfg) = &cfg {
+            for w in &cfg.warnings {
+                log(w.clone());
+            }
+            if cfg.is_empty() {
+                log("dependabot.yml: no updates entries, nothing to apply".to_string());
+            } else {
+                let before = deps.len();
+                deps.retain(|d| cfg.keep_dep(d.ecosystem, project, &d.file));
+                log(format!(
+                    "dependabot.yml: kept {} of {before} deps in configured directories",
+                    deps.len()
+                ));
+            }
+        }
+        cfg
+    } else {
+        None
+    };
     let total = deps.len();
     log(format!(
         "      found {total} direct deps in {:.2}s",
@@ -830,6 +857,31 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         errors.load(Ordering::Relaxed)
     ));
 
+    let dependabot = if let Some(cfg) = &dependabot_cfg {
+        let mut ignored = Vec::new();
+        outdated.retain(|o| {
+            match cfg.ignore_reason(o.ecosystem, &o.name, o.bump.map(|b| b.as_str())) {
+                Some(reason) => {
+                    ignored.push(crate::dependabot::Ignored {
+                        ecosystem: o.ecosystem.to_string(),
+                        package: o.name.clone(),
+                        reason,
+                    });
+                    false
+                }
+                None => true,
+            }
+        });
+        Some(crate::dependabot::Applied {
+            directories: cfg.directory_count(),
+            ignore_rules: cfg.rule_count(),
+            applied_rules: ignored.len(),
+            ignored,
+        })
+    } else {
+        None
+    };
+
     Report {
         project: project.display().to_string(),
         total,
@@ -843,6 +895,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
         unused: if opts.usage { unused_deps } else { Vec::new() },
         usage_complete: !opts.usage || usage_complete,
         audit,
+        dependabot,
     }
 }
 
@@ -1138,12 +1191,39 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
             .and_then(|t| t.as_bool())
             .unwrap_or(true),
         audit,
+        dependabot: v.get("dependabot").filter(|d| !d.is_null()).map(|d| {
+            crate::dependabot::Applied {
+                directories: d.get("directories").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                ignore_rules: d.get("ignore_rules").and_then(|x| x.as_u64()).unwrap_or(0) as usize,
+                applied_rules: d.get("applied_rules").and_then(|x| x.as_u64()).unwrap_or(0)
+                    as usize,
+                ignored: d
+                    .get("ignored")
+                    .and_then(|x| x.as_array())
+                    .map(|a| {
+                        a.iter()
+                            .filter_map(|i| {
+                                Some(crate::dependabot::Ignored {
+                                    ecosystem: i
+                                        .get("ecosystem")
+                                        .and_then(|x| x.as_str())
+                                        .unwrap_or("")
+                                        .to_string(),
+                                    package: i.get("package")?.as_str()?.to_string(),
+                                    reason: i.get("reason")?.as_str()?.to_string(),
+                                })
+                            })
+                            .collect()
+                    })
+                    .unwrap_or_default(),
+            }
+        }),
     })
 }
 
 /// Machine-readable report (the shape agents consume).
 pub fn to_json(report: &Report) -> serde_json::Value {
-    serde_json::json!({
+    let mut value = serde_json::json!({
         "project": report.project,
         "total": report.total,
         "errors": report.errors,
@@ -1228,7 +1308,21 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "severity": v.severity.as_deref(),
             })).collect::<Vec<_>>(),
         })).collect::<Vec<_>>(),
-    })
+    });
+    if let Some(d) = &report.dependabot {
+        value["dependabot"] = serde_json::json!({
+            "applied": true,
+            "directories": d.directories,
+             "ignore_rules": d.ignore_rules,
+            "applied_rules": d.applied_rules,
+            "ignored": d.ignored.iter().map(|i| serde_json::json!({
+                "ecosystem": i.ecosystem,
+                "package": i.package,
+                "reason": i.reason,
+            })).collect::<Vec<_>>(),
+        });
+    }
+    value
 }
 
 /// Human-readable summary.
@@ -1252,6 +1346,19 @@ pub fn to_text(report: &Report) -> String {
         },
         if report.timed_out { " | TIMED OUT" } else { "" }
     );
+    if let Some(d) = &report.dependabot {
+        out.push_str(&format!(
+            "  dependabot.yml: {} directories, {} ignore rule(s), {} applied{}\n",
+            d.directories,
+            d.ignore_rules,
+            d.applied_rules,
+            if d.ignored.is_empty() {
+                String::new()
+            } else {
+                format!(" ({} update(s) ignored)", d.ignored.len())
+            }
+        ));
+    }
     // A failed lookup removes the package from every later stage, so name the
     // packages instead of leaving only the `errors` count. Three kinds are
     // listed: real failures, names the registry does not publish, and local
@@ -1569,6 +1676,7 @@ mod tests {
             unused: Vec::new(),
             usage_complete: true,
             audit: None,
+            dependabot: None,
         };
         report.audit = Some(crate::audit::Report {
             findings: vec![
@@ -1708,6 +1816,7 @@ mod tests {
             }],
             usage_complete: true,
             audit: None,
+            dependabot: None,
         };
         let j = to_json(&report);
         assert_eq!(j["total"], 2);
@@ -1776,6 +1885,7 @@ mod tests {
             unused: Vec::new(),
             usage_complete: true,
             audit: None,
+            dependabot: None,
         };
         report.security[0].path = vec!["reqwest".to_string(), "h2".to_string()];
         report.security[0].risk = crate::risk::assess(&report.security[0]);
@@ -1852,6 +1962,7 @@ mod tests {
             unused: Vec::new(),
             usage_complete: true,
             audit: None,
+            dependabot: None,
         };
         let summary = report.security_summary.as_ref().unwrap();
         assert_eq!(summary.unchecked(), 2);
@@ -2029,6 +2140,7 @@ mod tests {
             unused: Vec::new(),
             usage_complete: true,
             audit: None,
+            dependabot: None,
         };
         let json = to_json(&report);
         assert_eq!(json["security"][0]["paths"].as_array().unwrap().len(), 2);

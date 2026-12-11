@@ -14,6 +14,7 @@ pub mod changelog;
 pub mod config;
 pub mod config_explain;
 pub mod delta;
+pub mod dependabot;
 pub mod dns;
 pub mod export;
 pub mod flight;

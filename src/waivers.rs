@@ -232,6 +232,7 @@ mod tests {
             unused: vec![],
             usage_complete: true,
             audit: None,
+            dependabot: None,
         }
     }
 

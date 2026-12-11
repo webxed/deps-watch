@@ -890,6 +890,7 @@ fn scan_options_from_args(
         usage: flag("include_usage"),
         audit: flag("include_audit"),
         production_only: flag("production_only"),
+        respect_dependabot: flag("respect_dependabot"),
         deny_license,
         cancel: control.map(|c| Arc::clone(&c.cancel)),
         progress: control.and_then(|c| {

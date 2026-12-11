@@ -876,6 +876,7 @@ mod tests {
                 errors: 0,
                 truncated: false,
             }),
+            dependabot: None,
         }
     }
 

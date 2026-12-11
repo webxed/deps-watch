@@ -217,8 +217,37 @@
         }
       }
     },
+    "dependabot": {
+      "description": "Present with --respect-dependabot when .github/dependabot.yml was found and applied; absent otherwise, so output stays byte-identical without the flag.",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["applied", "directories", "ignore_rules", "applied_rules", "ignored"],
+          "properties": {
+            "applied": { "type": "boolean" },
+            "directories": { "type": "integer", "minimum": 0 },
+            "ignore_rules": { "type": "integer", "minimum": 0 },
+            "applied_rules": { "type": "integer", "minimum": 0 },
+            "ignored": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ecosystem", "package", "reason"],
+                "properties": {
+                  "ecosystem": { "type": "string" },
+                  "package": { "type": "string" },
+                  "reason": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
     "audit": {
-      "description": "Present with --audit: consolidated advisories, maintenance/registry findings and licenses. Null otherwise.",
       "anyOf": [
         {
           "type": "object",

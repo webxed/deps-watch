@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.104.0 - 2026-12-11
+`--respect-dependabot` reads `.github/dependabot.yml` and applies its policy.
+
+- A scan keeps only dependencies whose manifest sits in the directories the
+  config lists for their ecosystem, so a repo with per-package configs is
+  scanned where Dependabot looks.
+- An update that matches an `ignore` rule (dependency-name plus update-types) is
+  moved out of `outdated` into a `dependabot.ignored` list and no longer counts
+  toward `--fail-on-major`.
+- The JSON gains a `dependabot` block only when the policy is applied, so output
+  is byte-identical to today without the flag; the text prints a one-line
+  summary.
+- Off by default; enabled by `--respect-dependabot` or `DEPS_WATCH_DEPENDABOT=1`.
+  A malformed or unsupported config yields warnings, never a failure.
+
 ## 1.103.0 - 2026-12-11
 Dependencies the registry cannot resolve no longer pollute the error count.
 

@@ -214,6 +214,7 @@ mod tests {
             unused: Vec::new(),
             usage_complete: true,
             audit: None,
+            dependabot: None,
         }
     }
 

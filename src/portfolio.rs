@@ -477,6 +477,7 @@ mod tests {
                 unused: Vec::new(),
                 usage_complete: true,
                 audit: None,
+                dependabot: None,
             },
         }
     }
@@ -667,6 +668,7 @@ mod tests {
                 unused: Vec::new(),
                 usage_complete: true,
                 audit: None,
+                dependabot: None,
             },
         }
     }

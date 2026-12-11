@@ -172,6 +172,7 @@ mod tests {
             unused: vec![],
             usage_complete: true,
             audit: None,
+            dependabot: None,
         }
     }
 
@@ -217,6 +218,7 @@ mod tests {
             unused: vec![],
             usage_complete: true,
             audit: None,
+            dependabot: None,
         };
         let mut overrides = std::collections::BTreeMap::new();
         overrides.insert("cargo".to_string(), 2usize);

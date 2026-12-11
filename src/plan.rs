@@ -412,6 +412,7 @@ mod tests {
             }],
             usage_complete: true,
             audit: None,
+            dependabot: None,
         }
     }
 
