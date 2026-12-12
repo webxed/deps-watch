@@ -40,6 +40,11 @@
       "repo": "apache/pouchdb",
       "number": 9306,
       "note": "body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GH"
+    },
+    {
+      "repo": "3441293738/creatorhub",
+      "number": 65,
+      "note": "Pillow 13.0.0: five critical advisories"
     }
   ],
   "issues": [

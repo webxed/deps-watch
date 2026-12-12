@@ -39,5 +39,10 @@
     "pr": 9306,
     "url": "https://github.com/apache/pouchdb/pull/9306",
     "finding": "body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828)"
+  },
+  "3441293738/creatorhub": {
+    "pr": 65,
+    "url": "https://github.com/3441293738/creatorhub/pull/65",
+    "finding": "Pillow >=12.3.0 -> >=13.0.0: five critical advisories (heap overflows in TIFF/JPEG/FlashPix, stale buffers, Ghostscript argument injection)"
   }
 }
