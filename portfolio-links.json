@@ -44,5 +44,10 @@
     "pr": 65,
     "url": "https://github.com/3441293738/creatorhub/pull/65",
     "finding": "Pillow >=12.3.0 -> >=13.0.0: five critical advisories (heap overflows in TIFF/JPEG/FlashPix, stale buffers, Ghostscript argument injection)"
+  },
+  "flowsint/flowsint": {
+    "pr": 260,
+    "url": "https://github.com/flowsint/flowsint/pull/260",
+    "finding": "maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed"
   }
 }

@@ -45,6 +45,11 @@
       "repo": "3441293738/creatorhub",
       "number": 65,
       "note": "Pillow 13.0.0: five critical advisories"
+    },
+    {
+      "repo": "flowsint/flowsint",
+      "number": 260,
+      "note": "maplibre-gl 5.24.1: critical sanitizer bypass"
     }
   ],
   "issues": [
