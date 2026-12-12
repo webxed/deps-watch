@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Проверяет, что метаданные MCP Registry не разъехались с крейтом:
- * версия в server.json = версии в Cargo.toml, пакет описан как cargo,
- * а в README есть видимый маркер `mcp-name` (crates.io вырезает HTML-комментарии).
+ * Checks that the MCP Registry metadata still matches the crate:
+ * the version in server.json equals Cargo.toml, the package is described as
+ * cargo, and README carries a visible `mcp-name` marker (crates.io strips
+ * HTML comments).
  *
- * Запускается в CI; правится одной строкой при релизе.
+ * Runs in CI; it is a one-line edit on release.
  */
 import { readFileSync } from 'node:fs';
 
@@ -13,7 +14,7 @@ const errors = [];
 
 const cargo = readFileSync(`${root}/Cargo.toml`, 'utf8');
 const version = /^version\s*=\s*"([^"]+)"/m.exec(cargo)?.[1];
-if (!version) errors.push('Cargo.toml: не нашёл version');
+if (!version) errors.push('Cargo.toml: no version found');
 
 let server;
 try {
@@ -24,17 +25,17 @@ try {
 
 if (server) {
   if (server.name !== 'io.github.webxed/deps-watch') errors.push(`server.json: name = ${server.name}`);
-  if (typeof server.description !== 'string' || server.description.length === 0) errors.push('server.json: нет description');
-  else if (server.description.length > 100) errors.push(`server.json: description ${server.description.length} символов, реестр принимает ≤ 100`);
-  if (typeof server.title === 'string' && server.title.length > 100) errors.push(`server.json: title ${server.title.length} символов, ≤ 100`);
-  if (server.version !== version) errors.push(`server.json: version ${server.version} ≠ Cargo.toml ${version}`);
+  if (typeof server.description !== 'string' || server.description.length === 0) errors.push('server.json: no description');
+  else if (server.description.length > 100) errors.push(`server.json: description is ${server.description.length} chars, the registry accepts <= 100`);
+  if (typeof server.title === 'string' && server.title.length > 100) errors.push(`server.json: title is ${server.title.length} chars, <= 100`);
+  if (server.version !== version) errors.push(`server.json: version ${server.version} != Cargo.toml ${version}`);
   const pkg = server.packages?.[0];
-  if (!pkg) errors.push('server.json: нет packages[0]');
+  if (!pkg) errors.push('server.json: no packages[0]');
   else {
     if (pkg.registryType !== 'cargo') errors.push(`server.json: registryType = ${pkg.registryType}`);
     if (pkg.identifier !== 'deps-watch') errors.push(`server.json: identifier = ${pkg.identifier}`);
-    if (pkg.version !== version) errors.push(`server.json: packages[0].version ${pkg.version} ≠ ${version}`);
-    if (pkg.transport?.type !== 'stdio') errors.push('server.json: transport должен быть stdio');
+    if (pkg.version !== version) errors.push(`server.json: packages[0].version ${pkg.version} != ${version}`);
+    if (pkg.transport?.type !== 'stdio') errors.push('server.json: transport must be stdio');
   }
   if (server.repository?.url !== 'https://github.com/webxed/deps-watch') errors.push('server.json: repository.url');
 }
@@ -44,7 +45,7 @@ const visible = readme
   .split('\n')
   .some((line) => /mcp-name:\s*io\.github\.webxed\/deps-watch/.test(line) && !line.trimStart().startsWith('<!--'));
 if (!visible) {
-  errors.push('README.md: нет видимой строки "mcp-name: io.github.webxed/deps-watch" (скрытый HTML-комментарий crates.io вырезает)');
+  errors.push('README.md: no visible "mcp-name: io.github.webxed/deps-watch" line (crates.io strips hidden HTML comments)');
 }
 
 if (errors.length) {

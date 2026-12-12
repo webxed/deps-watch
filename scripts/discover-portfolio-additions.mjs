@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Ищет новые проекты для portfolio/projects.json: популярные живые репозитории,
- * которых ещё нет в портфолио. Сканирование делает CI (portfolio.yml), здесь —
- * только поиск и добавление в список.
+ * Finds new projects for portfolio/projects.json: popular, alive repositories
+ * that are not in the portfolio yet. Scanning is done by CI (portfolio.yml);
+ * this script only discovers candidates and appends them to the list.
  *
  *   node discover-portfolio-additions.mjs --dry-run
  *   node discover-portfolio-additions.mjs --limit 80 --apply
@@ -31,7 +31,7 @@ const ECO = {
   Python: 'pypi', Rust: 'cargo', Go: 'go', Java: 'maven', Kotlin: 'maven',
   'C#': 'nuget', PHP: 'composer', Ruby: 'rubygems', Dart: 'pub',
 };
-// подборки, курсы и Awesome-списки в портфолио не нужны
+// collections, courses and Awesome lists do not belong in the portfolio
 const SKIP_DESC = /awesome|books|roadmap|tutorial|primer|course|interview|resources|cheatsheet|curriculum|learning|guide|examples|collection|list of|definitive list|algorithms implemented|agent skills|share interesting|template for|boilerplate/i;
 
 const known = new Set();
@@ -46,14 +46,14 @@ for (const language of languages) {
   queries.push(`stars:8000..60000 archived:false fork:false language:"${language}" pushed:>${since}`);
   queries.push(`stars:2000..8000 archived:false fork:false language:"${language}" pushed:>${since}`);
 }
-// тематические подборки: то, что сейчас читают
+// topic queries: what people are reading right now
 for (const topic of ['mcp', 'ai-agents', 'llm', 'security', 'devops']) {
   queries.push(`topic:${topic} stars:1000..30000 archived:false fork:false pushed:>${since}`);
 }
 
 const gh = (url) => JSON.parse(execFileSync('gh', ['api', '-X', 'GET', url], { encoding: 'utf8', timeout: 120000, stdio: ['ignore', 'pipe', 'ignore'] }));
 
-// портфолио имеет смысл только для проектов с манифестом зависимостей
+// the portfolio only makes sense for projects with a dependency manifest
 const MANIFESTS = new Set(['package.json', 'pyproject.toml', 'requirements.txt', 'setup.py', 'Cargo.toml', 'go.mod', 'pom.xml', 'build.gradle', 'build.gradle.kts', 'composer.json', 'Gemfile', 'pubspec.yaml', 'Pipfile']);
 const manifestCache = new Map();
 const hasManifest = (slug) => {
@@ -119,11 +119,11 @@ if (!dryRun) {
   writeFileSync(OUT, JSON.stringify({ generatedAt: new Date().toISOString(), requests, candidates }, null, 1) + '\n', 'utf8');
 }
 
-console.log(`запросов: ${queries.length}, к API: ${requests}, новых кандидатов: ${candidates.length}`);
+console.log(`queries: ${queries.length}, API calls: ${requests}, new candidates: ${candidates.length}`);
 for (const c of candidates.slice(0, 25)) {
   console.log(`  ${String(c.stars).padStart(6)}★ ${c.eco.padEnd(9)} ${c.slug.padEnd(45)} ${c.description.slice(0, 60)}`);
 }
-console.log(`\nфайл: ${OUT}`);
+console.log(`\nfile: ${OUT}`);
 
 if (apply) {
   const db = JSON.parse(readFileSync(PROJECTS, 'utf8'));
@@ -132,5 +132,5 @@ if (apply) {
   db.projects = [...(db.projects ?? []), ...added].sort((a, b) => a.slug.localeCompare(b.slug));
   db.updatedAt = new Date().toISOString().slice(0, 16) + 'Z';
   writeFileSync(PROJECTS, JSON.stringify(db, null, 1) + '\n', 'utf8');
-  console.log(`добавлено в ${PROJECTS}: ${added.length} (всего ${db.projects.length})`);
+  console.log(`added to ${PROJECTS}: ${added.length} (total ${db.projects.length})`);
 }
