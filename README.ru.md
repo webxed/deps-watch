@@ -69,7 +69,7 @@ Renovate/Dependabot ищут и обновляют зависимости чер
 
 | Параметр | Факт |
 |---|---|
-| Бинарник | 6.2 MB (5.9 MiB), release для x86_64-pc-windows-msvc; Linux/macOS — того же порядка |
+| Бинарник | Меньше 10 МБ на всех платформах: ≈6–7 МБ несжатого, самый крупный (x86_64 Linux) — 7,3 МБ |
 | Runtime | нет — JVM, Node, Python, демон и БД не нужны |
 | Параллелизм | без `tokio` и `reqwest`: свой HTTP на `rustls`, keep-alive на хост, single-flight, батч-планирование |
 | Безопасность | `#![forbid(unsafe_code)]` |

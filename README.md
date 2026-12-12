@@ -10,7 +10,7 @@
 [![crates.io](https://img.shields.io/crates/v/deps-watch.svg)](https://crates.io/crates/deps-watch)
 [![downloads](https://img.shields.io/crates/d/deps-watch.svg)](https://crates.io/crates/deps-watch)
 [![license](https://img.shields.io/crates/l/deps-watch.svg)](LICENSE)
-![binary size](https://img.shields.io/badge/binary-6%20MB-informational)
+![binary size](https://img.shields.io/badge/binary-%3C10%20MB-informational)
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
 
@@ -72,7 +72,7 @@ PR) and live in CI. `deps-watch` is the opposite: a small local tool that reads
 the project's manifests, asks public registries for the latest version of each
 direct dependency, and prints JSON. Feed the JSON to an agent for a digest.
 
-**≈6 MB, no git, no daemon, no account.** One binary answers the question a
+**Under 10 MB, no git, no daemon, no account.** One binary answers the question a
 human or an agent asks before touching anything: *what is old, what is
 vulnerable, and what should I upgrade first?*
 
@@ -80,7 +80,7 @@ vulnerable, and what should I upgrade first?*
 
 | Dimension | Fact |
 |---|---|
-| Binary | 6.2 MB (5.9 MiB) release build on x86_64-pc-windows-msvc; Linux and macOS builds are in the same range |
+| Binary | Under 10 MB on every target: ≈6–7 MB uncompressed, the largest (x86_64 Linux) is 7.3 MB |
 | Runtime | none — no JVM, Node, Python, daemon or database to install |
 | Concurrency | no `tokio`, no `reqwest`: hand-rolled HTTP over `rustls`, per-host keep-alive, single-flight de-duplication, batch planning |
 | Safety | `#![forbid(unsafe_code)]` |
@@ -105,7 +105,7 @@ Registry latency is the floor, not the tool; `--cache-ttl`, `--state` and
 
 | | Git needed | Ecosystems | Outdated + advisories together | Machine-readable | Agent-native | Single binary |
 |---|---|---|---|---|---|---|
-| **deps-watch** | no | 9 | yes | JSON, SARIF, CycloneDX, OpenVEX, JUnit | MCP server + `skill` | **≈6 MB** |
+| **deps-watch** | no | 9 | yes | JSON, SARIF, CycloneDX, OpenVEX, JUnit | MCP server + `skill` | **<10 MB** |
 | Dependabot | yes (PRs) | GitHub-supported | only within its update PRs | via GitHub API | no | no |
 | Renovate | yes (PRs) | many | only within its update PRs | via its own config | no | no |
 | OSV-Scanner | optional | many lockfiles | advisories only | JSON, SARIF | no | yes |
