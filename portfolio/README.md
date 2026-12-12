@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **222** · dependencies: **26,531** ·
-packages with advisories: **3618** · critical/high advisories:
-**690/5383**.
+Projects: **239** · dependencies: **28,833** ·
+packages with advisories: **3844** · critical/high advisories:
+**720/5692**.
 
-Last refresh: 2026-12-12T04:55Z · deps-watch: 1.115.0 ·
+Last refresh: 2026-12-12T12:27Z · deps-watch: 1.117.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -31,11 +31,11 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | open |
 | phcode-dev/phoenix | critical cross-spawn@7.0.6 (GHSA-ghv9-86vm-4v8m, Windows command injection via batch files) — floor raised to ^7.1.0 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) | open |
 | open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text | [#36168](https://github.com/open-webui/open-webui/pull/36168) | closed by project policy |
-| colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
-| chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
-| acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | open |
-| brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | open |
 | apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |
+| colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
+| acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | open |
+| chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
+| brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | open |
 
 ## Scanned projects
 
@@ -50,9 +50,11 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 93 | 45 | 58 | 9 | 129 | [#1084](https://github.com/antares-sql/antares/pull/1084) |
 | [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 53 | 20 | 62 | 6 | 131 | — |
 | [phcode-dev/phoenix](https://github.com/phcode-dev/phoenix) | npm | 95 | 40 | 63 | 8 | 110 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) |
+| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | pypi | 126 | 81 | 18 | 7 | 101 | — |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 39 | 32 | 11 | 13 | 93 | — |
 | [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 98 | 17 | 34 | 4 | 102 | — |
 | [ruvnet/RuView](https://github.com/ruvnet/RuView) | cargo | 268 | 164 | 80 | 14 | 91 | — |
+| [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus) | npm | 154 | 49 | 32 | 8 | 97 | — |
 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | npm | 226 | 183 | 40 | 10 | 90 | — |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | npm | 95 | 74 | 14 | 12 | 87 | — |
 | [react/react](https://github.com/react/react) | npm | 364 | 279 | 73 | 16 | 79 | — |
@@ -71,9 +73,11 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 352 | 255 | 33 | 11 | 46 | — |
 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | pypi | 20 | 17 | 6 | 5 | 50 | — |
 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | pypi | 230 | 154 | 18 | 6 | 47 | — |
+| [apache/pouchdb](https://github.com/apache/pouchdb) | npm | 59 | 10 | 42 | 6 | 45 | [#9306](https://github.com/apache/pouchdb/pull/9306) |
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 240 | 127 | 17 | 5 | 43 | — |
 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | pypi | 542 | 354 | 44 | 3 | 45 | — |
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | npm | 341 | 171 | 23 | 2 | 46 | — |
+| [ArcReel/ArcReel](https://github.com/ArcReel/ArcReel) | pypi | 111 | 45 | 4 | 6 | 42 | — |
 | [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | pypi | 174 | 105 | 27 | 5 | 42 | — |
 | [primefaces/primevue](https://github.com/primefaces/primevue) | npm | 45 | 6 | 32 | 4 | 43 | — |
 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | pub | 91 | 49 | 21 | 1 | 44 | — |
@@ -145,6 +149,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | maven | 43 | 36 | 7 | 2 | 8 | — |
 | [LMCache/LMCache](https://github.com/LMCache/LMCache) | pypi | 99 | 71 | 14 | 1 | 9 | — |
 | [varletjs/varlet](https://github.com/varletjs/varlet) | npm | 52 | 24 | 8 | 0 | 10 | — |
+| [BigPizzaV3/CodexPlusPlus](https://github.com/BigPizzaV3/CodexPlusPlus) | cargo | 78 | 47 | 34 | 1 | 9 | — |
 | [JetBrains/kotlin](https://github.com/JetBrains/kotlin) | maven | 286 | 167 | 13 | 1 | 8 | — |
 | [openai/codex](https://github.com/openai/codex) | cargo | 270 | 194 | 33 | 0 | 8 | — |
 | [GUI-for-Cores/GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) | npm | 83 | 18 | 5 | 1 | 7 | — |
@@ -152,6 +157,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 411 | 178 | 20 | 3 | 4 | — |
 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | pypi | 252 | 158 | 10 | 1 | 6 | — |
 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | pypi | 5 | 4 | 2 | 0 | 7 | — |
+| [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | npm | 29 | 11 | 2 | 0 | 7 | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) |
 | [anomalyco/models.dev](https://github.com/anomalyco/models.dev) | npm | 8 | 5 | 2 | 0 | 6 | — |
 | [google/clusterfuzz](https://github.com/google/clusterfuzz) | pypi | 1 | 1 | 7 | 0 | 6 | — |
 | [gptme/gptme](https://github.com/gptme/gptme) | pypi | 151 | 68 | 27 | 1 | 5 | — |
@@ -163,6 +169,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [coreui/coreui-free-vue-admin-template](https://github.com/coreui/coreui-free-vue-admin-template) | npm | 22 | 6 | 4 | 1 | 4 | — |
 | [docmirror/dev-sidecar](https://github.com/docmirror/dev-sidecar) | npm | 38 | 2 | 2 | 0 | 5 | — |
 | [frappe/helpdesk](https://github.com/frappe/helpdesk) | npm | 41 | 25 | 5 | 0 | 5 | — |
+| [autobrr/qui](https://github.com/autobrr/qui) | go | 223 | 69 | 9 | 1 | 4 | — |
 | [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 149 | 40 | 18 | 0 | 4 | — |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | go | 56 | 40 | 2 | 1 | 3 | — |
 | [fmhy/edit](https://github.com/fmhy/edit) | npm | 54 | 9 | 3 | 0 | 4 | — |
@@ -173,6 +180,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT) | pypi | 253 | 146 | 5 | 0 | 3 | — |
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | npm | 29 | 9 | 1 | 1 | 2 | — |
 | [wenzhixin/bootstrap-table](https://github.com/wenzhixin/bootstrap-table) | npm | 52 | 8 | 3 | 1 | 2 | — |
+| [AnalyseDeCircuit/oxideterm](https://github.com/AnalyseDeCircuit/oxideterm) | cargo | 328 | 205 | 28 | 1 | 2 | — |
 | [huginn/huginn](https://github.com/huginn/huginn) | rubygems | 31 | 5 | 1 | 0 | 2 | — |
 | [NationalSecurityAgency/ghidra](https://github.com/NationalSecurityAgency/ghidra) | maven | 91 | 46 | 1 | 0 | 2 | — |
 | [termux/termux-app](https://github.com/termux/termux-app) | maven | 17 | 12 | 2 | 0 | 2 | — |
@@ -200,6 +208,8 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [onlook-dev/onlook](https://github.com/onlook-dev/onlook) | npm | 62 | 3 | 1 | 0 | 1 | — |
 | [timqian/chinese-independent-blogs](https://github.com/timqian/chinese-independent-blogs) | npm | 2 | 1 | 1 | 0 | 1 | — |
 | [TNTcraftHIM/Piik](https://github.com/TNTcraftHIM/Piik) | npm | 148 | 68 | 4 | 0 | 1 | — |
+| [anomalyco/rune](https://github.com/anomalyco/rune) | cargo | 137 | 59 | 9 | 0 | 1 | — |
+| [coder/xum](https://github.com/coder/xum) | npm | 227 | 87 | 4 | 0 | 1 | — |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 5 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 0 | 0 | 0 | — |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 0 | 0 | 0 | — |
@@ -259,10 +269,17 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy](https://github.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy) | pypi | 2 | 1 | 0 | 0 | 0 | — |
 | [vuejs/docs](https://github.com/vuejs/docs) | npm | 14 | 3 | 0 | 0 | 0 | — |
 | [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | npm | 25 | 8 | 0 | 0 | 0 | — |
+| [anomalyco/opencode-rune](https://github.com/anomalyco/opencode-rune) | cargo | 77 | 44 | 14 | 0 | 0 | — |
+| [authelia/authelia](https://github.com/authelia/authelia) | go | 211 | 45 | 1 | 0 | 0 | — |
+| [bjarneo/cliamp](https://github.com/bjarneo/cliamp) | go | 101 | 53 | 2 | 0 | 0 | — |
+| [cargo-bins/cargo-binstall](https://github.com/cargo-bins/cargo-binstall) | cargo | 84 | 6 | 5 | 0 | 0 | — |
+| [chenhg5/cc-connect](https://github.com/chenhg5/cc-connect) | go | 118 | 74 | 4 | 0 | 0 | — |
+| [ClickHouse/clickhouse-go](https://github.com/ClickHouse/clickhouse-go) | go | 59 | 26 | 1 | 0 | 0 | — |
+| [cloud-hypervisor/cloud-hypervisor](https://github.com/cloud-hypervisor/cloud-hypervisor) | cargo | 72 | 7 | 3 | 0 | 0 | — |
+| [cowrie/cowrie](https://github.com/cowrie/cowrie) | pypi | 31 | 7 | 0 | 0 | 0 | — |
+| [crmne/spotifast](https://github.com/crmne/spotifast) | cargo | 77 | 42 | 14 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
-| [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | — | 0 | 0 | 0 | 0 | 0 | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) |
 | [brookhong/Surfingkeys](https://github.com/brookhong/Surfingkeys) | — | 0 | 0 | 0 | 0 | 0 | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) |
-| [apache/pouchdb](https://github.com/apache/pouchdb) | — | 0 | 0 | 0 | 0 | 0 | [#9306](https://github.com/apache/pouchdb/pull/9306) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes
 production from development dependencies, but the portfolio counts both, so a high number is not
