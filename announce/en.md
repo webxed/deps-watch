@@ -38,3 +38,10 @@ with advisories, refreshed from CI with the published binary.
 https://github.com/webxed/deps-watch
 
 Feedback welcome, especially on ecosystems where the manifest parser guesses too much.
+
+## Why we do this
+
+We are not building another updater; we are trying to make dependency hygiene boring. Every
+package left on a version with a known advisory is an easy foothold, and most of them close with
+a one-line bump. If that makes the open internet a little harder to break into, the tool paid
+for itself.
