@@ -4,3 +4,5 @@
 /.deps-watch-test-tmp/
 /testbed/corpus/
 /testbed/out/
+
+/tmp-tests

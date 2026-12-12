@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.117.1 - 2026-12-12
+Security and clarity fixes found by scanning the project with itself.
+
+- `serde_json` moves to 1.0.157, closing RUSTSEC-2026-0649, RUSTSEC-2026-0650 and
+  RUSTSEC-2026-0659 (RawValue validation bypass, stack overflow on untrusted input,
+  non-UTF-8 error message). These are the same advisories the scanner reports for
+  projects pinned to 1.0.150–1.0.156.
+- An empty scan now says `no supported manifests found under the scanned path` instead
+  of reporting `scanned: 0` with no explanation, so "nothing to check" no longer looks
+  like "everything is clean".
 ## 1.117.0 - 2026-12-12
 Finding trends from the incremental history.
 

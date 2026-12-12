@@ -1451,6 +1451,12 @@ pub fn to_text(report: &Report) -> String {
         },
         if report.timed_out { " | TIMED OUT" } else { "" }
     );
+    // Без манифестов отчёт «0 зависимостей» неотличим от «всё чисто» — говорим об этом явно.
+    if report.total == 0 && report.audit.is_none() {
+        out.push_str(
+            "note: no supported manifests found under the scanned path - nothing to check\n",
+        );
+    }
     if let Some(d) = &report.dependabot {
         out.push_str(&format!(
             "  dependabot.yml: {} directories, {} ignore rule(s), {} matched, {} update(s) suppressed",
@@ -2104,6 +2110,30 @@ mod tests {
         assert!(t.contains("2 safe"), "summary line: {t}");
         assert!(t.contains("1 unknown"), "summary line: {t}");
         assert!(t.contains("1 skipped"), "summary line: {t}");
+    }
+
+    #[test]
+    fn empty_project_says_why_nothing_was_scanned() {
+        let report = Report {
+            project: ".".to_string(),
+            total: 0,
+            outdated: Vec::new(),
+            security: Vec::new(),
+            errors: 0,
+            lookup_errors: Vec::new(),
+            security_errors: 0,
+            security_summary: None,
+            timed_out: false,
+            unused: Vec::new(),
+            usage_complete: true,
+            audit: None,
+            dependabot: None,
+        };
+        let text = to_text(&report);
+        assert!(
+            text.contains("no supported manifests found"),
+            "an empty scan must explain itself: {text}"
+        );
     }
 
     fn dep(ecosystem: &'static str, name: &str) -> crate::model::Dep {
