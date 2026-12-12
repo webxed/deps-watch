@@ -4,7 +4,7 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **219** · dependencies: **26,531** ·
+Projects: **222** · dependencies: **26,531** ·
 packages with advisories: **3618** · critical/high advisories:
 **690/5383**.
 
@@ -33,6 +33,9 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text | [#36168](https://github.com/open-webui/open-webui/pull/36168) | closed by project policy |
 | colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
+| acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | open |
+| brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | open |
+| apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |
 
 ## Scanned projects
 
@@ -257,6 +260,9 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [vuejs/docs](https://github.com/vuejs/docs) | npm | 14 | 3 | 0 | 0 | 0 | — |
 | [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | npm | 25 | 8 | 0 | 0 | 0 | — |
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
+| [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | — | 0 | 0 | 0 | 0 | 0 | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) |
+| [brookhong/Surfingkeys](https://github.com/brookhong/Surfingkeys) | — | 0 | 0 | 0 | 0 | 0 | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) |
+| [apache/pouchdb](https://github.com/apache/pouchdb) | — | 0 | 0 | 0 | 0 | 0 | [#9306](https://github.com/apache/pouchdb/pull/9306) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes
 production from development dependencies, but the portfolio counts both, so a high number is not

@@ -1,14 +1,57 @@
 {
   "updatedAt": "2026-12-12T05:10:00Z",
   "prs": [
-    { "repo": "phcode-dev/phoenix", "number": 3321, "note": "critical cross-spawn, fixed 7.1.0" },
-    { "repo": "antares-sql/antares", "number": 1084, "note": "mysql2 3.22.0 + vue-i18n 9.14.3" },
-    { "repo": "chojs23/concord", "number": 453, "note": "rustls 0.23.49, lock-only" },
-    { "repo": "colbymchenry/codegraph", "number": 3759, "note": "dependabot config for 5 npm manifests" },
-    { "repo": "open-webui/open-webui", "number": 36168, "note": "closed by project policy; tracked for the record" }
+    {
+      "repo": "phcode-dev/phoenix",
+      "number": 3321,
+      "note": "critical cross-spawn, fixed 7.1.0"
+    },
+    {
+      "repo": "antares-sql/antares",
+      "number": 1084,
+      "note": "mysql2 3.22.0 + vue-i18n 9.14.3"
+    },
+    {
+      "repo": "chojs23/concord",
+      "number": 453,
+      "note": "rustls 0.23.49, lock-only"
+    },
+    {
+      "repo": "colbymchenry/codegraph",
+      "number": 3759,
+      "note": "dependabot config for 5 npm manifests"
+    },
+    {
+      "repo": "open-webui/open-webui",
+      "number": 36168,
+      "note": "closed by project policy; tracked for the record"
+    },
+    {
+      "repo": "acacode/swagger-typescript-api",
+      "number": 1859,
+      "note": "axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), sessi"
+    },
+    {
+      "repo": "brookhong/Surfingkeys",
+      "number": 2489,
+      "note": "dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrx"
+    },
+    {
+      "repo": "apache/pouchdb",
+      "number": 9306,
+      "note": "body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GH"
+    }
   ],
   "issues": [
-    { "repo": "RoxasYTB/project-phoenix", "number": 105, "note": "rsa 0.10 migration + unmaintained chrono" },
-    { "repo": "yapfast/yapfast", "number": 621, "note": "zip 0.6.6 pinned via webrtc-sys-build =0.3.18" }
+    {
+      "repo": "RoxasYTB/project-phoenix",
+      "number": 105,
+      "note": "rsa 0.10 migration + unmaintained chrono"
+    },
+    {
+      "repo": "yapfast/yapfast",
+      "number": 621,
+      "note": "zip 0.6.6 pinned via webrtc-sys-build =0.3.18"
+    }
   ]
 }
