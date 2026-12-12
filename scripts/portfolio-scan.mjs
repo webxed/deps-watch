@@ -54,10 +54,11 @@ const readJson = (path, fallback) => (existsSync(path) ? JSON.parse(readFileSync
 // ---------- seed mode: bootstrap from local Markdown reports ----------
 if (seedFrom) {
   const dir = resolve(seedFrom);
-  const skip = new Set(['SUMMARY.md', 'STATS.md', 'SEND-PLAN.md', 'SENT.md', 'PR-CANDIDATES.md', 'EXTRA-QUEUE.md', 'README.md', 'BRIEFING.md']);
+  const skip = new Set(['SUMMARY.md', 'STATS.md', 'SEND-PLAN.md', 'SENT.md', 'PR-CANDIDATES.md', 'EXTRA-QUEUE.md', 'README.md', 'BRIEFING.md', 'STARS-PLAN.md', 'STARS-CHANNELS.md']);
+  const skipPrefix = /^STARS-/;
   const projects = [];
   const summaries = {};
-  for (const name of readdirSync(dir).filter((n) => n.endsWith('.md') && !skip.has(n))) {
+  for (const name of readdirSync(dir).filter((n) => n.endsWith('.md') && !skip.has(n) && !skipPrefix.test(n))) {
     const text = readFileSync(join(dir, name), 'utf8');
     if (/скан не удался/i.test(text)) continue;
     const slug = name.replace(/\.md$/, '').replace('__', '/');

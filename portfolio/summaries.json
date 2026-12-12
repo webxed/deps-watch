@@ -1146,28 +1146,6 @@
    "errors": 1,
    "scannedAt": "2026-12-11T11:04Z"
   },
-  "STARS-CHANNELS": {
-   "eco": "?",
-   "deps": 0,
-   "outdated": 0,
-   "vulnerable": 0,
-   "critical": 0,
-   "high": 0,
-   "errors": 0,
-   "scannedAt": "2026-12-12T01:41Z",
-   "scanError": "Command failed: tar -xzf /home/runner/work/_temp/portfolio-scan/STARS-CHANNELS.tar.gz -C /home/runner/work/_temp/portfolio-scan/STARS-CHANNELS --strip-components=1"
-  },
-  "STARS-PLAN": {
-   "eco": "?",
-   "deps": 0,
-   "outdated": 0,
-   "vulnerable": 0,
-   "critical": 0,
-   "high": 0,
-   "errors": 0,
-   "scannedAt": "2026-12-12T01:41Z",
-   "scanError": "Command failed: tar -xzf /home/runner/work/_temp/portfolio-scan/STARS-PLAN.tar.gz -C /home/runner/work/_temp/portfolio-scan/STARS-PLAN --strip-components=1"
-  },
   "supabase/supabase": {
    "eco": "npm",
    "deps": 518,

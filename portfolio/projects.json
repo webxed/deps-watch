@@ -458,14 +458,6 @@
    "eco": "npm"
   },
   {
-   "slug": "STARS-CHANNELS",
-   "eco": "?"
-  },
-  {
-   "slug": "STARS-PLAN",
-   "eco": "?"
-  },
-  {
    "slug": "supabase/supabase",
    "eco": "npm"
   },
