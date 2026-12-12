@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T03:14Z",
+ "updatedAt": "2026-12-12T04:55Z",
  "appVersion": "1.115.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -1282,13 +1282,15 @@
   },
   "vuejs/vue": {
    "eco": "npm",
-   "deps": 68,
-   "outdated": 61,
+   "deps": 69,
+   "outdated": 10,
    "vulnerable": 12,
    "critical": 3,
    "high": 12,
    "errors": 0,
-   "scannedAt": "2026-12-10T19:28Z"
+   "scannedAt": "2026-12-12T04:55Z",
+   "appVersion": "1.115.0",
+   "commit": null
   },
   "yt-dlp/yt-dlp": {
    "eco": "pypi",

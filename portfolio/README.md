@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **219** · dependencies: **26,530** ·
+Projects: **219** · dependencies: **26,531** ·
 packages with advisories: **3618** · critical/high advisories:
 **690/5383**.
 
-Last refresh: 2026-12-12T03:14Z · deps-watch: 1.115.0 ·
+Last refresh: 2026-12-12T04:55Z · deps-watch: 1.115.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json).
 
 <p align="center">
@@ -125,7 +125,7 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [AppFlowy-IO/AppFlowy](https://github.com/AppFlowy-IO/AppFlowy) | pub | 225 | 183 | 61 | 1 | 14 | — |
 | [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore) | nuget | 281 | 239 | 19 | 0 | 15 | — |
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | npm | 154 | 104 | 14 | 2 | 13 | — |
-| [vuejs/vue](https://github.com/vuejs/vue) | npm | 68 | 61 | 12 | 3 | 12 | — |
+| [vuejs/vue](https://github.com/vuejs/vue) | npm | 69 | 10 | 12 | 3 | 12 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 70 | 40 | 3 | 0 | 14 | — |
 | [babel/babel](https://github.com/babel/babel) | npm | 120 | 14 | 14 | 3 | 11 | — |
 | [ExplosiveCoderflome/AI-Novel-Writing-Assistant](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant) | npm | 97 | 37 | 2 | 0 | 14 | — |
