@@ -16,7 +16,7 @@ git не требуется.
 
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
 
-### Что он находит — замер на 230+ публичных репозиториях
+### Что он находит — замер на 330+ публичных репозиториях
 
 <p align="center">
   <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Портфолио в цифрах: пакеты, уязвимые пакеты и advisory" width="820"></a>
@@ -30,7 +30,7 @@ git не требуется.
   <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisory по экосистемам в просканированном портфолио" width="820"></a>
 </p>
 
-**230+ репозиториев · 26 530 зависимостей · 3 618 пакетов с advisory · 690 critical и 5 383 high.**
+**337 репозиториев · 42 293 зависимости · 5 210 пакетов с advisory · 868 critical и 7 187 high.**
 Снимок обновляется из CI опубликованным бинарём, и у каждой записи в
 [`portfolio/`](portfolio/README.md) стоит дата скана.
 
