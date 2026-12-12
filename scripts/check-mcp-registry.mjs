@@ -24,6 +24,9 @@ try {
 
 if (server) {
   if (server.name !== 'io.github.webxed/deps-watch') errors.push(`server.json: name = ${server.name}`);
+  if (typeof server.description !== 'string' || server.description.length === 0) errors.push('server.json: нет description');
+  else if (server.description.length > 100) errors.push(`server.json: description ${server.description.length} символов, реестр принимает ≤ 100`);
+  if (typeof server.title === 'string' && server.title.length > 100) errors.push(`server.json: title ${server.title.length} символов, ≤ 100`);
   if (server.version !== version) errors.push(`server.json: version ${server.version} ≠ Cargo.toml ${version}`);
   const pkg = server.packages?.[0];
   if (!pkg) errors.push('server.json: нет packages[0]');
