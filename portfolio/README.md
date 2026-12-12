@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **337** · dependencies: **42,293** ·
-packages with advisories: **5210** · critical/high advisories:
-**868/7187**.
+Projects: **340** · dependencies: **42,677** ·
+packages with advisories: **5259** · critical/high advisories:
+**880/7285**.
 
-Last refresh: 2026-12-12T13:51Z · deps-watch: 1.117.1 ·
+Last refresh: 2026-12-12T13:56Z · deps-watch: 1.117.1 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -83,6 +83,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 352 | 255 | 33 | 11 | 46 | — |
 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | pypi | 20 | 17 | 6 | 5 | 50 | — |
 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | pypi | 230 | 154 | 18 | 6 | 47 | — |
+| [ZToolsCenter/ZTools](https://github.com/ZToolsCenter/ZTools) | npm | 71 | 58 | 11 | 2 | 50 | — |
 | [apache/pouchdb](https://github.com/apache/pouchdb) | npm | 59 | 35 | 42 | 6 | 45 | [#9306](https://github.com/apache/pouchdb/pull/9306) |
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 240 | 127 | 17 | 5 | 43 | — |
 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | pypi | 542 | 354 | 44 | 3 | 45 | — |
@@ -90,6 +91,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [ArcReel/ArcReel](https://github.com/ArcReel/ArcReel) | pypi | 111 | 69 | 4 | 6 | 42 | — |
 | [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | pypi | 174 | 105 | 27 | 5 | 42 | — |
 | [primefaces/primevue](https://github.com/primefaces/primevue) | npm | 45 | 6 | 32 | 4 | 43 | — |
+| [Zleap-AI/SAG-Wiki](https://github.com/Zleap-AI/SAG-Wiki) | cargo | 284 | 173 | 34 | 9 | 37 | — |
 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | pub | 91 | 49 | 21 | 1 | 44 | — |
 | [anthropics/skills](https://github.com/anthropics/skills) | pypi | 6 | 6 | 2 | 5 | 38 | — |
 | [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) | pypi | 29 | 27 | 9 | 6 | 37 | — |
@@ -179,6 +181,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [rust-lang/rust](https://github.com/rust-lang/rust) | cargo | 323 | 178 | 47 | 2 | 10 | — |
 | [supercorp-ai/supergateway](https://github.com/supercorp-ai/supergateway) | npm | 43 | 12 | 5 | 0 | 12 | — |
 | [salvo-rs/salvo](https://github.com/salvo-rs/salvo) | cargo | 173 | 148 | 25 | 1 | 11 | — |
+| [ZiChuanLan/freebie-radar](https://github.com/ZiChuanLan/freebie-radar) | npm | 29 | 22 | 4 | 1 | 11 | — |
 | [langgenius/dify](https://github.com/langgenius/dify) | pypi | 112 | 80 | 6 | 2 | 9 | — |
 | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | cargo | 107 | 82 | 64 | 0 | 11 | — |
 | [hotwired/turbo](https://github.com/hotwired/turbo) | npm | 13 | 0 | 4 | 0 | 11 | — |

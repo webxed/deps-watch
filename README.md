@@ -36,8 +36,8 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
   <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisories by ecosystem across the scanned portfolio" width="820"></a>
 </p>
 
-**337 repositories scanned · 42 293 dependencies · 5 210 packages with advisories · 868 critical
-and 7 187 high.** The snapshot is refreshed from CI by the published binary, and every entry in
+**340 repositories scanned · 42 677 dependencies · 5 259 packages with advisories · 880 critical
+and 7 285 high.** The snapshot is refreshed from CI by the published binary, and every entry in
 [`portfolio/`](portfolio/README.md) carries the date it was scanned.
 
 <p align="center">

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:51Z",
+  "updatedAt": "2026-12-12T13:56Z",
   "appVersion": "1.117.1",
   "summaries": {
     "2dust/v2rayN": {
@@ -3725,6 +3725,36 @@
       "high": 131,
       "errors": 0,
       "scannedAt": "2026-12-12T13:51Z"
+    },
+    "ZiChuanLan/freebie-radar": {
+      "eco": "npm",
+      "deps": 29,
+      "outdated": 22,
+      "vulnerable": 4,
+      "critical": 1,
+      "high": 11,
+      "errors": 0,
+      "scannedAt": "2026-12-12T13:51Z"
+    },
+    "Zleap-AI/SAG-Wiki": {
+      "eco": "cargo",
+      "deps": 284,
+      "outdated": 173,
+      "vulnerable": 34,
+      "critical": 9,
+      "high": 37,
+      "errors": 0,
+      "scannedAt": "2026-12-12T13:55Z"
+    },
+    "ZToolsCenter/ZTools": {
+      "eco": "npm",
+      "deps": 71,
+      "outdated": 58,
+      "vulnerable": 11,
+      "critical": 2,
+      "high": 50,
+      "errors": 0,
+      "scannedAt": "2026-12-12T13:55Z"
     }
   }
 }
