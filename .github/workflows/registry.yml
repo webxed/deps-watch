@@ -3,6 +3,11 @@ name: registry
 on:
   release:
     types: [published]
+  # releases created by GITHUB_TOKEN (our release workflow) do not emit
+  # `release: published`, so the registry is also refreshed when that workflow ends
+  workflow_run:
+    workflows: ["release"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -15,6 +20,7 @@ env:
 jobs:
   publish:
     name: publish to MCP Registry
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
