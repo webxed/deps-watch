@@ -1,0 +1,39 @@
+name: submissions
+
+on:
+  schedule:
+    # a few times a day is enough for "is it merged yet"
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: submissions
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    name: refresh the submissions status page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Refresh portfolio/SUBMISSIONS.md
+        run: node scripts/watch-submissions.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit when something changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/SUBMISSIONS.md
+          if git diff --cached --quiet; then
+            echo "submissions page is up to date"
+            exit 0
+          fi
+          git commit -m "chore(portfolio): refresh the submissions status page"
+          git push

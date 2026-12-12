@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-12-12T05:10:00Z",
+  "prs": [
+    { "repo": "phcode-dev/phoenix", "number": 3321, "note": "critical cross-spawn, fixed 7.1.0" },
+    { "repo": "antares-sql/antares", "number": 1084, "note": "mysql2 3.22.0 + vue-i18n 9.14.3" },
+    { "repo": "chojs23/concord", "number": 453, "note": "rustls 0.23.49, lock-only" },
+    { "repo": "colbymchenry/codegraph", "number": 3759, "note": "dependabot config for 5 npm manifests" },
+    { "repo": "open-webui/open-webui", "number": 36168, "note": "closed by project policy; tracked for the record" }
+  ],
+  "issues": [
+    { "repo": "RoxasYTB/project-phoenix", "number": 105, "note": "rsa 0.10 migration + unmaintained chrono" },
+    { "repo": "yapfast/yapfast", "number": 621, "note": "zip 0.6.6 pinned via webrtc-sys-build =0.3.18" }
+  ]
+}

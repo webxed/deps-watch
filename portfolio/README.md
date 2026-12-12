@@ -9,7 +9,8 @@ packages with advisories: **3618** · critical/high advisories:
 **690/5383**.
 
 Last refresh: 2026-12-12T04:55Z · deps-watch: 1.115.0 ·
-per-project `scannedAt` is in [`summaries.json`](summaries.json).
+per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
+scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
 <p align="center">
   <img src="../assets/portfolio-overview.png" alt="Portfolio at a glance: packages, vulnerable packages and advisory counts" width="860">

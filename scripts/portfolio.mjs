@@ -75,7 +75,8 @@ packages with advisories: **${totals.vulnerable}** · critical/high advisories:
 **${totals.critical}/${totals.high}**.
 
 Last refresh: ${generated.updatedAt ?? 'unknown'} · deps-watch: ${generated.appVersion ?? 'unknown'} ·
-per-project \`scannedAt\` is in [\`summaries.json\`](summaries.json).
+per-project \`scannedAt\` is in [\`summaries.json\`](summaries.json). Every pull request opened from these
+scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
 <p align="center">
   <img src="../assets/portfolio-overview.png" alt="Portfolio at a glance: packages, vulnerable packages and advisory counts" width="860">
