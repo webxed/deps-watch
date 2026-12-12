@@ -55,4 +55,14 @@ jobs:
             exit 0
           fi
           git commit -m "chore(portfolio): refresh dependency scans"
-          git push
+          # a person can push while the scan runs: rebase, retry, then give up loudly
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main
+            if git push; then
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt); rebasing onto origin/main"
+            sleep 5
+          done
+          echo "could not push the refreshed portfolio after 3 attempts"
+          exit 1
