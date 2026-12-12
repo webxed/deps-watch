@@ -14,8 +14,8 @@
 ![MCP](https://img.shields.io/badge/MCP-server-blueviolet)
 ![ecosystems](https://img.shields.io/badge/ecosystems-9-brightgreen)
 
-Find available dependency updates for a project — **without touching git**.
-One static binary, usable as a CLI **and** as an MCP server.
+Dependency hygiene for nine ecosystems — outdated versions, OSV advisories, license policy and
+PR readiness — in one static binary. CLI **and** an MCP server, no git required.
 
 Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 `cargo install deps-watch --locked`.
