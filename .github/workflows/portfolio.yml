@@ -10,7 +10,7 @@ on:
       limit:
         description: how many projects to refresh in this run
         required: false
-        default: "10"
+        default: "15"
 
 permissions:
   contents: write
@@ -34,7 +34,7 @@ jobs:
         run: cargo install deps-watch --locked
 
       - name: Scan the stalest projects
-        run: node scripts/portfolio-scan.mjs --limit "${{ github.event.inputs.limit || '10' }}"
+        run: node scripts/portfolio-scan.mjs --limit "${{ github.event.inputs.limit || '15' }}"
 
       - name: Regenerate the portfolio
         run: node scripts/portfolio.mjs

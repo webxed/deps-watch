@@ -27,7 +27,7 @@ const LINKS = resolve(arg('--links', resolve(HERE, '..', 'portfolio-links.json')
 const summaries = existsSync(SUMMARIES) ? JSON.parse(readFileSync(SUMMARIES, 'utf8')).summaries ?? {} : {};
 const links = existsSync(LINKS) ? JSON.parse(readFileSync(LINKS, 'utf8')) : {};
 const rows = Object.entries(summaries)
-  .filter(([, s]) => !s.scanError)
+  .filter(([, s]) => !s.scanError && (s.deps ?? 0) > 0)
   .map(([slug, s]) => ({ slug, ...s, link: links[slug] ?? null }))
   .sort((a, b) => b.critical + b.high - (a.critical + a.high));
 
