@@ -31,6 +31,14 @@ const rows = Object.entries(summaries)
   .map(([slug, s]) => ({ slug, ...s, link: links[slug] ?? null }))
   .sort((a, b) => b.critical + b.high - (a.critical + a.high));
 
+// проект с PR, но без записи в summaries (сканировали вне портфолио) всё равно
+// должен попасть в таблицу: иначе ссылка на PR теряется
+for (const [slug, link] of Object.entries(links)) {
+  if (rows.some((r) => r.slug === slug)) continue;
+  rows.push({ slug, eco: '—', deps: 0, outdated: 0, vulnerable: 0, critical: 0, high: 0, link, unscanned: true });
+}
+rows.sort((a, b) => b.critical + b.high - (a.critical + a.high));
+
 const withPr = rows.filter((r) => r.link);
 const totals = rows.reduce(
   (acc, r) => ({
