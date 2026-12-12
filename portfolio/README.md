@@ -1,12 +1,15 @@
 # Portfolio: dependency scans and the PRs they produced
 
-Generated from `deps-watch --json --security --transitive` runs on shallow clones.
-Projects: **132**, dependencies: **18,137**,
-packages with advisories: **2243**.
+Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workflows/portfolio.yml):
+every run installs the latest published `deps-watch`, scans the next batch of projects at
+their current default branch, and rewrites this file. No development session is involved.
 
-Every pull request below links back to the scan that found the problem, so the claim is
-checkable: the command, the version, the advisory and the fix are in the report and in the
-PR description.
+Projects: **133** · dependencies: **18,137** ·
+packages with advisories: **2243** · critical/high advisories:
+**451/3263**.
+
+Last refresh: 2026-12-12T01:37Z · deps-watch: unknown ·
+per-project `scannedAt` is in [`summaries.json`](summaries.json).
 
 ## Pull requests opened from these scans
 
@@ -107,7 +110,6 @@ PR description.
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 0 | 0 | 0 | — |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | npm | 0 | 0 | 0 | 0 | 0 | — |
 | [anthropics/claude-code](https://github.com/anthropics/claude-code) | npm | 0 | 0 | 0 | 0 | 0 | — |
-| [BRIEFING](https://github.com/BRIEFING) | ? | 0 | 0 | 0 | 0 | 0 | — |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 0 | 0 | 0 | — |
 | [composer/composer](https://github.com/composer/composer) | composer | 27 | 12 | 0 | 0 | 0 | — |
 | [coollabsio/coolify](https://github.com/coollabsio/coolify) | composer | 83 | 31 | 1 | 0 | 0 | — |
@@ -146,13 +148,15 @@ PR description.
 | [ShareX/ShareX](https://github.com/ShareX/ShareX) | nuget | 18 | 8 | 0 | 0 | 0 | — |
 | [sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) | pypi | 0 | 0 | 0 | 0 | 0 | — |
 | [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) | npm | 14 | 7 | 0 | 0 | 0 | — |
+| [STARS-CHANNELS](https://github.com/STARS-CHANNELS) | ? | 0 | 0 | 0 | 0 | 0 | — |
+| [STARS-PLAN](https://github.com/STARS-PLAN) | ? | 0 | 0 | 0 | 0 | 0 | — |
 | [team-spotube/spotube](https://github.com/team-spotube/spotube) | maven | 109 | 28 | 3 | 0 | 0 | — |
 | [topjohnwu/Magisk](https://github.com/topjohnwu/Magisk) | maven | 88 | 43 | 5 | 0 | 0 | — |
 | [twbs/bootstrap](https://github.com/twbs/bootstrap) | npm | 66 | 21 | 4 | 0 | 0 | — |
 | [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code) | cargo | 36 | 30 | 17 | 0 | 0 | — |
 | [ytdl-org/youtube-dl](https://github.com/ytdl-org/youtube-dl) | pypi | 0 | 0 | 0 | 0 | 0 | — |
 
-Advisory counts are per project and include transitive dependencies. The report does not yet
-distinguish production from development dependencies (deps-watch#3), so a high count alone is
-not a reason to open a pull request: we only send PRs where the finding is a runtime dependency
-and the advisory has a `first_patched_version`.
+Advisory counts are per project and include transitive dependencies. The report distinguishes
+production from development dependencies, but the portfolio counts both, so a high number is not
+by itself a reason to open a pull request: we only send PRs where the finding is a runtime
+dependency and the advisory has a `first_patched_version`.

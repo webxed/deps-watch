@@ -1,0 +1,53 @@
+name: portfolio
+
+on:
+  schedule:
+    # once a day; each run refreshes the stalest projects, so the whole list
+    # cycles through without rescanning everything every time
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: how many projects to refresh in this run
+        required: false
+        default: "10"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: refresh portfolio scans
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install the latest published deps-watch
+        run: cargo install deps-watch --locked
+
+      - name: Scan the stalest projects
+        run: node scripts/portfolio-scan.mjs --limit "${{ github.event.inputs.limit || '10' }}"
+
+      - name: Regenerate the portfolio
+        run: node scripts/portfolio.mjs
+
+      - name: Commit and push when something changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio/
+          if git diff --cached --quiet; then
+            echo "portfolio is already up to date"
+            exit 0
+          fi
+          git commit -m "chore(portfolio): refresh dependency scans"
+          git push

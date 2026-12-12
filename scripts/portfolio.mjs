@@ -1,18 +1,16 @@
 #!/usr/bin/env node
 /**
- * Regenerates portfolio/README.md and portfolio/STATS.md from a directory of
- * deps-watch Markdown reports.
+ * Regenerates portfolio/README.md and portfolio/STATS.md from
+ * portfolio/summaries.json (written by portfolio-scan.mjs) and the PR links.
  *
- *   node scripts/portfolio.mjs --reports <dir> [--links portfolio-links.json]
+ *   node scripts/portfolio.mjs [--links portfolio-links.json]
  *
- * The links file maps a project slug to the pull request opened from its scan:
- *
- *   { "owner/repo": { "pr": 3759, "url": "https://…", "finding": "short text" } }
- *
- * Projects without an entry stay in the table with an em dash, so the portfolio
- * cannot accumulate claims that no PR backs.
+ * summaries.json holds one compact record per project: deps, outdated,
+ * vulnerable, critical, high, scannedAt and the deps-watch version that produced
+ * it. Scanning is done elsewhere (scripts/portfolio-scan.mjs, usually from CI),
+ * so this script is deterministic and needs no network.
  */
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,64 +21,98 @@ const arg = (name, fallback = null) => {
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(HERE, '..', 'portfolio');
-const REPORTS = resolve(arg('--reports', '.'));
+const SUMMARIES = join(OUT, 'summaries.json');
 const LINKS = resolve(arg('--links', resolve(HERE, '..', 'portfolio-links.json')));
 
+const summaries = existsSync(SUMMARIES) ? JSON.parse(readFileSync(SUMMARIES, 'utf8')).summaries ?? {} : {};
 const links = existsSync(LINKS) ? JSON.parse(readFileSync(LINKS, 'utf8')) : {};
-const skip = new Set(['SUMMARY.md', 'SEND-PLAN.md', 'STATS.md', 'SENT.md', 'PR-CANDIDATES.md', 'EXTRA-QUEUE.md']);
+const rows = Object.entries(summaries)
+  .filter(([, s]) => !s.scanError)
+  .map(([slug, s]) => ({ slug, ...s, link: links[slug] ?? null }))
+  .sort((a, b) => b.critical + b.high - (a.critical + a.high));
 
-const rows = [];
-for (const name of readdirSync(REPORTS).filter((n) => n.endsWith('.md') && !skip.has(n))) {
-  const text = readFileSync(join(REPORTS, name), 'utf8');
-  if (/скан не удался/i.test(text)) continue;
-  const num = (re) => {
-    const m = re.exec(text);
-    return m ? Number(m[1]) : 0;
-  };
-  const adv = /advisory:\s*critical\s*(\d+)\s*·\s*high\s*(\d+)\s*·\s*moderate\s*(\d+)\s*·\s*low\s*(\d+)/.exec(text);
-  rows.push({
-    slug: name.replace('.md', '').replace('__', '/'),
-    eco: /экосистема:\s*(\S+)/.exec(text)?.[1] ?? '?',
-    deps: num(/зависимости:\s*(\d+)/),
-    outdated: num(/устарело:\s*(\d+)/),
-    vulnerable: num(/уязвимых пакетов:\s*(\d+)/),
-    critical: adv ? Number(adv[1]) : 0,
-    high: adv ? Number(adv[2]) : 0,
-    link: links[name.replace('.md', '').replace('__', '/')] ?? null,
-  });
-}
-
-rows.sort((a, b) => b.critical + b.high - (a.critical + a.high));
-mkdirSync(OUT, { recursive: true });
 const withPr = rows.filter((r) => r.link);
+const totals = rows.reduce(
+  (acc, r) => ({
+    deps: acc.deps + r.deps,
+    outdated: acc.outdated + r.outdated,
+    vulnerable: acc.vulnerable + r.vulnerable,
+    critical: acc.critical + r.critical,
+    high: acc.high + r.high,
+  }),
+  { deps: 0, outdated: 0, vulnerable: 0, critical: 0, high: 0 },
+);
+const generated = existsSync(SUMMARIES) ? JSON.parse(readFileSync(SUMMARIES, 'utf8')) : {};
+const ecoRows = [...rows.reduce((map, r) => {
+  const acc = map.get(r.eco) ?? { projects: 0, deps: 0, vulnerable: 0, critical: 0, high: 0 };
+  acc.projects += 1;
+  acc.deps += r.deps;
+  acc.vulnerable += r.vulnerable;
+  acc.critical += r.critical;
+  acc.high += r.high;
+  return map.set(r.eco, acc);
+}, new Map()).entries()].sort((a, b) => b[1].critical + b[1].high - (a[1].critical + a[1].high));
 
-const md = `# Portfolio: dependency scans and the PRs they produced
+const statusOf = (link) => (link.status === 'closed-by-policy' ? 'closed by project policy' : 'open');
+const prCell = (r) => (r.link ? `[#${r.link.pr}](${r.link.url})${r.link.status === 'closed-by-policy' ? ' (policy)' : ''}` : '—');
 
-Generated from \`deps-watch --json --security --transitive\` runs on shallow clones.
-Projects: **${rows.length}**, dependencies: **${rows.reduce((a, r) => a + r.deps, 0).toLocaleString('en-US')}**,
-packages with advisories: **${rows.reduce((a, r) => a + r.vulnerable, 0)}**.
+const readme = `# Portfolio: dependency scans and the PRs they produced
 
-Every pull request below links back to the scan that found the problem, so the claim is
-checkable: the command, the version, the advisory and the fix are in the report and in the
-PR description.
+Refreshed automatically by [\`.github/workflows/portfolio.yml\`](../.github/workflows/portfolio.yml):
+every run installs the latest published \`deps-watch\`, scans the next batch of projects at
+their current default branch, and rewrites this file. No development session is involved.
+
+Projects: **${rows.length}** · dependencies: **${totals.deps.toLocaleString('en-US')}** ·
+packages with advisories: **${totals.vulnerable}** · critical/high advisories:
+**${totals.critical}/${totals.high}**.
+
+Last refresh: ${generated.updatedAt ?? 'unknown'} · deps-watch: ${generated.appVersion ?? 'unknown'} ·
+per-project \`scannedAt\` is in [\`summaries.json\`](summaries.json).
 
 ## Pull requests opened from these scans
 
-${withPr.length ? ['| Project | Finding | Pull request | Status |', '|---|---|---|---|', ...withPr.map((r) => `| ${r.slug} | ${r.link.finding} | [#${r.link.pr}](${r.link.url}) | ${r.link.status === 'closed-by-policy' ? 'closed by project policy' : 'open'} |`)].join('\n') : '_No pull requests yet._'}
+${withPr.length
+  ? ['| Project | Finding | Pull request | Status |', '|---|---|---|---|', ...withPr.map((r) => `| ${r.slug} | ${r.link.finding} | [#${r.link.pr}](${r.link.url}) | ${statusOf(r.link)} |`)].join('\n')
+  : '_No pull requests yet._'}
 
 ## Scanned projects
 
 | Project | Ecosystem | Dependencies | Outdated | Packages with advisories | critical | high | PR |
 |---|---|---:|---:|---:|---:|---:|---|
-${rows.map((r) => `| [${r.slug}](https://github.com/${r.slug}) | ${r.eco} | ${r.deps} | ${r.outdated} | ${r.vulnerable} | ${r.critical} | ${r.high} | ${r.link ? `[#${r.link.pr}](${r.link.url})${r.link.status === 'closed-by-policy' ? ' (policy)' : ''}` : '—'} |`).join('\n')}
+${rows.map((r) => `| [${r.slug}](https://github.com/${r.slug}) | ${r.eco} | ${r.deps} | ${r.outdated} | ${r.vulnerable} | ${r.critical} | ${r.high} | ${prCell(r)} |`).join('\n')}
 
-Advisory counts are per project and include transitive dependencies. The report does not yet
-distinguish production from development dependencies (deps-watch#3), so a high count alone is
-not a reason to open a pull request: we only send PRs where the finding is a runtime dependency
-and the advisory has a \`first_patched_version\`.
+Advisory counts are per project and include transitive dependencies. The report distinguishes
+production from development dependencies, but the portfolio counts both, so a high number is not
+by itself a reason to open a pull request: we only send PRs where the finding is a runtime
+dependency and the advisory has a \`first_patched_version\`.
 `;
 
-writeFileSync(join(OUT, 'README.md'), md, 'utf8');
-const stats = join(REPORTS, 'STATS.md');
-if (existsSync(stats)) copyFileSync(stats, join(OUT, 'STATS.md'));
+const stats = `# Portfolio statistics
+
+Last refresh: ${generated.updatedAt ?? 'unknown'} · deps-watch: ${generated.appVersion ?? 'unknown'}
+
+| Metric | Value |
+|---|---:|
+| Projects | ${rows.length} |
+| Dependencies | ${totals.deps.toLocaleString('en-US')} |
+| Outdated | ${totals.outdated.toLocaleString('en-US')} |
+| Packages with advisories | ${totals.vulnerable.toLocaleString('en-US')} |
+| Advisory critical | ${totals.critical.toLocaleString('en-US')} |
+| Advisory high | ${totals.high.toLocaleString('en-US')} |
+
+## By ecosystem
+
+| Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
+|---|---:|---:|---:|---:|---:|
+${ecoRows.map(([eco, v]) => `| ${eco} | ${v.projects} | ${v.deps} | ${v.vulnerable} | ${v.critical} | ${v.high} |`).join('\n')}
+
+## Highest-risk projects
+
+| Project | Ecosystem | critical | high |
+|---|---|---:|---:|
+${rows.slice(0, 20).map((r) => `| [${r.slug}](https://github.com/${r.slug}) | ${r.eco} | ${r.critical} | ${r.high} |`).join('\n')}
+`;
+
+writeFileSync(join(OUT, 'README.md'), readme, 'utf8');
+writeFileSync(join(OUT, 'STATS.md'), stats, 'utf8');
 console.log(`portfolio: ${rows.length} projects, ${withPr.length} with a PR → ${join(OUT, 'README.md')}`);
