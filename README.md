@@ -20,6 +20,8 @@ One static binary, usable as a CLI **and** as an MCP server.
 Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 `cargo install deps-watch --locked`.
 
+- MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">
@@ -1060,7 +1062,11 @@ binary, so it always matches the version that printed it.
 current version. OSV aggregates RustSec (`RUSTSEC-*`), GitHub advisories
 (`GHSA-*`), CVEs and the native feeds of the other ecosystems, so one endpoint
 covers all nine registries. Findings appear under `security` in the JSON
-(`id`, `summary`, `aliases`, `severity`), deduplicated across sources. Each
+(`id`, `summary`, `aliases`, `severity`, `severity_normalized`, `cvss`),
+deduplicated across sources. Withdrawn advisories (OSV `withdrawn`) are dropped.
+`severity_normalized` is the canonical bucket (`critical`/`high`/`moderate`/`low`/
+`none`) taken from the advisory text when recognized and otherwise from the
+CVSS v3.1 band. Each
 advisory also carries `fingerprint`, the stable finding id
 (`cargo:lodash:CVE-2020-8203`): ecosystem + package + canonical advisory (CVE
 when the feed lists one), independent of the package version. `--baseline`,

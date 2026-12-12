@@ -13,6 +13,8 @@
 Опубликован на crates.io как [`deps-watch`](https://crates.io/crates/deps-watch):
 `cargo install deps-watch --locked`.
 
+- MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">
@@ -866,7 +868,11 @@ DSH принимает Cordis-патч (YAML), а не JSON — `--target dsh` �
 зависимости. OSV агрегирует RustSec (`RUSTSEC-*`), GitHub-адвайзори (`GHSA-*`),
 CVE и родные фиды остальных экосистем — один эндпоинт покрывает все девять
 реестров. Найденное попадает в JSON в раздел `security` (`id`, `summary`,
-`aliases`, `severity`, `fingerprint`) с дедупликацией по источникам.
+`aliases`, `severity`, `severity_normalized`, `cvss`, `fingerprint`) с
+дедупликацией по источникам; отозванные (`withdrawn`) адвайзори
+отбрасываются. `severity_normalized` — канонический бакет
+(`critical`/`high`/`moderate`/`low`/`none`) из текста адвайзори, иначе из полосы
+CVSS v3.1.
 `fingerprint` — стабильный id находки (`cargo:lodash:CVE-2020-8203`), не
 зависящий от версии; его же используют `--baseline`, waivers и SARIF. С `--transitive`
 проверяется весь граф lockfile; такие находки помечаются `"indirect": true` и
