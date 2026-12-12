@@ -16,6 +16,20 @@ git не требуется.
 
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
 
+### Что он находит — замер на 230+ публичных репозиториях
+
+<p align="center">
+  <a href="portfolio/README.md"><img src="assets/portfolio-top-projects.png" alt="Топ публичных проектов по advisory в зависимостях" width="820"></a>
+</p>
+
+<p align="center">
+  <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisory по экосистемам в просканированном портфолио" width="820"></a>
+</p>
+
+**230+ репозиториев · 26 530 зависимостей · 3 618 пакетов с advisory · 690 critical и 5 383 high.**
+Снимок обновляется из CI опубликованным бинарём, и у каждой записи в
+[`portfolio/`](portfolio/README.md) стоит дата скана.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">

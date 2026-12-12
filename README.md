@@ -22,6 +22,20 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 
 - MCP Registry name: `mcp-name: io.github.webxed/deps-watch`
 
+### What it finds, measured on 230+ public repositories
+
+<p align="center">
+  <a href="portfolio/README.md"><img src="assets/portfolio-top-projects.png" alt="Top public projects by advisories in their dependencies" width="820"></a>
+</p>
+
+<p align="center">
+  <a href="portfolio/STATS.md"><img src="assets/portfolio-ecosystems.png" alt="Advisories by ecosystem across the scanned portfolio" width="820"></a>
+</p>
+
+**230+ repositories scanned · 26 530 dependencies · 3 618 packages with advisories · 690 critical
+and 5 383 high.** The snapshot is refreshed from CI by the published binary, and every entry in
+[`portfolio/`](portfolio/README.md) carries the date it was scanned.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/rust-logo-dark.svg">
