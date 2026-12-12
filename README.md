@@ -856,7 +856,30 @@ wrapper around the report, and its token comes from the CI secret store.
 
 ## MCP
 
-`deps-watch mcp` speaks JSON-RPC 2.0 over stdio. It exposes five tools:
+`deps-watch mcp` speaks JSON-RPC 2.0 over stdio.
+
+### Zed, and any MCP client that takes a command
+
+Install the binary once, then point the client at it — no server process to keep running:
+
+```bash
+cargo install deps-watch --locked
+deps-watch mcp-config --target zed   # prints the JSON below with the absolute path
+```
+
+```json
+{
+  "context_servers": {
+    "deps-watch": { "command": "deps-watch", "args": ["mcp"] }
+  }
+}
+```
+
+In Zed: **Settings → AI → MCP Servers → Add Local Server**, paste the block, and the indicator
+dot turns green. The server is registered with the MCP Registry as
+`io.github.webxed/deps-watch`.
+
+It exposes five tools:
 
 - `scan_dependencies` with arguments `project`, `include_changelogs`,
   `include_security`, `include_transitive`, `include_usage`, `include_audit`,

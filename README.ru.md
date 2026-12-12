@@ -701,7 +701,29 @@ Waiver'ы пропускаются, так что исключение гаси�
 
 ## MCP
 
-`deps-watch mcp` говорит на JSON-RPC 2.0 по stdio. Экспортирует инструменты:
+`deps-watch mcp` говорит на JSON-RPC 2.0 по stdio.
+
+### Zed и любой MCP-клиент, которому достаточно команды
+
+Бинарь ставится один раз, дальше клиент просто запускает его — фоновый процесс держать не нужно:
+
+```bash
+cargo install deps-watch --locked
+deps-watch mcp-config --target zed   # печатает JSON ниже с абсолютным путём
+```
+
+```json
+{
+  "context_servers": {
+    "deps-watch": { "command": "deps-watch", "args": ["mcp"] }
+  }
+}
+```
+
+В Zed: **Settings → AI → MCP Servers → Add Local Server**, вставить блок, индикатор станет
+зелёным. В MCP-реестре сервер зарегистрирован как `io.github.webxed/deps-watch`.
+
+Экспортирует инструменты:
 
 - `scan_dependencies` — аргументы `project`, `include_changelogs`,
   `include_security`, `include_transitive`, `include_usage`, `include_audit`,
