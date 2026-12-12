@@ -591,7 +591,7 @@ deps-watch
 | `--baseline`, `--waivers` | `--security` or `--audit` | They filter security findings |
 | `--fail-on-severity`, `--fail-on-unknown`, `--min-cvss`, `--min-epss`, `--policy` | `--security` or `--audit` | They gate security findings |
 | `--fail-on-new` | `--baseline` | It gates new findings in the delta |
-| `--max-age-days`, `--adaptive-aging` | `--state` or `--incremental` | Aging needs stored finding history |
+| `--max-age-days`, `--adaptive-aging`, `--trend` | `--state` or `--incremental` | Aging and trends need stored finding history |
 | `--sla`, `--fail-on-sla` | `--state` (and `--security`/`--audit`) | Deadlines are measured from `first_seen` |
 | `--deny-license`, `--allow-license`, `--fail-on-audit` | `--audit` | License findings come from the audit |
 | `--changed-files` | `--json`, `--format markdown` or `--format github` | Other formats do not show it |
@@ -691,6 +691,7 @@ npm = 5
 | `--waivers FILE` | Suppress waived fingerprints from the delta and `--fail-on-*` gates; reports expired entries |
 | `--format FMT` | `text` (default), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--max-age-days N` | Report findings open longer than N days (needs `--state`) |
+| `--trend` | Report open-finding trends from the `--state` history: open count, older than 30/90 days, median open age, resolved count and median time to fix (needs `--state` and `--security`/`--audit`); emitted as `trend{}` |
 | `--sla SPEC` | Per-severity SLA in days, e.g. `critical=7,high=30,moderate=90,low=180` (needs `--state`); reported as `sla{}` |
 | `--sbom-diff FILE` | Compare current deps with a previous CycloneDX document |
 | `--changed-files FILE` | Manifests changed in this PR (newline- or NUL-separated, as from `git diff --name-only`); named in `markdown`, `github` and `json`. `-` reads stdin |

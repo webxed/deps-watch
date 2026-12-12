@@ -1,6 +1,6 @@
 [package]
 name = "deps-watch"
-version = "1.116.0"
+version = "1.117.0"
 edition = "2024"
 rust-version = "1.100.0"
 description = "Dependency hygiene for 9 ecosystems: outdated versions, OSV advisories, license policy and PR readiness. No git; CLI + MCP server."

@@ -62,6 +62,8 @@ pub struct Config {
     pub min_cvss: Option<f64>,
     /// Attach EPSS scores to advisories (FIRST.org).
     pub epss: Option<bool>,
+    /// Report open-finding trends from the stored history (`--trend`).
+    pub trend: Option<bool>,
     /// Policy gate: fail when a finding's EPSS probability is at/above this.
     pub min_epss: Option<f64>,
     /// Path to a policy matrix file (INFO/WARN/FAIL rules).
@@ -102,6 +104,7 @@ struct Raw {
     fail_on_sla: Option<bool>,
     min_cvss: Option<f64>,
     epss: Option<bool>,
+    trend: Option<bool>,
     min_epss: Option<f64>,
     policy: Option<String>,
     host_gap_ms: Option<u64>,
@@ -143,6 +146,7 @@ impl Config {
             fail_on_sla: raw.fail_on_sla,
             min_cvss: raw.min_cvss,
             epss: raw.epss,
+            trend: raw.trend,
             min_epss: raw.min_epss,
             policy: raw.policy,
             host_gap_ms: raw.host_gap_ms,

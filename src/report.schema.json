@@ -435,6 +435,27 @@
         }
       }
     },
+    "trend": {
+      "type": "object",
+      "description": "Present with --trend and --state: open-finding trends from the stored history.",
+      "additionalProperties": false,
+      "required": [
+        "open", "over_30d", "over_90d", "median_open_age_days",
+        "resolved", "median_time_to_fix_days", "open_by_severity"
+      ],
+      "properties": {
+        "open": { "type": "integer", "minimum": 0 },
+        "over_30d": { "type": "integer", "minimum": 0 },
+        "over_90d": { "type": "integer", "minimum": 0 },
+        "median_open_age_days": { "type": ["integer", "null"], "minimum": 0 },
+        "resolved": { "type": "integer", "minimum": 0 },
+        "median_time_to_fix_days": { "type": ["integer", "null"], "minimum": 1 },
+        "open_by_severity": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
     "waivers": {
       "type": "object",
       "description": "Present with --waivers: active and expired entries plus how many findings were suppressed from the delta.",

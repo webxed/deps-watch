@@ -84,6 +84,7 @@ OPTIONS
                        (Actions annotations), junit (JUnit XML), openvex (VEX)
   --max-age-days N     flag findings older than N days (needs --state)
   --adaptive-aging     learn each project's time-to-fix and flag overdue findings
+  --trend              show open-finding trends from the --state history
   --sla SPEC           per-severity SLA, e.g. critical=7,high=30,moderate=90,low=180
                        (needs --state); reported as `sla{}` and checked by
                        --fail-on-sla
@@ -188,6 +189,7 @@ OPTION DEPENDENCIES
   --waivers FILE          needs --security or --audit
   --max-age-days N        needs --state or --incremental
   --adaptive-aging        needs --state or --incremental
+  --trend                 needs --state or --incremental (and --security/--audit)
   --sla SPEC              needs --state and --security/--audit
   --fail-on-sla           needs --sla
   --min-cvss N            needs --security or --audit
@@ -2037,6 +2039,7 @@ fn main() {
     let mut output_format: Option<String> = None;
     let mut max_age_days: Option<u64> = None;
     let mut adaptive_aging = false;
+    let mut trend = false;
     let mut audit = false;
     let mut deny_license: Vec<String> = Vec::new();
     let mut allow_license: Vec<String> = Vec::new();
@@ -2068,6 +2071,7 @@ fn main() {
             "--changelogs" => changelogs = true,
             "--security" => security = true,
             "--adaptive-aging" => adaptive_aging = true,
+            "--trend" => trend = true,
             "--audit" => audit = true,
             "--production-only" | "--exclude-dev" => production_only = true,
             "--respect-dependabot" => respect_dependabot = true,
@@ -2385,6 +2389,9 @@ fn main() {
     }
     if !adaptive_aging {
         adaptive_aging = cfg.adaptive_aging.unwrap_or(false);
+    }
+    if !trend {
+        trend = cfg.trend.unwrap_or(false);
     }
     if deny_license.is_empty()
         && let Some(list) = cfg.deny_license.clone()
@@ -2904,10 +2911,11 @@ fn main() {
     // learned from findings this project has already resolved.
     let mut aging: Option<serde_json::Value> = None;
     let mut sla: Option<serde_json::Value> = None;
+    let mut trend_text: Option<deps_watch::state::Trend> = None;
     let mut sla_breached = 0usize;
-    if max_age_days.is_some() || adaptive_aging || sla_days.is_some() {
+    if max_age_days.is_some() || adaptive_aging || sla_days.is_some() || trend {
         if !security && !audit {
-            eprintln!("hint: aging and SLA need --security or --audit");
+            eprintln!("hint: aging, SLA and trend need --security or --audit");
         }
         match state.as_ref() {
             Some(st) => {
@@ -2940,6 +2948,9 @@ fn main() {
                 let learned = st.cadence_days(&project_key);
                 let learned_by_severity = st.severity_cadences(&project_key);
                 let resolved = st.resolved_samples(&project_key);
+                if trend {
+                    trend_text = Some(st.trend(&project_key, now));
+                }
                 if let Err(e) = st.save() {
                     eprintln!("hint: aging state not saved: {e}");
                 }
@@ -3021,7 +3032,7 @@ fn main() {
                     }
                 }
             }
-            None => eprintln!("hint: aging and SLA need --state or --incremental; ignoring"),
+            None => eprintln!("hint: aging, SLA and trend need --state or --incremental; ignoring"),
         }
     }
 
@@ -3289,6 +3300,12 @@ fn main() {
             if let Some(sla) = &sla {
                 obj.insert("sla".to_string(), sla.clone());
             }
+            if let Some(t) = &trend_text {
+                obj.insert(
+                    "trend".to_string(),
+                    serde_json::to_value(t).unwrap_or(serde_json::Value::Null),
+                );
+            }
             if let Some(waivers) = &waivers_report {
                 obj.insert("waivers".to_string(), waivers.clone());
             }
@@ -3331,6 +3348,9 @@ fn main() {
             } else {
                 println!("changed manifests: {}", changed.join(", "));
             }
+        }
+        if let Some(t) = &trend_text {
+            print!("{}", t.to_text());
         }
         if let Some(aging) = &aging {
             let aged = aging["aged"].as_array().cloned().unwrap_or_default();

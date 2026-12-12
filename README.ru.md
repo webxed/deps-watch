@@ -556,6 +556,7 @@ npm = 5
 | `--waivers FILE` | Исключить waiver-находки из дельты и fail-гейтов; показать просроченные |
 | `--format FMT` | `text` (по умолчанию), `json`, `sarif`, `cyclonedx`, `html`, `markdown`, `github`, `junit`, `openvex` |
 | `--max-age-days N` | Находки старше N дней (нужен `--state`) |
+| `--trend` | Тренды из истории `--state`: сколько открыто, старше 30/90 дней, медианный возраст, сколько закрыто и медиана времени до закрытия (нужен `--state` и `--security`/`--audit`); выводится как `trend{}` |
 | `--sla SPEC` | SLA по severity в днях, например `critical=7,high=30,moderate=90,low=180` (нужен `--state`) |
 | `--sbom-diff FILE` | Сравнить зависимости с прошлым CycloneDX |
 | `--changed-files FILE` | Манифесты, изменённые в PR (список из `git diff --name-only`, через перевод строки или NUL); показываются в `markdown`, `github` и `json`. `-` — stdin |

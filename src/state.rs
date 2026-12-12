@@ -114,6 +114,53 @@ struct File {
     projects: BTreeMap<String, ProjectHistory>,
 }
 
+/// Aggregate trend for one project's stored finding history (`--trend`).
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct Trend {
+    /// Findings currently open.
+    pub open: usize,
+    /// Open findings first seen more than 30 days ago.
+    pub over_30d: usize,
+    /// Open findings first seen more than 90 days ago.
+    pub over_90d: usize,
+    /// Median age (days) of open findings.
+    pub median_open_age_days: Option<u64>,
+    /// Findings this project has resolved (sample size for the cadence).
+    pub resolved: usize,
+    /// Median lifetime (days) of resolved findings; needs `MIN_CADENCE_SAMPLES`.
+    pub median_time_to_fix_days: Option<u64>,
+    /// Open findings per normalised severity.
+    pub open_by_severity: BTreeMap<String, usize>,
+}
+
+impl Trend {
+    /// Plain-text lines for the `TREND` section.
+    pub fn to_text(&self) -> String {
+        let mut out = String::from("\nTREND\n");
+        out.push_str(&format!(
+            "  open: {} (older than 30d: {}, 90d: {})\n",
+            self.open, self.over_30d, self.over_90d
+        ));
+        if let Some(days) = self.median_open_age_days {
+            out.push_str(&format!("  median open age: {days}d\n"));
+        }
+        match self.median_time_to_fix_days {
+            Some(days) => out.push_str(&format!(
+                "  median time to fix: {days}d ({} resolved)\n",
+                self.resolved
+            )),
+            None => out.push_str(&format!(
+                "  median time to fix: n/a ({} resolved, need {})\n",
+                self.resolved, MIN_CADENCE_SAMPLES
+            )),
+        }
+        for (severity, count) in &self.open_by_severity {
+            out.push_str(&format!("  {severity}: {count} open\n"));
+        }
+        out
+    }
+}
+
 /// Per-project finding history: what is open now and how long past findings
 /// took to close.
 #[derive(Default, Clone, serde::Serialize, serde::Deserialize)]
@@ -444,6 +491,38 @@ impl State {
         self.projects.get(project).map_or(0, |h| h.fixed.len())
     }
 
+    /// Trend snapshot for `project`: how many findings are open, how old the
+    /// oldest ones are, and how fast this project has been closing findings.
+    /// Computed from the stored history only, so it needs no network.
+    pub fn trend(&self, project: &str, now: u64) -> Trend {
+        let Some(history) = self.projects.get(project) else {
+            return Trend::default();
+        };
+        let mut trend = Trend::default();
+        let mut ages: Vec<u64> = Vec::with_capacity(history.open.len());
+        for (fingerprint, first_seen) in &history.open {
+            let age = now.saturating_sub(*first_seen);
+            ages.push(age);
+            if age > 30 * 86_400 {
+                trend.over_30d += 1;
+            }
+            if age > 90 * 86_400 {
+                trend.over_90d += 1;
+            }
+            let severity = history
+                .open_severity
+                .get(fingerprint)
+                .cloned()
+                .unwrap_or_else(|| UNKNOWN_SEVERITY.to_string());
+            *trend.open_by_severity.entry(severity).or_insert(0) += 1;
+        }
+        trend.open = ages.len();
+        trend.median_open_age_days = median_age_days(&ages);
+        trend.resolved = history.fixed.len();
+        trend.median_time_to_fix_days = median_days(&history.fixed).map(|(days, _)| days);
+        trend
+    }
+
     pub fn hits(&self) -> usize {
         self.hits
     }
@@ -621,6 +700,18 @@ fn is_stale(path: &Path) -> bool {
         .ok()
         .and_then(|modified| modified.elapsed().ok())
         .is_some_and(|age| age > LOCK_STALE)
+}
+
+/// Median age in days of a set of finding lifetimes (seconds). Unlike
+/// [`median_days`] this accepts a single sample, because one open finding still
+/// has a meaningful age.
+fn median_age_days(values: &[u64]) -> Option<u64> {
+    if values.is_empty() {
+        return None;
+    }
+    let mut sorted = values.to_vec();
+    sorted.sort_unstable();
+    Some(sorted[sorted.len() / 2] / 86_400)
 }
 
 /// Median time-to-fix in days (rounded up, at least 1) from a lifetime sample.
@@ -854,6 +945,42 @@ mod tests {
             !hit.usage_complete,
             "the honesty flag must survive the roundtrip"
         );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn trend_counts_open_ages_and_severities() {
+        let root = tmp("trend");
+        let state_file = root.join("state.json");
+        let now = 5_000_000_000u64;
+        let mut state = State::load(&state_file, DEFAULT_TTL_SECS);
+        let day = 86_400u64;
+        let old = "cargo:demo:GHSA-old";
+        let new = "cargo:demo:GHSA-new";
+        let items_old = [(old.to_string(), Some("high".to_string()))];
+        state.touch_project_with_severities("p", &items_old, now - 100 * day, false);
+        let items = [
+            (old.to_string(), Some("high".to_string())),
+            (new.to_string(), Some("low".to_string())),
+        ];
+        state.touch_project_with_severities("p", &items, now, false);
+
+        let trend = state.trend("p", now);
+        assert_eq!(trend.open, 2);
+        assert_eq!(trend.over_30d, 1);
+        assert_eq!(trend.over_90d, 1);
+        assert_eq!(trend.median_open_age_days, Some(100));
+        assert_eq!(trend.resolved, 0);
+        assert_eq!(trend.median_time_to_fix_days, None);
+        assert_eq!(trend.open_by_severity.get("high"), Some(&1));
+        assert_eq!(trend.open_by_severity.get("low"), Some(&1));
+
+        // Resolving both records lifetimes; the cadence needs 3 samples.
+        state.touch_project_with_severities("p", &[], now + 10 * day, true);
+        let after = state.trend("p", now + 10 * day);
+        assert_eq!(after.open, 0);
+        assert_eq!(after.resolved, 2, "two fixed lifetimes are recorded");
+        assert_eq!(after.median_time_to_fix_days, None, "fewer than 3 samples");
         let _ = std::fs::remove_dir_all(&root);
     }
 

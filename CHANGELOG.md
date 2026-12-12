@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.117.0 - 2026-12-12
+Finding trends from the incremental history.
+
+- `--trend` reports, for the scanned project, what the `--state` history already
+  knows: how many findings are open, how many are older than 30 and 90 days, the
+  median open age, how many findings the project has resolved, the median time
+  to fix, and the open findings per severity. Printed as a `TREND` section and
+  emitted as `trend{...}` in JSON. Needs `--state`/`--incremental` and
+  `--security`/`--audit`; config key `trend`.
+
 ## 1.116.0 - 2026-12-12
 EPSS exploitation estimates in the security report.
 
