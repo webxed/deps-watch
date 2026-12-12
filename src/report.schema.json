@@ -78,7 +78,7 @@
           },
           "repo": { "type": ["string", "null"], "description": "Source repository URL, if known" },
           "dev": { "type": ["boolean", "null"], "description": "true = development-only, false = production, null = the ecosystem gives no reliable signal" },
-          "alias": { "type": ["string", "null"], "description": "npm alias local name when declared as npm:<real>@<range>; `name` holds the real package" },
+          "alias": { "type": ["string", "null"], "description": "Local alias when the dependency is renamed: npm `npm:<real>@<range>` or Cargo `alias = { package = \"real\" }`; `name` holds the real package" },
           "changelog": { "type": ["string", "null"], "description": "Changelog snippet when --changelogs is used" },
           "impact": {
             "type": ["object", "null"],

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.113.0 - 2026-12-12
+Cargo renamed dependencies are resolved to their real crate before lookup.
+
+- A dependency declared as `alias = { package = "real", version = ... }` is
+  now queried by `real` (not the local alias), so renames such as
+  `getrandom2 = { package = "getrandom", version = "0.2" }` no longer produce a
+  404. The report keeps both names: `name` is the real crate, `alias` is the
+  local key (the same shape npm aliases already use).
+- Cargo lockfiles may list several versions of one crate; the cargo lock map
+  now keeps every version and picks the one matching the manifest requirement
+  (semver), so two pinned majors resolve to their own versions for both
+  outdated and security checks. Transitive mode emits each locked version.
+
 ## 1.112.0 - 2026-12-12
 Policy matrix: `--policy FILE` turns the one-level severity gate into a small
 rules file with INFO/WARN/FAIL states, ANY/ALL aggregation and a per-state exit

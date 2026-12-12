@@ -26,6 +26,10 @@ const MAX_MANIFEST_BYTES: u64 = 8 * 1024 * 1024;
 
 type LockMap = HashMap<PathBuf, HashMap<String, String>>;
 
+/// Cargo lockfiles can list several versions of one crate (a project that pins
+/// two majors), so the cargo map keeps every version per name.
+type CargoLockMap = HashMap<PathBuf, HashMap<String, Vec<String>>>;
+
 fn skipped(p: &Path) -> bool {
     p.components().any(|c| match c {
         Component::Normal(n) => {
@@ -66,7 +70,7 @@ fn discover(root: &Path) -> Vec<PathBuf> {
     out
 }
 
-fn owner_lock(file: &Path, lock_name: &str, locks: &LockMap) -> Option<PathBuf> {
+fn owner_lock<K>(file: &Path, lock_name: &str, locks: &HashMap<PathBuf, K>) -> Option<PathBuf> {
     let mut dir = file.parent()?;
     loop {
         let cand = dir.join(lock_name);
@@ -93,8 +97,8 @@ fn parse_version(s: &str) -> Option<String> {
 
 // ---- lock collectors ------------------------------------------------------
 
-fn collect_cargo_locks(files: &[PathBuf]) -> LockMap {
-    let mut map = LockMap::new();
+fn collect_cargo_locks(files: &[PathBuf]) -> CargoLockMap {
+    let mut map = CargoLockMap::new();
     for f in files {
         if f.file_name().map(|n| n != "Cargo.lock").unwrap_or(true) {
             continue;
@@ -105,7 +109,7 @@ fn collect_cargo_locks(files: &[PathBuf]) -> LockMap {
         let Ok(v) = toml::from_str::<toml::Value>(&text) else {
             continue;
         };
-        let mut resolved = HashMap::new();
+        let mut resolved: HashMap<String, Vec<String>> = HashMap::new();
         if let Some(pkgs) = v.get("package").and_then(|p| p.as_array()) {
             for p in pkgs {
                 let src = p.get("source").and_then(|s| s.as_str()).unwrap_or("");
@@ -116,7 +120,10 @@ fn collect_cargo_locks(files: &[PathBuf]) -> LockMap {
                     p.get("name").and_then(|x| x.as_str()),
                     p.get("version").and_then(|x| x.as_str()),
                 ) {
-                    resolved.insert(n.to_string(), ver.to_string());
+                    resolved
+                        .entry(n.to_string())
+                        .or_default()
+                        .push(ver.to_string());
                 }
             }
         }
@@ -404,7 +411,23 @@ fn collect_go_sums(files: &[PathBuf]) -> LockMap {
 
 // ---- manifest parsers -----------------------------------------------------
 
-fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
+/// Pick the locked version that satisfies the manifest requirement `req` (a
+/// semver range). Falls back to the first locked version when the range cannot
+/// be parsed or nothing matches.
+fn resolve_locked(versions: &[String], req: &str) -> Option<String> {
+    if let Ok(range) = semver::VersionReq::parse(req)
+        && let Some(v) = versions.iter().find(|v| {
+            semver::Version::parse(v)
+                .map(|ver| range.matches(&ver))
+                .unwrap_or(false)
+        })
+    {
+        return Some(v.clone());
+    }
+    versions.first().cloned()
+}
+
+fn cargo_deps(f: &Path, locks: &CargoLockMap) -> Vec<Dep> {
     let Ok(text) = std::fs::read_to_string(f) else {
         return vec![];
     };
@@ -432,6 +455,10 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
     }
     for (dev, sec) in sections {
         for (name, spec) in sec {
+            // A renamed dependency (`alias = { package = "real", ... }`): the
+            // registry name is `package`, the local key is only a label. The
+            // lockfile also keys the entry by the real name.
+            let mut real = name.clone();
             let ver = match spec {
                 toml::Value::String(s) => s.clone(),
                 toml::Value::Table(t) => {
@@ -440,6 +467,9 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
                         || t.get("workspace").and_then(|x| x.as_bool()) == Some(true)
                     {
                         continue;
+                    }
+                    if let Some(pkg) = t.get("package").and_then(|x| x.as_str()) {
+                        real = pkg.to_string();
                     }
                     t.get("version")
                         .and_then(|x| x.as_str())
@@ -451,19 +481,25 @@ fn cargo_deps(f: &Path, locks: &LockMap) -> Vec<Dep> {
             let Some(vm) = parse_version(&ver) else {
                 continue;
             };
+            let alias = if real != name {
+                Some(name.clone())
+            } else {
+                None
+            };
             let mut d = Dep {
                 ecosystem: "cargo",
-                name: name.clone(),
+                name: real.clone(),
                 current: vm,
                 file: f.display().to_string(),
                 indirect: false,
                 dev,
-                alias: None,
+                alias,
             };
             if let Some(l) = &lock
-                && let Some(rv) = locks.get(l).and_then(|m| m.get(&name))
+                && let Some(versions) = locks.get(l).and_then(|m| m.get(&real))
+                && let Some(rv) = resolve_locked(versions, &ver)
             {
-                d.current = rv.clone();
+                d.current = rv;
             }
             deps.push(d);
         }
@@ -1811,11 +1847,26 @@ pub fn transitive_with<F: FnMut(&TransDep) -> bool>(root: &Path, mut keep: F) ->
             }
         }
     };
-    push("cargo", collect_cargo_locks(&files), None);
+    // Cargo lockfiles may hold several versions of one crate, so emit every
+    // version instead of collapsing them through the single-value `LockMap`.
     push("composer", collect_composer_locks(&files), None);
     push("ruby", collect_gem_locks(&files), None);
     push("nuget", collect_nuget_locks(&files), None);
     push("go", collect_go_sums(&files), None);
+    for (lock, m) in collect_cargo_locks(&files) {
+        let file = lock.display().to_string();
+        for (name, versions) in m {
+            for version in versions {
+                out.push(TransDep {
+                    ecosystem: "cargo",
+                    name: name.clone(),
+                    version,
+                    dev: None,
+                    file: file.clone(),
+                });
+            }
+        }
+    }
 
     // npm is the one lockfile that records a per-package dev flag, so it is the
     // one ecosystem whose transitive edges carry a reliable role.
@@ -2137,6 +2188,48 @@ mod tests {
         let dev = deps.iter().find(|d| d.name == "dev-pkg").unwrap();
         assert_eq!(prod.dev, Some(false));
         assert_eq!(dev.dev, Some(true));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn cargo_rename_uses_real_package_name() {
+        let dir =
+            std::env::temp_dir().join(format!("deps-watch-cargo-alias-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let p = dir.join("Cargo.toml");
+        std::fs::write(
+            &p,
+            "[package]\nname = \"x\"\nversion = \"0.1.0\"\n\n[dependencies]\ngetrandom2 = { package = \"getrandom\", version = \"0.2\" }\ngetrandom3 = { package = \"getrandom\", version = \"0.3\" }\nserde = \"1.0\"\n",
+        )
+        .unwrap();
+        let mut locks = CargoLockMap::new();
+        locks.insert(
+            dir.join("Cargo.lock"),
+            HashMap::from([(
+                "getrandom".to_string(),
+                vec!["0.2.17".to_string(), "0.3.1".to_string()],
+            )]),
+        );
+        let deps = cargo_deps(&p, &locks);
+
+        let g2 = deps
+            .iter()
+            .find(|d| d.alias.as_deref() == Some("getrandom2"))
+            .unwrap();
+        assert_eq!(g2.name, "getrandom");
+        // The lockfile is keyed by the real name, not the alias.
+        assert_eq!(g2.current, "0.2.17");
+
+        let g3 = deps
+            .iter()
+            .find(|d| d.alias.as_deref() == Some("getrandom3"))
+            .unwrap();
+        assert_eq!(g3.name, "getrandom");
+        // The `0.3` requirement picks the 0.3.1 lock entry, not 0.2.17.
+        assert_eq!(g3.current, "0.3.1");
+
+        let serde = deps.iter().find(|d| d.name == "serde").unwrap();
+        assert_eq!(serde.alias, None);
         let _ = std::fs::remove_dir_all(&dir);
     }
 
