@@ -50,6 +50,11 @@
       "repo": "flowsint/flowsint",
       "number": 260,
       "note": "maplibre-gl 5.24.1: critical sanitizer bypass"
+    },
+    {
+      "repo": "getmaxun/maxun",
+      "number": 1340,
+      "note": "sequelize 6.37.4 + MCP SDK 1.26.0"
     }
   ],
   "issues": [

@@ -4,7 +4,7 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **240** · dependencies: **28,833** ·
+Projects: **241** · dependencies: **28,833** ·
 packages with advisories: **3844** · critical/high advisories:
 **720/5692**.
 
@@ -38,6 +38,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | chojs23/concord | rustls 0.23.44 -> 0.23.49: clears TLS 1.3 encryption-level boundary (GHSA-2mjx-qc3c-rqvc), session Debug secret leak (GHSA-c8m5-c952-6cm4) and brotli decompression DoS (GHSA-h2v8-394m-p7vv) | [#453](https://github.com/chojs23/concord/pull/453) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | open |
 | flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | open |
+| getmaxun/maxun | sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak) | [#1340](https://github.com/getmaxun/maxun/pull/1340) | open |
 
 ## Scanned projects
 
@@ -283,6 +284,7 @@ scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a f
 | [chojs23/concord](https://github.com/chojs23/concord) | — | 0 | 0 | 0 | 0 | 0 | [#453](https://github.com/chojs23/concord/pull/453) |
 | [brookhong/Surfingkeys](https://github.com/brookhong/Surfingkeys) | — | 0 | 0 | 0 | 0 | 0 | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) |
 | [flowsint/flowsint](https://github.com/flowsint/flowsint) | — | 0 | 0 | 0 | 0 | 0 | [#260](https://github.com/flowsint/flowsint/pull/260) |
+| [getmaxun/maxun](https://github.com/getmaxun/maxun) | — | 0 | 0 | 0 | 0 | 0 | [#1340](https://github.com/getmaxun/maxun/pull/1340) |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes
 production from development dependencies, but the portfolio counts both, so a high number is not

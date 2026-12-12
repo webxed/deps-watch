@@ -49,5 +49,10 @@
     "pr": 260,
     "url": "https://github.com/flowsint/flowsint/pull/260",
     "finding": "maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed"
+  },
+  "getmaxun/maxun": {
+    "pr": 1340,
+    "url": "https://github.com/getmaxun/maxun/pull/1340",
+    "finding": "sequelize ^6.37.3 -> ^6.37.4 (critical Oracle SQLi, GHSA-v8fg-2rw7-q452) and MCP SDK ^1.12.1 -> ^1.26.0 (client data leak, memory exhaustion, OAuth credential leak)"
   }
 }
