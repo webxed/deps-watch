@@ -1,22 +1,22 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-12T02:06Z · deps-watch: 1.114.0
+Last refresh: 2026-12-12T02:57Z · deps-watch: 1.115.0
 
 | Metric | Value |
 |---|---:|
-| Projects | 134 |
-| Dependencies | 19,763 |
-| Outdated | 12,439 |
-| Packages with advisories | 2,603 |
-| Advisory critical | 528 |
-| Advisory high | 3,878 |
+| Projects | 171 |
+| Dependencies | 22,867 |
+| Outdated | 13,492 |
+| Packages with advisories | 2,995 |
+| Advisory critical | 558 |
+| Advisory high | 4,409 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 45 | 8195 | 1077 | 232 | 1654 |
-| pypi | 23 | 2617 | 379 | 120 | 1019 |
+| npm | 76 | 10781 | 1403 | 256 | 2131 |
+| pypi | 29 | 3135 | 445 | 126 | 1073 |
 | cargo | 12 | 3396 | 667 | 112 | 680 |
 | go | 10 | 1145 | 82 | 15 | 115 |
 | cpp | 2 | 361 | 41 | 12 | 101 |
@@ -36,7 +36,9 @@ Last refresh: 2026-12-12T02:06Z · deps-watch: 1.114.0
 | [vercel/next.js](https://github.com/vercel/next.js) | npm | 57 | 166 |
 | [astral-sh/uv](https://github.com/astral-sh/uv) | cargo | 15 | 126 |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 9 | 129 |
+| [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 6 | 131 |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 13 | 93 |
+| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 4 | 102 |
 | [ruvnet/RuView](https://github.com/ruvnet/RuView) | cargo | 14 | 91 |
 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | npm | 10 | 90 |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | npm | 12 | 87 |
@@ -48,5 +50,3 @@ Last refresh: 2026-12-12T02:06Z · deps-watch: 1.114.0
 | [nodejs/node](https://github.com/nodejs/node) | npm | 5 | 69 |
 | [open-webui/open-webui](https://github.com/open-webui/open-webui) | npm | 9 | 61 |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | pypi | 10 | 55 |
-| [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 3 | 58 |
-| [airyland/vux](https://github.com/airyland/vux) | npm | 4 | 54 |

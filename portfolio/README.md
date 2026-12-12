@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **134** · dependencies: **19,763** ·
-packages with advisories: **2603** · critical/high advisories:
-**528/3878**.
+Projects: **171** · dependencies: **22,867** ·
+packages with advisories: **2995** · critical/high advisories:
+**558/4409**.
 
-Last refresh: 2026-12-12T02:06Z · deps-watch: 1.114.0 ·
+Last refresh: 2026-12-12T02:57Z · deps-watch: 1.115.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json).
 
 ## Pull requests opened from these scans
@@ -28,7 +28,9 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [vercel/next.js](https://github.com/vercel/next.js) | npm | 1097 | 865 | 133 | 57 | 166 | — |
 | [astral-sh/uv](https://github.com/astral-sh/uv) | cargo | 514 | 369 | 57 | 15 | 126 | — |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 93 | 45 | 58 | 9 | 129 | — |
+| [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 53 | 20 | 62 | 6 | 131 | — |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 39 | 32 | 11 | 13 | 93 | — |
+| [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 98 | 17 | 34 | 4 | 102 | — |
 | [ruvnet/RuView](https://github.com/ruvnet/RuView) | cargo | 268 | 164 | 80 | 14 | 91 | — |
 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | npm | 226 | 183 | 40 | 10 | 90 | — |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | npm | 95 | 74 | 14 | 12 | 87 | — |
@@ -48,6 +50,7 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 240 | 127 | 17 | 5 | 43 | — |
 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | pypi | 542 | 354 | 44 | 3 | 45 | — |
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | npm | 341 | 171 | 23 | 2 | 46 | — |
+| [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | pypi | 174 | 105 | 27 | 5 | 42 | — |
 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | pub | 91 | 49 | 21 | 1 | 44 | — |
 | [anthropics/skills](https://github.com/anthropics/skills) | pypi | 6 | 6 | 2 | 5 | 38 | — |
 | [microsoft/markitdown](https://github.com/microsoft/markitdown) | pypi | 9 | 8 | 2 | 5 | 37 | — |
@@ -57,12 +60,15 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [immich-app/immich](https://github.com/immich-app/immich) | npm | 350 | 254 | 26 | 3 | 35 | — |
 | [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | pypi | 35 | 27 | 3 | 5 | 32 | — |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 201 | 158 | 25 | 2 | 33 | — |
+| [CopilotKit/OpenBot](https://github.com/CopilotKit/OpenBot) | npm | 610 | 260 | 39 | 5 | 28 | — |
+| [FxEmbed/FxEmbed](https://github.com/FxEmbed/FxEmbed) | npm | 34 | 4 | 16 | 1 | 32 | — |
 | [CodebuffAI/freebuff](https://github.com/CodebuffAI/freebuff) | npm | 80 | 39 | 6 | 1 | 28 | — |
 | [blueimp/jQuery-File-Upload](https://github.com/blueimp/jQuery-File-Upload) | composer | 9 | 9 | 22 | 3 | 25 | — |
 | [jekyll/jekyll](https://github.com/jekyll/jekyll) | rubygems | 16 | 15 | 4 | 4 | 24 | — |
 | [BytePioneer-AI/codex-host](https://github.com/BytePioneer-AI/codex-host) | npm | 173 | 78 | 39 | 2 | 26 | — |
 | [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) | npm | 181 | 143 | 32 | 4 | 22 | — |
 | [spring-projects/spring-boot](https://github.com/spring-projects/spring-boot) | maven | 60 | 20 | 16 | 5 | 21 | — |
+| [electerm/electerm](https://github.com/electerm/electerm) | npm | 79 | 11 | 5 | 1 | 25 | — |
 | [bannedbook/fanqiang](https://github.com/bannedbook/fanqiang) | maven | 137 | 98 | 19 | 10 | 15 | — |
 | [microsoft/TypeScript](https://github.com/microsoft/TypeScript) | go | 73 | 38 | 3 | 1 | 24 | — |
 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | npm | 370 | 285 | 14 | 1 | 24 | — |
@@ -72,12 +78,16 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | npm | 116 | 92 | 6 | 5 | 17 | — |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | pypi | 22 | 19 | 10 | 3 | 19 | — |
 | [cartography-cncf/cartography](https://github.com/cartography-cncf/cartography) | pypi | 72 | 63 | 10 | 2 | 20 | — |
+| [ikuaitu/vue-fabric-editor](https://github.com/ikuaitu/vue-fabric-editor) | npm | 59 | 20 | 8 | 2 | 20 | — |
 | [rails/rails](https://github.com/rails/rails) | rubygems | 55 | 45 | 23 | 2 | 19 | — |
+| [Javis603/token-monitor](https://github.com/Javis603/token-monitor) | npm | 26 | 6 | 3 | 0 | 21 | — |
+| [jsdoc/jsdoc](https://github.com/jsdoc/jsdoc) | npm | 66 | 1 | 3 | 0 | 21 | — |
 | [anomalyco/opencode](https://github.com/anomalyco/opencode) | npm | 280 | 172 | 10 | 0 | 20 | — |
 | [trekhleb/javascript-algorithms](https://github.com/trekhleb/javascript-algorithms) | npm | 11 | 5 | 12 | 1 | 19 | — |
 | [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | maven | 221 | 170 | 19 | 2 | 17 | — |
 | [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | cargo | 133 | 110 | 44 | 3 | 16 | — |
 | [symfony/symfony](https://github.com/symfony/symfony) | composer | 149 | 141 | 22 | 0 | 18 | — |
+| [epicmaxco/vuestic-ui](https://github.com/epicmaxco/vuestic-ui) | npm | 128 | 30 | 12 | 1 | 17 | — |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | npm | 44 | 30 | 22 | 3 | 14 | — |
 | [fatedier/frp](https://github.com/fatedier/frp) | go | 90 | 48 | 16 | 2 | 15 | — |
 | [laravel/framework](https://github.com/laravel/framework) | composer | 96 | 93 | 14 | 0 | 17 | — |
@@ -87,19 +97,31 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [vuejs/vue](https://github.com/vuejs/vue) | npm | 68 | 61 | 12 | 3 | 12 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 70 | 40 | 3 | 0 | 14 | — |
 | [babel/babel](https://github.com/babel/babel) | npm | 120 | 14 | 14 | 3 | 11 | — |
+| [ExplosiveCoderflome/AI-Novel-Writing-Assistant](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant) | npm | 97 | 37 | 2 | 0 | 14 | — |
+| [HuLaSpark/HuLa](https://github.com/HuLaSpark/HuLa) | npm | 191 | 108 | 71 | 1 | 12 | — |
 | [rust-lang/rust](https://github.com/rust-lang/rust) | cargo | 323 | 178 | 47 | 2 | 10 | — |
 | [langgenius/dify](https://github.com/langgenius/dify) | pypi | 112 | 80 | 6 | 2 | 9 | — |
 | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | cargo | 107 | 82 | 64 | 0 | 11 | — |
+| [hotwired/turbo](https://github.com/hotwired/turbo) | npm | 13 | 0 | 4 | 0 | 11 | — |
 | [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | maven | 43 | 36 | 7 | 2 | 8 | — |
 | [JetBrains/kotlin](https://github.com/JetBrains/kotlin) | maven | 286 | 167 | 13 | 1 | 8 | — |
 | [openai/codex](https://github.com/openai/codex) | cargo | 270 | 194 | 33 | 0 | 8 | — |
+| [GUI-for-Cores/GUI.for.SingBox](https://github.com/GUI-for-Cores/GUI.for.SingBox) | npm | 83 | 18 | 5 | 1 | 7 | — |
+| [kanriapp/kanri](https://github.com/kanriapp/kanri) | npm | 65 | 40 | 26 | 0 | 8 | — |
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 411 | 178 | 20 | 3 | 4 | — |
 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | pypi | 252 | 158 | 10 | 1 | 6 | — |
 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | pypi | 5 | 4 | 2 | 0 | 7 | — |
 | [anomalyco/models.dev](https://github.com/anomalyco/models.dev) | npm | 8 | 5 | 2 | 0 | 6 | — |
+| [google/clusterfuzz](https://github.com/google/clusterfuzz) | pypi | 1 | 1 | 7 | 0 | 6 | — |
+| [gptme/gptme](https://github.com/gptme/gptme) | pypi | 151 | 68 | 27 | 1 | 5 | — |
+| [letta-ai/letta-code](https://github.com/letta-ai/letta-code) | npm | 43 | 19 | 5 | 1 | 5 | — |
 | [tauri-apps/tauri](https://github.com/tauri-apps/tauri) | cargo | 184 | 101 | 11 | 0 | 5 | — |
+| [coreui/coreui-free-vue-admin-template](https://github.com/coreui/coreui-free-vue-admin-template) | npm | 22 | 6 | 4 | 1 | 4 | — |
+| [docmirror/dev-sidecar](https://github.com/docmirror/dev-sidecar) | npm | 38 | 2 | 2 | 0 | 5 | — |
+| [frappe/helpdesk](https://github.com/frappe/helpdesk) | npm | 41 | 25 | 5 | 0 | 5 | — |
 | [clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev) | npm | 149 | 40 | 18 | 0 | 4 | — |
 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | go | 56 | 40 | 2 | 1 | 3 | — |
+| [fmhy/edit](https://github.com/fmhy/edit) | npm | 54 | 9 | 3 | 0 | 4 | — |
 | [concord-net/FlClash](https://github.com/concord-net/FlClash) | pub | 187 | 71 | 15 | 0 | 3 | — |
 | [discourse/discourse](https://github.com/discourse/discourse) | rubygems | 215 | 69 | 6 | 0 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 422 | 144 | 8 | 0 | 3 | — |
@@ -110,6 +132,7 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [termux/termux-app](https://github.com/termux/termux-app) | maven | 17 | 12 | 2 | 0 | 2 | — |
 | [zed-industries/zed](https://github.com/zed-industries/zed) | cargo | 276 | 177 | 29 | 0 | 2 | — |
 | [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) | pypi | 48 | 34 | 5 | 1 | 1 | — |
+| [gkjohnson/three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) | npm | 28 | 0 | 5 | 0 | 2 | — |
 | [earendil-works/pi](https://github.com/earendil-works/pi) | npm | 102 | 57 | 3 | 0 | 1 | — |
 | [flutter/flutter](https://github.com/flutter/flutter) | pub | 191 | 50 | 2 | 0 | 1 | — |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | npm | 134 | 73 | 1 | 0 | 1 | — |
@@ -120,6 +143,10 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [4xmen/anubias](https://github.com/4xmen/anubias) | npm | 48 | 28 | 26 | 0 | 1 | — |
 | [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) | npm | 18 | 8 | 1 | 0 | 1 | — |
 | [buefy/buefy](https://github.com/buefy/buefy) | npm | 58 | 4 | 1 | 0 | 1 | — |
+| [experientiallabs/experiential](https://github.com/experientiallabs/experiential) | pypi | 74 | 41 | 2 | 0 | 1 | — |
+| [firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server) | npm | 14 | 5 | 1 | 0 | 1 | — |
+| [foliojs/pdfkit](https://github.com/foliojs/pdfkit) | npm | 43 | 6 | 2 | 0 | 1 | — |
+| [FreeTubeApp/FreeTube](https://github.com/FreeTubeApp/FreeTube) | npm | 61 | 3 | 1 | 0 | 1 | — |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 5 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 7 | 0 | 0 | 0 | — |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | pypi | 10 | 5 | 0 | 0 | 0 | — |
@@ -156,6 +183,16 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [twbs/bootstrap](https://github.com/twbs/bootstrap) | npm | 66 | 21 | 4 | 0 | 0 | — |
 | [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code) | cargo | 36 | 30 | 17 | 0 | 0 | — |
 | [BlockRunAI/ClawRouter](https://github.com/BlockRunAI/ClawRouter) | npm | 49 | 19 | 1 | 0 | 0 | — |
+| [dankogai/js-base64](https://github.com/dankogai/js-base64) | npm | 7 | 0 | 0 | 0 | 0 | — |
+| [dofastted/vm2api](https://github.com/dofastted/vm2api) | npm | 139 | 34 | 6 | 0 | 0 | — |
+| [google/tunix](https://github.com/google/tunix) | pypi | 6 | 6 | 1 | 0 | 0 | — |
+| [graphieros/vue-data-ui](https://github.com/graphieros/vue-data-ui) | npm | 28 | 1 | 0 | 0 | 0 | — |
+| [haraka/Haraka](https://github.com/haraka/Haraka) | npm | 21 | 1 | 1 | 0 | 0 | — |
+| [homer-dashboard/homer](https://github.com/homer-dashboard/homer) | npm | 18 | 3 | 0 | 0 | 0 | — |
+| [hound-search/hound](https://github.com/hound-search/hound) | npm | 307 | 71 | 1 | 0 | 0 | — |
+| [jax-ml/jax](https://github.com/jax-ml/jax) | pypi | 112 | 43 | 2 | 0 | 0 | — |
+| [jo-duchan/tapflow](https://github.com/jo-duchan/tapflow) | npm | 108 | 32 | 0 | 0 | 0 | — |
+| [leeoniya/uPlot](https://github.com/leeoniya/uPlot) | npm | 12 | 0 | 0 | 0 | 0 | — |
 
 Advisory counts are per project and include transitive dependencies. The report distinguishes
 production from development dependencies, but the portfolio counts both, so a high number is not
