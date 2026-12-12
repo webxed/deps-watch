@@ -97,6 +97,48 @@ def ecosystems(rows, out):
     img.save(out)
 
 
+def overview(data, rows, out):
+    totals = {"deps": 0, "outdated": 0, "vulnerable": 0, "critical": 0, "high": 0}
+    for s in data["summaries"].values():
+        if s.get("scanError"):
+            continue
+        for key in totals:
+            totals[key] += s.get(key, 0) or 0
+    W, H = 1200, 380
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    d.text((40, 26), "Portfolio at a glance", font=font(24), fill=FG)
+    d.text((40, 60), f"{len(rows)} projects with dependencies, scanned by deps-watch {data.get('appVersion', '?')}", font=font(14), fill=DIM)
+
+    # donut: safe vs vulnerable packages
+    cx, cy, r = 200, 230, 95
+    safe = max(totals["deps"] - totals["vulnerable"], 0)
+    total = max(totals["deps"], 1)
+    start = -90
+    for value, colour in ((safe, (46, 160, 67)), (totals["vulnerable"], BAR)):
+        end = start + 360 * value / total
+        d.pieslice([cx - r, cy - r, cx + r, cy + r], start=start, end=end, fill=colour)
+        start = end
+    d.ellipse([cx - r * 0.55, cy - r * 0.55, cx + r * 0.55, cy + r * 0.55], fill=BG)
+    d.text((cx - 42, cy - 14), f"{totals['deps']}", font=font(20), fill=FG)
+    d.text((cx - 34, cy + 12), "packages", font=font(12), fill=DIM)
+    d.text((cx - 120, cy + r + 14), f"vulnerable {totals['vulnerable']}", font=font(13), fill=BAR)
+    d.text((cx - 120, cy + r + 34), f"outdated {totals['outdated']}", font=font(13), fill=DIM)
+
+    # bars: advisories by severity
+    items = [("critical", totals["critical"], BAR), ("high", totals["high"], (255, 138, 76))]
+    left, top = 470, 130
+    maxval = max(v for _, v, _ in items) or 1
+    for i, (label, value, colour) in enumerate(items):
+        y = top + i * 70
+        d.text((left, y), label, font=font(15), fill=FG)
+        w = (W - left - 200) * value / maxval
+        d.rectangle([left, y + 24, left + w, y + 58], fill=colour)
+        d.text((left + w + 10, y + 30), f"{value:,}".replace(",", " "), font=font(14), fill=DIM)
+    d.text((left, top + 160), "advisory counts across all scanned projects", font=font(13), fill=DIM)
+    img.save(out)
+
+
 def main():
     if not os.path.exists(SUMMARIES):
         sys.exit("portfolio/summaries.json is missing; run scripts/portfolio-scan.mjs first")
@@ -104,6 +146,7 @@ def main():
     data, rows = load()
     top_projects(rows, os.path.join(ASSETS, "portfolio-top-projects.png"))
     ecosystems(rows, os.path.join(ASSETS, "portfolio-ecosystems.png"))
+    overview(data, rows, os.path.join(ASSETS, "portfolio-overview.png"))
     print(f"charts written for {len(rows)} projects (deps-watch {data.get('appVersion', '?')})")
 
 

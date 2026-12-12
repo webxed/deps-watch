@@ -19,6 +19,10 @@ git не требуется.
 ### Что он находит — замер на 230+ публичных репозиториях
 
 <p align="center">
+  <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Портфолио в цифрах: пакеты, уязвимые пакеты и advisory" width="820"></a>
+</p>
+
+<p align="center">
   <a href="portfolio/README.md"><img src="assets/portfolio-top-projects.png" alt="Топ публичных проектов по advisory в зависимостях" width="820"></a>
 </p>
 

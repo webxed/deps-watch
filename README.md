@@ -25,6 +25,10 @@ Published on crates.io as [`deps-watch`](https://crates.io/crates/deps-watch):
 ### What it finds, measured on 230+ public repositories
 
 <p align="center">
+  <a href="portfolio/STATS.md"><img src="assets/portfolio-overview.png" alt="Portfolio at a glance: packages, vulnerable packages and advisory counts" width="820"></a>
+</p>
+
+<p align="center">
   <a href="portfolio/README.md"><img src="assets/portfolio-top-projects.png" alt="Top public projects by advisories in their dependencies" width="820"></a>
 </p>
 

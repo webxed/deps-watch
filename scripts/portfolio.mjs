@@ -77,6 +77,18 @@ packages with advisories: **${totals.vulnerable}** · critical/high advisories:
 Last refresh: ${generated.updatedAt ?? 'unknown'} · deps-watch: ${generated.appVersion ?? 'unknown'} ·
 per-project \`scannedAt\` is in [\`summaries.json\`](summaries.json).
 
+<p align="center">
+  <img src="../assets/portfolio-overview.png" alt="Portfolio at a glance: packages, vulnerable packages and advisory counts" width="860">
+</p>
+
+<p align="center">
+  <img src="../assets/portfolio-top-projects.png" alt="Top projects by advisories in their dependencies" width="860">
+</p>
+
+<p align="center">
+  <img src="../assets/portfolio-ecosystems.png" alt="Advisories by ecosystem" width="860">
+</p>
+
 ## Pull requests opened from these scans
 
 ${withPr.length
