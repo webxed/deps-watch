@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T01:45Z",
+ "updatedAt": "2026-12-12T02:06Z",
  "appVersion": "1.114.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -1319,6 +1319,186 @@
    "high": 2,
    "errors": 0,
    "scannedAt": "2026-12-11T10:55Z"
+  },
+  "3441293738/creatorhub": {
+   "eco": "pypi",
+   "deps": 35,
+   "outdated": 27,
+   "vulnerable": 3,
+   "critical": 5,
+   "high": 32,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:02Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "4xmen/anubias": {
+   "eco": "npm",
+   "deps": 48,
+   "outdated": 28,
+   "vulnerable": 26,
+   "critical": 0,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:02Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "ag-ui-protocol/ag-ui": {
+   "eco": "npm",
+   "deps": 555,
+   "outdated": 404,
+   "vulnerable": 133,
+   "critical": 48,
+   "high": 226,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:04Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "airyland/vux": {
+   "eco": "npm",
+   "deps": 207,
+   "outdated": 56,
+   "vulnerable": 34,
+   "critical": 4,
+   "high": 54,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:04Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "anomalyco/models.dev": {
+   "eco": "npm",
+   "deps": 8,
+   "outdated": 5,
+   "vulnerable": 2,
+   "critical": 0,
+   "high": 6,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:04Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "antares-sql/antares": {
+   "eco": "npm",
+   "deps": 93,
+   "outdated": 45,
+   "vulnerable": 58,
+   "critical": 9,
+   "high": 129,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:04Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "ArchiveBox/ArchiveBox": {
+   "eco": "pypi",
+   "deps": 48,
+   "outdated": 34,
+   "vulnerable": 5,
+   "critical": 1,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:04Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "automeris-io/WebPlotDigitizer": {
+   "eco": "npm",
+   "deps": 25,
+   "outdated": 3,
+   "vulnerable": 23,
+   "critical": 2,
+   "high": 78,
+   "errors": 1,
+   "scannedAt": "2026-12-12T02:05Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "babel/babel": {
+   "eco": "npm",
+   "deps": 120,
+   "outdated": 14,
+   "vulnerable": 14,
+   "critical": 3,
+   "high": 11,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:05Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "bilalgursen/liquid-glass": {
+   "eco": "npm",
+   "deps": 18,
+   "outdated": 8,
+   "vulnerable": 1,
+   "critical": 0,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:05Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "BlockRunAI/ClawRouter": {
+   "eco": "npm",
+   "deps": 49,
+   "outdated": 19,
+   "vulnerable": 1,
+   "critical": 0,
+   "high": 0,
+   "errors": 2,
+   "scannedAt": "2026-12-12T02:05Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "buefy/buefy": {
+   "eco": "npm",
+   "deps": 58,
+   "outdated": 4,
+   "vulnerable": 1,
+   "critical": 0,
+   "high": 1,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:05Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "BytePioneer-AI/codex-host": {
+   "eco": "npm",
+   "deps": 173,
+   "outdated": 78,
+   "vulnerable": 39,
+   "critical": 2,
+   "high": 26,
+   "errors": 19,
+   "scannedAt": "2026-12-12T02:06Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "cartography-cncf/cartography": {
+   "eco": "pypi",
+   "deps": 72,
+   "outdated": 63,
+   "vulnerable": 10,
+   "critical": 2,
+   "high": 20,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:06Z",
+   "appVersion": "1.114.0",
+   "commit": null
+  },
+  "CodebuffAI/freebuff": {
+   "eco": "npm",
+   "deps": 80,
+   "outdated": 39,
+   "vulnerable": 6,
+   "critical": 1,
+   "high": 28,
+   "errors": 0,
+   "scannedAt": "2026-12-12T02:06Z",
+   "appVersion": "1.114.0",
+   "commit": null
   }
  }
 }
