@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.115.0 - 2026-12-12
+License allow-lists and groups in `--audit`.
+
+- `--allow-license LIST` (config `allow_license`) flags any dependency whose
+  license does not match the list; `--deny-license` still wins when both are
+  set. With an allow-list active, a dependency whose registry entry has no
+  license is flagged as `license unknown` (a data error, not silently passed).
+- Entries are SPDX ids (exact or SPDX-suffix: `GPL-3.0` matches `GPL-3.0-only`)
+  or named groups: `permissive`, `weak-copyleft`, `copyleft`. SPDX expressions
+  are parsed with `AND`/`OR`/`WITH` and parentheses: an allow-list must satisfy
+  every `AND` operand, while an `OR` needs one allowed branch. So
+  `(MIT OR Apache-2.0) AND Unicode-3.0` is not allowed by `MIT` alone, and
+  `MIT OR Apache-2.0` is. A deny-list stays conservative: a license reachable
+  through any branch is denied. Unparseable free text (e.g. PyPI's `MIT
+  License`) falls back to token matching.
+- A version the registry does not publish is flagged as `license unknown (not
+  published)` when an allow-list is active: the policy cannot verify it. The
+  incremental report key now includes the allow-list, so switching lists cannot
+  reuse a verdict computed under another policy.
+
 ## 1.114.0 - 2026-12-12
 Advisory hygiene: withdrawn advisories are dropped and severities are normalized.
 

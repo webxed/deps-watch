@@ -98,6 +98,8 @@ OPTIONS
                        network-bound: one metadata lookup per dependency
                        with --transitive: check the whole lockfile graph too
   --deny-license LIST  with --audit: flag licenses matching LIST (comma-separated)
+  --allow-license LIST with --audit: flag licenses NOT matching LIST
+                       (SPDX ids or groups: permissive, weak-copyleft, copyleft)
   --fail-on-audit      exit 4 when --audit reports any finding
   --production-only    report only production dependencies (alias --exclude-dev):
                        drop confirmed dev-only packages from the report and the
@@ -189,6 +191,7 @@ OPTION DEPENDENCIES
   --min-cvss N            needs --security or --audit
   --policy FILE           needs --security or --audit
   --deny-license LIST     needs --audit
+  --allow-license LIST    needs --audit
   --fail-on-audit         needs --audit
   --changed-files FILE    reported by json, markdown and github formats
   --metrics-label NAME    needs --metrics-file or --metrics-push
@@ -1967,6 +1970,7 @@ fn main() {
         "--state",
         "--state-ttl",
         "--deny-license",
+        "--allow-license",
         "--metrics-file",
         "--metrics-push",
         "--metrics-label",
@@ -2031,6 +2035,7 @@ fn main() {
     let mut adaptive_aging = false;
     let mut audit = false;
     let mut deny_license: Vec<String> = Vec::new();
+    let mut allow_license: Vec<String> = Vec::new();
     let mut metrics_file: Option<String> = None;
     let mut metrics_push: Option<String> = None;
     let mut metrics_label: Option<String> = None;
@@ -2070,6 +2075,17 @@ fn main() {
                         .collect();
                 }
                 None => eprintln!("hint: --deny-license expects a comma-separated list; ignoring"),
+            },
+            "--allow-license" => match next_value(&args, &mut i) {
+                Some(value) => {
+                    allow_license = value
+                        .split(',')
+                        .map(str::trim)
+                        .filter(|token| !token.is_empty())
+                        .map(String::from)
+                        .collect();
+                }
+                None => eprintln!("hint: --allow-license expects a comma-separated list; ignoring"),
             },
             "--transitive" => transitive = true,
             "--usage" => usage = true,
@@ -2357,6 +2373,16 @@ fn main() {
             .map(String::from)
             .collect();
     }
+    if allow_license.is_empty()
+        && let Some(list) = cfg.allow_license.clone()
+    {
+        allow_license = list
+            .split(',')
+            .map(str::trim)
+            .filter(|token| !token.is_empty())
+            .map(String::from)
+            .collect();
+    }
     if fail_on_severity.is_none() {
         fail_on_severity = cfg.fail_on_severity.clone();
     }
@@ -2406,6 +2432,9 @@ fn main() {
     }
     if !deny_license.is_empty() && !audit {
         eprintln!("hint: --deny-license has no effect without --audit");
+    }
+    if !allow_license.is_empty() && !audit {
+        eprintln!("hint: --allow-license has no effect without --audit");
     }
     if host_gap_ms.is_none() {
         host_gap_ms = cfg.host_gap_ms;
@@ -2617,6 +2646,7 @@ fn main() {
         production_only,
         respect_dependabot,
         deny_license: deny_license.clone(),
+        allow_license: allow_license.clone(),
         cancel: None,
         progress: None,
     };

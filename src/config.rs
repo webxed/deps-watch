@@ -7,6 +7,7 @@
 //! adaptive_aging = false
 //! max_major = 10
 //! deny_license = "GPL-3.0, AGPL-3.0"
+//! allow_license = "permissive, Apache-2.0"
 //! fail_on_severity = "high"
 //! fail_on_new = false
 //! fail_on_audit = false
@@ -43,6 +44,8 @@ pub struct Config {
     pub ecosystem_max_major: std::collections::BTreeMap<String, usize>,
     /// Comma-separated SPDX identifiers to deny in `--audit`.
     pub deny_license: Option<String>,
+    /// Comma-separated SPDX ids/groups to allow in `--audit` (deny still wins).
+    pub allow_license: Option<String>,
     /// Policy gate: fail when a finding is at/above this severity.
     pub fail_on_severity: Option<String>,
     /// Policy gate: fail when the baseline delta has new findings.
@@ -86,6 +89,7 @@ struct Raw {
     #[serde(default)]
     ecosystem_max_major: std::collections::BTreeMap<String, usize>,
     deny_license: Option<String>,
+    allow_license: Option<String>,
     fail_on_severity: Option<String>,
     fail_on_new: Option<bool>,
     fail_on_audit: Option<bool>,
@@ -124,6 +128,7 @@ impl Config {
             max_major: raw.max_major,
             ecosystem_max_major: raw.ecosystem_max_major,
             deny_license: raw.deny_license,
+            allow_license: raw.allow_license,
             fail_on_severity: raw.fail_on_severity,
             fail_on_new: raw.fail_on_new,
             fail_on_audit: raw.fail_on_audit,
@@ -161,7 +166,7 @@ mod tests {
     #[test]
     fn parses_known_fields() {
         let cfg = Config::parse(
-           "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nfail_on_severity = \"high\"\nfail_on_new = true\nfail_on_audit = false\nfail_on_unknown = true\nsla = \"critical=1,high=10\"\nfail_on_sla = true\nmin_cvss = 7.0\npolicy = \"p.toml\"\nhost_gap_ms = 50\nno_discover_mirrors = true\nno_proxy = \"nexus.corp,10.0.0.0/8\"\nresolve = [\"nexus.corp:443:10.0.0.5\"]\n[ecosystem_max_major]\ncargo = 2\nnpm = 5\n",
+           "waivers = \"w.toml\"\nformat = \"sarif\"\nmax_age_days = 30\nadaptive_aging = true\nmax_major = 10\ndeny_license = \"GPL-3.0\"\nallow_license = \"permissive\"\nfail_on_severity = \"high\"\nfail_on_new = true\nfail_on_audit = false\nfail_on_unknown = true\nsla = \"critical=1,high=10\"\nfail_on_sla = true\nmin_cvss = 7.0\npolicy = \"p.toml\"\nhost_gap_ms = 50\nno_discover_mirrors = true\nno_proxy = \"nexus.corp,10.0.0.0/8\"\nresolve = [\"nexus.corp:443:10.0.0.5\"]\n[ecosystem_max_major]\ncargo = 2\nnpm = 5\n",
         )
         .unwrap();
         assert_eq!(cfg.waivers.as_deref(), Some("w.toml"));
@@ -172,6 +177,7 @@ mod tests {
         assert_eq!(cfg.ecosystem_max_major.get("cargo"), Some(&2));
         assert_eq!(cfg.ecosystem_max_major.get("npm"), Some(&5));
         assert_eq!(cfg.deny_license.as_deref(), Some("GPL-3.0"));
+        assert_eq!(cfg.allow_license.as_deref(), Some("permissive"));
         assert_eq!(cfg.fail_on_severity.as_deref(), Some("high"));
         assert_eq!(cfg.fail_on_new, Some(true));
         assert_eq!(cfg.fail_on_audit, Some(false));

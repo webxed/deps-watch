@@ -575,7 +575,7 @@ deps-watch
 | `--fail-on-new` | `--baseline` | It gates new findings in the delta |
 | `--max-age-days`, `--adaptive-aging` | `--state` or `--incremental` | Aging needs stored finding history |
 | `--sla`, `--fail-on-sla` | `--state` (and `--security`/`--audit`) | Deadlines are measured from `first_seen` |
-| `--deny-license`, `--fail-on-audit` | `--audit` | License findings come from the audit |
+| `--deny-license`, `--allow-license`, `--fail-on-audit` | `--audit` | License findings come from the audit |
 | `--changed-files` | `--json`, `--format markdown` or `--format github` | Other formats do not show it |
 | `--metrics-label`, `--metrics-format` | `--metrics-file` or `--metrics-push` | They configure a metrics sink |
 | `--metadata-only` | `--record` | It changes what the recording stores |
@@ -663,7 +663,8 @@ npm = 5
 | `--changelogs` | Fetch changelogs for outdated dependencies (JSON output only) |
 | `--security` | Check OSV.dev advisories for the current versions |
 | `--audit` | Consolidated audit: advisories, unmaintained/yanked/deprecated deps, licenses (implies `--security`; add `--transitive` for the lockfile graph) |
-| `--deny-license LIST` | With `--audit`: flag licenses matching the comma-separated SPDX ids |
+| `--deny-license LIST` | With `--audit`: flag licenses matching the comma-separated SPDX ids (a license on any `OR` branch is denied) |
+| `--allow-license LIST` | With `--audit`: flag licenses *not* matching the list (SPDX ids or groups `permissive`, `weak-copyleft`, `copyleft`). SPDX expressions are evaluated (`AND` requires every operand, `OR` one branch), and an unknown or unpublished license is flagged when an allow-list is set |
 | `--fail-on-audit` | Exit 4 when `--audit` reports any finding |
 | `--metrics-file FILE` | Write a Prometheus text exposition file (node_exporter textfile collector) |
 | `--metrics-push URL` | POST the exposition to a Pushgateway / VictoriaMetrics URL |

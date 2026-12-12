@@ -527,7 +527,8 @@ npm = 5
 | `--changelogs` | Подтянуть ченджлоги для устаревших зависимостей (только JSON-вывод) |
 | `--security` | Проверить уязвимости OSV.dev для текущих версий |
 | `--audit` | Сводный аудит: advisories, unmaintained/yanked/deprecated, лицензии (включает `--security`; `--transitive` — по всему графу) |
-| `--deny-license LIST` | С `--audit`: помечать лицензии по списку SPDX-идентификаторов через запятую |
+| `--deny-license LIST` | С `--audit`: помечать лицензии по списку SPDX-идентификаторов через запятую (лицензия в любой ветви `OR` считается запрещённой) |
+| `--allow-license LIST` | С `--audit`: помечать лицензии, НЕ входящие в список (SPDX-ids или группы `permissive`, `weak-copyleft`, `copyleft`). SPDX-выражения разбираются (`AND` требует все операнды, `OR` — одну ветвь), а неизвестная или неопубликованная лицензия помечается при allow-списке |
 | `--fail-on-audit` | Выход 4, если `--audit` нашёл хоть что-то |
 | `--metrics-file FILE` | Записать Prometheus-exposition файл (textfile collector) |
 | `--metrics-push URL` | POST exposition в Pushgateway / VictoriaMetrics |

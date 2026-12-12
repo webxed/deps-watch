@@ -412,19 +412,16 @@ fn collect_go_sums(files: &[PathBuf]) -> LockMap {
 // ---- manifest parsers -----------------------------------------------------
 
 /// Pick the locked version that satisfies the manifest requirement `req` (a
-/// semver range). Falls back to the first locked version when the range cannot
-/// be parsed or nothing matches.
+/// semver range). Returns `None` when no locked version matches, so a stale
+/// requirement is not silently reported as some other version.
 fn resolve_locked(versions: &[String], req: &str) -> Option<String> {
-    if let Ok(range) = semver::VersionReq::parse(req)
-        && let Some(v) = versions.iter().find(|v| {
-            semver::Version::parse(v)
-                .map(|ver| range.matches(&ver))
-                .unwrap_or(false)
-        })
-    {
-        return Some(v.clone());
-    }
-    versions.first().cloned()
+    let range = semver::VersionReq::parse(req).ok()?;
+    versions.iter().find_map(|v| {
+        semver::Version::parse(v)
+            .ok()
+            .filter(|ver| range.matches(ver))
+            .map(|_| v.clone())
+    })
 }
 
 fn cargo_deps(f: &Path, locks: &CargoLockMap) -> Vec<Dep> {
@@ -452,6 +449,21 @@ fn cargo_deps(f: &Path, locks: &CargoLockMap) -> Vec<Dep> {
         .and_then(|x| x.as_table())
     {
         sections.push((Some(false), t.clone()));
+    }
+    // `[target.'cfg(...)'.dependencies]` and its dev/build siblings are real
+    // dependencies too; their role matches the root sections.
+    if let Some(targets) = v.get("target").and_then(|x| x.as_table()) {
+        for target in targets.values() {
+            for (key, dev) in [
+                ("dependencies", Some(false)),
+                ("dev-dependencies", Some(true)),
+                ("build-dependencies", None),
+            ] {
+                if let Some(t) = target.get(key).and_then(|x| x.as_table()) {
+                    sections.push((dev, t.clone()));
+                }
+            }
+        }
     }
     for (dev, sec) in sections {
         for (name, spec) in sec {
@@ -2231,6 +2243,44 @@ mod tests {
         let serde = deps.iter().find(|d| d.name == "serde").unwrap();
         assert_eq!(serde.alias, None);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn cargo_target_dependencies_are_scanned() {
+        let dir =
+            std::env::temp_dir().join(format!("deps-watch-cargo-target-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let p = dir.join("Cargo.toml");
+        std::fs::write(
+            &p,
+            "[package]\nname = \"x\"\nversion = \"0.1.0\"\n\n[target.'cfg(unix)'.dependencies]\nlibc = \"0.2\"\n\n[target.'cfg(windows)'.build-dependencies]\ncc = \"1.0\"\n",
+        )
+        .unwrap();
+        let mut locks = CargoLockMap::new();
+        locks.insert(
+            dir.join("Cargo.lock"),
+            HashMap::from([
+                ("libc".to_string(), vec!["0.2.155".to_string()]),
+                ("cc".to_string(), vec!["1.0.90".to_string()]),
+            ]),
+        );
+        let deps = cargo_deps(&p, &locks);
+
+        let libc = deps.iter().find(|d| d.name == "libc").expect("libc");
+        assert_eq!(libc.current, "0.2.155");
+        assert_eq!(libc.dev, Some(false));
+
+        let cc = deps.iter().find(|d| d.name == "cc").expect("cc");
+        assert_eq!(cc.dev, None, "build dependencies have no dev signal");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn resolve_locked_skips_unmatched_requirements() {
+        let versions = vec!["1.0.0".to_string(), "2.5.0".to_string()];
+        assert_eq!(resolve_locked(&versions, "2").as_deref(), Some("2.5.0"));
+        // A stale requirement must not fall back to an arbitrary locked version.
+        assert_eq!(resolve_locked(&versions, "9"), None);
     }
 
     #[test]

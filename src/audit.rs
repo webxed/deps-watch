@@ -122,25 +122,239 @@ fn is_unmaintained(vuln: &Vuln) -> bool {
         .any(|marker| summary.contains(marker))
 }
 
-/// True when `license` (an SPDX expression) contains a denied identifier.
-///
-/// Tokens are compared exactly or by SPDX suffix (`GPL-3.0` also denies
-/// `GPL-3.0-only`), so `MIT OR Apache-2.0` matches `MIT`.
-fn license_denied(license: &str, denied: &str) -> bool {
-    let denied = denied.trim().to_ascii_lowercase();
-    if denied.is_empty() {
+/// A parsed SPDX license expression: identifiers with optional `WITH`
+/// exceptions, joined by `AND`/`OR` and grouped with parentheses.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Spdx {
+    Id(String),
+    And(Box<Spdx>, Box<Spdx>),
+    Or(Box<Spdx>, Box<Spdx>),
+}
+
+/// Split an SPDX expression into identifiers, parentheses and operators.
+fn spdx_tokens(text: &str) -> Vec<&str> {
+    let mut tokens = Vec::new();
+    let mut start: Option<usize> = None;
+    for (i, ch) in text.char_indices() {
+        if ch == '(' || ch == ')' {
+            if let Some(s) = start.take() {
+                tokens.push(&text[s..i]);
+            }
+            tokens.push(&text[i..i + 1]);
+        } else if ch.is_ascii_alphanumeric() || matches!(ch, '-' | '.' | '+') {
+            start.get_or_insert(i);
+        } else if let Some(s) = start.take() {
+            tokens.push(&text[s..i]);
+        }
+    }
+    if let Some(s) = start {
+        tokens.push(&text[s..]);
+    }
+    tokens
+}
+
+fn is_spdx_operator(token: &str) -> bool {
+    ["AND", "OR", "WITH"]
+        .iter()
+        .any(|op| token.eq_ignore_ascii_case(op))
+}
+
+/// Recursive-descent parser: `OR` binds loosest, then `AND`, then `WITH`,
+/// and parentheses override the precedence.
+struct SpdxParser<'a> {
+    tokens: Vec<&'a str>,
+    pos: usize,
+}
+
+impl<'a> SpdxParser<'a> {
+    fn peek(&self) -> Option<&'a str> {
+        self.tokens.get(self.pos).copied()
+    }
+
+    fn bump(&mut self) -> Option<&'a str> {
+        let token = self.peek()?;
+        self.pos += 1;
+        Some(token)
+    }
+
+    fn eat(&mut self, word: &str) -> bool {
+        if self.peek().is_some_and(|t| t.eq_ignore_ascii_case(word)) {
+            self.pos += 1;
+            true
+        } else {
+            false
+        }
+    }
+
+    fn parse_or(&mut self) -> Option<Spdx> {
+        let mut left = self.parse_and()?;
+        while self.eat("OR") {
+            left = Spdx::Or(Box::new(left), Box::new(self.parse_and()?));
+        }
+        Some(left)
+    }
+
+    fn parse_and(&mut self) -> Option<Spdx> {
+        let mut left = self.parse_with()?;
+        while self.eat("AND") {
+            left = Spdx::And(Box::new(left), Box::new(self.parse_with()?));
+        }
+        Some(left)
+    }
+
+    fn parse_with(&mut self) -> Option<Spdx> {
+        let base = self.parse_primary()?;
+        // `ID WITH exception`: the exception narrows the id, so the id is what
+        // the policy decides. A parenthesised expression is already complete.
+        if self.eat("WITH") {
+            let Spdx::Id(id) = base else {
+                return None;
+            };
+            let exception = self.bump()?;
+            if is_spdx_operator(exception) {
+                return None;
+            }
+            return Some(Spdx::Id(id));
+        }
+        Some(base)
+    }
+
+    fn parse_primary(&mut self) -> Option<Spdx> {
+        match self.bump()? {
+            "(" => {
+                let expr = self.parse_or()?;
+                if self.bump()? != ")" {
+                    return None;
+                }
+                Some(expr)
+            }
+            token if !is_spdx_operator(token) => Some(Spdx::Id(token.to_string())),
+            _ => None,
+        }
+    }
+}
+
+/// Parse a registry license string as an SPDX expression. Unparseable strings
+/// (for example PyPI free text like `MIT License`) return `None` and fall back
+/// to token matching.
+fn parse_spdx(text: &str) -> Option<Spdx> {
+    let tokens = spdx_tokens(text);
+    if tokens.is_empty() {
+        return None;
+    }
+    let len = tokens.len();
+    let mut parser = SpdxParser { tokens, pos: 0 };
+    let expr = parser.parse_or()?;
+    (parser.pos == len).then_some(expr)
+}
+
+/// Named license groups accepted in `--allow-license` / `--deny-license`.
+const LICENSE_GROUPS: &[(&str, &[&str])] = &[
+    (
+        "permissive",
+        &[
+            "MIT",
+            "Apache-2.0",
+            "BSD-2-Clause",
+            "BSD-3-Clause",
+            "ISC",
+            "Zlib",
+            "CC0-1.0",
+            "Unlicense",
+            "0BSD",
+        ],
+    ),
+    (
+        "weak-copyleft",
+        &["LGPL-2.1", "LGPL-3.0", "MPL-2.0", "EPL-2.0"],
+    ),
+    (
+        "copyleft",
+        &[
+            "GPL-2.0", "GPL-3.0", "AGPL-3.0", "LGPL-2.1", "LGPL-3.0", "MPL-2.0", "EPL-2.0",
+        ],
+    ),
+];
+
+/// True when the expression can be satisfied using only allowed licenses:
+/// every `AND` operand must be allowed, an `OR` needs one allowed branch.
+fn spdx_allowed(expr: &Spdx, allow: &[&str]) -> bool {
+    match expr {
+        Spdx::Id(id) => allow.iter().any(|entry| id_matches(id, entry)),
+        Spdx::And(a, b) => spdx_allowed(a, allow) && spdx_allowed(b, allow),
+        Spdx::Or(a, b) => spdx_allowed(a, allow) || spdx_allowed(b, allow),
+    }
+}
+
+/// True when any identifier reachable through the expression matches a denied
+/// entry. A deny list is conservative: an id on any branch is denied.
+fn spdx_denied(expr: &Spdx, deny: &[&str]) -> bool {
+    match expr {
+        Spdx::Id(id) => deny.iter().any(|entry| id_matches(id, entry)),
+        Spdx::And(a, b) | Spdx::Or(a, b) => spdx_denied(a, deny) || spdx_denied(b, deny),
+    }
+}
+
+/// Compare one SPDX identifier with a policy entry: a group name or an id.
+fn id_matches(id: &str, entry: &str) -> bool {
+    let entry = entry.trim();
+    if entry.is_empty() {
         return false;
     }
+    if let Some((_, ids)) = LICENSE_GROUPS
+        .iter()
+        .find(|(name, _)| name.eq_ignore_ascii_case(entry))
+    {
+        return ids.iter().any(|group_id| spdx_id_eq(id, group_id));
+    }
+    spdx_id_eq(id, entry)
+}
+
+/// Exact or SPDX-suffix match: `GPL-3.0` matches `GPL-3.0-only` and
+/// `GPL-3.0-or-later`; a trailing `+` is treated as the base id.
+fn spdx_id_eq(id: &str, entry: &str) -> bool {
+    let id = id.trim().to_ascii_lowercase();
+    let entry = entry.trim().to_ascii_lowercase();
+    let base = entry.strip_suffix('+').unwrap_or(&entry);
+    !base.is_empty()
+        && (id == base
+            || id
+                .strip_prefix(base)
+                .is_some_and(|rest| rest.starts_with('-')))
+}
+
+/// Legacy fallback for unparseable license strings: any matching token counts.
+fn text_matches_entry(license: &str, entry: &str) -> bool {
     license
-        .to_ascii_lowercase()
         .split(|c: char| !(c.is_ascii_alphanumeric() || matches!(c, '-' | '.' | '+')))
         .filter(|token| !token.is_empty())
-        .any(|token| {
-            token == denied
-                || token
-                    .strip_prefix(denied.as_str())
-                    .is_some_and(|rest| rest.starts_with('-'))
-        })
+        .any(|token| id_matches(token, entry))
+}
+
+/// True when `license` is allowed by the `allow` list.
+fn expression_allowed(license: &str, allow: &[&str]) -> bool {
+    match parse_spdx(license) {
+        Some(expr) => spdx_allowed(&expr, allow),
+        None => allow.iter().any(|entry| text_matches_entry(license, entry)),
+    }
+}
+
+/// True when `license` matches any denied entry.
+fn expression_denied(license: &str, deny: &[&str]) -> bool {
+    match parse_spdx(license) {
+        Some(expr) => spdx_denied(&expr, deny),
+        None => deny.iter().any(|entry| text_matches_entry(license, entry)),
+    }
+}
+
+#[cfg(test)]
+fn license_denied(license: &str, denied: &str) -> bool {
+    expression_denied(license, &[denied])
+}
+
+#[cfg(test)]
+fn license_matches_entry(license: &str, entry: &str) -> bool {
+    expression_allowed(license, &[entry])
 }
 
 /// Accept only concrete versions. A requirement (`^1.2`, `~> 7.1`) or a range
@@ -339,6 +553,7 @@ pub fn run(
     targets: &[Target],
     security: &[SecurityFinding],
     deny_license: &[String],
+    allow_license: &[String],
     timeout_secs: Option<u64>,
     deadline: Option<Instant>,
 ) -> Report {
@@ -350,6 +565,10 @@ pub fn run(
     if !targets.is_empty() {
         let workers = worker_count(targets.len());
         let targets_ref = &targets;
+        let deny_entries: Vec<&str> = deny_license.iter().map(String::as_str).collect();
+        let allow_entries: Vec<&str> = allow_license.iter().map(String::as_str).collect();
+        let deny_ref = &deny_entries;
+        let allow_ref = &allow_entries;
         let slots: Vec<Slot> = (0..workers)
             .map(|_| std::sync::Mutex::new((Vec::new(), Vec::new(), 0, false)))
             .collect();
@@ -375,21 +594,50 @@ pub fn run(
                         let indirect = target.indirect;
                         match fetch_meta(ecosystem, name, version) {
                             Ok(Some(meta)) => {
-                                if let Some(text) = &meta.license
-                                    && deny_license
-                                        .iter()
-                                        .any(|denied| license_denied(text, denied))
-                                {
-                                    found.push(Finding {
-                                        ecosystem,
-                                        name: name.clone(),
-                                        version: version.clone(),
-                                        kind: Kind::License,
-                                        id: None,
-                                        detail: format!("license `{text}` is denied"),
-                                        severity: None,
-                                        indirect,
-                                    });
+                                match &meta.license {
+                                    Some(text) => {
+                                        let denied = !deny_ref.is_empty()
+                                            && expression_denied(text, deny_ref);
+                                        let allowed = allow_ref.is_empty()
+                                            || expression_allowed(text, allow_ref);
+                                        if denied {
+                                            found.push(Finding {
+                                                ecosystem,
+                                                name: name.clone(),
+                                                version: version.clone(),
+                                                kind: Kind::License,
+                                                id: None,
+                                                detail: format!("license `{text}` is denied"),
+                                                severity: None,
+                                                indirect,
+                                            });
+                                        } else if !allowed {
+                                            found.push(Finding {
+                                                ecosystem,
+                                                name: name.clone(),
+                                                version: version.clone(),
+                                                kind: Kind::License,
+                                                id: None,
+                                                detail: format!("license `{text}` is not allowed"),
+                                                severity: None,
+                                                indirect,
+                                            });
+                                        }
+                                    }
+                                    // With an allow-list, an unknown license cannot be allowed.
+                                    None if !allow_ref.is_empty() => {
+                                        found.push(Finding {
+                                            ecosystem,
+                                            name: name.clone(),
+                                            version: version.clone(),
+                                            kind: Kind::License,
+                                            id: None,
+                                            detail: "license unknown".to_string(),
+                                            severity: None,
+                                            indirect,
+                                        });
+                                    }
+                                    None => {}
                                 }
                                 if meta.yanked {
                                     found.push(Finding {
@@ -423,13 +671,29 @@ pub fn run(
                                     indirect,
                                 });
                             }
-                            Ok(None) => licenses.push(License {
-                                ecosystem,
-                                name: name.clone(),
-                                version: version.clone(),
-                                license: None,
-                                indirect,
-                            }),
+                            Ok(None) => {
+                                licenses.push(License {
+                                    ecosystem,
+                                    name: name.clone(),
+                                    version: version.clone(),
+                                    license: None,
+                                    indirect,
+                                });
+                                // An allow-list cannot verify a version the
+                                // registry does not publish.
+                                if !allow_ref.is_empty() {
+                                    found.push(Finding {
+                                        ecosystem,
+                                        name: name.clone(),
+                                        version: version.clone(),
+                                        kind: Kind::License,
+                                        id: None,
+                                        detail: "license unknown (not published)".to_string(),
+                                        severity: None,
+                                        indirect,
+                                    });
+                                }
+                            }
                             Err(_) => worker_errors += 1,
                         }
                     }
@@ -644,6 +908,78 @@ mod tests {
         assert!(license_denied("GPL-3.0-only", "GPL-3.0"));
         assert!(!license_denied("MIT OR Apache-2.0", "GPL-3.0"));
         assert!(!license_denied("MIT", ""));
+    }
+
+    #[test]
+    fn license_entries_match_ids_and_groups() {
+        // SPDX id, case-insensitive.
+        assert!(license_matches_entry("MIT OR Apache-2.0", "mit"));
+        // Named groups.
+        assert!(license_matches_entry("Apache-2.0", "permissive"));
+        assert!(!license_matches_entry("GPL-3.0-only", "permissive"));
+        assert!(license_matches_entry("GPL-3.0-only", "copyleft"));
+        assert!(license_matches_entry("MPL-2.0", "weak-copyleft"));
+        assert!(!license_matches_entry("MIT", "copyleft"));
+        // Empty entry never matches.
+        assert!(!license_matches_entry("MIT", "  "));
+    }
+
+    #[test]
+    fn allow_list_requires_every_and_operand() {
+        // `AND` needs all operands to be allowed; `OR` needs one branch.
+        assert!(!license_matches_entry(
+            "(MIT OR Apache-2.0) AND Unicode-3.0",
+            "MIT"
+        ));
+        // Allowing only the second operand still leaves the first unsatisfied.
+        assert!(!license_matches_entry(
+            "(MIT OR Apache-2.0) AND Unicode-3.0",
+            "Unicode-3.0"
+        ));
+        // `permissive` covers the first operand but not Unicode-3.0.
+        assert!(!license_matches_entry(
+            "(MIT OR Apache-2.0) AND Unicode-3.0",
+            "permissive"
+        ));
+        // `AND` binds tighter than `OR`.
+        assert!(license_matches_entry(
+            "MIT OR Apache-2.0 AND GPL-3.0",
+            "MIT"
+        ));
+        assert!(!license_matches_entry(
+            "MIT OR Apache-2.0 AND GPL-3.0",
+            "Apache-2.0"
+        ));
+    }
+
+    #[test]
+    fn with_exception_evaluates_the_base_license() {
+        assert!(license_matches_entry(
+            "GPL-2.0-only WITH Classpath-exception-2.0",
+            "GPL-2.0"
+        ));
+        assert!(license_matches_entry(
+            "GPL-2.0-only WITH Classpath-exception-2.0",
+            "copyleft"
+        ));
+        assert!(!license_matches_entry(
+            "GPL-2.0-only WITH Classpath-exception-2.0",
+            "permissive"
+        ));
+    }
+
+    #[test]
+    fn unparseable_licenses_fall_back_to_token_matching() {
+        // PyPI-style free text is not SPDX: tokens still decide.
+        assert!(license_matches_entry("MIT License", "MIT"));
+        assert!(license_denied("Some Custom License", "Custom"));
+    }
+
+    #[test]
+    fn denial_is_conservative_across_or_branches() {
+        assert!(license_denied("MIT OR GPL-3.0", "GPL-3.0"));
+        assert!(license_denied("MIT AND GPL-3.0", "GPL-3.0"));
+        assert!(!license_denied("MIT AND Apache-2.0", "GPL-3.0"));
     }
 
     #[test]

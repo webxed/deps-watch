@@ -152,7 +152,7 @@ pub fn now_secs() -> u64 {
 /// Options that change what a report contains (and so invalidate a cached one).
 pub fn options_signature(opts: &scan::Options) -> String {
     format!(
-        "v{}-{}{}{}{}{}{}{}|d:{}|p:{}|s:{}",
+        "v{}-{}{}{}{}{}{}{}|a:{}|d:{}|p:{}|s:{}",
         env!("CARGO_PKG_VERSION"),
         if opts.security { "s" } else { "-" },
         if opts.transitive { "t" } else { "-" },
@@ -161,6 +161,7 @@ pub fn options_signature(opts: &scan::Options) -> String {
         if opts.audit { "a" } else { "-" },
         if opts.production_only { "P" } else { "-" },
         if opts.respect_dependabot { "D" } else { "-" },
+        opts.allow_license.join(","),
         opts.deny_license.join(","),
         crate::http::proxy_signature(),
         crate::registry::source_signature(),
@@ -760,6 +761,15 @@ mod tests {
         assert_ne!(base, audit);
         assert_ne!(security, audit);
         assert_ne!(usage, audit);
+
+        // The allow-list changes audit findings, so it must change the key too.
+        let allow = options_signature(&Options {
+            audit: true,
+            allow_license: vec!["permissive".to_string()],
+            ..Options::default()
+        });
+        assert_ne!(base, allow);
+        assert_ne!(audit, allow);
     }
 
     #[test]

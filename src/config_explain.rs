@@ -134,6 +134,18 @@ pub fn rows(cfg: &Config) -> Vec<Row> {
         },
     });
     rows.push(Row {
+        key: "allow_license",
+        value: cfg
+            .allow_license
+            .clone()
+            .unwrap_or_else(|| "(none)".to_string()),
+        source: if cfg.allow_license.is_some() {
+            "config"
+        } else {
+            "default"
+        },
+    });
+    rows.push(Row {
         key: "fail_on_severity",
         value: cfg
             .fail_on_severity

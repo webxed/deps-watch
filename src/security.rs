@@ -85,9 +85,13 @@ fn fixed_version(v: &Value) -> Option<String> {
     })
 }
 
+fn is_withdrawn(v: &Value) -> bool {
+    v.get("withdrawn").and_then(|x| x.as_str()).is_some()
+}
+
 fn parse_vuln(v: &Value) -> Option<Vuln> {
     // A withdrawn advisory is no longer valid; never report it.
-    if v.get("withdrawn").and_then(|x| x.as_str()).is_some() {
+    if is_withdrawn(v) {
         return None;
     }
     let id = v.get("id")?.as_str()?.to_string();
@@ -176,21 +180,25 @@ pub fn normalize_severity(raw: Option<&str>, cvss: Option<f64>) -> Option<&'stat
 /// Resolve one advisory from a revalidated body and an optional cached derived
 /// view.
 ///
-/// Returns the advisory and whether it came from the derived view. A derived
-/// value that no longer deserialises (corrupted, or written by an older model)
-/// is ignored so the raw body is parsed instead: only a body that cannot be
-/// parsed at all is an error.
-fn resolve_vuln(body: &str, derived: Option<String>) -> Result<(Vuln, bool), String> {
+/// Returns the advisory (or `None` for a withdrawn one) and whether it came
+/// from the derived view. A derived value that no longer deserialises
+/// (corrupted, or written by an older model) is ignored so the raw body is
+/// parsed instead: only a body that cannot be parsed at all is an error.
+fn resolve_vuln(body: &str, derived: Option<String>) -> Result<(Option<Vuln>, bool), String> {
     if let Some(json) = derived
         && let Ok(vuln) = serde_json::from_str::<Vuln>(&json)
     {
         crate::metrics::note_structural_cache_hit();
-        return Ok((vuln, true));
+        return Ok((Some(vuln), true));
     }
-    let vuln = serde_json::from_str::<Value>(body)
-        .map_err(|e| format!("json: {e}"))
-        .and_then(|v| parse_vuln(&v).ok_or_else(|| "bad shape".to_string()))?;
-    Ok((vuln, false))
+    let value = serde_json::from_str::<Value>(body).map_err(|e| format!("json: {e}"))?;
+    // Withdrawn is a valid answer with nothing to report, not a bad payload.
+    if is_withdrawn(&value) {
+        return Ok((None, false));
+    }
+    parse_vuln(&value)
+        .map(|vuln| (Some(vuln), false))
+        .ok_or_else(|| "bad shape".to_string())
 }
 
 /// Per-target result of a batched OSV lookup.
@@ -388,7 +396,7 @@ pub fn query_many(
             }
         }
     }
-    let mut details: HashMap<String, Result<Vuln, String>> = HashMap::new();
+    let mut details: HashMap<String, Result<Option<Vuln>, String>> = HashMap::new();
     let mut deadline_hit = false;
     for id in &unique {
         if past(deadline) {
@@ -406,7 +414,10 @@ pub fn query_many(
                     Ok((vuln, from_derived)) => {
                         // Re-parse and re-store when the derived view was absent
                         // or unusable, so a corrupted entry heals itself.
-                        if !from_derived && let Ok(json) = serde_json::to_string(&vuln) {
+                        if !from_derived
+                            && let Some(vuln) = &vuln
+                            && let Ok(json) = serde_json::to_string(vuln)
+                        {
                             crate::http_cache::remember_derived(&key, OSV_VULN_SHAPE, json);
                         }
                         Ok(vuln)
@@ -428,7 +439,10 @@ pub fn query_many(
         let mut error: Option<String> = None;
         for id in &ids[i] {
             match details.get(id) {
-                Some(Ok(v)) => vulns.push(v.clone()),
+                Some(Ok(Some(v))) => vulns.push(v.clone()),
+                // Withdrawn: the lookup succeeded, there is simply nothing to
+                // report. Keep the other advisories for this package.
+                Some(Ok(None)) => {}
                 Some(Err(e)) => {
                     error = Some(e.clone());
                     break;
@@ -538,6 +552,7 @@ mod tests {
         // Corrupted derived view: parse the body instead of failing.
         let (vuln, from_derived) = resolve_vuln(&body, Some("not json".to_string())).unwrap();
         assert!(!from_derived);
+        let vuln = vuln.expect("live advisory");
         assert_eq!(vuln.id, "GHSA-b");
         assert_eq!(vuln.summary, "from body");
 
@@ -545,12 +560,20 @@ mod tests {
         let derived = serde_json::to_string(&vuln).unwrap();
         let (again, from_derived) = resolve_vuln("ignored", Some(derived)).unwrap();
         assert!(from_derived);
-        assert_eq!(again.id, "GHSA-b");
+        assert_eq!(again.expect("live advisory").id, "GHSA-b");
 
         // No derived view: parse the body.
         let (plain, from_derived) = resolve_vuln(&body, None).unwrap();
         assert!(!from_derived);
-        assert_eq!(plain.id, "GHSA-b");
+        assert_eq!(plain.expect("live advisory").id, "GHSA-b");
+
+        // A withdrawn advisory is a successful lookup with nothing to report.
+        let withdrawn = serde_json::json!({
+            "id": "GHSA-w",
+            "withdrawn": "2024-01-01T00:00:00Z"
+        })
+        .to_string();
+        assert!(resolve_vuln(&withdrawn, None).unwrap().0.is_none());
 
         // Neither usable: an error.
         assert!(resolve_vuln("not json", Some("also not json".to_string())).is_err());

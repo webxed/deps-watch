@@ -41,6 +41,8 @@ pub struct Options {
     pub respect_dependabot: bool,
     /// License identifiers to deny in the audit (`--deny-license`).
     pub deny_license: Vec<String>,
+    /// License allow-list (`--allow-license`): anything not matching is flagged.
+    pub allow_license: Vec<String>,
     /// Per-request network timeout for this scan only (`None` = process default).
     /// Applied per worker thread, so concurrent scans never share it.
     pub timeout_secs: Option<u64>,
@@ -867,6 +869,7 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             &targets,
             &security_findings,
             &opts.deny_license,
+            &opts.allow_license,
             opts.timeout_secs,
             opts.deadline,
         );

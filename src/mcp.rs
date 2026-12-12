@@ -375,6 +375,7 @@ fn handle_request_with(
                         "include_usage": { "type": "boolean", "description": "Report source references per dependency (where it is imported/used); deps with zero references are flagged unused" },
                         "include_audit": { "type": "boolean", "description": "Consolidated audit: advisories, yanked/deprecated versions, licenses (implies include_security; metadata for cargo, npm, pypi)" },
                         "deny_license": { "type": "string", "description": "With include_audit: comma-separated SPDX identifiers whose use is flagged" },
+                        "allow_license": { "type": "string", "description": "With include_audit: comma-separated SPDX identifiers or groups (permissive, weak-copyleft, copyleft); licenses not matching the list are flagged, and so is an unknown license" },
                         "timeout_secs": { "type": "integer", "description": "Per-request network timeout in seconds for this call only (default 20)" },
                         "max_time_secs": { "type": "integer", "description": "Soft overall deadline in seconds: checked between work items, an in-flight request is not interrupted; truncated scans report timed_out" },
                         "waivers": { "type": "string", "description": "Path to a waivers TOML file; active waivers are suppressed from the delta and reported" },
@@ -867,8 +868,17 @@ fn scan_options_from_args(
                 .collect()
         })
         .unwrap_or_default();
-    // Per-call timeout: applied to this scan's worker threads only, so concurrent
-    // calls never overwrite each other's network settings.
+    let allow_license: Vec<String> = args
+        .get("allow_license")
+        .and_then(|x| x.as_str())
+        .map(|list| {
+            list.split(',')
+                .map(str::trim)
+                .filter(|token| !token.is_empty())
+                .map(String::from)
+                .collect()
+        })
+        .unwrap_or_default();
     let timeout_secs = args.get("timeout_secs").and_then(|x| x.as_u64());
     let deadline = args
         .get("max_time_secs")
@@ -892,6 +902,7 @@ fn scan_options_from_args(
         production_only: flag("production_only"),
         respect_dependabot: flag("respect_dependabot"),
         deny_license,
+        allow_license,
         cancel: control.map(|c| Arc::clone(&c.cancel)),
         progress: control.and_then(|c| {
             progress_token
