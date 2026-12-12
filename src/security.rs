@@ -129,6 +129,7 @@ fn parse_vuln(v: &Value) -> Option<Vuln> {
         fixed: fixed_version(v),
         published,
         cvss,
+        epss: None,
     })
 }
 
@@ -223,7 +224,7 @@ fn past(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
 }
 
-pub(crate) fn canonical_key_of(v: &Vuln) -> String {
+pub fn canonical_key_of(v: &Vuln) -> String {
     for a in &v.aliases {
         if a.starts_with("RUSTSEC-") || a.starts_with("CVE-") {
             return a.clone();
@@ -680,6 +681,7 @@ mod tests {
             fixed: None,
             published: None,
             cvss: None,
+            epss: None,
         };
         assert_eq!(canonical_key_of(&v), "CVE-2020-1");
     }
@@ -694,6 +696,7 @@ mod tests {
             fixed: None,
             published: None,
             cvss: None,
+            epss: None,
         };
         let b = Vuln {
             id: "GHSA-a".into(),
@@ -703,6 +706,7 @@ mod tests {
             fixed: None,
             published: None,
             cvss: None,
+            epss: None,
         };
         let c = Vuln {
             id: "GHSA-c".into(),
@@ -712,6 +716,7 @@ mod tests {
             fixed: None,
             published: None,
             cvss: None,
+            epss: None,
         };
         let out = dedupe(vec![a, b, c]);
         let ids: Vec<&str> = out.iter().map(|v| v.id.as_str()).collect();

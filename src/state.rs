@@ -152,7 +152,7 @@ pub fn now_secs() -> u64 {
 /// Options that change what a report contains (and so invalidate a cached one).
 pub fn options_signature(opts: &scan::Options) -> String {
     format!(
-        "v{}-{}{}{}{}{}{}{}|a:{}|d:{}|p:{}|s:{}",
+        "v{}-{}{}{}{}{}{}{}{}|a:{}|d:{}|p:{}|s:{}",
         env!("CARGO_PKG_VERSION"),
         if opts.security { "s" } else { "-" },
         if opts.transitive { "t" } else { "-" },
@@ -161,6 +161,7 @@ pub fn options_signature(opts: &scan::Options) -> String {
         if opts.audit { "a" } else { "-" },
         if opts.production_only { "P" } else { "-" },
         if opts.respect_dependabot { "D" } else { "-" },
+        if opts.epss { "E" } else { "-" },
         opts.allow_license.join(","),
         opts.deny_license.join(","),
         crate::http::proxy_signature(),

@@ -185,6 +185,7 @@ mod tests {
             fixed: None,
             published: None,
             cvss: None,
+            epss: None,
         }
     }
 

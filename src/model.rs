@@ -120,6 +120,17 @@ pub struct Outdated {
     pub alias: Option<String>,
 }
 
+/// EPSS (Exploit Prediction Scoring System) estimate for one CVE, from the
+/// FIRST.org API: the probability that the CVE is exploited in the next 30 days
+/// and its percentile among all scored CVEs.
+#[derive(Debug, Clone, Copy, PartialEq, serde::Serialize, serde::Deserialize)]
+pub struct Epss {
+    /// Probability 0–1.
+    pub score: f64,
+    /// Percentile 0–1.
+    pub percentile: f64,
+}
+
 /// A security advisory affecting a dependency version.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Vuln {
@@ -137,6 +148,10 @@ pub struct Vuln {
     /// supplies one. `None` for v2/v4-only or unscored advisories.
     #[serde(default)]
     pub cvss: Option<f64>,
+    /// EPSS estimate, when `--epss` is on and the advisory has a CVE the
+    /// FIRST.org API knows. `None` otherwise.
+    #[serde(default)]
+    pub epss: Option<Epss>,
 }
 
 /// Explainable risk assessment for one security finding.

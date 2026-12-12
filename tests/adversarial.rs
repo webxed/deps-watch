@@ -157,6 +157,7 @@ fn fingerprint_handles_unicode() {
         fixed: None,
         published: None,
         cvss: None,
+        epss: None,
     };
     let fp = deps_watch::delta::vuln_fingerprint("npm", "pkg-ü", &v);
     assert!(fp.starts_with("npm:"), "unexpected fingerprint: {fp}");

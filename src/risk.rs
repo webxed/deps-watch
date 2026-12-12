@@ -233,6 +233,7 @@ mod tests {
             fixed: fixed.map(String::from),
             published: published.map(String::from),
             cvss: None,
+            epss: None,
         }
     }
 

@@ -321,6 +321,7 @@ mod tests {
             fixed: fixed.map(String::from),
             published: None,
             cvss: None,
+            epss: None,
         }
     }
 

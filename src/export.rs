@@ -1346,6 +1346,7 @@ mod tests {
                     fixed: None,
                     published: None,
                     cvss: None,
+                    epss: None,
                 }],
             }],
             errors: 0,
@@ -1903,6 +1904,7 @@ mod tests {
                 fixed: None,
                 published: None,
                 cvss: None,
+                epss: None,
             }],
         });
         let doc = html(

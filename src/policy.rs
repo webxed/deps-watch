@@ -55,6 +55,22 @@ pub fn cvss_violation(findings: &[Finding], min: f64) -> bool {
         .any(|finding| finding.cvss.is_some_and(|score| score >= min))
 }
 
+/// True when at least one finding's EPSS probability is at or above `min`.
+///
+/// `scores` maps a canonical advisory key ([`Finding::advisory`]) to the EPSS
+/// probability. Findings with no score never satisfy the gate, even at `min=0`.
+pub fn epss_violation(
+    findings: &[Finding],
+    scores: &std::collections::HashMap<String, f64>,
+    min: f64,
+) -> bool {
+    findings.iter().any(|finding| {
+        scores
+            .get(&finding.advisory)
+            .is_some_and(|score| *score >= min)
+    })
+}
+
 /// Case-insensitive glob match supporting `*` and `?`.
 pub fn glob_match(pattern: &str, text: &str) -> bool {
     let p: Vec<char> = pattern.to_ascii_lowercase().chars().collect();

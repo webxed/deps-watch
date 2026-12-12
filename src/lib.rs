@@ -17,6 +17,7 @@ pub mod cvss;
 pub mod delta;
 pub mod dependabot;
 pub mod dns;
+pub mod epss;
 pub mod export;
 pub mod flight;
 pub mod hosts;

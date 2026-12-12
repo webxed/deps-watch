@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.116.0 - 2026-12-12
+EPSS exploitation estimates in the security report.
+
+- `--epss` asks the FIRST.org API once per scan for the CVEs named by the
+  advisories and adds `security[].vulns[].epss` (`score`, `percentile`): the
+  30-day probability that the CVE is exploited and its percentile among aall
+  scored CVEs. Advisories without a known CVE keep `epss: null`.
+- `--min-epss N` (0–1) is a gate: exit 4 when any finding's EPSS probability is
+  at or above `N`. Config keys: `epss`, `min_epss`. MCP argument: `epss`.
+- Request chunks that fail are counted as security lookup errors, so a partial
+  enrichment never looks complete; the report key includes the flag, so a cached
+  report from a run without `--epss` is not reused.
+
 ## 1.115.0 - 2026-12-12
 License allow-lists and groups in `--audit`.
 

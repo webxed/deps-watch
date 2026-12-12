@@ -43,6 +43,8 @@ pub struct Options {
     pub deny_license: Vec<String>,
     /// License allow-list (`--allow-license`): anything not matching is flagged.
     pub allow_license: Vec<String>,
+    /// EPSS enrichment (`--epss`): attach FIRST.org exploitation estimates.
+    pub epss: bool,
     /// Per-request network timeout for this scan only (`None` = process default).
     /// Applied per worker thread, so concurrent scans never share it.
     pub timeout_secs: Option<u64>,
@@ -591,6 +593,24 @@ pub fn run(project: &Path, opts: &Options) -> Report {
             }
         }
         dedup_findings(&mut findings);
+        if opts.epss && !findings.is_empty() {
+            let started = Instant::now();
+            let failed = crate::epss::enrich(&mut findings, opts.timeout_secs);
+            if failed > 0 {
+                sec_errors.fetch_add(failed, Ordering::Relaxed);
+            }
+            if !quiet {
+                let scored = findings
+                    .iter()
+                    .flat_map(|f| f.vulns.iter())
+                    .filter(|v| v.epss.is_some())
+                    .count();
+                eprintln!(
+                    "      epss: {scored} advisory CVE(s) scored in {:.2}s",
+                    started.elapsed().as_secs_f64()
+                );
+            }
+        }
         findings.sort_by(|a, b| a.name.cmp(&b.name).then(a.ecosystem.cmp(b.ecosystem)));
         log(format!(
             "      done: {} findings, {} errors in {:.2}s",
@@ -1085,6 +1105,7 @@ pub fn report_from_json(v: &serde_json::Value) -> Option<Report> {
                             .and_then(|s| s.as_str())
                             .map(String::from),
                         cvss: x.get("cvss").and_then(|s| s.as_f64()),
+                        epss: None,
                     })
                 })
                 .collect::<Option<Vec<_>>>()?;
@@ -1385,6 +1406,10 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "severity": v.severity.as_deref(),
                 "severity_normalized": crate::security::normalize_severity(v.severity.as_deref(), v.cvss),
                 "cvss": v.cvss,
+                "epss": v.epss.map(|e| serde_json::json!({
+                    "score": e.score,
+                    "percentile": e.percentile,
+                })),
             })).collect::<Vec<_>>(),
         })).collect::<Vec<_>>(),
     });
@@ -1818,6 +1843,7 @@ mod tests {
                 fixed: None,
                 published: None,
                 cvss: None,
+                epss: None,
             }],
         }];
         let text = to_text(&report);
@@ -1889,6 +1915,7 @@ mod tests {
                     fixed: None,
                     published: None,
                     cvss: None,
+                    epss: None,
                 }],
             }],
             errors: 0,
@@ -1953,6 +1980,7 @@ mod tests {
                 fixed: None,
                 published: None,
                 cvss: None,
+                epss: None,
             }],
         };
         let mut report = Report {
@@ -2182,6 +2210,7 @@ mod tests {
                 fixed: None,
                 published: None,
                 cvss: None,
+                epss: None,
             }],
         };
         let mut findings = vec![
@@ -2224,6 +2253,7 @@ mod tests {
                     fixed: None,
                     published: None,
                     cvss: None,
+                    epss: None,
                 }],
             }],
             errors: 0,

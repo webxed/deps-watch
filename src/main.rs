@@ -89,6 +89,8 @@ OPTIONS
                        --fail-on-sla
   --fail-on-sla        exit 4 when a finding is past its severity SLA
   --min-cvss N         exit 4 when a finding's CVSS v3.1 base score is >= N
+  --epss               attach FIRST.org EPSS exploitation estimates to advisories
+  --min-epss N         exit 4 when a finding's EPSS probability is >= N (0-1)
                        (needs --security or --audit)
   --policy FILE        policy matrix (info/warn/fail rules over severity, cvss,
                        package/advisory globs); exit code per state
@@ -189,6 +191,7 @@ OPTION DEPENDENCIES
   --sla SPEC              needs --state and --security/--audit
   --fail-on-sla           needs --sla
   --min-cvss N            needs --security or --audit
+  --min-epss N            needs --security or --audit
   --policy FILE           needs --security or --audit
   --deny-license LIST     needs --audit
   --allow-license LIST    needs --audit
@@ -1964,6 +1967,7 @@ fn main() {
         "--max-age-days",
         "--sla",
         "--min-cvss",
+        "--min-epss",
         "--policy",
         "--config",
         "--host-gap-ms",
@@ -2053,6 +2057,8 @@ fn main() {
     let mut sla_spec: Option<String> = None;
     let mut fail_on_sla = false;
     let mut min_cvss: Option<f64> = None;
+    let mut min_epss: Option<f64> = None;
+    let mut epss = false;
     let mut policy_file: Option<String> = None;
 
     let mut i = 0;
@@ -2255,6 +2261,23 @@ fn main() {
                     std::process::exit(2);
                 }
             },
+            "--epss" => epss = true,
+            "--min-epss" => match next_value(&args, &mut i) {
+                Some(v) => match v.parse::<f64>() {
+                    Ok(n) if (0.0..=1.0).contains(&n) => {
+                        min_epss = Some(n);
+                        epss = true;
+                    }
+                    _ => {
+                        eprintln!("hint: --min-epss expects a number 0-1");
+                        std::process::exit(2);
+                    }
+                },
+                None => {
+                    eprintln!("hint: --min-epss expects a number 0-1");
+                    std::process::exit(2);
+                }
+            },
             "--policy" => match next_value(&args, &mut i) {
                 Some(v) => policy_file = Some(v.to_string()),
                 None => {
@@ -2403,6 +2426,12 @@ fn main() {
     }
     if min_cvss.is_none() {
         min_cvss = cfg.min_cvss;
+    }
+    if min_epss.is_none() {
+        min_epss = cfg.min_epss;
+    }
+    if !epss {
+        epss = cfg.epss.unwrap_or(false);
     }
     if policy_file.is_none() {
         policy_file = cfg.policy.clone();
@@ -2647,6 +2676,7 @@ fn main() {
         respect_dependabot,
         deny_license: deny_license.clone(),
         allow_license: allow_license.clone(),
+        epss: epss || min_epss.is_some(),
         cancel: None,
         progress: None,
     };
@@ -3071,6 +3101,26 @@ fn main() {
                 } else {
                     eprintln!("policy: finding with CVSS >= {min}");
                 }
+                violated = true;
+            }
+        }
+        if let Some(min) = min_epss {
+            if !security && !audit {
+                eprintln!("hint: --min-epss has no effect without --security or --audit");
+            }
+            // Waived findings are accepted risk: they must not fail the gate.
+            let findings = deps_watch::delta::findings(&delta_report);
+            let scores: std::collections::HashMap<String, f64> = report
+                .security
+                .iter()
+                .flat_map(|f| f.vulns.iter())
+                .filter_map(|v| {
+                    v.epss
+                        .map(|e| (deps_watch::security::canonical_key_of(v), e.score))
+                })
+                .collect();
+            if deps_watch::policy::epss_violation(&findings, &scores, min) {
+                eprintln!("policy: finding with EPSS >= {min}");
                 violated = true;
             }
         }

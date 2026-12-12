@@ -60,6 +60,10 @@ pub struct Config {
     pub fail_on_sla: Option<bool>,
     /// Policy gate: fail when a finding's CVSS v3.1 base score is at/above this.
     pub min_cvss: Option<f64>,
+    /// Attach EPSS scores to advisories (FIRST.org).
+    pub epss: Option<bool>,
+    /// Policy gate: fail when a finding's EPSS probability is at/above this.
+    pub min_epss: Option<f64>,
     /// Path to a policy matrix file (INFO/WARN/FAIL rules).
     pub policy: Option<String>,
     pub host_gap_ms: Option<u64>,
@@ -97,6 +101,8 @@ struct Raw {
     sla: Option<String>,
     fail_on_sla: Option<bool>,
     min_cvss: Option<f64>,
+    epss: Option<bool>,
+    min_epss: Option<f64>,
     policy: Option<String>,
     host_gap_ms: Option<u64>,
     no_discover_mirrors: Option<bool>,
@@ -136,6 +142,8 @@ impl Config {
             sla: raw.sla,
             fail_on_sla: raw.fail_on_sla,
             min_cvss: raw.min_cvss,
+            epss: raw.epss,
+            min_epss: raw.min_epss,
             policy: raw.policy,
             host_gap_ms: raw.host_gap_ms,
             no_discover_mirrors: raw.no_discover_mirrors,
