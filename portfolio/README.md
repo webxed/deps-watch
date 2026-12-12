@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **131** · dependencies: **18,140** ·
-packages with advisories: **2243** · critical/high advisories:
-**451/3263**.
+Projects: **131** · dependencies: **18,174** ·
+packages with advisories: **2247** · critical/high advisories:
+**451/3264**.
 
-Last refresh: 2026-12-12T01:41Z · deps-watch: 1.114.0 ·
+Last refresh: 2026-12-12T01:45Z · deps-watch: 1.114.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json).
 
 ## Pull requests opened from these scans
@@ -41,9 +41,9 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 352 | 255 | 33 | 11 | 46 | — |
 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | pypi | 20 | 17 | 6 | 5 | 50 | — |
 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | pypi | 230 | 154 | 18 | 6 | 47 | — |
+| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 240 | 127 | 17 | 5 | 43 | — |
 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | pypi | 542 | 354 | 44 | 3 | 45 | — |
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | npm | 341 | 171 | 23 | 2 | 46 | — |
-| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 206 | 148 | 13 | 5 | 42 | — |
 | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) | pub | 91 | 49 | 21 | 1 | 44 | — |
 | [anthropics/skills](https://github.com/anthropics/skills) | pypi | 6 | 6 | 2 | 5 | 38 | — |
 | [microsoft/markitdown](https://github.com/microsoft/markitdown) | pypi | 9 | 8 | 2 | 5 | 37 | — |

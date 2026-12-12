@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T01:41Z",
+ "updatedAt": "2026-12-12T01:45Z",
  "appVersion": "1.114.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -262,7 +262,9 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-10T19:28Z"
+   "scannedAt": "2026-12-12T01:45Z",
+   "appVersion": "1.114.0",
+   "commit": null
   },
   "discourse/discourse": {
    "eco": "rubygems",
@@ -366,13 +368,15 @@
   },
   "firecrawl/firecrawl": {
    "eco": "npm",
-   "deps": 206,
-   "outdated": 148,
-   "vulnerable": 13,
+   "deps": 240,
+   "outdated": 127,
+   "vulnerable": 17,
    "critical": 5,
-   "high": 42,
-   "errors": 1,
-   "scannedAt": "2026-12-10T19:26Z"
+   "high": 43,
+   "errors": 6,
+   "scannedAt": "2026-12-12T01:45Z",
+   "appVersion": "1.114.0",
+   "commit": null
   },
   "flutter/flutter": {
    "eco": "pub",

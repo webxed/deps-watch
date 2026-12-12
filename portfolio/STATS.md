@@ -1,21 +1,21 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-12T01:41Z · deps-watch: 1.114.0
+Last refresh: 2026-12-12T01:45Z · deps-watch: 1.114.0
 
 | Metric | Value |
 |---|---:|
 | Projects | 131 |
-| Dependencies | 18,140 |
-| Outdated | 11,633 |
-| Packages with advisories | 2,243 |
+| Dependencies | 18,174 |
+| Outdated | 11,612 |
+| Packages with advisories | 2,247 |
 | Advisory critical | 451 |
-| Advisory high | 3,263 |
+| Advisory high | 3,264 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 37 | 6727 | 735 | 163 | 1092 |
+| npm | 37 | 6761 | 739 | 163 | 1093 |
 | pypi | 22 | 2462 | 361 | 112 | 966 |
 | cargo | 12 | 3396 | 667 | 112 | 680 |
 | go | 10 | 1145 | 82 | 15 | 115 |
@@ -49,4 +49,4 @@ Last refresh: 2026-12-12T01:41Z · deps-watch: 1.114.0
 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | pypi | 11 | 46 |
 | [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | pypi | 5 | 50 |
 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | pypi | 6 | 47 |
-| [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | pypi | 3 | 45 |
+| [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | npm | 5 | 43 |
