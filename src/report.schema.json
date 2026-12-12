@@ -190,7 +190,7 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["fingerprint", "id", "summary", "aliases", "severity", "cvss"],
+              "required": ["fingerprint", "id", "summary", "aliases", "severity", "severity_normalized", "cvss"],
               "properties": {
                 "fingerprint": {
                   "type": "string",
@@ -200,6 +200,7 @@
                 "summary": { "type": "string" },
                 "aliases": { "type": "array", "items": { "type": "string" } },
                 "severity": { "type": ["string", "null"] },
+                "severity_normalized": { "type": ["string", "null"], "enum": ["critical", "high", "moderate", "low", "none", null], "description": "Canonical severity: advisory text when known, else the CVSS v3.1 band" },
                 "cvss": { "type": ["number", "null"], "minimum": 0, "maximum": 10, "description": "CVSS v3.1 base score computed from the advisory vector; null when the feed has no v3 vector" }
               }
             }

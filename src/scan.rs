@@ -1380,6 +1380,7 @@ pub fn to_json(report: &Report) -> serde_json::Value {
                 "summary": v.summary,
                 "aliases": v.aliases,
                 "severity": v.severity.as_deref(),
+                "severity_normalized": crate::security::normalize_severity(v.severity.as_deref(), v.cvss),
                 "cvss": v.cvss,
             })).collect::<Vec<_>>(),
         })).collect::<Vec<_>>(),

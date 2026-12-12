@@ -196,7 +196,7 @@ fn emitted_report_matches_schema() {
         "paths": [["demo"]],
         "vulns": [{
             "fingerprint": "cargo:demo:GHSA-a",
-            "id": "GHSA-a", "summary": "s", "aliases": [], "severity": null, "cvss": null
+            "id": "GHSA-a", "summary": "s", "aliases": [], "severity": null, "severity_normalized": null, "cvss": null
         }]
     }]);
 

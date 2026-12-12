@@ -86,6 +86,10 @@ fn fixed_version(v: &Value) -> Option<String> {
 }
 
 fn parse_vuln(v: &Value) -> Option<Vuln> {
+    // A withdrawn advisory is no longer valid; never report it.
+    if v.get("withdrawn").and_then(|x| x.as_str()).is_some() {
+        return None;
+    }
     let id = v.get("id")?.as_str()?.to_string();
     let summary = v
         .get("summary")
@@ -137,6 +141,38 @@ fn cvss_score(v: &Value) -> Option<f64> {
         .and_then(crate::cvss::score_from_vector)
 }
 
+/// Pick the canonical severity (`critical`/`high`/`moderate`/`low`/`none`).
+///
+/// The advisory's own severity text wins; when it is missing or unknown, the
+/// CVSS v3.1 band is used. `None` when neither is available.
+pub fn normalize_severity(raw: Option<&str>, cvss: Option<f64>) -> Option<&'static str> {
+    if let Some(text) = raw {
+        let mapped = match text.trim().to_ascii_lowercase().as_str() {
+            "critical" => Some("critical"),
+            "high" => Some("high"),
+            "moderate" | "medium" => Some("moderate"),
+            "low" => Some("low"),
+            "none" | "negligible" | "informational" | "info" => Some("none"),
+            _ => None,
+        };
+        if mapped.is_some() {
+            return mapped;
+        }
+    }
+    let score = cvss?;
+    Some(if score >= 9.0 {
+        "critical"
+    } else if score >= 7.0 {
+        "high"
+    } else if score >= 4.0 {
+        "moderate"
+    } else if score > 0.0 {
+        "low"
+    } else {
+        "none"
+    })
+}
+
 /// Resolve one advisory from a revalidated body and an optional cached derived
 /// view.
 ///
@@ -173,7 +209,7 @@ const BATCH_SIZE: usize = 1000;
 
 /// Shape tag for a cached parsed OSV advisory (`/v1/vulns/{id}`). Bumping it
 /// retires every previously stored derived value.
-const OSV_VULN_SHAPE: &str = "osv-vuln-v2";
+const OSV_VULN_SHAPE: &str = "osv-vuln-v3";
 
 fn past(deadline: Option<Instant>) -> bool {
     deadline.map(|d| Instant::now() >= d).unwrap_or(false)
@@ -536,6 +572,33 @@ mod tests {
         assert_eq!(parsed.fixed, None);
         assert_eq!(parsed.published, None);
         assert!(parse_vuln(&serde_json::json!({})).is_none());
+    }
+
+    #[test]
+    fn withdrawn_advisories_are_dropped() {
+        let v = serde_json::json!({
+            "id": "GHSA-w",
+            "summary": "retracted",
+            "withdrawn": "2024-01-01T00:00:00Z"
+        });
+        assert!(parse_vuln(&v).is_none());
+        let live = serde_json::json!({ "id": "GHSA-l", "withdrawn": null });
+        assert!(parse_vuln(&live).is_some());
+    }
+
+    #[test]
+    fn severity_normalizes_from_text_or_cvss() {
+        assert_eq!(normalize_severity(Some("HIGH"), None), Some("high"));
+        assert_eq!(normalize_severity(Some("Moderate"), None), Some("moderate"));
+        assert_eq!(
+            normalize_severity(Some("UNKNOWN"), Some(9.8)),
+            Some("critical")
+        );
+        assert_eq!(normalize_severity(None, Some(7.5)), Some("high"));
+        assert_eq!(normalize_severity(None, Some(4.0)), Some("moderate"));
+        assert_eq!(normalize_severity(None, Some(2.0)), Some("low"));
+        assert_eq!(normalize_severity(None, Some(0.0)), Some("none"));
+        assert_eq!(normalize_severity(None, None), None);
     }
 
     #[test]

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.114.0 - 2026-12-12
+Advisory hygiene: withdrawn advisories are dropped and severities are normalized.
+
+- OSV advisories carrying a `withdrawn` timestamp are no longer reported: a
+  retracted advisory must not create a finding or trip a gate. The derived
+  cache shape is bumped (`osv-vuln-v3`) so cached advisories are re-parsed.
+- `security[].vulns[].severity_normalized` gives a canonical bucket
+  (`critical`/`high`/`moderate`/`low`/`none`): the advisory's own severity text
+  when recognized, otherwise the CVSS v3.1 band (>=9 critical, >=7 high,
+  >=4 moderate, >0 low, 0 none). `null` when neither is available.
+
 ## 1.113.0 - 2026-12-12
 Cargo renamed dependencies are resolved to their real crate before lookup.
 
