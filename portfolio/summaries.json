@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-12T01:40Z",
- "appVersion": "1.113.0",
+ "updatedAt": "2026-12-12T01:41Z",
+ "appVersion": "1.114.0",
  "summaries": {
   "2dust/v2rayN": {
    "eco": "nuget",
@@ -797,12 +797,14 @@
   "morluto/rea": {
    "eco": "npm",
    "deps": 89,
-   "outdated": 25,
+   "outdated": 15,
    "vulnerable": 2,
    "critical": 0,
    "high": 0,
-   "errors": 1,
-   "scannedAt": "2026-12-10T19:11Z"
+   "errors": 0,
+   "scannedAt": "2026-12-12T01:41Z",
+   "appVersion": "1.114.0",
+   "commit": null
   },
   "mrdoob/three.js": {
    "eco": "npm",
@@ -1152,7 +1154,8 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": null
+   "scannedAt": "2026-12-12T01:41Z",
+   "scanError": "Command failed: tar -xzf /home/runner/work/_temp/portfolio-scan/STARS-CHANNELS.tar.gz -C /home/runner/work/_temp/portfolio-scan/STARS-CHANNELS --strip-components=1"
   },
   "STARS-PLAN": {
    "eco": "?",
@@ -1162,7 +1165,8 @@
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": null
+   "scannedAt": "2026-12-12T01:41Z",
+   "scanError": "Command failed: tar -xzf /home/runner/work/_temp/portfolio-scan/STARS-PLAN.tar.gz -C /home/runner/work/_temp/portfolio-scan/STARS-PLAN --strip-components=1"
   },
   "supabase/supabase": {
    "eco": "npm",

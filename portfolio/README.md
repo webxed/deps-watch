@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **133** · dependencies: **18,137** ·
+Projects: **131** · dependencies: **18,140** ·
 packages with advisories: **2243** · critical/high advisories:
 **451/3263**.
 
-Last refresh: 2026-12-12T01:37Z · deps-watch: unknown ·
+Last refresh: 2026-12-12T01:41Z · deps-watch: 1.114.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json).
 
 ## Pull requests opened from these scans
@@ -49,7 +49,7 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [microsoft/markitdown](https://github.com/microsoft/markitdown) | pypi | 9 | 8 | 2 | 5 | 37 | — |
 | [maybe-finance/maybe](https://github.com/maybe-finance/maybe) | rubygems | 14 | 13 | 35 | 6 | 35 | — |
 | [microsoft/vscode](https://github.com/microsoft/vscode) | npm | 450 | 317 | 40 | 3 | 36 | — |
-| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 53 | 40 | 22 | 1 | 37 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
+| [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | npm | 56 | 28 | 22 | 1 | 37 | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) |
 | [immich-app/immich](https://github.com/immich-app/immich) | npm | 350 | 254 | 26 | 3 | 35 | — |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 201 | 158 | 25 | 2 | 33 | — |
 | [blueimp/jQuery-File-Upload](https://github.com/blueimp/jQuery-File-Upload) | composer | 9 | 9 | 22 | 3 | 25 | — |
@@ -139,7 +139,7 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [macrozheng/mall](https://github.com/macrozheng/mall) | maven | 1 | 1 | 0 | 0 | 0 | — |
 | [mastodon/mastodon](https://github.com/mastodon/mastodon) | rubygems | 261 | 55 | 0 | 0 | 0 | — |
 | [MisterBooo/LeetCodeAnimation](https://github.com/MisterBooo/LeetCodeAnimation) | maven | 0 | 0 | 0 | 0 | 0 | — |
-| [morluto/rea](https://github.com/morluto/rea) | npm | 89 | 25 | 2 | 0 | 0 | — |
+| [morluto/rea](https://github.com/morluto/rea) | npm | 89 | 15 | 2 | 0 | 0 | — |
 | [mrdoob/three.js](https://github.com/mrdoob/three.js) | npm | 16 | 5 | 0 | 0 | 0 | — |
 | [nextcloud/server](https://github.com/nextcloud/server) | composer | 78 | 22 | 4 | 0 | 0 | — |
 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | pypi | 4 | 4 | 1 | 0 | 0 | — |
@@ -148,8 +148,6 @@ per-project `scannedAt` is in [`summaries.json`](summaries.json).
 | [ShareX/ShareX](https://github.com/ShareX/ShareX) | nuget | 18 | 8 | 0 | 0 | 0 | — |
 | [sherlock-project/sherlock](https://github.com/sherlock-project/sherlock) | pypi | 0 | 0 | 0 | 0 | 0 | — |
 | [Snailclimb/JavaGuide](https://github.com/Snailclimb/JavaGuide) | npm | 14 | 7 | 0 | 0 | 0 | — |
-| [STARS-CHANNELS](https://github.com/STARS-CHANNELS) | ? | 0 | 0 | 0 | 0 | 0 | — |
-| [STARS-PLAN](https://github.com/STARS-PLAN) | ? | 0 | 0 | 0 | 0 | 0 | — |
 | [team-spotube/spotube](https://github.com/team-spotube/spotube) | maven | 109 | 28 | 3 | 0 | 0 | — |
 | [topjohnwu/Magisk](https://github.com/topjohnwu/Magisk) | maven | 88 | 43 | 5 | 0 | 0 | — |
 | [twbs/bootstrap](https://github.com/twbs/bootstrap) | npm | 66 | 21 | 4 | 0 | 0 | — |
