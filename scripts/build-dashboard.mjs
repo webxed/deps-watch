@@ -23,7 +23,8 @@ const rows = projects
   .filter((p) => summaries[p.slug] && !summaries[p.slug].scanError && summaries[p.slug].deps > 0)
   .map((p) => {
     const s = summaries[p.slug];
-    const risk = (s.critical * 3 + s.high) / s.deps * 100;
+    // small projects otherwise dominate: the denominator never drops below 30
+    const risk = (s.critical * 3 + s.high) / Math.max(s.deps, 30) * 100;
     return {
       slug: p.slug,
       eco: s.eco ?? p.eco ?? '?',
@@ -38,7 +39,7 @@ const rows = projects
       finding: links[p.slug]?.finding ?? null,
     };
   })
-  .sort((a, b) => b.risk - a.risk || b.critical + b.high - (a.critical + a.high));
+  .sort((a, b) => b.critical * 3 + b.high - (a.critical * 3 + a.high) || b.risk - a.risk);
 
 const totals = rows.reduce(
   (a, r) => ({
@@ -123,7 +124,7 @@ const html = `<!doctype html>
 <header>
   <h1>deps-watch <span>board</span></h1>
   <p class="sub">Dependency scans of public GitHub repositories, taken at each repository's HEAD.
-  Ranked by advisory risk per 100 dependencies, so a monorepo does not outrank a small service just by size.
+  Ranked by critical + high advisories, with a size-normalised risk column for comparing projects of different scale.
   A snapshot, not a verdict — read the methodology below before quoting a row.</p>
 </header>
 
@@ -140,8 +141,8 @@ const html = `<!doctype html>
   <input type="search" id="q" placeholder="Filter by owner/repo or ecosystem…" autocomplete="off">
   <select id="eco"><option value="">all ecosystems</option></select>
   <select id="sort">
-    <option value="risk">sort: risk per 100 deps</option>
-    <option value="abs">sort: critical + high</option>
+    <option value="abs" selected>sort: critical + high</option>
+    <option value="risk">sort: risk per 100 deps (deps ≥ 30)</option>
     <option value="crit">sort: critical</option>
     <option value="high">sort: high</option>
     <option value="out">sort: outdated share</option>
@@ -169,7 +170,7 @@ const html = `<!doctype html>
   <div class="grid2">
     <div>
       <h2>How to read this</h2>
-      <p><b>risk/100</b> = (critical × 3 + high) ÷ dependencies × 100. It compares projects of different size;
+      <p><b>risk/100</b> = (critical × 3 + high) ÷ max(dependencies, 30) × 100. The floor keeps a six-dependency project from topping the board;
       it is not a vulnerability score and it does not say a project is unsafe to use.</p>
       <p><b>vulnerable</b> counts packages with at least one known advisory, including transitive and dev
       dependencies. A test runner with an advisory is not a hole in the product.</p>
@@ -212,7 +213,7 @@ for (const eco of [...new Set(rows.map(r => r.eco))].sort()) {
   ecoSel.appendChild(o);
 }
 
-let state = { k: 'risk', dir: -1 };
+let state = { k: 'abs', dir: -1 };
 const keyOf = (r) => ({
   risk: r.risk, abs: r.critical * 3 + r.high, crit: r.critical, high: r.high,
   out: r.deps ? r.outdated / r.deps : 0, deps: r.deps, name: r.slug, eco: r.eco, idx: 0, vuln: r.vulnerable,
