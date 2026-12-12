@@ -1,23 +1,23 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-12T13:56Z · deps-watch: 1.117.1
+Last refresh: 2026-12-12T18:25Z · deps-watch: 1.117.0
 
 | Metric | Value |
 |---|---:|
 | Projects | 340 |
-| Dependencies | 42,677 |
-| Outdated | 23,365 |
-| Packages with advisories | 5,259 |
-| Advisory critical | 880 |
-| Advisory high | 7,285 |
+| Dependencies | 43,255 |
+| Outdated | 23,206 |
+| Packages with advisories | 5,330 |
+| Advisory critical | 939 |
+| Advisory high | 7,534 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 157 | 17876 | 2590 | 466 | 4029 |
-| pypi | 51 | 4906 | 635 | 181 | 1562 |
-| cargo | 44 | 7210 | 1178 | 130 | 828 |
+| npm | 157 | 18430 | 2657 | 525 | 4266 |
+| pypi | 51 | 4926 | 639 | 181 | 1574 |
+| cargo | 44 | 7214 | 1178 | 130 | 828 |
 | go | 42 | 8275 | 458 | 54 | 456 |
 | cpp | 2 | 361 | 41 | 12 | 101 |
 | rubygems | 7 | 615 | 69 | 12 | 83 |
@@ -32,10 +32,10 @@ Last refresh: 2026-12-12T13:56Z · deps-watch: 1.117.1
 | Project | Ecosystem | critical | high |
 |---|---|---:|---:|
 | [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) | pypi | 48 | 511 |
+| [vercel/next.js](https://github.com/vercel/next.js) | npm | 116 | 403 |
 | [oven-sh/bun](https://github.com/oven-sh/bun) | cargo | 69 | 388 |
 | [npm/cli](https://github.com/npm/cli) | npm | 57 | 269 |
 | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | npm | 48 | 226 |
-| [vercel/next.js](https://github.com/vercel/next.js) | npm | 57 | 166 |
 | [getpaseo/paseo](https://github.com/getpaseo/paseo) | npm | 9 | 167 |
 | [isomorphic-git/isomorphic-git](https://github.com/isomorphic-git/isomorphic-git) | npm | 27 | 143 |
 | [astral-sh/uv](https://github.com/astral-sh/uv) | cargo | 15 | 126 |
