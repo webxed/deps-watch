@@ -1,22 +1,22 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-25T15:52Z · deps-watch: 1.131.0
+Last refresh: 2026-12-26T10:10Z · deps-watch: 1.131.0
 
 | Metric | Value |
 |---|---:|
 | Projects | 1014 |
-| Dependencies | 104,412 |
-| Outdated | 57,990 |
-| Packages with advisories | 11,943 |
-| Advisory critical | 2,073 |
-| Advisory high | 15,694 |
+| Dependencies | 103,826 |
+| Outdated | 57,966 |
+| Packages with advisories | 11,888 |
+| Advisory critical | 2,041 |
+| Advisory high | 15,512 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 367 | 30316 | 4296 | 782 | 6876 |
-| pypi | 149 | 11024 | 1810 | 516 | 4424 |
+| npm | 367 | 29730 | 4242 | 753 | 6704 |
+| pypi | 149 | 11024 | 1809 | 513 | 4414 |
 | cargo | 168 | 22686 | 3258 | 261 | 1587 |
 | go | 110 | 25008 | 1178 | 143 | 1144 |
 | maven | 98 | 7447 | 665 | 258 | 916 |
@@ -39,10 +39,10 @@ Last refresh: 2026-12-25T15:52Z · deps-watch: 1.131.0
 | [superlinked/sie](https://github.com/superlinked/sie) | pypi | 40 | 271 |
 | [meteor/meteor](https://github.com/meteor/meteor) | npm | 27 | 270 |
 | [astral-sh/uv](https://github.com/astral-sh/uv) | cargo | 30 | 249 |
-| [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | npm | 48 | 226 |
 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | go | 22 | 216 |
 | [harbor-framework/harbor](https://github.com/harbor-framework/harbor) | pypi | 26 | 194 |
 | [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) | pypi | 19 | 173 |
+| [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | npm | 19 | 170 |
 | [getpaseo/paseo](https://github.com/getpaseo/paseo) | npm | 9 | 167 |
 | [livekit/agents](https://github.com/livekit/agents) | pypi | 11 | 161 |
 | [advplyr/audiobookshelf](https://github.com/advplyr/audiobookshelf) | npm | 13 | 159 |

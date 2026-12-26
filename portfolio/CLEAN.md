@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-25T10:43Z · deps-watch 1.131.0 · catalog generated 2026-12-25T10:43Z
-- **195** of 1013 scanned repositories have no known advisories
+- Snapshot: 2026-12-26T10:10Z · deps-watch 1.131.0 · catalog generated 2026-12-26T10:10Z
+- **197** of 1013 scanned repositories have no known advisories
 - 18 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 80 · maven 39 · pypi 22 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 5
+- By ecosystem: npm 81 · maven 39 · pypi 22 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 6
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -119,6 +119,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [symfony/finder](https://github.com/symfony/finder) | composer | 1 | 1 | 8,422 | 2026-12-14 |
 | [shaka-project/shaka-player](https://github.com/shaka-project/shaka-player) | npm | 1 | 0 ✓ | 8,306 | 2026-12-16 |
 | [saadkamal/opensky](https://github.com/saadkamal/opensky) | npm | 5 | 2 | 8,081 | 2026-12-23 |
+| [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) | npm | 10 | 8 | 7,974 | 2026-12-26 |
 | [MrLesk/Backlog.md](https://github.com/MrLesk/Backlog.md) | npm | 36 | 0 ✓ | 7,880 | 2026-12-12 |
 | [webpack/webpack-dev-server](https://github.com/webpack/webpack-dev-server) | npm | 20 | 2 | 7,849 | 2026-12-17 |
 | [nicotsx/zerobyte](https://github.com/nicotsx/zerobyte) | npm | 131 | 8 | 7,561 | 2026-12-12 |
@@ -171,6 +172,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [openclaw/acpx](https://github.com/openclaw/acpx) | npm | 6 | 2 | 3,567 | 2026-12-16 |
 | [liyupi/sql-generator](https://github.com/liyupi/sql-generator) | npm | 5 | 5 | 3,411 | 2026-12-16 |
 | [zcreativelabs/react-simple-maps](https://github.com/zcreativelabs/react-simple-maps) | npm | 8 | 4 | 3,394 | 2026-12-17 |
+| [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | cargo | 9 | 7 | 3,390 | 2026-12-25 |
 | [zephir-lang/zephir](https://github.com/zephir-lang/zephir) | composer | 3 | 2 | 3,377 | 2026-12-16 |
 | [Legrandin/pycryptodome](https://github.com/Legrandin/pycryptodome) | pypi | 6 | 2 | 3,308 | 2026-12-13 |
 | [vuejs/docs](https://github.com/vuejs/docs) | npm | 14 | 3 | 3,245 | 2026-12-12 |

@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-25T10:43Z",
- "snapshot": "2026-12-25T10:43Z",
+ "generatedAt": "2026-12-26T10:10Z",
+ "snapshot": "2026-12-26T10:10Z",
  "appVersion": "1.131.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
  "totalScanned": 1013,
- "totalClean": 195,
+ "totalClean": 197,
  "byEco": {
-  "npm": 80,
+  "npm": 81,
   "pypi": 22,
   "nuget": 6,
   "maven": 39,
@@ -14,7 +14,7 @@
   "go": 8,
   "rubygems": 11,
   "pub": 11,
-  "cargo": 5
+  "cargo": 6
  },
  "entries": [
   {
@@ -1085,6 +1085,17 @@
    "upToDate": false
   },
   {
+   "slug": "bilalgursen/liquid-glass",
+   "url": "https://github.com/bilalgursen/liquid-glass",
+   "eco": "npm",
+   "deps": 10,
+   "outdated": 8,
+   "stars": 7974,
+   "archived": false,
+   "scannedAt": "2026-12-26T10:09Z",
+   "upToDate": false
+  },
+  {
    "slug": "MrLesk/Backlog.md",
    "url": "https://github.com/MrLesk/Backlog.md",
    "eco": "npm",
@@ -1654,6 +1665,17 @@
    "stars": 3394,
    "archived": false,
    "scannedAt": "2026-12-17T00:03Z",
+   "upToDate": false
+  },
+  {
+   "slug": "physicsdolphin/nv-uefi-unlocker",
+   "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+   "eco": "cargo",
+   "deps": 9,
+   "outdated": 7,
+   "stars": 3390,
+   "archived": false,
+   "scannedAt": "2026-12-25T15:28Z",
    "upToDate": false
   },
   {
