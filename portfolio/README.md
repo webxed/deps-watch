@@ -38,7 +38,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
 | tediousjs/node-mssql | lockfile refresh via npm audit fix: tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also fixed; vulnerable packages 6 -> 3 (remaining dev-only) | [#2016](https://github.com/tediousjs/node-mssql/pull/2016) | open |
-| tiann/iDroid | tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0 | [#5410](https://github.com/tiann/iDroid/pull/5410) | open |
+| tiann/iDroid | tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0 | [#5410](https://github.com/tiann/iDroid/pull/5410) | merged · verified |
 | onlook-dev/onlook | apps/studio devDependencies: parse5 8.0.1 -> 8.1.1, semver ~7.7.3 -> ~7.8.6, vite ^7.3.6 -> ^7.3.8 clears 8 advisories on 3 packages; vulnerable packages 3 -> 0; lockfile + NOTICE/compliance + empty changeset | [#3505](https://github.com/onlook-dev/onlook/pull/3505) | open |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
@@ -672,7 +672,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [google-deepmind/mujoco_playground](https://github.com/google-deepmind/mujoco_playground) | pypi | 16 | 8 | 1 | 0 | 1 | — |
 | [static-web-server/static-web-server](https://github.com/static-web-server/static-web-server) | cargo | 55 | 12 | 4 | 0 | 1 | — |
 | [tediousjs/node-mssql](https://github.com/tediousjs/node-mssql) | npm | 5 | 2 | 1 | 0 | 1 | [#2016](https://github.com/tediousjs/node-mssql/pull/2016) |
-| [tiann/iDroid](https://github.com/tiann/iDroid) | go | 20 | 8 | 1 | 0 | 1 | [#5410](https://github.com/tiann/iDroid/pull/5410) |
+| [tiann/iDroid](https://github.com/tiann/iDroid) | go | 20 | 🔴 ~~9~~ / 🟢 **8** | 1 | 0 | 1 | [#5410](https://github.com/tiann/iDroid/pull/5410) |
 | [2dust/v2rayN](https://github.com/2dust/v2rayN) | nuget | 26 | 4 | 0 | 0 | 0 | — |
 | [2dust/v2rayNG](https://github.com/2dust/v2rayNG) | maven | 34 | 9 | 0 | 0 | 0 | — |
 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | composer | 49 | 29 | 0 | 0 | 0 | — |

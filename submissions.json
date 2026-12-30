@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:48:41.027Z",
+  "updatedAt": "2026-12-30T14:25:25.216Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -239,7 +239,7 @@
     {
       "repo": "tediousjs/node-mssql",
       "number": 2016,
-      "note": "deps-watch scan #34: npm audit fix lockfile refresh; tedious 19.2.2->20.6.0 clears direct GHSA-2mw9-3rwf-qwcg (high); also es-toolkit/micromatch cleared; vulnerable packages 6->3 (remaining dev-only); npm ci and npm test 649 passing"
+      "note": "deps-watch scan #34: npm audit fix lockfile refresh; tedious 19.2.2->20.6.0 clears direct GHSA-2mw9-3rwf-qwcg (high); also es-toolkit/micromatch cleared; vulnerable packages 6->3 (remaining dev-only); npm ci and npm test 649 passing; closed by maintainer: lockfile has no effect on library consumers, Dependabot handles updates"
     },
     {
       "repo": "rust-glancer/rust-glancer",
@@ -250,6 +250,11 @@
       "repo": "renovatebot/renovate",
       "number": 49334,
       "note": "deps-watch scan #39: direct minimatch 11.0.22 -> 11.0.31 clears GHSA-p9q2-3w37-w9wr; narrow minimumReleaseAgeExclude for minimatch 11.0.31 and @isaacs/nonrecursive-glob-match 1.1.14; pnpm-lock updated; deps-watch 166 -> 165 advisories; pnpm install frozen, generate, check pass; CLA signed; commit author linked to webxed; PR marked ready for review"
+    },
+    {
+      "repo": "aquasecurity/trivy",
+      "number": 12088,
+      "note": "deps-watch scan #40: docs/build MkDocs requirements refresh via pip-compile (mkdocs-material 9.7.0 -> 9.8.3); targeted docs requirements scan 22 advisories on 9 packages -> 0; clean Python 3.13 install, uv pip check and mkdocs build --strict pass; PR awaiting CLA"
     }
   ],
   "issues": [

@@ -3,7 +3,7 @@
 Persistent working table for the dependency-advisory PR campaign: repositories from the
 portfolio scan that still have a small advisory footprint and no PR/issue from us yet.
 
-- source: `portfolio/summaries.json` (updatedAt 2026-12-27T15:51Z, deps-watch 1.131.0) and `submissions.json` (50 PRs, 7 issues)
+- source: `portfolio/summaries.json` (updatedAt 2026-12-27T15:51Z, deps-watch 1.131.0) and `submissions.json` (51 PRs, 7 issues)
 - filter: `errors = 0`, `1 <= vulnerable <= 5`, repo not in `submissions.json`
 - `vulnerable` = packages with at least one advisory; `critical` / `high` = advisory counts (can exceed vulnerable)
 - sorted by vulnerable asc, high desc, critical desc, outdated asc; stars from `portfolio/repo-meta.json` (2026-12-14)
@@ -396,10 +396,10 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | kalil0321/reverse-api-engineer | pypi | PR #331 | deps-watch scan #30: brotli>=1.0.0 -> >=1.2.1 in examples/ashby/requirements.txt clears GHSA-2qfp-q593-8484 + GHSA-5v8v-66v8-mwm7 + PYSEC-2026-4322; vulnerable 1 -> 0; uv lock resolves 1.2.1 |
 | tiann/iDroid | go | PR #5410 | deps-watch scan #31: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 in tools/fwprep clears GHSA-hp87-p4gw-j4gq; vulnerable 1 -> 0; go mod verify; DCO sign-off |
 | onlook-dev/onlook | npm | PR #3505 | deps-watch scan #33: parse5 8.0.1 -> 8.1.1, semver ~7.7.3 -> ~7.8.6, vite ^7.3.6 -> ^7.3.8 in apps/studio clears 8 advisories on 3 dev packages; vulnerable 3 -> 0; lockfile + compliance + empty changeset |
-| tediousjs/node-mssql | npm | PR #2016 | deps-watch scan #34: npm audit fix lockfile refresh; tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also cleared; vulnerable packages 6 -> 3 (remaining dev-only); npm test 649 passing |
+| tediousjs/node-mssql | npm | PR #2016 | deps-watch scan #34: npm audit fix lockfile refresh; tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also cleared; vulnerable packages 6 -> 3 (remaining dev-only); npm test 649 passing; closed by maintainer: lockfile has no effect on consumers, Dependabot handles updates |
 | rust-glancer/rust-glancer | cargo+npm | PR #353 | deps-watch scan #38: 86 advisories on 25 packages, 52 outdated; npm audit fix in editors/code (lockfile only) -> npm audit 39→18, deps-watch 25 advisories/13 vulnerable packages; extension checks pass; remaining Cargo/test-fixture/deeper npm findings; opened at repo owner explicit request despite AGENTS policy |
-
 | renovatebot/renovate | npm | PR #49334 | deps-watch scan #39: direct minimatch 11.0.22→11.0.31 for GHSA-p9q2-3w37-w9wr; narrow release-age exclusions; 166→165 advisories; pnpm check passes; CLA signed; ready for review |
+| aquasecurity/trivy | pypi | PR #12088 | deps-watch scan #40: docs/build MkDocs requirements refresh; mkdocs-material 9.7.0→9.8.3; targeted docs scan 22 advisories on 9 packages → 0; uv pip check and mkdocs build --strict pass; awaiting CLA |
 
 ## Next scan shortlist — 2026-12-24
 

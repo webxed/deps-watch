@@ -520,7 +520,7 @@
     "pr": 5410,
     "url": "https://github.com/tiann/iDroid/pull/5410",
     "finding": "tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0",
-    "status": "open",
+    "status": "merged",
     "verify": {
       "packages": [
         "gopkg.in/yaml.v3"
@@ -528,7 +528,17 @@
       "advisories": [
         "GHSA-hp87-p4gw-j4gq"
       ]
-    }
+    },
+    "verifiedAt": "2026-12-30T14:23Z",
+    "beforeFix": {
+      "deps": 20,
+      "outdated": 9,
+      "vulnerable": 1,
+      "critical": 0,
+      "high": 1,
+      "scannedAt": "2026-12-30T14:23Z"
+    },
+    "verifiedNote": "deps-watch verify at HEAD: GHSA-hp87-p4gw-j4gq closed (was go:gopkg.in/yaml.v3@v3.0.0-20200605160147-a5ece683394c)"
   },
   "onlook-dev/onlook": {
     "pr": 3505,
@@ -557,7 +567,7 @@
     "pr": 2016,
     "url": "https://github.com/tediousjs/node-mssql/pull/2016",
     "finding": "lockfile refresh via npm audit fix: tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also fixed; vulnerable packages 6 -> 3 (remaining dev-only)",
-    "status": "open",
+    "status": "closed by maintainer — lockfile does not affect library consumers; Dependabot handles updates",
     "verify": {
       "packages": [
         "tedious",
