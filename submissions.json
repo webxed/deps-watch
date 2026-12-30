@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T18:44:39.382Z",
+  "updatedAt": "2026-12-30T18:59:08.536Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -255,6 +255,11 @@
       "repo": "aquasecurity/trivy",
       "number": 12088,
       "note": "deps-watch scan #40: docs/build MkDocs requirements refresh via pip-compile (mkdocs-material 9.7.0 -> 9.8.3); targeted docs requirements scan 22 advisories on 9 packages -> 0; clean Python 3.13 install, uv pip check and mkdocs build --strict pass; CLA signed; workflows held as action_required awaiting maintainer approval"
+    },
+    {
+      "repo": "ahujasid/mcp-for-blender",
+      "number": 520,
+      "note": "New Year refresh: uv lock --upgrade refreshes uv.lock only; mcp 1.29->1.30, pyjwt 2.13->2.15.1, starlette 0.46->1.7/1.11.2, h11/idna/python-dotenv/anyio/certifi refreshed; deps-watch 33 advisories on 8 packages -> 0; uv lock --check and uv sync --locked pass; pytest 986 passed/98 skipped/2 pre-existing Windows failures reproduced on main; no CLA/CI configured; awaiting review"
     }
   ],
   "issues": [

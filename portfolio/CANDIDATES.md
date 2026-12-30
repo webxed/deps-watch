@@ -3,7 +3,7 @@
 Persistent working table for the dependency-advisory PR campaign: repositories from the
 portfolio scan that still have a small advisory footprint and no PR/issue from us yet.
 
-- source: `portfolio/summaries.json` (updatedAt 2026-12-27T15:51Z, deps-watch 1.131.0) and `submissions.json` (51 PRs, 7 issues)
+- source: `portfolio/summaries.json` (updatedAt 2026-12-27T15:51Z, deps-watch 1.131.0) and `submissions.json` (52 PRs, 7 issues)
 - filter: `errors = 0`, `1 <= vulnerable <= 5`, repo not in `submissions.json`
 - `vulnerable` = packages with at least one advisory; `critical` / `high` = advisory counts (can exceed vulnerable)
 - sorted by vulnerable asc, high desc, critical desc, outdated asc; stars from `portfolio/repo-meta.json` (2026-12-14)
@@ -400,6 +400,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | rust-glancer/rust-glancer | cargo+npm | PR #353 | deps-watch scan #38: 86 advisories on 25 packages, 52 outdated; npm audit fix in editors/code (lockfile only) -> npm audit 39→18, deps-watch 25 advisories/13 vulnerable packages; extension checks pass; remaining Cargo/test-fixture/deeper npm findings; opened at repo owner explicit request despite AGENTS policy |
 | renovatebot/renovate | npm | PR #49334 | deps-watch scan #39: direct minimatch 11.0.22→11.0.31 for GHSA-p9q2-3w37-w9wr; narrow release-age exclusions; 166→165 advisories; pnpm check passes; CLA signed; ready for review |
 | aquasecurity/trivy | pypi | PR #12088 | deps-watch scan #40: docs/build MkDocs requirements refresh; mkdocs-material 9.7.0→9.8.3; targeted docs scan 22 advisories on 9 packages → 0; uv pip check and mkdocs build --strict pass; CLA signed; workflows awaiting maintainer approval |
+| ahujasid/mcp-for-blender | pypi | PR #520 | New Year refresh: uv lock --upgrade, uv.lock only; mcp 1.29→1.30, pyjwt 2.13→2.15.1, starlette 0.46→1.7/1.11.2, h11/idna/python-dotenv/anyio/certifi refreshed; deps-watch 33 advisories on 8 packages → 0; uv check/sync pass, pytest 986 passed/98 skipped/2 pre-existing Windows failures; no CLA/CI configured |
 
 ## Next scan shortlist — 2026-12-24
 
