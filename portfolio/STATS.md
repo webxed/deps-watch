@@ -1,22 +1,22 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-30T04:27Z · deps-watch: 1.131.0
+Last refresh: 2026-12-30T10:52Z · deps-watch: 1.131.0
 
 | Metric | Value |
 |---|---:|
-| Projects | 1013 |
-| Dependencies | 102,945 |
-| Outdated | 58,112 |
-| Packages with advisories | 11,800 |
-| Advisory critical | 2,035 |
-| Advisory high | 15,279 |
+| Projects | 1012 |
+| Dependencies | 102,547 |
+| Outdated | 58,142 |
+| Packages with advisories | 11,643 |
+| Advisory critical | 2,007 |
+| Advisory high | 15,000 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 363 | 28815 | 4131 | 741 | 6399 |
-| pypi | 150 | 10969 | 1822 | 519 | 4480 |
+| npm | 362 | 28403 | 3961 | 714 | 6141 |
+| pypi | 150 | 10983 | 1835 | 518 | 4459 |
 | cargo | 169 | 22755 | 3267 | 261 | 1592 |
 | go | 111 | 25028 | 1179 | 143 | 1145 |
 | maven | 98 | 7447 | 665 | 258 | 916 |
@@ -35,12 +35,12 @@ Last refresh: 2026-12-30T04:27Z · deps-watch: 1.131.0
 | [vercel/next.js](https://github.com/vercel/next.js) | npm | 116 | 403 |
 | [open-telemetry/opentelemetry-java-instrumentation](https://github.com/open-telemetry/opentelemetry-java-instrumentation) | maven | 154 | 351 |
 | [oven-sh/bun](https://github.com/oven-sh/bun) | cargo | 66 | 427 |
-| [npm/cli](https://github.com/npm/cli) | npm | 57 | 269 |
 | [superlinked/sie](https://github.com/superlinked/sie) | pypi | 40 | 271 |
 | [meteor/meteor](https://github.com/meteor/meteor) | npm | 27 | 270 |
 | [astral-sh/uv](https://github.com/astral-sh/uv) | cargo | 30 | 249 |
 | [Tencent/WeKnora](https://github.com/Tencent/WeKnora) | go | 22 | 216 |
 | [harbor-framework/harbor](https://github.com/harbor-framework/harbor) | pypi | 26 | 194 |
+| [npm/cli](https://github.com/npm/cli) | npm | 44 | 167 |
 | [kvcache-ai/ktransformers](https://github.com/kvcache-ai/ktransformers) | pypi | 19 | 173 |
 | [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | npm | 19 | 170 |
 | [getpaseo/paseo](https://github.com/getpaseo/paseo) | npm | 9 | 167 |
