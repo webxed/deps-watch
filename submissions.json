@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T14:25:25.216Z",
+  "updatedAt": "2026-12-30T18:12:46.681Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -254,7 +254,7 @@
     {
       "repo": "aquasecurity/trivy",
       "number": 12088,
-      "note": "deps-watch scan #40: docs/build MkDocs requirements refresh via pip-compile (mkdocs-material 9.7.0 -> 9.8.3); targeted docs requirements scan 22 advisories on 9 packages -> 0; clean Python 3.13 install, uv pip check and mkdocs build --strict pass; PR awaiting CLA"
+      "note": "deps-watch scan #40: docs/build MkDocs requirements refresh via pip-compile (mkdocs-material 9.7.0 -> 9.8.3); targeted docs requirements scan 22 advisories on 9 packages -> 0; clean Python 3.13 install, uv pip check and mkdocs build --strict pass; CLA signed; workflows held as action_required awaiting maintainer approval"
     }
   ],
   "issues": [

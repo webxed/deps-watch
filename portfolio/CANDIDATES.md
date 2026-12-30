@@ -399,7 +399,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | tediousjs/node-mssql | npm | PR #2016 | deps-watch scan #34: npm audit fix lockfile refresh; tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also cleared; vulnerable packages 6 -> 3 (remaining dev-only); npm test 649 passing; closed by maintainer: lockfile has no effect on consumers, Dependabot handles updates |
 | rust-glancer/rust-glancer | cargo+npm | PR #353 | deps-watch scan #38: 86 advisories on 25 packages, 52 outdated; npm audit fix in editors/code (lockfile only) -> npm audit 39→18, deps-watch 25 advisories/13 vulnerable packages; extension checks pass; remaining Cargo/test-fixture/deeper npm findings; opened at repo owner explicit request despite AGENTS policy |
 | renovatebot/renovate | npm | PR #49334 | deps-watch scan #39: direct minimatch 11.0.22→11.0.31 for GHSA-p9q2-3w37-w9wr; narrow release-age exclusions; 166→165 advisories; pnpm check passes; CLA signed; ready for review |
-| aquasecurity/trivy | pypi | PR #12088 | deps-watch scan #40: docs/build MkDocs requirements refresh; mkdocs-material 9.7.0→9.8.3; targeted docs scan 22 advisories on 9 packages → 0; uv pip check and mkdocs build --strict pass; awaiting CLA |
+| aquasecurity/trivy | pypi | PR #12088 | deps-watch scan #40: docs/build MkDocs requirements refresh; mkdocs-material 9.7.0→9.8.3; targeted docs scan 22 advisories on 9 packages → 0; uv pip check and mkdocs build --strict pass; CLA signed; workflows awaiting maintainer approval |
 
 ## Next scan shortlist — 2026-12-24
 
