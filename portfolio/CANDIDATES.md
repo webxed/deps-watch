@@ -364,7 +364,7 @@ declared range. pnpm/yarn/bun/uv locks are not parsed by deps-watch.
 | physicsdolphin/nv-uefi-unlocker | cargo | PR #353 | rustix 1.1.5 -> 1.1.6 (Cargo.lock only); RUSTSEC-2026-0486; vulnerable 1 -> 0; cargo xt passes |
 | danbooru/danbooru | npm | PR #7328 | minimatch 11.0.9 -> 11.0.19 (lockfile only, dev); GHSA-3924-r96c-gp9w low; vulnerable 1 -> 0 |
 | GitTools/GitVersion | npm | PR #5609 | npm overrides: glob 14.0.3 -> 14.0.6, minimatch 11.0.2 -> 11.0.10, semver 7.8.5 -> 7.8.6; vulnerable 3 -> 0 |
-| projectdiscovery/nuclei | go | PR #9060 | gobwas/ws 1.5.0 -> 1.6.1 only (GO-2026-7150), issue #9070; dropped unused go-sdk bump after dwisiswant0 review; vulnerable 2 -> 1 |
+| projectdiscovery/nuclei | go | PR #9060 | gobwas/ws 1.5.0 -> 1.6.1 only (GO-2026-7150), issue #9070; dropped unused go-sdk bump after dwisiswant0 review; vulnerable 2 -> 1; closed by maintainer: nuclei does not import the affected wsflate package, so not affected |
 | TauricResearch/TradingAgents | npm | PR #1801 | cross-spawn 7.0.6 → 7.1.2 via `npm update` (3 lockfile lines); GHSA-ghv9-86vm-4v8m critical + 2 high; 1 → 0 vulnerable |
 | huginn/huginn | rubygems | skip | re-scan by deps-watch 1.123.1: 0 vulnerable (summary in summaries.json is stale) |
 | coreui/coreui-free-react-admin-template | npm | skip | re-scan by deps-watch 1.123.1: 0 vulnerable (summary is stale) |

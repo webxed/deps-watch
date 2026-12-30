@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T18:12:46.681Z",
+  "updatedAt": "2026-12-30T18:16:18.752Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -174,7 +174,7 @@
     {
       "repo": "projectdiscovery/nuclei",
       "number": 9060,
-      "note": "gobwas/ws 1.5.0 -> 1.6.1 only (GO-2026-7150), issue #9070; dropped unused go-sdk bump after dwisiswant0 review; vulnerable 2 -> 1 (remaining go-sdk finding is unused path); build + websocket tests pass"
+      "note": "gobwas/ws 1.5.0 -> 1.6.1 only (GO-2026-7150), issue #9070; dropped unused go-sdk bump after dwisiswant0 review; vulnerable 2 -> 1 (remaining go-sdk finding is unused path); build + websocket tests pass; closed by maintainer: nuclei does not import the affected wsflate package, so not affected"
     },
     {
       "repo": "JuliusBrussee/caveman",
