@@ -439,7 +439,7 @@
   "AlexsJones/llmfit": {
     "pr": 1487,
     "url": "https://github.com/AlexsJones/llmfit/pull/1487",
-    "finding": "deps-watch scan #23: 46->2 advisories, 24->2 affected packages; llmfit-web Vite 5->8 / Vitest 2->5 / jsdom 26->31 / testing libs + allowedHosts [] fix; targeted Cargo bumps; 43 web tests passed; chrono and curve25519 remain",
+    "finding": "deps-watch scan #23: llmfit-web only after review; Vite 5->8 / Vitest 2->5 / jsdom 26->31 / testing libs + allowedHosts [] fix; web advisories 33 on 14 packages -> 0; 43 tests and build pass; Cargo changes removed to separate follow-up",
     "thanks": {
       "by": "AlexsJones",
       "kind": "review",

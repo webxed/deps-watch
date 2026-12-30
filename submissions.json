@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T18:16:18.752Z",
+  "updatedAt": "2026-12-30T18:44:39.382Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -209,7 +209,7 @@
     {
       "repo": "AlexsJones/llmfit",
       "number": 1487,
-      "note": "deps-watch scan #23: 46->2 advisories, 24->2 affected packages; llmfit-web Vite5->8/Vitest2->5/jsdom26->31/testing libs + allowedHosts [] fix; targeted Cargo bumps incl plist->quick-xml0.42; 43 web tests passed, build passed, cargo check default members passed; chrono and curve25519 remain"
+      "note": "deps-watch scan #23: split after review to llmfit-web only (package.json, package-lock.json, vite.config.js); Vite5->8/Vitest2->5/jsdom26->31/testing libs + allowedHosts [] fix; targeted web scan 33 advisories on 14 packages -> 0; npm ci, 43 tests, build and npm audit pass; Cargo.lock removed, Rust updates deferred to separate targeted follow-up; awaiting re-review"
     },
     {
       "repo": "D-Robotics/moss",
