@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T04:35:26.224Z",
+  "updatedAt": "2026-12-30T05:40:36.420Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -245,6 +245,11 @@
       "repo": "rust-glancer/rust-glancer",
       "number": 353,
       "note": "deps-watch scan #38: npm audit fix in editors/code (lockfile only) reduces npm audit 39->18 vulnerabilities (critical 1->0) and deps-watch 86->25 advisories / 25->13 vulnerable packages; extension check, lint, test:unit, compile pass; remaining Cargo-lock/test fixtures and deeper npm dev findings left for follow-up"
+    },
+    {
+      "repo": "renovatebot/renovate",
+      "number": 49334,
+      "note": "deps-watch scan #39: direct minimatch 11.0.22 -> 11.0.31 clears GHSA-p9q2-3w37-w9wr; narrow minimumReleaseAgeExclude for minimatch 11.0.31 and @isaacs/nonrecursive-glob-match 1.1.14; pnpm-lock updated; deps-watch 166 -> 165 advisories; pnpm install frozen, generate, check pass; draft PR awaiting CLA"
     }
   ],
   "issues": [
