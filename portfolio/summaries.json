@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T10:52Z",
+ "updatedAt": "2026-12-30T21:19Z",
  "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -11915,6 +11915,42 @@
    "high": 5,
    "errors": 0,
    "scannedAt": "2026-12-30T04:27Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "kube-rs/kube": {
+   "eco": "cargo",
+   "deps": 64,
+   "outdated": 49,
+   "vulnerable": 8,
+   "critical": 0,
+   "high": 5,
+   "errors": 0,
+   "scannedAt": "2026-12-30T21:14Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "rk8s-dev/rk8s": {
+   "eco": "cargo",
+   "deps": 270,
+   "outdated": 217,
+   "vulnerable": 94,
+   "critical": 0,
+   "high": 36,
+   "errors": 0,
+   "scannedAt": "2026-12-30T21:18Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "calfonso/rusternetes": {
+   "eco": "cargo",
+   "deps": 106,
+   "outdated": 68,
+   "vulnerable": 33,
+   "critical": 0,
+   "high": 12,
+   "errors": 0,
+   "scannedAt": "2026-12-30T21:19Z",
    "appVersion": "1.131.0",
    "commit": null
   }

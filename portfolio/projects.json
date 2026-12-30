@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T04:26Z",
+ "updatedAt": "2026-12-30T21:12Z",
  "projects": [
   {
    "slug": "0xPlaygrounds/rig",
@@ -516,6 +516,10 @@
   {
    "slug": "cakephp/cakephp",
    "eco": "composer"
+  },
+  {
+   "slug": "calfonso/rusternetes",
+   "eco": "cargo"
   },
   {
    "slug": "cantools/cantools",
@@ -1990,6 +1994,10 @@
    "eco": "npm"
   },
   {
+   "slug": "kube-rs/kube",
+   "eco": "cargo"
+  },
+  {
    "slug": "kube-vip/kube-vip",
    "eco": "go"
   },
@@ -3179,6 +3187,10 @@
   },
   {
    "slug": "restatedev/restate",
+   "eco": "cargo"
+  },
+  {
+   "slug": "rk8s-dev/rk8s",
    "eco": "cargo"
   },
   {

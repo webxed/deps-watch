@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **1012** · dependencies: **102,547** ·
-packages with advisories: **11643** · critical/high advisories:
-**2007/15000**.
+Projects: **1015** · dependencies: **102,987** ·
+packages with advisories: **11778** · critical/high advisories:
+**2007/15053**.
 
-Last refresh: 2026-12-30T10:52Z · deps-watch: 1.131.0 ·
+Last refresh: 2026-12-30T21:19Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -182,6 +182,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [intlify/vue-i18n](https://github.com/intlify/vue-i18n) | npm | 112 | 82 | 14 | 1 | 35 | — |
 | [QuantumNous/new-api](https://github.com/QuantumNous/new-api) | go | 248 | 172 | 15 | 1 | 35 | — |
 | [shiaho777/web-to-app](https://github.com/shiaho777/web-to-app) | maven | 74 | 61 | 19 | 9 | 27 | — |
+| [rk8s-dev/rk8s](https://github.com/rk8s-dev/rk8s) | cargo | 270 | 217 | 94 | 0 | 36 | — |
 | [immich-app/immich](https://github.com/immich-app/immich) | npm | 258 | 196 | 23 | 3 | 32 | — |
 | [pulsejet/memories](https://github.com/pulsejet/memories) | npm | 92 | 41 | 12 | 6 | 29 | — |
 | [openbkn-ai/bkn-foundry](https://github.com/openbkn-ai/bkn-foundry) | go | 276 | 95 | 12 | 1 | 34 | — |
@@ -332,6 +333,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [tranxuanthang/lrcget](https://github.com/tranxuanthang/lrcget) | npm | 55 | 43 | 45 | 0 | 12 | — |
 | [build-admin/buildadmin](https://github.com/build-admin/buildadmin) | npm | 29 | 16 | 3 | 0 | 12 | — |
 | [datachain-ai/datachain](https://github.com/datachain-ai/datachain) | pypi | 27 | 24 | 5 | 1 | 11 | — |
+| [calfonso/rusternetes](https://github.com/calfonso/rusternetes) | cargo | 106 | 68 | 33 | 0 | 12 | — |
 | [langgenius/dify](https://github.com/langgenius/dify) | pypi | 113 | 81 | 7 | 2 | 9 | — |
 | [LMCache/LMCache](https://github.com/LMCache/LMCache) | pypi | 99 | 72 | 15 | 2 | 9 | — |
 | [youlaitech/vue3-element-admin](https://github.com/youlaitech/vue3-element-admin) | npm | 74 | 18 | 3 | 0 | 11 | — |
@@ -446,6 +448,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [rust-lang/this-week-in-rust](https://github.com/rust-lang/this-week-in-rust) | pypi | 46 | 33 | 22 | 1 | 4 | — |
 | [uiua-lang/uiua](https://github.com/uiua-lang/uiua) | cargo | 88 | 61 | 22 | 2 | 3 | — |
 | [rust-glancer/rust-glancer](https://github.com/rust-glancer/rust-glancer) | cargo | 69 | 41 | 9 | 0 | 5 | [#353](https://github.com/rust-glancer/rust-glancer/pull/353) |
+| [kube-rs/kube](https://github.com/kube-rs/kube) | cargo | 64 | 49 | 8 | 0 | 5 | — |
 | [denoland/deno](https://github.com/denoland/deno) | cargo | 402 | 189 | 20 | 1 | 3 | — |
 | [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | go | 442 | 165 | 9 | 0 | 4 | — |
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 51 | 🔴 ~~45~~ / 🟢 **23** | 🔴 ~~58~~ / 🟢 **7** | 🔴 ~~9~~ / 🟢 **0** | 🔴 ~~129~~ / 🟢 **4** | [#1084](https://github.com/antares-sql/antares/pull/1084) |
