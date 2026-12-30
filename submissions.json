@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:40:36.420Z",
+  "updatedAt": "2026-12-30T05:48:41.027Z",
   "prs": [
     {
       "repo": "phcode-dev/phoenix",
@@ -249,7 +249,7 @@
     {
       "repo": "renovatebot/renovate",
       "number": 49334,
-      "note": "deps-watch scan #39: direct minimatch 11.0.22 -> 11.0.31 clears GHSA-p9q2-3w37-w9wr; narrow minimumReleaseAgeExclude for minimatch 11.0.31 and @isaacs/nonrecursive-glob-match 1.1.14; pnpm-lock updated; deps-watch 166 -> 165 advisories; pnpm install frozen, generate, check pass; draft PR awaiting CLA"
+      "note": "deps-watch scan #39: direct minimatch 11.0.22 -> 11.0.31 clears GHSA-p9q2-3w37-w9wr; narrow minimumReleaseAgeExclude for minimatch 11.0.31 and @isaacs/nonrecursive-glob-match 1.1.14; pnpm-lock updated; deps-watch 166 -> 165 advisories; pnpm install frozen, generate, check pass; CLA signed; commit author linked to webxed; PR marked ready for review"
     }
   ],
   "issues": [

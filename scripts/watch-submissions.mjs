@@ -41,8 +41,17 @@ const prRow = async (entry) => {
   const pr = await api(`/repos/${entry.repo}/pulls/${entry.number}`);
   if (!pr) return `| ${entry.repo} | [#${entry.number}](https://github.com/${entry.repo}/pull/${entry.number}) | unknown | — | — | — |`;
   const checks = await api(`/repos/${entry.repo}/commits/${pr.head.sha}/check-runs?per_page=100`);
-  const runs = checks?.check_runs ?? [];
-  const failed = runs.filter((r) => ['failure', 'timed_out', 'cancelled'].includes(r.conclusion)).length;
+  // A force-push cancels the previous commit's workflow runs, and GitHub can
+  // still return those checks for the new head. They are not failures of the
+  // current commit.
+  const allRuns = checks?.check_runs ?? [];
+  const cancelledSuites = new Set(
+    allRuns.filter((r) => r.conclusion === 'cancelled').map((r) => r.check_suite?.id).filter(Boolean),
+  );
+  const runs = allRuns.filter(
+    (r) => r.conclusion !== 'cancelled' && !cancelledSuites.has(r.check_suite?.id),
+  );
+  const failed = runs.filter((r) => ['failure', 'timed_out'].includes(r.conclusion)).length;
   const passed = runs.filter((r) => r.conclusion === 'success').length;
   const reviewComments = pr.review_comments ?? 0;
   const state = pr.merged_at ? 'merged' : pr.state;
