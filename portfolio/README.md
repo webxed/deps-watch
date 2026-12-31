@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **1015** · dependencies: **102,987** ·
-packages with advisories: **11778** · critical/high advisories:
-**2007/15053**.
+Projects: **1015** · dependencies: **102,701** ·
+packages with advisories: **11734** · critical/high advisories:
+**2004/14963**.
 
-Last refresh: 2026-12-30T21:19Z · deps-watch: 1.131.0 ·
+Last refresh: 2026-12-31T11:04Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -101,7 +101,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [wandb/wandb](https://github.com/wandb/wandb) | pypi | 733 | 384 | 52 | 15 | 63 | — |
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | cpp | 82 | 61 | 18 | 10 | 67 | — |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | pypi | 57 | 53 | 9 | 10 | 67 | — |
-| [TangSY/echarts-map-demo](https://github.com/TangSY/echarts-map-demo) | npm | 12 | 3 | 44 | 4 | 70 | — |
 | [pgdogdev/pgdog](https://github.com/pgdogdev/pgdog) | cargo | 137 | 56 | 48 | 23 | 50 | — |
 | [KnockOutEZ/wigolo](https://github.com/KnockOutEZ/wigolo) | npm | 73 | 56 | 46 | 6 | 66 | — |
 | [chthollyphile/folia-major](https://github.com/chthollyphile/folia-major) | npm | 94 | 69 | 30 | 2 | 68 | — |
@@ -169,7 +168,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [redpanda-data/connect](https://github.com/redpanda-data/connect) | go | 676 | 399 | 33 | 9 | 31 | — |
 | [ManimCommunity/manim](https://github.com/ManimCommunity/manim) | pypi | 24 | 24 | 3 | 5 | 35 | — |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | cargo | 57 | 48 | 10 | 12 | 27 | — |
-| [Simon-He95/markstream-vue](https://github.com/Simon-He95/markstream-vue) | npm | 134 | 36 | 22 | 6 | 33 | — |
 | [converge-ai-labs/agent-foundation](https://github.com/converge-ai-labs/agent-foundation) | pypi | 233 | 🔴 ~~192~~ / 🟢 **133** | 🔴 ~~51~~ / 🔴 **57** | 🔴 ~~6~~ / 🟢 **3** | 🔴 ~~76~~ / 🟢 **36** | [#2318](https://github.com/converge-ai-labs/agent-foundation/pull/2318) |
 | [zyronon/TypeWords](https://github.com/zyronon/TypeWords) | npm | 29 | 25 | 5 | 0 | 39 | — |
 | [dylang/npm-check](https://github.com/dylang/npm-check) | npm | 33 | 2 | 32 | 9 | 29 | — |
@@ -177,6 +175,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [greghesp/ha-bambulab](https://github.com/greghesp/ha-bambulab) | pypi | 8 | 7 | 3 | 5 | 33 | — |
 | [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | pypi | 33 | 27 | 3 | 5 | 32 | [#65](https://github.com/3441293738/creatorhub/pull/65) |
 | [BytePioneer-AI/codex-host](https://github.com/BytePioneer-AI/codex-host) | npm | 147 | 78 | 36 | 9 | 28 | — |
+| [Simon-He95/markstream-vue](https://github.com/Simon-He95/markstream-vue) | npm | 54 | 40 | 15 | 7 | 30 | — |
 | [aandrew-me/ytDownloader](https://github.com/aandrew-me/ytDownloader) | npm | 7 | 6 | 10 | 1 | 36 | — |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 111 | 77 | 14 | 1 | 35 | — |
 | [intlify/vue-i18n](https://github.com/intlify/vue-i18n) | npm | 112 | 82 | 14 | 1 | 35 | — |
@@ -223,10 +222,10 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [lima-vm/lima](https://github.com/lima-vm/lima) | go | 390 | 122 | 5 | 0 | 28 | — |
 | [songloft-org/songloft](https://github.com/songloft-org/songloft) | go | 61 | 41 | 28 | 1 | 27 | — |
 | [pipipi-pikachu/PPTist](https://github.com/pipipi-pikachu/PPTist) | npm | 32 | 22 | 11 | 1 | 26 | — |
-| [tiny-craft/tiny-rdm](https://github.com/tiny-craft/tiny-rdm) | npm | 88 | 41 | 21 | 1 | 26 | — |
 | [vercel/chat](https://github.com/vercel/chat) | npm | 146 | 132 | 6 | 5 | 22 | — |
 | [hyperf/hyperf](https://github.com/hyperf/hyperf) | composer | 137 | 97 | 12 | 4 | 23 | — |
 | [oceanbase/powercontext](https://github.com/oceanbase/powercontext) | pypi | 232 | 168 | 49 | 5 | 22 | — |
+| [tiny-craft/tiny-rdm](https://github.com/tiny-craft/tiny-rdm) | npm | 81 | 43 | 19 | 1 | 25 | — |
 | [Soju06/codex-lb](https://github.com/Soju06/codex-lb) | pypi | 93 | 55 | 9 | 3 | 23 | — |
 | [jackotom/hongguo-drama](https://github.com/jackotom/hongguo-drama) | npm | 17 | 14 | 6 | 1 | 25 | — |
 | [LearningCircuit/local-deep-research](https://github.com/LearningCircuit/local-deep-research) | pypi | 128 | 91 | 15 | 4 | 22 | — |
@@ -249,7 +248,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [vortex-data/vortex](https://github.com/vortex-data/vortex) | cargo | 226 | 71 | 13 | 1 | 22 | — |
 | [nightscout/cgm-remote-monitor](https://github.com/nightscout/cgm-remote-monitor) | npm | 66 | 38 | 19 | 2 | 21 | — |
 | [laravel/framework](https://github.com/laravel/framework) | composer | 71 | 69 | 11 | 0 | 22 | — |
-| [trailhq/Trail-Code](https://github.com/trailhq/Trail-Code) | npm | 26 | 9 | 1 | 0 | 22 | — |
 | [appium/appium](https://github.com/appium/appium) | npm | 93 | 24 | 4 | 0 | 22 | — |
 | [rollup/rollup](https://github.com/rollup/rollup) | npm | 107 | 24 | 4 | 0 | 22 | — |
 | [Openpanel-dev/openpanel](https://github.com/Openpanel-dev/openpanel) | npm | 222 | 162 | 14 | 0 | 22 | — |
@@ -322,7 +320,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [argoproj/argo-cd](https://github.com/argoproj/argo-cd) | go | 438 | 180 | 10 | 0 | 13 | — |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | npm | 31 | 11 | 16 | 2 | 10 | — |
 | [ollama/ollama](https://github.com/ollama/ollama) | go | 100 | 51 | 8 | 2 | 10 | — |
-| [supercorp-ai/supergateway](https://github.com/supercorp-ai/supergateway) | npm | 43 | 12 | 5 | 0 | 12 | — |
+| [superdesigndev/treg](https://github.com/superdesigndev/treg) | pypi | 19 | 12 | 5 | 0 | 12 | — |
 | [salvo-rs/salvo](https://github.com/salvo-rs/salvo) | cargo | 173 | 148 | 25 | 1 | 11 | — |
 | [ZiChuanLan/freebie-radar](https://github.com/ZiChuanLan/freebie-radar) | npm | 29 | 22 | 4 | 1 | 11 | — |
 | [beenuar/AiSOC](https://github.com/beenuar/AiSOC) | pypi | 209 | 136 | 10 | 0 | 12 | — |
@@ -345,7 +343,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 128 | 66 | 15 | 1 | 9 | — |
 | [NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | pypi | 17 | 12 | 10 | 2 | 8 | — |
 | [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat) | pypi | 23 | 11 | 7 | 3 | 7 | — |
-| [varletjs/varlet](https://github.com/varletjs/varlet) | npm | 52 | 24 | 8 | 0 | 10 | — |
 | [BigPizzaV3/CodexPlusPlus](https://github.com/BigPizzaV3/CodexPlusPlus) | cargo | 78 | 60 | 34 | 1 | 9 | — |
 | [dundee/gdu](https://github.com/dundee/gdu) | go | 62 | 20 | 5 | 1 | 9 | — |
 | [s1dashu/quiet-md](https://github.com/s1dashu/quiet-md) | cargo | 93 | 60 | 17 | 0 | 10 | — |
@@ -389,6 +386,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) | cargo | 182 | 144 | 65 | 0 | 7 | — |
 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | pypi | 5 | 4 | 2 | 0 | 7 | — |
 | [babel/babel](https://github.com/babel/babel) | npm | 22 | 12 | 2 | 2 | 5 | — |
+| [TangSY/echarts-map-demo](https://github.com/TangSY/echarts-map-demo) | npm | 4 | 3 | 4 | 0 | 7 | — |
 | [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | npm | 29 | 20 | 2 | 0 | 7 | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) |
 | [egoist/mygo](https://github.com/egoist/mygo) | go | 68 | 43 | 27 | 1 | 6 | — |
 | [JetBrains/ideavim](https://github.com/JetBrains/ideavim) | maven | 34 | 25 | 8 | 1 | 6 | — |
@@ -404,8 +402,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [anomalyco/models.dev](https://github.com/anomalyco/models.dev) | npm | 5 | 5 | 1 | 0 | 6 | — |
 | [google/clusterfuzz](https://github.com/google/clusterfuzz) | pypi | 1 | 1 | 7 | 0 | 6 | — |
 | [schemathesis/schemathesis](https://github.com/schemathesis/schemathesis) | pypi | 14 | 13 | 5 | 4 | 2 | — |
-| [TeamPiped/Piped](https://github.com/TeamPiped/Piped) | npm | 37 | 11 | 4 | 0 | 6 | — |
-| [thinkgem/jeesite](https://github.com/thinkgem/jeesite) | npm | 97 | 23 | 2 | 0 | 6 | — |
 | [danielmiessler/Fabric](https://github.com/danielmiessler/Fabric) | go | 214 | 110 | 10 | 1 | 5 | — |
 | [apache/parquet-java](https://github.com/apache/parquet-java) | maven | 17 | 4 | 1 | 3 | 3 | — |
 | [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG) | pypi | 129 | 69 | 4 | 0 | 6 | — |
@@ -426,6 +422,9 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [tauri-apps/tauri](https://github.com/tauri-apps/tauri) | cargo | 181 | 105 | 13 | 0 | 5 | — |
 | [docmirror/dev-sidecar](https://github.com/docmirror/dev-sidecar) | npm | 11 | 2 | 2 | 0 | 5 | — |
 | [letta-ai/letta-code](https://github.com/letta-ai/letta-code) | npm | 25 | 21 | 4 | 1 | 4 | — |
+| [TeamPiped/Piped](https://github.com/TeamPiped/Piped) | npm | 13 | 11 | 3 | 0 | 5 | — |
+| [trailhq/Trail-Code](https://github.com/trailhq/Trail-Code) | npm | 15 | 10 | 3 | 0 | 5 | — |
+| [varletjs/varlet](https://github.com/varletjs/varlet) | npm | 26 | 24 | 6 | 0 | 5 | — |
 | [autobrr/qui](https://github.com/autobrr/qui) | go | 223 | 83 | 9 | 1 | 4 | — |
 | [cure53/DOMPurify](https://github.com/cure53/DOMPurify) | npm | 32 | 19 | 5 | 0 | 5 | — |
 | [bmax121/APatch](https://github.com/bmax121/APatch) | maven | 58 | 28 | 8 | 1 | 4 | — |
@@ -495,6 +494,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [discourse/discourse](https://github.com/discourse/discourse) | rubygems | 137 | 52 | 3 | 0 | 3 | — |
 | [symfony/symfony](https://github.com/symfony/symfony) | composer | 110 | 94 | 9 | 0 | 3 | — |
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | npm | 21 | 7 | 1 | 1 | 2 | — |
+| [supercorp-ai/supergateway](https://github.com/supercorp-ai/supergateway) | npm | 17 | 13 | 3 | 0 | 3 | — |
+| [thinkgem/jeesite](https://github.com/thinkgem/jeesite) | npm | 52 | 25 | 2 | 0 | 3 | — |
 | [wenzhixin/bootstrap-table](https://github.com/wenzhixin/bootstrap-table) | npm | 52 | 8 | 3 | 1 | 2 | — |
 | [AnalyseDeCircuit/oxideterm](https://github.com/AnalyseDeCircuit/oxideterm) | cargo | 328 | 209 | 28 | 1 | 2 | — |
 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | go | 180 | 106 | 4 | 0 | 3 | — |
@@ -604,8 +605,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [kanriapp/kanri](https://github.com/kanriapp/kanri) | npm | 46 | 40 | 25 | 0 | 1 | — |
 | [primefaces/primevue](https://github.com/primefaces/primevue) | npm | 7 | 6 | 2 | 0 | 1 | — |
 | [PrimeIntellect-ai/prime-rl](https://github.com/PrimeIntellect-ai/prime-rl) | pypi | 49 | 33 | 5 | 0 | 1 | — |
-| [timqian/chinese-independent-blogs](https://github.com/timqian/chinese-independent-blogs) | npm | 2 | 1 | 1 | 0 | 1 | — |
-| [TNTcraftHIM/Piik](https://github.com/TNTcraftHIM/Piik) | npm | 148 | 68 | 4 | 0 | 1 | — |
+| [sindresorhus/eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | npm | 23 | 12 | 3 | 0 | 1 | — |
+| [TNTcraftHIM/Piik](https://github.com/TNTcraftHIM/Piik) | npm | 137 | 99 | 8 | 0 | 1 | — |
 | [anomalyco/rune](https://github.com/anomalyco/rune) | cargo | 137 | 73 | 9 | 0 | 1 | — |
 | [coder/xum](https://github.com/coder/xum) | npm | 227 | 147 | 4 | 0 | 1 | — |
 | [downshift-js/downshift](https://github.com/downshift-js/downshift) | npm | 51 | 34 | 1 | 0 | 1 | — |
@@ -742,10 +743,9 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [Niek/chatgpt-web](https://github.com/Niek/chatgpt-web) | npm | 2 | 0 | 0 | 0 | 0 | — |
 | [onlook-dev/onlook](https://github.com/onlook-dev/onlook) | npm | 4 | 3 | 0 | 0 | 0 | [#3505](https://github.com/onlook-dev/onlook/pull/3505) |
 | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) | pypi | 4 | 3 | 0 | 0 | 0 | — |
-| [sandeco/reversa](https://github.com/sandeco/reversa) | npm | 4 | 4 | 0 | 0 | 0 | — |
+| [sandeco/reversa](https://github.com/sandeco/reversa) | npm | 5 | 3 | 0 | 0 | 0 | — |
 | [simonw/llm](https://github.com/simonw/llm) | pypi | 8 | 7 | 1 | 0 | 0 | — |
-| [sindresorhus/eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | npm | 60 | 11 | 1 | 0 | 0 | — |
-| [superdesigndev/treg](https://github.com/superdesigndev/treg) | pypi | 30 | 15 | 2 | 0 | 0 | — |
+| [timqian/chinese-independent-blogs](https://github.com/timqian/chinese-independent-blogs) | npm | 1 | 1 | 0 | 0 | 0 | — |
 | [VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy](https://github.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy) | pypi | 2 | 1 | 0 | 0 | 0 | — |
 | [vuejs/docs](https://github.com/vuejs/docs) | npm | 14 | 3 | 0 | 0 | 0 | — |
 | [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | npm | 25 | 8 | 0 | 0 | 0 | — |

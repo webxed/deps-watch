@@ -1,22 +1,22 @@
 # Portfolio statistics
 
-Last refresh: 2026-12-30T21:19Z · deps-watch: 1.131.0
+Last refresh: 2026-12-31T11:04Z · deps-watch: 1.131.0
 
 | Metric | Value |
 |---|---:|
 | Projects | 1015 |
-| Dependencies | 102,987 |
-| Outdated | 58,476 |
-| Packages with advisories | 11,778 |
-| Advisory critical | 2,007 |
-| Advisory high | 15,053 |
+| Dependencies | 102,701 |
+| Outdated | 58,514 |
+| Packages with advisories | 11,734 |
+| Advisory critical | 2,004 |
+| Advisory high | 14,963 |
 
 ## By ecosystem
 
 | Ecosystem | Projects | Dependencies | Vulnerable | critical | high |
 |---|---:|---:|---:|---:|---:|
-| npm | 362 | 28403 | 3961 | 714 | 6141 |
-| pypi | 150 | 10983 | 1835 | 518 | 4459 |
+| npm | 362 | 28128 | 3914 | 711 | 6039 |
+| pypi | 150 | 10972 | 1838 | 518 | 4471 |
 | cargo | 172 | 23195 | 3402 | 261 | 1645 |
 | go | 111 | 25028 | 1179 | 143 | 1145 |
 | maven | 98 | 7447 | 665 | 258 | 916 |

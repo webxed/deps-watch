@@ -9,10 +9,10 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-30T21:19Z · deps-watch 1.131.0 · catalog generated 2026-12-30T21:19Z
-- **207** of 1014 scanned repositories have no known advisories
+- Snapshot: 2026-12-31T11:04Z · deps-watch 1.131.0 · catalog generated 2026-12-31T11:04Z
+- **208** of 1014 scanned repositories have no known advisories
 - 15 of them are also fully up to date (no outdated dependencies)
-- By ecosystem: npm 90 · maven 39 · pypi 23 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 6
+- By ecosystem: npm 91 · maven 39 · pypi 23 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 6
 
 Filter, sort and inspect: [the board · clean page](https://webxed.github.io/deps-watch/clean.html).
 The machine-readable form is [clean.json](clean.json). Corrections:
@@ -57,6 +57,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [Automattic/mongoose](https://github.com/Automattic/mongoose) | npm | 8 | 2 | 27,440 | 2026-12-16 |
 | [mihonapp/mihon](https://github.com/mihonapp/mihon) | maven | 121 | 11 | 26,665 | 2026-12-13 |
 | [monicahq/monica](https://github.com/monicahq/monica) | composer | 64 | 8 | 26,178 | 2026-12-13 |
+| [timqian/chinese-independent-blogs](https://github.com/timqian/chinese-independent-blogs) | npm | 1 | 1 | 24,885 | 2026-12-31 |
 | [processing/p5.js](https://github.com/processing/p5.js) | npm | 13 | 5 | 24,660 | 2026-12-16 |
 | [Vonng/ddia](https://github.com/Vonng/ddia) | pypi | 2 | 1 | 24,112 | 2026-12-12 |
 | [guzzle/guzzle](https://github.com/guzzle/guzzle) | composer | 13 | 8 | 23,444 | 2026-12-13 |
@@ -219,7 +220,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [chhoumann/quickadd](https://github.com/chhoumann/quickadd) | npm | 9 | 4 | 2,436 | 2026-12-21 |
 | [wasmi-labs/wasmi](https://github.com/wasmi-labs/wasmi) | cargo | 20 | 8 | 2,377 | 2026-12-24 |
 | [cantools/cantools](https://github.com/cantools/cantools) | pypi | 4 | 4 | 2,360 | 2026-12-14 |
-| [sandeco/reversa](https://github.com/sandeco/reversa) | npm | 4 | 4 | 2,360 | 2026-12-12 |
+| [sandeco/reversa](https://github.com/sandeco/reversa) | npm | 5 | 3 | 2,360 | 2026-12-31 |
 | [lusingander/serie](https://github.com/lusingander/serie) | cargo | 22 | 0 ✓ | 2,250 | 2026-12-13 |
 | [kernalix7/winpodx](https://github.com/kernalix7/winpodx) | pypi | 3 | 1 | 2,234 | 2026-12-14 |
 | [ActivityLauncher/ActivityLauncher](https://github.com/ActivityLauncher/ActivityLauncher) | maven | 37 | 25 | 2,225 | 2026-12-14 |

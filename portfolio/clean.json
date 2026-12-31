@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-30T21:19Z",
- "snapshot": "2026-12-30T21:19Z",
+ "generatedAt": "2026-12-31T11:04Z",
+ "snapshot": "2026-12-31T11:04Z",
  "appVersion": "1.131.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
  "totalScanned": 1014,
- "totalClean": 207,
+ "totalClean": 208,
  "byEco": {
-  "npm": 90,
+  "npm": 91,
   "pypi": 23,
   "nuget": 6,
   "maven": 39,
@@ -400,6 +400,17 @@
    "stars": 26178,
    "archived": false,
    "scannedAt": "2026-12-13T09:44Z",
+   "upToDate": false
+  },
+  {
+   "slug": "timqian/chinese-independent-blogs",
+   "url": "https://github.com/timqian/chinese-independent-blogs",
+   "eco": "npm",
+   "deps": 1,
+   "outdated": 1,
+   "stars": 24885,
+   "archived": false,
+   "scannedAt": "2026-12-31T11:04Z",
    "upToDate": false
   },
   {
@@ -2188,11 +2199,11 @@
    "slug": "sandeco/reversa",
    "url": "https://github.com/sandeco/reversa",
    "eco": "npm",
-   "deps": 4,
-   "outdated": 4,
+   "deps": 5,
+   "outdated": 3,
    "stars": 2360,
    "archived": false,
-   "scannedAt": "2026-12-12T03:11Z",
+   "scannedAt": "2026-12-31T11:03Z",
    "upToDate": false
   },
   {
