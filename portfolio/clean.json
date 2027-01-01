@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-31T11:04Z",
- "snapshot": "2026-12-31T11:04Z",
+ "generatedAt": "2027-01-01T11:15Z",
+ "snapshot": "2027-01-01T11:15Z",
  "appVersion": "1.131.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
  "totalScanned": 1014,
@@ -1272,17 +1272,6 @@
    "upToDate": false
   },
   {
-   "slug": "yangzongzhuan/RuoYi-Vue3",
-   "url": "https://github.com/yangzongzhuan/RuoYi-Vue3",
-   "eco": "npm",
-   "deps": 25,
-   "outdated": 8,
-   "stars": 6834,
-   "archived": false,
-   "scannedAt": "2026-12-12T03:14Z",
-   "upToDate": false
-  },
-  {
    "slug": "Choices-js/Choices",
    "url": "https://github.com/Choices-js/Choices",
    "eco": "npm",
@@ -1378,7 +1367,7 @@
    "outdated": 1,
    "stars": 5981,
    "archived": false,
-   "scannedAt": "2026-12-12T03:12Z",
+   "scannedAt": "2027-01-01T11:12Z",
    "upToDate": false
   },
   {
@@ -1657,6 +1646,17 @@
    "upToDate": false
   },
   {
+   "slug": "acacode/swagger-typescript-api",
+   "url": "https://github.com/acacode/swagger-typescript-api",
+   "eco": "npm",
+   "deps": 17,
+   "outdated": 7,
+   "stars": 4128,
+   "archived": false,
+   "scannedAt": "2027-01-01T11:14Z",
+   "upToDate": false
+  },
+  {
    "slug": "spencermountain/spacetime",
    "url": "https://github.com/spencermountain/spacetime",
    "eco": "npm",
@@ -1825,11 +1825,11 @@
    "slug": "vuejs/docs",
    "url": "https://github.com/vuejs/docs",
    "eco": "npm",
-   "deps": 14,
+   "deps": 6,
    "outdated": 3,
    "stars": 3246,
    "archived": false,
-   "scannedAt": "2026-12-12T03:12Z",
+   "scannedAt": "2027-01-01T11:12Z",
    "upToDate": false
   },
   {

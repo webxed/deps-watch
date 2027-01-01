@@ -9,7 +9,7 @@ it says the scan completed without errors and no *known* advisory matched the sc
 next to each entry and are not counted as problems; dev and transitive dependencies are included.
 A project can turn up here one day and leave the catalog the next.
 
-- Snapshot: 2026-12-31T11:04Z · deps-watch 1.131.0 · catalog generated 2026-12-31T11:04Z
+- Snapshot: 2027-01-01T11:15Z · deps-watch 1.131.0 · catalog generated 2027-01-01T11:15Z
 - **208** of 1014 scanned repositories have no known advisories
 - 15 of them are also fully up to date (no outdated dependencies)
 - By ecosystem: npm 91 · maven 39 · pypi 23 · composer 13 · rubygems 11 · pub 11 · go 8 · nuget 6 · cargo 6
@@ -136,7 +136,6 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [github-changelog-generator/github-changelog-generator](https://github.com/github-changelog-generator/github-changelog-generator) | rubygems | 6 | 5 | 7,532 | 2026-12-13 |
 | [internetarchive/openlibrary](https://github.com/internetarchive/openlibrary) | pypi | 56 | 39 | 7,059 | 2026-12-16 |
 | [cowrie/cowrie](https://github.com/cowrie/cowrie) | pypi | 31 | 7 | 7,019 | 2026-12-12 |
-| [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | npm | 25 | 8 | 6,834 | 2026-12-12 |
 | [Choices-js/Choices](https://github.com/Choices-js/Choices) | npm | 1 | 1 | 6,817 | 2026-12-16 |
 | [melonjs/melonJS](https://github.com/melonjs/melonJS) | npm | 33 | 8 | 6,591 | 2026-12-29 |
 | [pixlcore/xyops](https://github.com/pixlcore/xyops) | npm | 46 | 14 | 6,417 | 2026-12-16 |
@@ -145,7 +144,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [scenario-labs/skills](https://github.com/scenario-labs/skills) | pypi | 60 | 13 | 6,225 | 2026-12-14 |
 | [css-doodle/css-doodle](https://github.com/css-doodle/css-doodle) | npm | 4 | 4 | 6,176 | 2026-12-12 |
 | [totec448-spec/chat-on-steroids](https://github.com/totec448-spec/chat-on-steroids) | npm | 26 | 3 | 5,983 | 2026-12-14 |
-| [VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy](https://github.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy) | pypi | 2 | 1 | 5,981 | 2026-12-12 |
+| [VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy](https://github.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy) | pypi | 2 | 1 | 5,981 | 2027-01-01 |
 | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) | npm | 1 | 1 | 5,955 | 2026-12-16 |
 | [mscdex/ssh2](https://github.com/mscdex/ssh2) | npm | 2 | 0 ✓ | 5,839 | 2026-12-16 |
 | [physicsdolphin/nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) | cargo | 9 | 7 | 5,706 | 2026-12-25 |
@@ -171,6 +170,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [timgit/pg-boss](https://github.com/timgit/pg-boss) | npm | 17 | 5 | 4,252 | 2026-12-17 |
 | [stumpy-dev/stumpy](https://github.com/stumpy-dev/stumpy) | pypi | 4 | 4 | 4,203 | 2026-12-17 |
 | [home-assistant/android](https://github.com/home-assistant/android) | maven | 89 | 10 | 4,163 | 2026-12-14 |
+| [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | npm | 17 | 7 | 4,128 | 2027-01-01 |
 | [spencermountain/spacetime](https://github.com/spencermountain/spacetime) | npm | 2 | 2 | 4,102 | 2026-12-16 |
 | [MeteorDevelopment/meteor-client](https://github.com/MeteorDevelopment/meteor-client) | maven | 16 | 5 | 4,098 | 2026-12-14 |
 | [Mangi-11/Eta](https://github.com/Mangi-11/Eta) | maven | 41 | 4 | 3,998 | 2026-12-13 |
@@ -186,7 +186,7 @@ The machine-readable form is [clean.json](clean.json). Corrections:
 | [zcreativelabs/react-simple-maps](https://github.com/zcreativelabs/react-simple-maps) | npm | 8 | 4 | 3,397 | 2026-12-17 |
 | [zephir-lang/zephir](https://github.com/zephir-lang/zephir) | composer | 3 | 2 | 3,378 | 2026-12-16 |
 | [Legrandin/pycryptodome](https://github.com/Legrandin/pycryptodome) | pypi | 6 | 2 | 3,309 | 2026-12-13 |
-| [vuejs/docs](https://github.com/vuejs/docs) | npm | 14 | 3 | 3,246 | 2026-12-12 |
+| [vuejs/docs](https://github.com/vuejs/docs) | npm | 6 | 3 | 3,246 | 2027-01-01 |
 | [PimpinPumpkin/Vela](https://github.com/PimpinPumpkin/Vela) | maven | 53 | 37 | 3,223 | 2026-12-13 |
 | [DDDMUC/dsh-free-search](https://github.com/DDDMUC/dsh-free-search) | npm | 5 | 3 | 3,158 | 2026-12-12 |
 | [sebhildebrandt/systeminformation](https://github.com/sebhildebrandt/systeminformation) | npm | 4 | 4 | 3,155 | 2026-12-13 |

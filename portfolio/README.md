@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **1015** · dependencies: **102,701** ·
-packages with advisories: **11734** · critical/high advisories:
-**2004/14963**.
+Projects: **1015** · dependencies: **102,277** ·
+packages with advisories: **11702** · critical/high advisories:
+**1999/14921**.
 
-Last refresh: 2026-12-31T11:04Z · deps-watch: 1.131.0 ·
+Last refresh: 2027-01-01T11:15Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -31,7 +31,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | ccch1mneyyy/dsh-TUI | tar 7.5.22 -> 8.1.8 and semver ^7.0.0 -> ^7.8.6; PR auto-closed: repo accepts PRs only from .github/APPROVED_CONTRIBUTORS (linking an issue does not authorize) | [#2244](https://github.com/ccch1mneyyy/dsh-TUI/pull/2244) | closed by project policy |
 | colbymchenry/codegraph | no dependency automation: 39 of 53 direct deps outdated, one critical advisory (astro 6.3.7), no .github/dependabot.yml | [#3759](https://github.com/colbymchenry/codegraph/pull/3759) | open |
 | AlexsJones/llmfit | deps-watch scan #23: llmfit-web only after review; Vite 5->8 / Vitest 2->5 / jsdom 26->31 / testing libs + allowedHosts [] fix; web advisories 33 on 14 packages -> 0; 43 tests and build pass; Cargo changes removed to separate follow-up | [#1487](https://github.com/AlexsJones/llmfit/pull/1487) | open |
-| acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
 | prisma/studio | vitest 4.0.17 -> 4.1.0 (critical UI server file read/exec), happy-dom 20.8.9 -> 21.0.4 (high import alias RCE); pnpm-lock refreshed | [#1668](https://github.com/prisma/studio/pull/1668) | open |
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
 | rust-glancer/rust-glancer | editors/code package-lock refresh via npm audit fix: npm audit 39 -> 18 vulnerabilities (critical 1 -> 0), deps-watch 86 -> 25 advisories and 25 -> 13 vulnerable packages; package.json unchanged; no forced majors; remaining Cargo/test-fixture and deeper npm findings left for follow-up | [#353](https://github.com/rust-glancer/rust-glancer/pull/353) | open |
@@ -40,6 +39,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | tediousjs/node-mssql | lockfile refresh via npm audit fix: tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also fixed; vulnerable packages 6 -> 3 (remaining dev-only) | [#2016](https://github.com/tediousjs/node-mssql/pull/2016) | open |
 | tiann/iDroid | tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0 | [#5410](https://github.com/tiann/iDroid/pull/5410) | merged · verified |
 | onlook-dev/onlook | apps/studio devDependencies: parse5 8.0.1 -> 8.1.1, semver ~7.7.3 -> ~7.8.6, vite ^7.3.6 -> ^7.3.8 clears 8 advisories on 3 packages; vulnerable packages 3 -> 0; lockfile + NOTICE/compliance + empty changeset | [#3505](https://github.com/onlook-dev/onlook/pull/3505) | open |
+| acacode/swagger-typescript-api | axios 1.18.1 -> 1.20.0: HTTP/2 DNS and proxy bypass (GHSA-3pq3-5fj3-cg6v), session init DoS (GHSA-542g-h47m-68v8), fromDataURI ReDoS (GHSA-c29m-xwm3-cm6r) | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) | closed (superseded) |
 | brookhong/Surfingkeys | dompurify ^3.4.13 -> ^3.5.0: SAFE_FOR_TEMPLATES bypass via nested form (GHSA-hrxw-jjj6-2g2j) | [#2489](https://github.com/brookhong/Surfingkeys/pull/2489) | merged · verified |
 | longbridge/nsh | 12 advisory-affected packages updated in root/gpui/embed-gpui Cargo.lock + astro 7.5.2 in website; 24 -> 12 packages with advisories; issue #6466 | [#6467](https://github.com/longbridge/nsh/pull/6467) | merged · verified |
 | NomaDamas/k-skill | lockfile only: fast-uri 3.1.5 -> 3.1.9 and nested 4.1.2 -> 4.2.4 clears 10 advisories; vulnerable packages 1 -> 0 (PR to dev, Korean per CONTRIBUTING) | [#837](https://github.com/NomaDamas/k-skill/pull/837) | merged · verified |
@@ -86,8 +86,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [payloadcms/payload](https://github.com/payloadcms/payload) | npm | 243 | 182 | 22 | 18 | 91 | — |
 | [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | pypi | 126 | 100 | 18 | 7 | 101 | [#11940](https://github.com/AstrBotDevs/AstrBot/pull/11940) |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 41 | 33 | 12 | 13 | 93 | — |
-| [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus) | npm | 154 | 72 | 32 | 8 | 97 | — |
 | [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 24 | 20 | 41 | 4 | 100 | — |
+| [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus) | npm | 106 | 44 | 28 | 9 | 95 | — |
 | [yetone/cumora](https://github.com/yetone/cumora) | npm | 83 | 72 | 46 | 6 | 96 | — |
 | [dlt-hub/dlt](https://github.com/dlt-hub/dlt) | pypi | 90 | 83 | 55 | 10 | 90 | — |
 | [react/react](https://github.com/react/react) | npm | 293 | 255 | 78 | 17 | 79 | — |
@@ -95,10 +95,10 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [ruvnet/RuView](https://github.com/ruvnet/RuView) | cargo | 283 | 243 | 82 | 11 | 81 | — |
 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | npm | 221 | 187 | 28 | 19 | 69 | — |
 | [TencentCloud/Octop](https://github.com/TencentCloud/Octop) | pypi | 115 | 86 | 30 | 4 | 83 | — |
+| [wandb/wandb](https://github.com/wandb/wandb) | pypi | 733 | 414 | 58 | 18 | 68 | — |
 | [Notsfsssf/pixez-flutter](https://github.com/Notsfsssf/pixez-flutter) | pub | 215 | 146 | 75 | 14 | 72 | — |
 | [flowsint/flowsint](https://github.com/flowsint/flowsint) | npm | 137 | 🔴 ~~154~~ / 🟢 **118** | 🔴 ~~17~~ / 🔴 **23** | 🔴 ~~4~~ / 🔴 **9** | 🔴 ~~11~~ / 🔴 **71** | [#260](https://github.com/flowsint/flowsint/pull/260) |
 | [the-benchmarker/web-frameworks](https://github.com/the-benchmarker/web-frameworks) | composer | 420 | 191 | 35 | 15 | 65 | — |
-| [wandb/wandb](https://github.com/wandb/wandb) | pypi | 733 | 384 | 52 | 15 | 63 | — |
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | cpp | 82 | 61 | 18 | 10 | 67 | — |
 | [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | pypi | 57 | 53 | 9 | 10 | 67 | — |
 | [pgdogdev/pgdog](https://github.com/pgdogdev/pgdog) | cargo | 137 | 56 | 48 | 23 | 50 | — |
@@ -178,6 +178,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [Simon-He95/markstream-vue](https://github.com/Simon-He95/markstream-vue) | npm | 54 | 40 | 15 | 7 | 30 | — |
 | [aandrew-me/ytDownloader](https://github.com/aandrew-me/ytDownloader) | npm | 7 | 6 | 10 | 1 | 36 | — |
 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | npm | 111 | 77 | 14 | 1 | 35 | — |
+| [vybenetwork/solana-swap-api](https://github.com/vybenetwork/solana-swap-api) | npm | 6 | 6 | 12 | 1 | 35 | — |
 | [intlify/vue-i18n](https://github.com/intlify/vue-i18n) | npm | 112 | 82 | 14 | 1 | 35 | — |
 | [QuantumNous/new-api](https://github.com/QuantumNous/new-api) | go | 248 | 172 | 15 | 1 | 35 | — |
 | [shiaho777/web-to-app](https://github.com/shiaho777/web-to-app) | maven | 74 | 61 | 19 | 9 | 27 | — |
@@ -195,7 +196,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [oblien/openship](https://github.com/oblien/openship) | npm | 335 | 254 | 17 | 1 | 33 | — |
 | [brightdata/brightdata-mcp](https://github.com/brightdata/brightdata-mcp) | npm | 6 | 5 | 11 | 2 | 32 | — |
 | [NVIDIA-NeMo/Switchyard](https://github.com/NVIDIA-NeMo/Switchyard) | cargo | 106 | 84 | 27 | 6 | 28 | — |
-| [vueComponent/ant-design-vue](https://github.com/vueComponent/ant-design-vue) | npm | 203 | 21 | 19 | 2 | 31 | — |
 | [lexmount/moli](https://github.com/lexmount/moli) | cargo | 187 | 119 | 39 | 1 | 32 | — |
 | [dbgate/dbgate](https://github.com/dbgate/dbgate) | npm | 173 | 85 | 11 | 3 | 30 | [#1664](https://github.com/dbgate/dbgate/pull/1664) |
 | [pure-css/pure](https://github.com/pure-css/pure) | npm | 25 | 4 | 9 | 3 | 30 | — |
@@ -204,7 +204,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [nwjs/nw.js](https://github.com/nwjs/nw.js) | npm | 19 | 17 | 6 | 2 | 30 | — |
 | [pritunl/pritunl](https://github.com/pritunl/pritunl) | pypi | 49 | 31 | 22 | 5 | 27 | — |
 | [spring-projects/spring-boot](https://github.com/spring-projects/spring-boot) | maven | 85 | 46 | 21 | 6 | 25 | — |
-| [vybenetwork/solana-swap-api](https://github.com/vybenetwork/solana-swap-api) | npm | 10 | 6 | 13 | 1 | 30 | — |
 | [mvschwarz/openrig](https://github.com/mvschwarz/openrig) | npm | 59 | 46 | 17 | 3 | 28 | — |
 | [microsoft/apm](https://github.com/microsoft/apm) | pypi | 35 | 30 | 6 | 1 | 29 | — |
 | [puma/puma](https://github.com/puma/puma) | rubygems | 14 | 14 | 4 | 1 | 29 | — |
@@ -293,7 +292,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [dapr/dapr](https://github.com/dapr/dapr) | go | 713 | 480 | 37 | 2 | 14 | — |
 | [rany2/edge-tts](https://github.com/rany2/edge-tts) | pypi | 4 | 4 | 2 | 1 | 15 | — |
 | [yudaocode/yudao-ui-admin-vue3](https://github.com/yudaocode/yudao-ui-admin-vue3) | npm | 69 | 40 | 5 | 1 | 15 | — |
-| [vuejs/vue](https://github.com/vuejs/vue) | npm | 69 | 10 | 12 | 3 | 12 | — |
 | [openlayers/openlayers](https://github.com/openlayers/openlayers) | npm | 86 | 43 | 17 | 4 | 11 | — |
 | [code-yeongyu/lazycodex](https://github.com/code-yeongyu/lazycodex) | npm | 28 | 23 | 6 | 5 | 10 | — |
 | [GoogleCloudPlatform/scion](https://github.com/GoogleCloudPlatform/scion) | go | 335 | 221 | 20 | 1 | 14 | — |
@@ -301,7 +299,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [fission/fission](https://github.com/fission/fission) | go | 253 | 128 | 4 | 6 | 9 | — |
 | [homeassistant-ai/ha-mcp](https://github.com/homeassistant-ai/ha-mcp) | pypi | 55 | 47 | 8 | 2 | 13 | — |
 | [react/react-native](https://github.com/react/react-native) | cpp | 147 | 110 | 17 | 1 | 13 | — |
-| [wechatsync/Wechatsync](https://github.com/wechatsync/Wechatsync) | npm | 69 | 32 | 10 | 4 | 10 | — |
 | [xingpingcn/enhanced-FaaS-in-China](https://github.com/xingpingcn/enhanced-FaaS-in-China) | pypi | 2 | 2 | 1 | 0 | 14 | — |
 | [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio) | npm | 17 | 7 | 2 | 0 | 14 | — |
 | [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit) | cargo | 41 | 20 | 24 | 3 | 11 | [#1487](https://github.com/AlexsJones/llmfit/pull/1487) |
@@ -334,7 +331,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [calfonso/rusternetes](https://github.com/calfonso/rusternetes) | cargo | 106 | 68 | 33 | 0 | 12 | — |
 | [langgenius/dify](https://github.com/langgenius/dify) | pypi | 113 | 81 | 7 | 2 | 9 | — |
 | [LMCache/LMCache](https://github.com/LMCache/LMCache) | pypi | 99 | 72 | 15 | 2 | 9 | — |
-| [youlaitech/vue3-element-admin](https://github.com/youlaitech/vue3-element-admin) | npm | 74 | 18 | 3 | 0 | 11 | — |
+| [youlaitech/vue3-element-admin](https://github.com/youlaitech/vue3-element-admin) | npm | 30 | 19 | 3 | 0 | 11 | — |
 | [ThinkInAIXYZ/deepchat](https://github.com/ThinkInAIXYZ/deepchat) | npm | 67 | 44 | 11 | 1 | 10 | — |
 | [agentgateway/agentgateway](https://github.com/agentgateway/agentgateway) | cargo | 702 | 236 | 27 | 0 | 11 | — |
 | [blacklanternsecurity/bbot](https://github.com/blacklanternsecurity/bbot) | pypi | 33 | 29 | 7 | 0 | 11 | — |
@@ -387,7 +384,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | pypi | 5 | 4 | 2 | 0 | 7 | — |
 | [babel/babel](https://github.com/babel/babel) | npm | 22 | 12 | 2 | 2 | 5 | — |
 | [TangSY/echarts-map-demo](https://github.com/TangSY/echarts-map-demo) | npm | 4 | 3 | 4 | 0 | 7 | — |
-| [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | npm | 29 | 20 | 2 | 0 | 7 | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) |
 | [egoist/mygo](https://github.com/egoist/mygo) | go | 68 | 43 | 27 | 1 | 6 | — |
 | [JetBrains/ideavim](https://github.com/JetBrains/ideavim) | maven | 34 | 25 | 8 | 1 | 6 | — |
 | [openrewrite/rewrite](https://github.com/openrewrite/rewrite) | maven | 115 | 67 | 10 | 0 | 7 | — |
@@ -420,6 +416,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [fatedier/frp](https://github.com/fatedier/frp) | go | 68 | 31 | 4 | 1 | 4 | — |
 | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) | npm | 160 | 130 | 19 | 1 | 4 | — |
 | [tauri-apps/tauri](https://github.com/tauri-apps/tauri) | cargo | 181 | 105 | 13 | 0 | 5 | — |
+| [vuejs/vue](https://github.com/vuejs/vue) | npm | 13 | 10 | 3 | 0 | 5 | — |
 | [docmirror/dev-sidecar](https://github.com/docmirror/dev-sidecar) | npm | 11 | 2 | 2 | 0 | 5 | — |
 | [letta-ai/letta-code](https://github.com/letta-ai/letta-code) | npm | 25 | 21 | 4 | 1 | 4 | — |
 | [TeamPiped/Piped](https://github.com/TeamPiped/Piped) | npm | 13 | 11 | 3 | 0 | 5 | — |
@@ -453,6 +450,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [antares-sql/antares](https://github.com/antares-sql/antares) | npm | 51 | 🔴 ~~45~~ / 🟢 **23** | 🔴 ~~58~~ / 🟢 **7** | 🔴 ~~9~~ / 🟢 **0** | 🔴 ~~129~~ / 🟢 **4** | [#1084](https://github.com/antares-sql/antares/pull/1084) |
 | [epicmaxco/vuestic-ui](https://github.com/epicmaxco/vuestic-ui) | npm | 41 | 30 | 1 | 0 | 4 | — |
 | [fmhy/edit](https://github.com/fmhy/edit) | npm | 17 | 10 | 3 | 0 | 4 | — |
+| [vueComponent/ant-design-vue](https://github.com/vueComponent/ant-design-vue) | npm | 22 | 21 | 3 | 0 | 4 | — |
 | [ffroliva/gflow-cli](https://github.com/ffroliva/gflow-cli) | pypi | 46 | 29 | 3 | 0 | 4 | — |
 | [fishjar/kiss-translator](https://github.com/fishjar/kiss-translator) | npm | 63 | 55 | 7 | 1 | 3 | — |
 | [hypit-ai/hypit](https://github.com/hypit-ai/hypit) | npm | 30 | 21 | 5 | 0 | 4 | — |
@@ -496,8 +494,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | npm | 21 | 7 | 1 | 1 | 2 | — |
 | [supercorp-ai/supergateway](https://github.com/supercorp-ai/supergateway) | npm | 17 | 13 | 3 | 0 | 3 | — |
 | [thinkgem/jeesite](https://github.com/thinkgem/jeesite) | npm | 52 | 25 | 2 | 0 | 3 | — |
-| [wenzhixin/bootstrap-table](https://github.com/wenzhixin/bootstrap-table) | npm | 52 | 8 | 3 | 1 | 2 | — |
-| [AnalyseDeCircuit/oxideterm](https://github.com/AnalyseDeCircuit/oxideterm) | cargo | 328 | 209 | 28 | 1 | 2 | — |
+| [wechatsync/Wechatsync](https://github.com/wechatsync/Wechatsync) | npm | 38 | 29 | 3 | 0 | 3 | — |
+| [AnalyseDeCircuit/oxideterm](https://github.com/AnalyseDeCircuit/oxideterm) | cargo | 338 | 199 | 29 | 1 | 2 | — |
 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | go | 180 | 106 | 4 | 0 | 3 | — |
 | [tinygo-org/tinygo](https://github.com/tinygo-org/tinygo) | go | 56 | 38 | 7 | 0 | 3 | — |
 | [wabarc/wayback](https://github.com/wabarc/wayback) | go | 186 | 83 | 8 | 0 | 3 | — |
@@ -607,6 +605,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [PrimeIntellect-ai/prime-rl](https://github.com/PrimeIntellect-ai/prime-rl) | pypi | 49 | 33 | 5 | 0 | 1 | — |
 | [sindresorhus/eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | npm | 23 | 12 | 3 | 0 | 1 | — |
 | [TNTcraftHIM/Piik](https://github.com/TNTcraftHIM/Piik) | npm | 137 | 99 | 8 | 0 | 1 | — |
+| [wenzhixin/bootstrap-table](https://github.com/wenzhixin/bootstrap-table) | npm | 9 | 8 | 1 | 1 | 0 | — |
 | [anomalyco/rune](https://github.com/anomalyco/rune) | cargo | 137 | 73 | 9 | 0 | 1 | — |
 | [coder/xum](https://github.com/coder/xum) | npm | 227 | 147 | 4 | 0 | 1 | — |
 | [downshift-js/downshift](https://github.com/downshift-js/downshift) | npm | 51 | 34 | 1 | 0 | 1 | — |
@@ -747,9 +746,10 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [simonw/llm](https://github.com/simonw/llm) | pypi | 8 | 7 | 1 | 0 | 0 | — |
 | [timqian/chinese-independent-blogs](https://github.com/timqian/chinese-independent-blogs) | npm | 1 | 1 | 0 | 0 | 0 | — |
 | [VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy](https://github.com/VPN-Subcription-Links/ClashX-V2Ray-TopFreeProxy) | pypi | 2 | 1 | 0 | 0 | 0 | — |
-| [vuejs/docs](https://github.com/vuejs/docs) | npm | 14 | 3 | 0 | 0 | 0 | — |
-| [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | npm | 25 | 8 | 0 | 0 | 0 | — |
-| [anomalyco/opencode-rune](https://github.com/anomalyco/opencode-rune) | cargo | 77 | 44 | 14 | 0 | 0 | — |
+| [vuejs/docs](https://github.com/vuejs/docs) | npm | 6 | 3 | 0 | 0 | 0 | — |
+| [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | npm | 18 | 8 | 1 | 0 | 0 | — |
+| [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | npm | 17 | 7 | 0 | 0 | 0 | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) |
+| [anomalyco/opencode-rune](https://github.com/anomalyco/opencode-rune) | cargo | 77 | 50 | 15 | 0 | 0 | — |
 | [authelia/authelia](https://github.com/authelia/authelia) | go | 211 | 53 | 1 | 0 | 0 | — |
 | [bjarneo/cliamp](https://github.com/bjarneo/cliamp) | go | 101 | 53 | 2 | 0 | 0 | — |
 | [cargo-bins/cargo-binstall](https://github.com/cargo-bins/cargo-binstall) | cargo | 84 | 7 | 5 | 0 | 0 | — |
