@@ -1,17 +1,17 @@
 {
- "generatedAt": "2027-01-01T11:15Z",
- "snapshot": "2027-01-01T11:15Z",
+ "generatedAt": "2027-01-02T10:32Z",
+ "snapshot": "2027-01-02T10:32Z",
  "appVersion": "1.131.0",
  "criteria": "the scan completed without errors (no scan failure, errors == 0), dependencies > 0, and zero packages with known advisories (OSV/GHSA/RustSec) in the scanned tree, transitive and dev dependencies included, at the scan date",
  "totalScanned": 1014,
- "totalClean": 208,
+ "totalClean": 210,
  "byEco": {
   "npm": 91,
   "pypi": 23,
   "nuget": 6,
   "maven": 39,
   "composer": 13,
-  "go": 8,
+  "go": 10,
   "rubygems": 11,
   "pub": 11,
   "cargo": 6
@@ -1264,11 +1264,11 @@
    "slug": "cowrie/cowrie",
    "url": "https://github.com/cowrie/cowrie",
    "eco": "pypi",
-   "deps": 31,
-   "outdated": 7,
+   "deps": 30,
+   "outdated": 5,
    "stars": 7019,
    "archived": false,
-   "scannedAt": "2026-12-12T12:13Z",
+   "scannedAt": "2027-01-02T10:32Z",
    "upToDate": false
   },
   {
@@ -1489,6 +1489,17 @@
    "stars": 4981,
    "archived": false,
    "scannedAt": "2026-12-16T23:28Z",
+   "upToDate": false
+  },
+  {
+   "slug": "autobrr/qui",
+   "url": "https://github.com/autobrr/qui",
+   "eco": "go",
+   "deps": 188,
+   "outdated": 64,
+   "stars": 4980,
+   "archived": false,
+   "scannedAt": "2027-01-02T10:30Z",
    "upToDate": false
   },
   {
@@ -1808,6 +1819,17 @@
    "stars": 3378,
    "archived": false,
    "scannedAt": "2026-12-16T14:29Z",
+   "upToDate": false
+  },
+  {
+   "slug": "ClickHouse/clickhouse-go",
+   "url": "https://github.com/ClickHouse/clickhouse-go",
+   "eco": "go",
+   "deps": 59,
+   "outdated": 24,
+   "stars": 3370,
+   "archived": false,
+   "scannedAt": "2027-01-02T10:31Z",
    "upToDate": false
   },
   {

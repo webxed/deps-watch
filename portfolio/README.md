@@ -4,11 +4,11 @@ Refreshed automatically by [`.github/workflows/portfolio.yml`](../.github/workfl
 every run installs the latest published `deps-watch`, scans the next batch of projects at
 their current default branch, and rewrites this file. No development session is involved.
 
-Projects: **1015** · dependencies: **102,277** ·
-packages with advisories: **11702** · critical/high advisories:
-**1999/14921**.
+Projects: **1015** · dependencies: **101,839** ·
+packages with advisories: **11634** · critical/high advisories:
+**1988/14854**.
 
-Last refresh: 2027-01-01T11:15Z · deps-watch: 1.131.0 ·
+Last refresh: 2027-01-02T10:32Z · deps-watch: 1.131.0 ·
 per-project `scannedAt` is in [`summaries.json`](summaries.json). Every pull request opened from these
 scans is tracked on the [submissions status page](SUBMISSIONS.md), refreshed a few times a day.
 
@@ -22,7 +22,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | AstrBotDevs/AstrBot | Python floors (pillow 13, aiohttp 3.14.5, pypdf 7.4, cryptography 51, filelock 4.6.1, mcp 1.30, pyjwt 2.15.1, pip 26.3.1, otel-api 1.46.1, certifi 2026.11.20) + dashboard npm pins; fixes #11939 — closed by maintainer (Soulter): dependency floor raises may break users upgrading from older AstrBot versions; issue #11939 closed as completed | [#11940](https://github.com/AstrBotDevs/AstrBot/pull/11940) | closed (superseded) |
 | flowsint/flowsint | maplibre-gl ^5.1.1 -> ^5.24.1: critical DOM.sanitize() bypass (GHSA-jrc7-96c5-q579); yarn.lock refreshed | [#260](https://github.com/flowsint/flowsint/pull/260) | merged · verified |
 | open-webui/open-webui | two critical advisories on the auth path: PyJWT 2.13.0 (GHSA-ffc3-869f-jxw9) and authlib 1.7.2 (GHSA-6v38-4h7w-rj9h); chromadb has no patched release. PR closed by the project bot: contributions need a maintainer invitation, base branch dev, a linked issue and CLA text | [#36168](https://github.com/open-webui/open-webui/pull/36168) | closed by project policy |
-| apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |
 | phcode-dev/phoenix | critical cross-spawn@7.0.6 (GHSA-ghv9-86vm-4v8m, Windows command injection via batch files) — floor raised to ^7.1.0 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) | closed (superseded) |
 | converge-ai-labs/agent-foundation | next 16.3.6 -> 16.4.1 (two critical RCE), PyJWT floor 2.14.0, anyio floor 4.14.2; closes issue #2317 | [#2318](https://github.com/converge-ai-labs/agent-foundation/pull/2318) | merged · verified |
 | 3441293738/creatorhub | Pillow >=12.3.0 -> >=13.0.0: five critical advisories (heap overflows in TIFF/JPEG/FlashPix, stale buffers, Ghostscript argument injection) | [#65](https://github.com/3441293738/creatorhub/pull/65) | open |
@@ -35,6 +34,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | esp-rs/esp-hal | optional rand_core 0.6 floor raised to 0.6.2 (GHSA-w7j2-35mf-95p7, critical buffer length check) | [#7114](https://github.com/esp-rs/esp-hal/pull/7114) | merged · verified |
 | rust-glancer/rust-glancer | editors/code package-lock refresh via npm audit fix: npm audit 39 -> 18 vulnerabilities (critical 1 -> 0), deps-watch 86 -> 25 advisories and 25 -> 13 vulnerable packages; package.json unchanged; no forced majors; remaining Cargo/test-fixture and deeper npm findings left for follow-up | [#353](https://github.com/rust-glancer/rust-glancer/pull/353) | open |
 | antares-sql/antares | mysql2 ~3.9.7 -> ~3.22.0 (GHSA-3f6p-5ww8-9rcr, auth plugin downgrade leaks credentials) and vue-i18n ~9.13.1 -> ~9.14.3 (GHSA-p2ph-7g93-hw3m, prototype pollution) | [#1084](https://github.com/antares-sql/antares/pull/1084) | merged · verified |
+| apache/pouchdb | body-parser 1.20.3 -> 1.20.9: DoS via trailing bytes after a compressed body (GHSA-27r3-jxmh-p828) | [#9306](https://github.com/apache/pouchdb/pull/9306) | open |
 | t8y2/motty | website: next ^16.4.2 -> ^16.5.1: seven moderate advisories (SVG bypass, HttpOnly cookie exposure, cache disclosure/poisoning); pnpm-lock refreshed | [#3191](https://github.com/t8y2/motty/pull/3191) | merged · verified |
 | tediousjs/node-mssql | lockfile refresh via npm audit fix: tedious 19.2.2 -> 20.6.0 clears direct GHSA-2mw9-3rwf-qwcg; es-toolkit and micromatch also fixed; vulnerable packages 6 -> 3 (remaining dev-only) | [#2016](https://github.com/tediousjs/node-mssql/pull/2016) | open |
 | tiann/iDroid | tools/fwprep: gopkg.in/yaml.v3 pseudo-version -> v3.0.1 clears GHSA-hp87-p4gw-j4gq; vulnerable packages 1 -> 0 | [#5410](https://github.com/tiann/iDroid/pull/5410) | merged · verified |
@@ -78,13 +78,13 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [serengil/deepface](https://github.com/serengil/deepface) | pypi | 26 | 25 | 17 | 6 | 125 | — |
 | [alibaba/spring-ai-alibaba](https://github.com/alibaba/spring-ai-alibaba) | maven | 161 | 129 | 71 | 15 | 114 | — |
 | [firebase/firebase-tools](https://github.com/firebase/firebase-tools) | npm | 113 | 98 | 71 | 5 | 122 | — |
+| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | pypi | 92 | 70 | 29 | 7 | 118 | [#11940](https://github.com/AstrBotDevs/AstrBot/pull/11940) |
 | [dstackai/dstack](https://github.com/dstackai/dstack) | pypi | 206 | 155 | 75 | 16 | 107 | — |
 | [skyrl-project/SkyRL](https://github.com/skyrl-project/SkyRL) | pypi | 32 | 30 | 23 | 14 | 106 | — |
 | [rocketride-org/rocketride-server](https://github.com/rocketride-org/rocketride-server) | pypi | 264 | 227 | 39 | 13 | 103 | — |
 | [ginlix-ai/LangAlpha](https://github.com/ginlix-ai/LangAlpha) | pypi | 140 | 100 | 38 | 9 | 106 | — |
 | [Figma-Linux/figma-linux](https://github.com/Figma-Linux/figma-linux) | npm | 39 | 33 | 47 | 7 | 106 | — |
 | [payloadcms/payload](https://github.com/payloadcms/payload) | npm | 243 | 182 | 22 | 18 | 91 | — |
-| [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot) | pypi | 126 | 100 | 18 | 7 | 101 | [#11940](https://github.com/AstrBotDevs/AstrBot/pull/11940) |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | pypi | 41 | 33 | 12 | 13 | 93 | — |
 | [jiangrui1994/CloudSaver](https://github.com/jiangrui1994/CloudSaver) | npm | 24 | 20 | 41 | 4 | 100 | — |
 | [abhigyanpatwari/GitNexus](https://github.com/abhigyanpatwari/GitNexus) | npm | 106 | 44 | 28 | 9 | 95 | — |
@@ -130,7 +130,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [hatchet-dev/hatchet](https://github.com/hatchet-dev/hatchet) | go | 549 | 321 | 19 | 4 | 48 | — |
 | [pwa-builder/PWABuilder](https://github.com/pwa-builder/PWABuilder) | npm | 96 | 73 | 32 | 2 | 50 | — |
 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | pypi | 194 | 127 | 17 | 6 | 45 | — |
-| [apache/pouchdb](https://github.com/apache/pouchdb) | npm | 59 | 35 | 42 | 6 | 45 | [#9306](https://github.com/apache/pouchdb/pull/9306) |
 | [HKUDS/nanobot](https://github.com/HKUDS/nanobot) | pypi | 122 | 91 | 28 | 5 | 46 | — |
 | [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) | pypi | 86 | 72 | 47 | 2 | 49 | — |
 | [jellyfin/jellyfin-web](https://github.com/jellyfin/jellyfin-web) | npm | 60 | 25 | 12 | 1 | 50 | — |
@@ -140,7 +139,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [openclaw/openclaw](https://github.com/openclaw/openclaw) | npm | 306 | 167 | 23 | 2 | 47 | — |
 | [infiniflow/ragflow](https://github.com/infiniflow/ragflow) | pypi | 492 | 322 | 33 | 1 | 47 | — |
 | [phcode-dev/phoenix](https://github.com/phcode-dev/phoenix) | npm | 105 | 76 | 31 | 2 | 46 | [#3321](https://github.com/phcode-dev/phoenix/pull/3321) |
-| [ArcReel/ArcReel](https://github.com/ArcReel/ArcReel) | pypi | 111 | 69 | 4 | 6 | 42 | — |
 | [codecentric/spring-boot-admin](https://github.com/codecentric/spring-boot-admin) | maven | 106 | 22 | 36 | 6 | 42 | — |
 | [shakacode/react_on_rails](https://github.com/shakacode/react_on_rails) | rubygems | 286 | 115 | 57 | 8 | 40 | — |
 | [nottelabs/notte](https://github.com/nottelabs/notte) | pypi | 143 | 113 | 16 | 6 | 42 | — |
@@ -310,6 +308,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [dotnet/aspnetcore](https://github.com/dotnet/aspnetcore) | nuget | 227 | 204 | 16 | 0 | 13 | — |
 | [farion1231/cc-switch](https://github.com/farion1231/cc-switch) | cargo | 123 | 99 | 43 | 2 | 11 | — |
 | [iluwatar/java-design-patterns](https://github.com/iluwatar/java-design-patterns) | maven | 38 | 33 | 8 | 2 | 11 | — |
+| [coder/xum](https://github.com/coder/xum) | npm | 125 | 90 | 6 | 1 | 12 | — |
 | [eslint/eslint](https://github.com/eslint/eslint) | npm | 120 | 86 | 10 | 2 | 11 | — |
 | [Human-Agent-Society/reef](https://github.com/Human-Agent-Society/reef) | pypi | 36 | 24 | 4 | 0 | 13 | — |
 | [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | pypi | 33 | 28 | 7 | 3 | 10 | — |
@@ -340,7 +339,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [EKKOLearnAI/ekko-studio](https://github.com/EKKOLearnAI/ekko-studio) | npm | 128 | 66 | 15 | 1 | 9 | — |
 | [NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM) | pypi | 17 | 12 | 10 | 2 | 8 | — |
 | [pipecat-ai/pipecat](https://github.com/pipecat-ai/pipecat) | pypi | 23 | 11 | 7 | 3 | 7 | — |
-| [BigPizzaV3/CodexPlusPlus](https://github.com/BigPizzaV3/CodexPlusPlus) | cargo | 78 | 60 | 34 | 1 | 9 | — |
 | [dundee/gdu](https://github.com/dundee/gdu) | go | 62 | 20 | 5 | 1 | 9 | — |
 | [s1dashu/quiet-md](https://github.com/s1dashu/quiet-md) | cargo | 93 | 60 | 17 | 0 | 10 | — |
 | [apache/polaris](https://github.com/apache/polaris) | maven | 104 | 34 | 3 | 1 | 9 | — |
@@ -422,7 +420,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [TeamPiped/Piped](https://github.com/TeamPiped/Piped) | npm | 13 | 11 | 3 | 0 | 5 | — |
 | [trailhq/Trail-Code](https://github.com/trailhq/Trail-Code) | npm | 15 | 10 | 3 | 0 | 5 | — |
 | [varletjs/varlet](https://github.com/varletjs/varlet) | npm | 26 | 24 | 6 | 0 | 5 | — |
-| [autobrr/qui](https://github.com/autobrr/qui) | go | 223 | 83 | 9 | 1 | 4 | — |
 | [cure53/DOMPurify](https://github.com/cure53/DOMPurify) | npm | 32 | 19 | 5 | 0 | 5 | — |
 | [bmax121/APatch](https://github.com/bmax121/APatch) | maven | 58 | 28 | 8 | 1 | 4 | — |
 | [conductor-oss/conductor](https://github.com/conductor-oss/conductor) | maven | 163 | 128 | 4 | 0 | 5 | — |
@@ -496,6 +493,8 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [thinkgem/jeesite](https://github.com/thinkgem/jeesite) | npm | 52 | 25 | 2 | 0 | 3 | — |
 | [wechatsync/Wechatsync](https://github.com/wechatsync/Wechatsync) | npm | 38 | 29 | 3 | 0 | 3 | — |
 | [AnalyseDeCircuit/oxideterm](https://github.com/AnalyseDeCircuit/oxideterm) | cargo | 338 | 199 | 29 | 1 | 2 | — |
+| [apache/pouchdb](https://github.com/apache/pouchdb) | npm | 18 | 10 | 2 | 1 | 2 | [#9306](https://github.com/apache/pouchdb/pull/9306) |
+| [BigPizzaV3/CodexPlusPlus](https://github.com/BigPizzaV3/CodexPlusPlus) | cargo | 68 | 46 | 24 | 1 | 2 | — |
 | [tbphp/gpt-load](https://github.com/tbphp/gpt-load) | go | 180 | 106 | 4 | 0 | 3 | — |
 | [tinygo-org/tinygo](https://github.com/tinygo-org/tinygo) | go | 56 | 38 | 7 | 0 | 3 | — |
 | [wabarc/wayback](https://github.com/wabarc/wayback) | go | 186 | 83 | 8 | 0 | 3 | — |
@@ -543,6 +542,7 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [frappe/helpdesk](https://github.com/frappe/helpdesk) | npm | 32 | 27 | 3 | 0 | 2 | — |
 | [mainsail-crew/mainsail](https://github.com/mainsail-crew/mainsail) | npm | 47 | 28 | 5 | 0 | 2 | — |
 | [openai/codex-security](https://github.com/openai/codex-security) | npm | 40 | 10 | 3 | 0 | 2 | — |
+| [bjarneo/cliamp](https://github.com/bjarneo/cliamp) | go | 60 | 30 | 2 | 0 | 2 | — |
 | [elripalda/RecompLauncher](https://github.com/elripalda/RecompLauncher) | cargo | 67 | 43 | 17 | 1 | 1 | — |
 | [fla-org/flash-linear-attention](https://github.com/fla-org/flash-linear-attention) | pypi | 1 | 1 | 1 | 0 | 2 | — |
 | [fontsource/fontsource](https://github.com/fontsource/fontsource) | npm | 96 | 15 | 2 | 0 | 2 | — |
@@ -606,8 +606,6 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [sindresorhus/eslint-plugin-unicorn](https://github.com/sindresorhus/eslint-plugin-unicorn) | npm | 23 | 12 | 3 | 0 | 1 | — |
 | [TNTcraftHIM/Piik](https://github.com/TNTcraftHIM/Piik) | npm | 137 | 99 | 8 | 0 | 1 | — |
 | [wenzhixin/bootstrap-table](https://github.com/wenzhixin/bootstrap-table) | npm | 9 | 8 | 1 | 1 | 0 | — |
-| [anomalyco/rune](https://github.com/anomalyco/rune) | cargo | 137 | 73 | 9 | 0 | 1 | — |
-| [coder/xum](https://github.com/coder/xum) | npm | 227 | 147 | 4 | 0 | 1 | — |
 | [downshift-js/downshift](https://github.com/downshift-js/downshift) | npm | 51 | 34 | 1 | 0 | 1 | — |
 | [dsh-tauri/deepseek-harness-desktop](https://github.com/dsh-tauri/deepseek-harness-desktop) | cargo | 49 | 28 | 15 | 1 | 0 | — |
 | [elie222/rakazo](https://github.com/elie222/rakazo) | npm | 233 | 127 | 2 | 0 | 1 | — |
@@ -750,14 +748,16 @@ Screenshots: [overview](../assets/board-overview.png) · [table](../assets/board
 | [yangzongzhuan/RuoYi-Vue3](https://github.com/yangzongzhuan/RuoYi-Vue3) | npm | 18 | 8 | 1 | 0 | 0 | — |
 | [acacode/swagger-typescript-api](https://github.com/acacode/swagger-typescript-api) | npm | 17 | 7 | 0 | 0 | 0 | [#1859](https://github.com/acacode/swagger-typescript-api/pull/1859) |
 | [anomalyco/opencode-rune](https://github.com/anomalyco/opencode-rune) | cargo | 77 | 50 | 15 | 0 | 0 | — |
-| [authelia/authelia](https://github.com/authelia/authelia) | go | 211 | 53 | 1 | 0 | 0 | — |
-| [bjarneo/cliamp](https://github.com/bjarneo/cliamp) | go | 101 | 53 | 2 | 0 | 0 | — |
-| [cargo-bins/cargo-binstall](https://github.com/cargo-bins/cargo-binstall) | cargo | 84 | 7 | 5 | 0 | 0 | — |
-| [chenhg5/cc-connect](https://github.com/chenhg5/cc-connect) | go | 118 | 82 | 4 | 0 | 0 | — |
-| [ClickHouse/clickhouse-go](https://github.com/ClickHouse/clickhouse-go) | go | 59 | 26 | 1 | 0 | 0 | — |
-| [cloud-hypervisor/cloud-hypervisor](https://github.com/cloud-hypervisor/cloud-hypervisor) | cargo | 72 | 7 | 3 | 0 | 0 | — |
-| [cowrie/cowrie](https://github.com/cowrie/cowrie) | pypi | 31 | 7 | 0 | 0 | 0 | — |
-| [crmne/spotifast](https://github.com/crmne/spotifast) | cargo | 77 | 42 | 14 | 0 | 0 | — |
+| [anomalyco/rune](https://github.com/anomalyco/rune) | cargo | 40 | 25 | 2 | 0 | 0 | — |
+| [ArcReel/ArcReel](https://github.com/ArcReel/ArcReel) | pypi | 85 | 27 | 1 | 0 | 0 | — |
+| [authelia/authelia](https://github.com/authelia/authelia) | go | 159 | 33 | 1 | 0 | 0 | — |
+| [autobrr/qui](https://github.com/autobrr/qui) | go | 188 | 64 | 0 | 0 | 0 | — |
+| [cargo-bins/cargo-binstall](https://github.com/cargo-bins/cargo-binstall) | cargo | 97 | 7 | 3 | 0 | 0 | — |
+| [chenhg5/cc-connect](https://github.com/chenhg5/cc-connect) | go | 110 | 75 | 3 | 0 | 0 | — |
+| [ClickHouse/clickhouse-go](https://github.com/ClickHouse/clickhouse-go) | go | 59 | 24 | 0 | 0 | 0 | — |
+| [cloud-hypervisor/cloud-hypervisor](https://github.com/cloud-hypervisor/cloud-hypervisor) | cargo | 69 | 12 | 1 | 0 | 0 | — |
+| [cowrie/cowrie](https://github.com/cowrie/cowrie) | pypi | 30 | 5 | 0 | 0 | 0 | — |
+| [crmne/spotifast](https://github.com/crmne/spotifast) | cargo | 76 | 41 | 8 | 0 | 0 | — |
 | [crmne/zapfast](https://github.com/crmne/zapfast) | cargo | 79 | 42 | 8 | 0 | 0 | — |
 | [css-doodle/css-doodle](https://github.com/css-doodle/css-doodle) | npm | 4 | 4 | 0 | 0 | 0 | — |
 | [DDDMUC/dsh-free-search](https://github.com/DDDMUC/dsh-free-search) | npm | 5 | 3 | 0 | 0 | 0 | — |

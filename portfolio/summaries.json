@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T11:15Z",
+ "updatedAt": "2027-01-02T10:32Z",
  "appVersion": "1.131.0",
  "summaries": {
   "2dust/v2rayN": {
@@ -2846,13 +2846,15 @@
   },
   "anomalyco/rune": {
    "eco": "cargo",
-   "deps": 137,
-   "outdated": 73,
-   "vulnerable": 9,
+   "deps": 40,
+   "outdated": 25,
+   "vulnerable": 2,
    "critical": 0,
-   "high": 1,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:05Z"
+   "scannedAt": "2027-01-02T10:29Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "anshpay/simbox": {
    "eco": "pypi",
@@ -2868,143 +2870,171 @@
   },
   "apache/pouchdb": {
    "eco": "npm",
-   "deps": 59,
-   "outdated": 35,
-   "vulnerable": 42,
-   "critical": 6,
-   "high": 45,
+   "deps": 18,
+   "outdated": 10,
+   "vulnerable": 2,
+   "critical": 1,
+   "high": 2,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:05Z"
+   "scannedAt": "2027-01-02T10:29Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "ArcReel/ArcReel": {
    "eco": "pypi",
-   "deps": 111,
-   "outdated": 69,
-   "vulnerable": 4,
-   "critical": 6,
-   "high": 42,
+   "deps": 85,
+   "outdated": 27,
+   "vulnerable": 1,
+   "critical": 0,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:07Z"
+   "scannedAt": "2027-01-02T10:29Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "AstrBotDevs/AstrBot": {
    "eco": "pypi",
-   "deps": 126,
-   "outdated": 100,
-   "vulnerable": 18,
+   "deps": 92,
+   "outdated": 70,
+   "vulnerable": 29,
    "critical": 7,
-   "high": 101,
+   "high": 118,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:10Z"
+   "scannedAt": "2027-01-02T10:30Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "authelia/authelia": {
    "eco": "go",
-   "deps": 211,
-   "outdated": 53,
+   "deps": 159,
+   "outdated": 33,
    "vulnerable": 1,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:10Z"
+   "scannedAt": "2027-01-02T10:30Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "autobrr/qui": {
    "eco": "go",
-   "deps": 223,
-   "outdated": 83,
-   "vulnerable": 9,
-   "critical": 1,
-   "high": 4,
+   "deps": 188,
+   "outdated": 64,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:11Z"
+   "scannedAt": "2027-01-02T10:30Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "BigPizzaV3/CodexPlusPlus": {
    "eco": "cargo",
-   "deps": 78,
-   "outdated": 60,
-   "vulnerable": 34,
+   "deps": 68,
+   "outdated": 46,
+   "vulnerable": 24,
    "critical": 1,
-   "high": 9,
+   "high": 2,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:12Z"
+   "scannedAt": "2027-01-02T10:31Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "bjarneo/cliamp": {
    "eco": "go",
-   "deps": 101,
-   "outdated": 53,
+   "deps": 60,
+   "outdated": 30,
    "vulnerable": 2,
    "critical": 0,
-   "high": 0,
+   "high": 2,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:12Z"
+   "scannedAt": "2027-01-02T10:31Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "cargo-bins/cargo-binstall": {
    "eco": "cargo",
-   "deps": 84,
-   "outdated": 7,
-   "vulnerable": 5,
-   "critical": 0,
-   "high": 0,
-   "errors": 0,
-   "scannedAt": "2026-12-12T12:12Z"
-  },
-  "chenhg5/cc-connect": {
-   "eco": "go",
-   "deps": 118,
-   "outdated": 82,
-   "vulnerable": 4,
-   "critical": 0,
-   "high": 0,
-   "errors": 0,
-   "scannedAt": "2026-12-12T12:12Z"
-  },
-  "ClickHouse/clickhouse-go": {
-   "eco": "go",
-   "deps": 59,
-   "outdated": 26,
-   "vulnerable": 1,
-   "critical": 0,
-   "high": 0,
-   "errors": 0,
-   "scannedAt": "2026-12-12T12:12Z"
-  },
-  "cloud-hypervisor/cloud-hypervisor": {
-   "eco": "cargo",
-   "deps": 72,
+   "deps": 97,
    "outdated": 7,
    "vulnerable": 3,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:13Z"
+   "scannedAt": "2027-01-02T10:31Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
-  "coder/xum": {
-   "eco": "npm",
-   "deps": 227,
-   "outdated": 147,
-   "vulnerable": 4,
+  "chenhg5/cc-connect": {
+   "eco": "go",
+   "deps": 110,
+   "outdated": 75,
+   "vulnerable": 3,
    "critical": 0,
-   "high": 1,
+   "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:13Z"
+   "scannedAt": "2027-01-02T10:31Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
-  "cowrie/cowrie": {
-   "eco": "pypi",
-   "deps": 31,
-   "outdated": 7,
+  "ClickHouse/clickhouse-go": {
+   "eco": "go",
+   "deps": 59,
+   "outdated": 24,
    "vulnerable": 0,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:13Z"
+   "scannedAt": "2027-01-02T10:31Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
-  "crmne/spotifast": {
+  "cloud-hypervisor/cloud-hypervisor": {
    "eco": "cargo",
-   "deps": 77,
-   "outdated": 42,
-   "vulnerable": 14,
+   "deps": 69,
+   "outdated": 12,
+   "vulnerable": 1,
    "critical": 0,
    "high": 0,
    "errors": 0,
-   "scannedAt": "2026-12-12T12:14Z"
+   "scannedAt": "2027-01-02T10:31Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "coder/xum": {
+   "eco": "npm",
+   "deps": 125,
+   "outdated": 90,
+   "vulnerable": 6,
+   "critical": 1,
+   "high": 12,
+   "errors": 0,
+   "scannedAt": "2027-01-02T10:32Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "cowrie/cowrie": {
+   "eco": "pypi",
+   "deps": 30,
+   "outdated": 5,
+   "vulnerable": 0,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2027-01-02T10:32Z",
+   "appVersion": "1.131.0",
+   "commit": null
+  },
+  "crmne/spotifast": {
+   "eco": "cargo",
+   "deps": 76,
+   "outdated": 41,
+   "vulnerable": 8,
+   "critical": 0,
+   "high": 0,
+   "errors": 0,
+   "scannedAt": "2027-01-02T10:32Z",
+   "appVersion": "1.131.0",
+   "commit": null
   },
   "crmne/zapfast": {
    "eco": "cargo",
